@@ -1,0 +1,14 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 9: Manage Credentials and Configuration
+Resource: Configuration example and local ignore rule
+Purpose: Copyable contents for the two shareable project files.
+
+.gitignore:
+.env
+
+.env.example:
+OPENAI_API_KEY=
+HELPDESK_MODEL=
+
+Add python-dotenv==1.2.4 to the project's pinned dependency list if it is not already present. Copy .env.example to .env locally; never fill in the shareable example. python-dotenv documents local-file loading and override=False behavior. ([github.com](https://github.com/theskumar/python-dotenv?utm_source=openai)) Git documents that ignore rules do not untrack files already tracked. ([git-scm.com](https://git-scm.com/docs/gitignore?origin_team=T0288D531&utm_source=openai))
+
+Verified course plan date: 2026-10-23

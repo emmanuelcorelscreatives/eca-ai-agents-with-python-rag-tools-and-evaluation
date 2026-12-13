@@ -1,0 +1,22 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 23: Define Document Access Rules
+Resource: Document access rule checklist
+Purpose: Helps review document permission metadata and confirm that authorization occurs at the correct boundary.
+
+[ ] Every document has a stable document ID.
+[ ] Every document ID maps to an application-owned access record.
+[ ] The access record names an approved classification.
+[ ] The access record contains at least one allowed group.
+[ ] The access record identifies an accountable owner.
+[ ] Missing, malformed, or unknown metadata produces a denial.
+[ ] Permission labels are not extracted from the document body or filename.
+[ ] User groups come from trusted server-side identity data, not request parameters.
+[ ] Authorization compares the current principal with the current document rule.
+[ ] Authorization occurs before text is added to an external model request.
+[ ] Authorization occurs before text is sent to an external reranker.
+[ ] An allowed payload is constructed only after the authorization decision.
+[ ] Denied text is not included in diagnostic output.
+[ ] Tests include allowed, denied, malformed, and missing-metadata cases.
+
+Reference basis: NIST describes access decisions as evaluations of trusted subject and object attributes and emphasizes that authorization depends on the accuracy and integrity of those attributes. ([csrc.nist.gov](https://csrc.nist.gov/pubs/sp/800/205/final?utm_source=openai)) OWASP recommends server-side authorization, default denial, and permission validation whenever a protected resource is requested. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html?utm_source=openai)) OWASP’s generative-AI guidance notes that retrieved documents can expose sensitive information when unauthorized content reaches model context. ([genai.owasp.org](https://genai.owasp.org/glossary/sensitive-data-exposure/?utm_source=openai))
+
+Verified course plan date: 2026-10-23

@@ -1,0 +1,41 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 71: Run Regression Checks Automatically
+Resource: Separately triggered live workflow
+Purpose: Example manual and scheduled workflow for an existing live evaluation suite; its environment and test runner must enforce the stated protections.
+
+File: .github/workflows/live-eval.yml
+
+name: Live evaluation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 9 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: live-eval
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: live-eval
+    env:
+      MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+      LIVE_MAX_CASES: '3'
+      LIVE_MAX_CALLS: '6'
+      LIVE_REQUEST_TIMEOUT_SECONDS: '20'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - name: Require credential
+        run: test -n "$MODEL_API_KEY"
+      - run: python -m pytest -q tests/live
+
+Before enabling this workflow, configure the live-eval environment for the main branch and store MODEL_API_KEY as its environment secret. The existing tests/live suite must read and enforce all three LIVE_* values: select no more than three synthetic cases; count every provider request, including retries and embedding requests, before dispatch; stop before a seventh call; and apply the twenty-second timeout to each request. Its assertions must compare actual application behavior with expected case outcomes, and it must never submit a real ticket. Environment protection rules can gate access to environment secrets. ([docs.github.com](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments?utm_source=openai))
+
+Verified course plan date: 2026-10-23

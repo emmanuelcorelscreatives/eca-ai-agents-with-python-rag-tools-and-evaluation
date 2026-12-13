@@ -1,0 +1,84 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 81: Separate Development and Deployment Secrets
+Resource: Staging configuration example
+Purpose: Copyable example files for the Linux Docker Compose route; use the service entry point and existing fully pinned requirements from the project.
+
+Dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.lock .
+RUN python -m pip install --no-cache-dir -r requirements.lock
+COPY helpdesk/ ./helpdesk/
+CMD ["python", "-m", "uvicorn", "helpdesk.service:app", "--host", "0.0.0.0", "--port", "8000"]
+
+.dockerignore
+.env*
+secrets/
+.venv/
+staging.env
+.git/
+__pycache__/
+
+staging.env
+MODEL_NAME=gpt-4.1-mini
+STAGING_SECRET_FILE=/srv/helpdesk-staging/secrets/model_api_key
+
+compose.staging.yaml
+services:
+  api:
+    image: helpdesk-service:staging
+    environment:
+      APP_ENV: staging
+      MODEL_NAME: ${MODEL_NAME:?set MODEL_NAME}
+      MODEL_API_KEY_FILE: /run/secrets/model_api_key
+      MODEL_PROXY_URL: http://egress:3128
+      TICKET_SUBMISSION_ENABLED: "false"
+    secrets:
+      - model_api_key
+    networks:
+      - private
+  egress:
+    image: ubuntu/squid:6.6-24.04_edge
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf:ro
+    networks:
+      - private
+      - outbound
+secrets:
+  model_api_key:
+    file: ${STAGING_SECRET_FILE:?set STAGING_SECRET_FILE}
+networks:
+  private:
+    internal: true
+  outbound: {}
+
+squid.conf
+http_port 3128
+acl allowed_method method CONNECT
+acl allowed_port port 443
+acl provider dstdomain -n api.openai.com
+http_access deny !allowed_method
+http_access deny !allowed_port
+http_access allow provider
+http_access deny all
+
+Adapter example, to integrate into the existing server-side adapter rather than expose as an endpoint:
+from pathlib import Path
+from openai import OpenAI, DefaultHttpx2Client
+
+
+def staging_client() -> OpenAI:
+    key = Path('/run/secrets/model_api_key').read_text(encoding='utf-8').strip()
+    if not key:
+        raise RuntimeError('Missing model credential')
+    return OpenAI(
+        api_key=key,
+        base_url='https://api.openai.com/v1',
+        http_client=DefaultHttpx2Client(
+            proxy='http://egress:3128',
+            follow_redirects=False,
+        ),
+    )
+
+Use the project's existing requirements.lock, with all runtime dependencies pinned, including its packaged service, server, and selected OpenAI SDK version. Build the image outside the restricted runtime network and promote a reviewed image; record image digests when fixing an exact deployment. Keep staging.env out of the image and the credential file off the client. The file-based Compose secret remains a protected host file, not a substitute for host access controls.
+
+Verified course plan date: 2026-10-23

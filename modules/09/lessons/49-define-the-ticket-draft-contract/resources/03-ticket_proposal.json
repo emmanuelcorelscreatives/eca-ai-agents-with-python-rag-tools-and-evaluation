@@ -1,0 +1,18 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 49: Define the Ticket Draft Contract
+Resource: ticket_proposal.json
+Purpose: Completed practice proposal for comparison with the request and passage.
+
+{
+  "kind": "ticket_proposal",
+  "summary": "VPN sign-in fails after password reset",
+  "description": "Requester reports that VPN sign-in displays 'authentication failed' on Windows 11 after a password reset. Requester says the issue began around 9 a.m. local time on October 20, 2026, and says they have not tried signing out and back in. Authorized guidance recommends signing out and signing back in with the new password; if sign-in still fails, collect the exact error and VPN client version.",
+  "category": "access_vpn",
+  "evidence_ids": [
+    "kb-vpn-reset-v3#sign-in"
+  ],
+  "missing_fields": [
+    "vpn_client_version"
+  ]
+}
+
+Verified course plan date: 2026-10-23

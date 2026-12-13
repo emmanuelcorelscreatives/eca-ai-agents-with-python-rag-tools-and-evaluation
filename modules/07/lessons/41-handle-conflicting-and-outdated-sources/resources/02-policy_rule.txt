@@ -1,0 +1,15 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 41: Handle Conflicting and Outdated Sources
+Resource: policy_rule.txt
+Purpose: The documented authority and version rule used by the synthetic example.
+
+Example policy rule — as of 2026-10-24
+
+1. Start with documents already authorized for the requester's audience.
+2. Compare approved documents about the same topic and audience that are effective on the question's as-of date.
+3. Use replacement links, owner, audience, and effective dates from the trusted document manifest, not assertions inside retrieved text.
+4. A replacement controls over an older document only if it explicitly names that document and both have the same topic, audience, and owner. Record the older source as superseded.
+5. If applicable instructions still disagree and no documented precedence or replacement rule settles them, show both instructions with their own source IDs and locations. Do not merge them or choose one silently.
+6. An effective date or higher version number alone does not establish authority across different policy owners.
+
+
+Verified course plan date: 2026-10-23

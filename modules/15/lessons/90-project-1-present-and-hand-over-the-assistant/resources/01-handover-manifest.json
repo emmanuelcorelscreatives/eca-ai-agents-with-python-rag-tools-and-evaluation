@@ -1,0 +1,19 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 90: Project 1: Present and Hand Over the Assistant
+Resource: handover/manifest.json
+Purpose: Replace each placeholder with a repository-relative path to an actual, reviewed handover artifact.
+
+{
+  "artifacts": [
+    {"role": "application", "path": "REPLACE_WITH_APPLICATION_ENTRY_FILE"},
+    {"role": "dependencies", "path": "REPLACE_WITH_PINNED_DEPENDENCY_FILE"},
+    {"role": "ingestion", "path": "REPLACE_WITH_INGESTION_ENTRY_FILE"},
+    {"role": "corpus", "path": "REPLACE_WITH_SYNTHETIC_CORPUS_MANIFEST"},
+    {"role": "tests", "path": "REPLACE_WITH_TEST_ENTRY_FILE"},
+    {"role": "evaluation", "path": "REPLACE_WITH_EVALUATION_REPORT"},
+    {"role": "approval", "path": "REPLACE_WITH_SANITIZED_APPROVAL_EVIDENCE"},
+    {"role": "operations", "path": "REPLACE_WITH_PILOT_RUNBOOK"}
+  ]
+}
+
+
+Verified course plan date: 2026-10-23

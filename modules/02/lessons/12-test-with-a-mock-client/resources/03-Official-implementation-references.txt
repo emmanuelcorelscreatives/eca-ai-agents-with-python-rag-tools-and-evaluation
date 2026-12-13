@@ -1,0 +1,11 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 12: Test with a Mock Client
+Resource: Official implementation references
+Purpose: Records the official documentation supporting the SDK boundary, mock behavior, and pytest selection used in the example.
+
+The official OpenAI Python library documents the Responses API call through "client.responses.create" and the convenience property "response.output_text". ([github.com](https://github.com/openai/openai-python?utm_source=openai))
+
+Python’s official "unittest.mock" documentation specifies that assigning an exception to "side_effect" causes the mock to raise that exception when called. ([docs.python.org](https://docs.python.org/3/library/unittest.mock-examples.html?utm_source=openai))
+
+Pytest documents that "testpaths" controls default discovery when no path is supplied, while registered markers and the "-m" option support explicit test selection. ([docs.pytest.org](https://docs.pytest.org/en/latest/reference/customize.html?utm_source=openai))
+
+Verified course plan date: 2026-10-23

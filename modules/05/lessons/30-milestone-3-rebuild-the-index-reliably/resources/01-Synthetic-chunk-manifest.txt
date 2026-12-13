@@ -1,0 +1,11 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 30: Milestone 3: Rebuild the Index Reliably
+Resource: Synthetic chunk manifest
+Purpose: Save as corpus/chunks.jsonl for the four-input rebuild and failure-path exercise.
+
+{"chunk_id":"access_guide:v2:01","document_id":"access_guide","version":"v2","location":"access_guide.md#request-access","scope":"all_staff","status":"active","text":"Request access through the help desk. Include the application name and business reason."}
+{"chunk_id":"access_guide:v2:02","document_id":"access_guide","version":"v2","location":"access_guide.md#approval","scope":"all_staff","status":"active","text":"A manager reviews access requests before an administrator makes a change."}
+{"chunk_id":"ticket_guide:v1:01","document_id":"ticket_guide","version":"v1","location":"ticket_guide.md#drafts","scope":"support","status":"active","text":"A ticket draft records the request, relevant source, and missing details for human review."}
+{"chunk_id":"access_guide:v1:01","document_id":"access_guide","version":"v1","location":"access_guide_v1.md#request-access","scope":"all_staff","status":"retired","text":"Older access instructions retained in the source manifest as a retired example."}
+
+
+Verified course plan date: 2026-10-23

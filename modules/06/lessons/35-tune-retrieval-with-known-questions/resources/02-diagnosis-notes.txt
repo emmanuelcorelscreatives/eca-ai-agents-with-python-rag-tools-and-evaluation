@@ -1,0 +1,22 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 35: Tune Retrieval with Known Questions
+Resource: diagnosis-notes.txt
+Purpose: A compact record for comparing one retrieval change at a time without confusing an access failure with a ranking failure.
+
+Question:
+Authorized identity and scope:
+Expected supporting chunk ID:
+Corpus/index version:
+Is the expected chunk indexed?
+Does trusted source metadata agree with indexed metadata?
+Is the expected chunk eligible for this identity?
+Processed query terms or query variants:
+Expected chunk's position among authorized candidates:
+Selected passage IDs:
+First stage explaining the miss: chunking / metadata / query processing / ranking
+Evidence for that diagnosis:
+One proposed change:
+Same-question result after change:
+Previously working question rechecked:
+
+
+Verified course plan date: 2026-10-23

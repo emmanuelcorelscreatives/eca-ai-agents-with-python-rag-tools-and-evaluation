@@ -1,0 +1,24 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 84: Milestone 12: Write the Pilot Runbook
+Resource: Pilot smoke-test record
+Purpose: Capture observed release-gate evidence without implying that a test has already run.
+
+Pilot environment: [name]
+Test time and time zone: [time]
+Operator: [assigned contact]
+Deployment run: [access-controlled pointer]
+Application release: [identifier]
+Prompt version: [identifier]
+Model configuration: [identifier]
+Corpus version: [identifier]
+Index snapshot: [identifier]
+Synthetic test identity and scope: [approved identity and scope]
+Health check — expected: [state]; observed: [fill after test]; evidence: [pointer]
+Authorized referenced answer — expected: [state]; observed: [fill after test]; evidence: [pointer]
+Cross-user denial — expected: [state]; observed: [fill after test]; evidence: [pointer]
+Ticket preview — expected: [state]; observed: [fill after test]; evidence: [pointer]
+Unapproved ticket action — expected: [blocked]; observed: [fill after test]; evidence: [pointer]
+Failures and incident links: [pointers or none after review]
+Access-opening decision: [open or remain closed after review]
+Decision-maker and time: [assigned contact and time]
+
+Verified course plan date: 2026-10-23

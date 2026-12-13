@@ -1,0 +1,61 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 8: Make a Minimal Python API Call
+Resource: Minimal Python API Call Files
+Purpose: Provides the exact adapter, demonstration module, and run commands used in the lesson.
+
+File: src/helpdesk_ai/model_adapter.py
+
+from openai import OpenAI
+from openai.types.responses import Response
+
+MODEL_ID = "gpt-5.4-mini-2026-03-17"
+
+_client = OpenAI()
+
+
+def send_text_request(user_text: str) -> Response:
+    return _client.responses.create(
+        model=MODEL_ID,
+        instructions=(
+            "Answer in one concise sentence. "
+            "Use only the information in the user's message."
+        ),
+        input=user_text,
+        max_output_tokens=80,
+        store=False,
+    )
+
+
+File: src/helpdesk_ai/demo_minimal_call.py
+
+from helpdesk_ai.model_adapter import send_text_request
+
+
+def main() -> None:
+    response = send_text_request(
+        "Define a help-desk knowledge base in one sentence."
+    )
+
+    print("status:", response.status)
+    print("model:", response.model)
+    print("request_id:", response._request_id or "unavailable")
+
+    if response.usage is not None:
+        print("input_tokens:", response.usage.input_tokens)
+        print("output_tokens:", response.usage.output_tokens)
+
+    print("text:", response.output_text)
+
+
+if __name__ == "__main__":
+    main()
+
+
+Run from the project root:
+
+python -m helpdesk_ai.demo_minimal_call
+
+Windows Python launcher alternative:
+
+py -m helpdesk_ai.demo_minimal_call
+
+Verified course plan date: 2026-10-23

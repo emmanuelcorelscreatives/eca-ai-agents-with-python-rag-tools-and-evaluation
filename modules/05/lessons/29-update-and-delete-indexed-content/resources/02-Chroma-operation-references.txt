@@ -1,0 +1,11 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 29: Update and Delete Indexed Content
+Resource: Chroma operation references
+Purpose: Official API references for the collection operations used in the runnable example.
+
+Chroma’s PersistentClient stores a local database at the supplied path. ([docs.trychroma.com](https://docs.trychroma.com/reference/python?utm_source=openai))
+A collection get call can select records by metadata and return their IDs and requested fields. ([docs.trychroma.com](https://docs.trychroma.com/reference/python/collection))
+Upsert creates records for new IDs and updates records for existing IDs. ([docs.trychroma.com](https://docs.trychroma.com/docs/collections/update-data))
+Deleting records by ID removes their associated embeddings, documents, and metadata from the collection. ([docs.trychroma.com](https://docs.trychroma.com/docs/collections/delete-data))
+The Python collection reference documents get, upsert, delete, and count as collection methods. ([docs.trychroma.com](https://docs.trychroma.com/reference/python/collection))
+
+Verified course plan date: 2026-10-23

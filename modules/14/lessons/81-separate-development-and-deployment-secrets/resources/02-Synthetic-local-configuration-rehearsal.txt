@@ -1,0 +1,14 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 81: Separate Development and Deployment Secrets
+Resource: Synthetic local configuration rehearsal
+Purpose: Validate the staging configuration with a nonworking demonstration credential, without sending a provider request.
+
+Run from the project directory on a machine with Docker Compose and the existing requirements.lock:
+umask 077
+mkdir -p secrets
+printf '%s' 'synthetic-demo-key' > secrets/model_api_key
+docker build -t helpdesk-service:staging .
+STAGING_SECRET_FILE=$PWD/secrets/model_api_key docker compose --env-file staging.env -f compose.staging.yaml config -q
+
+The synthetic value is not a provider credential. Do not submit a model request with it. The STAGING_SECRET_FILE assignment on the final command temporarily overrides the host path in staging.env; it does not put the key in the command. A quiet validation displays no resolved Compose configuration. On the staging host, replace the synthetic file with a separately provisioned staging credential at the protected host path specified in staging.env.
+
+Verified course plan date: 2026-10-23

@@ -1,0 +1,47 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 11: Track Model and SDK Versions
+Resource: Model configuration and recorder
+Purpose: Two small project-root files for recording the adapter’s requested model, installed versions, and capability assumptions.
+
+model_config.py
+
+MODEL_ID = "gpt-5.4-2026-03-05"
+PROVIDER = "openai"
+API_SURFACE = "responses.create"
+CAPABILITY_ASSUMPTIONS = {
+    "text_output": "documented; adapter check pending",
+    "structured_output": "documented; adapter check pending",
+    "function_calling": "documented; adapter check pending",
+}
+
+record_model.py
+
+import json
+import platform
+from importlib.metadata import version
+from pathlib import Path
+
+from model_config import API_SURFACE, CAPABILITY_ASSUMPTIONS, MODEL_ID, PROVIDER
+
+record = {
+    "provider": PROVIDER,
+    "api_surface": API_SURFACE,
+    "requested_model": MODEL_ID,
+    "python_version": platform.python_version(),
+    "dependencies": {
+        name: version(name) for name in ("openai", "pydantic")
+    },
+    "capability_assumptions": CAPABILITY_ASSUMPTIONS,
+    "verification_status": "pending",
+}
+
+Path("model_profile.json").write_text(
+    json.dumps(record, indent=2) + "\n", encoding="utf-8"
+)
+print("Recorded model_profile.json")
+
+Run with the adapter’s active virtual-environment interpreter:
+python record_model.py
+
+The model page lists the dated identifier and documents function calling and structured outputs for this model. ([developers.openai.com](https://developers.openai.com/api/docs/models/gpt-5.4?utm_source=openai)) Python documents that importlib.metadata.version returns the installed distribution version and raises PackageNotFoundError when it is absent. ([docs.python.org](https://docs.python.org/3/library/importlib.metadata.html?highlight=metadata&utm_source=openai)) The official Python package documents the Responses client and checking the package version in the running environment. ([github.com](https://github.com/openai/openai-python?showAll=true&utm_source=openai)) The Responses and Chat Completions interfaces use different structured-output and function-calling shapes, which is why the API surface belongs in the record. ([developers.openai.com](https://developers.openai.com/api/docs/guides/migrate-to-responses?api-mode=responses.html&utm_source=openai))
+
+Verified course plan date: 2026-10-23

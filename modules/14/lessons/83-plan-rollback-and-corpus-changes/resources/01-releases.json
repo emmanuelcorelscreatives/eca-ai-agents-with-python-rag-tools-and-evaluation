@@ -1,0 +1,12 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 83: Plan Rollback and Corpus Changes
+Resource: releases.json
+Purpose: Synthetic, complete combinations for the compatibility exercise; these are not provider model identifiers.
+
+{
+  "stable":   {"app": "1.4", "prompt": "p3", "model_config": "m1", "snapshot": "snap-a"},
+  "candidate": {"app": "1.5", "prompt": "p4", "model_config": "m2", "snapshot": "snap-b"},
+  "rollback":  {"app": "1.4", "prompt": "p3", "model_config": "m1", "snapshot": "snap-b"}
+}
+
+
+Verified course plan date: 2026-10-23

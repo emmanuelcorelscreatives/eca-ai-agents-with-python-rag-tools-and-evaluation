@@ -1,0 +1,14 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 10: Set Timeouts and Bounded Retries
+Resource: retry-policy-checklist
+Purpose: Compact implementation checks grounded in the provider’s retry, rate-limit, and error guidance. ([github.com](https://github.com/openai/openai-python?ref=hai-hai))
+
+Before retrying a model request:
+- Set the SDK retry count to zero if the application owns the retry loop; otherwise account for SDK retries in the attempt budget.
+- Specify a timeout for each attempt and a maximum attempt count. Check remaining time before another attempt or wait; an attempt timeout alone is not an overall deadline.
+- Retry only classified temporary failures. Inspect the error code for 429 responses; billing, credit, spend, and quota failures need action rather than repetition.
+- Respect a valid Retry-After value as a minimum. If it exceeds the remaining budget, stop instead of retrying sooner.
+- Use bounded exponential backoff with jitter when there is no valid server delay.
+- Do not reuse this model-call policy for ticket submission or another external side effect.
+- Return success immediately or expose an explicit stopped/error outcome; never turn a failed attempt into an answer.
+
+Verified course plan date: 2026-10-23

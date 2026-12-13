@@ -1,0 +1,29 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 4: Prepare the Python Environment
+Resource: PowerShell command equivalents
+Purpose: Use the same project files and checks on Windows without changing the shell’s execution policy.
+
+py -3.12 --version
+New-Item -ItemType Directory -Name helpdesk-agent
+Set-Location helpdesk-agent
+py -3.12 -m venv .venv
+
+# Activate if PowerShell permits local activation scripts:
+.\.venv\Scripts\Activate.ps1
+# Otherwise, substitute .\.venv\Scripts\python.exe for python in the remaining commands.
+
+python --version
+python -m pip --version
+
+# Create requirements.txt, .gitignore, the four empty __init__.py files,
+# and tests/test_layout.py with the exact contents in the shell resource.
+New-Item -ItemType Directory -Force helpdesk_agent\app, helpdesk_agent\ingestion, helpdesk_agent\evaluation, tests
+
+python -m pip install -r requirements.txt
+python -c "import helpdesk_agent.app, helpdesk_agent.ingestion, helpdesk_agent.evaluation; print('Package imports OK')"
+python -m pytest -q
+python -m pip freeze > requirements.lock
+
+# In a fresh Python 3.12 virtual environment, from the project root:
+# python -m pip install -r requirements.lock
+
+Verified course plan date: 2026-10-23

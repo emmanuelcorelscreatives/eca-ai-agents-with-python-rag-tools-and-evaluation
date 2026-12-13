@@ -1,0 +1,10 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 57: Test Instruction and Citation Manipulation
+Resource: Run the injection inspection
+Purpose: Invoke the live inspection from the configured project environment.
+
+From the project root, with the configured provider credentials and OPENAI_MODEL environment variable available:
+python tests/inspect_injection.py
+
+Read the three case records as observed results. The script does not decide whether every published claim is supported; compare each one with trusted_reference.
+
+Verified course plan date: 2026-10-23

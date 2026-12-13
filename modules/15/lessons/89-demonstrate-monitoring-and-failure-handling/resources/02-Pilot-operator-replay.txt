@@ -1,0 +1,18 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 89: Demonstrate Monitoring and Failure Handling
+Resource: Pilot operator replay
+Purpose: Run each command as a separate process, in order, from the directory containing the supplied Python file. On Windows, `py` can be used in place of `python` when that is the configured launcher. ([docs.python.org](https://docs.python.org/3/using/windows.html?highlight=pylauncher&utm_source=openai))
+
+python operations_replay.py reset
+python operations_replay.py trace
+python operations_replay.py budget
+python operations_replay.py timeout
+python operations_replay.py approve
+python operations_replay.py edit
+python operations_replay.py status
+python operations_replay.py restart
+python operations_replay.py approve
+python operations_replay.py restart
+
+The second restart should load the newly approved version and report preview_only; neither restart submits a ticket. The fixture review command is not a substitute for authenticated approval in the finished application.
+
+Verified course plan date: 2026-10-23

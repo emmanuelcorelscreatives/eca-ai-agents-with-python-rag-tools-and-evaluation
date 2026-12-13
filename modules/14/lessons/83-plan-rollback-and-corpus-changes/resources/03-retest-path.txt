@@ -1,0 +1,26 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 83: Plan Rollback and Corpus Changes
+Resource: retest-path.txt
+Purpose: A compact worksheet for selecting tests and recording the exact combination exercised in staging.
+
+Source
+[ ] Rebuild the affected snapshot from currently effective, authorized documents.
+[ ] Check document IDs and versions; repeat access, retrieval, citation, and affected answer cases.
+
+Prompt or answer model
+[ ] Repeat structured-output, grounded-answer, refusal, and held-out evaluation cases.
+
+Embedding model
+[ ] Build matching vector data; repeat retrieval and downstream answer cases.
+
+Application
+[ ] Run component and integration tests, then the staging smoke test.
+
+Before promotion or rollback
+[ ] Take the union of test paths for all changed components.
+[ ] Record application, prompt, answer-model configuration, snapshot, and test results together.
+[ ] Recheck current source versions and permissions for the chosen combination.
+[ ] Test the rollback combination before relying on it.
+
+The synthetic gate checks metadata and access decisions; it does not test retrieval quality or switch live traffic. Vector collections require compatible vector dimensions, while embedding-model migration requires deliberate handling of the vector space. ([qdrant.tech](https://qdrant.tech/documentation/manage-data/collections/?utm_source=openai)) Python's JSON and file-reading interfaces support the accompanying exercise. ([docs.python.org](https://docs.python.org/3/library/json.html?highlight=dump&utm_source=openai))
+
+Verified course plan date: 2026-10-23

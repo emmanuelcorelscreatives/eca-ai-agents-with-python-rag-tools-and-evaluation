@@ -1,0 +1,14 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 30: Milestone 3: Rebuild the Index Reliably
+Resource: Run and inspect
+Purpose: Keep the milestone checks together while using the project's pinned Python environment.
+
+1. Save the supplied JSON lines as corpus/chunks.jsonl and the supplied Python as rebuild_index.py. Use the project's pinned environment containing chromadb.
+2. From the project root, run: python rebuild_index.py rebuild
+3. Inspect state/index/report.json. For the unchanged sample, calculate four input lines, one skipped retired line, three eligible chunk IDs, and two distinct eligible document IDs. Compare these with your actual report.
+4. Run: python rebuild_index.py check
+5. Run the rebuild and check commands again without changing the manifest. Compare IDs and counts, not merely the success messages.
+6. Remove the scope field from one active JSON line; save and run the rebuild command. Inspect state/failed_rebuild.json. Run the check command to inspect the previously saved index.
+7. Restore the scope field and rebuild. Inspect the new report and run the check command once more.
+8. Before embedding a future question, compare the query embedding function's name and configuration with the saved embedding metadata. A matching vector dimension alone is insufficient.
+
+Verified course plan date: 2026-10-23

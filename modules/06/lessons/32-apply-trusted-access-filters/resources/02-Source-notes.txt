@@ -1,0 +1,8 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 32: Apply Trusted Access Filters
+Resource: Source notes
+Purpose: Primary documentation for the demonstrated query arguments and the application-managed filtering boundary.
+
+Chroma Python Collection reference: `collection.query` accepts `query_embeddings`, `where`, `n_results`, and `include`; query results contain IDs and requested metadata. ([docs.trychroma.com](https://docs.trychroma.com/reference/python/collection))
+Chroma's application-managed multi-tenancy guidance describes metadata filtering and warns that omitting it can expose data across users. ([cookbook.chromadb.dev](https://cookbook.chromadb.dev/strategies/multi-tenancy/naive-multi-tenancy/?utm_source=openai))
+
+Verified course plan date: 2026-10-23

@@ -1,0 +1,11 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 81: Separate Development and Deployment Secrets
+Resource: Technical source notes
+Purpose: Primary-source references for the deployment mechanisms used in the example.
+
+Docker documents that Compose file-based secrets are mounted under /run/secrets and granted per service; it also notes that Compose implements these mounts using host files. ([docs.docker.com](https://docs.docker.com/compose/how-tos/use-secrets/?utm_source=openai))
+Docker documents that an internal Compose network lacks external connectivity, while a service attached to a second, non-internal network can reach outside. ([docs.docker.com](https://docs.docker.com/compose/how-tos/networking?utm_source=openai))
+Squid documents the destination-domain access-control rule and ordered http_access rules, including a final deny rule. ([squid-cache.org](https://www.squid-cache.org/Doc/config/acl/))
+The OpenAI Python library documents supplying a proxy through DefaultHttpx2Client; its documented default API origin is https://api.openai.com/v1. ([github.com](https://github.com/openai/openai-python/blob/main/README.md?plain=1))
+Docker documents config -q for validation without printing the resolved configuration, and warns that build arguments or environment variables are inappropriate places for build secrets. ([docs.docker.com](https://docs.docker.com/reference/cli/docker/compose/config?utm_source=openai))
+
+Verified course plan date: 2026-10-23

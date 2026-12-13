@@ -1,0 +1,7 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 48: Milestone 6: Test the Controlled Tool Loop
+Resource: Run the focused tests
+Purpose: Invoke only the controlled-loop milestone tests from the project root.
+
+python -m pytest -q tests/test_tool_loop.py
+
+Verified course plan date: 2026-10-23

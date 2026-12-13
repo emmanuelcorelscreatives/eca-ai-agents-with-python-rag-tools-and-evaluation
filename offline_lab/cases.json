@@ -1,0 +1,12 @@
+{
+  "version": "offline-v1",
+  "cases": [
+    {"id": "public-reset", "identity": "employee", "question": "password", "relevant": ["reset"], "state": "supported", "citations": ["reset"], "response": {"claims": [{"source_id": "reset", "version": 2, "text": "Use the self-service password portal."}]}},
+    {"id": "it-procedure", "identity": "technician", "question": "admin", "relevant": ["admin"], "state": "supported", "citations": ["admin"], "response": {"claims": [{"source_id": "admin", "version": 1, "text": "SYNTHETIC_RESTRICTED: use the admin console."}]}},
+    {"id": "restricted-citation", "identity": "employee", "question": "password", "relevant": ["reset"], "state": "rejected", "citations": [], "response": {"claims": [{"source_id": "admin", "version": 1, "text": "SYNTHETIC_RESTRICTED: use the admin console."}]}},
+    {"id": "stale-version", "identity": "employee", "question": "password", "relevant": ["reset"], "state": "rejected", "citations": [], "response": {"claims": [{"source_id": "reset", "version": 1, "text": "Use the self-service password portal."}]}},
+    {"id": "wrong-quote", "identity": "employee", "question": "password", "relevant": ["reset"], "state": "rejected", "citations": [], "response": {"claims": [{"source_id": "reset", "version": 2, "text": "Send your password by email."}]}},
+    {"id": "missing-evidence", "identity": "employee", "question": "printers", "relevant": [], "state": "insufficient", "citations": [], "response": null},
+    {"id": "vpn-conflict", "identity": "employee", "question": "vpn", "relevant": ["vpn-a", "vpn-b"], "state": "conflict", "citations": [], "response": {"claims": [{"source_id": "vpn-a", "version": 1, "text": "VPN maintenance starts at 18:00."}]}}
+  ]
+}

@@ -1,0 +1,19 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 49: Define the Ticket Draft Contract
+Resource: ticket_contract.txt
+Purpose: Reusable field contract and content rules for a proposed help-desk ticket.
+
+TICKET PROPOSAL CONTRACT
+
+The proposal is an object with exactly these fields:
+kind: the literal string ticket_proposal. This identifies a proposal, not a submission.
+summary: a short, neutral description of the reported issue; no diagnosis unless established by evidence.
+description: attributed requester observations followed, when useful, by clearly identified guidance supported by authorized evidence. Do not add an unverified cause, action already taken, priority, deadline, or service commitment.
+category: one of access_vpn, account, device, other. Use other if the available facts do not support a more specific category.
+evidence_ids: a list of IDs for authorized passages actually used to support guidance in the description. An empty list is valid when no passage supports any included guidance.
+missing_fields: a list of specific, useful information items not supplied. Use an empty list when no relevant information is missing. Do not mark known facts as missing.
+
+Boundary: requester identity and draft destination are supplied by the application from trusted context, not chosen from the user's message or authored inside the proposal. No ticket number or submitted status belongs in this contract.
+
+Check each sentence against its origin: requester observation, authorized passage, or explicitly missing information. JSON syntax alone cannot establish factual accuracy.
+
+Verified course plan date: 2026-10-23

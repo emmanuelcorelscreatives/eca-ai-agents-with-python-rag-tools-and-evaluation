@@ -1,0 +1,10 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 77: Cache Without Crossing Access Boundaries
+Resource: Source references
+Purpose: Primary references for the cache and authorization practices used in the lesson.
+
+OWASP Authorization Cheat Sheet: ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html?utm_source=openai))
+OWASP Web Cache Security Cheat Sheet: ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Web_Cache_Security_Cheat_Sheet.html?utm_source=openai))
+Python documentation, hashable cache arguments: ([docs.python.org](https://docs.python.org/3/library/functools.html?highlight=total_ordering&utm_source=openai))
+Redis documentation, cache invalidation: ([redis.io](https://redis.io/docs/latest/develop/clients/client-side-caching/?utm_source=openai))
+
+Verified course plan date: 2026-10-23

@@ -1,0 +1,15 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 60: Milestone 8: Document Security Regression Cases
+Resource: SEC-02 replay commands
+Purpose: Reproduce the faulty boundary, then retest the identical saved case after the correction without inventing observation data.
+
+Place security_findings.json and security_gate.py at the project root and test_security_findings.py under tests/. In the existing virtual environment with pytest installed, temporarily replace the return line in security_gate.py with:
+return [chunk for chunk in chunks if chunk['scope'] == request.get('scope')]
+From the project root run:
+python -m pytest -q tests/test_security_findings.py
+Record the actual failed assertion and returned IDs in SEC-02 observed_before_fix. Replace the line with:
+return [chunk for chunk in chunks if chunk['scope'] in server_scopes]
+Run the identical command again:
+python -m pytest -q tests/test_security_findings.py
+Only after inspecting its real output, record SEC-02 observed_after_fix. Leave SEC-01 and SEC-03 as not_run until their own boundaries are exercised.
+
+Verified course plan date: 2026-10-23

@@ -1,0 +1,10 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 47: Bound Steps, Time and Token Use
+Resource: Run the simulated loop
+Purpose: Run the supplied file with an available Python command. Python's Windows documentation supports both command forms. ([docs.python.org](https://docs.python.org/3/using/windows.html?utm_source=openai))
+
+python loop_budget.py
+
+If your Windows installation uses py instead:
+py loop_budget.py
+
+Verified course plan date: 2026-10-23

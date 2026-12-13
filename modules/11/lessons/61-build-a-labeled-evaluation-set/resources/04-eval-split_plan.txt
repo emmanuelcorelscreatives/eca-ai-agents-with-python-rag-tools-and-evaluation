@@ -1,0 +1,21 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 61: Build a Labeled Evaluation Set
+Resource: eval/split_plan.txt
+Purpose: A review worksheet for extending the held-out set without mistaking its size for a reliability guarantee.
+
+Fixture version: synthetic-helpdesk-v1
+Development examples: D01–D06. Inspect these while improving the assistant.
+Held-out examples: H01–H06. Keep these separate from day-to-day tuning.
+Suggested expanded held-out mix, 40 tasks total:
+normal: 12
+ambiguous: 6
+unknown: 6
+conflicting: 6
+restricted: 4
+tool_related: 6
+This is a planning mix, not a statistically established sample size or production-wide reliability claim.
+For every added row, record: unique ID; trusted test identity; realistic request; category; permitted expected chunk IDs, or an empty list; review label; and a behavior-based pass condition. Check the label against the named fixture version before observing an assistant answer. Avoid duplicate or near-duplicate questions across splits. A separate test set is less useful if repeated inspection drives development decisions. ([developers.google.com](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?utm_source=openai))
+Reference outputs and representative inputs make offline comparisons interpretable. ([docs.langchain.com](https://docs.langchain.com/langsmith/evaluation-types?utm_source=openai))
+Document the test set and the behavior it is intended to check. ([airc.nist.gov](https://airc.nist.gov/airmf-resources/playbook/measure/?trk=article-ssr-frontend-pulse_x-social-details_comments-action_comment-text&utm_source=openai))
+Treat access-controlled retrieval as a behavior worth testing with distinct identities. ([genai.owasp.org](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/?utm_source=openai))
+
+Verified course plan date: 2026-10-23

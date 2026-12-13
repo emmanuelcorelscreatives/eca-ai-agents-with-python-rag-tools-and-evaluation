@@ -1,0 +1,18 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 39: Validate Citation Existence and Support
+Resource: Citation review worksheet
+Purpose: Practice the separate membership and passage-support decisions on the demonstration claims.
+
+For each claim, record: (1) whether every cited ID exists in this request’s authorized evidence bundle; (2) whether the cited passage or passages support every assertion; (3) the exact words that determine your verdict.
+
+Claim 1: IDs resolve; supported by vpn-07.
+Claim 2: ID resolves; unsupported. The cited passage explains how to request access, not automatic granting.
+Claim 3: vpn-99 does not resolve in the bundle; reject the proposed citation without substituting another ID.
+Claim 4: ID resolves; unsupported. The cited passage concerns mailbox requests, not VPN access.
+Claim 5: Both IDs resolve; supported jointly by vpn-07 for the form and vpn-08 for manager approval.
+Claim 6: No citation; do not treat citations on other claims as support.
+
+Python dictionary membership with `in` checks whether an ID is a key; it does not compare the meaning of a claim and passage. ([docs.python.org](https://docs.python.org/3/tutorial/datastructures.html))
+VS Code’s Run Python File in Terminal control runs the open Python file in an integrated terminal. ([code.visualstudio.com](https://code.visualstudio.com/docs/python/run))
+Attribution research distinguishes a claim’s support in identified evidence from the separate question of whether a source is itself correct. This exercise tests support in the supplied passages, not the real-world truth of the synthetic policy. ([aclanthology.org](https://aclanthology.org/2023.acl-long.910.pdf))
+
+Verified course plan date: 2026-10-23

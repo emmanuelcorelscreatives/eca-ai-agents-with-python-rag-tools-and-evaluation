@@ -1,0 +1,10 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 70: Simulate External Failures
+Resource: Run and inspect
+Purpose: Run the local failure tests and interpret the boundaries they exercise.
+
+From the project root, with the course's test dependencies installed:
+python -m pytest -q tests/test_external_failures.py
+
+Inspect these assertions: one model call with a timeout setting; no index call after embedding fails; unchanged ticket payload and version after submission uncertainty; no second adapter call. Mock.side_effect raises a configured exception when called, and mock call assertions check invocation counts and arguments. ([docs.python.org](https://docs.python.org/3/library/unittest.mock-examples.html?utm_source=openai))
+
+Verified course plan date: 2026-10-23

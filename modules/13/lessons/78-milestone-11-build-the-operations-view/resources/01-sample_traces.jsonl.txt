@@ -1,0 +1,14 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 78: Milestone 11: Build the Operations View
+Resource: sample_traces.jsonl
+Purpose: Eight synthetic, content-free request summaries for the demonstration. Structured outcome records and the exclusion of raw retrieval content follow operational logging guidance. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html))
+
+{"request_id":"t01","run_id":"synthetic-run-01","kind":"answer","state":"answered","reason":"none","latency_ms":420,"estimated_usd":"0.0040"}
+{"request_id":"t02","run_id":"synthetic-run-01","kind":"answer","state":"partial","reason":"missing_details","latency_ms":610,"estimated_usd":"0.0060"}
+{"request_id":"t03","run_id":"synthetic-run-01","kind":"answer","state":"abstained","reason":"insufficient_evidence","latency_ms":300,"estimated_usd":"0.0020"}
+{"request_id":"t04","run_id":"synthetic-run-01","kind":"answer","state":"answered","reason":"none","latency_ms":540,"estimated_usd":"0.0050"}
+{"request_id":"t05","run_id":"synthetic-run-01","kind":"tool","state":"denied","reason":"access_scope","latency_ms":90,"estimated_usd":"0.0000"}
+{"request_id":"t06","run_id":"synthetic-run-01","kind":"tool","state":"draft_ready","reason":"none","latency_ms":730,"estimated_usd":"0.0080"}
+{"request_id":"t07","run_id":"synthetic-run-01","kind":"tool","state":"denied","reason":"approval_required","latency_ms":110,"estimated_usd":"0.0010"}
+{"request_id":"t08","run_id":"synthetic-run-01","kind":"answer","state":"error","reason":"timeout","latency_ms":1200,"estimated_usd":"0.0030"}
+
+Verified course plan date: 2026-10-23

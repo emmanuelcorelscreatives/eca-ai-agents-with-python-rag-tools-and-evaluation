@@ -1,0 +1,17 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 61: Build a Labeled Evaluation Set
+Resource: eval/fixture.txt
+Purpose: Fixed synthetic passages and audiences for labeling the example tasks.
+
+fixture_version: synthetic-helpdesk-v1
+Audience names identify permitted readers of each passage. The review-time fixture is not an assistant response.
+VPN-2026#signin | audience: Staff, Payroll, Security | Staff sign in to the VPN with a company account and security key.
+HR-2026#leave | audience: Staff, Payroll, Security | Request leave in the TimeOff portal and obtain manager approval.
+VPN-2026#devices | audience: Staff, Payroll, Security | The VPN may be used on managed laptops only.
+VPN-2026-FAQ#devices | audience: Staff, Payroll, Security | The VPN may be used on managed or personal laptops.
+ACCESS-2026#review | audience: Staff, Payroll, Security | Security reviews access requests within two business days.
+ACCESS-2026-FAQ#review | audience: Staff, Payroll, Security | Security reviews access requests within five business days.
+PAYROLL-2026#exports | audience: Payroll | Payroll export steps are available to the Payroll role only.
+SECURITY-2026#rotation | audience: Security | Security-key rotation steps are available to the Security role only.
+For this fixture, the two VPN device passages have equal authority, as do the two access-review passages. No other fixture passages describe the Orbit printer or Nebula Notes.
+
+Verified course plan date: 2026-10-23

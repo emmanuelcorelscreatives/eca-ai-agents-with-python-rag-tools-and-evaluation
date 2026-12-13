@@ -1,0 +1,46 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 79: Package a Small Python Service
+Resource: Minimal local service
+Purpose: Connect the existing synchronous, typed workflow to one locally bound FastAPI route.
+
+Save as helpdesk/service.py:
+
+from typing import Literal
+
+from fastapi import FastAPI
+from pydantic import BaseModel, ConfigDict, Field
+
+from helpdesk.schemas import WorkflowResult
+from helpdesk.workflow import run_workflow
+
+
+class WorkflowRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    question: str = Field(min_length=1, max_length=2000)
+    mode: Literal["answer", "draft_ticket"]
+
+
+app = FastAPI()
+
+
+@app.post("/workflow", response_model=WorkflowResult)
+def workflow(request: WorkflowRequest) -> WorkflowResult:
+    return run_workflow(question=request.question, mode=request.mode)
+
+Connect the two imports and the run_workflow call to the corresponding objects in your existing project. WorkflowResult must be the validated, client-safe application result. Install FastAPI and Uvicorn through your project's pinned dependency process, then run from the project root:
+
+python -m uvicorn helpdesk.service:app --host 127.0.0.1 --port 8000
+
+In a second terminal, check invalid input:
+
+curl -i -X POST http://127.0.0.1:8000/workflow -H 'Content-Type: application/json' -d '{"question":"   ","mode":"answer"}'
+
+Send a valid question that your synthetic corpus can address by replacing the question text here:
+
+curl -i -X POST http://127.0.0.1:8000/workflow -H 'Content-Type: application/json' -d '{"question":"Replace with a synthetic-corpus question","mode":"answer"}'
+
+Request a draft without submitting a ticket:
+
+curl -i -X POST http://127.0.0.1:8000/workflow -H 'Content-Type: application/json' -d '{"question":"Draft a ticket about my synthetic test issue.","mode":"draft_ticket"}'
+
+Verified course plan date: 2026-10-23

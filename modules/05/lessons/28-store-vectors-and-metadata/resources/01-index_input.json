@@ -1,0 +1,43 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 28: Store Vectors and Metadata
+Resource: index_input.json
+Purpose: Synthetic document and chunk records with illustrative vectors for the local-index demonstration.
+
+{
+  "embedding_model": "demo-handwritten-3d",
+  "dimensions": 3,
+  "documents": [
+    {
+      "doc_id": "vpn-policy",
+      "version": "3",
+      "source_path": "corpus/vpn_policy_v3.md",
+      "classification": "internal",
+      "access_scope": "staff"
+    },
+    {
+      "doc_id": "leave-policy",
+      "version": "2",
+      "source_path": "corpus/leave_policy_v2.md",
+      "classification": "restricted",
+      "access_scope": "hr"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "vpn-v3-reset-01",
+      "doc_id": "vpn-policy",
+      "anchor": "reset",
+      "text": "For a VPN reset, use the internal help-desk request form.",
+      "embedding": [1.0, 0.0, 0.0]
+    },
+    {
+      "chunk_id": "leave-v2-requests-01",
+      "doc_id": "leave-policy",
+      "anchor": "requests",
+      "text": "Leave requests are reviewed by the HR team.",
+      "embedding": [0.0, 1.0, 0.0]
+    }
+  ]
+}
+
+
+Verified course plan date: 2026-10-23

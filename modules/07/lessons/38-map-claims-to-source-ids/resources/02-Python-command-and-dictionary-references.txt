@@ -1,0 +1,7 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 38: Map Claims to Source IDs
+Resource: Python command and dictionary references
+Purpose: Official documentation for the Python operations and Windows command used in the example.
+
+Python documents that dict.get(key) returns the matching value or, when the key is absent, a default of None. ([docs.python.org](https://docs.python.org/3/library/stdtypes.html?highlight=mappingproxy&utm_source=openai)) Python’s Windows documentation describes running a script with the python command. ([docs.python.org](https://docs.python.org/3/using/windows.html?utm_source=openai))
+
+Verified course plan date: 2026-10-23

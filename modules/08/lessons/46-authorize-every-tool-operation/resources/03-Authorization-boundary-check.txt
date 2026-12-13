@@ -1,0 +1,7 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 46: Authorize Every Tool Operation
+Resource: Authorization boundary check
+Purpose: Apply the lesson’s per-call authorization pattern to another narrowly scoped tool.
+
+For each tool operation: (1) Identify the verified server-side principal; deny if absent. (2) Identify each resource read or changed. (3) Obtain grants from trusted server-side policy data, not model arguments. (4) Check the specific operation and resource immediately before use. (5) Return only authorized data; derive ownership server-side. (6) Test permitted, denied, identity-spoofing, missing-principal, and revoked-grant cases. Security rationale: OWASP Authorization Cheat Sheet ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html?utm_source=openai)); OWASP API Security Top 10 object-level authorization ([api-security.owasp.org](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/?utm_source=openai)).
+
+Verified course plan date: 2026-10-23

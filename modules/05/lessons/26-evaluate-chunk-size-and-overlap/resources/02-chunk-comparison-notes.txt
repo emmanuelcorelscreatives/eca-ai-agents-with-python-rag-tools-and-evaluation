@@ -1,0 +1,19 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 26: Evaluate Chunk Size and Overlap
+Resource: chunk-comparison-notes
+Purpose: Capture the passage-level observations and storage trade-off before selecting a chunk setting.
+
+Keep the document, questions, evidence phrases, and splitting method fixed.
+
+For each setting, record:
+- Chunk size, measured in words: ______
+- Overlap, measured in words: ______
+- Number of chunks: ______
+- Total stored words across chunks: ______
+- Questions whose complete evidence phrase appears in one chunk: ______
+- Questions whose evidence phrase is split across chunks: ______
+- Unrelated instructions included in a candidate chunk: ______
+- Source location of any passage inspected in the original document: ______
+
+Compare the four records. Note which setting preserves the needed passages and what duplication or extra surrounding text it introduces. Treat phrase preservation as a segmentation observation, not as a retrieval or answer-quality score.
+
+Verified course plan date: 2026-10-23

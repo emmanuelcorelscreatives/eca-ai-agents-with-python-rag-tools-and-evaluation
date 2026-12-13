@@ -1,0 +1,7 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 65: Use Model-Based Judges Carefully
+Resource: Run the judging sample
+Purpose: Execute the sample from its directory after the course environment and API credential have been configured.
+
+python judge_audit.py
+
+Verified course plan date: 2026-10-23

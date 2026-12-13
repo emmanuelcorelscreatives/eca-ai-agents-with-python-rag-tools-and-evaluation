@@ -1,0 +1,133 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 68: Integration-Test the Retrieval Path
+Resource: Versioned retrieval-path integration test
+Purpose: Adapt the three imports and their call signatures to the project's existing extraction, indexing, and retrieval entry points; keep those production functions under test. The example writes both fixture versions during the test and substitutes only a deterministic embedding provider.
+
+Save as tests/integration/test_retrieval_path.py. Adapt the three helpdesk.pipeline imports, the embedder method signature, and hit field names to your existing application interfaces; do not replace the application's pipeline functions with implementations in this test.
+
+import hashlib
+import json
+import re
+from pathlib import Path
+
+from helpdesk.pipeline import extract_document, build_index, search_index
+
+
+class FakeEmbedder:
+    """Deterministic provider substitute; not a semantic-quality benchmark."""
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        vectors = []
+        for text in texts:
+            vector = [0.0] * 128
+            for token in re.findall(r"[a-z0-9]+", text.lower()):
+                slot = int.from_bytes(
+                    hashlib.sha256(token.encode("utf-8")).digest()[:4],
+                    "big",
+                ) % len(vector)
+                vector[slot] += 1.0
+            vectors.append(vector)
+        return vectors
+
+
+def write_corpus(root: Path, version: int) -> None:
+    root.mkdir(parents=True, exist_ok=True)
+    gate = "North Gate" if version == 1 else "South Gate"
+    (root / "vpn.md").write_text(
+        f"# VPN requests\nVPN requests go through {gate}.\n",
+        encoding="utf-8",
+    )
+    (root / "security.md").write_text(
+        "# VPN recovery\nThe VPN recovery key is kept in Vault Delta.\n",
+        encoding="utf-8",
+    )
+    manifest = [
+        {
+            "source_id": "vpn-policy",
+            "version": str(version),
+            "path": "vpn.md",
+            "owner": "Help Desk",
+            "effective_date": "2026-01-01" if version == 1 else "2026-02-01",
+            "classification": "internal",
+            "audiences": ["staff", "security"],
+        },
+        {
+            "source_id": "security-note",
+            "version": "1",
+            "path": "security.md",
+            "owner": "Security",
+            "effective_date": "2026-01-01",
+            "classification": "restricted",
+            "audiences": ["security"],
+        },
+    ]
+    (root / "manifest.json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
+
+
+def test_extraction_index_and_authorized_retrieval(tmp_path: Path) -> None:
+    corpus_dir = tmp_path / "corpus"
+    index_dir = tmp_path / "index"
+    embedder = FakeEmbedder()
+    write_corpus(corpus_dir, version=1)
+
+    # Exercise the real extractor on files, before exercising the index.
+    assert "North Gate" in extract_document(corpus_dir / "vpn.md").text
+    assert "Vault Delta" in extract_document(corpus_dir / "security.md").text
+
+    # These are the project's actual index and retrieval entry points.
+    build_index(corpus_dir=corpus_dir, index_dir=index_dir, embedder=embedder)
+    staff_hits = search_index(
+        index_dir=index_dir,
+        query="Where do VPN requests go?",
+        authorized_scopes={"staff"},
+        top_k=5,
+        embedder=embedder,
+    )
+    assert any(
+        h.source_id == "vpn-policy"
+        and h.version == "1"
+        and "North Gate" in h.text
+        for h in staff_hits
+    )
+    assert all(h.source_id != "security-note" for h in staff_hits)
+    assert all("Vault Delta" not in h.text for h in staff_hits)
+
+    security_hits = search_index(
+        index_dir=index_dir,
+        query="Where is the VPN recovery key kept?",
+        authorized_scopes={"security"},
+        top_k=5,
+        embedder=embedder,
+    )
+    assert any(
+        h.source_id == "security-note"
+        and h.version == "1"
+        and "Vault Delta" in h.text
+        for h in security_hits
+    )
+
+    # Update the source and rebuild into the SAME index location.
+    write_corpus(corpus_dir, version=2)
+    assert "South Gate" in extract_document(corpus_dir / "vpn.md").text
+    build_index(corpus_dir=corpus_dir, index_dir=index_dir, embedder=embedder)
+    updated_hits = search_index(
+        index_dir=index_dir,
+        query="Where do VPN requests go?",
+        authorized_scopes={"staff"},
+        top_k=5,
+        embedder=embedder,
+    )
+    assert any(
+        h.source_id == "vpn-policy"
+        and h.version == "2"
+        and "South Gate" in h.text
+        for h in updated_hits
+    )
+    assert all(h.version != "1" for h in updated_hits if h.source_id == "vpn-policy")
+    assert all("North Gate" not in h.text for h in updated_hits)
+    assert all(h.source_id != "security-note" for h in updated_hits)
+
+Run from the project root: python -m pytest tests/integration/test_retrieval_path.py -v
+
+Verified course plan date: 2026-10-23

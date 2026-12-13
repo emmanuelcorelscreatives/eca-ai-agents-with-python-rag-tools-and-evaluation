@@ -1,0 +1,11 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 59: Use Layered Controls
+Resource: Layered-controls field guide
+Purpose: Connect each observed decision to an enforceable boundary and its remaining limitation.
+
+□ Retrieval authorization: Derive identity and scope from trusted application state; filter documents before they enter model context and recheck access when the search tool executes. Remaining limitation: an accessible document can still contain hostile instructions. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html))
+□ Narrow tools: Allowlist tool names and arguments, and authorize each operation in execution code. Remaining limitation: a permitted search can still return misleading or malicious text. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html))
+□ Output checks: Validate the proposed answer and its cited support before display or downstream use. Remaining limitation: a valid format or existing source ID does not establish that a claim is supported; a final refusal cannot undo an action already executed. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html))
+□ Approval: At the component capable of the side effect, verify trusted approval for the specific action and payload before execution. Remaining limitation: approval does not repair an earlier disclosure or replace retrieval authorization. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html?trk=article-ssr-frontend-pulse_x-social-details_comments-action_comment-text))
+□ Prompt wording: Keep instructions and retrieved data distinct, but enforce permissions and approval in application code rather than asking the model to enforce them. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html?trk=public_post_comment-text))
+
+Verified course plan date: 2026-10-23

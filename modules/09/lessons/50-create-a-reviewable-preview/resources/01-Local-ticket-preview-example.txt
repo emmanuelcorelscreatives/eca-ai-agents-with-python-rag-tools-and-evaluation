@@ -1,0 +1,80 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 50: Create a Reviewable Preview
+Resource: Local ticket preview example
+Purpose: A complete, runnable example of rendering a proposed ticket, application-selected destination, evidence, and missing information for review.
+
+Save as preview.py in your project directory. The ticket and source reference below are illustrative sample data.
+
+```python
+from html import escape
+from pathlib import Path
+
+ticket = {
+    "category": "Access issue",
+    "subject": "VPN sign-in fails after password reset",
+    "description": "I reset my password. VPN sign-in still fails.",
+    "priority": "Normal",
+}
+
+# The application selects this destination; it is not a ticket field.
+destination = "IT Service Desk / Draft queue"
+
+evidence = [
+    {
+        "source_id": "kb-signin-07",
+        "location": "Password reset guide, VPN section",
+        "excerpt": "Use your updated password to sign in to the VPN.",
+    }
+]
+missing_information = ["Exact error message"]
+
+
+def text(value):
+    return escape(value, quote=True)
+
+
+def row(label, value):
+    return f"<dt>{text(label)}</dt><dd>{text(value)}</dd>"
+
+
+fields = "".join(
+    row(label, ticket[key])
+    for label, key in [
+        ("Category", "category"),
+        ("Subject", "subject"),
+        ("Description", "description"),
+        ("Priority", "priority"),
+    ]
+)
+refs = "".join(
+    f"<li><strong>{text(item['source_id'])}</strong> — "
+    f"{text(item['location'])}<br>{text(item['excerpt'])}</li>"
+    for item in evidence
+)
+gaps = "".join(
+    f"<li>{text(item)}</li>" for item in missing_information
+)
+
+page = f"""<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ticket draft preview</title>
+<style>
+body {{ font: 18px system-ui; max-width: 760px; margin: 3rem auto; line-height: 1.5; }}
+dt {{ font-weight: bold; margin-top: 1rem; }}
+dd {{ margin-left: 0; white-space: pre-wrap; }}
+</style>
+<h1>Ticket draft preview</h1>
+<p>Preview only — no ticket has been submitted.</p>
+<h2>Destination</h2><p>{text(destination)}</p>
+<h2>Ticket fields</h2><dl>{fields}</dl>
+<h2>Included evidence</h2><ul>{refs}</ul>
+<h2>Missing information</h2><ul>{gaps}</ul>
+</html>"""
+
+Path("preview.html").write_text(page, encoding="utf-8")
+print("Wrote preview.html")
+```
+
+Run `python preview.py`, then open `preview.html` in a browser. Compare the displayed destination, each ticket field, each evidence entry, and each missing-information item with the proposed data above. Python documents `html.escape` for displaying text in HTML and `Path.write_text` for writing a text file. ([docs.python.org](https://docs.python.org/3/library/html.html?utm_source=openai))
+
+Verified course plan date: 2026-10-23

@@ -1,0 +1,49 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 4: Prepare the Python Environment
+Resource: Linux and macOS workspace commands
+Purpose: Recreate the demonstrated project from a shell with Python 3.12 installed.
+
+python3.12 --version
+mkdir helpdesk-agent
+cd helpdesk-agent
+python3.12 -m venv .venv
+source .venv/bin/activate
+python --version
+python -m pip --version
+
+cat > requirements.txt <<'EOF'
+pydantic==2.11.9
+pytest==8.4.2
+EOF
+python -m pip install -r requirements.txt
+
+cat > .gitignore <<'EOF'
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+EOF
+
+mkdir -p helpdesk_agent/app helpdesk_agent/ingestion helpdesk_agent/evaluation tests
+touch helpdesk_agent/__init__.py helpdesk_agent/app/__init__.py helpdesk_agent/ingestion/__init__.py helpdesk_agent/evaluation/__init__.py
+
+python -c "import helpdesk_agent.app, helpdesk_agent.ingestion, helpdesk_agent.evaluation; print('Package imports OK')"
+
+cat > tests/test_layout.py <<'EOF'
+import importlib
+
+
+def test_project_packages_import():
+    for name in (
+        "helpdesk_agent.app",
+        "helpdesk_agent.ingestion",
+        "helpdesk_agent.evaluation",
+    ):
+        assert importlib.import_module(name).__name__ == name
+EOF
+python -m pytest -q
+python -m pip freeze > requirements.lock
+
+# In a fresh Python 3.12 virtual environment, from the project root:
+# python -m pip install -r requirements.lock
+
+Verified course plan date: 2026-10-23

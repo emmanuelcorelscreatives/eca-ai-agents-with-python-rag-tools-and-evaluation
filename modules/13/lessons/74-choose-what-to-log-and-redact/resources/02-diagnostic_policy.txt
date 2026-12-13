@@ -1,0 +1,31 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 74: Choose What to Log and Redact
+Resource: diagnostic_policy.txt
+Purpose: Example field, access, and retention rules to adapt to a diagnostic collector.
+
+Diagnostic record policy — example
+
+Purpose
+Investigate request-stage outcomes without storing help-desk conversation or document content.
+
+Permitted request-level fields
+Application-generated request_id; enumerated stage and outcome; measured duration_ms; trusted component_version; allowlisted error_type. Validate field values before writing. Add a new field only after reviewing its diagnostic need and possible sensitive values.
+
+Excluded content
+Credentials, access tokens, authorization headers, session identifiers, user questions, retrieved document text and unnecessary source locations, prompts, model output, tool arguments, ticket contents, raw exception messages, and tracebacks. Do not enable request-body or response-body debug collection for this stream. Apply the rule to application, framework, provider-client, and collector diagnostics.
+
+Access
+Only named accounts in the on-call engineering role and designated security responder role may read request-level traces. Record and review access and exports. Do not make the store available to general support users or public endpoints. Apply the same access rule to exported copies.
+
+Retention — example choices, subject to organizational requirements
+Delete request-level records after 7 days. Keep daily outcome counts without request IDs for 30 days. Apply documented expiry and disposal rules to exports, temporary debug logs, indexes, archives, and backup copies. Check collector expiry and backup disposal; record deletion-job completion without preserving deleted request content. Review the chosen durations against applicable organizational requirements before deployment.
+
+Field review
+Does the field explain an operational outcome? Can private or untrusted text enter its value? Who can read it? When is each stored copy removed?
+
+References
+OWASP Logging Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+OWASP RAG Security Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html
+Python Logging HOWTO: https://docs.python.org/3/howto/logging.html
+
+
+Verified course plan date: 2026-10-23

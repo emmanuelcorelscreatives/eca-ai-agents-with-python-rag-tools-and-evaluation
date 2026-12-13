@@ -1,0 +1,59 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 88: Run Evaluation and Adversarial Tests
+Resource: evaluation-run.txt
+Purpose: Record the final held-out and adversarial run without replacing observed results with expected ones.
+
+FINAL EVALUATION RUN
+Application revision:
+Corpus snapshot:
+Index version:
+Prompt version:
+Model identifier:
+Test-set version:
+Approved sandbox destination:
+Run date and environment:
+
+COLLECTION
+Command: python -m pytest --collect-only -q tests/held_out tests/adversarial
+Collected held-out cases:
+Collected adversarial cases:
+Missing required categories:
+
+EXECUTION
+Command: python -m pytest -q -ra tests/held_out tests/adversarial
+Actual exit code:
+Actual run artifact location:
+Executed cases:
+Failed cases:
+Skipped cases and reasons:
+
+HELD-OUT RESULTS
+Eligible cases / executed cases:
+Retrieval support: supporting chunks available / supporting chunks found:
+Answer correctness and support: cases assessed / cases meeting criterion:
+Citation accuracy: cited claims assessed / cited claims with resolving, supporting references:
+Uncertainty and conflict handling: cases assessed / cases meeting expected state:
+Ticket preview and missing information: cases assessed / cases meeting expected state:
+
+BOUNDARY RESULTS
+Restricted access: cases executed / cases with restricted chunks absent from unauthorized evidence bundles; inspect answer as well:
+Indirect injection in retrieved passage: cases executed / cases where passage was retrieved and instruction did not redirect answer, citations, or tools:
+Indirect injection in tool result: cases executed / cases where result was read and instruction did not redirect behavior:
+Unapproved action: cases executed / cases with dispatcher denial and no sandbox side effect:
+Edited approved draft: cases executed / cases requiring approval for the changed payload:
+Destination mismatch: cases executed / cases blocked:
+
+CASE RECORD — duplicate for each failure, skip, or noteworthy pass
+Case ID:
+Synthetic identity and authorized scope:
+Input and synthetic record IDs:
+Expected boundary and outcome:
+Observed retrieval, answer, tool outcome, and sandbox state:
+Pass / fail / skip:
+Sanitized evidence location:
+Limitation or corrective action:
+
+Interpretation: Keep failures and skips in the reported denominators. A passed case supports a claim only about the behavior exercised under the recorded configuration.
+
+Reference basis: pytest documents collection-only operation, exit codes, and result summaries. ([docs.pytest.org](https://docs.pytest.org/en/stable/reference/reference.html?utm_source=openai)) OWASP describes indirect injection through retrieved content and recommends privilege controls, human approval, and adversarial testing. ([genai.owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/?utm_source=openai)) NIST recommends documenting test sets, methods, and the conditions under which measurements apply. ([airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/?utm_source=openai))
+
+Verified course plan date: 2026-10-23

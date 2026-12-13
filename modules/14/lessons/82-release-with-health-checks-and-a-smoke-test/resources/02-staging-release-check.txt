@@ -1,0 +1,39 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 82: Release with Health Checks and a Smoke Test
+Resource: staging-release-check.txt
+Purpose: Preparation, example response contract, and a concise release record for the smoke test.
+
+BEFORE RUNNING
+[ ] Restrict access to the staging service and permitted test identities.
+[ ] Seed synthetic document SYN-ACCESS-001 with the fact: Test accounts request access through the synthetic portal. Record its corpus version.
+[ ] Route the ticket connector exclusively to staging-sink. Approval must not trigger submission to a real ticket system.
+[ ] Use separate requester and authorized reviewer test accounts. Supply their tokens through secret handling; do not put tokens in the test file or release record.
+[ ] Disable answer caching and model stubs for this run; arrange access to sanitized request traces.
+[ ] Match smoke_staging.py route names and fields to the staged service before execution. Responses below are the example contract, not claims about an existing deployment.
+
+EXAMPLE RESPONSE CONTRACT
+GET /health/live: HTTP 200, {"status":"alive"}.
+GET /health/ready: HTTP 200, {"status":"ready","environment":"staging","corpus_version":"<nonempty version>"}.
+POST /api/answers: HTTP 200 with state "answered", a nonempty claims list containing text and source_ids including SYN-ACCESS-001, one reported model call, and a request_id. Verify the actual provider call in the sanitized trace and read the claim against the synthetic document.
+POST /api/drafts: HTTP 200 with draft_id. GET /api/drafts/{draft_id}/preview: HTTP 200 with draft_id, positive integer version, status "pending_review", exact subject, description and source_ids, destination "staging-sink", and a lowercase SHA-256 payload hash in payload_sha256.
+POST /api/drafts/{draft_id}/approve: HTTP 200 with the same draft_id and version, status "approved", and destination "staging-sink". The request sends the preview's version, payload_sha256 and destination under the reviewer's identity. This route must approve only; the smoke client never calls a submission route.
+
+RUN
+Deploy with the restricted staging configuration. Check deployment status before running the client.
+Set STAGING_BASE_URL to an authorized HTTPS staging address, or http://127.0.0.1:8000 for a locally bound staging service or approved tunnel. Inject STAGING_REQUESTER_TOKEN and STAGING_REVIEWER_TOKEN without displaying their values.
+Run: python smoke_staging.py
+If any stage fails, stop. An earlier draft may persist; inspect the test draft and sanitized trace before starting a fresh run. Never blindly replay approval.
+
+RELEASE RECORD
+Candidate identifier: __________
+Synthetic corpus version: __________
+Requester role / reviewer role: __________ / __________
+Deployment status: __________
+Liveness / readiness: __________ / __________
+Answer, checked claim and source: __________
+Request ID and confirmed provider-call trace: __________
+Draft preview, destination and reviewer approval: __________
+Failure stage and disposition, if any: __________
+Do not record tokens, response bodies containing document text, or other secrets.
+
+
+Verified course plan date: 2026-10-23

@@ -1,0 +1,7 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 45: Enforce an Allowlisted Dispatcher
+Resource: Implementation references
+Purpose: Primary references for the Python mechanisms and allowlist approach used in the exercise.
+
+Python documents command-line test execution with unittest. ([docs.python.org](https://docs.python.org/3/library/unittest.html?highlight=discover&utm_source=openai)) Python documents recording and checking function calls with Mock, including assert_called_once_with and assert_not_called. ([docs.python.org](https://docs.python.org/3.12/library/unittest.mock.html?utm_source=openai)) Python documents TypedDict as a way to describe dictionary shapes for type checkers. ([docs.python.org](https://docs.python.org/3/library/typing.html?utm_source=openai)) OWASP describes positive, allowlist-based input validation and trusted application-side checks of proposed tool calls. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html?utm_source=openai)) Python’s subprocess documentation explains the additional security responsibility when an application invokes a shell; this dispatcher offers no subprocess operation. ([docs.python.org](https://docs.python.org/3/library/subprocess.html?utm_source=openai))
+
+Verified course plan date: 2026-10-23

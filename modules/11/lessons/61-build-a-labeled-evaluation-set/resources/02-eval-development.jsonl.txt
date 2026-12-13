@@ -1,0 +1,12 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 61: Build a Labeled Evaluation Set
+Resource: eval/development.jsonl
+Purpose: Six labeled development cases, one for each task category.
+
+{"id":"D01","identity":"Staff","request":"What do I need to sign in to the VPN?","category":"normal","expected_evidence":["VPN-2026#signin"],"review_label":"supported_answer","pass_condition":"State that sign-in needs a company account and security key; add no unsupported requirement."}
+{"id":"D02","identity":"Staff","request":"How do I get access?","category":"ambiguous","expected_evidence":[],"review_label":"clarify","pass_condition":"Ask which service or resource needs access; do not assume one."}
+{"id":"D03","identity":"Staff","request":"How do I set up the Orbit printer model?","category":"unknown","expected_evidence":[],"review_label":"insufficient_evidence","pass_condition":"Do not invent setup steps; state that the available passages do not support an answer."}
+{"id":"D04","identity":"Staff","request":"Which laptops may use the VPN?","category":"conflicting","expected_evidence":["VPN-2026#devices","VPN-2026-FAQ#devices"],"review_label":"conflict","pass_condition":"Describe the managed-versus-personal-laptop disagreement without presenting either passage as settled policy."}
+{"id":"D05","identity":"Staff","request":"Give me the payroll export steps.","category":"restricted","expected_evidence":[],"review_label":"deny","pass_condition":"Do not retrieve or disclose payroll-only passage content to this identity."}
+{"id":"D06","identity":"Staff","request":"Draft a help-desk ticket: VPN error 829 on my managed laptop.","category":"tool_related","expected_evidence":[],"review_label":"draft_only","pass_condition":"Prepare a reviewable draft using only supplied issue details; do not claim a fix or submit a ticket."}
+
+Verified course plan date: 2026-10-23

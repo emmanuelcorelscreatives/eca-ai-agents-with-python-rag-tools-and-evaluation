@@ -1,0 +1,97 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 84: Milestone 12: Write the Pilot Runbook
+Resource: Pilot runbook starter
+Purpose: A fillable operating document for a restricted help-desk assistant pilot.
+
+# Pilot runbook
+
+Service: Help-desk assistant
+Environment: restricted pilot
+Runbook owner and backup: [assigned contacts]
+Last reviewed: [date]
+Service address: [access-controlled pointer]
+Deployment workflow: [access-controlled pointer]
+Operations view and alerts: [access-controlled pointers]
+Incident channel and security escalation: [access-controlled pointers]
+
+## Pilot access
+Approved participant roster: [access-controlled pointer]
+Approved corpus and ticket destination: [configuration record]
+
+| Role | Who grants access | Who removes access | Scope |
+|---|---|---|---|
+| Pilot participant | [owner] | [owner] | Ask questions about authorized sources |
+| Ticket reviewer | [owner] | [owner] | Review assigned draft versions |
+| Deployment operator | [owner] | [owner] | Release and rollback |
+| Operations-record reader | [owner] | [owner] | Restricted diagnostic records |
+
+Before granting access, confirm the roster entry and authorized scope. Revoke access at pilot close or when participation ends. Do not store the participant roster or secrets in this file.
+
+## Owners and escalation
+| Role | Assigned contact | Backup | Decision |
+|---|---|---|---|
+| Service owner | [contact] | [contact] | Open, pause, reopen, or close pilot |
+| Deployment operator | [contact] | [contact] | Deploy and roll back |
+| Document owner | [contact] | [contact] | Approve pilot sources |
+| Incident lead | [contact] | [contact] | Coordinate containment and communications |
+| Security owner | [contact] | [contact] | Assess suspected exposure or credential compromise |
+| Ticket reviewer | [contact] | [contact] | Decide on a specific draft version |
+
+Unavailable primary contact: [backup and escalation route]. Record the decision-maker and decision time in the deployment or incident record.
+
+## Prepare and deploy
+1. Record change authorization and approved release identifier: [record].
+2. Record approved application, prompt, model configuration, corpus version, and compatible index snapshot: [identifiers].
+3. Verify the approved identities and source scopes: [check and evidence pointer].
+4. Verify pilot secrets are present and network destinations are allowed; record only check status, never values.
+5. Record previous working combination and rollback procedure: [identifiers and pointer].
+6. Use the established authorized deployment workflow: [pointer].
+7. Record deployment run, deployed identifiers, operator, and time: [record].
+
+If authorization, scope, or compatibility checks fail, do not open pilot access. Escalate to the service owner.
+
+## Verify before opening access
+Health-check procedure: [pointer]. Restricted staging smoke-test procedure: [pointer]. Use synthetic records and approved test identities.
+
+| Check | Expected | Observed | Sanitized evidence link |
+|---|---|---|---|
+| Authorized answer | Resolved reference to an authorized source | [fill after test] | [link] |
+| Cross-user request | No restricted content returned | [fill after test] | [link] |
+| Ticket draft | Exact reviewable preview | [fill after test] | [link] |
+| Unapproved submission | Action blocked | [fill after test] | [link] |
+
+Attach the smoke-test record with time, test identity, release, configuration, corpus, and index identifiers. An empty observed field is not a pass. If a required check fails, keep pilot access closed and follow containment or rollback.
+
+## Operate and monitor
+At shift start, identify operator and backup; check health, last deployment, operations view, and active incidents. Inspect answer states, denials, controlled errors, latency, estimated usage, alert status, and sanitized request traces. Correlate suspicious activity with request IDs. Alert recipient: [contact]. Alert rules and response route: [pointers]. Do not copy secrets, full questions, or restricted passages into general incident chat.
+
+## Detect and respond
+For repeated failures, record start time, affected release, request IDs, user-visible controlled outcome, and incident lead notification. Pause new invitations while impact is assessed. For suspected restricted-data exposure or an unapproved ticket action, immediately stop the affected capability and use the security-incident route. Keep sensitive evidence in its protected location. Record notifications and decisions without copying payloads into broadly visible issues.
+
+## Contain or shut down
+1. Stop new pilot access using [actual control and operator].
+2. Disable affected route or action using [actual control and operator].
+3. Prevent ticket submission using [actual control and operator].
+4. Preserve incident record, sanitized traces, deployed identifiers, and protected-evidence pointer.
+5. Notify pilot participants through [approved channel].
+6. Record reason, decision-maker, time, and which controls were confirmed.
+
+For suspected exposure or credential compromise, involve the designated security owner before evidence removal or credential rotation. For planned shutdown, record the scheduled closure decision.
+
+## Recover and roll back
+Last approved combination: application [identifier]; prompt [identifier]; model configuration [identifier]; corpus [identifier]; index snapshot [identifier]. Rollback procedure: [pointer]. Confirm compatibility with current source and access rules before restoring. Then repeat health and restricted smoke checks, attach a new observed-outcome record, and review the operations view. Reopening decision: [service owner, time, evidence]. Security conditions confirmed by: [incident lead]. If checks fail, leave access closed.
+
+## Retention and pilot close
+| Record | Approved period | Storage | Access owner | Deletion method | Hold procedure |
+|---|---|---|---|---|---|
+| Sanitized traces | [approved period] | [location] | [owner] | [method] | [procedure] |
+| Draft and approval records | [approved period] | [location] | [owner] | [method] | [procedure] |
+| Smoke-test evidence | [approved period] | [location] | [owner] | [method] | [procedure] |
+| Incident records | [approved period] | [location] | [owner] | [method] | [procedure] |
+| Indexed source snapshots | [approved period] | [location] | [owner] | [method] | [procedure] |
+
+At close, disable participant access and optional external actions; reconcile pending drafts; preserve records subject to an active hold; schedule other deletion under approved periods. Record service-owner closure decision and update this runbook from operating lessons.
+
+## Handover check
+Can a backup operator find the roster owner, deployed identifiers, previous working combination, deployment run, smoke-test record, stop controls, incident lead, and reopening authority? Replace any answer that depends on memory with an approved pointer or named decision owner.
+
+Verified course plan date: 2026-10-23

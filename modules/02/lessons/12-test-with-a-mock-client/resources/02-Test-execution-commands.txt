@@ -1,0 +1,18 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 12: Test with a Mock Client
+Resource: Test execution commands
+Purpose: Runs collection inspection, the safe default unit suite, and the explicitly selected live smoke test.
+
+Inspect the tests selected by the default configuration:
+
+python -m pytest --collect-only -q
+
+Run only the deterministic unit-test directory selected by pytest.ini:
+
+python -m pytest -q
+
+Explicitly invoke the live smoke test:
+
+python -m pytest tests/live/test_model_adapter_live.py -m live -q
+
+
+Verified course plan date: 2026-10-23

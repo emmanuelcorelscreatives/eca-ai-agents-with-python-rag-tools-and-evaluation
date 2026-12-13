@@ -1,0 +1,13 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 31: Implement Semantic Retrieval
+Resource: Semantic retrieval run sheet
+Purpose: Supply repeatable example commands; replace the index values with the values recorded during indexing.
+
+Run in the project’s activated Python environment, with the dependencies already pinned for the course project. Example index: data/chroma; example collection: helpdesk_chunks; example embedding model: all-MiniLM-L6-v2. Use these example values only when they match the index you are querying. Add --normalize only if the indexed vectors used that setting.
+
+python scripts/inspect_retrieval.py --index-dir data/chroma --collection helpdesk_chunks --model all-MiniLM-L6-v2 --question "How do I reset my work password?" --k 3
+
+python scripts/inspect_retrieval.py --index-dir data/chroma --collection helpdesk_chunks --model all-MiniLM-L6-v2 --question "I cannot sign in because I forgot my password." --k 3
+
+python scripts/inspect_retrieval.py --index-dir data/chroma --collection helpdesk_chunks --model all-MiniLM-L6-v2 --question "What is the office aquarium feeding schedule?" --k 3
+
+Verified course plan date: 2026-10-23

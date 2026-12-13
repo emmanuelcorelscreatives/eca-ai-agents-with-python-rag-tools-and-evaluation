@@ -1,0 +1,16 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 27: Create Document Embeddings
+Resource: Run the embedding example
+Purpose: Run the offline failure demonstration before optionally making a live embedding request.
+
+Use the project's existing Python environment with its pinned `openai` dependency. Install `tiktoken` in that environment if it is not already a project dependency.
+
+python -m pip install tiktoken
+python embed_chunks.py --simulate
+
+With OPENAI_API_KEY already set in the project environment and live API access available:
+
+python embed_chunks.py --live
+
+The live command makes an API request for eligible synthetic chunks. The script prints IDs, counts, dimensions, usage from accepted responses, and failure categories; it does not print vectors or source passages.
+
+Verified course plan date: 2026-10-23

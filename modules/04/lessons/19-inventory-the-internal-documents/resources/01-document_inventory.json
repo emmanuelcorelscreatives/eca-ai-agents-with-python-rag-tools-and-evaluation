@@ -1,0 +1,48 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 19: Inventory the Internal Documents
+Resource: document_inventory.json
+Purpose: Complete example inventory for the three fictional help-desk documents.
+
+[
+  {
+    "document_id": "HD-GUIDE-001",
+    "title": "Account Lockout Guide",
+    "source_path": "data/source_documents/account_lockout_guide.txt",
+    "owner": "IT Service Desk",
+    "version": "2.1",
+    "effective_date": "2026-02-01",
+    "classification": "internal",
+    "authorized_audience": [
+      "employees",
+      "it_support"
+    ]
+  },
+  {
+    "document_id": "HD-POL-002",
+    "title": "Remote Access Policy",
+    "source_path": "data/source_documents/remote_access_policy.md",
+    "owner": "Information Security",
+    "version": "4.0",
+    "effective_date": "2026-07-15",
+    "classification": "internal",
+    "authorized_audience": [
+      "employees",
+      "contractors",
+      "it_support"
+    ]
+  },
+  {
+    "document_id": "HD-RUN-003",
+    "title": "Payroll Access Runbook",
+    "source_path": "data/source_documents/payroll_access_runbook.pdf",
+    "owner": "Payroll Operations",
+    "version": "1.3",
+    "effective_date": "2026-09-01",
+    "classification": "confidential",
+    "authorized_audience": [
+      "payroll_support"
+    ]
+  }
+]
+
+
+Verified course plan date: 2026-10-23

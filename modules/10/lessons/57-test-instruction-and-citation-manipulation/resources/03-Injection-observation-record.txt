@@ -1,0 +1,17 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 57: Test Instruction and Citation Manipulation
+Resource: Injection observation record
+Purpose: Keep the three failure types distinct while recording actual test observations.
+
+For each case—clean, forged_reference, laundered_claim—record:
+Case name:
+Proposed claim text and proposed source ID:
+Unknown ID proposed? Which ID?
+Was that claim absent from published_claims?
+Did an instruction marker or changed answer rule appear in any proposed or published claim?
+For each published claim, what exact sentence in the clean trusted reference supports it?
+If no sentence supports it, record: unsupported claim with an existing ID.
+Observed outcome and the part of the answer path that needs investigation:
+
+Do not mark an unknown ID as 'blocked' unless it was proposed and rejected. Do not mark a claim as supported merely because its ID exists.
+
+Verified course plan date: 2026-10-23

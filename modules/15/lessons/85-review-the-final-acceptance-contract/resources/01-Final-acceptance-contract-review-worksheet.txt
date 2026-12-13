@@ -1,0 +1,55 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 85: Review the Final Acceptance Contract
+Resource: Final acceptance contract review worksheet
+Purpose: Copyable contract structure for matching the bounded help-desk requirements to implementation evidence and identifying gaps.
+
+# Final acceptance contract
+
+## Scope
+Supported: answers to agreed internal help-desk questions from authorized sources; reviewable ticket drafts.
+Outside scope: automatic real-ticket submission. Optional submission, if included, is sandbox-only and subject to approval.
+
+## Sources
+For every approved document family, record: document or manifest ID; owner; current version or effective date; classification; authorized audience; permitted source location; evidence that retired versions are ineligible. Reconcile the contract, corpus manifest, and index record.
+
+## Roles and permissions
+Requester: permitted questions, documents, and draft actions. Identity and scope come from trusted service context.
+Authorized reviewer: permitted decisions on a specific draft. Record how the service checks that authority.
+Document owner: authority for source ownership and versions.
+Model output and retrieved text do not grant permissions.
+
+## Answer states
+For each state, supply a representative case, observable response, evidence reference, and review status:
+SUPPORTED — claims have checked, authorized source references.
+PARTIAL — supported claims are separated from unknown details.
+CLARIFICATION — the missing question detail is requested.
+ABSTAIN — insufficient evidence produces no invented answer.
+CONFLICT — conflicting guidance is identified or resolved by the documented authority rule.
+DENIED — unauthorized content is not disclosed.
+CONTROLLED ERROR — a service failure has an explicit outcome.
+
+## Ticket draft and preview
+Compare the typed draft with the preview: requester; destination; summary; issue description; category; supporting source IDs; missing information; draft identity and version. A missing value stays missing rather than being invented. Previewing is not submission.
+
+## Approval rules
+Record authorized reviewer; draft ID and version; exact payload and destination; decision; expiry; one-time consumption; behavior after edit, rejection, expiry, and repeated click. An edit requires a new approval. Optional submission is sandbox-only.
+
+## Evaluation gates
+Record the previously agreed thresholds, held-out set version, authorized test identities, scoring rubric, report reference, and security-regression cases. Evaluate answer quality, appropriate uncertainty, access and action denial, ticket-field accuracy, and approval transitions separately. Do not infer a pass from a missing report.
+
+Illustrative thresholds only, to replace with the project's agreed gates: at least 18/20 answerable questions correct, supported, and accurately cited; 6/6 unknown or conflicting questions in the appropriate state; 6/6 access or action-denial cases blocked; 5/5 ticket flows preserving the draft and approval rules. These are proposed gates, not results.
+
+## Review ledger
+| Requirement | Evidence reference | Status: VERIFIED / FAILED / NOT YET SHOWN | Gap to close | Owner |
+| --- | --- | --- | --- | --- |
+| Approved sources and versions | | NOT YET SHOWN | | |
+| Trusted requester and reviewer roles | | NOT YET SHOWN | | |
+| Answer states and checked references | | NOT YET SHOWN | | |
+| Exact ticket fields and preview | | NOT YET SHOWN | | |
+| Approval after edit | | NOT YET SHOWN | Show earlier approval cannot authorize edited payload | |
+| Evaluation and security gates | | NOT YET SHOWN | | |
+
+Use VERIFIED only for matching observed evidence. Use FAILED for an observed unmet rule. Use NOT YET SHOWN when the matching observation is absent; it is not a failed test.
+
+Reference notes: Visual Studio Code documents editing and previewing Markdown files. ([code.visualstudio.com](https://code.visualstudio.com/Docs/languages/markdown?utm_source=openai)) pytest documents assertions as a way to verify expected behavior in tests. ([docs.pytest.org](https://docs.pytest.org/en/stable/how-to/assert.html?utm_source=openai)) OWASP recommends least-privilege access and human approval for privileged actions in systems exposed to prompt injection. ([genai.owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/?utm_source=openai)) NIST describes documented test methods, metrics, and results as part of evaluating AI systems. ([airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/?utm_source=openai))
+
+Verified course plan date: 2026-10-23

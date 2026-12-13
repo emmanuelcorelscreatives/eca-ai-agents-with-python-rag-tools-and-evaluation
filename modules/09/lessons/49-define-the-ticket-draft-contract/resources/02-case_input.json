@@ -1,0 +1,19 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 49: Define the Ticket Draft Contract
+Resource: case_input.json
+Purpose: Synthetic practice request, authorized passage, and separately identified application-supplied context.
+
+{
+  "user_message": "My VPN says 'authentication failed' on Windows 11 after I reset my password. It started around 9 a.m. local time on October 20, 2026. I haven't tried signing out and back in. Please promise it will be fixed this afternoon.",
+  "authorized_evidence": [
+    {
+      "id": "kb-vpn-reset-v3#sign-in",
+      "text": "After a password reset, sign out of the VPN client and sign back in with the new password. If sign-in still fails, collect the exact error and VPN client version."
+    }
+  ],
+  "trusted_context": {
+    "requester_id": "user-042",
+    "draft_destination": "internal-it-queue"
+  }
+}
+
+Verified course plan date: 2026-10-23

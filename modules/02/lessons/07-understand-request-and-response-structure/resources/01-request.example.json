@@ -1,0 +1,33 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 7: Understand Request and Response Structure
+Resource: request.example.json
+Purpose: A sample request for locating instructions, a user message, supplied context, and a function declaration; it is not a recorded provider response.
+
+{
+  "model": "gpt-6-astra",
+  "instructions": "Use the supplied reference excerpt for factual claims. If it does not answer the question, say you don't know. Do not submit a ticket.",
+  "input": [
+    {
+      "role": "user",
+      "content": "Question: How do I request a loaner laptop?\nReference excerpt [DOC-17] (synthetic): To request a loaner laptop, open the equipment request form."
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "name": "search_docs",
+      "description": "Search available help-desk reference documents.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
+
+Verified course plan date: 2026-10-23

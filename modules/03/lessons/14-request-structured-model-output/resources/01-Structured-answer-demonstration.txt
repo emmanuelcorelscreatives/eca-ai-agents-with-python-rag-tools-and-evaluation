@@ -1,0 +1,114 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 14: Request Structured Model Output
+Resource: Structured answer demonstration
+Purpose: Provides the complete runnable Python example used to map the help-desk answer schema to OpenAI Responses API Structured Outputs.
+
+File: examples/structured_answer.py
+
+import os
+
+from openai import OpenAI
+
+
+ANSWER_OUTPUT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "state": {
+            "type": "string",
+            "enum": [
+                "answered",
+                "partial",
+                "needs_clarification",
+                "abstained",
+            ],
+            "description": "The application answer state.",
+        },
+        "answer": {
+            "type": "string",
+            "description": "The help-desk answer supported by the supplied evidence.",
+        },
+        "claims": {
+            "type": "array",
+            "description": "Individual answer claims and their proposed source IDs.",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "description": "One claim made in the answer.",
+                    },
+                    "source_ids": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Source IDs proposed for this claim.",
+                    },
+                },
+                "required": ["text", "source_ids"],
+                "additionalProperties": False,
+            },
+        },
+        "missing_information": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Information needed before a fuller answer can be given.",
+        },
+    },
+    "required": ["state", "answer", "claims", "missing_information"],
+    "additionalProperties": False,
+}
+
+
+def request_structured_answer(
+    *,
+    client: OpenAI,
+    model: str,
+    question: str,
+    evidence: str,
+):
+    return client.responses.create(
+        model=model,
+        input=[
+            {
+                "role": "system",
+                "content": (
+                    "You are the response layer for a help-desk assistant. "
+                    "Use only the evidence supplied in the user message. "
+                    "Return every required field. Use an empty list when there "
+                    "are no claims or no missing information. Do not invent "
+                    "source IDs."
+                ),
+            },
+            {
+                "role": "user",
+                "content": f"Question: {question}\n\nEvidence:\n{evidence}",
+            },
+        ],
+        text={
+            "format": {
+                "type": "json_schema",
+                "name": "help_desk_answer",
+                "schema": ANSWER_OUTPUT_SCHEMA,
+                "strict": True,
+            }
+        },
+    )
+
+
+if __name__ == "__main__":
+    api_client = OpenAI()
+
+    api_response = request_structured_answer(
+        client=api_client,
+        model=os.environ["OPENAI_MODEL"],
+        question="Can I reset my password after 6 PM?",
+        evidence=(
+            "[SRC-RESET-001] Self-service password resets are available "
+            "at any time through the account portal."
+        ),
+    )
+
+    print(api_response.output_text)
+
+Command:
+python examples/structured_answer.py
+
+Verified course plan date: 2026-10-23

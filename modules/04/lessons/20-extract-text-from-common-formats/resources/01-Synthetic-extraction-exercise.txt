@@ -1,0 +1,136 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 20: Extract Text from Common Formats
+Resource: Synthetic extraction exercise
+Purpose: Generate safe sample inputs, extract supported text, and produce an inspection report.
+
+Use the existing pinned project environment with pypdf installed. Save the two files below in the project directory. Run `python make_samples.py` and then `python extract.py`. The second command prints the same JSON report it writes to `output/report.json`.
+
+make_samples.py:
+```python
+from pathlib import Path
+from pypdf import PdfWriter
+
+root = Path('sample_docs')
+root.mkdir(exist_ok=True)
+(root / 'guide.txt').write_text(
+    'Reset requests go through the help desk.\n', encoding='utf-8'
+)
+(root / 'handbook.md').write_text(
+    '# Account help\nAsk the help desk to review a locked account.\n',
+    encoding='utf-8',
+)
+(root / 'bad-encoding.txt').write_bytes(b'Invalid UTF-8: \xff\n')
+(root / 'unsupported.docx').write_bytes(b'Synthetic unsupported-file placeholder')
+(root / 'broken.pdf').write_bytes(b'This is not a PDF')
+
+
+def text_pdf(path: Path, lines: list[str]) -> None:
+    # Tiny synthetic PDF with actual text-drawing commands; ASCII samples only.
+    commands = '\n'.join(
+        f'BT /F1 12 Tf 72 {720 - i * 24} Td ({line}) Tj ET'
+        for i, line in enumerate(lines)
+    ).encode('ascii') + b'\n'
+    objects = [
+        b'<< /Type /Catalog /Pages 2 0 R >>',
+        b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+        b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] '
+        b'/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+        b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+        b'<< /Length ' + str(len(commands)).encode('ascii')
+        + b' >>\nstream\n' + commands + b'endstream',
+    ]
+    pdf = bytearray(b'%PDF-1.4\n')
+    offsets = [0]
+    for number, obj in enumerate(objects, start=1):
+        offsets.append(len(pdf))
+        pdf.extend(f'{number} 0 obj\n'.encode('ascii'))
+        pdf.extend(obj + b'\nendobj\n')
+    xref_start = len(pdf)
+    pdf.extend(f'xref\n0 {len(offsets)}\n'.encode('ascii'))
+    pdf.extend(b'0000000000 65535 f \n')
+    for offset in offsets[1:]:
+        pdf.extend(f'{offset:010d} 00000 n \n'.encode('ascii'))
+    pdf.extend(
+        f'trailer\n<< /Size {len(offsets)} /Root 1 0 R >>\n'
+        f'startxref\n{xref_start}\n%%EOF\n'.encode('ascii')
+    )
+    path.write_bytes(pdf)
+
+
+text_pdf(root / 'policy.pdf', ['VPN access requires manager approval.'])
+text_pdf(root / 'table.pdf', ['Plan        Limit', 'Basic       10'])
+writer = PdfWriter()
+writer.add_blank_page(width=612, height=792)
+writer.write(root / 'blank.pdf')
+```
+
+extract.py:
+```python
+import json
+from pathlib import Path
+from pypdf import PdfReader
+from pypdf.errors import PyPdfError
+
+SOURCE = Path('sample_docs')
+OUTPUT = Path('output')
+OUTPUT.mkdir(exist_ok=True)
+# Seeded by inspection of this sample, not inferred by a table detector.
+KNOWN_TABLES = {'table.pdf'}
+
+
+def extract(path: Path) -> dict:
+    result = {
+        'file': path.name,
+        'status': 'ok',
+        'reason': '',
+        'characters': 0,
+    }
+    text = ''
+    try:
+        if path.suffix.lower() in {'.txt', '.md'}:
+            text = path.read_text(encoding='utf-8')
+        elif path.suffix.lower() == '.pdf':
+            with path.open('rb') as stream:
+                reader = PdfReader(stream)
+                if reader.is_encrypted:
+                    result['status'] = 'unsupported'
+                    result['reason'] = 'encrypted_pdf'
+                    return result
+                page_text = [page.extract_text() or '' for page in reader.pages]
+            text = '\n'.join(page_text)
+            if not page_text or any(not part.strip() for part in page_text):
+                result['status'] = 'review'
+                result['reason'] = 'no_extractable_text_on_page'
+        else:
+            result['status'] = 'unsupported'
+            result['reason'] = 'unsupported_format'
+            return result
+    except UnicodeError:
+        result['status'] = 'failed'
+        result['reason'] = 'text_decoding_failed'
+        return result
+    except (OSError, PyPdfError, ValueError):
+        result['status'] = 'failed'
+        result['reason'] = 'file_or_pdf_read_failed'
+        return result
+
+    if path.name in KNOWN_TABLES:
+        result['status'] = 'review'
+        result['reason'] = 'known_table_check_layout'
+    if not text.strip() and result['status'] == 'ok':
+        result['status'] = 'review'
+        result['reason'] = 'no_extractable_text'
+    result['characters'] = len(text)
+    if text.strip():
+        (OUTPUT / f'{path.name}.txt').write_text(text, encoding='utf-8')
+    return result
+
+
+report = [extract(path) for path in sorted(SOURCE.iterdir()) if path.is_file()]
+rendered = json.dumps(report, indent=2)
+(OUTPUT / 'report.json').write_text(rendered + '\n', encoding='utf-8')
+print(rendered)
+```
+
+Inspection: Compare each saved text file with its source. In `output/report.json`, treat `review` as usable text requiring inspection, not as complete extraction. The blank sample demonstrates an empty page; a scanned page may produce the same no-text symptom but requires inspection of the actual page.
+
+Verified course plan date: 2026-10-23

@@ -1,0 +1,12 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 19: Inventory the Internal Documents
+Resource: Technical reference notes
+Purpose: Source grounding for the demonstrated metadata and Python operations.
+
+NIST describes documents as data assets, metadata as contextual information about an asset, and data classification as applying persistent labels so assets can be managed appropriately. ([nvlpubs.nist.gov](https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8496.ipd.pdf?utm_source=openai))
+
+Python’s standard library can load JSON into Python objects, and its command-line JSON tool can validate and format a JSON document. Python documentation also recommends opening JSON text files with UTF-8 encoding. ([docs.python.org](https://docs.python.org/3.12/library/json.html?utm_source=openai))
+
+Python date objects produce the canonical ISO date form YYYY-MM-DD, which supports the inventory’s consistent effective-date representation. ([docs.python.org](https://docs.python.org/3.13/library/datetime.html?utm_source=openai))
+
+
+Verified course plan date: 2026-10-23

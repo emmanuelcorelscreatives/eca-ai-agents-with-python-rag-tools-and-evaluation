@@ -1,0 +1,13 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 14: Request Structured Model Output
+Resource: Official provider mapping notes
+Purpose: Grounds the provider-specific syntax and capability distinctions used in the lesson.
+
+The OpenAI Responses API accepts a structured final-response schema through "text.format" with "type" set to "json_schema", a schema name, the schema object, and strict mode. ([developers.openai.com](https://developers.openai.com/api/docs/guides/structured-outputs))
+
+For strict Structured Outputs, the supported schema requires an object at the root, declared fields to be required, and "additionalProperties" set to false on objects. Unsupported schema features cause an API error. ([developers.openai.com](https://developers.openai.com/api/docs/guides/structured-outputs))
+
+JSON mode requests valid JSON but does not require conformance to a particular application schema; Structured Outputs adds schema adherence for supported schemas. ([developers.openai.com](https://developers.openai.com/api/docs/guides/structured-outputs))
+
+Structured output constraints do not establish that generated values are factually correct. The provider documentation notes that mistakes can still occur within the returned values. ([developers.openai.com](https://developers.openai.com/api/docs/guides/structured-outputs?utm_source=openai))
+
+Verified course plan date: 2026-10-23

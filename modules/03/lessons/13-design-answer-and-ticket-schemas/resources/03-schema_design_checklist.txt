@@ -1,0 +1,26 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 13: Design Answer and Ticket Schemas
+Resource: schema_design_checklist
+Purpose: A concise review aid for designing additional answer and draft fields.
+
+Schema design checklist
+
+[ ] The result uses an explicit state rather than a single answered Boolean.
+[ ] Every state has one clear application meaning.
+[ ] Human-readable answer text is separate from the state.
+[ ] Each claim contains one focused assertion.
+[ ] Claim IDs are separate from source IDs.
+[ ] Source IDs refer to passages known to the application.
+[ ] Evidence is attached to individual claims when claim-level support matters.
+[ ] Missing information has a machine-readable field name.
+[ ] Missing information explains why the field matters.
+[ ] A focused user question is included only when it can resolve the gap.
+[ ] The ticket is represented as a nested proposal object.
+[ ] Proposed queue and priority fields are named as proposals.
+[ ] The proposal contains no approval, submission, or external ticket-number fields.
+[ ] Optional absent objects use None rather than empty strings.
+[ ] Collection fields consistently use lists.
+[ ] Answer-level gaps are separate from ticket-specific gaps.
+[ ] Field names do not depend on one model provider's response format.
+
+
+Verified course plan date: 2026-10-23

@@ -1,0 +1,13 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 19: Inventory the Internal Documents
+Resource: Inventory commands
+Purpose: Commands for validating the JSON syntax and checking the completed records.
+
+python -m json.tool data/document_inventory.json
+python src/corpus/check_inventory.py data/document_inventory.json
+
+# If the Windows Python launcher is required:
+py -m json.tool data/document_inventory.json
+py src/corpus/check_inventory.py data/document_inventory.json
+
+
+Verified course plan date: 2026-10-23

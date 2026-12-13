@@ -1,0 +1,18 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 19: Inventory the Internal Documents
+Resource: Document inventory review checklist
+Purpose: A reusable review gate for each planned document source.
+
+[ ] Every intended source file has exactly one inventory record.
+[ ] Every inventory record points to an intended source file.
+[ ] The document ID is present, stable, and unique.
+[ ] The accountable owner is recorded as a team or business function.
+[ ] The official version value is copied exactly.
+[ ] The effective date uses YYYY-MM-DD.
+[ ] The classification uses the project’s approved vocabulary.
+[ ] The authorized audience is a nonempty list of roles or groups.
+[ ] No required value was inferred from a filename, folder, or file timestamp.
+[ ] The JSON syntax check succeeds.
+[ ] The inventory checker reports the expected number of document records.
+
+
+Verified course plan date: 2026-10-23

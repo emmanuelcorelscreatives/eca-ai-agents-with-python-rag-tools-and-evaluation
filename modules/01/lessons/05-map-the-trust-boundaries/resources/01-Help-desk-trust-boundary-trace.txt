@@ -1,0 +1,16 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 5: Map the Trust Boundaries
+Resource: Help-desk trust-boundary trace
+Purpose: Practice identifying the origin of data and the owner of each decision.
+
+Use this illustrative request: “I lost my security key. What should I do? Please draft a ticket if I need help.” At each boundary, fill in the data crossing it and the decision owner.
+
+1. Request → application. Data: question and authenticated session, kept separate. Decision owner: application uses verified identity; a role claimed in question text does not establish permission. Identity and authorization are central concerns for AI agents. ([nccoe.nist.gov](https://www.nccoe.nist.gov/sites/default/files/2026-02/accelerating-the-adoption-of-software-and-ai-agent-identity-and-authorization-concept-paper.pdf?utm_source=openai))
+2. Application → document search. Data: question and server-derived access scope. Decision owner: application determines eligible documents before returning passages. OWASP recommends enforcing access boundaries in retrieval rather than relying only on filtering afterward. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html?utm_source=openai))
+3. Search → application → model. Data: eligible passage, source identifier, and document metadata. Decision owner: application controls what enters the evidence bundle. Retrieved content remains untrusted as instructions, even if its document is authorized to read. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html?utm_source=openai))
+4. Model → application. Data: proposed answer, source reference, or tool request. Decision owner: application checks the proposal; a model tool request is not the execution of the tool. ([developers.openai.com](https://developers.openai.com/api/docs/guides/function-calling?utm_source=openai))
+5. Application → answer or draft tool. Data: checked answer or permitted draft operation. Decision owner: application checks access, source support, and permitted operation before acting or returning a result. Tool-returned text is data, not authority for a later action. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html?utm_source=openai))
+6. Draft preview → possible submission. Data: exact proposed payload and destination. Decision owners: authorized human reviews the action; application verifies approval for that specific action before execution. An edited payload requires its own review. ([cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html?trk=article-ssr-frontend-pulse_x-social-details_comments-action_comment-text&utm_source=openai))
+
+Practice: Replace the lost-key question with another supported help-desk question. Draw both an answer path and, if appropriate, a draft path. For every arrow, write one sentence answering: “What crosses here?” and another answering: “Who can permit the next step?”
+
+Verified course plan date: 2026-10-23

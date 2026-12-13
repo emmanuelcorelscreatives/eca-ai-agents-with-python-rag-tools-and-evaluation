@@ -1,0 +1,13 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 16: Handle Refusal, Truncation and Invalid Output
+Resource: Implementation references
+Purpose: Source grounding for the response fields, parsing behavior, and validation path used in the demonstration.
+
+The Responses API exposes an overall response status and incomplete details; the output-message content union includes a distinct refusal item. ([github.com](https://github.com/openai/openai-python/blob/main/src/openai/types/responses/response.py?utm_source=openai))
+
+OpenAI’s structured-output guidance calls out refusal and incomplete generation as cases that require separate handling; a refusal need not follow the requested answer schema. ([developers.openai.com](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses&utm_source=openai))
+
+The Python SDK documents `responses.parse` and notes that invalid eligible text can raise a validation error. This lesson instead classifies a non-streaming response before calling Pydantic on its text, so completion status remains available for the first decision. ([github.com](https://github.com/openai/openai-python/blob/main/helpers.md?plain=1&utm_source=openai))
+
+Pydantic documents JSON-to-model validation; its model configuration supports strict validation and forbidding extra fields. ([docs.pydantic.dev](https://docs.pydantic.dev/latest/concepts/json/))
+
+Verified course plan date: 2026-10-23

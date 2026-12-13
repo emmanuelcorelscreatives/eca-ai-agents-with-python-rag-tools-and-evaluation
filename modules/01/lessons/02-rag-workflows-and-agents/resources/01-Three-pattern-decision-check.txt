@@ -1,0 +1,11 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 2: RAG, Workflows and Agents
+Resource: Three-pattern decision check
+Purpose: A compact reference for identifying which component makes each decision.
+
+□ Did the system retrieve outside passages and give them to a model as context for an answer? That is retrieval plus generation; the retrieved passages are potential evidence, not a guarantee that the answer is supported. ([docs.aws.amazon.com](https://docs.aws.amazon.com/prescriptive-guidance/latest/writing-best-practices-rag/understanding.html?utm_source=openai))
+□ Did predefined application steps and conditions choose the route, even though a model wrote text within a step? That is a workflow decision. ([anthropic.com](https://www.anthropic.com/engineering/building-effective-agents?via=aitoolhunt&utm_source=openai))
+□ Did the model choose which offered capability to request based on the task or an earlier result? That is model-directed tool selection. ([anthropic.com](https://www.anthropic.com/engineering/building-effective-agents?via=aitoolhunt&utm_source=openai))
+□ Did the model propose an application-owned tool call? Distinguish that proposal from application-side execution and from any separate action, such as ticket submission. ([developers.openai.com](https://developers.openai.com/api/docs/guides/function-calling?utm_source=openai))
+□ Could more than one box be checked? Yes. Retrieval can be a step inside a workflow or a capability requested by an agent. ([anthropic.com](https://www.anthropic.com/engineering/building-effective-agents?via=aitoolhunt&utm_source=openai))
+
+Verified course plan date: 2026-10-23

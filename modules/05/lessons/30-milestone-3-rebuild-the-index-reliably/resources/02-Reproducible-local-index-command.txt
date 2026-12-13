@@ -1,0 +1,168 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 30: Milestone 3: Rebuild the Index Reliably
+Resource: Reproducible local index command
+Purpose: Save as rebuild_index.py. Build a fresh local Chroma index, retain a failure report, and reopen the saved collection to check counts, IDs, and embedding settings.
+
+import hashlib
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+import chromadb
+from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+
+MANIFEST = Path('corpus/chunks.jsonl')
+ROOT = Path('state')
+INDEX = ROOT / 'index'
+FAILED = ROOT / 'failed_rebuild.json'
+NAME = 'helpdesk_chunks'
+FIELDS = ('chunk_id', 'document_id', 'version', 'location', 'scope', 'status', 'text')
+STATUSES = {'active', 'retired', 'superseded'}
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+
+
+def load_manifest():
+    records, failures, skipped, seen = [], [], [], set()
+    lines = MANIFEST.read_text(encoding='utf-8').splitlines()
+    for number, line in enumerate(lines, 1):
+        try:
+            item = json.loads(line)
+            if not isinstance(item, dict):
+                raise ValueError('expected a JSON object')
+            if any(not isinstance(item.get(key), str) or not item[key].strip()
+                   for key in FIELDS):
+                raise ValueError('missing or empty required string field')
+            if item['status'] not in STATUSES:
+                raise ValueError('unknown status')
+            if item['chunk_id'] in seen:
+                raise ValueError('duplicate chunk ID')
+            seen.add(item['chunk_id'])
+            if item['status'] == 'active':
+                records.append(item)
+            else:
+                skipped.append({'line': number, 'chunk_id': item['chunk_id'],
+                                'status': item['status']})
+        except (json.JSONDecodeError, ValueError) as exc:
+            failures.append({'line': number, 'reason': str(exc)})
+    return lines, records, skipped, failures
+
+
+def verify(collection, report):
+    expected = set(report['chunk_ids'])
+    actual = set(collection.get(include=['metadatas'])['ids'])
+    if actual != expected or collection.count() != report['indexed_chunks']:
+        raise ValueError('stored IDs or count differ from the report')
+    meta = collection.metadata or {}
+    if any(meta.get(key) != report['embedding'][key]
+           for key in ('name', 'config', 'dimension', 'chroma_version')):
+        raise ValueError('saved embedding metadata differ from the report')
+    if expected:
+        sample = collection.get(ids=[sorted(expected)[0]], include=['embeddings'])
+        vectors = sample['embeddings']
+        if vectors is None or len(vectors) != 1 or len(vectors[0]) != meta['dimension']:
+            raise ValueError('stored vector dimension differs from the report')
+
+
+def rebuild():
+    ROOT.mkdir(exist_ok=True)
+    stage = None
+    try:
+        lines, records, skipped, failures = load_manifest()
+        if failures:
+            raise ValueError('manifest validation failed')
+        if not records:
+            raise ValueError('no active chunks to index')
+        ef = DefaultEmbeddingFunction()
+        vectors = ef([item['text'] for item in records])
+        if len(vectors) != len(records):
+            raise ValueError('embedding count differs from active chunk count')
+        dimension = len(vectors[0])
+        if dimension == 0 or any(len(vector) != dimension for vector in vectors):
+            raise ValueError('empty or inconsistent embedding dimensions')
+        embedding = {'name': ef.name(),
+                     'config': json.dumps(ef.get_config(), sort_keys=True),
+                     'dimension': dimension,
+                     'chroma_version': chromadb.__version__}
+        report = {'input_lines': len(lines), 'skipped': skipped,
+                  'skipped_count': len(skipped), 'failed_inputs': [],
+                  'indexed_documents': len({r['document_id'] for r in records}),
+                  'indexed_chunks': len(records),
+                  'chunk_ids': sorted(r['chunk_id'] for r in records),
+                  'manifest_sha256': hashlib.sha256(MANIFEST.read_bytes()).hexdigest(),
+                  'embedding': embedding}
+        stage = Path(tempfile.mkdtemp(prefix='build-', dir=ROOT))
+        client = chromadb.PersistentClient(path=str(stage))
+        collection = client.create_collection(
+            name=NAME, metadata=embedding, embedding_function=ef)
+        collection.add(
+            ids=[r['chunk_id'] for r in records],
+            embeddings=vectors,
+            documents=[r['text'] for r in records],
+            metadatas=[{key: r[key] for key in
+                        ('document_id', 'version', 'location', 'scope')}
+                       for r in records])
+        verify(collection, report)
+        write_json(stage / 'report.json', report)
+        del collection, client
+        backup = ROOT / 'index.backup'
+        if backup.exists():
+            shutil.rmtree(backup)
+        if INDEX.exists():
+            INDEX.rename(backup)
+        try:
+            stage.rename(INDEX)
+            stage = None
+        except OSError:
+            if backup.exists() and not INDEX.exists():
+                backup.rename(INDEX)
+            raise
+        if backup.exists():
+            shutil.rmtree(backup)
+        FAILED.unlink(missing_ok=True)
+        print(json.dumps({'result': 'rebuilt', 'indexed_chunks': report['indexed_chunks'],
+                          'indexed_documents': report['indexed_documents'],
+                          'skipped_count': report['skipped_count'],
+                          'failed_inputs': 0}))
+    except Exception as exc:
+        details = {'result': 'failed', 'stage': 'rebuild',
+                   'reason': str(exc),
+                   'failed_inputs': locals().get('failures', [])}
+        write_json(FAILED, details)
+        print(json.dumps(details), file=sys.stderr)
+        raise SystemExit(1)
+    finally:
+        if stage is not None and stage.exists():
+            shutil.rmtree(stage)
+
+
+def check():
+    report = json.loads((INDEX / 'report.json').read_text(encoding='utf-8'))
+    ef = DefaultEmbeddingFunction()
+    expected = report['embedding']
+    if ef.name() != expected['name'] or json.dumps(
+            ef.get_config(), sort_keys=True) != expected['config']:
+        raise ValueError('local embedding function differs from saved settings')
+    if chromadb.__version__ != expected['chroma_version']:
+        raise ValueError('installed Chroma version differs from saved version')
+    client = chromadb.PersistentClient(path=str(INDEX))
+    collection = client.get_collection(name=NAME, embedding_function=ef)
+    verify(collection, report)
+    print(json.dumps({'result': 'checked', 'indexed_chunks': collection.count(),
+                      'indexed_documents': report['indexed_documents'],
+                      'embedding': expected}))
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2 or sys.argv[1] not in {'rebuild', 'check'}:
+        raise SystemExit('usage: python rebuild_index.py {rebuild|check}')
+    if sys.argv[1] == 'rebuild':
+        rebuild()
+    else:
+        check()
+
+
+Verified course plan date: 2026-10-23

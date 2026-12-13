@@ -1,0 +1,20 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 14: Request Structured Model Output
+Resource: Provider schema mapping checklist
+Purpose: Helps students repeat the schema-to-provider mapping without mixing provider syntax into the application contract.
+
+[ ] Start from the existing application result fields.
+[ ] Map strings to "string", lists to "array", nested records to "object", and allowed states to "enum".
+[ ] Use an object at the schema root.
+[ ] List every declared property under "required" when using this strict provider mechanism.
+[ ] Set "additionalProperties" to false on every object.
+[ ] Keep behavioral and evidence instructions in the request messages.
+[ ] Put the schema under "text" then "format" for the OpenAI Responses API.
+[ ] Set "type" to "json_schema".
+[ ] Give the format a stable name such as "help_desk_answer".
+[ ] Point "schema" to the application schema mapping.
+[ ] Set "strict" to true.
+[ ] Keep provider-specific configuration inside the adapter.
+[ ] Inspect the genuine returned structure without assuming its values are true.
+[ ] Pass the returned data to application validation before using it.
+
+Verified course plan date: 2026-10-23

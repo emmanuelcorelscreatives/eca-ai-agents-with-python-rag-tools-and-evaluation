@@ -1,0 +1,7 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 31: Implement Semantic Retrieval
+Resource: Candidate inspection checklist
+Purpose: Guide inspection of retrieved passages without treating a search hit as an answer or an authorization decision.
+
+For each synthetic-corpus question, record the question, index and embedding configuration, requested k, returned chunk IDs, ranks, distances, text previews, and available document ID, title, version, and source location. Note whether a passage actually addresses the question; do not infer that it does from rank alone. Chroma’s persistent client opens a local stored index, and its query accepts precomputed embeddings with a requested number of results. ([docs.trychroma.com](https://docs.trychroma.com/docs/run-chroma/cloud-client?lang=typescript&utm_source=openai)) Query result IDs, documents, metadata, and distances are aligned by candidate position within each query. ([cookbook.chromadb.dev](https://cookbook.chromadb.dev/core/collections/?utm_source=openai)) Sentence Transformers exposes encoding and normalization settings that should be kept compatible with indexing. ([sbert.net](https://sbert.net/docs/package_reference/sentence_transformer/model.html?utm_source=openai)) Chroma reports distances for nearest-neighbor results; treat those distances as search measurements, not probabilities of factual correctness. ([github.com](https://github.com/chroma-core/chroma/blob/main/chromadb/api/models/Collection.py?utm_source=openai))
+
+Verified course plan date: 2026-10-23

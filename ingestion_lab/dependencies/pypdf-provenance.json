@@ -1,0 +1,16 @@
+{
+  "verified_at_utc": "2026-12-12T07:43:38.169603+00:00",
+  "metadata_url": "https://pypi.org/pypi/pypdf/7.3.1/json",
+  "artifact_url": "https://files.pythonhosted.org/packages/0c/27/855f823c6d03844599493065fe6128070150f623bd009eb1cb6c5aa9f7b3/pypdf-7.3.1-py3-none-any.whl",
+  "filename": "pypdf-7.3.1-py3-none-any.whl",
+  "version": "7.3.1",
+  "sha256": "2068a8b29c28e498eb1c1fe531c53ef8f9be323252cb42fb9b3d1d3190ea91c3",
+  "license_expression": "BSD-3-Clause",
+  "license_sha256": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524",
+  "requires_python": ">=3.10",
+  "selected_python": "3.12.3",
+  "yanked": false,
+  "pypi_reported_vulnerabilities": [],
+  "metadata_sha256": "026986da5ce266db277d2f32b37e5967699471c27c6715b36fe0126ba64a0911",
+  "scope": "Official PyPI-served digest checked; not signature, publisher identity attestation or security audit. No extras; no conditional dependencies on Python 3.12."
+}

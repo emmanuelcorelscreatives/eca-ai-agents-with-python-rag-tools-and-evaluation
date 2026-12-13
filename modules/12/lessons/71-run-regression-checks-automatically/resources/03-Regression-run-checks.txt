@@ -1,0 +1,12 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 71: Run Regression Checks Automatically
+Resource: Regression-run checks
+Purpose: Confirm the workflows enforce the intended separation before relying on their results.
+
+1. Run: python -m pytest --collect-only -q tests/unit tests/integration. Confirm access-denial and approval-denial tests are collected.
+2. Run: python -m pytest -q tests/unit tests/integration. Do not count skipped critical tests as coverage.
+3. Confirm .github/workflows/ci.yml contains no provider-secret reference or live-suite command, and require its deterministic status check on main.
+4. Configure the live-eval environment, authorize its credential, and restrict its permitted branch to main. If available for the repository, configure required review.
+5. Confirm tests/live enforces case, call, and per-request timeout limits before enabling the schedule.
+6. When authorized, use Actions > Live evaluation > Run workflow on main. Check the actual final status and sanitized case and call counts; do not infer a pass from configuration alone.
+
+Verified course plan date: 2026-10-23

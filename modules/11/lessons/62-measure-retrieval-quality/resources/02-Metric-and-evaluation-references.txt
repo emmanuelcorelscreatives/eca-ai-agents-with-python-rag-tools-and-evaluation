@@ -1,0 +1,7 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 62: Measure Retrieval Quality
+Resource: Metric and evaluation references
+Purpose: Source grounding for recall, matching judgments to a collection, and reporting retrieval separately from answer quality.
+
+NIST TREC defines recall as relevant items retrieved divided by relevant items in the collection. ([trec.nist.gov](https://trec.nist.gov/pubs/trec10/appendices/measures.pdf?utm_source=openai)) Microsoft describes recall at k as the share of relevant items appearing in the top k and treats retrieval evaluation separately from evaluation of generated responses. ([learn.microsoft.com](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-information-retrieval?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai)) NIST cautions that relevance judgments and the document collection must match. ([trec.nist.gov](https://trec.nist.gov/data/reljudge_eng.html?utm_source=openai))
+
+Verified course plan date: 2026-10-23

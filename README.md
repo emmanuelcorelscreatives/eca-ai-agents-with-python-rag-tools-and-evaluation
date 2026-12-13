@@ -1,2 +1,176 @@
-# eca-ai-agents-with-python-rag-tools-and-evaluation
-Emmanuel Corels Academy — AI Agents with Python: RAG, Tools and Evaluation
+# AI Agents with Python: RAG, Tools and Evaluation
+
+Emmanuel Corels Academy
+
+Go beyond an impressive demo and build a help-desk assistant you can inspect, test and hand over. You’ll work with fictional internal documents covering common IT questions, including outdated guidance, conflicting procedures and restricted notes. Using Python, Pydantic, pytest, a local document index and SQLite, you’ll develop retrieval, grounded answers, controlled tools and a ticket-review workflow. The final project brings those pieces together with evaluation results, sanitized traces and a restricted-pilot runbook. The course assumes intermediate Python; live model exercises require authorized API access, while mocks support routine tests. No real company documents or live ticketing system are required.
+
+## Using these materials
+
+Work through the modules in order. Each lesson page identifies its objective and supplied resources. Read setup instructions in each resource before running commands; examples can be lesson-specific rather than parts of one runnable application. Use an isolated practice environment and synthetic data, not production credentials or systems. Cloud and hosted-service exercises may incur charges; review prerequisites and cleanup instructions first.
+
+Expected results in exercises are expectations, not a claim that a test was executed on your machine. Retain your observations and compare them with the stated checks.
+
+### Get the complete materials and prepare Ubuntu
+
+- **ZIP (no Git needed):** Download the full repository ZIP from the course's
+  repository link (Code > Download ZIP), or use the complete ZIP supplied with
+  the course. Extract the whole archive. Open a terminal in the extracted
+  directory containing this `README.md`, `modules/`, `offline_lab/` and
+  `ingestion_lab/`. Single-lesson downloads do not contain the full labs.
+- **Git:** If Git is available, copy the HTTPS clone URL from the course's
+  repository link, run `git clone <HTTPS-URL>` (replace the placeholder), then
+  `cd` into the cloned directory. Use the ZIP route if Git is unavailable.
+
+On Ubuntu 24.04 with the distribution's Python 3.12, have the matching venv
+package available **before** running `python3.12 -m venv` in Lesson 4 or the
+optional Lesson 20 PDF setup. On a machine you administer, the matching
+Ubuntu package is `python3.12-venv` (`python3-venv` also pulls it in for the
+default Python on Ubuntu 24.04). If `venv` reports that `ensurepip` is missing,
+ask the lab administrator to provide that package on a managed machine; don't
+continue with the incomplete environment. Once the prerequisite is present,
+create a fresh environment. The standard-library offline companion below
+can run without a virtual environment.
+
+## Runnable offline companion
+
+Start with [the secret-free help-desk lab](offline_lab/README.md) for integrated
+retrieval, citation, tool, approval and evaluation exercises using deterministic
+mocks. It requires only Python’s standard library; it does not replace the
+lesson-specific semantic-index and live-model exercises.
+
+## Curriculum
+
+### 1. Welcome and the Help-Desk Assistant Blueprint
+
+- [1. Course Introduction and Landing-Page Video](modules/01/lessons/01-course-introduction-and-landing-page-video/README.md)
+- [2. RAG, Workflows and Agents](modules/01/lessons/02-rag-workflows-and-agents/README.md)
+- [3. Define the Help-Desk Use Case](modules/01/lessons/03-define-the-help-desk-use-case/README.md)
+- [4. Prepare the Python Environment](modules/01/lessons/04-prepare-the-python-environment/README.md)
+- [5. Map the Trust Boundaries](modules/01/lessons/05-map-the-trust-boundaries/README.md)
+- [6. Write the Project Acceptance Contract](modules/01/lessons/06-write-the-project-acceptance-contract/README.md)
+
+### 2. Model APIs, Configuration and Credentials
+
+- [7. Understand Request and Response Structure](modules/02/lessons/07-understand-request-and-response-structure/README.md)
+- [8. Make a Minimal Python API Call](modules/02/lessons/08-make-a-minimal-python-api-call/README.md)
+- [9. Manage Credentials and Configuration](modules/02/lessons/09-manage-credentials-and-configuration/README.md)
+- [10. Set Timeouts and Bounded Retries](modules/02/lessons/10-set-timeouts-and-bounded-retries/README.md)
+- [11. Track Model and SDK Versions](modules/02/lessons/11-track-model-and-sdk-versions/README.md)
+- [12. Test with a Mock Client](modules/02/lessons/12-test-with-a-mock-client/README.md)
+
+### 3. Structured Outputs and Application Contracts
+
+- [13. Design Answer and Ticket Schemas](modules/03/lessons/13-design-answer-and-ticket-schemas/README.md)
+- [14. Request Structured Model Output](modules/03/lessons/14-request-structured-model-output/README.md)
+- [15. Validate with Pydantic](modules/03/lessons/15-validate-with-pydantic/README.md)
+- [16. Handle Refusal, Truncation and Invalid Output](modules/03/lessons/16-handle-refusal-truncation-and-invalid-output/README.md)
+- [17. Separate Valid Structure from True Content](modules/03/lessons/17-separate-valid-structure-from-true-content/README.md)
+- [18. Milestone 1: Deliver a Typed Response Layer](modules/03/lessons/18-milestone-1-deliver-a-typed-response-layer/README.md)
+
+### 4. Prepare and Govern the Document Collection
+
+- [19. Inventory the Internal Documents](modules/04/lessons/19-inventory-the-internal-documents/README.md)
+- [20. Extract Text from Common Formats](modules/04/lessons/20-extract-text-from-common-formats/README.md)
+- [21. Preserve Structure and Provenance](modules/04/lessons/21-preserve-structure-and-provenance/README.md)
+- [22. Handle Duplicates and Stale Policies](modules/04/lessons/22-handle-duplicates-and-stale-policies/README.md)
+- [23. Define Document Access Rules](modules/04/lessons/23-define-document-access-rules/README.md)
+- [24. Milestone 2: Produce the Corpus Manifest](modules/04/lessons/24-milestone-2-produce-the-corpus-manifest/README.md)
+
+### 5. Chunking, Embeddings and Indexing
+
+- [25. Choose Chunk Boundaries](modules/05/lessons/25-choose-chunk-boundaries/README.md)
+- [26. Evaluate Chunk Size and Overlap](modules/05/lessons/26-evaluate-chunk-size-and-overlap/README.md)
+- [27. Create Document Embeddings](modules/05/lessons/27-create-document-embeddings/README.md)
+- [28. Store Vectors and Metadata](modules/05/lessons/28-store-vectors-and-metadata/README.md)
+- [29. Update and Delete Indexed Content](modules/05/lessons/29-update-and-delete-indexed-content/README.md)
+- [30. Milestone 3: Rebuild the Index Reliably](modules/05/lessons/30-milestone-3-rebuild-the-index-reliably/README.md)
+
+### 6. Retrieval That Finds the Right Evidence
+
+- [31. Implement Semantic Retrieval](modules/06/lessons/31-implement-semantic-retrieval/README.md)
+- [32. Apply Trusted Access Filters](modules/06/lessons/32-apply-trusted-access-filters/README.md)
+- [33. Add Keyword and Hybrid Search](modules/06/lessons/33-add-keyword-and-hybrid-search/README.md)
+- [34. Rerank and Deduplicate Evidence](modules/06/lessons/34-rerank-and-deduplicate-evidence/README.md)
+- [35. Tune Retrieval with Known Questions](modules/06/lessons/35-tune-retrieval-with-known-questions/README.md)
+- [36. Milestone 4: Deliver the Retrieval Baseline](modules/06/lessons/36-milestone-4-deliver-the-retrieval-baseline/README.md)
+
+### 7. Grounded Answers, References and Uncertainty
+
+- [37. Build the Evidence-Aware Prompt](modules/07/lessons/37-build-the-evidence-aware-prompt/README.md)
+- [38. Map Claims to Source IDs](modules/07/lessons/38-map-claims-to-source-ids/README.md)
+- [39. Validate Citation Existence and Support](modules/07/lessons/39-validate-citation-existence-and-support/README.md)
+- [40. Respond When Evidence Is Insufficient](modules/07/lessons/40-respond-when-evidence-is-insufficient/README.md)
+- [41. Handle Conflicting and Outdated Sources](modules/07/lessons/41-handle-conflicting-and-outdated-sources/README.md)
+- [42. Milestone 5: Answer with Traceable Evidence](modules/07/lessons/42-milestone-5-answer-with-traceable-evidence/README.md)
+
+### 8. Tool Calling and Bounded Agent Control
+
+- [43. Describe Narrowly Scoped Tools](modules/08/lessons/43-describe-narrowly-scoped-tools/README.md)
+- [44. Build the Tool-Calling Loop](modules/08/lessons/44-build-the-tool-calling-loop/README.md)
+- [45. Enforce an Allowlisted Dispatcher](modules/08/lessons/45-enforce-an-allowlisted-dispatcher/README.md)
+- [46. Authorize Every Tool Operation](modules/08/lessons/46-authorize-every-tool-operation/README.md)
+- [47. Bound Steps, Time and Token Use](modules/08/lessons/47-bound-steps-time-and-token-use/README.md)
+- [48. Milestone 6: Test the Controlled Tool Loop](modules/08/lessons/48-milestone-6-test-the-controlled-tool-loop/README.md)
+
+### 9. Human Approval and Support Ticket Drafts
+
+- [49. Define the Ticket Draft Contract](modules/09/lessons/49-define-the-ticket-draft-contract/README.md)
+- [50. Create a Reviewable Preview](modules/09/lessons/50-create-a-reviewable-preview/README.md)
+- [51. Persist Draft and Approval State](modules/09/lessons/51-persist-draft-and-approval-state/README.md)
+- [52. Bind Approval to the Exact Payload](modules/09/lessons/52-bind-approval-to-the-exact-payload/README.md)
+- [53. Prevent Replay and Duplicate Submission](modules/09/lessons/53-prevent-replay-and-duplicate-submission/README.md)
+- [54. Milestone 7: Deliver the Approval Workflow](modules/09/lessons/54-milestone-7-deliver-the-approval-workflow/README.md)
+
+### 10. Prompt-Injection Testing and Defensive Design
+
+- [55. Recognize Direct and Indirect Injection](modules/10/lessons/55-recognize-direct-and-indirect-injection/README.md)
+- [56. Build a Synthetic Adversarial Corpus](modules/10/lessons/56-build-a-synthetic-adversarial-corpus/README.md)
+- [57. Test Instruction and Citation Manipulation](modules/10/lessons/57-test-instruction-and-citation-manipulation/README.md)
+- [58. Test Unauthorized Tool and Data Requests](modules/10/lessons/58-test-unauthorized-tool-and-data-requests/README.md)
+- [59. Use Layered Controls](modules/10/lessons/59-use-layered-controls/README.md)
+- [60. Milestone 8: Document Security Regression Cases](modules/10/lessons/60-milestone-8-document-security-regression-cases/README.md)
+
+### 11. Evaluation: Retrieval, Answers and Actions
+
+- [61. Build a Labeled Evaluation Set](modules/11/lessons/61-build-a-labeled-evaluation-set/README.md)
+- [62. Measure Retrieval Quality](modules/11/lessons/62-measure-retrieval-quality/README.md)
+- [63. Score Grounded Answers and Abstention](modules/11/lessons/63-score-grounded-answers-and-abstention/README.md)
+- [64. Evaluate Ticket and Approval Behavior](modules/11/lessons/64-evaluate-ticket-and-approval-behavior/README.md)
+- [65. Use Model-Based Judges Carefully](modules/11/lessons/65-use-model-based-judges-carefully/README.md)
+- [66. Milestone 9: Produce an Evaluation Report](modules/11/lessons/66-milestone-9-produce-an-evaluation-report/README.md)
+
+### 12. Automated Tests, Failure Recovery and Reliability
+
+- [67. Unit-Test Deterministic Components](modules/12/lessons/67-unit-test-deterministic-components/README.md)
+- [68. Integration-Test the Retrieval Path](modules/12/lessons/68-integration-test-the-retrieval-path/README.md)
+- [69. Test the Approval State Machine](modules/12/lessons/69-test-the-approval-state-machine/README.md)
+- [70. Simulate External Failures](modules/12/lessons/70-simulate-external-failures/README.md)
+- [71. Run Regression Checks Automatically](modules/12/lessons/71-run-regression-checks-automatically/README.md)
+- [72. Milestone 10: Reproduce and Fix a Failure](modules/12/lessons/72-milestone-10-reproduce-and-fix-a-failure/README.md)
+
+### 13. Monitoring, Privacy and Cost Control
+
+- [73. Trace a Request End to End](modules/13/lessons/73-trace-a-request-end-to-end/README.md)
+- [74. Choose What to Log and Redact](modules/13/lessons/74-choose-what-to-log-and-redact/README.md)
+- [75. Track Tokens, Latency and Cost](modules/13/lessons/75-track-tokens-latency-and-cost/README.md)
+- [76. Enforce Per-Request Budgets](modules/13/lessons/76-enforce-per-request-budgets/README.md)
+- [77. Cache Without Crossing Access Boundaries](modules/13/lessons/77-cache-without-crossing-access-boundaries/README.md)
+- [78. Milestone 11: Build the Operations View](modules/13/lessons/78-milestone-11-build-the-operations-view/README.md)
+
+### 14. Deploy and Operate a Restricted Pilot
+
+- [79. Package a Small Python Service](modules/14/lessons/79-package-a-small-python-service/README.md)
+- [80. Add Authentication and Authorization Boundaries](modules/14/lessons/80-add-authentication-and-authorization-boundaries/README.md)
+- [81. Separate Development and Deployment Secrets](modules/14/lessons/81-separate-development-and-deployment-secrets/README.md)
+- [82. Release with Health Checks and a Smoke Test](modules/14/lessons/82-release-with-health-checks-and-a-smoke-test/README.md)
+- [83. Plan Rollback and Corpus Changes](modules/14/lessons/83-plan-rollback-and-corpus-changes/README.md)
+- [84. Milestone 12: Write the Pilot Runbook](modules/14/lessons/84-milestone-12-write-the-pilot-runbook/README.md)
+
+### 15. Capstone: Company Help-Desk Assistant
+
+- [85. Review the Final Acceptance Contract](modules/15/lessons/85-review-the-final-acceptance-contract/README.md)
+- [86. Complete the Document and Retrieval Workflow](modules/15/lessons/86-complete-the-document-and-retrieval-workflow/README.md)
+- [87. Complete Grounded Answers and Ticket Drafting](modules/15/lessons/87-complete-grounded-answers-and-ticket-drafting/README.md)
+- [88. Run Evaluation and Adversarial Tests](modules/15/lessons/88-run-evaluation-and-adversarial-tests/README.md)
+- [89. Demonstrate Monitoring and Failure Handling](modules/15/lessons/89-demonstrate-monitoring-and-failure-handling/README.md)
+- [90. Project 1: Present and Hand Over the Assistant](modules/15/lessons/90-project-1-present-and-hand-over-the-assistant/README.md)

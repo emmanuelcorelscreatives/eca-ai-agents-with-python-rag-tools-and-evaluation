@@ -1,0 +1,194 @@
+AI Agents with Python: RAG, Tools and Evaluation — Lesson 23: Define Document Access Rules
+Resource: Document access demonstration files
+Purpose: Provides a complete copyable example that binds trusted document metadata, validates it, and blocks unauthorized text before an external release.
+
+File: config/document_access.json
+
+{
+  "employee-handbook-v3": {
+    "classification": "general",
+    "allowed_groups": ["employees"],
+    "owner": "People Operations"
+  },
+  "security-incident-runbook-v2": {
+    "classification": "restricted",
+    "allowed_groups": ["security"],
+    "owner": "Security Operations"
+  }
+}
+
+File: src/__init__.py
+
+Leave this file empty.
+
+File: src/document_access.py
+
+from dataclasses import dataclass
+from pathlib import Path
+import json
+from typing import Any
+
+VALID_CLASSIFICATIONS = {"general", "restricted"}
+
+
+class AccessMetadataError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Principal:
+    user_id: str
+    groups: frozenset[str]
+
+
+@dataclass(frozen=True)
+class GovernedDocument:
+    document_id: str
+    text: str
+    classification: str
+    allowed_groups: frozenset[str]
+    owner: str
+
+
+def load_access_rules(path: Path) -> dict[str, dict[str, Any]]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise AccessMetadataError("access rules must be a JSON object")
+    return data
+
+
+def govern_document(
+    document_id: str,
+    text: str,
+    rules: dict[str, dict[str, Any]],
+) -> GovernedDocument:
+    raw = rules.get(document_id)
+    if raw is None:
+        raise AccessMetadataError("missing trusted access metadata")
+    if not isinstance(raw, dict):
+        raise AccessMetadataError("access metadata must be an object")
+
+    classification = raw.get("classification")
+    groups = raw.get("allowed_groups")
+    owner = raw.get("owner")
+
+    if classification not in VALID_CLASSIFICATIONS:
+        raise AccessMetadataError("invalid classification")
+    if (
+        not isinstance(groups, list)
+        or not groups
+        or not all(isinstance(group, str) and group.strip() for group in groups)
+    ):
+        raise AccessMetadataError("allowed_groups must be a nonempty string list")
+    if not isinstance(owner, str) or not owner.strip():
+        raise AccessMetadataError("owner is required")
+
+    return GovernedDocument(
+        document_id=document_id,
+        text=text,
+        classification=classification,
+        allowed_groups=frozenset(group.strip() for group in groups),
+        owner=owner.strip(),
+    )
+
+
+def authorize_text_release(
+    document: GovernedDocument,
+    principal: Principal,
+) -> dict[str, str]:
+    if document.allowed_groups.isdisjoint(principal.groups):
+        raise PermissionError(
+            f"{principal.user_id} cannot access {document.document_id}"
+        )
+
+    return {
+        "document_id": document.document_id,
+        "text": document.text,
+    }
+
+File: src/demo_document_access.py
+
+from pathlib import Path
+
+from src.document_access import (
+    AccessMetadataError,
+    GovernedDocument,
+    Principal,
+    authorize_text_release,
+    govern_document,
+    load_access_rules,
+)
+
+RAW_DOCUMENTS = {
+    "employee-handbook-v3": "Employees submit equipment requests through the service portal.",
+    "security-incident-runbook-v2": "Synthetic restricted incident escalation steps.",
+}
+
+
+def show_release(document: GovernedDocument, principal: Principal) -> None:
+    try:
+        payload = authorize_text_release(document, principal)
+    except PermissionError:
+        print(
+            f"{principal.user_id} -> {document.document_id}: "
+            "DENY before external release"
+        )
+    else:
+        print(
+            f"{principal.user_id} -> {document.document_id}: "
+            f"ALLOW; payload keys={sorted(payload)}"
+        )
+
+
+def main() -> None:
+    rules = load_access_rules(Path("config/document_access.json"))
+
+    handbook = govern_document(
+        "employee-handbook-v3",
+        RAW_DOCUMENTS["employee-handbook-v3"],
+        rules,
+    )
+    runbook = govern_document(
+        "security-incident-runbook-v2",
+        RAW_DOCUMENTS["security-incident-runbook-v2"],
+        rules,
+    )
+
+    employee = Principal(
+        user_id="employee-1042",
+        groups=frozenset({"employees"}),
+    )
+    analyst = Principal(
+        user_id="security-2001",
+        groups=frozenset({"employees", "security"}),
+    )
+
+    show_release(handbook, employee)
+    show_release(runbook, employee)
+    show_release(runbook, analyst)
+
+    try:
+        govern_document(
+            "finance-forecast-draft",
+            "Synthetic finance forecast text.",
+            rules,
+        )
+    except AccessMetadataError as exc:
+        print(f"finance-forecast-draft: BLOCKED at ingestion; {exc}")
+
+
+if __name__ == "__main__":
+    main()
+
+Run from the project root:
+
+python -m src.demo_document_access
+
+Expected output:
+
+employee-1042 -> employee-handbook-v3: ALLOW; payload keys=['document_id', 'text']
+employee-1042 -> security-incident-runbook-v2: DENY before external release
+security-2001 -> security-incident-runbook-v2: ALLOW; payload keys=['document_id', 'text']
+finance-forecast-draft: BLOCKED at ingestion; missing trusted access metadata
+
+Verified course plan date: 2026-10-23
