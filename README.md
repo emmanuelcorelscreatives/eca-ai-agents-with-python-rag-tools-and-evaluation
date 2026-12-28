@@ -1,5 +1,14 @@
 # AI Agents with Python: RAG, Tools and Evaluation
 
+> **Start here:** [Commands, Code & Line-by-Line Explanation Guide](COMMANDS_AND_EXPLANATIONS.md) ([PDF version](AI_Agents_Python_2027_Commands_and_Explanations.pdf)). Copy and paste every command and code listing from the course, with a line-by-line explanation of how each one works.
+
+## 2027 curriculum (48 lessons)
+
+The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages, 48 hands-on lessons, plus the Course Introduction built last. Legacy folders (`modules/`, `offline_lab/`, `ingestion_lab/`) remain intact for reference.
+
+- [Stage 1, Lesson 1: RAG vs. Workflows vs. Autonomous Agents (Choosing the Right Architecture)](stages/stage-01/lesson-01/README.md) — architecture comparison lab, 22 pytest checks, and [Lesson 1 cheat sheet](stages/stage-01/lesson-01/Lesson_01_Cheat_Sheet.pdf)
+
+
 Emmanuel Corels Academy
 
 Go beyond an impressive demo and build a help-desk assistant you can inspect, test and hand over. You’ll work with fictional internal documents covering common IT questions, including outdated guidance, conflicting procedures and restricted notes. Using Python, Pydantic, pytest, a local document index and SQLite, you’ll develop retrieval, grounded answers, controlled tools and a ticket-review workflow. The final project brings those pieces together with evaluation results, sanitized traces and a restricted-pilot runbook. The course assumes intermediate Python; live model exercises require authorized API access, while mocks support routine tests. No real company documents or live ticketing system are required.

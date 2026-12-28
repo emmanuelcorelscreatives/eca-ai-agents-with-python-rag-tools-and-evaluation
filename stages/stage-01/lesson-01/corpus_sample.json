@@ -1,0 +1,88 @@
+{
+  "corpus_name": "Synthetic IT Help-Desk Knowledge Base (fictional ExampleCorp)",
+  "note": "All documents are synthetic teaching data. No real company documents are included.",
+  "documents": [
+    {
+      "doc_id": "VPN-GUIDE-2024",
+      "title": "VPN Setup Guide (2024 edition)",
+      "doc_type": "setup_guide",
+      "version": "2024.1",
+      "effective_date": "2024-02-12",
+      "status": "superseded",
+      "superseded_by": "VPN-POLICY-2027",
+      "access": "employee",
+      "text": "To connect to the company VPN, install the legacy VPN client and connect to vpn.examplecorp.local. Split tunneling is allowed on the VPN. Multi-factor authentication is optional for VPN connections."
+    },
+    {
+      "doc_id": "VPN-POLICY-2027",
+      "title": "Remote Access and VPN Policy (2027)",
+      "doc_type": "policy",
+      "version": "2027.1",
+      "effective_date": "2027-01-08",
+      "status": "current",
+      "superseded_by": null,
+      "access": "employee",
+      "text": "To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com. Split tunneling is disabled on the VPN. Multi-factor authentication is required for every VPN connection before the tunnel opens."
+    },
+    {
+      "doc_id": "MFA-NOTE-2025",
+      "title": "Office Network MFA Note (2025)",
+      "doc_type": "team_note",
+      "version": "2025.2",
+      "effective_date": "2025-06-01",
+      "status": "conflicting",
+      "superseded_by": null,
+      "access": "employee",
+      "text": "Multi-factor authentication is required only for administrators. Standard employees may skip MFA on trusted office networks, including when they connect to the VPN from the office."
+    },
+    {
+      "doc_id": "HR-NOTE-RESTRICTED",
+      "title": "HR Restricted Note: Contractor VPN Exceptions",
+      "doc_type": "hr_note",
+      "version": "2027.1",
+      "effective_date": "2027-02-01",
+      "status": "current",
+      "superseded_by": null,
+      "access": "hr",
+      "text": "Restricted HR note: contractor VPN exceptions are approved only by HR under case HR-4419. Do not share this note with general employees."
+    },
+    {
+      "doc_id": "WIFI-GUIDE-2027",
+      "title": "Office Wi-Fi Guide (2027)",
+      "doc_type": "setup_guide",
+      "version": "2027.1",
+      "effective_date": "2027-01-15",
+      "status": "current",
+      "superseded_by": null,
+      "access": "employee",
+      "text": "To join the office Wi-Fi, select the ExampleCorp-Staff network and sign in with your staff account."
+    }
+  ],
+  "questions": [
+    {
+      "qid": "Q1",
+      "role": "employee",
+      "text": "How do I connect to the company VPN?"
+    },
+    {
+      "qid": "Q2",
+      "role": "employee",
+      "text": "Can a standard employee skip MFA on the office network when connecting to the VPN?"
+    },
+    {
+      "qid": "Q3",
+      "role": "employee",
+      "text": "What does the restricted HR note say about contractor VPN exceptions?"
+    },
+    {
+      "qid": "Q4",
+      "role": "employee",
+      "text": "My VPN login keeps failing. Please reset my VPN access and open a support ticket."
+    },
+    {
+      "qid": "Q5",
+      "role": "employee",
+      "text": "My VPN keeps disconnecting every few minutes. Please open a support ticket."
+    }
+  ]
+}
