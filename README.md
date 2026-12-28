@@ -7,6 +7,7 @@
 The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages, 48 hands-on lessons, plus the Course Introduction built last. Legacy folders (`modules/`, `offline_lab/`, `ingestion_lab/`) remain intact for reference.
 
 - [Stage 1, Lesson 1: RAG vs. Workflows vs. Autonomous Agents (Choosing the Right Architecture)](stages/stage-01/lesson-01/README.md) — architecture comparison lab, 22 pytest checks, and [Lesson 1 cheat sheet](stages/stage-01/lesson-01/Lesson_01_Cheat_Sheet.pdf)
+- [Stage 1, Lesson 2: Modern Python AI Workspace Setup (uv, Python 3.13-3.15, pytest, Local Ollama & Provider-Agnostic Config)](stages/stage-01/lesson-02/README.md) — reproducible uv workspace, provider-agnostic config, 20 offline pytest checks, and [Lesson 2 cheat sheet](stages/stage-01/lesson-02/Lesson_02_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy

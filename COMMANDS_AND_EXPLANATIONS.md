@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lesson 1. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1 and 2. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -15,6 +15,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
 - [Environment Setup](#environment-setup)
 - [Lesson 1: RAG vs. Workflows vs. Autonomous Agents (Choosing the Right Architecture)](#lesson-1-rag-vs-workflows-vs-autonomous-agents-choosing-the-right-architecture)
+- [Lesson 2: Modern Python AI Workspace Setup (uv, Python 3.13-3.15, pytest, Local Ollama & Provider-Agnostic Config)](#lesson-2-modern-python-ai-workspace-setup-uv-python-313-315-pytest-local-ollama--provider-agnostic-config)
 
 ## Environment Setup
 
@@ -266,3 +267,704 @@ $ python3 -m pytest -q test_lesson_01.py
 | Needs to choose between actions? | No | No, it refuses actions | Yes, for example answer vs. draft a ticket |
 | Main risk | Stale, conflicting or restricted answers; fake actions | Cannot handle tasks whose steps depend on intermediate results | Extra cost, latency and loops; needs budgets and approvals |
 | Use it when | Never for policy answers | The steps are known in advance | The path depends on what earlier steps found |
+
+## Lesson 2: Modern Python AI Workspace Setup (uv, Python 3.13-3.15, pytest, Local Ollama & Provider-Agnostic Config)
+
+Folder: `stages/stage-01/lesson-02/`
+
+### Commands
+
+```bash
+cd stages/stage-01/lesson-02
+uv --version
+python3 --version
+cat .python-version
+uv python list --only-installed
+nl -ba naive/naive_setup.py
+uv run python naive/naive_setup.py
+cat pyproject.toml
+uv lock --check
+head -20 uv.lock
+uv sync --locked
+uv tree
+cat .env.example
+cat .gitignore
+nl -ba src/helpdesk_workspace/config.py
+nl -ba src/helpdesk_workspace/providers.py
+uv run python -m helpdesk_workspace.cli
+uv run python -m helpdesk_workspace.cli --provider ollama
+AGENT_PROVIDER=magic uv run python -m helpdesk_workspace.cli
+AGENT_TIMEOUT_SECONDS=soon uv run python -m helpdesk_workspace.cli
+AGENT_PROVIDER=openai_compatible uv run python -m helpdesk_workspace.cli
+AGENT_PROVIDER=openai_compatible AGENT_API_KEY=sk-test-secret-value uv run python -m helpdesk_workspace.cli --show-config
+AGENT_PROVIDER=ollama AGENT_BASE_URL=http://127.0.0.1:11999/v1 uv run python -m helpdesk_workspace.cli
+ollama --version
+ollama list
+curl -s http://127.0.0.1:11434/api/tags
+uv run python -m pytest -v
+```
+
+| Command | What it does |
+|---|---|
+| `uv --version` / `python3 --version` | Confirms uv 0.13.8 and Python 3.13.5 on the lab machine |
+| `cat .python-version` | Shows `3.13`, the interpreter uv picks for this project |
+| `uv python list --only-installed` | Lists interpreters uv can use |
+| `uv run python naive/naive_setup.py` | Runs the failure-first example, which prints a fake key in plain text |
+| `uv lock --check` | Confirms `uv.lock` matches `pyproject.toml` without changing anything |
+| `uv sync --locked` | Installs exactly the locked versions; fails if the lock file is out of date |
+| `uv tree` | Shows the dependency tree: 18 packages resolved |
+| `uv run python -m helpdesk_workspace.cli` | Runs the provider check with the default `mock` provider |
+| `--provider ollama` | Switches to local Ollama without editing code (needs `ollama serve` and `qwen2.5:0.5b`) |
+| `AGENT_PROVIDER=magic ...` | Shows validation rejecting an unknown provider |
+| `AGENT_TIMEOUT_SECONDS=soon ...` | Shows validation rejecting a non-numeric timeout |
+| `AGENT_PROVIDER=openai_compatible ...` | Shows the missing-key guard |
+| `... AGENT_API_KEY=sk-test-secret-value ... --show-config` | Shows `api_key=set (hidden)`; the fake test key is never printed |
+| `AGENT_BASE_URL=http://127.0.0.1:11999/v1` | Points at a closed port to show the clear connection error |
+| `uv run python -m pytest -v` | Runs the 20 offline tests; expect `20 passed` |
+
+### Naive setup: the pattern that breaks (`naive/naive_setup.py`)
+
+```python
+"""Naive setup: the pattern that breaks in production.
+
+Everything the program needs is written straight into the source file:
+the provider name, the model name, and the API key. Nothing is validated,
+nothing has a timeout, and the key travels with the code.
+"""
+
+# Hardcoded secret: anyone who can read this file, or the Git history, has the key.
+API_KEY = "sk-demo-REPLACE-ME-not-a-real-key"
+
+# Hardcoded provider: switching to a local model means editing source code.
+PROVIDER = "openai_compatible"
+BASE_URL = "https://api.example-provider.com/v1"
+MODEL = "example-chat-model"
+
+
+def describe() -> str:
+    return f"provider={PROVIDER} model={MODEL} base_url={BASE_URL} api_key={API_KEY}"
+
+
+if __name__ == "__main__":
+    print("NAIVE SETUP")
+    print(describe())
+    print("Problems: the key is in the source, the provider is fixed, and no timeout is set.")
+```
+
+**How it works, line by line**
+
+- `API_KEY = "sk-demo-REPLACE-ME-not-a-real-key"` writes a secret into source code. The value here is a fake placeholder, but a real key written this way is copied into Git history, zip files, screenshots and logs. Deleting the line later does not remove it from history.
+- `PROVIDER = "openai_compatible"` fixes the provider in code. Testing offline or moving to a local Ollama model means editing the source, and every edit can break something.
+- `BASE_URL` and `MODEL` are fixed the same way, and nothing checks that they are valid.
+- `describe()` builds one line that includes `API_KEY`, so running the file prints the key in plain text.
+- There is no timeout anywhere, so a slow server could hang the program forever.
+
+### Production project file (`pyproject.toml`)
+
+```toml
+[project]
+name = "helpdesk-workspace"
+version = "0.2.0"
+description = "Reproducible Python AI workspace for the ExampleCorp help-desk agent"
+readme = "README.md"
+requires-python = ">=3.13,<3.16"
+dependencies = [
+    "httpx>=0.28,<1",
+    "pydantic>=2.10,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/helpdesk_workspace"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+```
+
+**How it works, line by line**
+
+- `name`, `version` and `description` identify the project.
+- `requires-python = ">=3.13,<3.16"` allows Python 3.13, 3.14 and 3.15 and refuses older or newer versions until they are tested.
+- `"httpx>=0.28,<1"` allows safe httpx updates but blocks a future major version 1 that could break the code. `"pydantic>=2.10,<3"` does the same for Pydantic v2.
+- `[dependency-groups] dev = ["pytest>=8.3,<10"]` keeps pytest, a developer tool, separate from runtime dependencies.
+- `[build-system]` uses hatchling, and `packages = ["src/helpdesk_workspace"]` tells it where the package lives.
+- `[tool.pytest.ini_options]` sets `testpaths = ["tests"]` and `addopts = "-ra"`, so pytest finds the tests folder and prints a short summary.
+
+`.python-version` contains just `3.13`. `uv.lock` starts with `requires-python = ">=3.13, <3.16"`, and every `[[package]]` entry stores the exact version, download URL and `sha256` hash, so a tampered or corrupted download is rejected.
+
+### Configuration template (`.env.example`) and `.gitignore`
+
+```bash
+# Copy to .env and edit locally. Never commit a real .env file.
+# Provider switch: mock | ollama | openai_compatible
+AGENT_PROVIDER=mock
+AGENT_MODEL=qwen2.5:0.5b
+AGENT_BASE_URL=http://127.0.0.1:11434/v1
+AGENT_TIMEOUT_SECONDS=30
+# Leave empty for mock and for a local Ollama server.
+AGENT_API_KEY=
+```
+
+```text
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+```
+
+- `AGENT_PROVIDER` is the switch: `mock`, `ollama` or `openai_compatible`.
+- `AGENT_API_KEY=` is empty because `mock` and a local Ollama server need no key.
+- Copy the template to `.env` and edit it locally. `.gitignore` lists `.venv/` and `.env`, so neither the installed environment nor real secrets are committed.
+
+### Production config: `src/helpdesk_workspace/config.py`
+
+```python
+"""Provider-agnostic configuration with Pydantic v2 validation.
+
+The provider, model, base URL, timeout and API key come from environment
+variables (optionally loaded from a local .env file), never from source code.
+Invalid values fail immediately with a clear message instead of failing later
+in the middle of a request.
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import Literal, Mapping
+
+from pydantic import BaseModel, Field, SecretStr, ValidationError, model_validator
+
+ProviderName = Literal["mock", "ollama", "openai_compatible"]
+
+DEFAULT_BASE_URLS: dict[str, str] = {
+    "mock": "",
+    "ollama": "http://127.0.0.1:11434/v1",
+    "openai_compatible": "https://api.openai.com/v1",
+}
+
+
+class ConfigError(ValueError):
+    """Raised when the environment describes an invalid provider setup."""
+
+
+class ProviderConfig(BaseModel):
+    """Validated settings for exactly one model provider."""
+
+    provider: ProviderName = "mock"
+    model: str = Field(default="qwen2.5:0.5b", min_length=1)
+    base_url: str = ""
+    timeout_seconds: float = Field(default=30.0, gt=0, le=120)
+    api_key: SecretStr | None = None
+
+    @model_validator(mode="after")
+    def fill_defaults_and_check_key(self) -> "ProviderConfig":
+        if not self.base_url:
+            self.base_url = DEFAULT_BASE_URLS[self.provider]
+        if self.base_url and not self.base_url.startswith(("http://", "https://")):
+            raise ValueError("base_url must start with http:// or https://")
+        if self.provider == "openai_compatible" and not self.secret_value():
+            raise ValueError(
+                "openai_compatible needs AGENT_API_KEY in the environment; never write it in code"
+            )
+        return self
+
+    def secret_value(self) -> str:
+        return self.api_key.get_secret_value() if self.api_key else ""
+
+    def safe_summary(self) -> str:
+        """One line that is safe to print or log: the key is never shown."""
+        key_state = "set (hidden)" if self.secret_value() else "not set"
+        url = self.base_url or "(none, offline)"
+        return (
+            f"provider={self.provider} model={self.model} base_url={url} "
+            f"timeout={self.timeout_seconds:g}s api_key={key_state}"
+        )
+
+
+def read_env_file(path: Path) -> dict[str, str]:
+    """Read simple KEY=VALUE lines from a .env file. Missing file means no values."""
+    values: dict[str, str] = {}
+    if not path.is_file():
+        return values
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        values[key.strip()] = value.strip().strip('"').strip("'")
+    return values
+
+
+def load_config(
+    environ: Mapping[str, str] | None = None,
+    env_file: Path | None = Path(".env"),
+    provider_override: str | None = None,
+) -> ProviderConfig:
+    """Build a validated ProviderConfig.
+
+    Priority, lowest to highest: .env file, real environment variables,
+    then an explicit --provider flag on the command line.
+    """
+    merged: dict[str, str] = {}
+    if env_file is not None:
+        merged.update(read_env_file(env_file))
+    merged.update(dict(os.environ if environ is None else environ))
+
+    data: dict[str, object] = {}
+    if provider_override:
+        data["provider"] = provider_override
+    elif merged.get("AGENT_PROVIDER"):
+        data["provider"] = merged["AGENT_PROVIDER"].strip().lower()
+    for env_name, field in (
+        ("AGENT_MODEL", "model"),
+        ("AGENT_BASE_URL", "base_url"),
+        ("AGENT_TIMEOUT_SECONDS", "timeout_seconds"),
+    ):
+        if merged.get(env_name):
+            data[field] = merged[env_name]
+    if merged.get("AGENT_API_KEY"):
+        data["api_key"] = merged["AGENT_API_KEY"]
+
+    try:
+        return ProviderConfig(**data)
+    except ValidationError as exc:
+        problems = "; ".join(
+            f"{'.'.join(str(p) for p in err['loc']) or 'config'}: {err['msg'].removeprefix('Value error, ')}"
+            for err in exc.errors()
+        )
+        raise ConfigError(problems) from None
+```
+
+**How it works, line by line**
+
+- `ProviderName = Literal["mock", "ollama", "openai_compatible"]` lists the only allowed providers. Any other value, such as `magic`, is rejected by Pydantic.
+- `DEFAULT_BASE_URLS` gives each provider its normal address, so users only set a URL when they need a different one.
+- `ConfigError` is a dedicated error type, so callers can tell configuration mistakes apart from provider failures.
+- `provider: ProviderName = "mock"` makes a fresh checkout run offline by default.
+- `model: str = Field(default="qwen2.5:0.5b", min_length=1)` rejects an empty model name.
+- `timeout_seconds: float = Field(default=30.0, gt=0, le=120)` rejects zero, negative, non-numeric and endless timeouts.
+- `api_key: SecretStr | None = None` stores the key in a type whose printed form is `**********`.
+- `fill_defaults_and_check_key` runs after field checks. It fills an empty `base_url`, rejects a URL without `http://` or `https://`, and refuses `openai_compatible` without a key, with a message saying the key belongs in `AGENT_API_KEY`.
+- `secret_value()` returns the key only when a request needs it.
+- `safe_summary()` prints `api_key=set (hidden)` or `api_key=not set`, never the key.
+- `read_env_file()` reads simple `KEY=VALUE` lines from `.env` and skips blank lines and comments.
+- `load_config()` merges sources in priority order: `.env` file, then real environment variables, then the `--provider` flag. On validation failure it turns Pydantic's error list into one short `CONFIG ERROR` message.
+
+### Production providers: `src/helpdesk_workspace/providers.py`
+
+```python
+"""One small interface, three providers.
+
+Every provider exposes the same method, complete(prompt) -> ProviderReply,
+so the rest of the agent never knows which provider answered. Switching
+providers is a configuration change, not a code change.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import httpx
+
+from helpdesk_workspace.config import ProviderConfig
+
+
+@dataclass(frozen=True)
+class ProviderReply:
+    provider: str
+    model: str
+    text: str
+
+
+class ProviderError(RuntimeError):
+    """A provider could not be reached or returned an unusable answer."""
+
+
+class MockProvider:
+    """Deterministic offline provider. No network, no cost, same answer every run."""
+
+    def __init__(self, config: ProviderConfig) -> None:
+        self.config = config
+
+    def complete(self, prompt: str) -> ProviderReply:
+        text = (
+            "MOCK ANSWER: connect with the current 2027 VPN policy and keep MFA on. "
+            f"(prompt had {len(prompt.split())} words)"
+        )
+        return ProviderReply("mock", "mock-deterministic", text)
+
+
+class ChatCompletionsProvider:
+    """Calls any server that speaks the OpenAI-compatible /chat/completions API.
+
+    Local Ollama serves that API at http://127.0.0.1:11434/v1, and hosted
+    providers serve it too, so one client covers both.
+    """
+
+    def __init__(self, config: ProviderConfig, transport: httpx.BaseTransport | None = None) -> None:
+        self.config = config
+        self.transport = transport
+
+    def complete(self, prompt: str) -> ProviderReply:
+        headers = {"Content-Type": "application/json"}
+        if self.config.secret_value():
+            headers["Authorization"] = f"Bearer {self.config.secret_value()}"
+        payload = {
+            "model": self.config.model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0,
+        }
+        url = self.config.base_url.rstrip("/") + "/chat/completions"
+        try:
+            with httpx.Client(timeout=self.config.timeout_seconds, transport=self.transport) as client:
+                response = client.post(url, json=payload, headers=headers)
+                response.raise_for_status()
+        except httpx.TimeoutException:
+            raise ProviderError(
+                f"{self.config.provider} did not answer within {self.config.timeout_seconds:g}s"
+            ) from None
+        except httpx.ConnectError:
+            raise ProviderError(
+                f"cannot connect to {self.config.provider} at {self.config.base_url}; "
+                "is the local server running?"
+            ) from None
+        except httpx.HTTPStatusError as exc:
+            raise ProviderError(
+                f"{self.config.provider} returned HTTP {exc.response.status_code}"
+            ) from None
+        data = response.json()
+        try:
+            text = data["choices"][0]["message"]["content"].strip()
+        except (KeyError, IndexError, TypeError, AttributeError):
+            raise ProviderError(f"{self.config.provider} returned an unexpected response shape") from None
+        return ProviderReply(self.config.provider, data.get("model", self.config.model), text)
+
+
+def build_provider(config: ProviderConfig, transport: httpx.BaseTransport | None = None):
+    """Return the provider named in the validated config."""
+    if config.provider == "mock":
+        return MockProvider(config)
+    return ChatCompletionsProvider(config, transport=transport)
+```
+
+**How it works, line by line**
+
+- `ProviderReply` carries the provider name, model and text, so every provider returns the same shape.
+- `MockProvider.complete()` returns a fixed sentence plus the prompt word count. It never touches the network, costs nothing, and gives the same answer on every run.
+- `ChatCompletionsProvider` calls any server that speaks the OpenAI-compatible `/chat/completions` API. Local Ollama serves it at `http://127.0.0.1:11434/v1`, so one client covers local and hosted providers.
+- `transport` lets tests inject `httpx.MockTransport`, a fake server inside the test.
+- The `Authorization: Bearer` header is added only when a key is set, so local Ollama receives no key.
+- `httpx.Client(timeout=self.config.timeout_seconds, ...)` applies the validated timeout to the request.
+- The three `except` blocks turn low-level errors into clear messages: a timeout, a refused connection ("is the local server running?"), and an HTTP error status.
+- The response parser reads `choices[0].message.content` and raises a clear `ProviderError` if the shape is unexpected.
+- `build_provider()` is the switch: `mock` returns `MockProvider`; `ollama` and `openai_compatible` return `ChatCompletionsProvider`.
+
+### Command-line check: `src/helpdesk_workspace/cli.py`
+
+```python
+"""Command-line entry point: show the active provider and ask it one question.
+
+    uv run python -m helpdesk_workspace.cli
+    uv run python -m helpdesk_workspace.cli --provider ollama
+    uv run python -m helpdesk_workspace.cli --show-config
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from helpdesk_workspace.config import ConfigError, load_config
+from helpdesk_workspace.providers import ProviderError, build_provider
+
+DEFAULT_QUESTION = "How do I connect to the company VPN?"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Help-desk workspace provider check")
+    parser.add_argument("--provider", choices=["mock", "ollama", "openai_compatible"])
+    parser.add_argument("--question", default=DEFAULT_QUESTION)
+    parser.add_argument("--show-config", action="store_true", help="print the safe config summary and exit")
+    args = parser.parse_args(argv)
+
+    try:
+        config = load_config(provider_override=args.provider)
+    except ConfigError as exc:
+        print(f"CONFIG ERROR: {exc}")
+        return 2
+
+    print("ACTIVE CONFIG:", config.safe_summary())
+    if args.show_config:
+        return 0
+
+    provider = build_provider(config)
+    print(f"QUESTION: {args.question}")
+    try:
+        reply = provider.complete(args.question)
+    except ProviderError as exc:
+        print(f"PROVIDER ERROR: {exc}")
+        return 1
+    print(f"REPLY from {reply.provider} ({reply.model}): {reply.text}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+- `--provider` is limited to the three choices and overrides the environment.
+- A `ConfigError` prints `CONFIG ERROR: ...` and exits with code 2.
+- `ACTIVE CONFIG:` prints the safe summary, and `--show-config` stops there.
+- A `ProviderError` prints `PROVIDER ERROR: ...` and exits with code 1.
+
+### Tests: offline and zero-cost
+
+```python
+"""Keep every test offline and independent of the developer's own environment."""
+
+import pytest
+
+AGENT_VARS = [
+    "AGENT_PROVIDER",
+    "AGENT_MODEL",
+    "AGENT_BASE_URL",
+    "AGENT_TIMEOUT_SECONDS",
+    "AGENT_API_KEY",
+]
+
+
+@pytest.fixture(autouse=True)
+def clean_agent_env(monkeypatch):
+    for name in AGENT_VARS:
+        monkeypatch.delenv(name, raising=False)
+```
+
+- The `clean_agent_env` fixture runs automatically before every test (`autouse=True`) and removes all five `AGENT_*` variables, so a developer's own environment cannot change test results.
+
+```python
+"""Configuration tests: defaults, the provider switch, validation and secret handling."""
+
+from pathlib import Path
+
+import pytest
+
+from helpdesk_workspace.config import ConfigError, load_config
+
+
+def test_default_provider_is_mock_and_offline():
+    config = load_config(environ={}, env_file=None)
+    assert config.provider == "mock"
+    assert config.base_url == ""
+    assert config.timeout_seconds == 30.0
+
+
+def test_env_switches_provider_to_ollama_with_local_default_url():
+    config = load_config(environ={"AGENT_PROVIDER": "ollama"}, env_file=None)
+    assert config.provider == "ollama"
+    assert config.base_url == "http://127.0.0.1:11434/v1"
+
+
+def test_command_line_override_beats_environment():
+    config = load_config(environ={"AGENT_PROVIDER": "ollama"}, env_file=None, provider_override="mock")
+    assert config.provider == "mock"
+
+
+def test_env_file_is_read_but_real_environment_wins(tmp_path: Path):
+    env_file = tmp_path / ".env"
+    env_file.write_text("AGENT_PROVIDER=ollama\nAGENT_MODEL=from-file\n", encoding="utf-8")
+    assert load_config(environ={}, env_file=env_file).model == "from-file"
+    assert load_config(environ={"AGENT_MODEL": "from-env"}, env_file=env_file).model == "from-env"
+
+
+def test_unknown_provider_is_rejected():
+    with pytest.raises(ConfigError, match="provider"):
+        load_config(environ={"AGENT_PROVIDER": "magic"}, env_file=None)
+
+
+@pytest.mark.parametrize("bad_timeout", ["0", "-5", "500", "soon"])
+def test_invalid_timeout_is_rejected(bad_timeout):
+    with pytest.raises(ConfigError, match="timeout_seconds"):
+        load_config(environ={"AGENT_TIMEOUT_SECONDS": bad_timeout}, env_file=None)
+
+
+def test_base_url_must_be_http():
+    with pytest.raises(ConfigError, match="base_url"):
+        load_config(environ={"AGENT_PROVIDER": "ollama", "AGENT_BASE_URL": "127.0.0.1:11434"}, env_file=None)
+
+
+def test_openai_compatible_requires_key_from_environment():
+    with pytest.raises(ConfigError, match="AGENT_API_KEY"):
+        load_config(environ={"AGENT_PROVIDER": "openai_compatible"}, env_file=None)
+
+
+def test_api_key_is_never_printed():
+    config = load_config(
+        environ={"AGENT_PROVIDER": "openai_compatible", "AGENT_API_KEY": "sk-test-secret-value"},
+        env_file=None,
+    )
+    assert "sk-test-secret-value" not in repr(config)
+    assert "sk-test-secret-value" not in config.safe_summary()
+    assert "api_key=set (hidden)" in config.safe_summary()
+```
+
+```python
+"""Provider tests that never touch the network and never cost money."""
+
+import httpx
+import pytest
+
+from helpdesk_workspace.config import load_config
+from helpdesk_workspace.providers import (
+    ChatCompletionsProvider,
+    MockProvider,
+    ProviderError,
+    build_provider,
+)
+
+
+def test_factory_returns_mock_by_default():
+    assert isinstance(build_provider(load_config(environ={}, env_file=None)), MockProvider)
+
+
+def test_factory_returns_http_client_for_ollama():
+    config = load_config(environ={"AGENT_PROVIDER": "ollama"}, env_file=None)
+    assert isinstance(build_provider(config), ChatCompletionsProvider)
+
+
+def test_mock_provider_is_deterministic():
+    provider = build_provider(load_config(environ={}, env_file=None))
+    first = provider.complete("How do I connect to the company VPN?")
+    second = provider.complete("How do I connect to the company VPN?")
+    assert first == second
+    assert first.provider == "mock"
+
+
+def fake_server(request: httpx.Request) -> httpx.Response:
+    assert request.url.path == "/v1/chat/completions"
+    return httpx.Response(
+        200,
+        json={"model": "qwen2.5:0.5b", "choices": [{"message": {"content": " Use the 2027 policy. "}}]},
+    )
+
+
+def test_ollama_request_is_parsed_without_network():
+    config = load_config(environ={"AGENT_PROVIDER": "ollama"}, env_file=None)
+    provider = build_provider(config, transport=httpx.MockTransport(fake_server))
+    reply = provider.complete("How do I connect to the company VPN?")
+    assert reply.text == "Use the 2027 policy."
+    assert reply.model == "qwen2.5:0.5b"
+
+
+def test_api_key_is_sent_as_bearer_header_only_when_set():
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["auth"] = request.headers.get("authorization")
+        return fake_server(request)
+
+    config = load_config(
+        environ={"AGENT_PROVIDER": "openai_compatible", "AGENT_API_KEY": "sk-test-secret-value"},
+        env_file=None,
+    )
+    build_provider(config, transport=httpx.MockTransport(handler)).complete("hi")
+    assert seen["auth"] == "Bearer sk-test-secret-value"
+
+    local = load_config(environ={"AGENT_PROVIDER": "ollama"}, env_file=None)
+    build_provider(local, transport=httpx.MockTransport(handler)).complete("hi")
+    assert seen["auth"] is None
+
+
+def test_connection_refused_becomes_clear_provider_error():
+    def refused(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("connection refused", request=request)
+
+    config = load_config(environ={"AGENT_PROVIDER": "ollama"}, env_file=None)
+    with pytest.raises(ProviderError, match="cannot connect"):
+        build_provider(config, transport=httpx.MockTransport(refused)).complete("hi")
+
+
+def test_timeout_becomes_clear_provider_error():
+    def slow(request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("too slow", request=request)
+
+    config = load_config(environ={"AGENT_PROVIDER": "ollama", "AGENT_TIMEOUT_SECONDS": "5"}, env_file=None)
+    with pytest.raises(ProviderError, match="within 5s"):
+        build_provider(config, transport=httpx.MockTransport(slow)).complete("hi")
+
+
+def test_http_error_status_becomes_clear_provider_error():
+    def unauthorized(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(401, json={"error": "bad key"})
+
+    config = load_config(
+        environ={"AGENT_PROVIDER": "openai_compatible", "AGENT_API_KEY": "sk-test"}, env_file=None
+    )
+    with pytest.raises(ProviderError, match="HTTP 401"):
+        build_provider(config, transport=httpx.MockTransport(unauthorized)).complete("hi")
+```
+
+- Config tests cover the mock default, switching to Ollama, the command-line override, `.env` priority, and every rejection: unknown provider, bad timeouts, URL without a scheme, and `openai_compatible` without a key. One test asserts the secret appears neither in `repr(config)` nor in `safe_summary()`.
+- Provider tests use `httpx.MockTransport` to check reply parsing, that the bearer header is sent only when a key exists, and that connection errors, timeouts and HTTP 401 become clear `ProviderError` messages.
+
+### Real output, verified
+
+```text
+$ uv run python naive/naive_setup.py
+NAIVE SETUP
+provider=openai_compatible model=example-chat-model base_url=https://api.example-provider.com/v1 api_key=sk-demo-REPLACE-ME-not-a-real-key
+Problems: the key is in the source, the provider is fixed, and no timeout is set.
+
+$ uv run python -m helpdesk_workspace.cli
+ACTIVE CONFIG: provider=mock model=qwen2.5:0.5b base_url=(none, offline) timeout=30s api_key=not set
+QUESTION: How do I connect to the company VPN?
+REPLY from mock (mock-deterministic): MOCK ANSWER: connect with the current 2027 VPN policy and keep MFA on. (prompt had 8 words)
+
+$ uv run python -m helpdesk_workspace.cli --provider ollama
+ACTIVE CONFIG: provider=ollama model=qwen2.5:0.5b base_url=http://127.0.0.1:11434/v1 timeout=30s api_key=not set
+QUESTION: How do I connect to the company VPN?
+REPLY from ollama (qwen2.5:0.5b): To connect to the company's VPN, ...
+
+$ AGENT_PROVIDER=magic uv run python -m helpdesk_workspace.cli
+CONFIG ERROR: provider: Input should be 'mock', 'ollama' or 'openai_compatible'
+
+$ AGENT_TIMEOUT_SECONDS=soon uv run python -m helpdesk_workspace.cli
+CONFIG ERROR: timeout_seconds: Input should be a valid number, unable to parse string as a number
+
+$ AGENT_PROVIDER=openai_compatible uv run python -m helpdesk_workspace.cli
+CONFIG ERROR: config: openai_compatible needs AGENT_API_KEY in the environment; never write it in code
+
+$ AGENT_PROVIDER=openai_compatible AGENT_API_KEY=sk-test-secret-value uv run python -m helpdesk_workspace.cli --show-config
+ACTIVE CONFIG: provider=openai_compatible model=qwen2.5:0.5b base_url=https://api.openai.com/v1 timeout=30s api_key=set (hidden)
+
+$ AGENT_PROVIDER=ollama AGENT_BASE_URL=http://127.0.0.1:11999/v1 uv run python -m helpdesk_workspace.cli
+ACTIVE CONFIG: provider=ollama model=qwen2.5:0.5b base_url=http://127.0.0.1:11999/v1 timeout=30s api_key=not set
+PROVIDER ERROR: cannot connect to ollama at http://127.0.0.1:11999/v1; is the local server running?
+
+$ uv run python -m pytest -q
+20 passed in 0.17s
+```
+
+The local `qwen2.5:0.5b` reply is shortened above; the small model answers from its own training, not from the help-desk documents. Grounding answers in documents is added in the RAG lessons.
+
+### Naive vs. production
+
+| Concern | Naive setup | Production workspace |
+|---|---|---|
+| API key | Written in source and printed | Environment variable, `SecretStr`, shown as hidden |
+| Provider | Fixed in code | `AGENT_PROVIDER` or `--provider` switch |
+| Python version | Whatever is installed | `.python-version` and `requires-python` |
+| Dependencies | Latest versions, drift over time | `uv.lock` with exact versions and hashes |
+| Timeout | None | Validated, default 30 s, at most 120 s |
+| Bad settings | Fail later, confusingly | `CONFIG ERROR` before any request |
+| Tests | Call real services, cost money | 20 offline tests with a mock transport |
