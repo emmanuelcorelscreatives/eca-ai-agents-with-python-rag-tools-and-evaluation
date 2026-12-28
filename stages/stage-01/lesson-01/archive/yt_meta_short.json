@@ -1,0 +1,15 @@
+{
+  "title": "RAG Workflow or AI Agent? Ask Who Decides the Next Step",
+  "description": "A help-desk assistant answered from a retired 2024 VPN guide. See how a naive prompt, a deterministic RAG workflow, and a bounded agent handle the same documents.\n\n#aiagents #rag #python #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "rag",
+    "python",
+    "workflows"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Which question would you ask first for a help desk: are the steps known in advance, or does the next step depend on what an earlier step found? Share your answer, or ask your Lesson 1 question below."
+}

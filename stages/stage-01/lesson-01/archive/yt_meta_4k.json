@@ -1,0 +1,20 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 1: RAG vs. Workflows vs. Autonomous Agents",
+  "description": "Lesson 1 of AI Agents with Python 2027: RAG, Tools & Evaluation compares three ways to build an IT help-desk assistant on the same synthetic documents: a naive single prompt, a deterministic RAG workflow, and a bounded tool-calling agent. You see the real output when a stale 2024 VPN guide, a conflicting MFA note, a restricted HR note, and a ticket request expose each design, then walk through the Python line by line.\n\n0:00 A confident answer from a retired guide\n0:58 Why teams pick the wrong architecture\n1:51 Three architectures, three kinds of control\n2:58 Three librarians at the help desk\n3:51 The synthetic help-desk corpus\n5:18 Naive prompt: stale and conflicting answers\n6:41 Restricted notes, ticket requests, and the loop guard\n8:07 The naive code, line by line\n9:23 The deterministic RAG workflow, line by line\n11:01 The bounded agent loop, line by line\n12:31 Tests and a smaller step budget\n13:10 Decision matrix, production reality, and recap\n14:40 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "rag",
+    "ai agents",
+    "agentic workflows",
+    "tool calling",
+    "python ai",
+    "llm evaluation",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson01.srt",
+  "pinned_comment": "Which design would you start with for a help desk that only answers policy questions: a deterministic RAG workflow or a bounded agent? Tell us why, or ask your Lesson 1 question below!\n\nCommands and line-by-line explanations are in the downloadable course guide."
+}

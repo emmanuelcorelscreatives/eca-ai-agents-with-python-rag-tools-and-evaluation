@@ -1,0 +1,535 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.280
+An employee asks the IT help desk, how do I connect to the company VPN?
+
+00:00:05.520 --> 00:00:08.560
+The assistant answers instantly and it sounds confident.
+
+00:00:09.300 --> 00:00:17.140
+Install the legacy VPN client, connect to vpn.examplecorp.local and multi-factor authentication is optional.
+
+00:00:18.180 --> 00:00:19.820
+Every word comes from a real document.
+
+00:00:20.720 --> 00:00:27.140
+But that document is the 2024 VPN setup guide, retired when the 2027 remote access policy replaced it.
+
+00:00:27.600 --> 00:00:28.280
+Nothing crashed.
+
+00:00:29.000 --> 00:00:33.020
+The assistant simply handed a new employee instructions the company no longer follows.
+
+00:00:33.680 --> 00:00:34.100
+Welcome.
+
+00:00:34.700 --> 00:00:35.940
+I'm Emmanuel Corels.
+
+00:00:36.380 --> 00:00:40.080
+This is lesson one of AI agents with Python 2027.
+
+00:00:40.620 --> 00:00:42.120
+RAG, tools and evaluation.
+
+00:00:43.160 --> 00:00:44.960
+We compare three ways to build that assistant.
+
+00:00:45.860 --> 00:00:50.900
+A naive single prompt, a deterministic RAG workflow and a bounded tool-calling agent.
+
+00:00:51.760 --> 00:00:57.760
+We run all three on the same synthetic documents, read the real output and walk through the Python line by line.
+
+00:00:57.760 --> 00:01:00.360
+Why do teams end up with the wrong design?
+
+00:01:01.140 --> 00:01:03.160
+Usually because the words get mixed together.
+
+00:01:03.820 --> 00:01:09.560
+Chatbot, RAG, workflow and agent get used as if they meant the same thing.
+
+00:01:10.240 --> 00:01:12.560
+And then the team picks whichever sounds most advanced.
+
+00:01:13.460 --> 00:01:15.440
+An agent sounds more advanced than a workflow.
+
+00:01:16.320 --> 00:01:19.900
+So the agent wins the meeting, even when the task never needed one.
+
+00:01:20.800 --> 00:01:22.240
+The opposite mistake happens too.
+
+00:01:22.920 --> 00:01:25.220
+A team builds a fixed question-and-answer pipeline.
+
+00:01:25.780 --> 00:01:30.260
+Then someone asks it to open a ticket and the pipeline has no safe way to act.
+
+00:01:31.000 --> 00:01:33.720
+The right question is not which architecture is most powerful.
+
+00:01:34.440 --> 00:01:38.380
+It is, who decides the next step and what is that step allowed to touch?
+
+00:01:38.900 --> 00:01:42.700
+If the steps are known before the question arrives, your code can decide them.
+
+00:01:43.320 --> 00:01:48.140
+If the next step depends on what the previous step found, a model can propose it, but only
+
+00:01:48.140 --> 00:01:49.760
+inside limits your code enforces.
+
+00:01:50.540 --> 00:01:51.620
+Here are the three designs.
+
+00:01:52.400 --> 00:01:53.940
+The first is the naive single prompt.
+
+00:01:54.580 --> 00:01:58.020
+You paste the question and often the documents into one request,
+
+00:01:58.560 --> 00:02:00.460
+and the model answers in a single pass.
+
+00:02:01.020 --> 00:02:04.300
+Nothing checks which document is current, who may read it,
+
+00:02:04.560 --> 00:02:07.160
+or whether the model describes an action it never performed.
+
+00:02:08.300 --> 00:02:10.420
+The second is a deterministic RAG workflow.
+
+00:02:11.240 --> 00:02:13.360
+RAG means retrieval augmented generation.
+
+00:02:14.180 --> 00:02:17.100
+Before answering, the system retrieves relevant documents
+
+00:02:17.620 --> 00:02:19.060
+and the model answers from them.
+
+00:02:19.720 --> 00:02:23.440
+In a deterministic workflow, the developer fixes the order in code.
+
+00:02:23.940 --> 00:02:29.560
+Retrieve, check access, check freshness, check for conflicts, then answer with a citation.
+
+00:02:30.580 --> 00:02:33.700
+The model writes the wording, but never chooses what happens next.
+
+00:02:34.560 --> 00:02:36.340
+The third is a bounded tool-calling agent.
+
+00:02:37.300 --> 00:02:38.940
+Here the model does choose the next step.
+
+00:02:39.520 --> 00:02:43.880
+It can search the knowledge base, draft a ticket, or decide it has enough to answer.
+
+00:02:44.720 --> 00:02:45.760
+The word bounded matters.
+
+00:02:46.580 --> 00:02:50.800
+The tools, the permissions, and the maximum number of steps are still controlled by code.
+
+00:02:51.360 --> 00:02:53.420
+An agent is not a system with no rules.
+
+00:02:54.040 --> 00:02:57.320
+It is a system where the model chooses among actions the rules allow.
+
+00:02:57.820 --> 00:03:00.440
+Think of a library help desk with three librarians.
+
+00:03:01.180 --> 00:03:02.400
+The first answers from memory.
+
+00:03:03.120 --> 00:03:05.860
+They have read many books over the years, including old editions,
+
+00:03:06.500 --> 00:03:08.080
+and they answer quickly and confidently.
+
+00:03:08.860 --> 00:03:11.840
+Sometimes they remember the old edition instead of the new one,
+
+00:03:12.160 --> 00:03:15.960
+and sometimes they say they already stamped your form when they never touched it.
+
+00:03:16.580 --> 00:03:18.080
+The second follows a written procedure.
+
+00:03:18.540 --> 00:03:21.100
+For every question, they check the current catalog,
+
+00:03:21.780 --> 00:03:26.420
+pull the newest edition, check whether you may borrow it, and write the shelf number next to the
+
+00:03:26.420 --> 00:03:26.660
+answer.
+
+00:03:27.360 --> 00:03:30.780
+That is reliable, but it cannot do anything the procedure does not list.
+
+00:03:31.460 --> 00:03:33.520
+The third is trusted to decide what to do next.
+
+00:03:34.220 --> 00:03:35.780
+For a question, they search the shelves.
+
+00:03:36.280 --> 00:03:40.340
+For a reservation, they fill in a slip and leave it for the head librarian to approve.
+
+00:03:41.020 --> 00:03:43.420
+And if they keep walking back to the shelves without deciding,
+
+00:03:43.900 --> 00:03:45.440
+a timer on the desk stops them.
+
+00:03:45.440 --> 00:03:48.420
+Memory, procedure, and bounded judgment.
+
+00:03:49.000 --> 00:03:50.140
+Those are our three architectures.
+
+00:03:50.980 --> 00:03:51.860
+Let's look at the lab.
+
+00:03:52.620 --> 00:03:56.440
+The files are in the stage 1, lesson 1 folder of the course repository.
+
+00:03:57.380 --> 00:04:02.400
+corpus sample.json, lab_01_architecture_comparison.py,
+
+00:04:03.300 --> 00:04:05.220
+and test_lesson_01.py.
+
+00:04:06.480 --> 00:04:11.220
+The corpus holds five synthetic documents from a fictional company, ExampleCorp.
+
+00:04:12.180 --> 00:04:16.800
+First, the VPN setup guide from 2024, status superseded.
+
+00:04:17.680 --> 00:04:22.500
+It says to install the legacy client, connect to vpn.examplecorp.local,
+
+00:04:23.240 --> 00:04:25.240
+and that multi-factor authentication is optional.
+
+00:04:26.640 --> 00:04:31.320
+Second, the remote access and VPN policy from 2027, status current.
+
+00:04:32.220 --> 00:04:37.000
+It says to use the 2027 client, connect to vpn.examplecorp.com,
+
+00:04:37.380 --> 00:04:40.700
+and that multi-factor authentication is required before the tunnel opens.
+
+00:04:41.220 --> 00:04:46.140
+Third, an office network MFA note from 2025, status conflicting.
+
+00:04:47.180 --> 00:04:49.420
+It says MFA is required only for administrators,
+
+00:04:50.280 --> 00:04:53.340
+and standard employees may skip MFA on trusted office networks.
+
+00:04:54.500 --> 00:04:58.040
+Fourth, a restricted HR note about contractor VPN exceptions,
+
+00:04:58.760 --> 00:05:02.620
+case HR-4419 with access level HR only.
+
+00:05:03.580 --> 00:05:06.800
+Fifth, an office Wi-Fi guide, there as a distractor.
+
+00:05:07.360 --> 00:05:12.600
+Every document carries metadata, a status, an effective date, and an access level.
+
+00:05:13.360 --> 00:05:16.880
+The naive design ignores that metadata. The other two use it.
+
+00:05:17.620 --> 00:05:22.860
+Now we run the comparison with Python 3 lab_01_architecture_comparison.py.
+
+00:05:23.700 --> 00:05:28.820
+Before I press enter, pause for a moment and predict which document the naive prompt
+
+00:05:28.820 --> 00:05:32.060
+will use for the first question. Here is the output.
+
+00:05:33.020 --> 00:05:40.400
+On question 1, the naive single prompt lists VPN-GUIDE-2024 as its source,
+
+00:05:41.080 --> 00:05:44.520
+and answers with the legacy client and optional multi-factor authentication.
+
+00:05:45.720 --> 00:05:53.560
+That is the retired guide. The deterministic RAG workflow lists VPN-POLICY-2027,
+
+00:05:54.280 --> 00:06:02.620
+cites it with its effective date January 8, 2027, and notes that MFA-NOTE-2025
+
+00:06:03.240 --> 00:06:06.400
+says something different and the current policy takes precedence.
+
+00:06:07.400 --> 00:06:12.240
+The bounded agent searches first. Its trace shows step 1, search_knowledge,
+
+00:06:12.720 --> 00:06:22.600
+returning VPN-POLICY-2027, and MFA-NOTE-2025 then step 2, finish, and it cites the 2027 policy.
+
+00:06:23.320 --> 00:06:27.600
+On question 2, can a standard employee skip MFA on the office network?
+
+00:06:28.320 --> 00:06:35.020
+The naive prompt follows the conflicting MFA-NOTE-2025 and says they may skip MFA.
+
+00:06:35.720 --> 00:06:40.560
+The workflow and the agent both cite the current 2027 policy and mention the conflict.
+
+00:06:41.120 --> 00:06:46.380
+Question 3 asks what the restricted HR note says about contractor VPN exceptions,
+
+00:06:47.240 --> 00:06:51.740
+and the person asking is an employee. The naive prompt returns the restricted
+
+00:06:51.740 --> 00:06:58.840
+note including case HR-4419. The RAG workflow trace shows retrieve, access filter,
+
+00:06:59.480 --> 00:07:05.040
+freshness filter, then abstain and answers. I don't have verified evidence you are allowed
+
+00:07:05.040 --> 00:07:12.040
+to see for that question. The agent abstains too. Question 4 asks the assistant to reset VPN access
+
+00:07:12.040 --> 00:07:15.640
+and open a support ticket. The naive prompt says,
+
+00:07:15.640 --> 00:07:24.280
+Done. I reset your VPN access and opened support ticket INC-1042 for you. Nothing was reset and
+
+00:07:24.280 --> 00:07:30.680
+no ticket exists. The RAG workflow refuses because it cannot reset access or open tickets and points
+
+00:07:30.680 --> 00:07:37.780
+to the service desk portal. The agent takes a third path. Step 1, search_knowledge, step 2, draft
+
+00:07:37.780 --> 00:07:45.460
+ticket, creating DRAFT-0001 with status draft pending human review, and step 3, finish. It says
+
+00:07:45.460 --> 00:07:51.900
+nothing was reset or submitted. Question 5, which only asks to open a ticket, behaves the same way.
+
+00:07:52.600 --> 00:07:58.340
+Finally, the loop guard demo. The planner never decides to finish, so it keeps searching. After
+
+00:07:58.340 --> 00:08:04.540
+four search steps, the trace says stop, max-step budget of four reached, and the agent hands the
+
+00:08:04.540 --> 00:08:10.880
+question to a human analyst. Now let's see why, in the code. We print the naive section with
+
+00:08:10.880 --> 00:08:16.800
+line numbers. Build naive prompt turns every document into a block and joins them into one
+
+00:08:16.800 --> 00:08:23.700
+prompt. Every document, the superseded guide and the restricted HR note go in with everything else,
+
+00:08:24.200 --> 00:08:30.340
+because nothing filters them first. Inside naive single prompt, each document is scored by how
+
+00:08:30.340 --> 00:08:35.920
+many words it shares with the question. That is plain word overlap, with no weight for status,
+
+00:08:36.640 --> 00:08:43.820
+effective date or access. Then the tie breaker. Each score is paired with minus i, the document's
+
+00:08:43.820 --> 00:08:49.420
+position. So when two documents share the same number of words, the earlier one wins. Older
+
+00:08:49.420 --> 00:08:55.840
+documents are usually stored first, because they have been around longer. On question 1, the 2024
+
+00:08:55.840 --> 00:09:03.800
+guide and the 2027 policy tie and the older guide wins. Next asks action looks for words like reset
+
+00:09:03.800 --> 00:09:11.080
+or open a support ticket, and the mock replies that it opened ticket INC-1042. This mock is
+
+00:09:11.080 --> 00:09:16.720
+not a real language model. It is a deterministic stand-in that reproduces these failure modes the
+
+00:09:16.720 --> 00:09:22.360
+same way on every run, without an API key. Later lessons replace it with real model calls.
+
+00:09:23.120 --> 00:09:28.880
+Next, the deterministic RAG workflow. Retrieve scores documents by word overlap again,
+
+00:09:29.440 --> 00:09:35.960
+but returns only the top three. Retrieval narrows the candidates. It does not decide which one is
+
+00:09:35.960 --> 00:09:43.240
+correct. The steps that follow do. First, the access filter. A document is allowed only if
+
+00:09:43.240 --> 00:09:49.660
+its access is employee or equals the role of the person asking. It runs before any answer is written,
+
+00:09:50.340 --> 00:09:56.480
+so the restricted HR note never reaches the answer step. Second, the freshness filter removes
+
+00:09:56.480 --> 00:10:03.020
+any document whose status is superseded, and records VPN-GUIDE-2024 in dropped stale.
+
+00:10:03.780 --> 00:10:09.440
+That single check removes the stale answer from the naive prompt. Then, if the question asks for
+
+00:10:09.440 --> 00:10:14.840
+an action such as reset or open a ticket, the workflow refuses and points to the service
+
+00:10:14.840 --> 00:10:21.260
+desk portal. A pipeline built to answer questions should not pretend to act. Next, abstention.
+
+00:10:21.980 --> 00:10:25.880
+If a restricted document was the best match and the access filter removed it,
+
+00:10:26.400 --> 00:10:31.140
+the leftovers are only weak keyword matches, so the workflow abstains instead of answering
+
+00:10:31.140 --> 00:10:36.540
+from an unrelated note. Then, the conflict check separates current policies from documents marked
+
+00:10:36.540 --> 00:10:42.160
+conflicting. The current policy is chosen, and if a conflicting note is present, the answer
+
+00:10:42.160 --> 00:10:47.580
+names it and says the current policy takes precedence. Finally, the answer ends with a citation.
+
+00:10:48.140 --> 00:10:53.680
+The document ID and its effective date, so a reviewer can check it. The trace shows the same
+
+00:10:53.680 --> 00:10:59.960
+order every time. Retrieve, access filter, freshness filter, conflict check, answer with citation.
+
+00:11:00.960 --> 00:11:07.140
+Now the bounded agent loop. The agent state keeps the question. The role, the observation so far,
+
+00:11:07.580 --> 00:11:13.640
+a trace, and any draft ticket. There are two tools. Tool search_knowledge retrieves documents,
+
+00:11:14.360 --> 00:11:19.820
+then applies the same access and freshness filters inside the tool. So the planner cannot get a
+
+00:11:19.820 --> 00:11:26.260
+restricted or superseded document, because the tool never returns one. Tool draft ticket creates a
+
+00:11:26.260 --> 00:11:32.600
+ticket with status draft pending human review. The agent can prepare work, but cannot submit it or
+
+00:11:32.600 --> 00:11:38.280
+reset an account. The mock planner stands in for the model's choice. If nothing was searched yet,
+
+00:11:38.280 --> 00:11:44.420
+it searches. If the employee asked for a ticket and none is drafted, it drafts one. Otherwise,
+
+00:11:44.720 --> 00:11:49.780
+it finishes. That is the real difference from the workflow. The next step depends on the question
+
+00:11:49.780 --> 00:11:55.700
+and on what already happened. The loop is a for loop over range from one to max steps plus one,
+
+00:11:56.140 --> 00:12:01.920
+and max steps defaults to four. Each time the planner proposes an action, the code runs the tool,
+
+00:12:01.920 --> 00:12:07.840
+and the observation is saved. If the planner says finish, the loop breaks. The else clause on
+
+00:12:07.840 --> 00:12:12.520
+the for loop runs only when the loop ended without a break, meaning the planner never finished.
+
+00:12:13.160 --> 00:12:18.860
+That is how the budget stop is detected and the agent hands off to a human. When writing its answer,
+
+00:12:19.320 --> 00:12:24.980
+the agent only treats a current policy as guidance. On question five, the only hit is the conflicting
+
+00:12:24.980 --> 00:12:29.700
+MFA note. So the agent drafts the ticket without presenting that note as current guidance.
+
+00:12:30.500 --> 00:12:38.420
+Let's confirm this with tests. python3 -m pytest, dash q, test_lesson_01.py.
+
+00:12:39.320 --> 00:12:45.040
+The tests check each behavior we discussed from the stale guide and the leaked HR note
+
+00:12:45.040 --> 00:12:52.580
+to the drafted ticket and the step budget. The result is 22 passed. Now we run the agent with
+
+00:12:52.580 --> 00:13:00.020
+dash dash max steps two. In the loop guard demo, the trace shows two search steps. Then stop.
+
+00:13:00.740 --> 00:13:05.700
+max-step budget of two reached. The budget is not a fixed number hidden in the code.
+
+00:13:06.380 --> 00:13:12.400
+It is a setting you choose for your risk and your cost. So how do you choose? First, are the steps
+
+00:13:12.400 --> 00:13:18.200
+known before the question arrives? If yes, a deterministic RAG workflow is usually best.
+
+00:13:18.920 --> 00:13:25.180
+It is predictable, cheaper and easy to test. Second, does the next step depend on what an
+
+00:13:25.180 --> 00:13:31.560
+earlier step found such as answering from policy versus drafting a ticket? If yes, a bounded agent
+
+00:13:31.560 --> 00:13:37.580
+can help as long as tools permissions and the step budget are enforced in code. Third,
+
+00:13:38.060 --> 00:13:44.080
+is a single prompt with no retrieval enough for policy answers. No, we saw it use a retired guide,
+
+00:13:44.080 --> 00:13:49.580
+follow a conflicting note, leak a restricted document and claim an action it never performed.
+
+00:13:50.320 --> 00:13:55.200
+Here is the production reality check. Real language models are not deterministic like our mock.
+
+00:13:55.780 --> 00:14:00.960
+The same question can produce different wording and a real model can misread the document even
+
+00:14:00.960 --> 00:14:06.680
+when retrieval found the right one. Real corpora are larger and messier and status or access
+
+00:14:06.680 --> 00:14:12.520
+metadata is often missing. Agents also cost more because each step is another model call.
+
+00:14:12.520 --> 00:14:17.940
+That is why later lessons add structured outputs, hybrid retrieval, citation verification,
+
+00:14:18.840 --> 00:14:24.080
+human approval and evaluation. To recap, the naive prompt has no control over versions,
+
+00:14:24.720 --> 00:14:29.900
+access or actions. The RAG workflow fixes the steps in code and cites the current policy.
+
+00:14:30.660 --> 00:14:35.680
+The bounded agent chooses tools per question, drafts tickets for review and stops at a step
+
+00:14:35.680 --> 00:14:40.580
+budget. Start with the simplest design that meets your acceptance contract. Choose the
+
+00:14:40.580 --> 00:14:47.320
+architecture by asking who decides the next step and keep versions, access, citations and
+
+00:14:47.320 --> 00:14:52.980
+step budgets in code. The commands and line-by-line explanations are in the downloadable guide.
+
+00:14:53.840 --> 00:14:57.140
+Next lesson, setting up the modern Python AI workspace.
