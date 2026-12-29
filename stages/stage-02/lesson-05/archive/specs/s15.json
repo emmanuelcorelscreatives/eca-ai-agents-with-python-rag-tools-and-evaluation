@@ -1,0 +1,78 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 50,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Production",
+      "accent_color": "orange",
+      "subtitle": "What changes when retries leave the lab"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "storm",
+      "icon": "lucide:cloud-lightning",
+      "color": "red",
+      "label": "Retry Storm",
+      "sublabel": "Three retries can triple the traffic",
+      "t_in": -1,
+      "x": 340,
+      "y": 450,
+      "w": 540,
+      "h": 210
+    },
+    {
+      "id": "jitter",
+      "icon": "lucide:shuffle",
+      "color": "orange",
+      "label": "Backoff + Jitter",
+      "sublabel": "Spread retries out over time",
+      "t_in": 5,
+      "x": 960,
+      "y": 420,
+      "w": 560,
+      "h": 210
+    },
+    {
+      "id": "idem",
+      "icon": "lucide:key-round",
+      "color": "cyan",
+      "label": "Idempotency Key",
+      "sublabel": "A retried ticket must not duplicate",
+      "t_in": 20,
+      "x": 1580,
+      "y": 420,
+      "w": 540,
+      "h": 210
+    },
+    {
+      "id": "budget",
+      "icon": "lucide:hourglass",
+      "color": "green",
+      "label": "Total Time Budget",
+      "sublabel": "Set by the user's patience",
+      "t_in": 30,
+      "x": 640,
+      "y": 780,
+      "w": 560,
+      "h": 200
+    },
+    {
+      "id": "ver",
+      "icon": "lucide:pin",
+      "color": "purple",
+      "label": "Record the Model",
+      "sublabel": "Store the version with every answer",
+      "t_in": 37,
+      "x": 1300,
+      "y": 780,
+      "w": 560,
+      "h": 200
+    }
+  ],
+  "connectors": []
+}

@@ -1,0 +1,108 @@
+{
+  "lesson": "Stage 2 Lesson 5: Provider-Agnostic Model Clients, Timeouts, Bounded Retries & Version Pinning",
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the help desk that waited forever",
+      "visual": "terminal",
+      "text": "The help desk stopped answering at 9:02. No error. No timeout message. Just a spinner, because the model server accepted the connection and then went quiet. The code had no timeout, so it waited. And waited. When the server came back and started returning errors, the same code retried instantly, again and again, with no limit. A model call is a network call, and a network call can hang, fail for a moment, or quietly change. This lesson builds one client that handles all three."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "motion",
+      "text": "Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation. I'm Emmanuel Corels, and this is Lesson 5, the first lesson of Stage 2: provider-agnostic model clients, timeouts, bounded retries, and version pinning. Stage 1 chose the architecture, set up the workspace, wrote the acceptance contract, and mapped the trust boundaries. Now the agent has to talk to a model. By the end, you will have one client interface that works over a mock, local Ollama, and an OpenAI-compatible cloud API, with timeouts, a retry budget, and a pinned model version, checked by thirteen offline pytest tests."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive client",
+      "visual": "terminal",
+      "text": "Start with the failure. The file naive/naive_client.py is the failure-first example in the Lesson 5 folder of the course repository, stages, stage 02, lesson 05. Look at naive_call. It builds the payload, and then calls httpx post with timeout set to None. None means no timeout at all. If the server accepts the connection and never answers, this line waits forever. Now look at naive_with_endless_retries. The loop says while True. When the status is not 200, it prints retrying immediately and goes straight back to the top. There is no maximum number of attempts, and there is no pause between attempts. The safety cap exists only so this demo can end. And in main, the latest scenario sets the model to the word latest. Latest is a moving tag. It points at whatever model the server currently calls newest. Run the slow scenario. The stub server waits three seconds before answering. The naive client waits the whole three seconds, and the output says no timeout was set. Three seconds is harmless. Three hours is an outage. Run the down scenario, where the server answers HTTP 503 every time. Attempt 1, attempt 2, all the way to attempt 6, each retrying immediately, until the demo safety cap stops it. The naive loop itself never stops. Run the latest scenario. We requested latest, and the line answered by says helpdesk-mini:2027-06. The model changed, and nothing in the code noticed."
+    },
+    {
+      "id": "s04",
+      "title": "Taxi dispatcher analogy",
+      "visual": "motion",
+      "text": "Think of a taxi dispatcher. A customer calls and asks for a ride. The dispatcher does not care which taxi company sends the car, as long as the car arrives and the trip is the one that was booked. So the dispatcher uses one order form for every company. That order form is the client interface. The dispatcher also keeps a stopwatch. If a company does not confirm within a set time, the dispatcher stops waiting. That is the timeout. If a company says all cars are busy right now, the dispatcher calls back, but waits a little longer between calls, and only calls a few times. That is a bounded retry with backoff. If the company says your account is closed, calling again will not help, so the dispatcher stops. And the booking names the exact car type, not whatever is newest today. That is version pinning. One order form, a stopwatch, a limited number of callbacks, and an exact car type. Those are the four ideas in this lesson."
+    },
+    {
+      "id": "s05",
+      "title": "One interface, three providers",
+      "visual": "motion",
+      "text": "Here is the design. At the top is the help-desk agent. It calls one method, complete, and receives one kind of reply. Below that is the shared client layer, which owns the timeout, the retry loop, and the version check. Underneath are three providers. The mock returns a fixed answer, with no network and no cost. Ollama runs locally and speaks the chat completions API. The cloud provider speaks the same chat completions API over the internet. Because Ollama and the cloud share one API shape, one HTTP client class covers both. Only the base URL and the API key change. Switching providers is a configuration change, not a rewrite of the agent."
+    },
+    {
+      "id": "s06",
+      "title": "model_pins.json and config.py",
+      "visual": "terminal",
+      "text": "The pins live in model_pins.json. Print it. The mock is pinned to mock-deterministic-2027. Ollama is pinned to helpdesk-mini:2027-01. The cloud provider is pinned to helpdesk-cloud-2027-01. The note says never use latest, because the server may move that tag to a new model without telling you. Now the settings, in config.py, lines 32 to 57. ClientConfig is a Pydantic model. Provider must be mock, ollama, or openai_compatible. Connect timeout defaults to 2 seconds, and read timeout to 10 seconds. They are separate because connecting to a dead server and waiting for a slow answer are different problems. Max attempts defaults to 3, and it cannot be more than 5, so a typo cannot create a hundred retries. Backoff base is half a second, the backoff cap is 4 seconds, and the total budget is 20 seconds. The API key is a SecretStr, so it is hidden when printed. Then check_pin_and_url. If the model is latest, default, or ends with latest, it raises an error that says this is a moving tag. If the model is not the pinned model for that provider, it raises an error too. Try it. Ask for the model latest. The output says CONFIG ERROR, model latest is a moving tag. Ask for helpdesk-mini:2027-06. The output says it is not the pinned ollama model helpdesk-mini:2027-01. Both are refused before any request is sent."
+    },
+    {
+      "id": "s07",
+      "title": "The same question through three providers",
+      "visual": "terminal",
+      "text": "Now send the same question through all three providers with the compare flag. The mock answers first. It says RESULT OK after 1 attempt, answered by mock / mock-deterministic-2027, and the answer starts with MOCK ANSWER. Then ollama. The demo starts the local stub server from stub_server.py, an offline stand-in for the model server, so no Ollama install and no key are needed. RESULT OK after 1 attempt, answered by ollama / helpdesk-mini:2027-01. Then openai_compatible, again through the stub. RESULT OK, answered by openai_compatible / helpdesk-cloud-2027-01, and the API key line says set (hidden). The key was used, and it was never printed. Three providers, one output shape. The agent reads RESULT, answered by, and answer, and it does not need to know which provider produced them."
+    },
+    {
+      "id": "s08",
+      "title": "client.py: the reply, the errors, and the interface",
+      "visual": "terminal",
+      "text": "Open client.py, lines 18 to 55. Line 18 lists the retryable status codes: 429, 500, 502, 503, and 504. 429 means too many requests. The 5xx codes mean the server failed. These can succeed later, so they are worth retrying. ModelReply is the one reply shape: provider, model, text, attempts, and elapsed seconds. Then the errors. ModelClientError is the base class. TransientError means a temporary failure, such as a timeout, a connection problem, 429, or 5xx, and it can carry a retry_after value from the server. PermanentError means retrying cannot fix it, such as a bad request or a rejected key. RetryBudgetExceeded means every allowed attempt failed, or the time budget ran out. ModelVersionMismatch means the server answered with a different model than the pinned one. ModelClient is a Protocol with one method, complete, which takes a prompt and returns a ModelReply. Any object with that method is a client. That is what provider-agnostic means in code."
+    },
+    {
+      "id": "s09",
+      "title": "client.py: timeouts in the HTTP client",
+      "visual": "terminal",
+      "text": "Now the HTTP client, lines 122 to 178. The docstring says one class covers local Ollama and hosted providers, because both speak POST chat completions. In the constructor, httpx Timeout gets four values. Connect uses connect_timeout_s, the time allowed to open the connection. Read uses read_timeout_s, the time allowed to wait for the server to send data. Write uses the read timeout, and pool uses the connect timeout. Without these, a silent server holds the request open. In _send_once, the headers start with Content-Type application/json. If an API key exists, the Authorization header is added as a Bearer token. The payload sends the pinned model, the prompt as a user message, and temperature 0, so answers are as repeatable as the model allows. The URL is the base URL plus /chat/completions. If httpx raises TimeoutException, the client raises TransientError, because a timeout may be temporary. A ConnectError is also transient. If the status is in RETRYABLE_STATUS, it reads the Retry-After header and raises TransientError with that value. If the status is any other 400 or above, such as 401, it raises PermanentError and says not retrying. Then it reads the JSON. If the shape is unexpected, that is a PermanentError, because sending the same request again will not repair a broken response. Finally it returns the model name the server reported, and the text. Complete passes this function into call_with_retries."
+    },
+    {
+      "id": "s10",
+      "title": "client.py: bounded retries and backoff",
+      "visual": "terminal",
+      "text": "The retry logic is in two functions, lines 58 to 103. Backoff_delay computes the wait. It takes backoff base times 2 to the power of attempt minus 1, and never goes above the cap. With the defaults, that is half a second, then 1, then 2, then 4, and it stays at 4. Growing the wait gives an overloaded server time to recover. If the server sent Retry-After, the delay is at least that long, still capped, so a server asking for a minute does not stall the agent for a minute. Call_with_retries runs the loop. It records the start time. The for loop counts from 1 to max_attempts, so the number of tries has a hard ceiling. If send_once raises PermanentError, it is re-raised immediately. No retry. If it raises TransientError, the error is saved. If this was the last allowed attempt, the loop stops. Otherwise it computes the delay. If the time already spent plus the delay would pass the total budget, it raises RetryBudgetExceeded. That second limit matters: three slow timeouts could otherwise take far longer than the attempt count suggests. Then it sleeps for the delay and tries again. When a call succeeds, line 96 compares the model the server reported with the pinned model. If they differ, it raises ModelVersionMismatch, and the answer is not returned. If they match, it returns the reply with the attempt count. After the loop, it raises RetryBudgetExceeded with the last error."
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "visual": "terminal",
+      "text": "Here is a pause and predict. The stub server will answer HTTP 503 twice, and then succeed. The client allows 3 attempts. Pause the video and predict the result. Will it succeed, and on which attempt? And how many times will the server be called?"
+    },
+    {
+      "id": "s12",
+      "title": "Retries, timeouts, and permanent errors in action",
+      "visual": "terminal",
+      "text": "Run the flaky scenario. RESULT OK after 3 attempts, and server calls is 3. The first two calls failed with 503, the client waited with backoff, and the third call succeeded. Now the rate limit scenario. The server answers 429 once, with Retry-After 1. RESULT OK after 2 attempts, and server calls is 2. The client respected the server's requested wait. Now always503, where every call fails. RESULT RetryBudgetExceeded: gave up after 3 attempts, last error ollama returned HTTP 503, and server calls is 3. It stopped. Compare that with the naive loop, which kept going. Now the slow scenario, with a read timeout of 1 second. The server waits 3 seconds. RESULT RetryBudgetExceeded: gave up after 3 attempts, last error ollama timed out, connect 2 seconds, read 1 second. Each attempt stopped after about one second instead of waiting forever. Now the auth scenario on the cloud provider. RESULT PermanentError: returned HTTP 401, not retrying, and server calls is 1. A rejected key is not retried, because the second attempt would be rejected too."
+    },
+    {
+      "id": "s13",
+      "title": "Version pinning in action",
+      "visual": "terminal",
+      "text": "Last check, the version. Run the latest scenario on the pinned client. The request asks for helpdesk-mini:2027-01, but the stub answers as helpdesk-mini:2027-06. RESULT ModelVersionMismatch: pinned model helpdesk-mini:2027-01 but the server answered as helpdesk-mini:2027-06. The client refuses the answer. Why does that matter? A newer model can change wording, change how it follows instructions, and change which answers pass the acceptance contract from Lesson 3. If the model changes silently, an evaluation result from last week no longer describes the system you are running today. Pinning the request, and checking the model that answered, keeps the version visible."
+    },
+    {
+      "id": "s14",
+      "title": "pytest: 13 offline checks",
+      "visual": "terminal",
+      "text": "Run the tests with pytest in verbose mode. Test mock client is deterministic checks that two calls return the same text and the pinned mock model. Test ollama client succeeds first time, and test cloud client uses same interface, check both HTTP providers through the stub. Test flaky server succeeds on third attempt, and test rate limit is retried, check recovery. Test retries are bounded checks that always503 stops after 3 calls. Test slow server hits read timeout checks the timeout path. Test rejected key is not retried checks that 401 makes exactly one call. Test changed model version is rejected checks the mismatch. Test latest tag is rejected before any request, and test unpinned model is rejected, check the config. Test backoff grows and is capped checks the delays 0.5, 1, 2, and 4, and the Retry-After rules. Test API key is never printed checks the summary. 13 passed. Every test runs offline, against the mock or the local stub."
+    },
+    {
+      "id": "s15",
+      "title": "Production reality check",
+      "visual": "motion",
+      "text": "Production reality check. In a real deployment, timeouts and retries are shared by every user. If a provider slows down and every request retries three times, the traffic to that provider triples, which can make the slowdown worse. That is why backoff grows, and why production systems add jitter, a small random offset, so retries do not all arrive at the same moment. Retries must also be safe to repeat. Asking a model the same question twice is usually safe, but a retry that creates a ticket is not, unless the ticket carries an idempotency key. Set the total budget from the user's patience, not from the provider's worst case. And record the model version with every answer, so an evaluation can tell you which model produced it."
+    },
+    {
+      "id": "s16",
+      "title": "Recap",
+      "visual": "recap",
+      "text": "Let us recap. We opened with a help desk that waited forever, then retried without a limit. The naive client set timeout to None, looped while True, and asked for latest. The taxi dispatcher gave us one order form, a stopwatch, a limited number of callbacks, and an exact car type. We pinned each provider's model in model_pins.json and rejected moving tags in config.py. We sent the same question through the mock, Ollama, and the cloud provider, and got one reply shape. In client.py, we separated temporary failures from permanent ones, set connect and read timeouts, bounded the retries by attempts and by a time budget, grew the backoff, and checked the model that answered. Thirteen offline tests keep that behavior locked."
+    },
+    {
+      "id": "s17",
+      "title": "Outro",
+      "visual": "outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we build deterministic mock clients and replay fixtures for fast, zero-cost pytest runs."
+    }
+  ]
+}

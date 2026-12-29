@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.10,Default,,0,0,0,,Your help desk froze,
+Dialogue: 0,0:00:01.10,0:00:02.62,Default,,0,0,0,,and the code never gave
+Dialogue: 0,0:00:02.62,0:00:02.88,Default,,0,0,0,,up.
+Dialogue: 0,0:00:03.66,0:00:03.94,Default,,0,0,0,,No timeout,
+Dialogue: 0,0:00:05.08,0:00:05.56,Default,,0,0,0,,endless retries,
+Dialogue: 0,0:00:06.24,0:00:06.96,Default,,0,0,0,,and a model called
+Dialogue: 0,0:00:06.96,0:00:07.98,Default,,0,0,0,,latest that quietly
+Dialogue: 0,0:00:07.98,0:00:08.54,Default,,0,0,0,,changed.
+Dialogue: 0,0:00:09.34,0:00:10.58,Default,,0,0,0,,Build one client for the
+Dialogue: 0,0:00:10.58,0:00:10.78,Default,,0,0,0,,mock,
+Dialogue: 0,0:00:11.40,0:00:11.70,Default,,0,0,0,,Ollama,
+Dialogue: 0,0:00:12.26,0:00:12.66,Default,,0,0,0,,and the cloud.
+Dialogue: 0,0:00:13.76,0:00:14.62,Default,,0,0,0,,Set connect and read
+Dialogue: 0,0:00:14.62,0:00:15.10,Default,,0,0,0,,timeouts,
+Dialogue: 0,0:00:15.80,0:00:16.56,Default,,0,0,0,,retry only temporary
+Dialogue: 0,0:00:16.56,0:00:17.14,Default,,0,0,0,,errors,
+Dialogue: 0,0:00:18.00,0:00:18.62,Default,,0,0,0,,stop after three
+Dialogue: 0,0:00:18.62,0:00:18.92,Default,,0,0,0,,attempts,
+Dialogue: 0,0:00:19.56,0:00:20.44,Default,,0,0,0,,and reject any model
+Dialogue: 0,0:00:20.44,0:00:21.36,Default,,0,0,0,,that is not the pinned
+Dialogue: 0,0:00:21.36,0:00:21.74,Default,,0,0,0,,version.

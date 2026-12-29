@@ -9,7 +9,9 @@
 | Lesson 2 | Modern Python AI Workspace with uv, pytest & Ollama (2027) | https://youtu.be/kdr1LwIT52c (Members-only) | https://youtube.com/shorts/REwbmg5GicM (Public) | Section 1 / Lecture 2 (with Lesson_02_Cheat_Sheet.pdf + GitHub external resource + VTT) |
 | Lesson 3 | Lesson 3: Help-Desk Agent Blueprint & Acceptance Contract (2027) | https://youtu.be/4MTn-t8tKmA (Members-only) | https://youtube.com/shorts/sZEf4Mmr_8c (Public) | Section 1 / Lecture 3 (with Lesson_03_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 4 | Lesson 4: Mapping Trust Boundaries & Data Classification (2027) | https://youtu.be/w8ghV-PjFUE (Members-only) | https://youtube.com/shorts/uLy4VoJpgjA (Public) | Section 1 / Lecture 4 (with Lesson_04_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 5 | Lesson 5: Model Clients, Timeouts, Retries & Version Pinning (2027) | https://youtu.be/kg201TyZiac (Members-only) | https://youtube.com/shorts/V4tetaGO_2Q (Public) | Section 2 / Lecture 5 (with Lesson_05_Cheat_Sheet.pdf + GitHub external resource + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
 - **Lesson 4 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 4 video. Lecture 1 now has the updated commands PDF.
+- **Lesson 5 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 5 video.

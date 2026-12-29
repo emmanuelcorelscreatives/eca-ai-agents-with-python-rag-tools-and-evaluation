@@ -1,0 +1,145 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 48,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 5: Provider-Agnostic Model Clients",
+   "accent": "Model Clients",
+   "accent_color": "cyan",
+   "subtitle": "AI Agents with Python 2027 · RAG, Tools & Evaluation"
+  },
+  {
+   "t": 31,
+   "text": "What You Will Have by the End",
+   "accent": "by the End",
+   "accent_color": "orange",
+   "subtitle": "One client interface · timeouts · bounded retries · pinned versions"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l2",
+   "icon": "lucide:toolbox",
+   "color": "slate",
+   "label": "Lesson 2 Workspace",
+   "sublabel": "uv project · provider switch",
+   "t_in": -1,
+   "x": 330,
+   "y": 450,
+   "w": 520,
+   "h": 210
+  },
+  {
+   "id": "l4",
+   "icon": "lucide:shield-alert",
+   "color": "slate",
+   "label": "Lesson 4 Trust Map",
+   "sublabel": "Users · documents · tools · data",
+   "t_in": -1,
+   "x": 330,
+   "y": 760,
+   "w": 520,
+   "h": 210
+  },
+  {
+   "id": "l5",
+   "icon": "lucide:plug",
+   "color": "orange",
+   "label": "Lesson 5",
+   "sublabel": "Talking to a model, safely",
+   "t_in": 13,
+   "x": 960,
+   "y": 600,
+   "w": 520,
+   "h": 230
+  },
+  {
+   "id": "iface",
+   "icon": "lucide:git-compare",
+   "color": "cyan",
+   "label": "One Client Interface",
+   "sublabel": "Mock · Ollama · cloud API",
+   "t_in": 33,
+   "x": 1590,
+   "y": 380,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "to",
+   "icon": "lucide:timer",
+   "color": "green",
+   "label": "Timeouts",
+   "sublabel": "Connect and read limits",
+   "t_in": 35,
+   "x": 1590,
+   "y": 600,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "rt",
+   "icon": "lucide:repeat",
+   "color": "orange",
+   "label": "Bounded Retries",
+   "sublabel": "Attempt limit · backoff · time budget",
+   "t_in": 37,
+   "x": 1590,
+   "y": 820,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "pin",
+   "icon": "lucide:pin",
+   "color": "purple",
+   "label": "Version Pinning",
+   "sublabel": "13 offline pytest checks",
+   "t_in": 39,
+   "x": 960,
+   "y": 920,
+   "w": 520,
+   "h": 160
+  }
+ ],
+ "connectors": [
+  {
+   "from": "l2",
+   "to": "l5",
+   "type": "curve",
+   "color": "slate",
+   "t_in": 13.2
+  },
+  {
+   "from": "l4",
+   "to": "l5",
+   "type": "curve",
+   "color": "slate",
+   "t_in": 13.4
+  },
+  {
+   "from": "l5",
+   "to": "iface",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 33.2
+  },
+  {
+   "from": "l5",
+   "to": "to",
+   "type": "straight",
+   "color": "green",
+   "t_in": 35.2
+  },
+  {
+   "from": "l5",
+   "to": "rt",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 37.2
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "key": "fba7708dbdbe04d0",
+  "model": "mock-deterministic-2027",
+  "provider": "recorded",
+  "prompt": "How do I reset the VPN?",
+  "text": "Open the VPN client, choose Reset profile, and sign in again with MFA."
+}

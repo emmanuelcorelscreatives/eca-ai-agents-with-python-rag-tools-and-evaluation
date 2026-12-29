@@ -1,0 +1,125 @@
+{
+  "master_duration": 1037.25,
+  "short_duration": 22.56,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the help desk that waited forever",
+      "start": 0.0,
+      "end": 32.959,
+      "duration": 32.959
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 32.959,
+      "end": 76.785,
+      "duration": 43.826
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive client",
+      "start": 76.785,
+      "end": 178.865,
+      "duration": 102.079
+    },
+    {
+      "id": "s04",
+      "title": "Taxi dispatcher analogy",
+      "start": 178.865,
+      "end": 236.144,
+      "duration": 57.279
+    },
+    {
+      "id": "s05",
+      "title": "One interface, three providers",
+      "start": 236.144,
+      "end": 279.003,
+      "duration": 42.86
+    },
+    {
+      "id": "s06",
+      "title": "model_pins.json and config.py",
+      "start": 279.003,
+      "end": 382.676,
+      "duration": 103.673
+    },
+    {
+      "id": "s07",
+      "title": "The same question through three providers",
+      "start": 382.676,
+      "end": 445.075,
+      "duration": 62.399
+    },
+    {
+      "id": "s08",
+      "title": "client.py: the reply, the errors, and the interface",
+      "start": 445.075,
+      "end": 519.621,
+      "duration": 74.546
+    },
+    {
+      "id": "s09",
+      "title": "client.py: timeouts in the HTTP client",
+      "start": 519.621,
+      "end": 622.641,
+      "duration": 103.02
+    },
+    {
+      "id": "s10",
+      "title": "client.py: bounded retries and backoff",
+      "start": 622.641,
+      "end": 712.86,
+      "duration": 90.22
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "start": 712.86,
+      "end": 730.12,
+      "duration": 17.26
+    },
+    {
+      "id": "s12",
+      "title": "Retries, timeouts, and permanent errors in action",
+      "start": 730.12,
+      "end": 804.666,
+      "duration": 74.546
+    },
+    {
+      "id": "s13",
+      "title": "Version pinning in action",
+      "start": 804.666,
+      "end": 861.292,
+      "duration": 56.626
+    },
+    {
+      "id": "s14",
+      "title": "pytest: 13 offline checks",
+      "start": 861.292,
+      "end": 930.405,
+      "duration": 69.113
+    },
+    {
+      "id": "s15",
+      "title": "Production reality check",
+      "start": 930.405,
+      "end": 976.791,
+      "duration": 46.386
+    },
+    {
+      "id": "s16",
+      "title": "Recap",
+      "start": 976.791,
+      "end": 1027.017,
+      "duration": 50.226
+    },
+    {
+      "id": "s17",
+      "title": "Outro",
+      "start": 1027.017,
+      "end": 1037.25,
+      "duration": 10.233
+    }
+  ]
+}

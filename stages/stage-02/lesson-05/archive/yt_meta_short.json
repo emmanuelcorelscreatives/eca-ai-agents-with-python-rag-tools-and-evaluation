@@ -1,0 +1,15 @@
+{
+  "title": "No Timeout? Stop an AI Model Call Waiting Forever (2027)",
+  "description": "Your help desk froze, and the code never gave up. See how one model client sets timeouts, bounds retries, and pins the model version in 2027.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #ollama #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "timeouts",
+    "retries",
+    "python"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "What timeout do you use for model calls? Tell us below."
+}

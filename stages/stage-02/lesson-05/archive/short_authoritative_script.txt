@@ -1,0 +1,1 @@
+Your help desk froze, and the code never gave up. No timeout, endless retries, and a model called latest that quietly changed. Build one client for the mock, Ollama, and the cloud. Set connect and read timeouts, retry only temporary errors, stop after three attempts, and reject any model that is not the pinned version.

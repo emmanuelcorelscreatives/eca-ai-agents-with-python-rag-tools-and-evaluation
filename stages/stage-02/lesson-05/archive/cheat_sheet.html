@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 5 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 8.8pt; color: #111827; line-height: 1.25; }
+h1 { font-size: 17pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 6px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 5 Cheat Sheet: Provider-Agnostic Model Clients</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 2, Lesson 5</div>
+
+<h2>Taxi dispatcher: four ideas</h2>
+<table>
+<tr><th>Dispatcher</th><th>Client</th><th>Rule</th></tr>
+<tr><td>One order form for every taxi company</td><td>One client interface</td><td><code>complete(prompt) -&gt; ModelReply</code> over the mock, local Ollama and an OpenAI-compatible cloud API.</td></tr>
+<tr><td>Stopwatch</td><td>Timeouts</td><td>Separate connect timeout (default 2s) and read timeout (default 10s). Never <code>timeout=None</code>.</td></tr>
+<tr><td>Limited callbacks, waiting longer each time</td><td>Bounded retries</td><td>Retry only timeouts, connection errors, 429 and 5xx. Exponential backoff 0.5, 1, 2, 4s (capped). Max 3 attempts and a 20s total budget.</td></tr>
+<tr><td>Exact car type</td><td>Version pinning</td><td>Pin each provider's model in <code>model_pins.json</code>. Reject <code>latest</code>. Reject an answer from a different model.</td></tr>
+</table>
+
+<h2>Pinned models</h2>
+<table>
+<tr><th>Provider</th><th>Pinned model</th><th>Network</th></tr>
+<tr><td><code>mock</code></td><td><code>mock-deterministic-2027</code></td><td>None, fixed answer</td></tr>
+<tr><td><code>ollama</code></td><td><code>helpdesk-mini:2027-01</code></td><td>Local <code>/v1/chat/completions</code></td></tr>
+<tr><td><code>openai_compatible</code></td><td><code>helpdesk-cloud-2027-01</code></td><td>Cloud <code>/v1/chat/completions</code>, key from the environment</td></tr>
+</table>
+
+<h2>Failure handling</h2>
+<table>
+<tr><th>Failure</th><th>Class</th><th>Retried?</th><th>Demo result</th></tr>
+<tr><td>HTTP 503 twice, then success</td><td>TransientError</td><td>Yes</td><td><code>OK after 3 attempt(s)</code>, server calls 3</td></tr>
+<tr><td>HTTP 429 with Retry-After: 1</td><td>TransientError</td><td>Yes, waits at least 1s</td><td><code>OK after 2 attempt(s)</code>, server calls 2</td></tr>
+<tr><td>HTTP 503 every time</td><td>RetryBudgetExceeded</td><td>Up to 3 attempts</td><td><code>gave up after 3 attempt(s)</code></td></tr>
+<tr><td>Slow server, read timeout 1s</td><td>RetryBudgetExceeded</td><td>Up to 3 attempts</td><td><code>timed out (connect 2s, read 1s)</code></td></tr>
+<tr><td>HTTP 401 rejected key</td><td>PermanentError</td><td>No</td><td><code>HTTP 401; not retrying</code>, server calls 1</td></tr>
+<tr><td>Server answers as <code>helpdesk-mini:2027-06</code></td><td>ModelVersionMismatch</td><td>No</td><td>Answer refused</td></tr>
+</table>
+
+<h2>Commands</h2>
+<pre>cd stages/stage-02/lesson-05
+uv sync --locked
+uv run python naive/naive_client.py --scenario slow
+uv run python naive/naive_client.py --scenario down
+uv run python naive/naive_client.py --scenario latest
+uv run python -m helpdesk_clients.demo --compare
+uv run python -m helpdesk_clients.demo --provider ollama --scenario flaky
+uv run python -m helpdesk_clients.demo --provider ollama --scenario always503
+uv run python -m helpdesk_clients.demo --provider openai_compatible --scenario auth
+uv run python -m helpdesk_clients.demo --provider ollama --scenario latest
+uv run python -m pytest -v</pre>
+<p><code>uv run python -m pytest -q</code> → <code>13 passed</code>. Every demo runs offline against the local stub server. Production: add jitter to backoff, retry only safe-to-repeat calls, and record the model version with every answer.</p>
+</body></html>

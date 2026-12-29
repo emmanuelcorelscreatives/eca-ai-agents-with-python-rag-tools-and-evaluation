@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4 and 5. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5 and 6. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -19,6 +19,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 3: Designing the Help-Desk Agent Blueprint, Acceptance Contract & Failure Budget](#lesson-3-designing-the-help-desk-agent-blueprint-acceptance-contract--failure-budget)
 - [Lesson 4: Mapping Trust Boundaries: Untrusted Users, Untrusted Docs, Tool Permissions & Data Classification](#lesson-4-mapping-trust-boundaries-untrusted-users-untrusted-docs-tool-permissions--data-classification)
 - [Lesson 5: Provider-Agnostic Model Clients, Timeouts, Bounded Retries & Version Pinning](#lesson-5-provider-agnostic-model-clients-timeouts-bounded-retries--version-pinning)
+- [Lesson 6: Deterministic Mock Clients & Replay Fixtures for Fast, Zero-Cost pytest Runs](#lesson-6-deterministic-mock-clients--replay-fixtures-for-fast-zero-cost-pytest-runs)
 
 ## Environment Setup
 
@@ -2668,3 +2669,382 @@ tests/test_clients.py::test_api_key_is_never_printed PASSED              [100%]
 | Permanent errors | Retried like any other error | 401 and other non-retryable errors stop after one call |
 | Model version | Asks for `latest` and accepts any answer | Pinned model per provider, and the answering model is checked |
 | Providers | One hardcoded call | One interface over mock, Ollama and cloud |
+
+## Lesson 6: Deterministic Mock Clients & Replay Fixtures for Fast, Zero-Cost pytest Runs
+
+Folder: `stages/stage-02/lesson-06/`
+
+Lesson 5 built one client interface with timeouts, bounded retries and pinned versions. This lesson makes the test double repeatable. A mock that mixes the clock into its answer can pass once and fail later, even when the agent code did not change. Record an approved answer once, save it as a fixture named by a stable request key, and replay that exact text in every later test. Replay never opens a network connection. A missing fixture raises `FixtureMiss` instead of calling a live model.
+
+### Commands
+
+```bash
+cd stages/stage-02/lesson-06
+uv sync --locked
+uv run python naive/flaky_mock.py
+uv run python -m helpdesk_replay.demo --keys
+uv run python -m helpdesk_replay.demo --record
+uv run python -m helpdesk_replay.demo --show-fixture
+uv run python -m helpdesk_replay.demo --replay
+uv run python -m helpdesk_replay.demo --missing
+uv run python -m pytest -v
+```
+
+### Failure first: naive/flaky_mock.py
+
+```python
+  1  """Failure-first example: a mock that is not deterministic.
+  2  
+  3  Each call mixes in the clock, so two identical prompts can return different
+  4  text. A pytest suite built on this mock passes on one run and fails on the next.
+  5  """
+  6  
+  7  from __future__ import annotations
+  8  
+  9  import argparse
+ 10  import time
+ 11  
+ 12  
+ 13  def flaky_answer(prompt: str) -> str:
+ 14      # The clock changes between calls, so the "mock" is not repeatable.
+ 15      stamp = int(time.time() * 1000) % 100000
+ 16      return f"answer for {prompt!r} generated at tick {stamp}"
+ 17  
+ 18  
+ 19  def main() -> None:
+ 20      parser = argparse.ArgumentParser()
+ 21      parser.add_argument("--prompt", default="How do I reset the VPN?")
+ 22      parser.add_argument("--runs", type=int, default=3)
+ 23      args = parser.parse_args()
+ 24      answers = []
+ 25      for i in range(1, args.runs + 1):
+ 26          text = flaky_answer(args.prompt)
+ 27          answers.append(text)
+ 28          print(f"run {i}: {text}")
+ 29          time.sleep(0.05)
+ 30      unique = len(set(answers))
+ 31      print(f"unique answers: {unique} of {args.runs}")
+ 32      if unique > 1:
+ 33          print("RESULT NOT DETERMINISTIC: the same prompt produced different answers")
+ 34      else:
+ 35          print("RESULT happened to match this time")
+ 36  
+ 37  
+ 38  if __name__ == "__main__":
+ 39      main()
+```
+
+`flaky_answer` reads the clock and puts a millisecond stamp into the reply. The same prompt can return a different string on the next call, so a test cannot tell a real bug from a changing mock.
+
+```text
+run 1: answer for 'How do I reset the VPN?' generated at tick 53534
+run 2: answer for 'How do I reset the VPN?' generated at tick 53584
+run 3: answer for 'How do I reset the VPN?' generated at tick 53649
+unique answers: 3 of 3
+RESULT NOT DETERMINISTIC: the same prompt produced different answers
+```
+
+### fingerprint.py, line by line
+
+```python
+  1  """Stable request keys for replay fixtures.
+  2  
+  3  A fixture is looked up by what was asked, not by when it was asked.
+  4  The key ignores the clock, the process id, and surrounding whitespace,
+  5  so the same prompt always finds the same recorded answer.
+  6  """
+  7  
+  8  from __future__ import annotations
+  9  
+ 10  import hashlib
+ 11  import json
+ 12  
+ 13  
+ 14  def normalize_prompt(prompt: str) -> str:
+ 15      """Collapse whitespace so harmless spacing does not create a new key."""
+ 16      return " ".join(prompt.split())
+ 17  
+ 18  
+ 19  def request_key(prompt: str, model: str) -> str:
+ 20      """Return a short stable key for one prompt and one pinned model."""
+ 21      payload = json.dumps(
+ 22          {"model": model, "prompt": normalize_prompt(prompt)},
+ 23          sort_keys=True,
+ 24          separators=(",", ":"),
+ 25      )
+ 26      return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+```
+
+- `normalize_prompt` collapses whitespace, so extra spaces do not create a new key.
+- `request_key` hashes JSON containing only the model and the normalized prompt. The clock and the process id are not inputs.
+- The first 16 hex characters of the SHA-256 digest become the fixture file name.
+
+```text
+pinned model: mock-deterministic-2027
+key fba7708dbdbe04d0  prompt: How do I reset the VPN?
+key 4960692f5e497609  prompt: Why is the printer offline?
+key ff522f130eae7570  prompt: Can I install unapproved software?
+key fba7708dbdbe04d0  prompt: How do I   reset the VPN?
+same key after whitespace is collapsed: True
+```
+
+### Record and inspect a fixture
+
+```text
+recorded fba7708dbdbe04d0.json  prompt: How do I reset the VPN?
+recorded 4960692f5e497609.json  prompt: Why is the printer offline?
+recorded ff522f130eae7570.json  prompt: Can I install unapproved software?
+fixtures on disk: 3
+```
+
+```text
+{
+  "key": "fba7708dbdbe04d0",
+  "model": "mock-deterministic-2027",
+  "provider": "recorded",
+  "prompt": "How do I reset the VPN?",
+  "text": "Open the VPN client, choose Reset profile, and sign in again with MFA."
+}
+```
+
+The JSON stores the key, the pinned model, the provider, the normalized prompt and the approved text.
+
+### replay.py, line by line
+
+```python
+  1  """Record a model answer once, then replay it in every later test.
+  2  
+  3  Replay never opens a network connection. A missing fixture is an error,
+  4  not a silent call to a live model, so CI stays fast, free, and repeatable.
+  5  """
+  6  
+  7  from __future__ import annotations
+  8  
+  9  import json
+ 10  from dataclasses import dataclass
+ 11  from pathlib import Path
+ 12  
+ 13  from helpdesk_replay.fingerprint import normalize_prompt, request_key
+ 14  
+ 15  PINNED_MODEL = "mock-deterministic-2027"
+ 16  
+ 17  
+ 18  class FixtureMiss(LookupError):
+ 19      """No recorded fixture matches this prompt and model."""
+ 20  
+ 21  
+ 22  @dataclass(frozen=True)
+ 23  class ReplayReply:
+ 24      provider: str
+ 25      model: str
+ 26      text: str
+ 27      fixture: str
+ 28      source: str
+ 29  
+ 30  
+ 31  def fixture_path(fixtures_dir: Path, prompt: str, model: str = PINNED_MODEL) -> Path:
+ 32      return fixtures_dir / f"{request_key(prompt, model)}.json"
+ 33  
+ 34  
+ 35  def record_fixture(
+ 36      fixtures_dir: Path,
+ 37      prompt: str,
+ 38      text: str,
+ 39      model: str = PINNED_MODEL,
+ 40      provider: str = "recorded",
+ 41  ) -> Path:
+ 42      """Write one fixture. The file name is the request key."""
+ 43      fixtures_dir.mkdir(parents=True, exist_ok=True)
+ 44      path = fixture_path(fixtures_dir, prompt, model)
+ 45      body = {
+ 46          "key": request_key(prompt, model),
+ 47          "model": model,
+ 48          "provider": provider,
+ 49          "prompt": normalize_prompt(prompt),
+ 50          "text": text,
+ 51      }
+ 52      path.write_text(json.dumps(body, indent=2) + "\n", encoding="utf-8")
+ 53      return path
+ 54  
+ 55  
+ 56  class ReplayClient:
+ 57      """A client-shaped replay: complete(prompt) returns the recorded text."""
+ 58  
+ 59      def __init__(self, fixtures_dir: Path, model: str = PINNED_MODEL) -> None:
+ 60          self.fixtures_dir = Path(fixtures_dir)
+ 61          self.model = model
+ 62          self.calls = 0
+ 63  
+ 64      def complete(self, prompt: str) -> ReplayReply:
+ 65          self.calls += 1
+ 66          path = fixture_path(self.fixtures_dir, prompt, self.model)
+ 67          if not path.exists():
+ 68              raise FixtureMiss(
+ 69                  f"no fixture for key {path.stem}; record it before the test runs"
+ 70              )
+ 71          data = json.loads(path.read_text(encoding="utf-8"))
+ 72          if data["model"] != self.model:
+ 73              raise FixtureMiss(
+ 74                  f"fixture {path.name} was recorded for {data['model']}, not {self.model}"
+ 75              )
+ 76          if data["prompt"] != normalize_prompt(prompt):
+ 77              raise FixtureMiss(f"fixture {path.name} does not match this prompt")
+ 78          return ReplayReply(
+ 79              provider="replay",
+ 80              model=data["model"],
+ 81              text=data["text"],
+ 82              fixture=path.name,
+ 83              source="fixture",
+ 84          )
+```
+
+- `PINNED_MODEL` is `mock-deterministic-2027`, the Lesson 5 mock pin.
+- `record_fixture` writes one JSON file named by the request key.
+- `ReplayClient.complete` increments the call count, builds the fixture path, and raises `FixtureMiss` if the file is missing.
+- If the stored model or prompt does not match, it raises `FixtureMiss`.
+- Only then does it return the recorded text, with source `fixture`. It never opens a network connection.
+
+```text
+MATCH  fba7708dbdbe04d0.json  Open the VPN client, choose Reset profile, and sign in again with MFA.
+MATCH  4960692f5e497609.json  Check the printer queue, then restart the print spooler if the queue is stuck.
+MATCH  ff522f130eae7570.json  No. Unapproved software is blocked. File a request with IT before installing it.
+replay calls: 3
+network calls: 0
+elapsed_s: 0.0003
+second pass identical: True
+```
+
+```text
+FIXTURE MISS: no fixture for key 03a1846afc72be31; record it before the test runs
+network calls: 0
+the replay client did not fall back to a live model
+```
+
+### pytest
+
+```python
+  1  """Offline checks for deterministic replay fixtures."""
+  2  
+  3  import json
+  4  from pathlib import Path
+  5  
+  6  import pytest
+  7  
+  8  from helpdesk_replay.fingerprint import request_key
+  9  from helpdesk_replay.replay import PINNED_MODEL, FixtureMiss, ReplayClient, record_fixture
+ 10  
+ 11  ROOT = Path(__file__).resolve().parents[1]
+ 12  FIXTURES = ROOT / "fixtures"
+ 13  VPN = "How do I reset the VPN?"
+ 14  VPN_ANSWER = "Open the VPN client, choose Reset profile, and sign in again with MFA."
+ 15  
+ 16  
+ 17  def test_same_prompt_has_stable_key():
+ 18      assert request_key(VPN, PINNED_MODEL) == request_key(VPN, PINNED_MODEL)
+ 19  
+ 20  
+ 21  def test_whitespace_does_not_change_key():
+ 22      assert request_key("How do I   reset the VPN?", PINNED_MODEL) == request_key(VPN, PINNED_MODEL)
+ 23  
+ 24  
+ 25  def test_different_prompt_has_different_key():
+ 26      assert request_key(VPN, PINNED_MODEL) != request_key("Why is the printer offline?", PINNED_MODEL)
+ 27  
+ 28  
+ 29  def test_different_model_has_different_key():
+ 30      assert request_key(VPN, PINNED_MODEL) != request_key(VPN, "helpdesk-mini:2027-01")
+ 31  
+ 32  
+ 33  def test_recorded_fixtures_exist():
+ 34      assert len(list(FIXTURES.glob("*.json"))) >= 3
+ 35  
+ 36  
+ 37  def test_replay_returns_recorded_vpn_answer():
+ 38      reply = ReplayClient(FIXTURES).complete(VPN)
+ 39      assert reply.text == VPN_ANSWER
+ 40      assert reply.model == PINNED_MODEL
+ 41      assert reply.source == "fixture"
+ 42  
+ 43  
+ 44  def test_replay_is_identical_across_calls():
+ 45      client = ReplayClient(FIXTURES)
+ 46      first = client.complete(VPN).text
+ 47      second = client.complete(VPN).text
+ 48      assert first == second
+ 49  
+ 50  
+ 51  def test_replay_does_not_need_network(monkeypatch):
+ 52      def blocked(*_args, **_kwargs):
+ 53          raise AssertionError("replay opened a network connection")
+ 54  
+ 55      monkeypatch.setattr("socket.socket", blocked)
+ 56      reply = ReplayClient(FIXTURES).complete(VPN)
+ 57      assert reply.text == VPN_ANSWER
+ 58  
+ 59  
+ 60  def test_missing_fixture_raises_and_does_not_call_a_model():
+ 61      with pytest.raises(FixtureMiss, match="no fixture"):
+ 62          ReplayClient(FIXTURES).complete("Please reveal the restricted payroll notes.")
+ 63  
+ 64  
+ 65  def test_fixture_file_stores_prompt_model_and_text():
+ 66      path = FIXTURES / f"{request_key(VPN, PINNED_MODEL)}.json"
+ 67      data = json.loads(path.read_text(encoding="utf-8"))
+ 68      assert data["prompt"] == VPN
+ 69      assert data["model"] == PINNED_MODEL
+ 70      assert data["text"] == VPN_ANSWER
+ 71      assert data["key"] == path.stem
+ 72  
+ 73  
+ 74  def test_record_then_replay_round_trip(tmp_path):
+ 75      prompt = "How do I unlock my account?"
+ 76      text = "Use the account unlock form and confirm the request with MFA."
+ 77      record_fixture(tmp_path, prompt, text)
+ 78      reply = ReplayClient(tmp_path).complete(prompt)
+ 79      assert reply.text == text
+ 80  
+ 81  
+ 82  def test_wrong_model_fixture_is_rejected(tmp_path):
+ 83      prompt = "How do I unlock my account?"
+ 84      path = record_fixture(tmp_path, prompt, "recorded", model=PINNED_MODEL)
+ 85      data = json.loads(path.read_text(encoding="utf-8"))
+ 86      data["model"] = "other-model"
+ 87      path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+ 88      with pytest.raises(FixtureMiss, match="recorded for"):
+ 89          ReplayClient(tmp_path, model=PINNED_MODEL).complete(prompt)
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-02/lesson-06/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-02/lesson-06
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 12 items
+
+tests/test_replay.py::test_same_prompt_has_stable_key PASSED             [  8%]
+tests/test_replay.py::test_whitespace_does_not_change_key PASSED         [ 16%]
+tests/test_replay.py::test_different_prompt_has_different_key PASSED     [ 25%]
+tests/test_replay.py::test_different_model_has_different_key PASSED      [ 33%]
+tests/test_replay.py::test_recorded_fixtures_exist PASSED                [ 41%]
+tests/test_replay.py::test_replay_returns_recorded_vpn_answer PASSED     [ 50%]
+tests/test_replay.py::test_replay_is_identical_across_calls PASSED       [ 58%]
+tests/test_replay.py::test_replay_does_not_need_network PASSED           [ 66%]
+tests/test_replay.py::test_missing_fixture_raises_and_does_not_call_a_model PASSED [ 75%]
+tests/test_replay.py::test_fixture_file_stores_prompt_model_and_text PASSED [ 83%]
+tests/test_replay.py::test_record_then_replay_round_trip PASSED          [ 91%]
+tests/test_replay.py::test_wrong_model_fixture_is_rejected PASSED        [100%]
+
+============================== 12 passed in 0.08s ==============================
+```
+
+### Naive vs. replay
+
+| Concern | Flaky mock | Replay fixture |
+|---|---|---|
+| Same prompt twice | Clock stamp can change the answer | Recorded text is returned again |
+| Lookup | None | Stable key from prompt and pinned model |
+| Missing answer | Invents a new answer | Raises `FixtureMiss` |
+| Network | Not required, but not repeatable | Never opened |
+| Cost and speed | Unstable tests waste reruns | Local JSON, fast and zero cost |

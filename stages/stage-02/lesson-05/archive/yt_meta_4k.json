@@ -1,0 +1,92 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 5: Model Clients, Timeouts, Retries & Version Pinning",
+  "description": "Lesson 5 of AI Agents with Python 2027: RAG, Tools & Evaluation builds one provider-agnostic model client for the help-desk agent. A naive client waits forever with no timeout, retries a failing server with no limit, and asks for the model latest. You build one client interface over a deterministic mock, local Ollama, and an OpenAI-compatible cloud API, with separate connect and read timeouts, bounded retries with exponential backoff and a total time budget, and pinned model versions that reject moving tags and answers from a different model. Every demo runs offline against a local stub server, and 13 offline pytest checks lock the behavior. The client.py code is explained line by line.\n\nChapters:\n0:00 Cold open: the help desk that waited forever\n0:32 Welcome and what you will build\n1:16 Failure first: the naive client\n2:58 Taxi dispatcher analogy\n3:56 One interface, three providers\n4:39 model_pins.json and config.py\n6:22 The same question through three providers\n7:25 client.py: the reply, the errors, and the interface\n8:39 client.py: timeouts in the HTTP client\n10:22 client.py: bounded retries and backoff\n11:52 Pause and predict\n12:10 Retries, timeouts, and permanent errors in action\n13:24 Version pinning in action\n14:21 pytest: 13 offline checks\n15:30 Production reality check\n16:16 Recap\n17:07 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "model clients",
+    "timeouts",
+    "retries",
+    "exponential backoff",
+    "version pinning",
+    "ollama",
+    "python",
+    "pytest",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson05.srt",
+  "pinned_comment": "How long should an AI agent wait for a model before it gives up, and how many retries is too many? Share your timeout and retry settings, or ask your Lesson 5 question below!\n\nCommands and line-by-line explanations are in the downloadable course guide.",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "Cold open: the help desk that waited forever"
+    },
+    {
+      "time": "0:32",
+      "title": "Welcome and what you will build"
+    },
+    {
+      "time": "1:16",
+      "title": "Failure first: the naive client"
+    },
+    {
+      "time": "2:58",
+      "title": "Taxi dispatcher analogy"
+    },
+    {
+      "time": "3:56",
+      "title": "One interface, three providers"
+    },
+    {
+      "time": "4:39",
+      "title": "model_pins.json and config.py"
+    },
+    {
+      "time": "6:22",
+      "title": "The same question through three providers"
+    },
+    {
+      "time": "7:25",
+      "title": "client.py: the reply, the errors, and the interface"
+    },
+    {
+      "time": "8:39",
+      "title": "client.py: timeouts in the HTTP client"
+    },
+    {
+      "time": "10:22",
+      "title": "client.py: bounded retries and backoff"
+    },
+    {
+      "time": "11:52",
+      "title": "Pause and predict"
+    },
+    {
+      "time": "12:10",
+      "title": "Retries, timeouts, and permanent errors in action"
+    },
+    {
+      "time": "13:24",
+      "title": "Version pinning in action"
+    },
+    {
+      "time": "14:21",
+      "title": "pytest: 13 offline checks"
+    },
+    {
+      "time": "15:30",
+      "title": "Production reality check"
+    },
+    {
+      "time": "16:16",
+      "title": "Recap"
+    },
+    {
+      "time": "17:07",
+      "title": "Outro"
+    }
+  ]
+}

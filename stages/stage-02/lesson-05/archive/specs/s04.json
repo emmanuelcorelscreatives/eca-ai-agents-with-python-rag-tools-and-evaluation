@@ -1,0 +1,148 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 60,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Taxi Dispatcher: One Order Form for Every Company",
+   "accent": "Taxi Dispatcher",
+   "accent_color": "cyan",
+   "subtitle": "Stopwatch, limited callbacks, exact car type"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cust",
+   "icon": "lucide:phone-call",
+   "color": "cyan",
+   "label": "Customer Calls",
+   "sublabel": "Asks for a ride",
+   "t_in": -1,
+   "x": 320,
+   "y": 420,
+   "w": 500,
+   "h": 200
+  },
+  {
+   "id": "disp",
+   "icon": "lucide:headset",
+   "color": "orange",
+   "label": "Taxi Dispatcher",
+   "sublabel": "One order form for every company",
+   "t_in": 6,
+   "x": 960,
+   "y": 420,
+   "w": 560,
+   "h": 210
+  },
+  {
+   "id": "cab1",
+   "icon": "lucide:car-taxi-front",
+   "color": "green",
+   "label": "Taxi Company A",
+   "sublabel": "Local garage",
+   "t_in": 8.5,
+   "x": 1580,
+   "y": 330,
+   "w": 500,
+   "h": 170
+  },
+  {
+   "id": "cab2",
+   "icon": "lucide:car",
+   "color": "green",
+   "label": "Taxi Company B",
+   "sublabel": "Across town",
+   "t_in": 9.5,
+   "x": 1580,
+   "y": 530,
+   "w": 500,
+   "h": 170
+  },
+  {
+   "id": "watch",
+   "icon": "lucide:timer",
+   "color": "orange",
+   "label": "Stopwatch",
+   "sublabel": "Stop waiting after a set time",
+   "t_in": 15,
+   "x": 330,
+   "y": 740,
+   "w": 520,
+   "h": 190
+  },
+  {
+   "id": "retry",
+   "icon": "lucide:repeat",
+   "color": "orange",
+   "label": "Callbacks",
+   "sublabel": "Wait longer, only a few times",
+   "t_in": 21,
+   "x": 960,
+   "y": 740,
+   "w": 540,
+   "h": 190
+  },
+  {
+   "id": "closed",
+   "icon": "lucide:ban",
+   "color": "red",
+   "label": "Account Closed",
+   "sublabel": "Calling again will not help",
+   "t_in": 29,
+   "x": 1580,
+   "y": 740,
+   "w": 500,
+   "h": 190
+  },
+  {
+   "id": "pin",
+   "icon": "lucide:pin",
+   "color": "purple",
+   "label": "Exact Car Type",
+   "sublabel": "Not whatever is newest today",
+   "t_in": 34,
+   "x": 640,
+   "y": 960,
+   "w": 540,
+   "h": 170
+  },
+  {
+   "id": "map",
+   "icon": "brand:python",
+   "color": "cyan",
+   "label": "Order Form = Client Interface",
+   "sublabel": "Stopwatch = timeout · callbacks = retries · car type = pin",
+   "t_in": 41,
+   "x": 1300,
+   "y": 960,
+   "w": 760,
+   "h": 170
+  }
+ ],
+ "connectors": [
+  {
+   "from": "cust",
+   "to": "disp",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 6.2
+  },
+  {
+   "from": "disp",
+   "to": "cab1",
+   "type": "curve",
+   "color": "green",
+   "t_in": 8.7
+  },
+  {
+   "from": "disp",
+   "to": "cab2",
+   "type": "curve",
+   "color": "green",
+   "t_in": 9.7
+  }
+ ]
+}

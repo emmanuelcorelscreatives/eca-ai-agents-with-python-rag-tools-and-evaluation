@@ -1,0 +1,7 @@
+{
+  "key": "ff522f130eae7570",
+  "model": "mock-deterministic-2027",
+  "provider": "recorded",
+  "prompt": "Can I install unapproved software?",
+  "text": "No. Unapproved software is blocked. File a request with IT before installing it."
+}

@@ -1,0 +1,1254 @@
+1
+00:00:00,000 --> 00:00:02,140
+The help desk stopped answering at 9:02.
+
+2
+00:00:02,900 --> 00:00:04,880
+No error. No timeout message.
+
+3
+00:00:05,540 --> 00:00:10,060
+Just a spinner, because the model server accepted the connection and then went
+quiet.
+
+4
+00:00:10,960 --> 00:00:14,300
+The code had no timeout, so it waited. And waited.
+
+5
+00:00:15,160 --> 00:00:17,440
+When the server came back and started returning errors,
+
+6
+00:00:18,100 --> 00:00:21,900
+the same code retried instantly, again and again, with no limit.
+
+7
+00:00:22,700 --> 00:00:28,880
+A model call is a network call, and a network call can hang, fail for a moment, or
+quietly change.
+
+8
+00:00:29,520 --> 00:00:32,240
+This lesson builds one client that handles all three.
+
+9
+00:00:32,860 --> 00:00:36,000
+Welcome back to AI Agents with Python 2027,
+
+10
+00:00:36,520 --> 00:00:38,080
+RAG, Tools and Evaluation.
+
+11
+00:00:39,340 --> 00:00:43,700
+I'm Emmanuel Corels, and this is Lesson 5, the first lesson of Stage 2:
+
+12
+00:00:44,360 --> 00:00:47,380
+provider-agnostic model clients, timeouts,
+
+13
+00:00:48,380 --> 00:00:50,260
+bounded retries, and version pinning.
+
+14
+00:00:51,160 --> 00:00:54,360
+Stage 1 chose the architecture, set up the workspace,
+
+15
+00:00:55,260 --> 00:00:58,060
+wrote the acceptance contract, and mapped the trust boundaries.
+
+16
+00:00:58,880 --> 00:01:00,740
+Now the agent has to talk to a model.
+
+17
+00:01:01,620 --> 00:01:05,200
+By the end, you will have one client interface that works over a mock,
+
+18
+00:01:05,840 --> 00:01:09,180
+local Ollama, and an OpenAI-compatible cloud API,
+
+19
+00:01:09,800 --> 00:01:13,300
+with timeouts, a retry budget, and a pinned model version,
+
+20
+00:01:13,680 --> 00:01:16,040
+checked by thirteen offline pytest tests.
+
+21
+00:01:16,720 --> 00:01:17,660
+Start with the failure.
+
+22
+00:01:18,600 --> 00:01:24,380
+The file naive/naive_client.py is the failure-first example
+
+23
+00:01:24,380 --> 00:01:27,220
+in the Lesson 5 folder of the course repository,
+
+24
+00:01:27,900 --> 00:01:31,340
+stages, stage 02, lesson 05.
+
+25
+00:01:32,060 --> 00:01:33,780
+Look at naive_call.
+
+26
+00:01:34,420 --> 00:01:39,940
+It builds the payload, and then calls httpx post with timeout set to None.
+
+27
+00:01:40,500 --> 00:01:42,280
+None means no timeout at all.
+
+28
+00:01:42,980 --> 00:01:45,420
+If the server accepts the connection and never answers,
+
+29
+00:01:46,040 --> 00:01:47,040
+this line waits forever.
+
+30
+00:01:47,920 --> 00:01:51,420
+Now look at naive_with_endless_retries.
+
+31
+00:01:53,400 --> 00:01:54,700
+The loop says while True.
+
+32
+00:01:55,340 --> 00:01:58,900
+When the status is not 200, it prints retrying immediately
+
+33
+00:01:59,420 --> 00:02:00,840
+and goes straight back to the top.
+
+34
+00:02:01,540 --> 00:02:05,160
+There is no maximum number of attempts, and there is no pause between attempts.
+
+35
+00:02:06,040 --> 00:02:08,680
+The safety cap exists only so this demo can end.
+
+36
+00:02:09,380 --> 00:02:12,860
+And in main, the latest scenario sets the model to the word latest.
+
+37
+00:02:13,540 --> 00:02:14,860
+Latest is a moving tag.
+
+38
+00:02:15,520 --> 00:02:18,260
+It points at whatever model the server currently calls newest.
+
+39
+00:02:19,240 --> 00:02:20,020
+Run the slow scenario.
+
+40
+00:02:20,780 --> 00:02:22,980
+The stub server waits three seconds before answering.
+
+41
+00:02:23,540 --> 00:02:25,760
+The naive client waits the whole three seconds,
+
+42
+00:02:25,760 --> 00:02:28,400
+and the output says no timeout was set.
+
+43
+00:02:28,960 --> 00:02:30,100
+Three seconds is harmless.
+
+44
+00:02:30,880 --> 00:02:31,900
+Three hours is an outage.
+
+45
+00:02:32,500 --> 00:02:36,360
+Run the down scenario, where the server answers HTTP 503
+
+46
+00:02:37,200 --> 00:02:40,400
+every time. Attempt 1, attempt 2, all the way to attempt 6,
+
+47
+00:02:41,020 --> 00:02:44,420
+each retrying immediately, until the demo safety cap stops it.
+
+48
+00:02:45,000 --> 00:02:46,580
+The naive loop itself never stops.
+
+49
+00:02:47,320 --> 00:02:48,160
+Run the latest scenario.
+
+50
+00:02:48,860 --> 00:02:52,520
+We requested latest, and the line answered by says helpdesk-mini:2027-06.
+
+51
+00:02:55,480 --> 00:02:57,920
+The model changed, and nothing in the code noticed.
+
+52
+00:02:58,600 --> 00:02:59,880
+Think of a taxi dispatcher.
+
+53
+00:03:00,900 --> 00:03:02,700
+A customer calls and asks for a ride.
+
+54
+00:03:03,480 --> 00:03:06,380
+The dispatcher does not care which taxi company sends the car,
+
+55
+00:03:06,980 --> 00:03:09,800
+as long as the car arrives and the trip is the one that was booked.
+
+56
+00:03:10,640 --> 00:03:13,460
+So the dispatcher uses one order form for every company.
+
+57
+00:03:14,260 --> 00:03:15,920
+That order form is the client interface.
+
+58
+00:03:16,840 --> 00:03:18,560
+The dispatcher also keeps a stopwatch.
+
+59
+00:03:19,080 --> 00:03:21,520
+If a company does not confirm within a set time,
+
+60
+00:03:21,520 --> 00:03:23,120
+the dispatcher stops waiting.
+
+61
+00:03:23,860 --> 00:03:24,580
+That is the timeout.
+
+62
+00:03:25,420 --> 00:03:27,820
+If a company says all cars are busy right now,
+
+63
+00:03:28,280 --> 00:03:31,600
+the dispatcher calls back, but waits a little longer between calls,
+
+64
+00:03:31,600 --> 00:03:33,460
+and only calls a few times.
+
+65
+00:03:34,060 --> 00:03:35,940
+That is a bounded retry with backoff.
+
+66
+00:03:36,600 --> 00:03:38,400
+If the company says your account is closed,
+
+67
+00:03:38,960 --> 00:03:40,120
+calling again will not help,
+
+68
+00:03:40,640 --> 00:03:43,940
+so the dispatcher stops. And the booking names the exact car type,
+
+69
+00:03:44,420 --> 00:03:45,740
+not whatever is newest today.
+
+70
+00:03:46,360 --> 00:03:47,440
+That is version pinning.
+
+71
+00:03:48,000 --> 00:03:49,700
+One order form, a stopwatch,
+
+72
+00:03:50,160 --> 00:03:53,180
+a limited number of callbacks, and an exact car type.
+
+73
+00:03:53,640 --> 00:03:55,400
+Those are the four ideas in this lesson.
+
+74
+00:03:56,160 --> 00:03:56,900
+Here is the design.
+
+75
+00:03:57,740 --> 00:03:59,240
+At the top is the help-desk agent.
+
+76
+00:04:00,140 --> 00:04:03,660
+It calls one method, complete, and receives one kind of reply.
+
+77
+00:04:04,620 --> 00:04:06,400
+Below that is the shared client layer,
+
+78
+00:04:07,060 --> 00:04:10,120
+which owns the timeout, the retry loop, and the version check.
+
+79
+00:04:10,920 --> 00:04:12,300
+Underneath are three providers.
+
+80
+00:04:13,260 --> 00:04:16,480
+The mock returns a fixed answer, with no network and no cost.
+
+81
+00:04:17,120 --> 00:04:20,240
+Ollama runs locally and speaks the chat completions API.
+
+82
+00:04:21,140 --> 00:04:24,700
+The cloud provider speaks the same chat completions API over the internet.
+
+83
+00:04:25,540 --> 00:04:27,940
+Because Ollama and the cloud share one API shape,
+
+84
+00:04:28,620 --> 00:04:30,680
+one HTTP client class covers both.
+
+85
+00:04:31,560 --> 00:04:33,780
+Only the base URL and the API key change.
+
+86
+00:04:34,320 --> 00:04:36,380
+Switching providers is a configuration change,
+
+87
+00:04:36,880 --> 00:04:38,060
+not a rewrite of the agent.
+
+88
+00:04:38,980 --> 00:04:41,720
+The pins live in model_pins.json.
+
+89
+00:04:42,320 --> 00:04:42,800
+Print it.
+
+90
+00:04:43,520 --> 00:04:46,940
+The mock is pinned to mock-deterministic-2027. Ollama
+
+91
+00:04:47,900 --> 00:04:53,140
+is pinned to helpdesk-mini:2027-01.
+
+92
+00:04:53,700 --> 00:04:59,400
+The cloud provider is pinned to helpdesk-cloud-2027-01.
+
+93
+00:05:00,120 --> 00:05:01,900
+The note says never use latest,
+
+94
+00:05:02,560 --> 00:05:06,060
+because the server may move that tag to a new model without telling you.
+
+95
+00:05:06,580 --> 00:05:10,920
+Now the settings, in config.py, lines 32 to 57.
+
+96
+00:05:11,580 --> 00:05:13,880
+ClientConfig is a Pydantic model.
+
+97
+00:05:14,580 --> 00:05:17,860
+Provider must be mock, ollama, or openai_compatible.
+
+98
+00:05:18,900 --> 00:05:23,040
+Connect timeout defaults to 2 seconds, and read timeout to 10 seconds.
+
+99
+00:05:23,740 --> 00:05:25,960
+They are separate because connecting to a dead server
+
+100
+00:05:25,960 --> 00:05:28,840
+and waiting for a slow answer are different problems.
+
+101
+00:05:29,660 --> 00:05:32,920
+Max attempts defaults to 3, and it cannot be more than 5,
+
+102
+00:05:33,520 --> 00:05:35,620
+so a typo cannot create a hundred retries.
+
+103
+00:05:36,400 --> 00:05:40,080
+Backoff base is half a second, the backoff cap is 4 seconds,
+
+104
+00:05:40,080 --> 00:05:42,260
+and the total budget is 20 seconds.
+
+105
+00:05:43,040 --> 00:05:46,600
+The API key is a SecretStr, so it is hidden when printed.
+
+106
+00:05:47,240 --> 00:05:49,440
+Then check_pin_and_url.
+
+107
+00:05:50,340 --> 00:05:53,400
+If the model is latest, default, or ends with latest,
+
+108
+00:05:54,080 --> 00:05:56,880
+it raises an error that says this is a moving tag.
+
+109
+00:05:57,400 --> 00:05:59,700
+If the model is not the pinned model for that provider,
+
+110
+00:06:00,300 --> 00:06:01,400
+it raises an error too.
+
+111
+00:06:01,940 --> 00:06:02,480
+Try it.
+
+112
+00:06:02,940 --> 00:06:03,960
+Ask for the model latest.
+
+113
+00:06:04,500 --> 00:06:06,080
+The output says CONFIG ERROR,
+
+114
+00:06:06,800 --> 00:06:08,100
+model latest is a moving tag.
+
+115
+00:06:08,100 --> 00:06:12,540
+Ask for helpdesk-mini:2027-06.
+
+116
+00:06:13,120 --> 00:06:15,600
+The output says it is not the pinned ollama model
+
+117
+00:06:16,000 --> 00:06:19,300
+helpdesk-mini:2027-01.
+
+118
+00:06:19,800 --> 00:06:22,000
+Both are refused before any request is sent.
+
+119
+00:06:22,600 --> 00:06:26,640
+Now send the same question through all three providers with the compare flag.
+
+120
+00:06:27,540 --> 00:06:28,580
+The mock answers first.
+
+121
+00:06:29,180 --> 00:06:31,480
+It says RESULT OK after 1 attempt,
+
+122
+00:06:31,480 --> 00:06:35,400
+answered by mock / mock-deterministic-2027,
+
+123
+00:06:36,180 --> 00:06:38,140
+and the answer starts with MOCK ANSWER.
+
+124
+00:06:39,040 --> 00:06:39,880
+Then ollama.
+
+125
+00:06:40,380 --> 00:06:44,480
+The demo starts the local stub server from stub_server.py, an
+
+126
+00:06:45,200 --> 00:06:47,240
+offline stand-in for the model server,
+
+127
+00:06:47,740 --> 00:06:50,220
+so no Ollama install and no key are needed.
+
+128
+00:06:50,940 --> 00:06:52,640
+RESULT OK after 1 attempt,
+
+129
+00:06:53,220 --> 00:06:57,780
+answered by ollama / helpdesk-mini:2027-01.
+
+130
+00:06:58,380 --> 00:07:00,280
+Then openai_compatible,
+
+131
+00:07:00,920 --> 00:07:01,940
+again through the stub.
+
+132
+00:07:02,560 --> 00:07:05,900
+RESULT OK, answered by openai_compatible /
+
+133
+00:07:06,460 --> 00:07:09,660
+helpdesk-cloud-2027-01,
+
+134
+00:07:10,180 --> 00:07:12,560
+and the API key line says set (hidden).
+
+135
+00:07:13,320 --> 00:07:15,260
+The key was used, and it was never printed.
+
+136
+00:07:15,940 --> 00:07:17,960
+Three providers, one output shape.
+
+137
+00:07:18,460 --> 00:07:21,480
+The agent reads RESULT, answered by, and answer,
+
+138
+00:07:21,480 --> 00:07:24,360
+and it does not need to know which provider produced them.
+
+139
+00:07:25,000 --> 00:07:28,220
+Open client.py, lines 18 to 55.
+
+140
+00:07:28,860 --> 00:07:31,920
+Line 18 lists the retryable status codes:
+
+141
+00:07:32,700 --> 00:07:36,760
+429, 500, 502, 503, and 504.
+
+142
+00:07:38,060 --> 00:07:40,100
+429 means too many requests.
+
+143
+00:07:41,000 --> 00:07:43,380
+The 5xx codes mean the server failed.
+
+144
+00:07:44,200 --> 00:07:47,020
+These can succeed later, so they are worth retrying.
+
+145
+00:07:47,800 --> 00:07:49,940
+ModelReply is the one reply shape:
+
+146
+00:07:50,560 --> 00:07:54,440
+provider, model, text, attempts, and elapsed seconds.
+
+147
+00:07:55,440 --> 00:07:55,840
+Then the errors.
+
+148
+00:07:56,560 --> 00:07:58,560
+ModelClientError is the base class.
+
+149
+00:07:59,300 --> 00:08:01,400
+TransientError means a temporary failure,
+
+150
+00:08:01,980 --> 00:08:06,460
+such as a timeout, a connection problem, 429, or 5xx,
+
+151
+00:08:06,940 --> 00:08:09,780
+and it can carry a retry_after value from the server.
+
+152
+00:08:10,600 --> 00:08:13,140
+PermanentError means retrying cannot fix it,
+
+153
+00:08:13,480 --> 00:08:15,840
+such as a bad request or a rejected key.
+
+154
+00:08:16,600 --> 00:08:19,620
+RetryBudgetExceeded means every allowed attempt failed,
+
+155
+00:08:20,200 --> 00:08:21,520
+or the time budget ran out.
+
+156
+00:08:22,500 --> 00:08:24,540
+ModelVersionMismatch means the server answered
+
+157
+00:08:24,540 --> 00:08:26,960
+with a different model than the pinned one.
+
+158
+00:08:27,620 --> 00:08:30,720
+ModelClient is a Protocol with one method, complete,
+
+159
+00:08:31,240 --> 00:08:33,360
+which takes a prompt and returns a ModelReply.
+
+160
+00:08:34,280 --> 00:08:36,040
+Any object with that method is a client.
+
+161
+00:08:36,760 --> 00:08:39,020
+That is what provider-agnostic means in code.
+
+162
+00:08:39,640 --> 00:08:43,240
+Now the HTTP client, lines 122 to 178.
+
+163
+00:08:44,440 --> 00:08:47,400
+The docstring says one class covers local Ollama
+
+164
+00:08:47,400 --> 00:08:51,640
+and hosted providers, because both speak POST chat completions.
+
+165
+00:08:52,440 --> 00:08:56,200
+In the constructor, httpx Timeout gets four values.
+
+166
+00:08:56,920 --> 00:09:00,040
+Connect uses connect_timeout_s,
+
+167
+00:09:00,660 --> 00:09:02,320
+the time allowed to open the connection.
+
+168
+00:09:03,180 --> 00:09:06,120
+Read uses read_timeout_s,
+
+169
+00:09:06,640 --> 00:09:09,160
+the time allowed to wait for the server to send data.
+
+170
+00:09:09,900 --> 00:09:13,540
+Write uses the read timeout, and pool uses the connect timeout.
+
+171
+00:09:14,180 --> 00:09:17,140
+Without these, a silent server holds the request open.
+
+172
+00:09:18,120 --> 00:09:21,080
+In _send_once, the headers start with Content-Type
+
+173
+00:09:21,080 --> 00:09:22,300
+application/json.
+
+174
+00:09:23,140 --> 00:09:27,500
+If an API key exists, the Authorization header is added as a Bearer token.
+
+175
+00:09:28,320 --> 00:09:29,940
+The payload sends the pinned model,
+
+176
+00:09:30,560 --> 00:09:33,380
+the prompt as a user message, and temperature 0,
+
+177
+00:09:33,800 --> 00:09:36,180
+so answers are as repeatable as the model allows.
+
+178
+00:09:37,000 --> 00:09:40,400
+The URL is the base URL plus /chat/completions.
+
+179
+00:09:41,000 --> 00:09:45,580
+If httpx raises TimeoutException, the client raises TransientError,
+
+180
+00:09:46,000 --> 00:09:47,560
+because a timeout may be temporary.
+
+181
+00:09:48,220 --> 00:09:49,780
+A ConnectError is also transient.
+
+182
+00:09:50,420 --> 00:09:52,300
+If the status is in RETRYABLE_STATUS,
+
+183
+00:09:53,040 --> 00:09:57,080
+it reads the Retry-After header and raises TransientError with that value.
+
+184
+00:09:57,640 --> 00:10:01,380
+If the status is any other 400 or above, such as 401,
+
+185
+00:10:02,180 --> 00:10:04,780
+it raises PermanentError and says not retrying.
+
+186
+00:10:05,440 --> 00:10:06,420
+Then it reads the JSON.
+
+187
+00:10:07,040 --> 00:10:09,880
+If the shape is unexpected, that is a PermanentError,
+
+188
+00:10:10,300 --> 00:10:13,500
+because sending the same request again will not repair a broken response.
+
+189
+00:10:14,300 --> 00:10:17,840
+Finally it returns the model name the server reported, and the text.
+
+190
+00:10:18,480 --> 00:10:21,800
+Complete passes this function into call_with_retries.
+
+191
+00:10:22,640 --> 00:10:24,520
+The retry logic is in two functions,
+
+192
+00:10:25,220 --> 00:10:27,240
+lines 58 to 103.
+
+193
+00:10:28,320 --> 00:10:30,200
+Backoff_delay computes the wait.
+
+194
+00:10:31,040 --> 00:10:34,740
+It takes backoff base times 2 to the power of attempt minus 1,
+
+195
+00:10:35,140 --> 00:10:36,640
+and never goes above the cap.
+
+196
+00:10:37,380 --> 00:10:39,560
+With the defaults, that is half a second,
+
+197
+00:10:40,220 --> 00:10:43,400
+then 1, then 2, then 4, and it stays at 4.
+
+198
+00:10:44,180 --> 00:10:46,900
+Growing the wait gives an overloaded server time to recover.
+
+199
+00:10:47,840 --> 00:10:51,460
+If the server sent Retry-After, the delay is at least that long,
+
+200
+00:10:51,960 --> 00:10:56,380
+still capped, so a server asking for a minute does not stall the agent for a minute.
+
+201
+00:10:57,020 --> 00:10:58,900
+Call_with_retries runs the loop.
+
+202
+00:10:59,560 --> 00:11:00,660
+It records the start time.
+
+203
+00:11:01,480 --> 00:11:03,420
+The for loop counts from 1 to max_attempts,
+
+204
+00:11:04,060 --> 00:11:05,900
+so the number of tries has a hard ceiling.
+
+205
+00:11:06,660 --> 00:11:10,000
+If send_once raises PermanentError, it is re-raised immediately.
+
+206
+00:11:10,900 --> 00:11:11,280
+No retry.
+
+207
+00:11:11,860 --> 00:11:14,520
+If it raises TransientError, the error is saved.
+
+208
+00:11:15,080 --> 00:11:17,600
+If this was the last allowed attempt, the loop stops.
+
+209
+00:11:18,160 --> 00:11:19,560
+Otherwise it computes the delay.
+
+210
+00:11:20,280 --> 00:11:23,420
+If the time already spent plus the delay would pass the total budget,
+
+211
+00:11:24,020 --> 00:11:25,440
+it raises RetryBudgetExceeded.
+
+212
+00:11:26,360 --> 00:11:27,600
+That second limit matters:
+
+213
+00:11:28,300 --> 00:11:31,840
+three slow timeouts could otherwise take far longer than the attempt count suggests.
+
+214
+00:11:32,660 --> 00:11:34,660
+Then it sleeps for the delay and tries again.
+
+215
+00:11:35,300 --> 00:11:40,200
+When a call succeeds, line 96 compares the model the server reported with the pinned
+model.
+
+216
+00:11:40,800 --> 00:11:43,240
+If they differ, it raises ModelVersionMismatch,
+
+217
+00:11:43,800 --> 00:11:45,020
+and the answer is not returned.
+
+218
+00:11:45,700 --> 00:11:48,280
+If they match, it returns the reply with the attempt count.
+
+219
+00:11:48,820 --> 00:11:52,320
+After the loop, it raises RetryBudgetExceeded with the last error.
+
+220
+00:11:52,840 --> 00:11:54,080
+Here is a pause and predict.
+
+221
+00:11:54,860 --> 00:11:58,960
+The stub server will answer HTTP 503 twice, and then succeed.
+
+222
+00:12:00,120 --> 00:12:01,380
+The client allows 3 attempts.
+
+223
+00:12:02,460 --> 00:12:03,940
+Pause the video and predict the result.
+
+224
+00:12:04,860 --> 00:12:05,280
+Will it succeed,
+
+225
+00:12:06,140 --> 00:12:06,620
+and on which attempt?
+
+226
+00:12:07,560 --> 00:12:09,300
+And how many times will the server be called?
+
+227
+00:12:10,320 --> 00:12:11,260
+Run the flaky scenario.
+
+228
+00:12:12,140 --> 00:12:13,940
+RESULT OK after 3 attempts,
+
+229
+00:12:14,560 --> 00:12:15,920
+and server calls is 3.
+
+230
+00:12:16,720 --> 00:12:20,940
+The first two calls failed with 503, the client waited with backoff,
+
+231
+00:12:21,360 --> 00:12:22,460
+and the third call succeeded.
+
+232
+00:12:23,320 --> 00:12:24,520
+Now the rate limit scenario.
+
+233
+00:12:25,300 --> 00:12:28,880
+The server answers 429 once, with Retry-After 1.
+
+234
+00:12:29,540 --> 00:12:32,880
+RESULT OK after 2 attempts, and server calls is 2.
+
+235
+00:12:33,620 --> 00:12:35,740
+The client respected the server's requested wait.
+
+236
+00:12:36,440 --> 00:12:39,520
+Now always503, where every call fails.
+
+237
+00:12:39,520 --> 00:12:41,560
+RESULT RetryBudgetExceeded:
+
+238
+00:12:42,160 --> 00:12:46,580
+gave up after 3 attempts, last error ollama returned HTTP 503,
+
+239
+00:12:47,380 --> 00:12:48,600
+and server calls is 3.
+
+240
+00:12:49,220 --> 00:12:49,500
+It stopped.
+
+241
+00:12:50,160 --> 00:12:52,400
+Compare that with the naive loop, which kept going.
+
+242
+00:12:53,060 --> 00:12:54,000
+Now the slow scenario,
+
+243
+00:12:54,700 --> 00:12:56,100
+with a read timeout of 1 second.
+
+244
+00:12:56,880 --> 00:12:58,080
+The server waits 3 seconds.
+
+245
+00:12:58,700 --> 00:13:00,080
+RESULT RetryBudgetExceeded:
+
+246
+00:13:00,660 --> 00:13:03,880
+gave up after 3 attempts, last error ollama timed out,
+
+247
+00:13:04,360 --> 00:13:06,340
+connect 2 seconds, read 1 second.
+
+248
+00:13:06,340 --> 00:13:10,040
+Each attempt stopped after about one second instead of waiting forever.
+
+249
+00:13:10,920 --> 00:13:12,780
+Now the auth scenario on the cloud provider.
+
+250
+00:13:13,500 --> 00:13:19,360
+RESULT PermanentError: returned HTTP 401, not retrying, and server calls is 1.
+
+251
+00:13:20,000 --> 00:13:23,880
+A rejected key is not retried, because the second attempt would be rejected too.
+
+252
+00:13:24,660 --> 00:13:26,120
+Last check, the version.
+
+253
+00:13:27,080 --> 00:13:29,100
+Run the latest scenario on the pinned client.
+
+254
+00:13:30,180 --> 00:13:35,420
+The request asks for helpdesk-mini:2027-01,
+
+255
+00:13:36,340 --> 00:13:42,000
+but the stub answers as helpdesk-mini:2027-06.
+
+256
+00:13:42,860 --> 00:13:44,380
+RESULT ModelVersionMismatch:
+
+257
+00:13:45,180 --> 00:13:50,120
+pinned model helpdesk-mini:2027-01
+
+258
+00:13:50,700 --> 00:13:55,900
+but the server answered as helpdesk-mini:2027-06.
+
+259
+00:13:56,580 --> 00:13:58,000
+The client refuses the answer.
+
+260
+00:13:58,820 --> 00:13:59,820
+Why does that matter?
+
+261
+00:14:00,620 --> 00:14:04,220
+A newer model can change wording, change how it follows instructions,
+
+262
+00:14:04,940 --> 00:14:08,400
+and change which answers pass the acceptance contract from Lesson 3.
+
+263
+00:14:09,320 --> 00:14:14,240
+If the model changes silently, an evaluation result from last week no longer
+describes the
+
+264
+00:14:14,240 --> 00:14:15,380
+system you are running today.
+
+265
+00:14:16,000 --> 00:14:20,540
+Pinning the request, and checking the model that answered, keeps the version
+visible.
+
+266
+00:14:21,280 --> 00:14:24,140
+Run the tests with pytest in verbose mode.
+
+267
+00:14:24,960 --> 00:14:29,480
+Test mock client is deterministic checks that two calls return the same text
+
+268
+00:14:30,120 --> 00:14:31,440
+and the pinned mock model.
+
+269
+00:14:32,340 --> 00:14:37,400
+Test ollama client succeeds first time, and test cloud client uses same interface,
+
+270
+00:14:38,200 --> 00:14:40,600
+check both HTTP providers through the stub.
+
+271
+00:14:41,460 --> 00:14:46,080
+Test flaky server succeeds on third attempt, and test rate limit is retried,
+
+272
+00:14:46,580 --> 00:14:47,220
+check recovery.
+
+273
+00:14:48,100 --> 00:14:52,600
+Test retries are bounded checks that always503 stops after 3 calls.
+
+274
+00:14:53,340 --> 00:14:56,600
+Test slow server hits read timeout checks the timeout path.
+
+275
+00:14:57,400 --> 00:15:02,140
+Test rejected key is not retried checks that 401 makes exactly one call.
+
+276
+00:15:03,040 --> 00:15:05,760
+Test changed model version is rejected checks the mismatch.
+
+277
+00:15:06,560 --> 00:15:09,400
+Test latest tag is rejected before any request,
+
+278
+00:15:10,100 --> 00:15:12,800
+and test unpinned model is rejected, check the config.
+
+279
+00:15:13,640 --> 00:15:20,820
+Test backoff grows and is capped checks the delays 0.5, 1, 2, and 4, and the
+Retry-After rules.
+
+280
+00:15:21,740 --> 00:15:24,100
+Test API key is never printed checks the summary.
+
+281
+00:15:24,680 --> 00:15:29,500
+13 passed. Every test runs offline, against the mock or the local stub.
+
+282
+00:15:30,340 --> 00:15:31,640
+Production reality check.
+
+283
+00:15:32,400 --> 00:15:36,260
+In a real deployment, timeouts and retries are shared by every user.
+
+284
+00:15:37,040 --> 00:15:40,500
+If a provider slows down and every request retries three times,
+
+285
+00:15:41,160 --> 00:15:44,680
+the traffic to that provider triples, which can make the slowdown worse.
+
+286
+00:15:45,560 --> 00:15:49,000
+That is why backoff grows, and why production systems add jitter,
+
+287
+00:15:49,680 --> 00:15:53,560
+a small random offset, so retries do not all arrive at the same moment.
+
+288
+00:15:54,200 --> 00:15:56,160
+Retries must also be safe to repeat.
+
+289
+00:15:56,760 --> 00:15:59,720
+Asking a model the same question twice is usually safe,
+
+290
+00:16:00,260 --> 00:16:02,260
+but a retry that creates a ticket is not,
+
+291
+00:16:02,900 --> 00:16:05,380
+unless the ticket carries an idempotency key.
+
+292
+00:16:05,900 --> 00:16:10,240
+Set the total budget from the user's patience, not from the provider's worst case.
+
+293
+00:16:10,880 --> 00:16:16,100
+And record the model version with every answer, so an evaluation can tell you which
+model produced it.
+
+294
+00:16:16,680 --> 00:16:17,400
+Let us recap.
+
+295
+00:16:18,360 --> 00:16:20,320
+We opened with a help desk that waited forever,
+
+296
+00:16:21,280 --> 00:16:22,540
+then retried without a limit.
+
+297
+00:16:23,260 --> 00:16:25,420
+The naive client set timeout to None,
+
+298
+00:16:25,940 --> 00:16:28,560
+looped while True, and asked for latest.
+
+299
+00:16:29,260 --> 00:16:32,600
+The taxi dispatcher gave us one order form, a stopwatch,
+
+300
+00:16:32,920 --> 00:16:35,960
+a limited number of callbacks, and an exact car type.
+
+301
+00:16:36,680 --> 00:16:40,360
+We pinned each provider's model in model_pins.json
+
+302
+00:16:40,360 --> 00:16:43,180
+and rejected moving tags in config.py.
+
+303
+00:16:43,780 --> 00:16:45,860
+We sent the same question through the mock,
+
+304
+00:16:46,420 --> 00:16:49,920
+Ollama, and the cloud provider, and got one reply shape.
+
+305
+00:16:50,560 --> 00:16:54,660
+In client.py, we separated temporary failures from permanent ones,
+
+306
+00:16:55,340 --> 00:16:56,760
+set connect and read timeouts,
+
+307
+00:16:57,240 --> 00:16:59,920
+bounded the retries by attempts and by a time budget,
+
+308
+00:17:00,500 --> 00:17:03,040
+grew the backoff, and checked the model that answered.
+
+309
+00:17:03,940 --> 00:17:06,160
+Thirteen offline tests keep that behavior locked.
+
+310
+00:17:07,000 --> 00:17:08,660
+Thanks for learning with us at the Academy.
+
+311
+00:17:09,600 --> 00:17:12,520
+In the next lesson, we build deterministic mock clients
+
+312
+00:17:12,520 --> 00:17:16,420
+and replay fixtures for fast, zero-cost pytest runs.

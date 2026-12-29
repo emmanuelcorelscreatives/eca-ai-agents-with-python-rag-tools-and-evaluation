@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 46,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "One Interface, Three Providers",
+   "accent": "Three Providers",
+   "accent_color": "cyan",
+   "subtitle": "The agent calls complete() and receives one reply shape"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "agent",
+   "icon": "lucide:bot",
+   "color": "orange",
+   "label": "Help-Desk Agent",
+   "sublabel": "Calls complete(prompt)",
+   "t_in": -1,
+   "x": 960,
+   "y": 330,
+   "w": 560,
+   "h": 170
+  },
+  {
+   "id": "layer",
+   "icon": "lucide:layers",
+   "color": "cyan",
+   "label": "Shared Client Layer",
+   "sublabel": "Timeout · retry loop · version check",
+   "t_in": 6,
+   "x": 960,
+   "y": 560,
+   "w": 640,
+   "h": 180
+  },
+  {
+   "id": "mock",
+   "icon": "lucide:flask-conical",
+   "color": "green",
+   "label": "Mock",
+   "sublabel": "Fixed answer · no network · no cost",
+   "t_in": 13,
+   "x": 360,
+   "y": 850,
+   "w": 520,
+   "h": 200
+  },
+  {
+   "id": "ollama",
+   "icon": "lucide:server",
+   "color": "purple",
+   "label": "Local Ollama",
+   "sublabel": "POST /chat/completions",
+   "t_in": 16,
+   "x": 960,
+   "y": 850,
+   "w": 520,
+   "h": 200
+  },
+  {
+   "id": "cloud",
+   "icon": "lucide:cloud",
+   "color": "cyan",
+   "label": "Cloud API",
+   "sublabel": "Same API · base URL and key differ",
+   "t_in": 19,
+   "x": 1560,
+   "y": 850,
+   "w": 520,
+   "h": 200
+  }
+ ],
+ "connectors": [
+  {
+   "from": "agent",
+   "to": "layer",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 6.2
+  },
+  {
+   "from": "layer",
+   "to": "mock",
+   "type": "curve",
+   "color": "green",
+   "t_in": 13.2
+  },
+  {
+   "from": "layer",
+   "to": "ollama",
+   "type": "straight",
+   "color": "purple",
+   "t_in": 16.2
+  },
+  {
+   "from": "layer",
+   "to": "cloud",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 19.2
+  }
+ ]
+}

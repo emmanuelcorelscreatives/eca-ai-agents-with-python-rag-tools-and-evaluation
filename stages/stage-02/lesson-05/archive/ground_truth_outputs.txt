@@ -1,0 +1,388 @@
+######## c01.out: ls -la
+total 88
+drwxr-xr-x 7 box box  4096 Dec 29 18:35 .
+drwxr-xr-x 3 box box  4096 Dec 29 18:33 ..
+-rw-r--r-- 1 box box    40 Dec 29 18:33 .gitignore
+drwxr-xr-x 3 box box  4096 Dec 29 18:35 .pytest_cache
+-rw-r--r-- 1 box box     5 Dec 29 18:33 .python-version
+drwxr-xr-x 4 box box  4096 Dec 29 18:33 .venv
+-rw-r--r-- 1 box box    14 Dec 29 18:34 README.md
+-rw-r--r-- 1 box box   309 Dec 29 18:34 model_pins.json
+drwxr-xr-x 2 box box  4096 Dec 29 18:34 naive
+-rw-r--r-- 1 box box   573 Dec 29 18:33 pyproject.toml
+drwxr-xr-x 3 box box  4096 Dec 29 18:33 src
+drwxr-xr-x 3 box box  4096 Dec 29 18:34 tests
+-rw-r--r-- 1 box box 38848 Dec 29 18:33 uv.lock
+######## c02.out: nl -ba naive/naive_client.py
+     1	"""Failure first: a model call with no timeout, no retry limit and no version pin.
+     2	
+     3	Run:  uv run python naive/naive_client.py --scenario slow
+     4	      uv run python naive/naive_client.py --scenario down
+     5	      uv run python naive/naive_client.py --scenario latest
+     6	"""
+     7	
+     8	import argparse
+     9	import sys
+    10	import time
+    11	from pathlib import Path
+    12	
+    13	import httpx
+    14	
+    15	sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    16	from helpdesk_clients.stub_server import StubServer  # noqa: E402
+    17	
+    18	PROMPT = "How do I connect to the VPN?"
+    19	
+    20	
+    21	def naive_call(base_url, model):
+    22	    payload = {"model": model, "messages": [{"role": "user", "content": PROMPT}]}
+    23	    # No timeout: httpx waits forever if the server accepts the connection and never answers.
+    24	    return httpx.post(base_url + "/chat/completions", json=payload, timeout=None)
+    25	
+    26	
+    27	def naive_with_endless_retries(base_url, model, safety_cap):
+    28	    attempt = 0
+    29	    while True:  # No retry limit and no backoff: a failing server is hammered forever.
+    30	        attempt += 1
+    31	        response = naive_call(base_url, model)
+    32	        if response.status_code == 200:
+    33	            return attempt, response
+    34	        print(f"attempt {attempt}: HTTP {response.status_code}, retrying immediately")
+    35	        if attempt >= safety_cap:
+    36	            print(f"demo safety cap reached after {attempt} attempts; the naive loop itself never stops")
+    37	            return attempt, response
+    38	
+    39	
+    40	def main():
+    41	    parser = argparse.ArgumentParser()
+    42	    parser.add_argument("--scenario", choices=["slow", "down", "latest"], default="slow")
+    43	    args = parser.parse_args()
+    44	    model = "latest" if args.scenario == "latest" else "helpdesk-mini:2027-01"  # "latest" is not pinned
+    45	    scenario = {"latest": "ok", "down": "always503", "slow": "slow"}[args.scenario]
+    46	    with StubServer(scenario) as stub:
+    47	        started = time.monotonic()
+    48	        if args.scenario == "down":
+    49	            attempts, response = naive_with_endless_retries(stub.base_url, model, safety_cap=6)
+    50	        else:
+    51	            attempts, response = 1, naive_call(stub.base_url, model)
+    52	        waited = time.monotonic() - started
+    53	        data = response.json()
+    54	        print(f"scenario      : {args.scenario}")
+    55	        print(f"requested     : {model}")
+    56	        print(f"attempts      : {attempts}")
+    57	        print(f"waited        : {waited:.1f}s (no timeout was set)")
+    58	        if response.status_code != 200:
+    59	            print(f"final status  : HTTP {response.status_code} {data.get('error', '')}")
+    60	            return
+    61	        print(f"answered by   : {data['model']}")
+    62	        print(f"answer        : {data['choices'][0]['message']['content']}")
+    63	
+    64	
+    65	if __name__ == "__main__":
+    66	    main()
+######## c03.out: uv run python naive/naive_client.py --scenario slow
+scenario      : slow
+requested     : helpdesk-mini:2027-01
+attempts      : 1
+waited        : 3.0s (no timeout was set)
+answered by   : helpdesk-mini:2027-01
+answer        : Use the current 2027 VPN policy: install the approved client and keep MFA on.
+######## c04.out: uv run python naive/naive_client.py --scenario down
+attempt 1: HTTP 503, retrying immediately
+attempt 2: HTTP 503, retrying immediately
+attempt 3: HTTP 503, retrying immediately
+attempt 4: HTTP 503, retrying immediately
+attempt 5: HTTP 503, retrying immediately
+attempt 6: HTTP 503, retrying immediately
+demo safety cap reached after 6 attempts; the naive loop itself never stops
+scenario      : down
+requested     : helpdesk-mini:2027-01
+attempts      : 6
+waited        : 0.1s (no timeout was set)
+final status  : HTTP 503 model server overloaded
+######## c05.out: uv run python naive/naive_client.py --scenario latest
+scenario      : latest
+requested     : latest
+attempts      : 1
+waited        : 0.0s (no timeout was set)
+answered by   : helpdesk-mini:2027-06
+answer        : Use the current 2027 VPN policy: install the approved client and keep MFA on.
+######## c06.out: cat model_pins.json
+{
+  "client_package_version": "0.5.0",
+  "models": {
+    "mock": "mock-deterministic-2027",
+    "ollama": "helpdesk-mini:2027-01",
+    "openai_compatible": "helpdesk-cloud-2027-01"
+  },
+  "note": "Pin exact model versions. Never use latest: the server may move that tag to a new model without telling you."
+}
+######## c07.out: nl -ba src/helpdesk_clients/config.py | sed -n '32,57p'
+    32	class ClientConfig(BaseModel):
+    33	    provider: ProviderName = "mock"
+    34	    model: str = Field(min_length=1)
+    35	    base_url: str = ""
+    36	    connect_timeout_s: float = Field(default=2.0, gt=0, le=30)
+    37	    read_timeout_s: float = Field(default=10.0, gt=0, le=120)
+    38	    max_attempts: int = Field(default=3, ge=1, le=5)
+    39	    backoff_base_s: float = Field(default=0.5, ge=0, le=10)
+    40	    backoff_cap_s: float = Field(default=4.0, ge=0, le=30)
+    41	    total_budget_s: float = Field(default=20.0, gt=0, le=300)
+    42	    api_key: SecretStr | None = None
+    43	
+    44	    @model_validator(mode="after")
+    45	    def check_pin_and_url(self) -> "ClientConfig":
+    46	        pins = load_pins()["models"]
+    47	        if self.model.strip().lower() in {"latest", "default"} or self.model.endswith(":latest"):
+    48	            raise ValueError(f"model {self.model!r} is a moving tag; pin an exact version from model_pins.json")
+    49	        if self.model != pins[self.provider]:
+    50	            raise ValueError(
+    51	                f"model {self.model!r} is not the pinned {self.provider} model {pins[self.provider]!r}"
+    52	            )
+    53	        if not self.base_url:
+    54	            self.base_url = DEFAULT_BASE_URLS[self.provider]
+    55	        if self.base_url and not self.base_url.startswith(("http://", "https://")):
+    56	            raise ValueError("base_url must start with http:// or https://")
+    57	        return self
+######## c08.out: uv run python -m helpdesk_clients.demo --provider ollama --model latest
+CONFIG ERROR  : config: model 'latest' is a moving tag; pin an exact version from model_pins.json
+######## c09.out: uv run python -m helpdesk_clients.demo --provider ollama --model helpdesk-mini:2027-06
+CONFIG ERROR  : config: model 'helpdesk-mini:2027-06' is not the pinned ollama model 'helpdesk-mini:2027-01'
+######## c10.out: uv run python -m helpdesk_clients.demo --compare
+--- mock ---
+provider=mock model=mock-deterministic-2027 connect=2s read=10s max_attempts=3 budget=20s api_key=not set
+RESULT        : OK after 1 attempt(s) in 0.00s
+answered by   : mock / mock-deterministic-2027
+answer        : MOCK ANSWER: use the current 2027 VPN policy and keep MFA on. (prompt had 7 words)
+elapsed       : 0.00s
+--- ollama ---
+provider=ollama model=helpdesk-mini:2027-01 connect=2s read=10s max_attempts=3 budget=20s api_key=not set
+local stub    : scenario=ok (offline stand-in for the model server)
+RESULT        : OK after 1 attempt(s) in 0.02s
+answered by   : ollama / helpdesk-mini:2027-01
+answer        : Use the current 2027 VPN policy: install the approved client and keep MFA on.
+server calls  : 1
+elapsed       : 0.52s
+--- openai_compatible ---
+provider=openai_compatible model=helpdesk-cloud-2027-01 connect=2s read=10s max_attempts=3 budget=20s api_key=set (hidden)
+local stub    : scenario=ok (offline stand-in for the model server)
+RESULT        : OK after 1 attempt(s) in 0.01s
+answered by   : openai_compatible / helpdesk-cloud-2027-01
+answer        : Use the current 2027 VPN policy: install the approved client and keep MFA on.
+server calls  : 1
+elapsed       : 0.51s
+######## c11.out: nl -ba src/helpdesk_clients/client.py | sed -n '18,55p'
+    18	RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+    19	
+    20	
+    21	@dataclass(frozen=True)
+    22	class ModelReply:
+    23	    provider: str
+    24	    model: str
+    25	    text: str
+    26	    attempts: int
+    27	    elapsed_s: float
+    28	
+    29	
+    30	class ModelClientError(RuntimeError):
+    31	    """Base class for every client failure the agent can handle."""
+    32	
+    33	
+    34	class TransientError(ModelClientError):
+    35	    """A temporary failure: timeout, connection problem, 429 or 5xx. Retrying may help."""
+    36	
+    37	    def __init__(self, message: str, retry_after_s: float | None = None) -> None:
+    38	        super().__init__(message)
+    39	        self.retry_after_s = retry_after_s
+    40	
+    41	
+    42	class PermanentError(ModelClientError):
+    43	    """A failure retrying cannot fix: bad request, rejected key, unknown model."""
+    44	
+    45	
+    46	class RetryBudgetExceeded(ModelClientError):
+    47	    """Every allowed attempt failed, or the total time budget ran out."""
+    48	
+    49	
+    50	class ModelVersionMismatch(ModelClientError):
+    51	    """The server answered with a different model than the pinned one."""
+    52	
+    53	
+    54	class ModelClient(Protocol):
+    55	    def complete(self, prompt: str) -> ModelReply: ...
+######## c12.out: nl -ba src/helpdesk_clients/client.py | sed -n '122,178p'
+   122	class HttpChatClient:
+   123	    """Calls any server with the OpenAI-compatible POST /chat/completions API.
+   124	
+   125	    Local Ollama serves it at http://127.0.0.1:11434/v1 and hosted providers
+   126	    serve it too, so one class covers both. Only the base URL and key differ.
+   127	    """
+   128	
+   129	    def __init__(self, config: ClientConfig, transport: httpx.BaseTransport | None = None,
+   130	                 sleep: Callable[[float], None] = time.sleep) -> None:
+   131	        self.config = config
+   132	        self.transport = transport
+   133	        self.sleep = sleep
+   134	        self.timeout = httpx.Timeout(
+   135	            connect=config.connect_timeout_s,
+   136	            read=config.read_timeout_s,
+   137	            write=config.read_timeout_s,
+   138	            pool=config.connect_timeout_s,
+   139	        )
+   140	
+   141	    def _send_once(self, prompt: str) -> tuple[str, str]:
+   142	        headers = {"Content-Type": "application/json"}
+   143	        if self.config.api_key:
+   144	            headers["Authorization"] = f"Bearer {self.config.api_key.get_secret_value()}"
+   145	        payload = {
+   146	            "model": self.config.model,
+   147	            "messages": [{"role": "user", "content": prompt}],
+   148	            "temperature": 0,
+   149	        }
+   150	        url = self.config.base_url.rstrip("/") + "/chat/completions"
+   151	        try:
+   152	            with httpx.Client(timeout=self.timeout, transport=self.transport) as client:
+   153	                response = client.post(url, json=payload, headers=headers)
+   154	        except httpx.TimeoutException:
+   155	            raise TransientError(
+   156	                f"{self.config.provider} timed out (connect {self.config.connect_timeout_s:g}s, "
+   157	                f"read {self.config.read_timeout_s:g}s)"
+   158	            ) from None
+   159	        except httpx.ConnectError:
+   160	            raise TransientError(f"cannot connect to {self.config.provider} at {self.config.base_url}") from None
+   161	        if response.status_code in RETRYABLE_STATUS:
+   162	            retry_after = response.headers.get("Retry-After")
+   163	            raise TransientError(
+   164	                f"{self.config.provider} returned HTTP {response.status_code}",
+   165	                retry_after_s=float(retry_after) if retry_after and retry_after.isdigit() else None,
+   166	            )
+   167	        if response.status_code >= 400:
+   168	            raise PermanentError(f"{self.config.provider} returned HTTP {response.status_code}; not retrying")
+   169	        try:
+   170	            data = response.json()
+   171	            text = data["choices"][0]["message"]["content"].strip()
+   172	            model = data.get("model", "")
+   173	        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+   174	            raise PermanentError(f"{self.config.provider} returned an unexpected response shape") from None
+   175	        return model, text
+   176	
+   177	    def complete(self, prompt: str) -> ModelReply:
+   178	        return call_with_retries(lambda: self._send_once(prompt), self.config, sleep=self.sleep)
+######## c13.out: nl -ba src/helpdesk_clients/client.py | sed -n '58,103p'
+    58	def backoff_delay(attempt: int, config: ClientConfig, retry_after_s: float | None) -> float:
+    59	    """Exponential backoff: base, 2*base, 4*base ... never above the cap.
+    60	
+    61	    If the server sent Retry-After, wait at least that long (still capped).
+    62	    """
+    63	    delay = min(config.backoff_cap_s, config.backoff_base_s * (2 ** (attempt - 1)))
+    64	    if retry_after_s is not None:
+    65	        delay = min(config.backoff_cap_s, max(delay, retry_after_s))
+    66	    return delay
+    67	
+    68	
+    69	def call_with_retries(
+    70	    send_once: Callable[[], tuple[str, str]],
+    71	    config: ClientConfig,
+    72	    sleep: Callable[[float], None] = time.sleep,
+    73	    clock: Callable[[], float] = time.monotonic,
+    74	) -> ModelReply:
+    75	    """Run send_once until it succeeds, a permanent error occurs, or a limit is hit."""
+    76	    started = clock()
+    77	    last_error: Exception | None = None
+    78	    for attempt in range(1, config.max_attempts + 1):
+    79	        try:
+    80	            model, text = send_once()
+    81	        except PermanentError:
+    82	            raise
+    83	        except TransientError as exc:
+    84	            last_error = exc
+    85	            if attempt == config.max_attempts:
+    86	                break
+    87	            delay = backoff_delay(attempt, config, exc.retry_after_s)
+    88	            spent = clock() - started
+    89	            if spent + delay >= config.total_budget_s:
+    90	                raise RetryBudgetExceeded(
+    91	                    f"{config.provider}: time budget {config.total_budget_s:g}s would be exceeded "
+    92	                    f"after {attempt} attempt(s); last error: {exc}"
+    93	                ) from None
+    94	            sleep(delay)
+    95	            continue
+    96	        if model != config.model:
+    97	            raise ModelVersionMismatch(
+    98	                f"{config.provider}: pinned model {config.model!r} but the server answered as {model!r}"
+    99	            )
+   100	        return ModelReply(config.provider, model, text, attempt, round(clock() - started, 3))
+   101	    raise RetryBudgetExceeded(
+   102	        f"{config.provider}: gave up after {config.max_attempts} attempt(s); last error: {last_error}"
+   103	    ) from None
+######## c14.out: uv run python -m helpdesk_clients.demo --provider ollama --scenario flaky
+provider=ollama model=helpdesk-mini:2027-01 connect=2s read=10s max_attempts=3 budget=20s api_key=not set
+local stub    : scenario=flaky (offline stand-in for the model server)
+RESULT        : OK after 3 attempt(s) in 1.54s
+answered by   : ollama / helpdesk-mini:2027-01
+answer        : Use the current 2027 VPN policy: install the approved client and keep MFA on.
+server calls  : 3
+elapsed       : 2.04s
+######## c15.out: uv run python -m helpdesk_clients.demo --provider ollama --scenario ratelimit
+provider=ollama model=helpdesk-mini:2027-01 connect=2s read=10s max_attempts=3 budget=20s api_key=not set
+local stub    : scenario=ratelimit (offline stand-in for the model server)
+RESULT        : OK after 2 attempt(s) in 1.03s
+answered by   : ollama / helpdesk-mini:2027-01
+answer        : Use the current 2027 VPN policy: install the approved client and keep MFA on.
+server calls  : 2
+elapsed       : 1.53s
+######## c16.out: uv run python -m helpdesk_clients.demo --provider ollama --scenario always503
+provider=ollama model=helpdesk-mini:2027-01 connect=2s read=10s max_attempts=3 budget=20s api_key=not set
+local stub    : scenario=always503 (offline stand-in for the model server)
+RESULT        : RetryBudgetExceeded: ollama: gave up after 3 attempt(s); last error: ollama returned HTTP 503
+server calls  : 3
+elapsed       : 2.04s
+######## c17.out: uv run python -m helpdesk_clients.demo --provider ollama --scenario slow --read-timeout 1
+provider=ollama model=helpdesk-mini:2027-01 connect=2s read=1s max_attempts=3 budget=20s api_key=not set
+local stub    : scenario=slow (offline stand-in for the model server)
+RESULT        : RetryBudgetExceeded: ollama: gave up after 3 attempt(s); last error: ollama timed out (connect 2s, read 1s)
+server calls  : 3
+elapsed       : 5.04s
+######## c18.out: uv run python -m helpdesk_clients.demo --provider openai_compatible --scenario auth
+provider=openai_compatible model=helpdesk-cloud-2027-01 connect=2s read=10s max_attempts=3 budget=20s api_key=set (hidden)
+local stub    : scenario=auth (offline stand-in for the model server)
+RESULT        : PermanentError: openai_compatible returned HTTP 401; not retrying
+server calls  : 1
+elapsed       : 0.52s
+######## c19.out: uv run python -m helpdesk_clients.demo --provider ollama --scenario latest
+provider=ollama model=helpdesk-mini:2027-01 connect=2s read=10s max_attempts=3 budget=20s api_key=not set
+local stub    : scenario=latest (offline stand-in for the model server)
+RESULT        : ModelVersionMismatch: ollama: pinned model 'helpdesk-mini:2027-01' but the server answered as 'helpdesk-mini:2027-06'
+server calls  : 1
+elapsed       : 0.52s
+######## c20.out: uv run python -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-02/lesson-05/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-02/lesson-05
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/test_clients.py::test_mock_client_is_deterministic PASSED          [  7%]
+tests/test_clients.py::test_ollama_client_succeeds_first_time PASSED     [ 15%]
+tests/test_clients.py::test_cloud_client_uses_same_interface PASSED      [ 23%]
+tests/test_clients.py::test_flaky_server_succeeds_on_third_attempt PASSED [ 30%]
+tests/test_clients.py::test_rate_limit_is_retried PASSED                 [ 38%]
+tests/test_clients.py::test_retries_are_bounded PASSED                   [ 46%]
+tests/test_clients.py::test_slow_server_hits_read_timeout PASSED         [ 53%]
+tests/test_clients.py::test_rejected_key_is_not_retried PASSED           [ 61%]
+tests/test_clients.py::test_changed_model_version_is_rejected PASSED     [ 69%]
+tests/test_clients.py::test_latest_tag_is_rejected_before_any_request PASSED [ 76%]
+tests/test_clients.py::test_unpinned_model_is_rejected PASSED            [ 84%]
+tests/test_clients.py::test_backoff_grows_and_is_capped PASSED           [ 92%]
+tests/test_clients.py::test_api_key_is_never_printed PASSED              [100%]
+
+============================= 13 passed in 10.74s ==============================
+######## c21.out: uv run python -m helpdesk_clients.demo --provider mock
+provider=mock model=mock-deterministic-2027 connect=2s read=10s max_attempts=3 budget=20s api_key=not set
+RESULT        : OK after 1 attempt(s) in 0.00s
+answered by   : mock / mock-deterministic-2027
+answer        : MOCK ANSWER: use the current 2027 VPN policy and keep MFA on. (prompt had 7 words)
+elapsed       : 0.00s

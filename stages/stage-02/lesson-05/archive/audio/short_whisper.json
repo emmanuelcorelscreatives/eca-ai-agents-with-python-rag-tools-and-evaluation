@@ -1,0 +1,495 @@
+{
+  "text": " Your help desk froze and the code never gave up. No timeout, endless retries and a model called latest that quietly changed. Build one client for the mock, or llama and the cloud. Set connect and read timeouts, retry only temporary errors, stop after three attempts and reject any model that is not the pinned version.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 2.88,
+      "text": "Your help desk froze and the code never gave up.",
+      "tokens": [
+        50363,
+        3406,
+        1037,
+        6915,
+        37785,
+        290,
+        262,
+        2438,
+        1239,
+        2921,
+        510,
+        13,
+        50531
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.28287385385247726,
+      "compression_ratio": 1.5588235294117647,
+      "no_speech_prob": 0.01379241980612278,
+      "words": [
+        {
+          "word": " Your",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.780562698841095
+        },
+        {
+          "word": " help",
+          "start": 0.36,
+          "end": 0.52,
+          "probability": 0.8002099394798279
+        },
+        {
+          "word": " desk",
+          "start": 0.52,
+          "end": 0.76,
+          "probability": 0.8726145029067993
+        },
+        {
+          "word": " froze",
+          "start": 0.76,
+          "end": 1.1,
+          "probability": 0.84824538230896
+        },
+        {
+          "word": " and",
+          "start": 1.1,
+          "end": 1.84,
+          "probability": 0.7941436171531677
+        },
+        {
+          "word": " the",
+          "start": 1.84,
+          "end": 1.92,
+          "probability": 0.9868026375770569
+        },
+        {
+          "word": " code",
+          "start": 1.92,
+          "end": 2.08,
+          "probability": 0.9867766499519348
+        },
+        {
+          "word": " never",
+          "start": 2.08,
+          "end": 2.34,
+          "probability": 0.9981151819229126
+        },
+        {
+          "word": " gave",
+          "start": 2.34,
+          "end": 2.62,
+          "probability": 0.9871282577514648
+        },
+        {
+          "word": " up.",
+          "start": 2.62,
+          "end": 2.88,
+          "probability": 0.9982771873474121
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 3.66,
+      "end": 8.58,
+      "text": "No timeout, endless retries and a model called latest that quietly changed.",
+      "tokens": [
+        50531,
+        1400,
+        26827,
+        11,
+        13079,
+        1005,
+        1678,
+        290,
+        257,
+        2746,
+        1444,
+        3452,
+        326,
+        12703,
+        3421,
+        13,
+        50822
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.28287385385247726,
+      "compression_ratio": 1.5588235294117647,
+      "no_speech_prob": 0.01379241980612278,
+      "words": [
+        {
+          "word": " No",
+          "start": 3.66,
+          "end": 3.72,
+          "probability": 0.9649111032485962
+        },
+        {
+          "word": " timeout,",
+          "start": 3.72,
+          "end": 3.94,
+          "probability": 0.5633012056350708
+        },
+        {
+          "word": " endless",
+          "start": 5.08,
+          "end": 5.08,
+          "probability": 0.9713279008865356
+        },
+        {
+          "word": " retries",
+          "start": 5.08,
+          "end": 5.54,
+          "probability": 0.9681410491466522
+        },
+        {
+          "word": " and",
+          "start": 5.54,
+          "end": 6.28,
+          "probability": 0.6729530096054077
+        },
+        {
+          "word": " a",
+          "start": 6.28,
+          "end": 6.36,
+          "probability": 0.9791943430900574
+        },
+        {
+          "word": " model",
+          "start": 6.36,
+          "end": 6.54,
+          "probability": 0.93110191822052
+        },
+        {
+          "word": " called",
+          "start": 6.54,
+          "end": 6.96,
+          "probability": 0.9692069292068481
+        },
+        {
+          "word": " latest",
+          "start": 6.96,
+          "end": 7.36,
+          "probability": 0.6330764889717102
+        },
+        {
+          "word": " that",
+          "start": 7.36,
+          "end": 7.72,
+          "probability": 0.9662395715713501
+        },
+        {
+          "word": " quietly",
+          "start": 7.72,
+          "end": 7.98,
+          "probability": 0.9949735403060913
+        },
+        {
+          "word": " changed.",
+          "start": 7.98,
+          "end": 8.58,
+          "probability": 0.9945065379142761
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 9.32,
+      "end": 12.66,
+      "text": "Build one client for the mock, or llama and the cloud.",
+      "tokens": [
+        50822,
+        10934,
+        530,
+        5456,
+        329,
+        262,
+        15290,
+        11,
+        393,
+        32660,
+        1689,
+        290,
+        262,
+        6279,
+        13,
+        51035
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.28287385385247726,
+      "compression_ratio": 1.5588235294117647,
+      "no_speech_prob": 0.01379241980612278,
+      "words": [
+        {
+          "word": " Build",
+          "start": 9.32,
+          "end": 9.58,
+          "probability": 0.9777253866195679
+        },
+        {
+          "word": " one",
+          "start": 9.58,
+          "end": 9.84,
+          "probability": 0.9702549576759338
+        },
+        {
+          "word": " client",
+          "start": 9.84,
+          "end": 10.18,
+          "probability": 0.9971357583999634
+        },
+        {
+          "word": " for",
+          "start": 10.18,
+          "end": 10.46,
+          "probability": 0.9969921112060547
+        },
+        {
+          "word": " the",
+          "start": 10.46,
+          "end": 10.58,
+          "probability": 0.987788736820221
+        },
+        {
+          "word": " mock,",
+          "start": 10.58,
+          "end": 10.78,
+          "probability": 0.9278424978256226
+        },
+        {
+          "word": " or",
+          "start": 11.4,
+          "end": 11.42,
+          "probability": 0.3992607891559601
+        },
+        {
+          "word": " llama",
+          "start": 11.42,
+          "end": 11.7,
+          "probability": 0.7168397605419159
+        },
+        {
+          "word": " and",
+          "start": 11.7,
+          "end": 12.38,
+          "probability": 0.5802997350692749
+        },
+        {
+          "word": " the",
+          "start": 12.38,
+          "end": 12.48,
+          "probability": 0.9196624159812927
+        },
+        {
+          "word": " cloud.",
+          "start": 12.48,
+          "end": 12.66,
+          "probability": 0.9544033408164978
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 13.76,
+      "end": 17.14,
+      "text": "Set connect and read timeouts, retry only temporary errors,",
+      "tokens": [
+        51035,
+        5345,
+        2018,
+        290,
+        1100,
+        640,
+        5269,
+        11,
+        1005,
+        563,
+        691,
+        8584,
+        8563,
+        11,
+        51247
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.28287385385247726,
+      "compression_ratio": 1.5588235294117647,
+      "no_speech_prob": 0.01379241980612278,
+      "words": [
+        {
+          "word": " Set",
+          "start": 13.76,
+          "end": 13.78,
+          "probability": 0.992413341999054
+        },
+        {
+          "word": " connect",
+          "start": 13.78,
+          "end": 14.06,
+          "probability": 0.5588793754577637
+        },
+        {
+          "word": " and",
+          "start": 14.06,
+          "end": 14.44,
+          "probability": 0.980101466178894
+        },
+        {
+          "word": " read",
+          "start": 14.44,
+          "end": 14.62,
+          "probability": 0.9944310784339905
+        },
+        {
+          "word": " timeouts,",
+          "start": 14.62,
+          "end": 15.1,
+          "probability": 0.8107784688472748
+        },
+        {
+          "word": " retry",
+          "start": 15.78,
+          "end": 16.02,
+          "probability": 0.9330965876579285
+        },
+        {
+          "word": " only",
+          "start": 16.02,
+          "end": 16.24,
+          "probability": 0.9877293109893799
+        },
+        {
+          "word": " temporary",
+          "start": 16.24,
+          "end": 16.56,
+          "probability": 0.9949806332588196
+        },
+        {
+          "word": " errors,",
+          "start": 16.56,
+          "end": 17.14,
+          "probability": 0.9622279405593872
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 18.0,
+      "end": 21.74,
+      "text": "stop after three attempts and reject any model that is not the pinned version.",
+      "tokens": [
+        51247,
+        2245,
+        706,
+        1115,
+        6370,
+        290,
+        4968,
+        597,
+        2746,
+        326,
+        318,
+        407,
+        262,
+        25711,
+        2196,
+        13,
+        51483
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.28287385385247726,
+      "compression_ratio": 1.5588235294117647,
+      "no_speech_prob": 0.01379241980612278,
+      "words": [
+        {
+          "word": " stop",
+          "start": 18.0,
+          "end": 18.02,
+          "probability": 0.9905837774276733
+        },
+        {
+          "word": " after",
+          "start": 18.02,
+          "end": 18.24,
+          "probability": 0.9986556768417358
+        },
+        {
+          "word": " three",
+          "start": 18.24,
+          "end": 18.62,
+          "probability": 0.8706046342849731
+        },
+        {
+          "word": " attempts",
+          "start": 18.62,
+          "end": 18.92,
+          "probability": 0.9969367980957031
+        },
+        {
+          "word": " and",
+          "start": 18.92,
+          "end": 19.6,
+          "probability": 0.8537305593490601
+        },
+        {
+          "word": " reject",
+          "start": 19.6,
+          "end": 19.8,
+          "probability": 0.9991770386695862
+        },
+        {
+          "word": " any",
+          "start": 19.8,
+          "end": 20.18,
+          "probability": 0.9985684156417847
+        },
+        {
+          "word": " model",
+          "start": 20.18,
+          "end": 20.44,
+          "probability": 0.9889845848083496
+        },
+        {
+          "word": " that",
+          "start": 20.44,
+          "end": 20.7,
+          "probability": 0.9954124093055725
+        },
+        {
+          "word": " is",
+          "start": 20.7,
+          "end": 20.82,
+          "probability": 0.9890075922012329
+        },
+        {
+          "word": " not",
+          "start": 20.82,
+          "end": 21.0,
+          "probability": 0.9984750151634216
+        },
+        {
+          "word": " the",
+          "start": 21.0,
+          "end": 21.16,
+          "probability": 0.9881724715232849
+        },
+        {
+          "word": " pinned",
+          "start": 21.16,
+          "end": 21.36,
+          "probability": 0.8825938701629639
+        },
+        {
+          "word": " version.",
+          "start": 21.36,
+          "end": 21.74,
+          "probability": 0.9921628832817078
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

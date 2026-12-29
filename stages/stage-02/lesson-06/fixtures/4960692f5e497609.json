@@ -1,0 +1,7 @@
+{
+  "key": "4960692f5e497609",
+  "model": "mock-deterministic-2027",
+  "provider": "recorded",
+  "prompt": "Why is the printer offline?",
+  "text": "Check the printer queue, then restart the print spooler if the queue is stuck."
+}
