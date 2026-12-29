@@ -1,0 +1,225 @@
+
+=== s01 0.00-33.27 Cold open: the key printed in the terminal
+  [   0.00] A teammate clones your AI project, runs one file and a terminal prints the API key, not a mast key, the whole key sitting in the source code right next to the provider name and the model name.
+  [  13.92] Nothing crashed and that is exactly the problem.
+  [  17.68] The project runs on the laptop where it was written and it quietly fails everywhere else.
+  [  23.12] A different Python version, a newer library, a missing key or a secret that should never have been committed.
+  [  30.08] Today we build a workspace that prevents all four.
+  [  33.20] Welcome
+
+=== s02 33.27-81.91 Welcome and lesson roadmap
+  [  33.62] to lesson two of AI agents with Python 2027, RAG, tools and evaluation.
+  [  40.26] I'm Emmanuel Corrells.
+  [  42.08] In lesson one we compared a naive prompt, a deterministic RAG workflow and a bounded agent.
+  [  48.52] Before we build any of those further, we need a workspace that behaves the same way on every machine.
+  [  53.74] In this lesson we set up a project with UV, pin Python 3 .13, lock every dependency, add a PyTest test suite and write a provider switch that moves between a mock, a local Olamma model and an open AI compatible service without changing a single line of code.
+  [  72.42] Every file we use comes from the stage one, lesson two folder of the course repository and every command is listed in the downloadable commands and explanations guide.
+  [  81.10] Why
+
+=== s03 81.91-127.67 Why broken environments fail in production
+  [  82.08] do Python environments break?
+  [  84.52] Because a Python project is not just your code.
+  [  87.66] It is your code plus an interpreter version plus every library plus every library those libraries depend on plus settings such as keys and addresses.
+  [  98.00] If any of those is written down loosely, two machines can run the same code and get different results.
+  [ 104.32] A library releases a new major version overnight.
+  [ 107.48] Someone installs the latest one and a function that worked yesterday now raises an error.
+  [ 113.16] Or a teammate runs Python 3 .11 while you tested on 3 .13.
+  [ 118.44] The failure often shows up far from the cause in a server log at midnight and the first question is always the same.
+  [ 125.52] What exactly was installed?
+  [ 127.60] Hard
+
+=== s04 127.67-169.58 Why hardcoded keys fail
+  [ 127.90] coded API keys fail in a different way.
+  [ 130.91] A key written into a source file is copied everywhere the file goes.
+  [ 134.90] Into Git history, into a zip sent to a colleague, into a screenshot, into a log line that prints the configuration.
+  [ 142.68] Deletting the line later does not remove it from history and a hard coded provider creates a second problem.
+  [ 149.36] If the code says call this hosted service then testing offline or moving to a local model means editing code.
+  [ 156.94] Every edit is a chance to break something and every test that calls a paid service costs money and needs the network.
+  [ 163.84] So we separate three things, the Python version, the dependencies and the configuration.
+  [ 169.48] Think
+
+=== s05 169.58-212.13 Analogy: a labeled toolbox with a combination lock
+  [ 169.74] of a shared workshop.
+  [ 171.40] If every worker brings their own tools, throws them on one bench and tips the storeroom key to the door, the next person never knows which wrench was used and anyone can walk in.
+  [ 182.68] A good workshop does three things.
+  [ 184.26] It keeps a label toolbox so every tool and its size is written on a list.
+  [ 189.68] It keeps a checklist on the wall that says exactly which tools were used for a finished job so the job can be repeated and it keeps the storeroom key with the person on duty, never tip to the door.
+  [ 200.86] In our project, PyProject .tomo is the label toolbox.
+  [ 204.94] UV .lock is the checklist of exact versions and environment variables are the key kept with the person on duty.
+
+=== s06 212.13-256.27 Provenance: where uv and Ollama come from
+  [ 212.14] Before installing anything, let's see where these tools come from.
+  [ 215.98] UV is a Python package and project manager from Astrault.
+  [ 220.14] Its official documentation leaves at docs .astrault .sh under UV and the installation page lists the install commands for Linux, Mac OS and Windows.
+  [ 231.42] On this lab machine, UV is already installed and we check it with UV version.
+  [ 236.74] Olamma runs local language models and serves them over a local web address.
+  [ 241.56] Its official download page is olamma .com slash download with builds for each operating system.
+  [ 248.08] We will use a small local model QN2 .5 with half a billion parameters so the demo stays fast and costs nothing.
+
+=== s07 256.27-307.46 Check the tools and pin Python
+  [ 256.24] Let's start in the lesson folder.
+  [ 258.62] UV version prints UV 0 .13 .8 Python 3 version prints Python 3 .1 .3 .5 The file .python -version contains just 3 .13.
+  [ 271.02] That small file matters.
+  [ 273.12] When UV creates the project's virtual environment, it reads this file and picks a Python 3 .13 interpreter so every machine uses the same minor version.
+  [ 283.00] UV Python lists, with only installed, shows which interpreters UV can see, including 3 .13 .5.
+  [ 290.28] Our pyproject file will also declare requires Python greater than or equal to 3 .13 and below 3 .16 which allows 3 .13, 3 .14 and 3 .15 and refuses anything older or newer until we test it.
+
+=== s08 307.46-356.41 Failure first: the naive setup file
+  [ 307.44] Now the failure.
+  [ 308.70] Up close.
+  [ 309.96] Here is naive setup .py from the naive folder.
+  [ 313.92] Line by line.
+  [ 315.70] The constant API key is assigned a string that looks like a key.
+  [ 319.12] It is a fake placeholder but the pattern is real.
+  [ 323.70] The secret is part of the source.
+  [ 325.86] Provider is fixed to open AI compatible.
+  [ 329.08] Base URL points at one hosted service and model names one model.
+  [ 334.56] The describe function builds one line from those constants and notice what it includes.
+  [ 339.90] The API key itself.
+  [ 341.78] When we run it, the output prints the key in plaintext.
+  [ 345.24] Three problems in one small file.
+  [ 347.38] The key is in the source.
+  [ 349.18] The provider can only change by editing code and there is no timeout anywhere so a slow server could hang the program forever.
+
+=== s09 356.41-420.71 pyproject.toml line by line
+  [ 356.42] Here is the production project file.
+  [ 359.28] pyproject .tomlow.
+  [ 361.18] The project table names the project help desk workspace and sets version 0 .2 .0.
+  [ 367.74] Requires Python sets the supported range we just discussed.
+  [ 371.88] The dependencies list names two runtime libraries with ranges.
+  [ 376.36] HTTPX version 0 .28 or newer but below one is the HTTP client that talks to model servers.
+  [ 384.42] PyDantik version 2 .10 or newer but below three validates our configuration.
+  [ 390.76] The ranges allow safe updates but block a future major version that might break our code.
+  [ 396.06] The dependency groups table has a dev group with pytest because tests are needed by developers not by the running agent.
+  [ 402.60] The build system table tells UV to build the project with hatchlin and the hatch will set in points at the SRC folder where our package help desk workspace leaves.
+  [ 413.32] Finally, the pytest settings say test leave in the test folder and dash ra prints a short summary of the results.
+
+=== s10 420.71-472.53 The lock file and reproducible sync
+  [ 420.82] pyproject .tomlow describes what we allow.
+  [ 424.40] uv .lock records what we actually use.
+  [ 428.08] uvlockcheck confirms the log file matches pyproject.
+  [ 431.18] Looking at the top of uv .lock each package entry stores the exact version, the download address and a char256 hash which is a fingerprint of the file.
+  [ 443.12] If a downloaded file does not match its fingerprint the install stops.
+  [ 447.80] uvsync locked installs exactly what the log file says and fails instead of quietly changing versions if the log file is out of date.
+  [ 455.42] uv3 then shows the result.
+  [ 458.72] httpx and pydantic each with their own dependencies and pytest marked as the dev group.
+  [ 465.38] 18 packages resolved all pinned.
+  [ 468.36] That is how a teammate or a server rebuilds the same environment.
+
+=== s11 472.53-521.17 Configuration: .env.example and .gitignore
+  [ 472.58] Now configuration.
+  [ 474.64] The file .env .example is a template.
+  [ 478.06] Save to commit because it holds no secret.
+  [ 481.78] Agent provider is the switch and it accepts mock, olama or open AI compatible.
+  [ 488.88] Agent model names the model.
+  [ 491.42] Agent base URL points at the local olama server.
+  [ 495.42] Agent timeout seconds is 30.
+  [ 498.24] Agent API key is left empty because mock and a local olama server need no key.
+  [ 504.30] A developer copies this file to .env and edits it locally.
+  [ 509.08] And .getignore lists .venv and .env so neither the installed environment nor a real secret file is ever committed.
+  [ 517.96] The template is shared.
+  [ 519.42] The secrets stay on the machine.
+
+=== s12 521.17-585.47 config.py line by line, part 1
+  [ 521.20] Let's read the configuration code.
+  [ 523.32] Src helpdesk walkspace config .py.
+  [ 527.80] At the top provider name is a literal with exactly three allowed strings.
+  [ 533.24] Mock, olama and open AI compatible.
+  [ 536.98] If anything else arrives, pedantic rejects it.
+  [ 540.60] Default base URLs maps each provider to its normal address.
+  [ 545.08] Nothing for mock.
+  [ 546.54] The local olama address ending in .v1 and the hosted default for open AI compatible.
+  [ 552.72] Config error is our own error type so the rest of the program can catch configuration problems separately.
+  [ 559.16] The class provider config is a pedantic model.
+  [ 562.24] Provider defaults to mock so a fresh checkout runs offline.
+  [ 566.34] Model must be at least one character.
+  [ 568.74] Timeout seconds defaults to 30 must be greater than 0 and at most 120 so nobody can set a zero timeout or an endless one by accident.
+  [ 578.90] API key is a secret strag, a pedantic type who sprinted from his task not the real value.
+
+=== s13 585.47-651.06 config.py line by line, part 2
+  [ 585.48] The validator field defaults and check key runs after the fields are checked.
+  [ 590.06] If base URL is empty, it fills in the default for the chosen provider.
+  [ 595.34] If a base URL does not start with HTTP or HTTPS, it raises an error because a missing scheme would fail later with a confusing message.
+  [ 604.78] And if the provider is open AI compatible and no key is set, it raises an error that says the key must come from agent API key in the environment, never from code.
+  [ 615.60] Secret value returns the key only when a request needs it.
+  [ 619.16] Save summary builds one line for printing and it writes set, hidden or not set, never the key.
+  [ 625.84] Read ANV file reads simple key equals value lines from .env and skips comments.
+  [ 632.20] Load config decides priority.
+  [ 634.54] The .env file first then real environment variables which override the file.
+  [ 640.10] Then an explicit provider flag on the command line which wins over both.
+  [ 644.24] If validation fails, the except block turns pedantic's error list into one short config error line.
+
+=== s14 651.06-726.88 providers.py: one interface, three providers
+  [ 651.12] Next, providers .py.
+  [ 653.56] The idea is one small interface.
+  [ 656.08] Every provider has a complete method that takes a prompt and returns a provider reply with a provider name, the model and the text.
+  [ 665.02] The rest of the agent never needs to know who answered.
+  [ 668.30] Mock provider is deterministic and offline.
+  [ 671.42] It returns a fixed sentence so tests get the same answer every run with no network and no cost.
+  [ 678.10] Chat completions provider talks to any server that speaks the open AI compatible chat completions API.
+  [ 685.10] Local Olama serves that API at the slash v1 address and hosted providers 7v2 so one client covers both.
+  [ 693.66] Inside complete, the headers get an authorization bearer line only if a key is set so local Olama receives no key.
+  [ 701.48] The client is created with timeout equal to our configured timeout.
+  [ 705.56] Then three except blocks translate low level failures into clear messages.
+  [ 710.08] A timeout says the provider did not answer in time.
+  [ 713.08] A connection error asks whether the local server is running and an HTTP error reports the status code.
+  [ 719.28] Finally, build provider is the switch.
+  [ 722.10] Mock returns the mock and the other two names return the HTTP client.
+  [ 726.78] Time
+
+=== s15 726.88-756.32 Run the mock provider
+  [ 727.14] to run it.
+  [ 728.34] UV run python -m helpdesk workspace .cli runs our command line module inside the locked environment.
+  [ 736.06] The first line active config shows provider mock the model name base URL known offline timeout 30 seconds and API key not set.
+  [ 747.08] Then the question how do I connect to the company VPN and the mock reply no network was used and the answer is identical on every run.
+
+=== s16 756.32-808.79 Pause and predict, then switch to Ollama
+  [ 756.32] Before the next command pause the video for a moment and predict if I add dash dash provider Olama which lines of code change.
+  [ 765.26] The answer is known only the configuration changes.
+  [ 768.88] The flag overrides the provider the validator feels in the local Olama address and build provider returns the HTTP client.
+  [ 777.96] The active config line now says provider Olama and base URL HTTP 127 .0 .0 .1 port 11434 slash v1 and the reply comes from the real local quen model running in Olama.
+  [ 794.18] Notice that this small model answers from its own training not from our help desk documents.
+  [ 799.64] That is fine here because this lesson tests the connection not the answer quality.
+  [ 804.70] Grounding answers in documents is what the rag lessons add later.
+
+=== s17 808.79-859.02 Validation failures and hidden keys
+  [ 808.80] Now let's see the guard's work.
+  [ 810.98] With agent provider set to magic the program prints config error provider input should be mock or llama or open AI compatible and stops with exit code 2.
+  [ 823.03] With agent timeout second set to soon it reports that timeout seconds must be a valid number.
+  [ 829.44] With open AI compatible and no key it refuses to start and explains that the key belongs in the environment.
+  [ 836.26] When we do provide a test key and ask only to show the config the summary says API key set hidden.
+  [ 843.50] The key is loaded but never displayed and if Olama's address points at a port where nothing is listening we get provider error cannot connect to Olama is the local server running each failure is caught early named clearly and never leaks a secret.
+
+=== s18 859.02-891.98 Check the local Ollama server
+  [ 859.12] How do we know the local server is healthy?
+  [ 861.90] Olama version prints 0 .40 .26.
+  [ 865.88] Olama list shows the installed model Q1 2 .5 colon 0 .5 B about 491 megabytes and curl on the local API tags address returns the same model as JSON including its quantization Q4 km which means the model weights are compressed so a small machine can run them.
+  [ 887.72] These checks are useful before blaming your python code for a connection problem.
+
+=== s19 891.98-957.25 pytest: zero-cost offline tests
+  [ 891.94] Finally the tests UV run python -mp test -v runs the sweet verbosely 20 tests pass in a fraction of a second with no network and no cost.
+  [ 903.74] How?
+  [ 905.06] Conf test .py has a fixture that runs automatically before every test and removes all five agent variables so a developers on settings can never change a result.
+  [ 915.48] The config tests check the mock default the switch to Olama the command line override the dot ENV priority and each rejection on non -provider bad timeouts a base URL without HTTP an open AI compatible without a key.
+  [ 931.42] One test asserts that the secret value appears neither in the repra nor in the safe summary.
+  [ 936.94] The provider tests use HTTPx mock transport a fixed server inside the test it checks that the reply is passed that the bearer header is sent only when a key exists and that connection errors timeouts and HTTP4 on zero become clear provider errors.
+  [ 953.52] We test the real code paths without ever calling a real service.
+
+=== s20 957.25-999.48 Production reality check
+  [ 957.30] A 30 second production reality check in a lab a dot ENV on your laptop is fine.
+  [ 963.84] In production keys usually come from a secret manager or the deployment platform injected as environment variables at runtime and rotated on a schedule.
+  [ 974.12] In a team continuous integration runs UV sync locked and the test suite on every change so a drifted log file fills the build instead of the server.
+  [ 984.28] Timeouts are set per provider because a hosted service and a local model on a busy CPU behave differently and model names are pinned deliberately because a provider updating a model can change answers even when your code has not changed at all.
+
+=== s21 999.48-1039.78 Recap
+  [ 999.48] Let's recap we saw why lose environments and hard coded keys fail.
+  [1004.74] pyproject .tom .el declares the project the python range and dependency ranges.
+  [1011.32] UV .lock pins exact versions with hashes and UV sync locked rebuilds them.
+  [1017.72] Configuration comes from environment variables validated by pandantic with the key hidden.
+  [1024.36] One provider interface switches between mock or llama and an open AI compatible service and 20 offline tests prove it for free.
+  [1034.30] The commands and line by line explanations are in the downloadable guide and the lesson cheat sheet.
+  [1039.54] Thanks
+
+=== s22 1039.78-1050.01 Outro
+  [1039.92] for learning with us at the academy.
+  [1042.24] In the next lesson we designed a help desk agent blueprint its acceptance contract and its failure budget.

@@ -1,0 +1,203 @@
+{
+  "beats": [
+    {
+      "id": "s01",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s01_prep.mp4",
+      "start": 0.0,
+      "end": 33.2,
+      "transition": "smoothleft",
+      "cue_phrase": "a teammate clones",
+      "cue_time": 0.0
+    },
+    {
+      "id": "s02",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s02_prep.mp4",
+      "start": 33.2,
+      "end": 82.08,
+      "transition": "wipeleft",
+      "cue_phrase": "welcome to lesson",
+      "cue_time": 33.2
+    },
+    {
+      "id": "s03",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s03_prep.mp4",
+      "start": 82.08,
+      "end": 127.6,
+      "transition": "slideleft",
+      "cue_phrase": "do python environments",
+      "cue_time": 82.08
+    },
+    {
+      "id": "s04",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s04_prep.mp4",
+      "start": 127.6,
+      "end": 169.48,
+      "transition": "smoothright",
+      "cue_phrase": "hard coded api",
+      "cue_time": 127.6
+    },
+    {
+      "id": "s05",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s05_prep.mp4",
+      "start": 169.48,
+      "end": 212.14,
+      "transition": "wiperight",
+      "cue_phrase": "think of a",
+      "cue_time": 169.48
+    },
+    {
+      "id": "s06",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s06_prep.mp4",
+      "start": 212.14,
+      "end": 256.24,
+      "transition": "circleopen",
+      "cue_phrase": "before installing anything",
+      "cue_time": 212.14
+    },
+    {
+      "id": "s07",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s07_prep.mp4",
+      "start": 256.24,
+      "end": 307.44,
+      "transition": "slideup",
+      "cue_phrase": "let's start in",
+      "cue_time": 256.24
+    },
+    {
+      "id": "s08",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s08_prep.mp4",
+      "start": 307.44,
+      "end": 356.42,
+      "transition": "wipetl",
+      "cue_phrase": "now the failure",
+      "cue_time": 307.44
+    },
+    {
+      "id": "s09",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s09_prep.mp4",
+      "start": 356.42,
+      "end": 420.82,
+      "transition": "radial",
+      "cue_phrase": "here is the",
+      "cue_time": 356.42
+    },
+    {
+      "id": "s10",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s10_prep.mp4",
+      "start": 420.82,
+      "end": 472.58,
+      "transition": "smoothleft",
+      "cue_phrase": "pyproject tomlow describes",
+      "cue_time": 420.82
+    },
+    {
+      "id": "s11",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s11_prep.mp4",
+      "start": 472.58,
+      "end": 521.2,
+      "transition": "wipeleft",
+      "cue_phrase": "now configuration the",
+      "cue_time": 472.58
+    },
+    {
+      "id": "s12",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s12_prep.mp4",
+      "start": 521.2,
+      "end": 585.48,
+      "transition": "slideleft",
+      "cue_phrase": "let's read the",
+      "cue_time": 521.2
+    },
+    {
+      "id": "s13",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s13_prep.mp4",
+      "start": 585.48,
+      "end": 651.12,
+      "transition": "smoothright",
+      "cue_phrase": "the validator field",
+      "cue_time": 585.48
+    },
+    {
+      "id": "s14",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s14_prep.mp4",
+      "start": 651.12,
+      "end": 726.78,
+      "transition": "wiperight",
+      "cue_phrase": "next providers py",
+      "cue_time": 651.12
+    },
+    {
+      "id": "s15",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s15_prep.mp4",
+      "start": 726.78,
+      "end": 756.32,
+      "transition": "circleopen",
+      "cue_phrase": "time to run",
+      "cue_time": 726.78
+    },
+    {
+      "id": "s16",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s16_prep.mp4",
+      "start": 756.32,
+      "end": 808.8,
+      "transition": "slideup",
+      "cue_phrase": "before the next",
+      "cue_time": 756.32
+    },
+    {
+      "id": "s17",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s17_prep.mp4",
+      "start": 808.8,
+      "end": 859.12,
+      "transition": "wipetl",
+      "cue_phrase": "now let's see",
+      "cue_time": 808.8
+    },
+    {
+      "id": "s18",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s18_prep.mp4",
+      "start": 859.12,
+      "end": 891.94,
+      "transition": "radial",
+      "cue_phrase": "how do we",
+      "cue_time": 859.12
+    },
+    {
+      "id": "s19",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s19_prep.mp4",
+      "start": 891.94,
+      "end": 957.3,
+      "transition": "smoothleft",
+      "cue_phrase": "finally the tests",
+      "cue_time": 891.94
+    },
+    {
+      "id": "s20",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s20_prep.mp4",
+      "start": 957.3,
+      "end": 999.48,
+      "transition": "wipeleft",
+      "cue_phrase": "a 30 second",
+      "cue_time": 957.3
+    },
+    {
+      "id": "s21",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s21_prep.mp4",
+      "start": 999.48,
+      "end": 1039.92,
+      "transition": "slideleft",
+      "cue_phrase": "let's recap we",
+      "cue_time": 999.48
+    },
+    {
+      "id": "s22_outro",
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/outro_4k.mp4",
+      "start": 1039.92,
+      "end": 1050.013,
+      "transition": "fadeblack",
+      "cue_phrase": "for learning with",
+      "cue_time": 1039.92
+    }
+  ],
+  "audio_duration": 1050.013
+}

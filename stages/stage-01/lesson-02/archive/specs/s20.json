@@ -1,0 +1,87 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 45,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Production",
+      "accent_color": "orange",
+      "subtitle": "What changes between a laptop lab and a team deployment"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lab",
+      "icon": "lucide:laptop",
+      "color": "cyan",
+      "label": "Lab",
+      "sublabel": ".env file on your laptop is fine",
+      "t_in": -1,
+      "x": 400,
+      "y": 420,
+      "w": 560,
+      "h": 210
+    },
+    {
+      "id": "sec",
+      "icon": "lucide:vault",
+      "color": "green",
+      "label": "Production Secrets",
+      "sublabel": "Secret manager injects env vars, rotated",
+      "t_in": 6.6,
+      "x": 1300,
+      "y": 420,
+      "w": 700,
+      "h": 210
+    },
+    {
+      "id": "ci",
+      "icon": "lucide:workflow",
+      "color": "orange",
+      "label": "Continuous Integration",
+      "sublabel": "uv sync --locked + pytest on every change",
+      "t_in": 16.9,
+      "x": 400,
+      "y": 700,
+      "w": 680,
+      "h": 210
+    },
+    {
+      "id": "to",
+      "icon": "lucide:timer",
+      "color": "cyan",
+      "label": "Timeouts per Provider",
+      "sublabel": "Hosted service vs local CPU model",
+      "t_in": 27,
+      "x": 1300,
+      "y": 700,
+      "w": 640,
+      "h": 210
+    },
+    {
+      "id": "pin",
+      "icon": "lucide:pin",
+      "color": "green",
+      "label": "Pin Model Names",
+      "sublabel": "A provider model update can change answers",
+      "t_in": 33,
+      "x": 850,
+      "y": 940,
+      "w": 720,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "lab",
+      "to": "sec",
+      "type": "straight",
+      "color": "green",
+      "label": "deploy",
+      "t_in": 6.8
+    }
+  ]
+}

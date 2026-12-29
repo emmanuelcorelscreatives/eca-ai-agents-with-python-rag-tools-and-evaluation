@@ -1,0 +1,77 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 43,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Recap: A Workspace That Behaves the Same Everywhere",
+      "accent": "Recap",
+      "accent_color": "cyan",
+      "subtitle": "Lesson 2 · Modern Python AI Workspace Setup"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "r1",
+      "icon": "lucide:file-cog",
+      "color": "cyan",
+      "label": "pyproject.toml",
+      "sublabel": "Project, Python range, dependency ranges",
+      "t_in": 5.3,
+      "x": 360,
+      "y": 450,
+      "w": 540,
+      "h": 210
+    },
+    {
+      "id": "r2",
+      "icon": "lucide:lock",
+      "color": "green",
+      "label": "uv.lock + uv sync --locked",
+      "sublabel": "Exact versions with sha256 hashes",
+      "t_in": 11.8,
+      "x": 960,
+      "y": 450,
+      "w": 560,
+      "h": 210
+    },
+    {
+      "id": "r3",
+      "icon": "lucide:key-round",
+      "color": "orange",
+      "label": "Environment Variables",
+      "sublabel": "Pydantic validated, key hidden",
+      "t_in": 18.2,
+      "x": 1560,
+      "y": 450,
+      "w": 540,
+      "h": 210
+    },
+    {
+      "id": "r4",
+      "icon": "lucide:toggle-left",
+      "color": "cyan",
+      "label": "One Provider Interface",
+      "sublabel": "mock · ollama · openai_compatible",
+      "t_in": 24.9,
+      "x": 600,
+      "y": 800,
+      "w": 600,
+      "h": 210
+    },
+    {
+      "id": "r5",
+      "icon": "brand:pytest",
+      "color": "green",
+      "label": "20 Offline Tests",
+      "sublabel": "No network, no cost, all passing",
+      "t_in": 29,
+      "x": 1320,
+      "y": 800,
+      "w": 600,
+      "h": 210
+    }
+  ]
+}

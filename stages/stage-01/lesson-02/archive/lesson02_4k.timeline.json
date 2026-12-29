@@ -1,0 +1,264 @@
+{
+  "schema": "eca_locked_timeline_v1",
+  "fps": 30,
+  "xfade_dur": 0.45,
+  "xfade_frames": 14,
+  "chunk_size": 16,
+  "audio_path": "/workspace/ai-agents-2027/lesson02/audio/lesson02_master.wav",
+  "audio_dur": 1050.0132,
+  "transition_sfx_count": 1,
+  "output": "/workspace/ai-agents-2027/lesson02/lesson02_4k.mp4",
+  "master": null,
+  "total_frames": 31500,
+  "chunks": [
+    {
+      "chunk": 0,
+      "first_beat": 0,
+      "last_beat": 15,
+      "start": 0.0,
+      "end": 808.8,
+      "frames": 24264
+    },
+    {
+      "chunk": 1,
+      "first_beat": 16,
+      "last_beat": 21,
+      "start": 808.8,
+      "end": 1050.0,
+      "frames": 7236
+    }
+  ],
+  "beats": [
+    {
+      "idx": 0,
+      "start": 0.0,
+      "end": 33.2,
+      "frame_start": 0,
+      "frame_end": 996,
+      "placed_start": 0.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s01_prep.mp4",
+      "cue_phrase": "a teammate clones"
+    },
+    {
+      "idx": 1,
+      "start": 33.2,
+      "end": 82.08,
+      "frame_start": 996,
+      "frame_end": 2462,
+      "placed_start": 33.2,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s02_prep.mp4",
+      "cue_phrase": "welcome to lesson"
+    },
+    {
+      "idx": 2,
+      "start": 82.08,
+      "end": 127.6,
+      "frame_start": 2462,
+      "frame_end": 3828,
+      "placed_start": 82.0667,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s03_prep.mp4",
+      "cue_phrase": "do python environments"
+    },
+    {
+      "idx": 3,
+      "start": 127.6,
+      "end": 169.48,
+      "frame_start": 3828,
+      "frame_end": 5084,
+      "placed_start": 127.6,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s04_prep.mp4",
+      "cue_phrase": "hard coded api"
+    },
+    {
+      "idx": 4,
+      "start": 169.48,
+      "end": 212.14,
+      "frame_start": 5084,
+      "frame_end": 6364,
+      "placed_start": 169.4667,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s05_prep.mp4",
+      "cue_phrase": "think of a"
+    },
+    {
+      "idx": 5,
+      "start": 212.14,
+      "end": 256.24,
+      "frame_start": 6364,
+      "frame_end": 7687,
+      "placed_start": 212.1333,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s06_prep.mp4",
+      "cue_phrase": "before installing anything"
+    },
+    {
+      "idx": 6,
+      "start": 256.24,
+      "end": 307.44,
+      "frame_start": 7687,
+      "frame_end": 9223,
+      "placed_start": 256.2333,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s07_prep.mp4",
+      "cue_phrase": "let's start in"
+    },
+    {
+      "idx": 7,
+      "start": 307.44,
+      "end": 356.42,
+      "frame_start": 9223,
+      "frame_end": 10693,
+      "placed_start": 307.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s08_prep.mp4",
+      "cue_phrase": "now the failure"
+    },
+    {
+      "idx": 8,
+      "start": 356.42,
+      "end": 420.82,
+      "frame_start": 10693,
+      "frame_end": 12625,
+      "placed_start": 356.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s09_prep.mp4",
+      "cue_phrase": "here is the"
+    },
+    {
+      "idx": 9,
+      "start": 420.82,
+      "end": 472.58,
+      "frame_start": 12625,
+      "frame_end": 14177,
+      "placed_start": 420.8333,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s10_prep.mp4",
+      "cue_phrase": "pyproject tomlow describes"
+    },
+    {
+      "idx": 10,
+      "start": 472.58,
+      "end": 521.2,
+      "frame_start": 14177,
+      "frame_end": 15636,
+      "placed_start": 472.5667,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s11_prep.mp4",
+      "cue_phrase": "now configuration the"
+    },
+    {
+      "idx": 11,
+      "start": 521.2,
+      "end": 585.48,
+      "frame_start": 15636,
+      "frame_end": 17564,
+      "placed_start": 521.2,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s12_prep.mp4",
+      "cue_phrase": "let's read the"
+    },
+    {
+      "idx": 12,
+      "start": 585.48,
+      "end": 651.12,
+      "frame_start": 17564,
+      "frame_end": 19534,
+      "placed_start": 585.4667,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s13_prep.mp4",
+      "cue_phrase": "the validator field"
+    },
+    {
+      "idx": 13,
+      "start": 651.12,
+      "end": 726.78,
+      "frame_start": 19534,
+      "frame_end": 21803,
+      "placed_start": 651.1333,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s14_prep.mp4",
+      "cue_phrase": "next providers py"
+    },
+    {
+      "idx": 14,
+      "start": 726.78,
+      "end": 756.32,
+      "frame_start": 21803,
+      "frame_end": 22690,
+      "placed_start": 726.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s15_prep.mp4",
+      "cue_phrase": "time to run"
+    },
+    {
+      "idx": 15,
+      "start": 756.32,
+      "end": 808.8,
+      "frame_start": 22690,
+      "frame_end": 24264,
+      "placed_start": 756.3333,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s16_prep.mp4",
+      "cue_phrase": "before the next"
+    },
+    {
+      "idx": 16,
+      "start": 808.8,
+      "end": 859.12,
+      "frame_start": 24264,
+      "frame_end": 25774,
+      "placed_start": 808.8,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s17_prep.mp4",
+      "cue_phrase": "now let's see"
+    },
+    {
+      "idx": 17,
+      "start": 859.12,
+      "end": 891.94,
+      "frame_start": 25774,
+      "frame_end": 26758,
+      "placed_start": 859.1333,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s18_prep.mp4",
+      "cue_phrase": "how do we"
+    },
+    {
+      "idx": 18,
+      "start": 891.94,
+      "end": 957.3,
+      "frame_start": 26758,
+      "frame_end": 28719,
+      "placed_start": 891.9333,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s19_prep.mp4",
+      "cue_phrase": "finally the tests"
+    },
+    {
+      "idx": 19,
+      "start": 957.3,
+      "end": 999.48,
+      "frame_start": 28719,
+      "frame_end": 29984,
+      "placed_start": 957.3,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s20_prep.mp4",
+      "cue_phrase": "a 30 second"
+    },
+    {
+      "idx": 20,
+      "start": 999.48,
+      "end": 1039.92,
+      "frame_start": 29984,
+      "frame_end": 31198,
+      "placed_start": 999.4667,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/s21_prep.mp4",
+      "cue_phrase": "let's recap we"
+    },
+    {
+      "idx": 21,
+      "start": 1039.92,
+      "end": 1050.013,
+      "frame_start": 31198,
+      "frame_end": 31500,
+      "placed_start": 1039.9333,
+      "clip_path": "/workspace/ai-agents-2027/lesson02/scenes/prepped/outro_4k.mp4",
+      "cue_phrase": "for learning with"
+    }
+  ],
+  "assembly_mode": "hard_cut_stream_copy",
+  "act_break_indices": [
+    21
+  ],
+  "assembly_stats": {
+    "copied_beats": 0,
+    "losslessly_trimmed_beats": 0,
+    "normalized_beats": 21,
+    "encoded_frames": 31451,
+    "copied_frames": 49
+  }
+}

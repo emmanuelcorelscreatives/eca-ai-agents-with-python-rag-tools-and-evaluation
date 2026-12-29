@@ -1,0 +1,135 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 44,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "A Hardcoded Key Travels Everywhere the File Goes",
+      "accent": "Everywhere",
+      "accent_color": "orange",
+      "subtitle": "And a hardcoded provider forces code edits"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "src",
+      "icon": "lucide:file-code",
+      "color": "red",
+      "label": "naive_setup.py",
+      "sublabel": "API_KEY = \"sk-demo-...\"",
+      "t_in": -1,
+      "x": 400,
+      "y": 520,
+      "w": 520,
+      "h": 220
+    },
+    {
+      "id": "git",
+      "icon": "brand:git",
+      "color": "orange",
+      "label": "Git History",
+      "sublabel": "Deleting the line later keeps it",
+      "t_in": 7.3,
+      "x": 1100,
+      "y": 330,
+      "w": 480,
+      "h": 190
+    },
+    {
+      "id": "zip",
+      "icon": "lucide:file-archive",
+      "color": "orange",
+      "label": "Zip to a Colleague",
+      "sublabel": "The secret goes along",
+      "t_in": 9,
+      "x": 1620,
+      "y": 330,
+      "w": 460,
+      "h": 190
+    },
+    {
+      "id": "shot",
+      "icon": "lucide:camera",
+      "color": "orange",
+      "label": "Screenshot",
+      "sublabel": "Visible in plain text",
+      "t_in": 10.5,
+      "x": 1100,
+      "y": 560,
+      "w": 480,
+      "h": 190
+    },
+    {
+      "id": "log",
+      "icon": "lucide:scroll-text",
+      "color": "orange",
+      "label": "Log Line",
+      "sublabel": "Config printed with the key",
+      "t_in": 12,
+      "x": 1620,
+      "y": 560,
+      "w": 460,
+      "h": 190
+    },
+    {
+      "id": "prov",
+      "icon": "lucide:pencil",
+      "color": "red",
+      "label": "Hardcoded Provider",
+      "sublabel": "Offline test or local model = edit code",
+      "t_in": 21.8,
+      "x": 560,
+      "y": 880,
+      "w": 620,
+      "h": 200
+    },
+    {
+      "id": "paid",
+      "icon": "lucide:coins",
+      "color": "red",
+      "label": "Paid, Online Tests",
+      "sublabel": "Every run costs money and needs network",
+      "t_in": 29.3,
+      "x": 1360,
+      "y": 880,
+      "w": 640,
+      "h": 200
+    }
+  ],
+  "connectors": [
+    {
+      "from": "src",
+      "to": "git",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 7.5,
+      "packet": true
+    },
+    {
+      "from": "src",
+      "to": "zip",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 9.2,
+      "packet": true
+    },
+    {
+      "from": "src",
+      "to": "shot",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 10.7,
+      "packet": true
+    },
+    {
+      "from": "src",
+      "to": "log",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 12.2,
+      "packet": true
+    }
+  ]
+}

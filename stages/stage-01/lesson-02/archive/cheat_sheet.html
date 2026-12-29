@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 2 Cheat Sheet</title><style>
+@page { size: A4; margin: 12mm 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.6pt; color: #111827; line-height: 1.35; }
+h1 { font-size: 19pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 10px 0 4px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.6pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+.cols { display: flex; gap: 12px; } .cols > div { flex: 1; }
+</style></head><body>
+<h1>Lesson 2 Cheat Sheet: Modern Python AI Workspace</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 1, Lesson 2</div>
+
+<h2>Three things kept separate</h2>
+<table>
+<tr><th>Concern</th><th>Where it lives</th><th>Why</th></tr>
+<tr><td>Python version</td><td><code>.python-version</code> (3.13) and <code>requires-python = "&gt;=3.13,&lt;3.16"</code></td><td>Every machine uses the same supported interpreter</td></tr>
+<tr><td>Dependencies</td><td><code>pyproject.toml</code> ranges + <code>uv.lock</code> exact versions and sha256 hashes</td><td>No silent upgrades; <code>uv sync --locked</code> rebuilds the same environment</td></tr>
+<tr><td>Configuration &amp; secrets</td><td>Environment variables or a local <code>.env</code> (never committed)</td><td>Keys stay out of source code, Git history, screenshots and logs</td></tr>
+</table>
+
+<h2>Naive vs. production</h2>
+<table>
+<tr><th>Concern</th><th>Naive setup</th><th>Production workspace</th></tr>
+<tr><td>API key</td><td>Written in source and printed</td><td><code>SecretStr</code>, shown as <code>set (hidden)</code></td></tr>
+<tr><td>Provider</td><td>Fixed in code</td><td><code>AGENT_PROVIDER</code> or <code>--provider</code>: mock · ollama · openai_compatible</td></tr>
+<tr><td>Timeout</td><td>None</td><td>Default 30 s, must be &gt; 0 and ≤ 120</td></tr>
+<tr><td>Bad settings</td><td>Fail later, confusingly</td><td><code>CONFIG ERROR</code> before any request, exit code 2</td></tr>
+<tr><td>Tests</td><td>Call real services, cost money</td><td>20 offline tests with <code>httpx.MockTransport</code></td></tr>
+</table>
+
+<h2>Config priority and guards</h2>
+<p><code>.env</code> file → real environment variables → <code>--provider</code> flag (highest). Pydantic v2 rejects unknown providers, invalid timeouts, base URLs without <code>http://</code> or <code>https://</code>, and <code>openai_compatible</code> without <code>AGENT_API_KEY</code>.</p>
+
+<div class="cols"><div>
+<h2>Commands</h2>
+<pre>cd stages/stage-01/lesson-02
+uv sync --locked
+uv tree
+uv run python -m helpdesk_workspace.cli
+uv run python -m helpdesk_workspace.cli --provider ollama
+AGENT_PROVIDER=magic uv run python -m helpdesk_workspace.cli
+ollama list
+uv run python -m pytest -v</pre>
+</div><div>
+<h2>Verified results</h2>
+<table>
+<tr><td>mock (default)</td><td><code>base_url=(none, offline)</code>, deterministic reply</td></tr>
+<tr><td><code>--provider ollama</code></td><td><code>http://127.0.0.1:11434/v1</code>, local qwen2.5:0.5b</td></tr>
+<tr><td><code>AGENT_PROVIDER=magic</code></td><td>CONFIG ERROR: provider ...</td></tr>
+<tr><td>openai_compatible, no key</td><td>CONFIG ERROR: needs AGENT_API_KEY</td></tr>
+<tr><td>closed port 11999</td><td>PROVIDER ERROR: cannot connect to ollama</td></tr>
+<tr><td>pytest</td><td>20 passed</td></tr>
+</table>
+</div></div>
+</body></html>

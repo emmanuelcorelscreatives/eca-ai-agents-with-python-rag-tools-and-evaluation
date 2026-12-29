@@ -1,0 +1,15 @@
+{
+  "title": "Stop Hardcoding API Keys: Build a Reproducible Python AI Workspace",
+  "description": "A cloned AI project printed its API key in the terminal. See how uv, uv.lock, environment variables, and a Pydantic provider switch make a Python AI workspace reproducible.\n\n#python #uv #ollama #emmanuelcorelsacademy",
+  "tags": [
+    "python",
+    "uv",
+    "ollama",
+    "pytest"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Where do you keep API keys in your Python projects: environment variables, a secret manager, or somewhere else? Share your setup, or ask your Lesson 2 question below."
+}

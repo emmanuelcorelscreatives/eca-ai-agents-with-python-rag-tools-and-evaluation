@@ -1,0 +1,136 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 45,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "A Shared Workshop: Labeled Toolbox, Checklist, Key on Duty",
+      "accent": "Shared Workshop",
+      "accent_color": "orange",
+      "subtitle": "Tools on one bench and a key taped to the door cause confusion"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bench",
+      "icon": "lucide:wrench",
+      "color": "red",
+      "label": "Tools Thrown on One Bench",
+      "sublabel": "Nobody knows which wrench was used",
+      "t_in": -1,
+      "x": 560,
+      "y": 420,
+      "w": 640,
+      "h": 210
+    },
+    {
+      "id": "tape",
+      "icon": "lucide:key",
+      "color": "red",
+      "label": "Key Taped to the Door",
+      "sublabel": "Anyone can walk in",
+      "t_in": 4,
+      "x": 1360,
+      "y": 420,
+      "w": 600,
+      "h": 210
+    },
+    {
+      "id": "box",
+      "icon": "lucide:toolbox",
+      "color": "cyan",
+      "label": "Labeled Toolbox",
+      "sublabel": "Every tool and size on a list",
+      "t_in": 14.7,
+      "x": 360,
+      "y": 720,
+      "w": 520,
+      "h": 210
+    },
+    {
+      "id": "chk",
+      "icon": "tabler:checklist",
+      "color": "green",
+      "label": "Checklist on the Wall",
+      "sublabel": "Exact tools used for a finished job",
+      "t_in": 20.1,
+      "x": 960,
+      "y": 720,
+      "w": 540,
+      "h": 210
+    },
+    {
+      "id": "duty",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "Key with the Person on Duty",
+      "sublabel": "Never taped to the door",
+      "t_in": 25,
+      "x": 1560,
+      "y": 720,
+      "w": 560,
+      "h": 210
+    },
+    {
+      "id": "p1",
+      "icon": "lucide:file-cog",
+      "color": "cyan",
+      "label": "pyproject.toml",
+      "sublabel": "= labeled toolbox",
+      "t_in": 31.3,
+      "x": 360,
+      "y": 950,
+      "w": 520,
+      "h": 170
+    },
+    {
+      "id": "p2",
+      "icon": "lucide:lock",
+      "color": "green",
+      "label": "uv.lock",
+      "sublabel": "= checklist of exact versions",
+      "t_in": 35.4,
+      "x": 960,
+      "y": 950,
+      "w": 540,
+      "h": 170
+    },
+    {
+      "id": "p3",
+      "icon": "lucide:key-round",
+      "color": "orange",
+      "label": "Environment Variables",
+      "sublabel": "= key kept with the person on duty",
+      "t_in": 38,
+      "x": 1560,
+      "y": 950,
+      "w": 560,
+      "h": 170
+    }
+  ],
+  "connectors": [
+    {
+      "from": "box",
+      "to": "p1",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 31.5
+    },
+    {
+      "from": "chk",
+      "to": "p2",
+      "type": "straight",
+      "color": "green",
+      "t_in": 35.6
+    },
+    {
+      "from": "duty",
+      "to": "p3",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 38.2
+    }
+  ]
+}

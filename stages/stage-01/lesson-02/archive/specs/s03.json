@@ -1,0 +1,147 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 48,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Why Python Environments Break",
+      "accent": "Break",
+      "accent_color": "orange",
+      "subtitle": "Your code is only one part of what runs"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "code",
+      "icon": "brand:python",
+      "color": "cyan",
+      "label": "Your Code",
+      "sublabel": "helpdesk_workspace",
+      "t_in": -1,
+      "x": 960,
+      "y": 400,
+      "w": 440,
+      "h": 200
+    },
+    {
+      "id": "py",
+      "icon": "lucide:cpu",
+      "color": "cyan",
+      "label": "Interpreter",
+      "sublabel": "Python 3.11 or 3.13?",
+      "t_in": 5.8,
+      "x": 330,
+      "y": 660,
+      "w": 420,
+      "h": 200
+    },
+    {
+      "id": "lib",
+      "icon": "lucide:package",
+      "color": "orange",
+      "label": "Libraries",
+      "sublabel": "httpx, pydantic, pytest",
+      "t_in": 8,
+      "x": 750,
+      "y": 660,
+      "w": 420,
+      "h": 200
+    },
+    {
+      "id": "dep",
+      "icon": "lucide:network",
+      "color": "orange",
+      "label": "Their Dependencies",
+      "sublabel": "anyio, httpcore, pluggy...",
+      "t_in": 10.5,
+      "x": 1170,
+      "y": 660,
+      "w": 440,
+      "h": 200
+    },
+    {
+      "id": "cfg",
+      "icon": "lucide:key",
+      "color": "green",
+      "label": "Settings & Keys",
+      "sublabel": "provider, URL, timeout, key",
+      "t_in": 13,
+      "x": 1600,
+      "y": 660,
+      "w": 440,
+      "h": 200
+    },
+    {
+      "id": "a",
+      "icon": "lucide:laptop",
+      "color": "green",
+      "label": "Your Laptop",
+      "sublabel": "Python 3.13 · pydantic 2.14",
+      "t_in": 16.2,
+      "x": 560,
+      "y": 920,
+      "w": 520,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:server",
+      "color": "red",
+      "label": "Teammate or Server",
+      "sublabel": "Python 3.11 · newer major release",
+      "t_in": 18,
+      "x": 1360,
+      "y": 920,
+      "w": 560,
+      "h": 190,
+      "states": [
+        {
+          "t": 31.3,
+          "color": "red",
+          "badge": "warning",
+          "sublabel": "Python 3.11 · function now raises an error"
+        }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "from": "code",
+      "to": "py",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 6
+    },
+    {
+      "from": "code",
+      "to": "lib",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.2
+    },
+    {
+      "from": "code",
+      "to": "dep",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 10.7
+    },
+    {
+      "from": "code",
+      "to": "cfg",
+      "type": "curve",
+      "color": "green",
+      "t_in": 13.2
+    },
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "red",
+      "label": "same code, different result",
+      "t_in": 22.5
+    }
+  ]
+}

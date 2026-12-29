@@ -1,0 +1,138 @@
+{
+  "lesson": "AI Agents with Python 2027 Lesson 2",
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the key printed in the terminal",
+      "visual": "Live terminal: naive_setup.py printed, then run; the fake key appears in the output",
+      "text": "A teammate clones your AI project, runs one file, and the terminal prints the API key. Not a masked key. The whole key, sitting in the source code, right next to the provider name and the model name. Nothing crashed, and that is exactly the problem. The project runs on the laptop where it was written, and it quietly fails everywhere else: a different Python version, a newer library, a missing key, or a secret that should never have been committed. Today we build the workspace that prevents all four."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and lesson roadmap",
+      "visual": "Motion: title card and roadmap of the workspace pieces",
+      "text": "Welcome to lesson two of AI agents with Python 2027, RAG, tools and evaluation. I'm Emmanuel Corels. In lesson one we compared a naive prompt, a deterministic RAG workflow, and a bounded agent. Before we build any of those further, we need a workspace that behaves the same way on every machine. In this lesson we set up a project with uv, pin Python 3.13, lock every dependency, add a pytest test suite, and write a provider switch that moves between a mock, a local Ollama model, and an OpenAI-compatible service without changing a single line of code. Every file we use comes from the stage 1, lesson 2 folder of the course repository, and every command is listed in the downloadable commands and explanations guide."
+    },
+    {
+      "id": "s03",
+      "title": "Why broken environments fail in production",
+      "visual": "Motion: two laptops, 'works here' vs 'fails there', drifting versions",
+      "text": "Why do Python environments break? Because a Python project is not just your code. It is your code plus an interpreter version, plus every library, plus every library those libraries depend on, plus settings such as keys and addresses. If any of those is written down loosely, two machines can run the same code and get different results. A library releases a new major version overnight, someone installs the latest one, and a function that worked yesterday now raises an error. Or a teammate runs Python 3.11 while you tested on 3.13. The failure often shows up far from the cause, in a server log at midnight, and the first question is always the same: what exactly was installed?"
+    },
+    {
+      "id": "s04",
+      "title": "Why hardcoded keys fail",
+      "visual": "Motion: key inside a source file copied into Git history and shared",
+      "text": "Hardcoded API keys fail in a different way. A key written into a source file is copied everywhere the file goes: into Git history, into a zip sent to a colleague, into a screenshot, into a log line that prints the configuration. Deleting the line later does not remove it from history. And a hardcoded provider creates a second problem. If the code says, call this hosted service, then testing offline, or moving to a local model, means editing code. Every edit is a chance to break something, and every test that calls a paid service costs money and needs the network. So we separate three things: the Python version, the dependencies, and the configuration."
+    },
+    {
+      "id": "s05",
+      "title": "Analogy: a labeled toolbox with a combination lock",
+      "visual": "Motion analogy: workshop bench, labeled toolbox, lock, spare key kept outside",
+      "text": "Think of a shared workshop. If every worker brings their own tools, throws them on one bench, and tapes the storeroom key to the door, the next person never knows which wrench was used, and anyone can walk in. A good workshop does three things. It keeps a labeled toolbox, so every tool and its size is written on a list. It keeps a checklist on the wall that says exactly which tools were used for a finished job, so the job can be repeated. And it keeps the storeroom key with the person on duty, never taped to the door. In our project, pyproject.toml is the labeled toolbox, uv.lock is the checklist of exact versions, and environment variables are the key kept with the person on duty."
+    },
+    {
+      "id": "s06",
+      "title": "Provenance: where uv and Ollama come from",
+      "visual": "Browser: official uv installation docs and Ollama download page with address bar, framed on wallpaper",
+      "text": "Before installing anything, let's see where these tools come from. uv is a Python package and project manager from Astral. Its official documentation lives at docs.astral.sh, under uv, and the installation page lists the install commands for Linux, macOS and Windows. On this lab machine uv is already installed, and we check it with uv version. Ollama runs local language models and serves them over a local web address. Its official download page is ollama.com slash download, with builds for each operating system. We will use a small local model, qwen 2.5 with half a billion parameters, so the demo stays fast and costs nothing."
+    },
+    {
+      "id": "s07",
+      "title": "Check the tools and pin Python",
+      "visual": "Live terminal: uv --version, python3 --version, .python-version, uv python list",
+      "text": "Let's start in the lesson folder. uv version prints uv 0.13.8. python3 version prints Python 3.13.5. The file dot python dash version contains just 3.13. That small file matters: when uv creates the project's virtual environment, it reads this file and picks a Python 3.13 interpreter, so every machine uses the same minor version. uv python list, with only installed, shows which interpreters uv can see, including 3.13.5. Our pyproject file will also declare requires python greater than or equal to 3.13 and below 3.16, which allows 3.13, 3.14 and 3.15, and refuses anything older or newer until we test it."
+    },
+    {
+      "id": "s08",
+      "title": "Failure first: the naive setup file",
+      "visual": "Live terminal: nl of naive/naive_setup.py and running it",
+      "text": "Now the failure, up close. Here is naive setup dot py, from the naive folder. Line by line. The constant API KEY is assigned a string that looks like a key. It is a fake placeholder, but the pattern is real: the secret is part of the source. PROVIDER is fixed to openai compatible, BASE URL points at one hosted service, and MODEL names one model. The describe function builds one line from those constants, and notice what it includes: the API key itself. When we run it, the output prints the key in plain text. Three problems in one small file: the key is in the source, the provider can only change by editing code, and there is no timeout anywhere, so a slow server could hang the program forever."
+    },
+    {
+      "id": "s09",
+      "title": "pyproject.toml line by line",
+      "visual": "Live terminal: pyproject.toml with line ranges highlighted",
+      "text": "Here is the production project file, pyproject dot toml. The project table names the project helpdesk workspace and sets version 0.2.0. requires python sets the supported range we just discussed. The dependencies list names two runtime libraries with ranges. httpx, version 0.28 or newer but below 1, is the HTTP client that talks to model servers. pydantic, version 2.10 or newer but below 3, validates our configuration. The ranges allow safe updates but block a future major version that might break our code. The dependency groups table has a dev group with pytest, because tests are needed by developers, not by the running agent. The build system table tells uv to build the project with hatchling, and the hatch wheel setting points at the src folder, where our package helpdesk workspace lives. Finally, the pytest settings say tests live in the tests folder, and dash r a prints a short summary of the results."
+    },
+    {
+      "id": "s10",
+      "title": "The lock file and reproducible sync",
+      "visual": "Live terminal: uv lock --check, head of uv.lock, uv sync --locked, uv tree",
+      "text": "pyproject dot toml describes what we allow. uv dot lock records what we actually use. uv lock check confirms the lock file matches pyproject. Looking at the top of uv dot lock, each package entry stores the exact version, the download address, and a sha256 hash, which is a fingerprint of the file. If a downloaded file does not match its fingerprint, the install stops. uv sync locked installs exactly what the lock file says, and fails instead of quietly changing versions if the lock file is out of date. uv tree then shows the result: httpx and pydantic, each with their own dependencies, and pytest marked as the dev group. Eighteen packages resolved, all pinned. That is how a teammate, or a server, rebuilds the same environment."
+    },
+    {
+      "id": "s11",
+      "title": "Configuration: .env.example and .gitignore",
+      "visual": "Live terminal: .env.example and .gitignore",
+      "text": "Now configuration. The file dot env dot example is a template, safe to commit, because it holds no secret. AGENT PROVIDER is the switch, and it accepts mock, ollama, or openai compatible. AGENT MODEL names the model. AGENT BASE URL points at the local Ollama server. AGENT TIMEOUT SECONDS is 30. AGENT API KEY is left empty, because mock and a local Ollama server need no key. A developer copies this file to dot env and edits it locally. And dot gitignore lists dot venv and dot env, so neither the installed environment nor a real secret file is ever committed. The template is shared; the secrets stay on the machine."
+    },
+    {
+      "id": "s12",
+      "title": "config.py line by line, part 1",
+      "visual": "Live terminal: nl -ba config.py lines 1-45",
+      "text": "Let's read the configuration code, src, helpdesk workspace, config dot py. At the top, ProviderName is a Literal with exactly three allowed strings: mock, ollama, and openai compatible. If anything else arrives, Pydantic rejects it. DEFAULT BASE URLS maps each provider to its normal address: nothing for mock, the local Ollama address ending in slash v1, and the hosted default for openai compatible. ConfigError is our own error type, so the rest of the program can catch configuration problems separately. The class ProviderConfig is a Pydantic model. provider defaults to mock, so a fresh checkout runs offline. model must be at least one character. timeout seconds defaults to 30, must be greater than 0, and at most 120, so nobody can set a zero timeout or an endless one by accident. api key is a SecretStr, a Pydantic type whose printed form is stars, not the real value."
+    },
+    {
+      "id": "s13",
+      "title": "config.py line by line, part 2",
+      "visual": "Live terminal: nl -ba config.py validators and load_config",
+      "text": "The validator fill defaults and check key runs after the fields are checked. If base url is empty, it fills in the default for the chosen provider. If a base url does not start with http or https, it raises an error, because a missing scheme would fail later with a confusing message. And if the provider is openai compatible and no key is set, it raises an error that says the key must come from AGENT API KEY in the environment, never from code. secret value returns the key only when a request needs it. safe summary builds one line for printing, and it writes set, hidden, or not set, never the key. read env file reads simple KEY equals VALUE lines from dot env and skips comments. load config decides priority: the dot env file first, then real environment variables, which overwrite the file, then an explicit provider flag on the command line, which wins over both. If validation fails, the except block turns Pydantic's error list into one short CONFIG ERROR line."
+    },
+    {
+      "id": "s14",
+      "title": "providers.py: one interface, three providers",
+      "visual": "Live terminal: nl -ba providers.py",
+      "text": "Next, providers dot py. The idea is one small interface. Every provider has a complete method that takes a prompt and returns a ProviderReply with the provider name, the model, and the text. The rest of the agent never needs to know who answered. MockProvider is deterministic and offline. It returns a fixed sentence, so tests get the same answer every run, with no network and no cost. ChatCompletionsProvider talks to any server that speaks the OpenAI-compatible chat completions API. Local Ollama serves that API at the slash v1 address, and hosted providers serve it too, so one client covers both. Inside complete, the headers get an Authorization bearer line only if a key is set, so local Ollama receives no key. The client is created with timeout equal to our configured timeout. Then three except blocks translate low-level failures into clear messages: a timeout says the provider did not answer in time, a connection error asks whether the local server is running, and an HTTP error reports the status code. Finally, build provider is the switch: mock returns the mock, and the other two names return the HTTP client."
+    },
+    {
+      "id": "s15",
+      "title": "Run the mock provider",
+      "visual": "Live terminal: uv run python -m helpdesk_workspace.cli",
+      "text": "Time to run it. uv run python dash m helpdesk workspace dot cli runs our command line module inside the locked environment. The first line, ACTIVE CONFIG, shows provider mock, the model name, base url none, offline, timeout 30 seconds, and api key not set. Then the question, how do I connect to the company VPN, and the mock reply. No network was used, and the answer is identical on every run."
+    },
+    {
+      "id": "s16",
+      "title": "Pause and predict, then switch to Ollama",
+      "visual": "Live terminal: --provider ollama, real local model reply",
+      "text": "Before the next command, pause the video for a moment and predict. If I add dash dash provider ollama, which lines of code change? ... The answer is none. Only the configuration changes. The flag overrides the provider, the validator fills in the local Ollama address, and build provider returns the HTTP client. The active config line now says provider ollama and base url http, 127.0.0.1, port 11434, slash v1. And the reply comes from the real local qwen model running in Ollama. Notice that this small model answers from its own training, not from our help-desk documents. That is fine here, because this lesson tests the connection, not the answer quality. Grounding answers in documents is what the RAG lessons add later."
+    },
+    {
+      "id": "s17",
+      "title": "Validation failures and hidden keys",
+      "visual": "Live terminal: AGENT_PROVIDER=magic, timeout soon, openai_compatible without key, key hidden, connection refused",
+      "text": "Now let's see the guards work. With AGENT PROVIDER set to magic, the program prints CONFIG ERROR: provider, input should be mock, ollama or openai compatible, and stops with exit code 2. With AGENT TIMEOUT SECONDS set to soon, it reports that timeout seconds must be a valid number. With openai compatible and no key, it refuses to start and explains that the key belongs in the environment. When we do provide a test key and ask only to show the config, the summary says api key set, hidden. The key is loaded, but never displayed. And if Ollama's address points at a port where nothing is listening, we get PROVIDER ERROR: cannot connect to ollama, is the local server running? Each failure is caught early, named clearly, and never leaks a secret."
+    },
+    {
+      "id": "s18",
+      "title": "Check the local Ollama server",
+      "visual": "Live terminal: ollama --version, ollama list, curl api/tags",
+      "text": "How do we know the local server is healthy? ollama version prints 0.40.26. ollama list shows the installed model, qwen 2.5 colon 0.5b, about 491 megabytes. And curl on the local api tags address returns the same model as JSON, including its quantization, Q4 K M, which means the model weights are compressed so a small machine can run them. These checks are useful before blaming your Python code for a connection problem."
+    },
+    {
+      "id": "s19",
+      "title": "pytest: zero-cost offline tests",
+      "visual": "Live terminal: uv run python -m pytest -v, then conftest and tests",
+      "text": "Finally, the tests. uv run python dash m pytest dash v runs the suite verbosely. Twenty tests pass in a fraction of a second, with no network and no cost. How? conftest dot py has a fixture that runs automatically before every test and removes all five AGENT variables, so a developer's own settings can never change a result. The config tests check the mock default, the switch to Ollama, the command line override, the dot env priority, and each rejection: unknown provider, bad timeouts, a base url without http, and openai compatible without a key. One test asserts that a secret value appears neither in the repr nor in the safe summary. The provider tests use httpx MockTransport, a fake server inside the test. It checks that the reply is parsed, that the bearer header is sent only when a key exists, and that connection errors, timeouts, and HTTP 401 become clear provider errors. We test the real code paths without ever calling a real service."
+    },
+    {
+      "id": "s20",
+      "title": "Production reality check",
+      "visual": "Motion: lab vs production cards: secret manager, CI lock check, timeouts, pinned models",
+      "text": "A thirty-second production reality check. In a lab, a dot env file on your laptop is fine. In production, keys usually come from a secret manager or the deployment platform, injected as environment variables at runtime, and rotated on a schedule. In a team, continuous integration runs uv sync locked and the test suite on every change, so a drifted lock file fails the build instead of the server. Timeouts are set per provider, because a hosted service and a local model on a busy CPU behave differently. And model names are pinned deliberately, because a provider updating a model can change answers even when your code has not changed at all."
+    },
+    {
+      "id": "s21",
+      "title": "Recap",
+      "visual": "Recap montage of demo highlights",
+      "text": "Let's recap. We saw why loose environments and hardcoded keys fail. pyproject dot toml declares the project, the Python range, and dependency ranges. uv dot lock pins exact versions with hashes, and uv sync locked rebuilds them. Configuration comes from environment variables, validated by Pydantic, with the key hidden. One provider interface switches between mock, Ollama, and an OpenAI-compatible service. And twenty offline tests prove it, for free. The commands and line-by-line explanations are in the downloadable guide and the lesson cheat sheet."
+    },
+    {
+      "id": "s22",
+      "title": "Outro",
+      "visual": "Official outro_4k.png",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we design the help-desk agent blueprint, its acceptance contract, and its failure budget."
+    }
+  ]
+}

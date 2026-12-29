@@ -1,0 +1,11 @@
+/workspace/eca-bot-hub/shared/scripts/eca_video_qa_gate.py:1149: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "passed_utc": _dt.datetime.utcnow().isoformat() + "Z",
+[QA] Video=1050.000s Audio=1050.026s Resolution=3840x2160 is_short=False A/V drift=0.026s
+[QA] Inspected 350 frames (every 3s): empty/sparse slides=0
+[QA] OCR text audit (whisper json): frames with stage ranges=0 | on-screen vs spoken mismatches=0
+[QA] Pronunciation & Name Cap Audit: spelled_trejj_hits=0 | emmanuel_corels_spoken=0 | errors=0
+[QA] Manifest Timeline Integrity: beats=22 | contiguity_breaks=0 | coverage_delta=0.013s | cue_drift_failures=0 | errors=0
+[QA] Sync errors=0 | On-screen vs spoken stage mismatches=0
+  [STAMP] Wrote qa_gate_passed.json
+[QA GATE RESULT] PASSED — 0 empty slides, A/V drift <= 0.15s, 0 sync/text mismatches.
+EXIT 0

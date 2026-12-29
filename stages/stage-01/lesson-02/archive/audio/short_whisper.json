@@ -1,0 +1,633 @@
+{
+  "text": " Your AI project runs on your laptop, then fails on a teammates machine, and the source code prints the API key. The fix is a reproducible workspace. Pin Python with UV, lock every dependency with UV.lock, and keep secrets in environment variables, never in code. A pedantic config switch moves between a mock, local or llama, and an open AI compatible provider without editing code, and 20 offline pytest checks prove it for free.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 6.82,
+      "text": "Your AI project runs on your laptop, then fails on a teammates machine, and the source code prints the API key.",
+      "tokens": [
+        50363,
+        3406,
+        9552,
+        1628,
+        4539,
+        319,
+        534,
+        13224,
+        11,
+        788,
+        10143,
+        319,
+        257,
+        13107,
+        4572,
+        11,
+        290,
+        262,
+        2723,
+        2438,
+        20842,
+        262,
+        7824,
+        1994,
+        13,
+        50713
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18967349712665266,
+      "compression_ratio": 1.5403225806451613,
+      "no_speech_prob": 0.05178244411945343,
+      "words": [
+        {
+          "word": " Your",
+          "start": 0.0,
+          "end": 0.38,
+          "probability": 0.7583187818527222
+        },
+        {
+          "word": " AI",
+          "start": 0.38,
+          "end": 0.58,
+          "probability": 0.9753562211990356
+        },
+        {
+          "word": " project",
+          "start": 0.58,
+          "end": 1.06,
+          "probability": 0.9781426191329956
+        },
+        {
+          "word": " runs",
+          "start": 1.06,
+          "end": 1.4,
+          "probability": 0.9979294538497925
+        },
+        {
+          "word": " on",
+          "start": 1.4,
+          "end": 1.7,
+          "probability": 0.9936404824256897
+        },
+        {
+          "word": " your",
+          "start": 1.7,
+          "end": 1.82,
+          "probability": 0.9868239164352417
+        },
+        {
+          "word": " laptop,",
+          "start": 1.82,
+          "end": 2.08,
+          "probability": 0.993818461894989
+        },
+        {
+          "word": " then",
+          "start": 2.68,
+          "end": 2.76,
+          "probability": 0.9924916625022888
+        },
+        {
+          "word": " fails",
+          "start": 2.76,
+          "end": 3.06,
+          "probability": 0.9924355149269104
+        },
+        {
+          "word": " on",
+          "start": 3.06,
+          "end": 3.34,
+          "probability": 0.9921920895576477
+        },
+        {
+          "word": " a",
+          "start": 3.34,
+          "end": 3.44,
+          "probability": 0.957217812538147
+        },
+        {
+          "word": " teammates",
+          "start": 3.44,
+          "end": 3.62,
+          "probability": 0.7502639293670654
+        },
+        {
+          "word": " machine,",
+          "start": 3.62,
+          "end": 4.22,
+          "probability": 0.9292393922805786
+        },
+        {
+          "word": " and",
+          "start": 4.92,
+          "end": 5.02,
+          "probability": 0.9870383739471436
+        },
+        {
+          "word": " the",
+          "start": 5.02,
+          "end": 5.14,
+          "probability": 0.9740240573883057
+        },
+        {
+          "word": " source",
+          "start": 5.14,
+          "end": 5.34,
+          "probability": 0.9629166126251221
+        },
+        {
+          "word": " code",
+          "start": 5.34,
+          "end": 5.64,
+          "probability": 0.9737855195999146
+        },
+        {
+          "word": " prints",
+          "start": 5.64,
+          "end": 5.9,
+          "probability": 0.9581676125526428
+        },
+        {
+          "word": " the",
+          "start": 5.9,
+          "end": 6.16,
+          "probability": 0.988470196723938
+        },
+        {
+          "word": " API",
+          "start": 6.16,
+          "end": 6.42,
+          "probability": 0.9907222986221313
+        },
+        {
+          "word": " key.",
+          "start": 6.42,
+          "end": 6.82,
+          "probability": 0.9665037393569946
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.7,
+      "end": 9.44,
+      "text": "The fix is a reproducible workspace.",
+      "tokens": [
+        50713,
+        383,
+        4259,
+        318,
+        257,
+        8186,
+        37369,
+        44573,
+        13,
+        50863
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18967349712665266,
+      "compression_ratio": 1.5403225806451613,
+      "no_speech_prob": 0.05178244411945343,
+      "words": [
+        {
+          "word": " The",
+          "start": 7.7,
+          "end": 7.78,
+          "probability": 0.9600780606269836
+        },
+        {
+          "word": " fix",
+          "start": 7.78,
+          "end": 7.98,
+          "probability": 0.8002052307128906
+        },
+        {
+          "word": " is",
+          "start": 7.98,
+          "end": 8.22,
+          "probability": 0.9965121150016785
+        },
+        {
+          "word": " a",
+          "start": 8.22,
+          "end": 8.34,
+          "probability": 0.9941390752792358
+        },
+        {
+          "word": " reproducible",
+          "start": 8.34,
+          "end": 9.04,
+          "probability": 0.9939350485801697
+        },
+        {
+          "word": " workspace.",
+          "start": 9.04,
+          "end": 9.44,
+          "probability": 0.971835732460022
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 10.32,
+      "end": 18.36,
+      "text": "Pin Python with UV, lock every dependency with UV.lock, and keep secrets in environment variables, never in code.",
+      "tokens": [
+        50863,
+        13727,
+        11361,
+        351,
+        22033,
+        11,
+        5793,
+        790,
+        20203,
+        351,
+        22033,
+        13,
+        5354,
+        11,
+        290,
+        1394,
+        13141,
+        287,
+        2858,
+        9633,
+        11,
+        1239,
+        287,
+        2438,
+        13,
+        51313
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18967349712665266,
+      "compression_ratio": 1.5403225806451613,
+      "no_speech_prob": 0.05178244411945343,
+      "words": [
+        {
+          "word": " Pin",
+          "start": 10.32,
+          "end": 10.6,
+          "probability": 0.5199576020240784
+        },
+        {
+          "word": " Python",
+          "start": 10.6,
+          "end": 10.98,
+          "probability": 0.8867782354354858
+        },
+        {
+          "word": " with",
+          "start": 10.98,
+          "end": 11.28,
+          "probability": 0.9915155172348022
+        },
+        {
+          "word": " UV,",
+          "start": 11.28,
+          "end": 11.48,
+          "probability": 0.9271650910377502
+        },
+        {
+          "word": " lock",
+          "start": 12.5,
+          "end": 12.5,
+          "probability": 0.9711073637008667
+        },
+        {
+          "word": " every",
+          "start": 12.5,
+          "end": 12.78,
+          "probability": 0.9897000789642334
+        },
+        {
+          "word": " dependency",
+          "start": 12.78,
+          "end": 13.4,
+          "probability": 0.9938139915466309
+        },
+        {
+          "word": " with",
+          "start": 13.4,
+          "end": 13.74,
+          "probability": 0.9968816041946411
+        },
+        {
+          "word": " UV",
+          "start": 13.74,
+          "end": 13.96,
+          "probability": 0.9595266580581665
+        },
+        {
+          "word": ".lock,",
+          "start": 13.96,
+          "end": 14.6,
+          "probability": 0.6169305592775345
+        },
+        {
+          "word": " and",
+          "start": 15.1,
+          "end": 15.38,
+          "probability": 0.9831584692001343
+        },
+        {
+          "word": " keep",
+          "start": 15.38,
+          "end": 15.58,
+          "probability": 0.7775542736053467
+        },
+        {
+          "word": " secrets",
+          "start": 15.58,
+          "end": 15.94,
+          "probability": 0.9809985756874084
+        },
+        {
+          "word": " in",
+          "start": 15.94,
+          "end": 16.22,
+          "probability": 0.9753157496452332
+        },
+        {
+          "word": " environment",
+          "start": 16.22,
+          "end": 16.46,
+          "probability": 0.9206628203392029
+        },
+        {
+          "word": " variables,",
+          "start": 16.46,
+          "end": 17.06,
+          "probability": 0.9984411597251892
+        },
+        {
+          "word": " never",
+          "start": 17.78,
+          "end": 17.88,
+          "probability": 0.9832616448402405
+        },
+        {
+          "word": " in",
+          "start": 17.88,
+          "end": 18.12,
+          "probability": 0.4215632975101471
+        },
+        {
+          "word": " code.",
+          "start": 18.12,
+          "end": 18.36,
+          "probability": 0.9804840683937073
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 19.24,
+      "end": 26.84,
+      "text": "A pedantic config switch moves between a mock, local or llama, and an open AI compatible provider without editing code,",
+      "tokens": [
+        51313,
+        317,
+        7190,
+        5109,
+        4566,
+        5078,
+        6100,
+        1022,
+        257,
+        15290,
+        11,
+        1957,
+        393,
+        32660,
+        1689,
+        11,
+        290,
+        281,
+        1280,
+        9552,
+        11670,
+        10131,
+        1231,
+        12857,
+        2438,
+        11,
+        51713
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18967349712665266,
+      "compression_ratio": 1.5403225806451613,
+      "no_speech_prob": 0.05178244411945343,
+      "words": [
+        {
+          "word": " A",
+          "start": 19.24,
+          "end": 19.32,
+          "probability": 0.9850788116455078
+        },
+        {
+          "word": " pedantic",
+          "start": 19.32,
+          "end": 19.82,
+          "probability": 0.6829924434423447
+        },
+        {
+          "word": " config",
+          "start": 19.82,
+          "end": 20.26,
+          "probability": 0.960858941078186
+        },
+        {
+          "word": " switch",
+          "start": 20.26,
+          "end": 20.5,
+          "probability": 0.9935358762741089
+        },
+        {
+          "word": " moves",
+          "start": 20.5,
+          "end": 20.94,
+          "probability": 0.9960456490516663
+        },
+        {
+          "word": " between",
+          "start": 20.94,
+          "end": 21.38,
+          "probability": 0.9981040954589844
+        },
+        {
+          "word": " a",
+          "start": 21.38,
+          "end": 21.56,
+          "probability": 0.9936844706535339
+        },
+        {
+          "word": " mock,",
+          "start": 21.56,
+          "end": 21.76,
+          "probability": 0.9480953216552734
+        },
+        {
+          "word": " local",
+          "start": 22.54,
+          "end": 22.54,
+          "probability": 0.9397015571594238
+        },
+        {
+          "word": " or",
+          "start": 22.54,
+          "end": 22.86,
+          "probability": 0.6692889928817749
+        },
+        {
+          "word": " llama,",
+          "start": 22.86,
+          "end": 23.18,
+          "probability": 0.7401878088712692
+        },
+        {
+          "word": " and",
+          "start": 23.7,
+          "end": 23.78,
+          "probability": 0.9767995476722717
+        },
+        {
+          "word": " an",
+          "start": 23.78,
+          "end": 23.86,
+          "probability": 0.9758009910583496
+        },
+        {
+          "word": " open",
+          "start": 23.86,
+          "end": 24.1,
+          "probability": 0.8436095714569092
+        },
+        {
+          "word": " AI",
+          "start": 24.1,
+          "end": 24.4,
+          "probability": 0.8404895067214966
+        },
+        {
+          "word": " compatible",
+          "start": 24.4,
+          "end": 24.78,
+          "probability": 0.9475287795066833
+        },
+        {
+          "word": " provider",
+          "start": 24.78,
+          "end": 25.42,
+          "probability": 0.997376561164856
+        },
+        {
+          "word": " without",
+          "start": 25.42,
+          "end": 25.96,
+          "probability": 0.7605729699134827
+        },
+        {
+          "word": " editing",
+          "start": 25.96,
+          "end": 26.44,
+          "probability": 0.9916822910308838
+        },
+        {
+          "word": " code,",
+          "start": 26.44,
+          "end": 26.84,
+          "probability": 0.9976949095726013
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 2684,
+      "start": 26.84,
+      "end": 30.16,
+      "text": "and 20 offline pytest checks prove it for free.",
+      "tokens": [
+        50363,
+        290,
+        1160,
+        18043,
+        12972,
+        9288,
+        8794,
+        5879,
+        340,
+        329,
+        1479,
+        13,
+        50563
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23446852820260183,
+      "compression_ratio": 0.8703703703703703,
+      "no_speech_prob": 0.14661642909049988,
+      "words": [
+        {
+          "word": " and",
+          "start": 26.84,
+          "end": 27.58,
+          "probability": 0.6524176001548767
+        },
+        {
+          "word": " 20",
+          "start": 27.58,
+          "end": 27.88,
+          "probability": 0.912433385848999
+        },
+        {
+          "word": " offline",
+          "start": 27.88,
+          "end": 28.22,
+          "probability": 0.9545259475708008
+        },
+        {
+          "word": " pytest",
+          "start": 28.22,
+          "end": 28.92,
+          "probability": 0.4526097811758518
+        },
+        {
+          "word": " checks",
+          "start": 28.92,
+          "end": 29.22,
+          "probability": 0.953311562538147
+        },
+        {
+          "word": " prove",
+          "start": 29.22,
+          "end": 29.52,
+          "probability": 0.9749422669410706
+        },
+        {
+          "word": " it",
+          "start": 29.52,
+          "end": 29.72,
+          "probability": 0.9977937936782837
+        },
+        {
+          "word": " for",
+          "start": 29.72,
+          "end": 29.88,
+          "probability": 0.996802806854248
+        },
+        {
+          "word": " free.",
+          "start": 29.88,
+          "end": 30.16,
+          "probability": 0.9808236360549927
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

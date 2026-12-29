@@ -1,0 +1,160 @@
+{
+  "master_duration": 1050.013,
+  "short_duration": 30.893,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the key printed in the terminal",
+      "start": 0.0,
+      "end": 33.273,
+      "duration": 33.273
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and lesson roadmap",
+      "start": 33.273,
+      "end": 81.905,
+      "duration": 48.633
+    },
+    {
+      "id": "s03",
+      "title": "Why broken environments fail in production",
+      "start": 81.905,
+      "end": 127.665,
+      "duration": 45.759
+    },
+    {
+      "id": "s04",
+      "title": "Why hardcoded keys fail",
+      "start": 127.665,
+      "end": 169.584,
+      "duration": 41.919
+    },
+    {
+      "id": "s05",
+      "title": "Analogy: a labeled toolbox with a combination lock",
+      "start": 169.584,
+      "end": 212.13,
+      "duration": 42.546
+    },
+    {
+      "id": "s06",
+      "title": "Provenance: where uv and Ollama come from",
+      "start": 212.13,
+      "end": 256.269,
+      "duration": 44.14
+    },
+    {
+      "id": "s07",
+      "title": "Check the tools and pin Python",
+      "start": 256.269,
+      "end": 307.462,
+      "duration": 51.193
+    },
+    {
+      "id": "s08",
+      "title": "Failure first: the naive setup file",
+      "start": 307.462,
+      "end": 356.408,
+      "duration": 48.946
+    },
+    {
+      "id": "s09",
+      "title": "pyproject.toml line by line",
+      "start": 356.408,
+      "end": 420.714,
+      "duration": 64.306
+    },
+    {
+      "id": "s10",
+      "title": "The lock file and reproducible sync",
+      "start": 420.714,
+      "end": 472.534,
+      "duration": 51.82
+    },
+    {
+      "id": "s11",
+      "title": "Configuration: .env.example and .gitignore",
+      "start": 472.534,
+      "end": 521.167,
+      "duration": 48.633
+    },
+    {
+      "id": "s12",
+      "title": "config.py line by line, part 1",
+      "start": 521.167,
+      "end": 585.473,
+      "duration": 64.306
+    },
+    {
+      "id": "s13",
+      "title": "config.py line by line, part 2",
+      "start": 585.473,
+      "end": 651.059,
+      "duration": 65.586
+    },
+    {
+      "id": "s14",
+      "title": "providers.py: one interface, three providers",
+      "start": 651.059,
+      "end": 726.885,
+      "duration": 75.826
+    },
+    {
+      "id": "s15",
+      "title": "Run the mock provider",
+      "start": 726.885,
+      "end": 756.318,
+      "duration": 29.433
+    },
+    {
+      "id": "s16",
+      "title": "Pause and predict, then switch to Ollama",
+      "start": 756.318,
+      "end": 808.79,
+      "duration": 52.473
+    },
+    {
+      "id": "s17",
+      "title": "Validation failures and hidden keys",
+      "start": 808.79,
+      "end": 859.016,
+      "duration": 50.226
+    },
+    {
+      "id": "s18",
+      "title": "Check the local Ollama server",
+      "start": 859.016,
+      "end": 891.976,
+      "duration": 32.959
+    },
+    {
+      "id": "s19",
+      "title": "pytest: zero-cost offline tests",
+      "start": 891.976,
+      "end": 957.248,
+      "duration": 65.273
+    },
+    {
+      "id": "s20",
+      "title": "Production reality check",
+      "start": 957.248,
+      "end": 999.481,
+      "duration": 42.233
+    },
+    {
+      "id": "s21",
+      "title": "Recap",
+      "start": 999.481,
+      "end": 1039.781,
+      "duration": 40.3
+    },
+    {
+      "id": "s22",
+      "title": "Outro",
+      "start": 1039.781,
+      "end": 1050.013,
+      "duration": 10.233
+    }
+  ]
+}

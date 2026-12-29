@@ -1,0 +1,124 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 51,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 2: A Reproducible Python AI Workspace",
+      "accent": "Reproducible",
+      "accent_color": "orange",
+      "subtitle": "AI Agents with Python 2027 · RAG, Tools & Evaluation"
+    },
+    {
+      "t": 20.4,
+      "text": "Same Code, Same Result, on Every Machine",
+      "accent": "Every Machine",
+      "accent_color": "cyan",
+      "subtitle": "uv · Python 3.13 · uv.lock · pytest · provider switch"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "l1",
+      "icon": "lucide:git-compare",
+      "color": "slate",
+      "label": "Lesson 1",
+      "sublabel": "Naive prompt · RAG workflow · bounded agent",
+      "t_in": -1,
+      "x": 330,
+      "y": 470,
+      "w": 520,
+      "h": 220
+    },
+    {
+      "id": "ws",
+      "icon": "lucide:toolbox",
+      "color": "orange",
+      "label": "Lesson 2 Workspace",
+      "sublabel": "Reproducible foundation",
+      "t_in": 15.2,
+      "x": 960,
+      "y": 470,
+      "w": 560,
+      "h": 220
+    },
+    {
+      "id": "nx",
+      "icon": "lucide:blocks",
+      "color": "cyan",
+      "label": "Later Lessons",
+      "sublabel": "RAG, tools, evaluation",
+      "t_in": 17,
+      "x": 1590,
+      "y": 470,
+      "w": 520,
+      "h": 220
+    },
+    {
+      "id": "uv",
+      "icon": "brand:uv",
+      "color": "cyan",
+      "label": "uv + Python 3.13",
+      "sublabel": ".python-version pins 3.13",
+      "t_in": 21,
+      "x": 300,
+      "y": 850,
+      "w": 400,
+      "h": 210
+    },
+    {
+      "id": "lock",
+      "icon": "lucide:lock",
+      "color": "green",
+      "label": "uv.lock",
+      "sublabel": "Exact versions + hashes",
+      "t_in": 25,
+      "x": 740,
+      "y": 850,
+      "w": 400,
+      "h": 210
+    },
+    {
+      "id": "pt",
+      "icon": "brand:pytest",
+      "color": "orange",
+      "label": "pytest",
+      "sublabel": "Offline, zero-cost tests",
+      "t_in": 28,
+      "x": 1180,
+      "y": 850,
+      "w": 400,
+      "h": 210
+    },
+    {
+      "id": "sw",
+      "icon": "lucide:toggle-left",
+      "color": "cyan",
+      "label": "Provider Switch",
+      "sublabel": "mock · ollama · openai_compatible",
+      "t_in": 31,
+      "x": 1620,
+      "y": 850,
+      "w": 440,
+      "h": 210
+    }
+  ],
+  "connectors": [
+    {
+      "from": "l1",
+      "to": "ws",
+      "type": "straight",
+      "color": "slate",
+      "t_in": 15.6
+    },
+    {
+      "from": "ws",
+      "to": "nx",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 17.4
+    }
+  ]
+}

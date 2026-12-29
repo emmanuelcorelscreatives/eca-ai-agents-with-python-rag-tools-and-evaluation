@@ -1,0 +1,29 @@
+{
+  "lesson": 2,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 — Lesson 2: Modern Python Workspace (uv, pytest & Ollama)",
+    "url": "https://youtu.be/kdr1LwIT52c",
+    "visibility": "members"
+  },
+  "youtube_short": {
+    "title": "Stop Hardcoding API Keys: Build a Reproducible Python AI Workspace",
+    "url": "https://youtube.com/shorts/REwbmg5GicM",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 1,
+    "lecture": 2,
+    "title": "Lesson 2: Modern Python AI Workspace with uv, pytest & Ollama (2027)",
+    "resources": [
+      "Lesson_02_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "VTT captions"
+    ],
+    "course_status": "draft"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

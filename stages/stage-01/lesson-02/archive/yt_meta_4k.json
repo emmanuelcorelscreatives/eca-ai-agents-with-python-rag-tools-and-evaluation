@@ -1,0 +1,21 @@
+{
+ "title": "AI Agents with Python 2027 — Lesson 2: Modern Python Workspace (uv, pytest & Ollama)",
+ "description": "Lesson 2 of AI Agents with Python 2027: RAG, Tools & Evaluation builds a reproducible Python AI workspace. You see why loose environments and hardcoded API keys fail, then set up the project with uv, pin Python 3.13, lock dependencies in uv.lock, and write a Pydantic v2 provider switch between a mock, local Ollama, and an OpenAI-compatible service. Every command runs live, and 20 offline pytest checks pass with no network and no cost.\n\n0:00 A key printed in the terminal\n0:33 Welcome and what we build\n1:22 Why Python environments break\n2:07 Why hardcoded API keys fail\n2:49 A shared workshop with a labeled toolbox\n3:32 Where uv and Ollama come from\n4:16 Check the tools and pin Python\n5:07 Failure first: the naive setup file\n5:56 pyproject.toml line by line\n7:00 The lock file and uv sync --locked\n7:52 .env.example and .gitignore\n8:41 config.py line by line\n10:51 providers.py: one interface, three providers\n12:06 Run the mock provider\n12:36 Pause and predict, then switch to Ollama\n13:28 Validation failures and hidden keys\n14:19 Check the local Ollama server\n14:51 pytest: 20 offline tests\n15:57 Production reality check\n16:39 Recap\n17:19 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+ "tags": [
+  "ai agents with python 2027",
+  "python uv",
+  "pyproject.toml",
+  "uv.lock",
+  "pytest",
+  "ollama",
+  "pydantic",
+  "python environment",
+  "emmanuel corels academy"
+ ],
+ "categoryId": "27",
+ "privacyStatus": "members",
+ "madeForKids": false,
+ "paidPromotion": false,
+ "captions": "lesson02.srt",
+ "pinned_comment": "Which provider would you use for your own tests: the offline mock, local Ollama, or an OpenAI-compatible service? Tell us why, or ask your Lesson 2 question below!\n\nCommands and line-by-line explanations are in the downloadable course guide."
+}

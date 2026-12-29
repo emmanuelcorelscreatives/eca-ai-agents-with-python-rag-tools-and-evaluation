@@ -1,0 +1,10 @@
+{
+  "lecture_title": "Lesson 2: Modern Python AI Workspace with uv, pytest & Ollama (2027)",
+  "section": "Stage 1: Agent Architecture, Environment & Trust Boundaries",
+  "resources": [
+    "Lesson_02_Cheat_Sheet.pdf",
+    "AI_Agents_Python_2027_Commands_and_Explanations.pdf"
+  ],
+  "captions": "lesson02.vtt",
+  "free_preview": false
+}
