@@ -1,0 +1,15 @@
+{
+  "title": "AI Agent Pass or Fail? Write an Acceptance Contract (2027)",
+  "description": "A help-desk assistant claimed it reset VPN access and opened a ticket, and neither happened. See how an acceptance contract with seven Python checks and a failure budget judges an AI agent in 2027.\n\n#aiagents #python #evaluation #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "acceptance contract",
+    "python",
+    "evaluation"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "How do you decide whether an AI agent is good enough to ship: a demo, a checklist, or automated tests? Share your approach, or ask your Lesson 3 question below."
+}

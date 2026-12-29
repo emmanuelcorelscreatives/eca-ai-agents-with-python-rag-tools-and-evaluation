@@ -1,0 +1,266 @@
+{
+  "beats": [
+    {
+      "id": "b01",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b01.mp4",
+      "start": 0.0,
+      "end": 37.113,
+      "transition": "smoothleft",
+      "cue_phrase": "done i reset",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b02.mp4",
+      "start": 37.113,
+      "end": 81.592,
+      "transition": "wipeleft",
+      "cue_phrase": "welcome back to",
+      "cue_time": 37.1
+    },
+    {
+      "id": "b03",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b03.mp4",
+      "start": 81.592,
+      "end": 123.36,
+      "transition": "slideleft",
+      "cue_phrase": "here is the",
+      "cue_time": 81.52
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b04.mp4",
+      "start": 123.36,
+      "end": 165.744,
+      "transition": "smoothright",
+      "cue_phrase": "think of a",
+      "cue_time": 123.36
+    },
+    {
+      "id": "b05a",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b05a.mp4",
+      "start": 165.744,
+      "end": 221.54,
+      "transition": "wiperight",
+      "cue_phrase": "we start with",
+      "cue_time": 165.72
+    },
+    {
+      "id": "b05b",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b05b.mp4",
+      "start": 221.54,
+      "end": 247.343,
+      "transition": "circleopen",
+      "cue_phrase": "say prefer current",
+      "cue_time": 221.54
+    },
+    {
+      "id": "b06a",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b06a.mp4",
+      "start": 247.343,
+      "end": 283.28,
+      "transition": "slideup",
+      "cue_phrase": "all of that",
+      "cue_time": 247.4
+    },
+    {
+      "id": "b06b",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b06b.mp4",
+      "start": 283.28,
+      "end": 311.649,
+      "transition": "wipetl",
+      "cue_phrase": "now the raw",
+      "cue_time": 283.28
+    },
+    {
+      "id": "b07a",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b07a.mp4",
+      "start": 311.649,
+      "end": 389.64,
+      "transition": "radial",
+      "cue_phrase": "now the contract",
+      "cue_time": 311.54
+    },
+    {
+      "id": "b07b",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b07b.mp4",
+      "start": 389.64,
+      "end": 407.642,
+      "transition": "smoothleft",
+      "cue_phrase": "hands the question",
+      "cue_time": 389.64
+    },
+    {
+      "id": "b08a",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b08a.mp4",
+      "start": 407.642,
+      "end": 441.88,
+      "transition": "wipeleft",
+      "cue_phrase": "ac 02 to",
+      "cue_time": 407.7
+    },
+    {
+      "id": "b08b",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b08b.mp4",
+      "start": 441.88,
+      "end": 467.794,
+      "transition": "slideleft",
+      "cue_phrase": "the action and",
+      "cue_time": 441.88
+    },
+    {
+      "id": "b09a",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b09a.mp4",
+      "start": 467.794,
+      "end": 537.26,
+      "transition": "smoothright",
+      "cue_phrase": "now the heart",
+      "cue_time": 467.74
+    },
+    {
+      "id": "b09b",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b09b.mp4",
+      "start": 537.26,
+      "end": 579.774,
+      "transition": "wiperight",
+      "cue_phrase": "now check citations",
+      "cue_time": 537.26
+    },
+    {
+      "id": "b10a",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b10a.mp4",
+      "start": 579.774,
+      "end": 623.92,
+      "transition": "circleopen",
+      "cue_phrase": "continue down the",
+      "cue_time": 579.66
+    },
+    {
+      "id": "b10b",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b10b.mp4",
+      "start": 623.92,
+      "end": 668.84,
+      "transition": "slideup",
+      "cue_phrase": "respected asks the",
+      "cue_time": 623.92
+    },
+    {
+      "id": "b10c",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b10c.mp4",
+      "start": 668.84,
+      "end": 678.013,
+      "transition": "wipetl",
+      "cue_phrase": "in the contract",
+      "cue_time": 668.84
+    },
+    {
+      "id": "b11",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b11.mp4",
+      "start": 678.013,
+      "end": 729.519,
+      "transition": "radial",
+      "cue_phrase": "why have a",
+      "cue_time": 677.92
+    },
+    {
+      "id": "b12",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b12.mp4",
+      "start": 729.519,
+      "end": 794.478,
+      "transition": "smoothleft",
+      "cue_phrase": "now we run",
+      "cue_time": 729.54
+    },
+    {
+      "id": "b13a",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b13a.mp4",
+      "start": 794.478,
+      "end": 816.48,
+      "transition": "wipeleft",
+      "cue_phrase": "before i run",
+      "cue_time": 794.52
+    },
+    {
+      "id": "b13b",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b13b.mp4",
+      "start": 816.48,
+      "end": 837.0,
+      "transition": "slideleft",
+      "cue_phrase": "uv ron python",
+      "cue_time": 816.48
+    },
+    {
+      "id": "b13c",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b13c.mp4",
+      "start": 837.0,
+      "end": 865.838,
+      "transition": "smoothright",
+      "cue_phrase": "step budget candidates",
+      "cue_time": 836.92
+    },
+    {
+      "id": "b14a",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b14a.mp4",
+      "start": 865.838,
+      "end": 890.8,
+      "transition": "wiperight",
+      "cue_phrase": "let us see",
+      "cue_time": 865.8
+    },
+    {
+      "id": "b14b",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b14b.mp4",
+      "start": 890.8,
+      "end": 921.16,
+      "transition": "circleopen",
+      "cue_phrase": "so the grid",
+      "cue_time": 890.76
+    },
+    {
+      "id": "b14c",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b14c.mp4",
+      "start": 921.16,
+      "end": 933.017,
+      "transition": "slideup",
+      "cue_phrase": "finally mainprints each",
+      "cue_time": 921.16
+    },
+    {
+      "id": "b15",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b15.mp4",
+      "start": 933.017,
+      "end": 999.57,
+      "transition": "wipetl",
+      "cue_phrase": "the tests lock",
+      "cue_time": 933.02
+    },
+    {
+      "id": "b16",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b16.mp4",
+      "start": 999.57,
+      "end": 1044.363,
+      "transition": "radial",
+      "cue_phrase": "a quick production",
+      "cue_time": 999.68
+    },
+    {
+      "id": "b17",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b17.mp4",
+      "start": 1044.363,
+      "end": 1086.7,
+      "transition": "smoothleft",
+      "cue_phrase": "let us recap",
+      "cue_time": 1044.3
+    },
+    {
+      "id": "b18",
+      "clip_path": "/workspace/ai-agents-2027/lesson03/scenes/b18.mp4",
+      "start": 1086.7,
+      "end": 1100.328,
+      "transition": "wipeleft",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 1086.7
+    }
+  ],
+  "audio_duration": 1100.328
+}

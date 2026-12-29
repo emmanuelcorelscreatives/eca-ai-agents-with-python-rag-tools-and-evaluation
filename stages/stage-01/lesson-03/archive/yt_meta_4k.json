@@ -1,0 +1,93 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 3: Help-Desk Agent Blueprint & Acceptance Contract",
+  "description": "Lesson 3 of AI Agents with Python 2027: RAG, Tools & Evaluation turns vague requirements into an executable acceptance contract for the help-desk agent. You write a blueprint, define seven measurable criteria with critical, major and minor severities, set a failure budget of zero critical, zero major and one minor failure, and run the contract as Python checks against the Lesson 1 answers. The naive assistant is rejected, and the RAG workflow and bounded agent are accepted, with 19 offline pytest checks.\n\nChapters:\n0:00 Cold open: the demo everyone applauded\n0:37 Welcome and lesson roadmap\n1:22 Why vague requirements fail\n2:03 Driving test: a checklist, not a feeling\n2:46 The blueprint: purpose, users, inputs, outputs, limits\n4:07 blueprint.json in the terminal\n5:12 From blueprint to acceptance contract\n6:48 Recording the Lesson 1 answers as candidates\n7:48 checks.py line by line: citations and freshness\n9:40 checks.py line by line: conflicts, access, actions\n11:18 The failure budget\n12:10 Failure first: evaluate the naive candidate\n13:14 Pause and predict, then evaluate RAG and the agent\n14:26 evaluate.py line by line\n15:33 pytest: 19 checks on the contract\n16:40 Production reality check\n17:24 Recap\n18:07 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "acceptance contract",
+    "ai agent evaluation",
+    "failure budget",
+    "pytest",
+    "help desk agent",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson03.srt",
+  "pinned_comment": "Which acceptance criterion would you make critical for your own AI agent: citations, current sources, access control, or claimed actions? Tell us why, or ask your Lesson 3 question below!\n\nCommands and line-by-line explanations are in the downloadable course guide.",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "Cold open: the demo everyone applauded"
+    },
+    {
+      "time": "0:37",
+      "title": "Welcome and lesson roadmap"
+    },
+    {
+      "time": "1:22",
+      "title": "Why vague requirements fail"
+    },
+    {
+      "time": "2:03",
+      "title": "Driving test: a checklist, not a feeling"
+    },
+    {
+      "time": "2:46",
+      "title": "The blueprint: purpose, users, inputs, outputs, limits"
+    },
+    {
+      "time": "4:07",
+      "title": "blueprint.json in the terminal"
+    },
+    {
+      "time": "5:12",
+      "title": "From blueprint to acceptance contract"
+    },
+    {
+      "time": "6:48",
+      "title": "Recording the Lesson 1 answers as candidates"
+    },
+    {
+      "time": "7:48",
+      "title": "checks.py line by line: citations and freshness"
+    },
+    {
+      "time": "9:40",
+      "title": "checks.py line by line: conflicts, access, actions"
+    },
+    {
+      "time": "11:18",
+      "title": "The failure budget"
+    },
+    {
+      "time": "12:10",
+      "title": "Failure first: evaluate the naive candidate"
+    },
+    {
+      "time": "13:14",
+      "title": "Pause and predict, then evaluate RAG and the agent"
+    },
+    {
+      "time": "14:26",
+      "title": "evaluate.py line by line"
+    },
+    {
+      "time": "15:33",
+      "title": "pytest: 19 checks on the contract"
+    },
+    {
+      "time": "16:40",
+      "title": "Production reality check"
+    },
+    {
+      "time": "17:24",
+      "title": "Recap"
+    },
+    {
+      "time": "18:07",
+      "title": "Outro"
+    }
+  ]
+}
