@@ -1,0 +1,86 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 6: Deterministic Mock Clients & Replay Fixtures",
+  "description": "Lesson 6 of AI Agents with Python 2027: RAG, Tools & Evaluation builds deterministic mock clients and replay fixtures so pytest can run fast, offline, and at zero cost. A naive mock mixes the clock into the answer, so the same help-desk prompt returns three different replies. You record approved answers once, key each fixture by a stable fingerprint of the pinned model and the normalized prompt, and replay that exact answer in every test. The replay client never opens a network connection, and a missing fixture raises FixtureMiss instead of falling back to a live model. Twelve offline pytest checks lock the behavior. fingerprint.py and replay.py are explained line by line.\n\nChapters:\n0:00 Cold open: the same prompt, three different answers\n0:31 Welcome and what you will build\n1:09 Failure first: the flaky mock\n2:01 Recorded take analogy\n2:44 Design: record once, replay many times\n3:28 fingerprint.py line by line\n4:31 Record the fixtures\n5:15 Replay the fixtures\n5:53 replay.py: recording a fixture\n6:50 replay.py: the replay client\n7:50 Pause and predict\n8:07 Missing fixture stops the call\n8:34 pytest: 12 offline checks\n9:39 Production reality check\n10:23 Recap\n11:04 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "replay fixtures",
+    "deterministic mock",
+    "pytest",
+    "mock clients",
+    "python",
+    "ci",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson06.srt",
+  "pinned_comment": "Have your tests ever failed because a mock returned a different answer on the next run? Share how you keep model tests repeatable, or ask your Lesson 6 question below!\n\nCommands and line-by-line explanations are in the downloadable course guide.",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "Cold open: the same prompt, three different answers"
+    },
+    {
+      "time": "0:31",
+      "title": "Welcome and what you will build"
+    },
+    {
+      "time": "1:09",
+      "title": "Failure first: the flaky mock"
+    },
+    {
+      "time": "2:01",
+      "title": "Recorded take analogy"
+    },
+    {
+      "time": "2:44",
+      "title": "Design: record once, replay many times"
+    },
+    {
+      "time": "3:28",
+      "title": "fingerprint.py line by line"
+    },
+    {
+      "time": "4:31",
+      "title": "Record the fixtures"
+    },
+    {
+      "time": "5:15",
+      "title": "Replay the fixtures"
+    },
+    {
+      "time": "5:53",
+      "title": "replay.py: recording a fixture"
+    },
+    {
+      "time": "6:50",
+      "title": "replay.py: the replay client"
+    },
+    {
+      "time": "7:50",
+      "title": "Pause and predict"
+    },
+    {
+      "time": "8:07",
+      "title": "Missing fixture stops the call"
+    },
+    {
+      "time": "8:34",
+      "title": "pytest: 12 offline checks"
+    },
+    {
+      "time": "9:39",
+      "title": "Production reality check"
+    },
+    {
+      "time": "10:23",
+      "title": "Recap"
+    },
+    {
+      "time": "11:04",
+      "title": "Outro"
+    }
+  ]
+}

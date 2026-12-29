@@ -1,0 +1,119 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 46,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Rehearsal Recording: Play the Approved Take",
+   "accent": "Approved Take",
+   "accent_color": "cyan",
+   "subtitle": "Do not ask for a new performance every time"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "dir",
+   "icon": "lucide:clapperboard",
+   "color": "orange",
+   "label": "Director",
+   "sublabel": "Approves one take",
+   "t_in": -1,
+   "x": 340,
+   "y": 430,
+   "w": 520,
+   "h": 200
+  },
+  {
+   "id": "take",
+   "icon": "lucide:mic",
+   "color": "cyan",
+   "label": "Approved Take",
+   "sublabel": "The recorded answer",
+   "t_in": 5,
+   "x": 960,
+   "y": 430,
+   "w": 560,
+   "h": 210
+  },
+  {
+   "id": "tape",
+   "icon": "lucide:save",
+   "color": "green",
+   "label": "Saved Recording",
+   "sublabel": "Fixture on disk",
+   "t_in": 8,
+   "x": 1580,
+   "y": 430,
+   "w": 520,
+   "h": 200
+  },
+  {
+   "id": "edit",
+   "icon": "lucide:play",
+   "color": "purple",
+   "label": "Editor Plays It Back",
+   "sublabel": "Same words every time",
+   "t_in": 16,
+   "x": 640,
+   "y": 760,
+   "w": 580,
+   "h": 200
+  },
+  {
+   "id": "again",
+   "icon": "lucide:ban",
+   "color": "red",
+   "label": "No New Performance",
+   "sublabel": "A new take could change",
+   "t_in": 22,
+   "x": 1320,
+   "y": 760,
+   "w": 580,
+   "h": 200
+  },
+  {
+   "id": "miss",
+   "icon": "lucide:circle-alert",
+   "color": "orange",
+   "label": "Missing Tape Stops",
+   "sublabel": "Do not improvise",
+   "t_in": 32,
+   "x": 960,
+   "y": 980,
+   "w": 620,
+   "h": 170
+  }
+ ],
+ "connectors": [
+  {
+   "from": "dir",
+   "to": "take",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 5.2
+  },
+  {
+   "from": "take",
+   "to": "tape",
+   "type": "straight",
+   "color": "green",
+   "t_in": 8.2
+  },
+  {
+   "from": "tape",
+   "to": "edit",
+   "type": "curve",
+   "color": "purple",
+   "t_in": 16.2
+  },
+  {
+   "from": "tape",
+   "to": "again",
+   "type": "curve",
+   "color": "red",
+   "t_in": 22.2
+  }
+ ]
+}

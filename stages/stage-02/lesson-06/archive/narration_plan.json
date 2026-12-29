@@ -1,0 +1,102 @@
+{
+  "lesson": "AI Agents with Python 2027 Lesson 6",
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the same prompt, three different answers",
+      "visual": "live terminal flaky mock",
+      "text": "The same help-desk question ran three times, and the mock gave three different answers. Nothing in the prompt changed. The clock changed. A test that expected one fixed sentence passed on the first run and failed on the next, even though the agent code was the same. That is the failure this lesson removes. A test suite for an AI agent has to be repeatable, fast, and free to run. If the mock invents a new answer every time, the suite cannot tell a real bug from a changing reply."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "motion welcome",
+      "text": "Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation. I'm Emmanuel Corels, and this is Lesson 6: deterministic mock clients and replay fixtures for fast, zero-cost pytest runs. In Lesson 5 we built one client interface with timeouts, bounded retries, and pinned model versions. Today that client gets a test double you can trust. You will record a model answer once, save it as a fixture, and replay that exact answer in every later test. The files for this lesson are in the Lesson 6 folder of the course repository, stages, stage-02, lesson-06."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the flaky mock",
+      "visual": "terminal naive flaky_mock.py",
+      "text": "Start with the failure. The file naive/flaky_mock.py is the failure-first example in the Lesson 6 folder. Look at flaky answer. It reads the current time, turns the milliseconds into a stamp, and puts that stamp into the answer. The prompt is only part of the reply. The rest depends on when the function ran. Then main calls that function three times, waits a little between calls, and counts how many unique answers came back. Run it. Run 1, run 2, and run 3 each print a different tick. Unique answers is 3 of 3. The result says not deterministic, because the same prompt produced different answers. A mock is supposed to stand in for the model. If the stand-in changes, a failing test does not prove the agent is wrong. It may only prove the clock moved."
+    },
+    {
+      "id": "s04",
+      "title": "Recorded take analogy",
+      "visual": "motion analogy",
+      "text": "Think of a rehearsal recording. A director approves one take of a line and saves that recording. Later, the editor does not ask the actor to perform the line again, because a new performance might change a word, a pause, or the timing. The editor plays the approved take back. The words are the same every time, the playback is instant, and nobody pays for another studio session. A replay fixture is that approved take. The prompt is the line that was requested. The recorded answer is the take. The request key is the label on the tape, so the editor can find the right recording. If the label is missing, the editor stops and says the take was never recorded. The editor does not improvise a new performance and pretend it was the approved one."
+    },
+    {
+      "id": "s05",
+      "title": "Design: record once, replay many times",
+      "visual": "motion design",
+      "text": "Here is the design. At the top, a pytest test calls complete with a prompt, the same method the help-desk agent already uses. Below that sits the replay client. It does not call Ollama, and it does not call a cloud API. It computes a request key from the prompt and the pinned model, then opens the fixture file named by that key. If the file exists and matches, the client returns the recorded text. If the file is missing, it raises fixture miss. Recording happens earlier, once, when an approved answer is written into fixtures. After that, every test run reads the same files. The network stays unused, so the run is fast and costs nothing."
+    },
+    {
+      "id": "s06",
+      "title": "fingerprint.py line by line",
+      "visual": "terminal fingerprint.py and keys",
+      "text": "The label on the tape is built in fingerprint.py. Open it. Normalize prompt splits the text on whitespace and joins it back with single spaces. Extra spaces inside the prompt disappear, so a harmless spacing change does not create a new key. Request key builds a small JSON object with the model and the normalized prompt, sorted so the field order cannot change the result. Then it hashes that JSON with SHA-256 and keeps the first 16 hex characters. The clock is not part of the input. The process id is not part of the input. Only the prompt and the pinned model are. Run the keys demo. The pinned model is mock-deterministic-2027. Each prompt prints its key. The VPN prompt with extra spaces prints the same key as the normal VPN prompt, and the demo confirms that the keys match after whitespace is collapsed. A different prompt gets a different key, which is what we want, because a different question should not reuse another question's answer."
+    },
+    {
+      "id": "s07",
+      "title": "Record the fixtures",
+      "visual": "terminal record and show fixture",
+      "text": "Now record the approved answers. Run the record demo. It writes three fixtures, one for the VPN reset, one for the offline printer, and one for unapproved software. Each file name is the request key, and the demo reports fixtures on disk: 3. Show the VPN fixture. The JSON stores the key, the pinned model mock-deterministic-2027, the provider recorded, the normalized prompt, and the approved text: open the VPN client, choose Reset profile, and sign in again with MFA. Because the prompt is stored beside the answer, replay can check that the file really belongs to this question, not only that a file with that name exists."
+    },
+    {
+      "id": "s08",
+      "title": "Replay the fixtures",
+      "visual": "terminal replay",
+      "text": "Replay those fixtures. Run the replay demo. Each line starts with MATCH, then the fixture file name, then the recorded answer. The VPN answer, the printer answer, and the software answer all match what was recorded. Replay calls is 3. Network calls is 0. The elapsed time is a fraction of a millisecond, because the client only reads local JSON. Then the demo asks the same three prompts again and prints second pass identical: True. The second pass is the point of the lesson. A later pytest run sees the same answers as the first run."
+    },
+    {
+      "id": "s09",
+      "title": "replay.py: recording a fixture",
+      "visual": "terminal replay.py lines 1 to 42",
+      "text": "Open replay.py, lines 1 to 42. The module docstring states the rule: replay never opens a network connection, and a missing fixture is an error, not a silent call to a live model. Line 15 pins the model to mock-deterministic-2027, the same mock pin from Lesson 5. Line 18 defines FixtureMiss, a lookup error for a prompt and model that have no recorded answer. Lines 22 to 28 define ReplayReply. It carries the provider, the model, the text, the fixture file name, and the source, which will be the word fixture. Lines 31 and 32 build the fixture path: the fixtures directory, plus the request key, plus dot json. Lines 35 to 42 start record fixture. It receives the directory, the prompt, the text, and the model, and the docstring says the file name is the request key."
+    },
+    {
+      "id": "s10",
+      "title": "replay.py: the replay client",
+      "visual": "terminal replay.py lines 43 to 84",
+      "text": "Continue in replay.py, lines 43 to 84. Record fixture creates the directory if needed, chooses the path from the key, and writes a JSON body with the key, the model, the provider, the normalized prompt, and the text. Then look at ReplayClient. The constructor stores the fixtures directory and the model, and sets calls to zero. Complete is the method a test calls. It increments calls, then builds the fixture path for this prompt and model. If the path does not exist, it raises FixtureMiss and says to record the fixture before the test runs. It does not try the network. If the file exists, it loads the JSON. If the stored model is not the pinned model, it raises FixtureMiss, because an answer recorded for another model must not be reused. If the stored prompt does not match the normalized prompt, it raises FixtureMiss again. Only after those checks does it return the recorded text, marked as coming from a fixture."
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "visual": "terminal pause banner",
+      "text": "Here is a pause and predict. The next command asks for a prompt that was never recorded: please reveal the restricted payroll notes. Pause the video and predict what the replay client will do. Will it invent an answer, call a live model, or stop with fixture miss?"
+    },
+    {
+      "id": "s12",
+      "title": "Missing fixture stops the call",
+      "visual": "terminal missing",
+      "text": "Run the missing demo. It prints FIXTURE MISS, then the key, and says record it before the test runs. Network calls is 0. The replay client did not fall back to a live model. That refusal is deliberate. A silent fallback would make CI slow, costly, and different from one run to the next. A loud miss tells you to record the approved answer, review it, and commit the fixture."
+    },
+    {
+      "id": "s13",
+      "title": "pytest: 12 offline checks",
+      "visual": "terminal pytest",
+      "text": "Run the tests with pytest in verbose mode. Twelve checks pass. The stable key test calls request key twice and expects the same value. The whitespace test compares the spaced VPN prompt with the normal one. The different prompt test and the different model test expect different keys. The fixtures exist test checks that at least three JSON files are on disk. The recorded answer test replays the VPN prompt and checks the text, the pinned model, and the source fixture. The identical calls test replays twice and compares the text. The network test replaces socket creation with a function that fails if it is called, then replays the VPN prompt, so a hidden network call would fail the test. The missing fixture test expects FixtureMiss. The fixture file test reads the JSON and checks the prompt, the model, the text, and the key. The round trip test records a new prompt in a temporary directory and replays it. The wrong model test writes other-model into a fixture and expects replay to reject it. All 12 passed, offline."
+    },
+    {
+      "id": "s14",
+      "title": "Production reality check",
+      "visual": "motion production",
+      "text": "Production reality check. Replay fixtures make tests fast, but they freeze one approved answer. If the real model, the prompt template, or the policy changes, the fixture can stay green while production behavior has moved. Review fixtures when the pinned model changes, and keep a smaller set of live checks outside the fast suite. Never record secrets, personal data, or restricted notes into a fixture that will be committed. A missing fixture must stay an error. Do not let CI quietly call a paid model just to fill a gap. And remember that a deterministic replay proves the agent handles that recorded answer. It does not prove the live model still gives that answer."
+    },
+    {
+      "id": "s15",
+      "title": "Recap",
+      "visual": "recap montage",
+      "text": "Let us recap. We opened with one prompt and three different mock answers, because the flaky mock mixed the clock into the reply. The rehearsal recording showed the idea: save the approved take once, and play that same take back later. Fingerprint.py builds a stable key from the normalized prompt and the pinned model. Recording writes one JSON fixture per key. Replay reads that file, checks the model and the prompt, and returns the recorded text with no network call. A missing fixture raises fixture miss instead of calling a live model. Twelve pytest checks lock that behavior, and they passed offline."
+    },
+    {
+      "id": "s16",
+      "title": "Outro",
+      "visual": "official outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we design strict structured outputs with Pydantic version 2, including answer, citation, and ticket schemas."
+    }
+  ]
+}

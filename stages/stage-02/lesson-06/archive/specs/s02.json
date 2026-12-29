@@ -1,0 +1,114 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 42,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 6: Deterministic Mock Clients",
+   "accent": "Mock Clients",
+   "accent_color": "cyan",
+   "subtitle": "AI Agents with Python 2027 \u00b7 RAG, Tools & Evaluation"
+  },
+  {
+   "t": 28,
+   "text": "Record Once, Replay the Same Answer",
+   "accent": "Replay",
+   "accent_color": "orange",
+   "subtitle": "Fixtures for fast, zero-cost pytest runs"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l5",
+   "icon": "lucide:plug",
+   "color": "slate",
+   "label": "Lesson 5 Clients",
+   "sublabel": "Timeouts, retries, pins",
+   "t_in": -1,
+   "x": 340,
+   "y": 470,
+   "w": 540,
+   "h": 210
+  },
+  {
+   "id": "l6",
+   "icon": "lucide:clapperboard",
+   "color": "orange",
+   "label": "Lesson 6 Replay",
+   "sublabel": "Recorded fixtures",
+   "t_in": 12,
+   "x": 960,
+   "y": 560,
+   "w": 560,
+   "h": 230
+  },
+  {
+   "id": "rec",
+   "icon": "lucide:save",
+   "color": "cyan",
+   "label": "Record Once",
+   "sublabel": "Approved answer saved",
+   "t_in": 29,
+   "x": 1580,
+   "y": 380,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "fix",
+   "icon": "lucide:file-json",
+   "color": "green",
+   "label": "Fixture File",
+   "sublabel": "Named by the request key",
+   "t_in": 31,
+   "x": 1580,
+   "y": 600,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "test",
+   "icon": "lucide:check-check",
+   "color": "purple",
+   "label": "Replay in pytest",
+   "sublabel": "Same text, no network",
+   "t_in": 33,
+   "x": 1580,
+   "y": 820,
+   "w": 540,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "l5",
+   "to": "l6",
+   "type": "curve",
+   "color": "slate",
+   "t_in": 12.2
+  },
+  {
+   "from": "l6",
+   "to": "rec",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 29.2
+  },
+  {
+   "from": "l6",
+   "to": "fix",
+   "type": "straight",
+   "color": "green",
+   "t_in": 31.2
+  },
+  {
+   "from": "l6",
+   "to": "test",
+   "type": "curve",
+   "color": "purple",
+   "t_in": 33.2
+  }
+ ]
+}

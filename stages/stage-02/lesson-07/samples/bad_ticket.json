@@ -1,0 +1,19 @@
+{
+  "ticket_id": "1042",
+  "category": "vpn",
+  "priority": "urgent",
+  "summary": "VPN",
+  "answer": {
+    "text": "Reset the VPN client, choose Reset profile, and sign in again with MFA.",
+    "citations": [
+      {
+        "source_id": "vpn-reset-policy",
+        "quote": "choose Reset profile, and sign in again with MFA",
+        "start": 18,
+        "end": 66
+      }
+    ],
+    "confidence": 0.91,
+    "abstained": false
+  }
+}

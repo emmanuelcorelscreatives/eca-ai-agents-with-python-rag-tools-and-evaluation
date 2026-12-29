@@ -1,0 +1,118 @@
+{
+  "master_duration": 676.924,
+  "short_duration": 17.779,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the same prompt, three different answers",
+      "start": 0.0,
+      "end": 31.026,
+      "duration": 31.026
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 31.026,
+      "end": 69.419,
+      "duration": 38.393
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the flaky mock",
+      "start": 69.419,
+      "end": 121.238,
+      "duration": 51.82
+    },
+    {
+      "id": "s04",
+      "title": "Recorded take analogy",
+      "start": 121.238,
+      "end": 164.098,
+      "duration": 42.86
+    },
+    {
+      "id": "s05",
+      "title": "Design: record once, replay many times",
+      "start": 164.098,
+      "end": 208.238,
+      "duration": 44.14
+    },
+    {
+      "id": "s06",
+      "title": "fingerprint.py line by line",
+      "start": 208.238,
+      "end": 271.264,
+      "duration": 63.026
+    },
+    {
+      "id": "s07",
+      "title": "Record the fixtures",
+      "start": 271.264,
+      "end": 315.743,
+      "duration": 44.479
+    },
+    {
+      "id": "s08",
+      "title": "Replay the fixtures",
+      "start": 315.743,
+      "end": 353.483,
+      "duration": 37.74
+    },
+    {
+      "id": "s09",
+      "title": "replay.py: recording a fixture",
+      "start": 353.483,
+      "end": 410.762,
+      "duration": 57.279
+    },
+    {
+      "id": "s10",
+      "title": "replay.py: the replay client",
+      "start": 410.762,
+      "end": 470.261,
+      "duration": 59.5
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "start": 470.261,
+      "end": 487.521,
+      "duration": 17.26
+    },
+    {
+      "id": "s12",
+      "title": "Missing fixture stops the call",
+      "start": 487.521,
+      "end": 514.08,
+      "duration": 26.559
+    },
+    {
+      "id": "s13",
+      "title": "pytest: 12 offline checks",
+      "start": 514.08,
+      "end": 579.98,
+      "duration": 65.9
+    },
+    {
+      "id": "s14",
+      "title": "Production reality check",
+      "start": 579.98,
+      "end": 623.179,
+      "duration": 43.199
+    },
+    {
+      "id": "s15",
+      "title": "Recap",
+      "start": 623.179,
+      "end": 664.445,
+      "duration": 41.266
+    },
+    {
+      "id": "s16",
+      "title": "Outro",
+      "start": 664.445,
+      "end": 676.924,
+      "duration": 12.479
+    }
+  ]
+}

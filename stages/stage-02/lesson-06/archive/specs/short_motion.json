@@ -1,0 +1,93 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 20,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Replay the Approved Answer",
+   "accent": "Approved Answer",
+   "accent_color": "cyan",
+   "subtitle": "Record once \u00b7 replay in every test"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "prompt",
+   "icon": "lucide:message-square",
+   "color": "orange",
+   "label": "Same Prompt",
+   "sublabel": "Asked again and again",
+   "t_in": -1,
+   "x": 360,
+   "y": 480,
+   "w": 500,
+   "h": 210
+  },
+  {
+   "id": "fix",
+   "icon": "lucide:file-json",
+   "color": "green",
+   "label": "Saved Fixture",
+   "sublabel": "Approved answer",
+   "t_in": 3,
+   "x": 960,
+   "y": 480,
+   "w": 520,
+   "h": 210
+  },
+  {
+   "id": "replay",
+   "icon": "lucide:play",
+   "color": "cyan",
+   "label": "Replay Client",
+   "sublabel": "Returns the same text",
+   "t_in": 6,
+   "x": 1560,
+   "y": 480,
+   "w": 500,
+   "h": 210
+  },
+  {
+   "id": "net",
+   "icon": "lucide:ban",
+   "color": "red",
+   "label": "Network Calls: 0",
+   "sublabel": "Fast and zero cost",
+   "t_in": 9,
+   "x": 640,
+   "y": 800,
+   "w": 540,
+   "h": 190
+  },
+  {
+   "id": "miss",
+   "icon": "lucide:circle-alert",
+   "color": "orange",
+   "label": "Missing Fixture Stops",
+   "sublabel": "No live fallback",
+   "t_in": 12,
+   "x": 1280,
+   "y": 800,
+   "w": 560,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "prompt",
+   "to": "fix",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 3.2
+  },
+  {
+   "from": "fix",
+   "to": "replay",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 6.2
+  }
+ ]
+}

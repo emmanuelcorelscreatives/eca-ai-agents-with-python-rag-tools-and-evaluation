@@ -1,0 +1,1 @@
+The same prompt ran three times, and the mock gave three different answers. A replay fixture saves the approved answer once, then plays that same answer back in every test. No network call, no changing clock, and a missing fixture stops instead of calling a live model.

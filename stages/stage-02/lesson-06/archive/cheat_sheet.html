@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 6 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 17pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 6 Cheat Sheet: Deterministic Mock Clients &amp; Replay Fixtures</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 2, Lesson 6</div>
+
+<h2>Rehearsal recording: four ideas</h2>
+<table>
+<tr><th>Recording</th><th>Replay fixture</th><th>Rule</th></tr>
+<tr><td>Approved take</td><td>Recorded answer</td><td>Save the approved model answer once, then play that same text back.</td></tr>
+<tr><td>Label on the tape</td><td>Request key</td><td>SHA-256 of the normalized prompt and the pinned model, first 16 hex characters.</td></tr>
+<tr><td>Editor plays the tape</td><td><code>ReplayClient.complete</code></td><td>Read the fixture. Do not call a live model.</td></tr>
+<tr><td>Missing tape stops the edit</td><td><code>FixtureMiss</code></td><td>A missing fixture is an error, not a silent live call.</td></tr>
+</table>
+
+<h2>Commands</h2>
+<pre>cd stages/stage-02/lesson-06
+uv sync --locked
+uv run python naive/flaky_mock.py
+uv run python -m helpdesk_replay.demo --keys
+uv run python -m helpdesk_replay.demo --record
+uv run python -m helpdesk_replay.demo --show-fixture
+uv run python -m helpdesk_replay.demo --replay
+uv run python -m helpdesk_replay.demo --missing
+uv run python -m pytest -v</pre>
+
+<h2>What the demos print</h2>
+<table>
+<tr><th>Demo</th><th>Result</th></tr>
+<tr><td>Flaky mock, 3 runs</td><td><code>unique answers: 3 of 3</code> and <code>RESULT NOT DETERMINISTIC</code></td></tr>
+<tr><td>Keys</td><td>VPN prompt and the same prompt with extra spaces share key <code>fba7708dbdbe04d0</code></td></tr>
+<tr><td>Record</td><td>Three fixtures written, <code>fixtures on disk: 3</code></td></tr>
+<tr><td>Replay</td><td>Three <code>MATCH</code> lines, <code>network calls: 0</code>, <code>second pass identical: True</code></td></tr>
+<tr><td>Missing</td><td><code>FIXTURE MISS</code>, <code>network calls: 0</code>, no live-model fallback</td></tr>
+<tr><td>pytest</td><td><code>12 passed</code></td></tr>
+</table>
+
+<h2>Production cautions</h2>
+<table>
+<tr><th>Risk</th><th>Guard</th></tr>
+<tr><td>Pinned model or policy changes</td><td>Review and refresh fixtures. Keep a small live check outside the fast suite.</td></tr>
+<tr><td>Secrets or restricted notes</td><td>Never commit them into a fixture.</td></tr>
+<tr><td>Missing fixture</td><td>Keep <code>FixtureMiss</code>. Do not let CI call a paid model to fill the gap.</td></tr>
+</table>
+</body></html>

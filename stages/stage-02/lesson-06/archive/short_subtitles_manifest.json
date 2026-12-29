@@ -1,0 +1,704 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The same prompt ran three times, and the mock gave three different answers. A replay fixture saves the approved answer once, then plays that same answer back in every test. No network call, no changing clock, and a missing fixture stops instead of calling a live model.",
+  "audio_path": "/workspace/ai-agents-2027/lesson06/audio/lesson06_short.wav",
+  "audio_duration": 17.779,
+  "ass_path": "/workspace/ai-agents-2027/lesson06/short_l06.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson06/short_l06.srt",
+  "alignment_stats": {
+    "total_auth_words": 47,
+    "exact_matches": 46,
+    "bracketed_matches": 1,
+    "interpolated": 0,
+    "exact_ratio": 0.9787,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 0.36,
+      "end": 0.58,
+      "match": "bracketed"
+    },
+    {
+      "word": "prompt",
+      "start": 0.58,
+      "end": 0.84,
+      "match": "exact"
+    },
+    {
+      "word": "ran",
+      "start": 0.84,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 1.18,
+      "end": 1.5,
+      "match": "exact"
+    },
+    {
+      "word": "times,",
+      "start": 1.5,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.66,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.7,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "mock",
+      "start": 2.74,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "gave",
+      "start": 2.92,
+      "end": 3.22,
+      "match": "exact"
+    },
+    {
+      "word": "three",
+      "start": 3.22,
+      "end": 3.52,
+      "match": "exact"
+    },
+    {
+      "word": "different",
+      "start": 3.52,
+      "end": 3.8,
+      "match": "exact"
+    },
+    {
+      "word": "answers.",
+      "start": 3.8,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 5.3,
+      "end": 5.42,
+      "match": "exact"
+    },
+    {
+      "word": "replay",
+      "start": 5.42,
+      "end": 5.6,
+      "match": "exact"
+    },
+    {
+      "word": "fixture",
+      "start": 5.6,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "saves",
+      "start": 6.12,
+      "end": 6.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.46,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "approved",
+      "start": 6.72,
+      "end": 6.92,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 6.92,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "once,",
+      "start": 7.32,
+      "end": 7.7,
+      "match": "exact"
+    },
+    {
+      "word": "then",
+      "start": 8.42,
+      "end": 8.58,
+      "match": "exact"
+    },
+    {
+      "word": "plays",
+      "start": 8.58,
+      "end": 8.82,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 8.82,
+      "end": 9.08,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 9.08,
+      "end": 9.38,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 9.38,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 9.78,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 9.98,
+      "end": 10.18,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 10.18,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "test.",
+      "start": 10.4,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "No",
+      "start": 11.7,
+      "end": 11.74,
+      "match": "exact"
+    },
+    {
+      "word": "network",
+      "start": 11.72,
+      "end": 12.0,
+      "match": "exact"
+    },
+    {
+      "word": "call,",
+      "start": 12.0,
+      "end": 12.38,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 12.98,
+      "end": 13.06,
+      "match": "exact"
+    },
+    {
+      "word": "changing",
+      "start": 13.06,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "clock,",
+      "start": 13.36,
+      "end": 13.74,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.3,
+      "end": 14.42,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 14.42,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 14.48,
+      "end": 14.68,
+      "match": "exact"
+    },
+    {
+      "word": "fixture",
+      "start": 14.68,
+      "end": 15.14,
+      "match": "exact"
+    },
+    {
+      "word": "stops",
+      "start": 15.14,
+      "end": 15.44,
+      "match": "exact"
+    },
+    {
+      "word": "instead",
+      "start": 15.44,
+      "end": 15.9,
+      "match": "exact"
+    },
+    {
+      "word": "of",
+      "start": 15.9,
+      "end": 16.08,
+      "match": "exact"
+    },
+    {
+      "word": "calling",
+      "start": 16.08,
+      "end": 16.36,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.36,
+      "end": 16.54,
+      "match": "exact"
+    },
+    {
+      "word": "live",
+      "start": 16.54,
+      "end": 16.72,
+      "match": "exact"
+    },
+    {
+      "word": "model.",
+      "start": 16.72,
+      "end": 17.0,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.18,
+      "text": "The same prompt ran",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.36,
+          "match": "exact"
+        },
+        {
+          "word": "same",
+          "start": 0.36,
+          "end": 0.58,
+          "match": "bracketed"
+        },
+        {
+          "word": "prompt",
+          "start": 0.58,
+          "end": 0.84,
+          "match": "exact"
+        },
+        {
+          "word": "ran",
+          "start": 0.84,
+          "end": 1.18,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.18,
+      "end": 1.84,
+      "text": "three times,",
+      "words": [
+        {
+          "word": "three",
+          "start": 1.18,
+          "end": 1.5,
+          "match": "exact"
+        },
+        {
+          "word": "times,",
+          "start": 1.5,
+          "end": 1.84,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.66,
+      "end": 3.52,
+      "text": "and the mock gave three",
+      "words": [
+        {
+          "word": "and",
+          "start": 2.66,
+          "end": 2.7,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 2.7,
+          "end": 2.74,
+          "match": "exact"
+        },
+        {
+          "word": "mock",
+          "start": 2.74,
+          "end": 2.92,
+          "match": "exact"
+        },
+        {
+          "word": "gave",
+          "start": 2.92,
+          "end": 3.22,
+          "match": "exact"
+        },
+        {
+          "word": "three",
+          "start": 3.22,
+          "end": 3.52,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.52,
+      "end": 4.28,
+      "text": "different answers.",
+      "words": [
+        {
+          "word": "different",
+          "start": 3.52,
+          "end": 3.8,
+          "match": "exact"
+        },
+        {
+          "word": "answers.",
+          "start": 3.8,
+          "end": 4.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.3,
+      "end": 6.46,
+      "text": "A replay fixture saves",
+      "words": [
+        {
+          "word": "A",
+          "start": 5.3,
+          "end": 5.42,
+          "match": "exact"
+        },
+        {
+          "word": "replay",
+          "start": 5.42,
+          "end": 5.6,
+          "match": "exact"
+        },
+        {
+          "word": "fixture",
+          "start": 5.6,
+          "end": 6.12,
+          "match": "exact"
+        },
+        {
+          "word": "saves",
+          "start": 6.12,
+          "end": 6.46,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.46,
+      "end": 7.32,
+      "text": "the approved answer",
+      "words": [
+        {
+          "word": "the",
+          "start": 6.46,
+          "end": 6.72,
+          "match": "exact"
+        },
+        {
+          "word": "approved",
+          "start": 6.72,
+          "end": 6.92,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 6.92,
+          "end": 7.32,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.32,
+      "end": 7.7,
+      "text": "once,",
+      "words": [
+        {
+          "word": "once,",
+          "start": 7.32,
+          "end": 7.7,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 8.42,
+      "end": 9.38,
+      "text": "then plays that same",
+      "words": [
+        {
+          "word": "then",
+          "start": 8.42,
+          "end": 8.58,
+          "match": "exact"
+        },
+        {
+          "word": "plays",
+          "start": 8.58,
+          "end": 8.82,
+          "match": "exact"
+        },
+        {
+          "word": "that",
+          "start": 8.82,
+          "end": 9.08,
+          "match": "exact"
+        },
+        {
+          "word": "same",
+          "start": 9.08,
+          "end": 9.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 9.38,
+      "end": 10.4,
+      "text": "answer back in every",
+      "words": [
+        {
+          "word": "answer",
+          "start": 9.38,
+          "end": 9.78,
+          "match": "exact"
+        },
+        {
+          "word": "back",
+          "start": 9.78,
+          "end": 9.98,
+          "match": "exact"
+        },
+        {
+          "word": "in",
+          "start": 9.98,
+          "end": 10.18,
+          "match": "exact"
+        },
+        {
+          "word": "every",
+          "start": 10.18,
+          "end": 10.4,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 10.4,
+      "end": 10.7,
+      "text": "test.",
+      "words": [
+        {
+          "word": "test.",
+          "start": 10.4,
+          "end": 10.7,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 11.7,
+      "end": 12.38,
+      "text": "No network call,",
+      "words": [
+        {
+          "word": "No",
+          "start": 11.7,
+          "end": 11.74,
+          "match": "exact"
+        },
+        {
+          "word": "network",
+          "start": 11.72,
+          "end": 12.0,
+          "match": "exact"
+        },
+        {
+          "word": "call,",
+          "start": 12.0,
+          "end": 12.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 12.98,
+      "end": 13.74,
+      "text": "no changing clock,",
+      "words": [
+        {
+          "word": "no",
+          "start": 12.98,
+          "end": 13.06,
+          "match": "exact"
+        },
+        {
+          "word": "changing",
+          "start": 13.06,
+          "end": 13.36,
+          "match": "exact"
+        },
+        {
+          "word": "clock,",
+          "start": 13.36,
+          "end": 13.74,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 14.3,
+      "end": 15.14,
+      "text": "and a missing fixture",
+      "words": [
+        {
+          "word": "and",
+          "start": 14.3,
+          "end": 14.42,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 14.42,
+          "end": 14.48,
+          "match": "exact"
+        },
+        {
+          "word": "missing",
+          "start": 14.48,
+          "end": 14.68,
+          "match": "exact"
+        },
+        {
+          "word": "fixture",
+          "start": 14.68,
+          "end": 15.14,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 15.14,
+      "end": 16.36,
+      "text": "stops instead of calling",
+      "words": [
+        {
+          "word": "stops",
+          "start": 15.14,
+          "end": 15.44,
+          "match": "exact"
+        },
+        {
+          "word": "instead",
+          "start": 15.44,
+          "end": 15.9,
+          "match": "exact"
+        },
+        {
+          "word": "of",
+          "start": 15.9,
+          "end": 16.08,
+          "match": "exact"
+        },
+        {
+          "word": "calling",
+          "start": 16.08,
+          "end": 16.36,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 16.36,
+      "end": 17.0,
+      "text": "a live model.",
+      "words": [
+        {
+          "word": "a",
+          "start": 16.36,
+          "end": 16.54,
+          "match": "exact"
+        },
+        {
+          "word": "live",
+          "start": 16.54,
+          "end": 16.72,
+          "match": "exact"
+        },
+        {
+          "word": "model.",
+          "start": 16.72,
+          "end": 17.0,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

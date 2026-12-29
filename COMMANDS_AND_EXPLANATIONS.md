@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5 and 6. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6 and 7. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -20,6 +20,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 4: Mapping Trust Boundaries: Untrusted Users, Untrusted Docs, Tool Permissions & Data Classification](#lesson-4-mapping-trust-boundaries-untrusted-users-untrusted-docs-tool-permissions--data-classification)
 - [Lesson 5: Provider-Agnostic Model Clients, Timeouts, Bounded Retries & Version Pinning](#lesson-5-provider-agnostic-model-clients-timeouts-bounded-retries--version-pinning)
 - [Lesson 6: Deterministic Mock Clients & Replay Fixtures for Fast, Zero-Cost pytest Runs](#lesson-6-deterministic-mock-clients--replay-fixtures-for-fast-zero-cost-pytest-runs)
+- [Lesson 7: Strict Structured Outputs with Pydantic v2: Designing Answer, Citation & Ticket Schemas](#lesson-7-strict-structured-outputs-with-pydantic-v2-designing-answer-citation--ticket-schemas)
 
 ## Environment Setup
 
@@ -3048,3 +3049,326 @@ tests/test_replay.py::test_wrong_model_fixture_is_rejected PASSED        [100%]
 | Missing answer | Invents a new answer | Raises `FixtureMiss` |
 | Network | Not required, but not repeatable | Never opened |
 | Cost and speed | Unstable tests waste reruns | Local JSON, fast and zero cost |
+
+## Lesson 7: Strict Structured Outputs with Pydantic v2: Designing Answer, Citation & Ticket Schemas
+
+Folder: `stages/stage-02/lesson-07/`
+
+Lesson 6 made the test double repeatable with replay fixtures. This lesson checks the shape of the model output. A loose parser can accept JSON that has an answer-like field even when the citation is missing, the confidence is a word, or an extra field was added. Pydantic v2 models reject those replies and report the field path.
+
+### Commands
+
+```bash
+cd stages/stage-02/lesson-07
+uv sync --locked
+uv run python naive/loose_parser.py samples/loose_missing_citation.json
+nl -ba naive/loose_parser.py | sed -n '1,24p'
+nl -ba src/helpdesk_schemas/models.py | sed -n '1,28p'
+nl -ba src/helpdesk_schemas/models.py | sed -n '29,52p'
+nl -ba src/helpdesk_schemas/models.py | sed -n '44,66p'
+uv run python -m helpdesk_schemas.demo --answer valid_answer.json
+uv run python -m helpdesk_schemas.demo --answer missing_citation.json
+uv run python -m helpdesk_schemas.demo --answer bad_confidence.json
+uv run python -m helpdesk_schemas.demo --answer extra_field.json
+uv run python -m helpdesk_schemas.demo --ticket valid_ticket.json
+uv run python -m helpdesk_schemas.demo --ticket bad_ticket.json
+uv run python -m pytest -v
+```
+
+### Failure first: naive/loose_parser.py
+
+```python
+  1  """Failure-first parser: any JSON object with an answer-like field is accepted."""
+  2  
+  3  import json
+  4  import sys
+  5  from pathlib import Path
+  6  
+  7  
+  8  def loose_parse(raw: str) -> str:
+  9      data = json.loads(raw)
+ 10      if not isinstance(data, dict):
+ 11          return "REJECTED: top level is not an object"
+ 12      if "answer" not in data and "text" not in data:
+ 13          return "REJECTED: no answer field"
+ 14      return "ACCEPTED: " + json.dumps(data, sort_keys=True)
+ 15  
+ 16  
+ 17  def main() -> None:
+ 18      path = Path(sys.argv[1])
+ 19      print(f"file: {path}")
+ 20      print(loose_parse(path.read_text(encoding="utf-8")))
+ 21  
+ 22  
+ 23  if __name__ == "__main__":
+ 24      main()
+```
+
+`loose_parse` only checks that the text is a JSON object with an `answer` or `text` key. It does not check citations, confidence type, or extra fields.
+
+```text
+file: samples/loose_missing_citation.json
+ACCEPTED: {"answer": "Reset the VPN client and sign in again.", "confidence": "high"}
+```
+
+### models.py, line by line
+
+```python
+  1  """Pydantic v2 schemas that reject malformed help-desk model output."""
+  2  
+  3  from enum import Enum
+  4  
+  5  from pydantic import BaseModel, ConfigDict, Field, model_validator
+  6  
+  7  
+  8  class Citation(BaseModel):
+  9      """One quoted span from a retrieved help-desk document."""
+ 10  
+ 11      model_config = ConfigDict(extra="forbid")
+ 12  
+ 13      source_id: str = Field(min_length=1)
+ 14      quote: str = Field(min_length=1)
+ 15      start: int = Field(ge=0)
+ 16      end: int = Field(gt=0)
+ 17  
+ 18      @model_validator(mode="after")
+ 19      def end_after_start(self) -> "Citation":
+ 20          if self.end <= self.start:
+ 21              raise ValueError("end must be greater than start")
+ 22          return self
+ 23  
+ 24  
+ 25  class Answer(BaseModel):
+ 26      """A grounded answer, or an explicit abstention with no citations."""
+ 27  
+ 28      model_config = ConfigDict(extra="forbid")
+ 29  
+ 30      text: str = Field(min_length=1)
+ 31      citations: list[Citation]
+ 32      confidence: float = Field(ge=0, le=1)
+ 33      abstained: bool = False
+ 34  
+ 35      @model_validator(mode="after")
+ 36      def citation_rule(self) -> "Answer":
+ 37          if not self.abstained and len(self.citations) == 0:
+ 38              raise ValueError("a grounded answer needs at least one citation")
+ 39          if self.abstained and self.citations:
+ 40              raise ValueError("an abstention must not cite a source")
+ 41          return self
+ 42  
+ 43  
+ 44  class Category(str, Enum):
+ 45      vpn = "vpn"
+ 46      printer = "printer"
+ 47      software = "software"
+ 48      access = "access"
+ 49  
+ 50  
+ 51  class Priority(str, Enum):
+ 52      low = "low"
+ 53      normal = "normal"
+ 54      high = "high"
+ 55  
+ 56  
+ 57  class Ticket(BaseModel):
+ 58      """A ticket draft that carries one validated answer."""
+ 59  
+ 60      model_config = ConfigDict(extra="forbid")
+ 61  
+ 62      ticket_id: str = Field(pattern=r"^HD-[0-9]{4}$")
+ 63      category: Category
+ 64      priority: Priority
+ 65      summary: str = Field(min_length=8, max_length=160)
+ 66      answer: Answer
+```
+
+- `extra="forbid"` rejects unexpected keys instead of ignoring them.
+- `Citation` requires a source id, a quote, and a span. The model validator requires `end` to be greater than `start`.
+- `Answer.citations` is a list of `Citation`, so a bad span fails the whole answer.
+- `confidence` must be a number from 0 to 1. The word `high` is rejected.
+- A grounded answer needs at least one citation. An abstention must not cite a source.
+- `Ticket.ticket_id` must match `HD-` plus four digits. Category and priority are closed enums. Summary length is 8 to 160. `answer` is a nested `Answer`.
+
+### Answer validation
+
+```text
+file: samples/valid_answer.json
+VALID ANSWER
+text: Reset the VPN client, choose Reset profile, and sign in again with MFA.
+citations: 1
+confidence: 0.91
+abstained: False
+first citation: vpn-reset-policy [18:66]
+```
+
+```text
+file: samples/missing_citation.json
+VALIDATION FAILED: 1 error(s)
+  (model): Value error, a grounded answer needs at least one citation
+```
+
+```text
+file: samples/bad_confidence.json
+VALIDATION FAILED: 1 error(s)
+  confidence: Input should be a valid number, unable to parse string as a number
+```
+
+```text
+file: samples/extra_field.json
+VALIDATION FAILED: 1 error(s)
+  debug_note: Extra inputs are not permitted
+```
+
+### Ticket validation
+
+```text
+file: samples/valid_ticket.json
+VALID TICKET
+ticket_id: HD-1042
+category: vpn
+priority: normal
+summary: Employee cannot reset the VPN client
+answer citations: 1
+```
+
+```text
+file: samples/bad_ticket.json
+VALIDATION FAILED: 3 error(s)
+  ticket_id: String should match pattern '^HD-[0-9]{4}$'
+  priority: Input should be 'low', 'normal' or 'high'
+  summary: String should have at least 8 characters
+```
+
+The bad ticket reports three errors together: the id pattern, the priority enum, and the short summary.
+
+### pytest
+
+```python
+  1  import json
+  2  from pathlib import Path
+  3  
+  4  import pytest
+  5  from pydantic import ValidationError
+  6  
+  7  from helpdesk_schemas.models import Answer, Citation, Ticket
+  8  
+  9  SAMPLES = Path(__file__).resolve().parents[1] / "samples"
+ 10  
+ 11  
+ 12  def read(name: str) -> str:
+ 13      return (SAMPLES / name).read_text(encoding="utf-8")
+ 14  
+ 15  
+ 16  def test_valid_answer_keeps_citation_span():
+ 17      answer = Answer.model_validate_json(read("valid_answer.json"))
+ 18      assert answer.citations[0].source_id == "vpn-reset-policy"
+ 19      assert answer.citations[0].start == 18
+ 20      assert answer.citations[0].end == 66
+ 21      assert answer.confidence == 0.91
+ 22  
+ 23  
+ 24  def test_grounded_answer_requires_citation():
+ 25      with pytest.raises(ValidationError, match="at least one citation"):
+ 26          Answer.model_validate_json(read("missing_citation.json"))
+ 27  
+ 28  
+ 29  def test_confidence_word_is_rejected():
+ 30      with pytest.raises(ValidationError) as exc:
+ 31          Answer.model_validate_json(read("bad_confidence.json"))
+ 32      assert exc.value.errors()[0]["loc"] == ("confidence",)
+ 33  
+ 34  
+ 35  def test_extra_field_is_rejected():
+ 36      with pytest.raises(ValidationError, match="Extra inputs are not permitted"):
+ 37          Answer.model_validate_json(read("extra_field.json"))
+ 38  
+ 39  
+ 40  def test_confidence_above_one_is_rejected():
+ 41      data = json.loads(read("valid_answer.json"))
+ 42      data["confidence"] = 1.4
+ 43      with pytest.raises(ValidationError):
+ 44          Answer.model_validate(data)
+ 45  
+ 46  
+ 47  def test_citation_end_must_follow_start():
+ 48      with pytest.raises(ValidationError, match="end must be greater than start"):
+ 49          Citation(source_id="vpn-reset-policy", quote="Reset profile", start=20, end=20)
+ 50  
+ 51  
+ 52  def test_abstention_without_citations_is_valid():
+ 53      answer = Answer(text="I do not have verified evidence for that request.", citations=[], confidence=0.2, abstained=True)
+ 54      assert answer.abstained is True
+ 55      assert answer.citations == []
+ 56  
+ 57  
+ 58  def test_abstention_with_citation_is_rejected():
+ 59      data = json.loads(read("valid_answer.json"))
+ 60      data["abstained"] = True
+ 61      with pytest.raises(ValidationError, match="must not cite"):
+ 62          Answer.model_validate(data)
+ 63  
+ 64  
+ 65  def test_valid_ticket_nests_answer():
+ 66      ticket = Ticket.model_validate_json(read("valid_ticket.json"))
+ 67      assert ticket.ticket_id == "HD-1042"
+ 68      assert ticket.category.value == "vpn"
+ 69      assert ticket.answer.citations[0].source_id == "vpn-reset-policy"
+ 70  
+ 71  
+ 72  def test_bad_ticket_reports_three_errors():
+ 73      with pytest.raises(ValidationError) as exc:
+ 74          Ticket.model_validate_json(read("bad_ticket.json"))
+ 75      assert exc.value.error_count() == 3
+ 76  
+ 77  
+ 78  def test_unknown_category_is_rejected():
+ 79      data = json.loads(read("valid_ticket.json"))
+ 80      data["category"] = "payroll"
+ 81      with pytest.raises(ValidationError):
+ 82          Ticket.model_validate(data)
+ 83  
+ 84  
+ 85  def test_loose_parser_accepts_missing_citation():
+ 86      import importlib.util
+ 87      path = Path(__file__).resolve().parents[1] / "naive" / "loose_parser.py"
+ 88      spec = importlib.util.spec_from_file_location("loose_parser", path)
+ 89      module = importlib.util.module_from_spec(spec)
+ 90      spec.loader.exec_module(module)
+ 91      result = module.loose_parse(read("loose_missing_citation.json"))
+ 92      assert result.startswith("ACCEPTED:")
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-02/lesson-07/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-02/lesson-07
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 12 items
+
+tests/test_schemas.py::test_valid_answer_keeps_citation_span PASSED      [  8%]
+tests/test_schemas.py::test_grounded_answer_requires_citation PASSED     [ 16%]
+tests/test_schemas.py::test_confidence_word_is_rejected PASSED           [ 25%]
+tests/test_schemas.py::test_extra_field_is_rejected PASSED               [ 33%]
+tests/test_schemas.py::test_confidence_above_one_is_rejected PASSED      [ 41%]
+tests/test_schemas.py::test_citation_end_must_follow_start PASSED        [ 50%]
+tests/test_schemas.py::test_abstention_without_citations_is_valid PASSED [ 58%]
+tests/test_schemas.py::test_abstention_with_citation_is_rejected PASSED  [ 66%]
+tests/test_schemas.py::test_valid_ticket_nests_answer PASSED             [ 75%]
+tests/test_schemas.py::test_bad_ticket_reports_three_errors PASSED       [ 83%]
+tests/test_schemas.py::test_unknown_category_is_rejected PASSED          [ 91%]
+tests/test_schemas.py::test_loose_parser_accepts_missing_citation PASSED [100%]
+
+============================== 12 passed in 0.25s ==============================
+```
+
+### Loose parser vs. schema
+
+| Concern | Loose parser | Pydantic schema |
+|---|---|---|
+| JSON syntax | Checked | Checked |
+| Missing citation | Accepted | Rejected for a grounded answer |
+| Confidence word | Accepted | Rejected, must be a number from 0 to 1 |
+| Extra field | Accepted | Rejected by `extra="forbid"` |
+| Ticket id and priority | Not checked | Pattern and enum |

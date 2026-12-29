@@ -1,0 +1,78 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 46,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Production",
+   "accent_color": "orange",
+   "subtitle": "A frozen fixture can hide a changed model"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "freeze",
+   "icon": "lucide:snowflake",
+   "color": "cyan",
+   "label": "Frozen Answer",
+   "sublabel": "Fast, free, repeatable",
+   "t_in": -1,
+   "x": 340,
+   "y": 440,
+   "w": 540,
+   "h": 210
+  },
+  {
+   "id": "drift",
+   "icon": "lucide:git-compare",
+   "color": "orange",
+   "label": "Model or Policy Drift",
+   "sublabel": "Fixture can stay green",
+   "t_in": 7,
+   "x": 960,
+   "y": 420,
+   "w": 580,
+   "h": 210
+  },
+  {
+   "id": "review",
+   "icon": "lucide:search",
+   "color": "purple",
+   "label": "Review on Pin Change",
+   "sublabel": "Refresh approved fixtures",
+   "t_in": 16,
+   "x": 1580,
+   "y": 440,
+   "w": 540,
+   "h": 210
+  },
+  {
+   "id": "secret",
+   "icon": "lucide:lock",
+   "color": "red",
+   "label": "No Secrets in Fixtures",
+   "sublabel": "Nothing restricted committed",
+   "t_in": 24,
+   "x": 640,
+   "y": 780,
+   "w": 600,
+   "h": 200
+  },
+  {
+   "id": "live",
+   "icon": "lucide:activity",
+   "color": "green",
+   "label": "Small Live Checks",
+   "sublabel": "Outside the fast suite",
+   "t_in": 32,
+   "x": 1300,
+   "y": 780,
+   "w": 580,
+   "h": 200
+  }
+ ],
+ "connectors": []
+}

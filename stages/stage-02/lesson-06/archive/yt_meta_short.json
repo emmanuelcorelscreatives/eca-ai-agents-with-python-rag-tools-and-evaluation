@@ -1,0 +1,15 @@
+{
+  "title": "Same Prompt, Three Answers? Replay One Fixture in pytest (2027)",
+  "description": "The same prompt ran three times, and the mock gave three different answers. See how a replay fixture saves the approved answer once and plays it back in every test, with no network call.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #pytest #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "pytest",
+    "replay fixtures",
+    "python"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Do your model tests call a live API, or replay a recorded fixture? Tell us below."
+}

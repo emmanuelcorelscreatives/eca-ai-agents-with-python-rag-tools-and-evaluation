@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 48,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Record Once, Then Replay in Every Test",
+   "accent": "Every Test",
+   "accent_color": "cyan",
+   "subtitle": "complete(prompt) reads a fixture, never the network"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "test",
+   "icon": "lucide:flask-conical",
+   "color": "orange",
+   "label": "pytest Test",
+   "sublabel": "Calls complete(prompt)",
+   "t_in": -1,
+   "x": 960,
+   "y": 320,
+   "w": 580,
+   "h": 170
+  },
+  {
+   "id": "client",
+   "icon": "lucide:repeat",
+   "color": "cyan",
+   "label": "Replay Client",
+   "sublabel": "Looks up the request key",
+   "t_in": 6,
+   "x": 960,
+   "y": 540,
+   "w": 640,
+   "h": 180
+  },
+  {
+   "id": "fix",
+   "icon": "lucide:file-json",
+   "color": "green",
+   "label": "Fixture JSON",
+   "sublabel": "Recorded prompt and text",
+   "t_in": 14,
+   "x": 420,
+   "y": 820,
+   "w": 560,
+   "h": 200
+  },
+  {
+   "id": "ok",
+   "icon": "lucide:check",
+   "color": "green",
+   "label": "Return Recorded Text",
+   "sublabel": "Same answer every run",
+   "t_in": 18,
+   "x": 960,
+   "y": 820,
+   "w": 540,
+   "h": 200
+  },
+  {
+   "id": "miss",
+   "icon": "lucide:ban",
+   "color": "red",
+   "label": "Fixture Miss",
+   "sublabel": "No live-model fallback",
+   "t_in": 24,
+   "x": 1500,
+   "y": 820,
+   "w": 540,
+   "h": 200
+  }
+ ],
+ "connectors": [
+  {
+   "from": "test",
+   "to": "client",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 6.2
+  },
+  {
+   "from": "client",
+   "to": "fix",
+   "type": "curve",
+   "color": "green",
+   "t_in": 14.2
+  },
+  {
+   "from": "client",
+   "to": "ok",
+   "type": "straight",
+   "color": "green",
+   "t_in": 18.2
+  },
+  {
+   "from": "client",
+   "to": "miss",
+   "type": "curve",
+   "color": "red",
+   "t_in": 24.2
+  }
+ ]
+}

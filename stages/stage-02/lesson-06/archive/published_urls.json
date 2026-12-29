@@ -1,0 +1,30 @@
+{
+  "lesson": 6,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 — Lesson 6: Deterministic Mock Clients & Replay Fixtures",
+    "url": "https://youtu.be/Abk1R6X4FoY",
+    "visibility": "members"
+  },
+  "youtube_short": {
+    "title": "Same Prompt, Three Answers? Replay One Fixture in pytest (2027)",
+    "url": "https://youtube.com/shorts/qTfKc_npsvA",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 2,
+    "lecture": 6,
+    "title": "Lesson 6: Deterministic Mock Clients & Replay Fixtures for pytest (2027)",
+    "resources": [
+      "Lesson_06_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "Udemy is still processing the Lesson 6 video"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "text": " The SIM prompt ran three times and the mock gave three different answers. A replay fixture saves the approved answer once, then plays that SIM answer back in every test. No network call, no changing clock and a missing fixture stops instead of calling a live model.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 4.28,
+      "text": "The SIM prompt ran three times and the mock gave three different answers.",
+      "tokens": [
+        50363,
+        383,
+        23749,
+        6152,
+        4966,
+        1115,
+        1661,
+        290,
+        262,
+        15290,
+        2921,
+        1115,
+        1180,
+        7429,
+        13,
+        50613
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1704214063741393,
+      "compression_ratio": 1.497175141242938,
+      "no_speech_prob": 0.007252502720803022,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.7425940036773682
+        },
+        {
+          "word": " SIM",
+          "start": 0.36,
+          "end": 0.58,
+          "probability": 0.541228711605072
+        },
+        {
+          "word": " prompt",
+          "start": 0.58,
+          "end": 0.84,
+          "probability": 0.9422333240509033
+        },
+        {
+          "word": " ran",
+          "start": 0.84,
+          "end": 1.18,
+          "probability": 0.9630016088485718
+        },
+        {
+          "word": " three",
+          "start": 1.18,
+          "end": 1.5,
+          "probability": 0.7935421466827393
+        },
+        {
+          "word": " times",
+          "start": 1.5,
+          "end": 1.84,
+          "probability": 0.9976478219032288
+        },
+        {
+          "word": " and",
+          "start": 1.84,
+          "end": 2.66,
+          "probability": 0.5480403900146484
+        },
+        {
+          "word": " the",
+          "start": 2.66,
+          "end": 2.74,
+          "probability": 0.8875468373298645
+        },
+        {
+          "word": " mock",
+          "start": 2.74,
+          "end": 2.92,
+          "probability": 0.7547924518585205
+        },
+        {
+          "word": " gave",
+          "start": 2.92,
+          "end": 3.22,
+          "probability": 0.9896366000175476
+        },
+        {
+          "word": " three",
+          "start": 3.22,
+          "end": 3.52,
+          "probability": 0.9707251787185669
+        },
+        {
+          "word": " different",
+          "start": 3.52,
+          "end": 3.8,
+          "probability": 0.9904100894927979
+        },
+        {
+          "word": " answers.",
+          "start": 3.8,
+          "end": 4.28,
+          "probability": 0.9985795021057129
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 5.3,
+      "end": 10.7,
+      "text": "A replay fixture saves the approved answer once, then plays that SIM answer back in every test.",
+      "tokens": [
+        50613,
+        317,
+        24788,
+        29220,
+        16031,
+        262,
+        6325,
+        3280,
+        1752,
+        11,
+        788,
+        5341,
+        326,
+        23749,
+        3280,
+        736,
+        287,
+        790,
+        1332,
+        13,
+        50913
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1704214063741393,
+      "compression_ratio": 1.497175141242938,
+      "no_speech_prob": 0.007252502720803022,
+      "words": [
+        {
+          "word": " A",
+          "start": 5.3,
+          "end": 5.42,
+          "probability": 0.9706004858016968
+        },
+        {
+          "word": " replay",
+          "start": 5.42,
+          "end": 5.6,
+          "probability": 0.9554296135902405
+        },
+        {
+          "word": " fixture",
+          "start": 5.6,
+          "end": 6.12,
+          "probability": 0.8887802362442017
+        },
+        {
+          "word": " saves",
+          "start": 6.12,
+          "end": 6.46,
+          "probability": 0.9857831001281738
+        },
+        {
+          "word": " the",
+          "start": 6.46,
+          "end": 6.72,
+          "probability": 0.984569251537323
+        },
+        {
+          "word": " approved",
+          "start": 6.72,
+          "end": 6.92,
+          "probability": 0.9894065260887146
+        },
+        {
+          "word": " answer",
+          "start": 6.92,
+          "end": 7.32,
+          "probability": 0.9681459665298462
+        },
+        {
+          "word": " once,",
+          "start": 7.32,
+          "end": 7.7,
+          "probability": 0.9971588850021362
+        },
+        {
+          "word": " then",
+          "start": 8.54,
+          "end": 8.58,
+          "probability": 0.9894722104072571
+        },
+        {
+          "word": " plays",
+          "start": 8.58,
+          "end": 8.82,
+          "probability": 0.9603792428970337
+        },
+        {
+          "word": " that",
+          "start": 8.82,
+          "end": 9.08,
+          "probability": 0.9857203364372253
+        },
+        {
+          "word": " SIM",
+          "start": 9.08,
+          "end": 9.36,
+          "probability": 0.4000988304615021
+        },
+        {
+          "word": " answer",
+          "start": 9.36,
+          "end": 9.78,
+          "probability": 0.9731208086013794
+        },
+        {
+          "word": " back",
+          "start": 9.78,
+          "end": 9.98,
+          "probability": 0.9972791075706482
+        },
+        {
+          "word": " in",
+          "start": 9.98,
+          "end": 10.18,
+          "probability": 0.9974623918533325
+        },
+        {
+          "word": " every",
+          "start": 10.18,
+          "end": 10.4,
+          "probability": 0.9963704347610474
+        },
+        {
+          "word": " test.",
+          "start": 10.4,
+          "end": 10.7,
+          "probability": 0.9927133917808533
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.7,
+      "end": 17.0,
+      "text": "No network call, no changing clock and a missing fixture stops instead of calling a live model.",
+      "tokens": [
+        50913,
+        1400,
+        3127,
+        869,
+        11,
+        645,
+        5609,
+        8801,
+        290,
+        257,
+        4814,
+        29220,
+        9911,
+        2427,
+        286,
+        4585,
+        257,
+        2107,
+        2746,
+        13,
+        51263
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1704214063741393,
+      "compression_ratio": 1.497175141242938,
+      "no_speech_prob": 0.007252502720803022,
+      "words": [
+        {
+          "word": " No",
+          "start": 11.7,
+          "end": 11.72,
+          "probability": 0.9842956066131592
+        },
+        {
+          "word": " network",
+          "start": 11.72,
+          "end": 12.0,
+          "probability": 0.965658962726593
+        },
+        {
+          "word": " call,",
+          "start": 12.0,
+          "end": 12.38,
+          "probability": 0.9696850776672363
+        },
+        {
+          "word": " no",
+          "start": 12.98,
+          "end": 13.06,
+          "probability": 0.9876585602760315
+        },
+        {
+          "word": " changing",
+          "start": 13.06,
+          "end": 13.34,
+          "probability": 0.9704442024230957
+        },
+        {
+          "word": " clock",
+          "start": 13.34,
+          "end": 13.74,
+          "probability": 0.9975180625915527
+        },
+        {
+          "word": " and",
+          "start": 13.74,
+          "end": 14.4,
+          "probability": 0.6585922241210938
+        },
+        {
+          "word": " a",
+          "start": 14.4,
+          "end": 14.48,
+          "probability": 0.9167873859405518
+        },
+        {
+          "word": " missing",
+          "start": 14.48,
+          "end": 14.68,
+          "probability": 0.9807917475700378
+        },
+        {
+          "word": " fixture",
+          "start": 14.68,
+          "end": 15.14,
+          "probability": 0.9948174357414246
+        },
+        {
+          "word": " stops",
+          "start": 15.14,
+          "end": 15.44,
+          "probability": 0.9944808483123779
+        },
+        {
+          "word": " instead",
+          "start": 15.44,
+          "end": 15.92,
+          "probability": 0.9764763712882996
+        },
+        {
+          "word": " of",
+          "start": 15.92,
+          "end": 16.08,
+          "probability": 0.9979279041290283
+        },
+        {
+          "word": " calling",
+          "start": 16.08,
+          "end": 16.36,
+          "probability": 0.9943969249725342
+        },
+        {
+          "word": " a",
+          "start": 16.36,
+          "end": 16.54,
+          "probability": 0.9521029591560364
+        },
+        {
+          "word": " live",
+          "start": 16.54,
+          "end": 16.72,
+          "probability": 0.9603332281112671
+        },
+        {
+          "word": " model.",
+          "start": 16.72,
+          "end": 17.0,
+          "probability": 0.943215012550354
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}
