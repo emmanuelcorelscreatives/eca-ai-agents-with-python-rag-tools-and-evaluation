@@ -1,0 +1,9 @@
+{
+  "client_package_version": "0.5.0",
+  "models": {
+    "mock": "mock-deterministic-2027",
+    "ollama": "helpdesk-mini:2027-01",
+    "openai_compatible": "helpdesk-cloud-2027-01"
+  },
+  "note": "Pin exact model versions. Never use latest: the server may move that tag to a new model without telling you."
+}

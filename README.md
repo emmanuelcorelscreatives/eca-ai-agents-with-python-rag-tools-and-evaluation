@@ -10,6 +10,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 1, Lesson 2: Modern Python AI Workspace Setup (uv, Python 3.13-3.15, pytest, Local Ollama & Provider-Agnostic Config)](stages/stage-01/lesson-02/README.md) — reproducible uv workspace, provider-agnostic config, 20 offline pytest checks, and [Lesson 2 cheat sheet](stages/stage-01/lesson-02/Lesson_02_Cheat_Sheet.pdf)
 - [Stage 1, Lesson 3: Designing the Help-Desk Agent Blueprint, Acceptance Contract & Failure Budget](stages/stage-01/lesson-03/README.md) — blueprint, seven executable acceptance criteria, failure budget, 19 offline pytest checks, and [Lesson 3 cheat sheet](stages/stage-01/lesson-03/Lesson_03_Cheat_Sheet.pdf)
 - [Stage 1, Lesson 4: Mapping Trust Boundaries: Untrusted Users, Untrusted Docs, Tool Permissions & Data Classification](stages/stage-01/lesson-04/README.md) — trust-boundary map, data-classification table, 11 offline pytest checks, Stage 1 mini-challenge, and [Lesson 4 cheat sheet](stages/stage-01/lesson-04/Lesson_04_Cheat_Sheet.pdf)
+- [Stage 2, Lesson 5: Provider-Agnostic Model Clients, Timeouts, Bounded Retries & Version Pinning](stages/stage-02/lesson-05/README.md) — one client interface over mock, Ollama, and cloud APIs, timeouts, bounded retries, version pinning, 13 offline pytest checks, and [Lesson 5 cheat sheet](stages/stage-02/lesson-05/Lesson_05_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy
