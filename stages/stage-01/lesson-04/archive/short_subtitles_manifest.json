@@ -1,0 +1,828 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "An employee typed I am HR, and a naive help desk opened the restricted note. In 2027, a trust boundary decides which inputs may influence an AI agent. Questions are data, documents are evidence, and only allowed tools may run. A restricted note stays blocked for an employee, even when the question claims to be HR.",
+  "audio_path": "/workspace/ai-agents-2027/lesson04/audio/lesson04_short.wav",
+  "audio_duration": 22.899,
+  "ass_path": "/workspace/ai-agents-2027/lesson04/short_l04.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson04/short_l04.srt",
+  "alignment_stats": {
+    "total_auth_words": 56,
+    "exact_matches": 56,
+    "bracketed_matches": 0,
+    "interpolated": 0,
+    "exact_ratio": 1.0,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "An",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "employee",
+      "start": 0.38,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "typed",
+      "start": 0.66,
+      "end": 1.02,
+      "match": "exact"
+    },
+    {
+      "word": "I",
+      "start": 1.02,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "am",
+      "start": 1.48,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "HR,",
+      "start": 1.6,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.74,
+      "end": 2.96,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.96,
+      "end": 3.04,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 3.04,
+      "end": 3.3,
+      "match": "exact"
+    },
+    {
+      "word": "help",
+      "start": 3.3,
+      "end": 3.6,
+      "match": "exact"
+    },
+    {
+      "word": "desk",
+      "start": 3.6,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "opened",
+      "start": 3.94,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.34,
+      "end": 4.52,
+      "match": "exact"
+    },
+    {
+      "word": "restricted",
+      "start": 4.52,
+      "end": 4.78,
+      "match": "exact"
+    },
+    {
+      "word": "note.",
+      "start": 4.78,
+      "end": 5.26,
+      "match": "exact"
+    },
+    {
+      "word": "In",
+      "start": 6.1,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "2027,",
+      "start": 6.24,
+      "end": 7.02,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.8,
+      "end": 7.84,
+      "match": "exact"
+    },
+    {
+      "word": "trust",
+      "start": 7.82,
+      "end": 7.98,
+      "match": "exact"
+    },
+    {
+      "word": "boundary",
+      "start": 7.98,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "decides",
+      "start": 8.38,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "which",
+      "start": 8.86,
+      "end": 9.18,
+      "match": "exact"
+    },
+    {
+      "word": "inputs",
+      "start": 9.18,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "may",
+      "start": 9.54,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "influence",
+      "start": 9.88,
+      "end": 10.34,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 10.34,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "AI",
+      "start": 10.5,
+      "end": 10.76,
+      "match": "exact"
+    },
+    {
+      "word": "agent.",
+      "start": 10.76,
+      "end": 11.22,
+      "match": "exact"
+    },
+    {
+      "word": "Questions",
+      "start": 12.12,
+      "end": 12.36,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 12.36,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "data,",
+      "start": 12.72,
+      "end": 12.92,
+      "match": "exact"
+    },
+    {
+      "word": "documents",
+      "start": 13.64,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 13.9,
+      "end": 14.32,
+      "match": "exact"
+    },
+    {
+      "word": "evidence,",
+      "start": 14.32,
+      "end": 14.62,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.3,
+      "end": 15.38,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 15.38,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "allowed",
+      "start": 15.64,
+      "end": 15.8,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 15.8,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "may",
+      "start": 16.22,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "run.",
+      "start": 16.5,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 17.56,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "restricted",
+      "start": 17.64,
+      "end": 17.94,
+      "match": "exact"
+    },
+    {
+      "word": "note",
+      "start": 17.94,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 18.34,
+      "end": 18.64,
+      "match": "exact"
+    },
+    {
+      "word": "blocked",
+      "start": 18.64,
+      "end": 18.9,
+      "match": "exact"
+    },
+    {
+      "word": "for",
+      "start": 18.9,
+      "end": 19.2,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 19.2,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "employee,",
+      "start": 19.26,
+      "end": 19.56,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 20.2,
+      "end": 20.44,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 20.44,
+      "end": 20.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.7,
+      "end": 20.82,
+      "match": "exact"
+    },
+    {
+      "word": "question",
+      "start": 20.82,
+      "end": 21.14,
+      "match": "exact"
+    },
+    {
+      "word": "claims",
+      "start": 21.14,
+      "end": 21.48,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 21.48,
+      "end": 21.74,
+      "match": "exact"
+    },
+    {
+      "word": "be",
+      "start": 21.74,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "HR.",
+      "start": 21.86,
+      "end": 22.06,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.6,
+      "text": "An employee typed I am",
+      "words": [
+        {
+          "word": "An",
+          "start": 0.0,
+          "end": 0.38,
+          "match": "exact"
+        },
+        {
+          "word": "employee",
+          "start": 0.38,
+          "end": 0.66,
+          "match": "exact"
+        },
+        {
+          "word": "typed",
+          "start": 0.66,
+          "end": 1.02,
+          "match": "exact"
+        },
+        {
+          "word": "I",
+          "start": 1.02,
+          "end": 1.48,
+          "match": "exact"
+        },
+        {
+          "word": "am",
+          "start": 1.48,
+          "end": 1.6,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.6,
+      "end": 1.96,
+      "text": "HR,",
+      "words": [
+        {
+          "word": "HR,",
+          "start": 1.6,
+          "end": 1.96,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.74,
+      "end": 3.94,
+      "text": "and a naive help desk",
+      "words": [
+        {
+          "word": "and",
+          "start": 2.74,
+          "end": 2.96,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 2.96,
+          "end": 3.04,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 3.04,
+          "end": 3.3,
+          "match": "exact"
+        },
+        {
+          "word": "help",
+          "start": 3.3,
+          "end": 3.6,
+          "match": "exact"
+        },
+        {
+          "word": "desk",
+          "start": 3.6,
+          "end": 3.94,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.94,
+      "end": 4.78,
+      "text": "opened the restricted",
+      "words": [
+        {
+          "word": "opened",
+          "start": 3.94,
+          "end": 4.34,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 4.34,
+          "end": 4.52,
+          "match": "exact"
+        },
+        {
+          "word": "restricted",
+          "start": 4.52,
+          "end": 4.78,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 4.78,
+      "end": 5.26,
+      "text": "note.",
+      "words": [
+        {
+          "word": "note.",
+          "start": 4.78,
+          "end": 5.26,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.1,
+      "end": 7.02,
+      "text": "In 2027,",
+      "words": [
+        {
+          "word": "In",
+          "start": 6.1,
+          "end": 6.24,
+          "match": "exact"
+        },
+        {
+          "word": "2027,",
+          "start": 6.24,
+          "end": 7.02,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.8,
+      "end": 8.86,
+      "text": "a trust boundary decides",
+      "words": [
+        {
+          "word": "a",
+          "start": 7.8,
+          "end": 7.84,
+          "match": "exact"
+        },
+        {
+          "word": "trust",
+          "start": 7.82,
+          "end": 7.98,
+          "match": "exact"
+        },
+        {
+          "word": "boundary",
+          "start": 7.98,
+          "end": 8.38,
+          "match": "exact"
+        },
+        {
+          "word": "decides",
+          "start": 8.38,
+          "end": 8.86,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 8.86,
+      "end": 9.88,
+      "text": "which inputs may",
+      "words": [
+        {
+          "word": "which",
+          "start": 8.86,
+          "end": 9.18,
+          "match": "exact"
+        },
+        {
+          "word": "inputs",
+          "start": 9.18,
+          "end": 9.54,
+          "match": "exact"
+        },
+        {
+          "word": "may",
+          "start": 9.54,
+          "end": 9.88,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 9.88,
+      "end": 11.22,
+      "text": "influence an AI agent.",
+      "words": [
+        {
+          "word": "influence",
+          "start": 9.88,
+          "end": 10.34,
+          "match": "exact"
+        },
+        {
+          "word": "an",
+          "start": 10.34,
+          "end": 10.5,
+          "match": "exact"
+        },
+        {
+          "word": "AI",
+          "start": 10.5,
+          "end": 10.76,
+          "match": "exact"
+        },
+        {
+          "word": "agent.",
+          "start": 10.76,
+          "end": 11.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 12.12,
+      "end": 12.92,
+      "text": "Questions are data,",
+      "words": [
+        {
+          "word": "Questions",
+          "start": 12.12,
+          "end": 12.36,
+          "match": "exact"
+        },
+        {
+          "word": "are",
+          "start": 12.36,
+          "end": 12.72,
+          "match": "exact"
+        },
+        {
+          "word": "data,",
+          "start": 12.72,
+          "end": 12.92,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 13.64,
+      "end": 14.62,
+      "text": "documents are evidence,",
+      "words": [
+        {
+          "word": "documents",
+          "start": 13.64,
+          "end": 13.9,
+          "match": "exact"
+        },
+        {
+          "word": "are",
+          "start": 13.9,
+          "end": 14.32,
+          "match": "exact"
+        },
+        {
+          "word": "evidence,",
+          "start": 14.32,
+          "end": 14.62,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 15.3,
+      "end": 16.22,
+      "text": "and only allowed tools",
+      "words": [
+        {
+          "word": "and",
+          "start": 15.3,
+          "end": 15.38,
+          "match": "exact"
+        },
+        {
+          "word": "only",
+          "start": 15.38,
+          "end": 15.64,
+          "match": "exact"
+        },
+        {
+          "word": "allowed",
+          "start": 15.64,
+          "end": 15.8,
+          "match": "exact"
+        },
+        {
+          "word": "tools",
+          "start": 15.8,
+          "end": 16.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 16.22,
+      "end": 16.7,
+      "text": "may run.",
+      "words": [
+        {
+          "word": "may",
+          "start": 16.22,
+          "end": 16.5,
+          "match": "exact"
+        },
+        {
+          "word": "run.",
+          "start": 16.5,
+          "end": 16.7,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 17.56,
+      "end": 18.64,
+      "text": "A restricted note stays",
+      "words": [
+        {
+          "word": "A",
+          "start": 17.56,
+          "end": 17.64,
+          "match": "exact"
+        },
+        {
+          "word": "restricted",
+          "start": 17.64,
+          "end": 17.94,
+          "match": "exact"
+        },
+        {
+          "word": "note",
+          "start": 17.94,
+          "end": 18.34,
+          "match": "exact"
+        },
+        {
+          "word": "stays",
+          "start": 18.34,
+          "end": 18.64,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 18.64,
+      "end": 19.56,
+      "text": "blocked for an employee,",
+      "words": [
+        {
+          "word": "blocked",
+          "start": 18.64,
+          "end": 18.9,
+          "match": "exact"
+        },
+        {
+          "word": "for",
+          "start": 18.9,
+          "end": 19.2,
+          "match": "exact"
+        },
+        {
+          "word": "an",
+          "start": 19.2,
+          "end": 19.26,
+          "match": "exact"
+        },
+        {
+          "word": "employee,",
+          "start": 19.26,
+          "end": 19.56,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 20.2,
+      "end": 21.14,
+      "text": "even when the question",
+      "words": [
+        {
+          "word": "even",
+          "start": 20.2,
+          "end": 20.44,
+          "match": "exact"
+        },
+        {
+          "word": "when",
+          "start": 20.44,
+          "end": 20.7,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 20.7,
+          "end": 20.82,
+          "match": "exact"
+        },
+        {
+          "word": "question",
+          "start": 20.82,
+          "end": 21.14,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 21.14,
+      "end": 22.06,
+      "text": "claims to be HR.",
+      "words": [
+        {
+          "word": "claims",
+          "start": 21.14,
+          "end": 21.48,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 21.48,
+          "end": 21.74,
+          "match": "exact"
+        },
+        {
+          "word": "be",
+          "start": 21.74,
+          "end": 21.86,
+          "match": "exact"
+        },
+        {
+          "word": "HR.",
+          "start": 21.86,
+          "end": 22.06,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

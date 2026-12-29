@@ -1,0 +1,15 @@
+{
+  "title": "I Am HR? Map the Trust Boundaries of an AI Agent (2027)",
+  "description": "An employee typed I am HR, and a naive help desk opened the restricted note. See how trust boundaries keep questions, documents, and tools from promoting themselves.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #security #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "trust boundaries",
+    "python",
+    "data classification"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you trust a role written inside a user's question? Share how your agent checks access, or ask your Lesson 4 question below."
+}

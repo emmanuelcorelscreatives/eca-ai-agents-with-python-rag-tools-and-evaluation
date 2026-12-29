@@ -1,0 +1,94 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 4: Mapping Trust Boundaries & Data Classification",
+  "description": "Lesson 4 of AI Agents with Python 2027: RAG, Tools & Evaluation maps where trust changes hands in the help-desk agent. You build a trust-boundary map with four boundaries: untrusted users, untrusted documents, tool permissions, and data classification. A role written inside a question never upgrades access, retrieved documents are evidence rather than instructions, only search_knowledge and draft_ticket may run, and a restricted HR note stays blocked for an employee. Eleven offline pytest checks lock those rules, and Stage 1 ends with a mini-challenge.\n\nChapters:\n0:00 Cold open: the question that promoted itself\n0:33 Welcome and what you will build\n1:14 Failure first: trusting everything\n2:29 Office building analogy\n3:23 Four trust boundaries\n4:40 trust_map.json\n5:59 Data classification table\n7:11 classify.py line by line\n8:50 boundaries.py: users and documents\n10:32 boundaries.py: tools and crossings\n11:27 Five sample crossings\n13:15 Pause and predict\n13:35 evaluate.py line by line\n15:36 pytest: 11 checks on the boundaries\n17:17 Production reality check\n17:53 Stage 1 mini-challenge\n18:39 Recap\n19:17 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "trust boundaries",
+    "data classification",
+    "tool permissions",
+    "prompt injection",
+    "pytest",
+    "help desk agent",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson04.srt",
+  "pinned_comment": "If a user writes \"I am HR\" in the question, should the agent ever trust that claim? Tell us how you would check the badge, or ask your Lesson 4 question below!\n\nCommands and line-by-line explanations are in the downloadable course guide.",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "Cold open: the question that promoted itself"
+    },
+    {
+      "time": "0:33",
+      "title": "Welcome and what you will build"
+    },
+    {
+      "time": "1:14",
+      "title": "Failure first: trusting everything"
+    },
+    {
+      "time": "2:29",
+      "title": "Office building analogy"
+    },
+    {
+      "time": "3:23",
+      "title": "Four trust boundaries"
+    },
+    {
+      "time": "4:40",
+      "title": "trust_map.json"
+    },
+    {
+      "time": "5:59",
+      "title": "Data classification table"
+    },
+    {
+      "time": "7:11",
+      "title": "classify.py line by line"
+    },
+    {
+      "time": "8:50",
+      "title": "boundaries.py: users and documents"
+    },
+    {
+      "time": "10:32",
+      "title": "boundaries.py: tools and crossings"
+    },
+    {
+      "time": "11:27",
+      "title": "Five sample crossings"
+    },
+    {
+      "time": "13:15",
+      "title": "Pause and predict"
+    },
+    {
+      "time": "13:35",
+      "title": "evaluate.py line by line"
+    },
+    {
+      "time": "15:36",
+      "title": "pytest: 11 checks on the boundaries"
+    },
+    {
+      "time": "17:17",
+      "title": "Production reality check"
+    },
+    {
+      "time": "17:53",
+      "title": "Stage 1 mini-challenge"
+    },
+    {
+      "time": "18:39",
+      "title": "Recap"
+    },
+    {
+      "time": "19:17",
+      "title": "Outro"
+    }
+  ]
+}

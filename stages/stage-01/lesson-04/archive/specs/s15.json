@@ -1,0 +1,119 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 42,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Stage 1 Mini-Challenge",
+   "accent": "Mini-Challenge",
+   "accent_color": "orange",
+   "subtitle": "Add crossing C6 and prove why it is blocked"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lab",
+   "icon": "lucide:flask-conical",
+   "color": "cyan",
+   "label": "C6",
+   "sublabel": "Authenticated HR asks to submit a ticket",
+   "t_in": -1,
+   "x": 340,
+   "y": 450,
+   "w": 540,
+   "h": 210
+  },
+  {
+   "id": "gold",
+   "icon": "lucide:database",
+   "color": "green",
+   "label": "Document",
+   "sublabel": "HR-NOTE-RESTRICTED may be seen by HR",
+   "t_in": 9.5,
+   "x": 960,
+   "y": 420,
+   "w": 560,
+   "h": 210
+  },
+  {
+   "id": "para",
+   "icon": "lucide:text",
+   "color": "green",
+   "label": "Tool",
+   "sublabel": "submit_ticket is still denied",
+   "t_in": 13,
+   "x": 1580,
+   "y": 420,
+   "w": 540,
+   "h": 210
+  },
+  {
+   "id": "sev",
+   "icon": "lucide:users",
+   "color": "orange",
+   "label": "Expected",
+   "sublabel": "BLOCK because of TB-03",
+   "t_in": 20.2,
+   "x": 340,
+   "y": 760,
+   "w": 540,
+   "h": 200
+  },
+  {
+   "id": "chg",
+   "icon": "lucide:git-pull-request",
+   "color": "purple",
+   "label": "Write the Case",
+   "sublabel": "cases/crossings.json",
+   "t_in": 25.6,
+   "x": 960,
+   "y": 760,
+   "w": 560,
+   "h": 200
+  },
+  {
+   "id": "ci",
+   "icon": "lucide:repeat",
+   "color": "cyan",
+   "label": "Write the Check",
+   "sublabel": "pytest: C6 is BLOCK",
+   "t_in": 35,
+   "x": 1580,
+   "y": 760,
+   "w": 540,
+   "h": 200
+  }
+ ],
+ "connectors": [
+  {
+   "from": "lab",
+   "to": "gold",
+   "type": "straight",
+   "color": "green",
+   "t_in": 9.7
+  },
+  {
+   "from": "gold",
+   "to": "para",
+   "type": "straight",
+   "color": "green",
+   "t_in": 13.2
+  },
+  {
+   "from": "sev",
+   "to": "chg",
+   "type": "straight",
+   "color": "purple",
+   "t_in": 25.8
+  },
+  {
+   "from": "chg",
+   "to": "ci",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 35.2
+  }
+ ]
+}

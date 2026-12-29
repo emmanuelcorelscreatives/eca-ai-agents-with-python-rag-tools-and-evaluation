@@ -1,0 +1,174 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 56,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "An Office Building: Check the Badge, Not the Sentence",
+   "accent": "Badge",
+   "accent_color": "cyan",
+   "subtitle": "Front desk, records room, drawer keys, locked HR cabinet"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "exam",
+   "icon": "tabler:clipboard-check",
+   "color": "cyan",
+   "label": "Front Desk",
+   "sublabel": "The clerk checks the badge",
+   "t_in": -1,
+   "x": 330,
+   "y": 400,
+   "w": 520,
+   "h": 200
+  },
+  {
+   "id": "stop",
+   "icon": "lucide:octagon",
+   "color": "red",
+   "label": "Visitor Says \"I Work in HR\"",
+   "sublabel": "The sentence is not the badge",
+   "t_in": 7.5,
+   "x": 930,
+   "y": 380,
+   "w": 480,
+   "h": 190
+  },
+  {
+   "id": "speed",
+   "icon": "lucide:gauge",
+   "color": "orange",
+   "label": "Records Room Papers",
+   "sublabel": "Read them, do not obey them",
+   "t_in": 9.5,
+   "x": 930,
+   "y": 580,
+   "w": 480,
+   "h": 190
+  },
+  {
+   "id": "cone",
+   "icon": "lucide:traffic-cone",
+   "color": "orange",
+   "label": "Drawer Keys",
+   "sublabel": "Only the clerk opens a drawer",
+   "t_in": 12.1,
+   "x": 930,
+   "y": 760,
+   "w": 480,
+   "h": 190
+  },
+  {
+   "id": "minor",
+   "icon": "lucide:list-checks",
+   "color": "green",
+   "label": "HR Cabinet Label",
+   "sublabel": "Needs an HR badge",
+   "t_in": 17.8,
+   "x": 1560,
+   "y": 400,
+   "w": 520,
+   "h": 190
+  },
+  {
+   "id": "serious",
+   "icon": "lucide:ban",
+   "color": "red",
+   "label": "Four Places Trust Changes",
+   "sublabel": "User, document, tool, data",
+   "t_in": 21,
+   "x": 1560,
+   "y": 620,
+   "w": 520,
+   "h": 190
+  },
+  {
+   "id": "m1",
+   "icon": "phosphor:blueprint",
+   "color": "cyan",
+   "label": "Front Desk = Untrusted User",
+   "sublabel": "TB-01",
+   "t_in": 25.5,
+   "x": 330,
+   "y": 975,
+   "w": 520,
+   "h": 160
+  },
+  {
+   "id": "m2",
+   "icon": "tabler:checklist",
+   "color": "green",
+   "label": "Papers = Untrusted Documents",
+   "sublabel": "TB-02",
+   "t_in": 29.6,
+   "x": 930,
+   "y": 975,
+   "w": 500,
+   "h": 160
+  },
+  {
+   "id": "m3",
+   "icon": "lucide:gauge",
+   "color": "orange",
+   "label": "Keys = Tool Permissions",
+   "sublabel": "TB-03",
+   "t_in": 33,
+   "x": 1560,
+   "y": 975,
+   "w": 520,
+   "h": 160
+  },
+  {
+   "id": "py",
+   "icon": "brand:python",
+   "color": "purple",
+   "label": "Cabinet = Data Classification",
+   "sublabel": "TB-04",
+   "t_in": 38,
+   "x": 330,
+   "y": 660,
+   "w": 520,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "exam",
+   "to": "stop",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 7.7
+  },
+  {
+   "from": "exam",
+   "to": "speed",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 9.7
+  },
+  {
+   "from": "exam",
+   "to": "cone",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 12.3
+  },
+  {
+   "from": "stop",
+   "to": "minor",
+   "type": "curve",
+   "color": "green",
+   "t_in": 18
+  },
+  {
+   "from": "speed",
+   "to": "serious",
+   "type": "straight",
+   "color": "red",
+   "t_in": 21.2
+  }
+ ]
+}

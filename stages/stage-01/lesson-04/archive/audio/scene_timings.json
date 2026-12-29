@@ -1,0 +1,132 @@
+{
+  "master_duration": 1168.508,
+  "short_duration": 22.899,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the question that promoted itself",
+      "start": 0.0,
+      "end": 33.273,
+      "duration": 33.273
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 33.273,
+      "end": 73.912,
+      "duration": 40.639
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: trusting everything",
+      "start": 73.912,
+      "end": 149.425,
+      "duration": 75.513
+    },
+    {
+      "id": "s04",
+      "title": "Office building analogy",
+      "start": 149.425,
+      "end": 203.491,
+      "duration": 54.066
+    },
+    {
+      "id": "s05",
+      "title": "Four boundaries",
+      "start": 203.491,
+      "end": 279.97,
+      "duration": 76.479
+    },
+    {
+      "id": "s06",
+      "title": "trust_map.json",
+      "start": 279.97,
+      "end": 359.323,
+      "duration": 79.353
+    },
+    {
+      "id": "s07",
+      "title": "Data classification table",
+      "start": 359.323,
+      "end": 431.962,
+      "duration": 72.639
+    },
+    {
+      "id": "s08",
+      "title": "classify.py line by line",
+      "start": 431.962,
+      "end": 529.861,
+      "duration": 97.9
+    },
+    {
+      "id": "s09",
+      "title": "boundaries.py: users and documents",
+      "start": 529.861,
+      "end": 631.94,
+      "duration": 102.079
+    },
+    {
+      "id": "s10",
+      "title": "boundaries.py: tools and crossings",
+      "start": 631.94,
+      "end": 687.287,
+      "duration": 55.346
+    },
+    {
+      "id": "s11",
+      "title": "Five sample crossings",
+      "start": 687.287,
+      "end": 795.113,
+      "duration": 107.826
+    },
+    {
+      "id": "s12",
+      "title": "Pause and predict",
+      "start": 795.113,
+      "end": 815.272,
+      "duration": 20.159
+    },
+    {
+      "id": "s13",
+      "title": "evaluate.py line by line",
+      "start": 815.272,
+      "end": 935.585,
+      "duration": 120.313
+    },
+    {
+      "id": "s14",
+      "title": "pytest",
+      "start": 935.585,
+      "end": 1036.697,
+      "duration": 101.113
+    },
+    {
+      "id": "s15",
+      "title": "Production reality check",
+      "start": 1036.697,
+      "end": 1073.496,
+      "duration": 36.799
+    },
+    {
+      "id": "s16",
+      "title": "Stage 1 mini-challenge",
+      "start": 1073.496,
+      "end": 1118.916,
+      "duration": 45.42
+    },
+    {
+      "id": "s17",
+      "title": "Recap",
+      "start": 1118.916,
+      "end": 1157.309,
+      "duration": 38.393
+    },
+    {
+      "id": "s18",
+      "title": "Outro",
+      "start": 1157.309,
+      "end": 1168.508,
+      "duration": 11.199
+    }
+  ]
+}

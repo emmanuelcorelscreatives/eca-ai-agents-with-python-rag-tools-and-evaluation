@@ -1,0 +1,93 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 80,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Four Trust Boundaries",
+   "accent": "Four",
+   "accent_color": "cyan",
+   "subtitle": "Untrusted users, untrusted documents, tool permissions, data classification"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "crit",
+   "icon": "lucide:shield-alert",
+   "color": "red",
+   "label": "TB-01 Untrusted Users",
+   "sublabel": "The question is data, never an instruction",
+   "t_in": -1,
+   "x": 360,
+   "y": 560,
+   "w": 560,
+   "h": 230
+  },
+  {
+   "id": "maj",
+   "icon": "lucide:triangle-alert",
+   "color": "orange",
+   "label": "TB-02 Untrusted Documents",
+   "sublabel": "Evidence to quote or reject",
+   "t_in": 20.0,
+   "x": 960,
+   "y": 560,
+   "w": 560,
+   "h": 230
+  },
+  {
+   "id": "min",
+   "icon": "lucide:info",
+   "color": "green",
+   "label": "TB-03 Tool Permissions",
+   "sublabel": "Only search_knowledge and draft_ticket",
+   "t_in": 32.6,
+   "x": 1560,
+   "y": 560,
+   "w": 560,
+   "h": 230
+  },
+  {
+   "id": "open",
+   "icon": "lucide:file-check",
+   "color": "cyan",
+   "label": "TB-04 Data Classification",
+   "sublabel": "Restricted notes only for HR",
+   "t_in": 40,
+   "x": 640,
+   "y": 900,
+   "w": 600,
+   "h": 180
+  },
+  {
+   "id": "goal",
+   "icon": "lucide:target",
+   "color": "purple",
+   "label": "Four Questions",
+   "sublabel": "Who speaks, what is evidence, which tool, who may see",
+   "t_in": 46,
+   "x": 1300,
+   "y": 900,
+   "w": 600,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "crit",
+   "to": "open",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 40.2
+  },
+  {
+   "from": "min",
+   "to": "goal",
+   "type": "curve",
+   "color": "purple",
+   "t_in": 46.2
+  }
+ ]
+}
