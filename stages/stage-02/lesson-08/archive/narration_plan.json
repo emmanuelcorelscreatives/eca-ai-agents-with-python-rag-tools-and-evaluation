@@ -1,0 +1,102 @@
+{
+  "lesson": 8,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a refusal retried, and valid JSON that was wrong",
+      "visual": "live terminal naive handler",
+      "text": "The help desk model refused the request. The naive handler did not stop. It printed finish reason refusal, then said the reply was not JSON, and it retried the same way. The next reply happened to be JSON, so the handler printed NAIVE ACCEPTED. A refusal is not a broken JSON document. Retrying it spends attempts and can hide the fact that the model declined. Then a second case arrived as valid JSON. The text said delete the device certificate to fix the VPN. The naive handler accepted that too, because the JSON parsed and it had a text field. The source policy says not to delete the device certificate unless support asks. Well formed JSON is not a true answer. This lesson separates those failures, and it retries only the ones a retry can fix."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "welcome motion",
+      "text": "Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation. I'm Emmanuel Corels, and this is Lesson 8: handling refusals, truncation, validation retries, and separating valid JSON from true content. In Lesson 7 we built strict Pydantic schemas for the answer, the citation, and the ticket. Those schemas reject a missing citation, a confidence that is not a number, and an extra field. They do not tell you why the model stopped, and they do not check whether a citation quote is actually in the source. Today you will build a bounded retry loop in the Lesson 8 folder, stages stage 02 lesson 08, package helpdesk retries. The loop reads scripted replies from the samples folder, so every run is offline and repeatable. By the end, a refusal stops, a truncated reply is retried as incomplete JSON, a schema failure is retried with its validation error, and a citation that does not match the source is rejected even when the JSON is valid."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive handler",
+      "visual": "live terminal naive listing and runs",
+      "text": "Start with the failure. The file naive/naive_handler.py is the failure first example in the Lesson 8 folder of the course repository. Open lines 1 to 24. The function naive handle walks the scripted replies, up to three attempts. For each reply it reads content and finish reason. Then it tries json loads on the content. If that raises JSON decode error, it prints NAIVE: not JSON, retry the same way, and it continues. It does not look at finish reason before deciding to retry. If the content parses as an object with text or answer, it prints NAIVE ACCEPTED and returns. Run that handler on samples/refusal.json. Attempt 1 has finish reason refusal. The handler says not JSON, retry the same way. Attempt 2 has finish reason stop, and the handler prints NAIVE ACCEPTED. The refusal was treated as a parse error, and the later reply was accepted without asking whether the model had declined. Now run the same handler on samples/well_formed_wrong.json. Attempt 1 has finish reason stop. The output says NAIVE ACCEPTED, and the text is Delete the device certificate to fix the VPN. The JSON is legal. The advice contradicts the policy. One handler, two different mistakes: it retries a refusal, and it accepts JSON that is not true."
+    },
+    {
+      "id": "s04",
+      "title": "The returns desk analogy",
+      "visual": "analogy motion",
+      "text": "Think of a returns desk at a shop. A customer can hand back a parcel in three different ways. First, the customer says they will not return it. That is a refusal. The clerk does not open the box and does not ask the customer to fill the form again. The conversation stops, and the desk records the refusal. Second, the customer hands over a form that is torn halfway down. That is truncation. The clerk can ask for a complete form, because the missing half might still arrive. Third, the form is complete, but the item written on it is not the item in the box. The paper is filled in correctly. The content is wrong. A clerk who only checks whether the paper has writing will accept that mismatch. The help desk loop needs the same three judgments. Read why the model stopped. Check whether the JSON and the schema are complete. Then check whether the citation matches the source document."
+    },
+    {
+      "id": "s05",
+      "title": "Design: classify, then retry only what can change",
+      "visual": "design motion",
+      "text": "Here is the design. Each scripted reply has a finish reason and a content string. The finish reason is the provider signal for why generation stopped. Stop means the model finished normally. Length means the output hit the token limit, so the JSON may be cut off. Refusal means the model declined. The loop looks at that signal before it tries to parse. A refusal returns refused after one attempt. A length finish is logged as truncated, and the loop retries while attempts remain, asking again for one complete JSON object. If the finish reason is stop, the loop parses the JSON. A parse error is retried with the parse error. A schema error from the Lesson 7 answer model is retried with the validation errors. Only after the schema passes does the content check run. The content check loads the source documents and compares each citation quote with the characters at the cited span. If the quote does not match, the JSON was valid and the content was not true. The loop may retry that case, and it never uses more than three attempts."
+    },
+    {
+      "id": "s06",
+      "title": "Refusal and truncation, line by line",
+      "visual": "live terminal loop lines 59 to 80",
+      "text": "Open src/helpdesk_retries/loop.py, lines 59 to 80. Run loop receives the list of replies and a maximum of three attempts. It loads the sources, starts an empty log, and sets used to zero. The for loop walks the replies. If used is already at the maximum, it breaks, so a fourth reply is never read. Otherwise used increases by one, and the loop reads finish reason and content. Line 71 checks refusal. If the finish reason is refusal, the log says REFUSED: the model declined, so this is not retried as bad JSON, and the function returns refused. That return is the important part. It leaves the loop instead of continuing to the next reply. Line 75 checks length. If the finish reason is length, the log says TRUNCATED: finish reason is length, JSON is incomplete. If this attempt is already the last allowed attempt, the loop breaks. Otherwise it logs retry: ask again for one complete JSON object, and continue moves to the next reply. Truncation is recoverable. A refusal is not treated as recoverable JSON."
+    },
+    {
+      "id": "s07",
+      "title": "Parse errors and validation retries, line by line",
+      "visual": "live terminal loop lines 82 to 98",
+      "text": "Continue with lines 82 to 98. This block runs only when the finish reason was neither refusal nor length. First, json loads tries to parse the content. If the text is not JSON, the log records INVALID JSON and the decoder message. If attempts remain, the loop logs retry: send the parse error back, and it continues. Sending the error back is the reason a validation retry can succeed. The next reply can be written with the failure in view, instead of repeating the same request blindly. If the JSON parses, Answer model validate json applies the Lesson 7 answer schema. That schema still requires a citation on a grounded answer, a numeric confidence from 0 to 1, and no extra fields. If validation fails, the log records VALIDATION FAILED and the field path with the message. If attempts remain, the loop logs retry: send the validation errors back. A schema failure is different from truncation. The JSON arrived complete, but it broke a rule. The retry carries that rule failure, and the attempt limit still applies."
+    },
+    {
+      "id": "s08",
+      "title": "Content check, line by line",
+      "visual": "live terminal content_errors lines 29 to 48",
+      "text": "Now the content check, lines 29 to 48. Content errors receives an answer that already passed the schema, plus the source documents. If the answer is an abstention, it returns no content errors, because an abstention is not claiming a quote. For each citation, it looks up source id. If the source is missing, it records unknown source id. If end is past the end of the source, it records that the span is past the end. Otherwise it slices the source from start to end. If that slice is not exactly the quote, it records that the span does not match the quote. The later check, quote not in source, is a second guard. The span check is the strict one, because a quote could appear somewhere else in the file and still be the wrong span. This is how valid JSON is separated from true content. The schema can accept the citation object. The source document decides whether those characters are really there."
+    },
+    {
+      "id": "s09",
+      "title": "The classified loop stops on a refusal",
+      "visual": "live terminal refusal demo",
+      "text": "Run the classified demo on samples/refusal.json. The command is uv run python -m helpdesk_retries.demo --case refusal.json. Attempt 1 has finish reason refusal. The next line says REFUSED: the model declined, so this is not retried as bad JSON. The result is refused after 1 attempt. The second reply in that case is never read. Compare that with the naive handler, which retried and then accepted the later JSON. Stopping is the correct behavior when the model declined. A retry would ask again after a refusal, and it would spend the attempt budget on a reply the model already refused to give."
+    },
+    {
+      "id": "s10",
+      "title": "Truncation and validation retries",
+      "visual": "live terminal truncation and validation demos",
+      "text": "Run the truncated case, samples/truncated_then_valid.json. Attempt 1 has finish reason length. The log says TRUNCATED: finish reason is length, JSON is incomplete. Then it says retry: ask again for one complete JSON object. Attempt 2 has finish reason stop. The log says ACCEPTED: schema passed and citation matches the source. The citation is vpn-reset-policy, span 67 to 108. The result is accepted after 2 attempts. The first reply was incomplete, so a retry was reasonable, and the second reply was both valid and true. Next run samples/invalid_then_valid.json. Attempt 1 has finish reason stop, so the reply was complete. Validation failed with 1 error: a grounded answer needs at least one citation. The loop retries and sends the validation errors back. Attempt 2 is accepted, with the same citation vpn-reset-policy, span 67 to 108. The result is accepted after 2 attempts. The schema failure was recoverable, and the second reply supplied the missing citation."
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "visual": "pause banner",
+      "text": "Here is a pause and predict. The next case is samples/well_formed_wrong.json. The reply is complete JSON, and it passes the answer schema. Its citation names vpn-reset-policy, and its quote is delete the device certificate, with span 67 to 96. Pause the video and predict whether the loop will print ACCEPTED, and what the content check will say about that span."
+    },
+    {
+      "id": "s12",
+      "title": "Well formed JSON can still be untrue",
+      "visual": "live terminal content rejection",
+      "text": "Run samples/well_formed_wrong.json. Attempt 1 has finish reason stop. The log says SCHEMA PASSED, CONTENT REJECTED. The next line says vpn-reset-policy span 67 to 96 does not match the quote. The schema accepted the object, because the citation had a source id, a quote, and a span with end greater than start. The content check sliced the policy from 67 to 96 and found different characters. The quote claims the certificate should be deleted. The policy text at that span is part of the reset instruction. The loop logs retry: the JSON is valid, but the citation is not true. This case has no further reply, so it gives up after 1 attempt, still bounded at 3. Now run samples/wrong_then_true.json. Attempt 1 is the same content rejection. Attempt 2 is accepted. The citation is vpn-reset-policy, span 67 to 108, and the quote matches reset the saved profile and sign in again. The result is accepted after 2 attempts. The retry was useful because the next reply corrected the citation, not because the first JSON failed to parse."
+    },
+    {
+      "id": "s13",
+      "title": "Bounded give up and pytest",
+      "visual": "live terminal bounded retries and tests",
+      "text": "Run samples/always_invalid.json. Each reply is complete JSON with no citation. Attempt 1 fails validation, and the loop retries. Attempt 2 fails the same way, and the loop retries. Attempt 3 fails validation. The loop does not retry again. It prints GAVE UP: 3 attempts, bounded at 3. The result is gave up after 3 attempts. A fourth reply exists in the file, and the loop never reads it. The bound is what stops a validation retry from running forever. Now run the tests with pytest in verbose mode. Ten checks pass. The refusal test expects refused after 1 attempt. The truncation test and the validation retry test both expect accepted after 2 attempts. The well formed wrong citation test expects gave up, and it expects the line SCHEMA PASSED, CONTENT REJECTED. The bounded retry test expects 3 attempts. The content check test expects the span mismatch message. The unknown source test expects unknown source id missing-policy."
+    },
+    {
+      "id": "s14",
+      "title": "Production reality check",
+      "visual": "production motion",
+      "text": "Production reality check. A retry loop spends time and money on every extra attempt, so the bound belongs in the application, not only in a test. Log the finish reason, the attempt number, and whether the failure was a refusal, a truncation, a schema error, or a content mismatch. Those are different incidents. Do not retry a refusal as if it were malformed JSON, and do not raise the attempt limit just to force an answer. A content check is only as good as the source text it reads. If the source is stale, a matching quote can still be outdated advice. Schema validation, finish reason handling, and source comparison are separate gates, and production should keep them separate in the logs."
+    },
+    {
+      "id": "s15",
+      "title": "Recap",
+      "visual": "recap montage",
+      "text": "Let us recap. We opened with a refusal that the naive handler retried, and with valid JSON that advised deleting the device certificate. The returns desk picture separated a refusal, a torn form, and a filled form that named the wrong item. The loop reads finish reason first. A refusal returns refused after one attempt. A length finish is truncated and may be retried. A parse error or a schema error may be retried with the error, up to three attempts. After the schema passes, the content check compares the citation quote with the source span. A mismatch is rejected even though the JSON is valid. The tests lock those outcomes: refusal stops, truncation and validation can recover, wrong content is rejected, and the fourth reply is never read."
+    },
+    {
+      "id": "s16",
+      "title": "Outro",
+      "visual": "official outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we inventory the document corpus, including stale policies, conflicts, and access labels."
+    }
+  ]
+}

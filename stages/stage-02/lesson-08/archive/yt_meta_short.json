@@ -1,0 +1,15 @@
+{
+  "title": "Refusal Retried? Valid JSON Can Still Be Wrong (2027)",
+  "description": "The naive handler retried a refusal, and it accepted JSON that told the employee to delete the device certificate. A refusal is not broken JSON. After the schema passes, the citation quote must match the source span.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #pydantic #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "structured outputs",
+    "validation retries"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Do you retry every failed model reply, including a refusal? Tell us below."
+}

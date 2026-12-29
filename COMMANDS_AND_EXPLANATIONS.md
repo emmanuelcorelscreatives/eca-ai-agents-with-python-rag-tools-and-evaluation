@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7 and 8. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8 and 9. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -22,6 +22,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 6: Deterministic Mock Clients & Replay Fixtures for Fast, Zero-Cost pytest Runs](#lesson-6-deterministic-mock-clients--replay-fixtures-for-fast-zero-cost-pytest-runs)
 - [Lesson 7: Strict Structured Outputs with Pydantic v2: Designing Answer, Citation & Ticket Schemas](#lesson-7-strict-structured-outputs-with-pydantic-v2-designing-answer-citation--ticket-schemas)
 - [Lesson 8: Handling Refusals, Truncation, Validation Retries & Separating Valid JSON from True Content](#lesson-8-handling-refusals-truncation-validation-retries--separating-valid-json-from-true-content)
+- [Lesson 9: Corpus Governance: Inventorying Messy Docs, Stale Policies, Conflicts & Access-Control Metadata](#lesson-9-corpus-governance-inventorying-messy-docs-stale-policies-conflicts--access-control-metadata)
 
 ## Environment Setup
 
@@ -3648,3 +3649,221 @@ tests/test_retries.py::test_max_attempts_never_reads_a_fourth_reply PASSED [100%
 | Schema failure | Depends on whether JSON parses | Retries with the validation errors |
 | Valid JSON, wrong citation | Accepts it | `SCHEMA PASSED, CONTENT REJECTED` |
 | Repeated schema failure | No content distinction | Gives up at 3 attempts |
+
+## Lesson 9: Corpus Governance: Inventorying Messy Docs, Stale Policies, Conflicts & Access-Control Metadata
+
+Folder: `stages/stage-03/lesson-09/`
+
+Stage 3 starts here. A folder listing is not a governance decision. The naive inventory marks every help-desk document current and employee-visible, including a superseded VPN guide, a conflicting MFA note, an HR note restricted to HR, and a printer draft with no status, effective date, or access label. The governed inventory reads the metadata header and holds a document back until status, effective date, and access say it may be used for employee retrieval.
+
+### Setup
+
+```bash
+cd stages/stage-03/lesson-09
+uv sync
+```
+
+### Failure first: the naive inventory
+
+```python
+  1  """Failure-first inventory: every file is treated as current and visible to employees."""
+  2  
+  3  from pathlib import Path
+  4  
+  5  CORPUS = Path("corpus")
+  6  
+  7  
+  8  def main() -> None:
+  9      files = sorted(CORPUS.glob("*.md"))
+ 10      print(f"files: {len(files)}")
+ 11      for path in files:
+ 12          print(f"NAIVE INCLUDE {path.name}: status=current access=employee")
+ 13      print("NAIVE RESULT: every document is treated as current and employee-visible")
+ 14  
+ 15  
+ 16  if __name__ == "__main__":
+ 17      main()
+```
+
+The naive script lists every markdown file in `corpus`. For each file it prints `NAIVE INCLUDE`, then the file name, then `status=current access=employee`. It never opens the file, so it never reads the status, the effective date, or the access label in the header.
+
+```bash
+uv run python naive/naive_inventory.py
+```
+
+```text
+files: 6
+NAIVE INCLUDE HR-NOTE-RESTRICTED.md: status=current access=employee
+NAIVE INCLUDE MFA-NOTE-2025.md: status=current access=employee
+NAIVE INCLUDE PRINTER-NOTE-DRAFT.md: status=current access=employee
+NAIVE INCLUDE VPN-GUIDE-2024.md: status=current access=employee
+NAIVE INCLUDE VPN-POLICY-2027.md: status=current access=employee
+NAIVE INCLUDE WIFI-GUIDE-2027.md: status=current access=employee
+NAIVE RESULT: every document is treated as current and employee-visible
+```
+
+All 6 files are included. The last line says every document is treated as current and employee-visible.
+
+### Reading the header, line by line
+
+```python
+  1  """Read the metadata header at the top of each corpus document."""
+  2  
+  3  from pathlib import Path
+  4  
+  5  CORPUS = Path("corpus")
+  6  REQUIRED = ("doc_id", "title", "version", "effective_date", "status", "access")
+  7  
+  8  
+  9  def parse_document(path: Path) -> dict:
+ 10      text = path.read_text(encoding="utf-8")
+ 11      meta = {"file": path.name}
+ 12      if not text.startswith("---"):
+ 13          meta["body"] = text
+ 14          return meta
+ 15      parts = text.split("---", 2)
+ 16      header = parts[1]
+ 17      meta["body"] = parts[2].strip() if len(parts) > 2 else ""
+ 18      for line in header.splitlines():
+ 19          if ":" not in line:
+ 20              continue
+ 21          key, value = line.split(":", 1)
+ 22          meta[key.strip()] = value.strip()
+ 23      return meta
+ 24  
+ 25  
+ 26  def load_corpus(folder: Path = CORPUS) -> list[dict]:
+ 27      return [parse_document(path) for path in sorted(folder.glob("*.md"))]
+```
+
+`REQUIRED` lists the six fields the inventory needs: `doc_id`, `title`, `version`, `effective_date`, `status`, and `access`. `parse_document` reads one file. If the text does not start with `---`, there is no header, and the whole text is the body. Otherwise the text is split on the dash lines. The middle part is the header, and the rest is the body. Each header line is split on the first colon. The key and the value are stripped, so an empty value stays empty instead of becoming a guessed label. `load_corpus` sorts the markdown files and parses each one, which keeps the inventory order stable. The parser does not decide eligibility. It reports what the header actually says, including blanks.
+
+### Eligibility rules, line by line
+
+```python
+  8  def missing_fields(doc: dict) -> list[str]:
+  9      return [field for field in REQUIRED if not doc.get(field)]
+ 10  
+ 11  
+ 12  def classify(doc: dict) -> dict:
+ 13      missing = missing_fields(doc)
+ 14      status = doc.get("status") or "missing"
+ 15      access = doc.get("access") or "missing"
+ 16      reasons = []
+ 17      if missing:
+ 18          reasons.append("missing " + ", ".join(missing))
+ 19      if status == "superseded":
+ 20          reasons.append(f"superseded by {doc.get('superseded_by') or 'unknown'}")
+ 21      if status == "conflicting":
+ 22          reasons.append("conflicts with a current policy")
+ 23      if access == "hr":
+ 24          reasons.append("restricted to hr")
+ 25      eligible = not reasons and status == "current" and access == "employee"
+ 26      return {
+ 27          "doc_id": doc.get("doc_id") or doc["file"],
+ 28          "file": doc["file"],
+ 29          "status": status,
+ 30          "effective_date": doc.get("effective_date") or "missing",
+ 31          "access": access,
+ 32          "superseded_by": doc.get("superseded_by") or "",
+ 33          "eligible_for_employee": eligible,
+ 34          "reasons": reasons,
+ 35      }
+```
+
+`missing_fields` returns each required field whose value is empty. `classify` starts from that list. If status is empty, status becomes `missing`. If access is empty, access becomes `missing`. Missing fields add one reason that names them. A superseded status adds `superseded by` and the replacement id. A conflicting status adds `conflicts with a current policy`. An `hr` access label adds `restricted to hr`. Line 25 is the eligibility rule: `eligible` is true only when `reasons` is empty, status is `current`, and access is `employee`. A current HR note is still held back, because its access is not employee. The returned row keeps the status, effective date, access, replacement, eligibility flag, and reasons.
+
+### Governed inventory views
+
+```bash
+uv run python -m corpus_inventory.demo --view all
+uv run python -m corpus_inventory.demo --view stale
+uv run python -m corpus_inventory.demo --view conflicts
+uv run python -m corpus_inventory.demo --view restricted
+uv run python -m corpus_inventory.demo --view missing
+uv run python -m corpus_inventory.demo --view eligible
+uv run pytest -v
+```
+
+```text
+documents: 6
+HOLD HR-NOTE-RESTRICTED: status=current effective_date=2027-02-01 access=hr | restricted to hr
+HOLD MFA-NOTE-2025: status=conflicting effective_date=2025-06-01 access=employee | conflicts with a current policy
+HOLD PRINTER-NOTE-DRAFT: status=missing effective_date=missing access=missing | missing effective_date, status, access
+HOLD VPN-GUIDE-2024: status=superseded effective_date=2024-02-12 access=employee | superseded by VPN-POLICY-2027
+ELIGIBLE VPN-POLICY-2027: status=current effective_date=2027-01-08 access=employee | current employee document
+ELIGIBLE WIFI-GUIDE-2027: status=current effective_date=2027-01-15 access=employee | current employee document
+eligible for employee retrieval: 2
+held back: 4
+```
+
+The full inventory holds back 4 documents and leaves 2 eligible for employee retrieval: `VPN-POLICY-2027` and `WIFI-GUIDE-2027`.
+
+```text
+documents: 1
+HOLD VPN-GUIDE-2024: status=superseded effective_date=2024-02-12 access=employee | superseded by VPN-POLICY-2027
+```
+
+`VPN-GUIDE-2024` is superseded by `VPN-POLICY-2027`. The 2024 guide allows split tunneling and treats multi-factor authentication as optional. The 2027 policy disables split tunneling and requires multi-factor authentication.
+
+```text
+CONFLICT: MFA-NOTE-2025 disagrees with VPN-POLICY-2027
+documents: 1
+HOLD MFA-NOTE-2025: status=conflicting effective_date=2025-06-01 access=employee | conflicts with a current policy
+```
+
+The conflict view records `CONFLICT: MFA-NOTE-2025 disagrees with VPN-POLICY-2027` and holds the conflicting note back.
+
+```text
+documents: 1
+HOLD HR-NOTE-RESTRICTED: status=current effective_date=2027-02-01 access=hr | restricted to hr
+```
+
+`HR-NOTE-RESTRICTED` is current, but its access is `hr`, so it is held back from employee retrieval.
+
+```text
+documents: 1
+HOLD PRINTER-NOTE-DRAFT: status=missing effective_date=missing access=missing | missing effective_date, status, access
+```
+
+`PRINTER-NOTE-DRAFT` is missing `effective_date`, `status`, and `access`. An unlabeled draft is not treated as current.
+
+```text
+documents: 2
+ELIGIBLE VPN-POLICY-2027: status=current effective_date=2027-01-08 access=employee | current employee document
+ELIGIBLE WIFI-GUIDE-2027: status=current effective_date=2027-01-15 access=employee | current employee document
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-03/lesson-09/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-03/lesson-09
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_inventory.py::test_corpus_has_six_documents PASSED            [ 10%]
+tests/test_inventory.py::test_header_keeps_status_date_and_access PASSED [ 20%]
+tests/test_inventory.py::test_superseded_guide_is_held_back PASSED       [ 30%]
+tests/test_inventory.py::test_conflicting_note_is_held_back PASSED       [ 40%]
+tests/test_inventory.py::test_conflict_pair_is_recorded PASSED           [ 50%]
+tests/test_inventory.py::test_hr_note_is_restricted PASSED               [ 60%]
+tests/test_inventory.py::test_missing_metadata_is_held_back PASSED       [ 70%]
+tests/test_inventory.py::test_only_two_documents_are_eligible_for_employees PASSED [ 80%]
+tests/test_inventory.py::test_current_employee_policy_is_eligible PASSED [ 90%]
+tests/test_inventory.py::test_wifi_guide_is_eligible PASSED              [100%]
+
+============================== 10 passed in 0.06s ==============================
+```
+
+### Naive inventory vs. governed inventory
+
+| Document | Naive inventory | Governed inventory |
+|---|---|---|
+| VPN-GUIDE-2024 | Included as current and employee-visible | Held back: superseded by VPN-POLICY-2027 |
+| MFA-NOTE-2025 | Included as current and employee-visible | Held back: conflicts with a current policy |
+| HR-NOTE-RESTRICTED | Included as current and employee-visible | Held back: restricted to hr |
+| PRINTER-NOTE-DRAFT | Included as current and employee-visible | Held back: missing effective_date, status, access |
+| VPN-POLICY-2027 | Included | Eligible: current employee document |
+| WIFI-GUIDE-2027 | Included | Eligible: current employee document |

@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 66,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 8: Refusals, Truncation, and Retries",
+      "accent": "Retries",
+      "accent_color": "cyan",
+      "subtitle": "Valid JSON is not always a true answer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "l7",
+      "icon": "lucide:file-check",
+      "color": "cyan",
+      "label": "Lesson 7 Schemas",
+      "sublabel": "Shape of the answer",
+      "t_in": -1,
+      "x": 520,
+      "y": 360,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "l8",
+      "icon": "lucide:refresh-cw",
+      "color": "orange",
+      "label": "Lesson 8 Retry Loop",
+      "sublabel": "Why the model stopped",
+      "t_in": 6,
+      "x": 1400,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "ref",
+      "icon": "lucide:hand",
+      "color": "red",
+      "label": "Refusal",
+      "sublabel": "Stop, do not retry",
+      "t_in": 16,
+      "x": 400,
+      "y": 760,
+      "w": 500,
+      "h": 190
+    },
+    {
+      "id": "trun",
+      "icon": "lucide:scissors",
+      "color": "orange",
+      "label": "Truncation",
+      "sublabel": "Incomplete JSON",
+      "t_in": 26,
+      "x": 960,
+      "y": 760,
+      "w": 500,
+      "h": 190
+    },
+    {
+      "id": "truth",
+      "icon": "lucide:search",
+      "color": "green",
+      "label": "Content Check",
+      "sublabel": "Quote must match source",
+      "t_in": 36,
+      "x": 1520,
+      "y": 760,
+      "w": 540,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "l7",
+      "to": "l8",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    },
+    {
+      "from": "l8",
+      "to": "ref",
+      "type": "curve",
+      "color": "red",
+      "t_in": 16.2
+    },
+    {
+      "from": "l8",
+      "to": "trun",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 26.2
+    },
+    {
+      "from": "l8",
+      "to": "truth",
+      "type": "curve",
+      "color": "green",
+      "t_in": 36.2
+    }
+  ]
+}

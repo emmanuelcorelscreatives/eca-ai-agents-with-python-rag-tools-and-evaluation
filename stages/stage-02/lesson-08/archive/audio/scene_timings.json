@@ -1,0 +1,118 @@
+{
+  "master_duration": 914.717,
+  "short_duration": 21.933,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a refusal retried, and valid JSON that was wrong",
+      "start": 0.0,
+      "end": 49.26,
+      "duration": 49.26
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 49.26,
+      "end": 113.252,
+      "duration": 63.993
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive handler",
+      "start": 113.252,
+      "end": 197.411,
+      "duration": 84.159
+    },
+    {
+      "id": "s04",
+      "title": "The returns desk analogy",
+      "start": 197.411,
+      "end": 249.231,
+      "duration": 51.82
+    },
+    {
+      "id": "s05",
+      "title": "Design: classify, then retry only what can change",
+      "start": 249.231,
+      "end": 314.504,
+      "duration": 65.273
+    },
+    {
+      "id": "s06",
+      "title": "Refusal and truncation, line by line",
+      "start": 314.504,
+      "end": 387.77,
+      "duration": 73.266
+    },
+    {
+      "id": "s07",
+      "title": "Parse errors and validation retries, line by line",
+      "start": 387.77,
+      "end": 455.603,
+      "duration": 67.833
+    },
+    {
+      "id": "s08",
+      "title": "Content check, line by line",
+      "start": 455.603,
+      "end": 510.322,
+      "duration": 54.719
+    },
+    {
+      "id": "s09",
+      "title": "The classified loop stops on a refusal",
+      "start": 510.322,
+      "end": 556.081,
+      "duration": 45.759
+    },
+    {
+      "id": "s10",
+      "title": "Truncation and validation retries",
+      "start": 556.081,
+      "end": 633.187,
+      "duration": 77.106
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "start": 633.187,
+      "end": 663.247,
+      "duration": 30.06
+    },
+    {
+      "id": "s12",
+      "title": "Well formed JSON can still be untrue",
+      "start": 663.247,
+      "end": 742.913,
+      "duration": 79.666
+    },
+    {
+      "id": "s13",
+      "title": "Bounded give up and pytest",
+      "start": 742.913,
+      "end": 812.652,
+      "duration": 69.74
+    },
+    {
+      "id": "s14",
+      "title": "Production reality check",
+      "start": 812.652,
+      "end": 856.165,
+      "duration": 43.513
+    },
+    {
+      "id": "s15",
+      "title": "Recap",
+      "start": 856.165,
+      "end": 904.484,
+      "duration": 48.319
+    },
+    {
+      "id": "s16",
+      "title": "Outro",
+      "start": 904.484,
+      "end": 914.717,
+      "duration": 10.233
+    }
+  ]
+}

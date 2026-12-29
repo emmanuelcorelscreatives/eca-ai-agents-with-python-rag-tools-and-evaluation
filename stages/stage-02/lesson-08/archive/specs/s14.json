@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 46,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality Check",
+      "accent_color": "cyan",
+      "subtitle": "Retries cost time, and the logs must name the failure"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bound",
+      "icon": "lucide:gauge",
+      "color": "orange",
+      "label": "Keep the Bound",
+      "sublabel": "Do not retry forever",
+      "t_in": -1,
+      "x": 420,
+      "y": 420,
+      "w": 560,
+      "h": 190
+    },
+    {
+      "id": "log",
+      "icon": "lucide:scroll-text",
+      "color": "cyan",
+      "label": "Log the Reason",
+      "sublabel": "Refusal, truncation, schema, content",
+      "t_in": 10,
+      "x": 1100,
+      "y": 420,
+      "w": 640,
+      "h": 190
+    },
+    {
+      "id": "nore",
+      "icon": "lucide:hand",
+      "color": "red",
+      "label": "Do Not Retry Refusal",
+      "sublabel": "A decline is not bad JSON",
+      "t_in": 20,
+      "x": 420,
+      "y": 800,
+      "w": 600,
+      "h": 190
+    },
+    {
+      "id": "stale",
+      "icon": "lucide:search",
+      "color": "green",
+      "label": "Source Can Be Stale",
+      "sublabel": "A matching quote can be outdated",
+      "t_in": 30,
+      "x": 1180,
+      "y": 800,
+      "w": 640,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "bound",
+      "to": "log",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 10.2
+    },
+    {
+      "from": "bound",
+      "to": "nore",
+      "type": "straight",
+      "color": "red",
+      "t_in": 20.2
+    },
+    {
+      "from": "log",
+      "to": "stale",
+      "type": "curve",
+      "color": "green",
+      "t_in": 30.2
+    }
+  ]
+}

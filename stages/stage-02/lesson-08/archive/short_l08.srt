@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:01,020
+The naive handler
+
+2
+00:00:01,020 --> 00:00:01,920
+retried a refusal,
+
+3
+00:00:02,820 --> 00:00:03,720
+and it accepted JSON
+
+4
+00:00:03,720 --> 00:00:04,780
+that told the employee
+
+5
+00:00:04,780 --> 00:00:05,840
+to delete the device
+
+6
+00:00:05,840 --> 00:00:06,300
+certificate.
+
+7
+00:00:07,500 --> 00:00:08,660
+A refusal is not broken
+
+8
+00:00:08,660 --> 00:00:09,020
+JSON,
+
+9
+00:00:09,720 --> 00:00:10,940
+so the loop stops after
+
+10
+00:00:10,940 --> 00:00:11,400
+one attempt.
+
+11
+00:00:12,480 --> 00:00:13,840
+A truncated reply can be
+
+12
+00:00:13,840 --> 00:00:14,200
+retried.
+
+13
+00:00:15,260 --> 00:00:16,080
+After the schema passes,
+
+14
+00:00:16,880 --> 00:00:17,940
+the citation quote must
+
+15
+00:00:17,940 --> 00:00:18,940
+match the source span,
+
+16
+00:00:18,940 --> 00:00:20,500
+or the well formed reply
+
+17
+00:00:20,500 --> 00:00:21,160
+is rejected.

@@ -1,0 +1,69 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 22,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Valid JSON Can Still Be Wrong",
+      "accent": "Still Be Wrong",
+      "accent_color": "cyan",
+      "subtitle": "Stop on a refusal, then check the citation"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ref",
+      "icon": "lucide:hand",
+      "color": "red",
+      "label": "Refusal",
+      "sublabel": "Do not retry it",
+      "t_in": -1,
+      "x": 400,
+      "y": 540,
+      "w": 500,
+      "h": 200
+    },
+    {
+      "id": "json",
+      "icon": "lucide:file-json",
+      "color": "orange",
+      "label": "Valid JSON",
+      "sublabel": "Schema can pass",
+      "t_in": 3,
+      "x": 960,
+      "y": 540,
+      "w": 500,
+      "h": 200
+    },
+    {
+      "id": "truth",
+      "icon": "lucide:search",
+      "color": "green",
+      "label": "Check the Source",
+      "sublabel": "Quote must match",
+      "t_in": 6,
+      "x": 1500,
+      "y": 540,
+      "w": 540,
+      "h": 200
+    }
+  ],
+  "connectors": [
+    {
+      "from": "ref",
+      "to": "json",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 3.2
+    },
+    {
+      "from": "json",
+      "to": "truth",
+      "type": "straight",
+      "color": "green",
+      "t_in": 6.2
+    }
+  ]
+}

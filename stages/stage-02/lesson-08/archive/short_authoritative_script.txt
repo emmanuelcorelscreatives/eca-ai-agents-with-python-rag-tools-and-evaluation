@@ -1,0 +1,1 @@
+The naive handler retried a refusal, and it accepted JSON that told the employee to delete the device certificate. A refusal is not broken JSON, so the loop stops after one attempt. A truncated reply can be retried. After the schema passes, the citation quote must match the source span, or the well formed reply is rejected.

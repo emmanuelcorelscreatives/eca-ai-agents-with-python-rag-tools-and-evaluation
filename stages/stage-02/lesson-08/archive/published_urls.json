@@ -1,0 +1,30 @@
+{
+  "lesson": 8,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 8: Refusals, Truncation & Validation Retries",
+    "url": "https://youtu.be/lj7V8yEuZqE",
+    "visibility": "members"
+  },
+  "youtube_short": {
+    "title": "Refusal Retried? Valid JSON Can Still Be Wrong (2027)",
+    "url": "https://youtube.com/shorts/3C77lGsxt_8",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 2,
+    "lecture": 8,
+    "title": "Lesson 8: Refusals, Truncation & Validation Retries (2027)",
+    "resources": [
+      "Lesson_08_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "Keep lesson08 until processing is confirmed"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

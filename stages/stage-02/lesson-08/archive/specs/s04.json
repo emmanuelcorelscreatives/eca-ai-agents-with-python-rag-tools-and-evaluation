@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 54,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "A Returns Desk Reads Three Different Cases",
+      "accent": "Three Different Cases",
+      "accent_color": "cyan",
+      "subtitle": "A refusal, a torn form, and a filled form with the wrong item"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "desk",
+      "icon": "lucide:store",
+      "color": "cyan",
+      "label": "Returns Desk",
+      "sublabel": "Three ways a parcel comes back",
+      "t_in": -1,
+      "x": 960,
+      "y": 340,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "ref",
+      "icon": "lucide:hand",
+      "color": "red",
+      "label": "Customer Refuses",
+      "sublabel": "Do not reopen the box",
+      "t_in": 8,
+      "x": 400,
+      "y": 760,
+      "w": 520,
+      "h": 190
+    },
+    {
+      "id": "torn",
+      "icon": "lucide:scissors",
+      "color": "orange",
+      "label": "Torn Form",
+      "sublabel": "Ask for a complete form",
+      "t_in": 20,
+      "x": 960,
+      "y": 760,
+      "w": 520,
+      "h": 190
+    },
+    {
+      "id": "wrong",
+      "icon": "lucide:package-x",
+      "color": "orange",
+      "label": "Wrong Item",
+      "sublabel": "Filled in, but not true",
+      "t_in": 32,
+      "x": 1520,
+      "y": 760,
+      "w": 520,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "desk",
+      "to": "ref",
+      "type": "curve",
+      "color": "red",
+      "t_in": 8.2
+    },
+    {
+      "from": "desk",
+      "to": "torn",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 20.2
+    },
+    {
+      "from": "desk",
+      "to": "wrong",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 32.2
+    }
+  ]
+}

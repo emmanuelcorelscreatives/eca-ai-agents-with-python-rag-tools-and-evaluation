@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 8 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 8 Cheat Sheet: Refusals, Truncation, Validation Retries &amp; True Content</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 2, Lesson 8</div>
+
+<h2>Returns desk: three cases</h2>
+<table>
+<tr><th>Desk</th><th>Model reply</th><th>Loop</th></tr>
+<tr><td>Customer refuses</td><td><code>finish_reason=refusal</code></td><td>Return <code>refused</code>. Do not retry it as bad JSON.</td></tr>
+<tr><td>Torn form</td><td><code>finish_reason=length</code></td><td>Log <code>TRUNCATED</code> and retry for one complete JSON object.</td></tr>
+<tr><td>Wrong item</td><td>Valid JSON, quote does not match the span</td><td><code>SCHEMA PASSED, CONTENT REJECTED</code>.</td></tr>
+</table>
+
+<h2>Commands</h2>
+<pre>cd stages/stage-02/lesson-08
+uv sync
+uv run python naive/naive_handler.py --case refusal.json
+uv run python naive/naive_handler.py --case well_formed_wrong.json
+uv run python -m helpdesk_retries.demo --case refusal.json
+uv run python -m helpdesk_retries.demo --case truncated_then_valid.json
+uv run python -m helpdesk_retries.demo --case invalid_then_valid.json
+uv run python -m helpdesk_retries.demo --case well_formed_wrong.json
+uv run python -m helpdesk_retries.demo --case wrong_then_true.json
+uv run python -m helpdesk_retries.demo --case always_invalid.json
+uv run python -m helpdesk_retries.demo --case valid_true.json
+uv run pytest -v</pre>
+
+<h2>What the demos print</h2>
+<table>
+<tr><th>Case</th><th>Result</th></tr>
+<tr><td>Naive refusal</td><td>Retries the refusal, then <code>NAIVE ACCEPTED</code></td></tr>
+<tr><td>Naive well-formed wrong</td><td><code>NAIVE ACCEPTED</code>: Delete the device certificate to fix the VPN.</td></tr>
+<tr><td>Classified refusal</td><td><code>RESULT: refused after 1 attempt(s)</code></td></tr>
+<tr><td>Truncated then valid</td><td><code>RESULT: accepted after 2 attempt(s)</code>, citation <code>vpn-reset-policy [67:108]</code></td></tr>
+<tr><td>Invalid then valid</td><td>Validation failed: a grounded answer needs at least one citation, then accepted after 2 attempts</td></tr>
+<tr><td>Well-formed wrong</td><td><code>vpn-reset-policy span [67:96] does not match the quote</code></td></tr>
+<tr><td>Wrong then true</td><td>Content rejected, then accepted after 2 attempts</td></tr>
+<tr><td>Always invalid</td><td><code>GAVE UP: 3 attempt(s), bounded at 3</code></td></tr>
+<tr><td>pytest</td><td><code>10 passed</code></td></tr>
+</table>
+
+<h2>Production note</h2>
+<p>Keep the attempt bound in the application. Log the finish reason and whether the failure was a refusal, a truncation, a schema error, or a content mismatch. Do not retry a refusal as malformed JSON. A matching quote can still come from a stale source.</p>
+</body></html>

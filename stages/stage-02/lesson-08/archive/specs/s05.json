@@ -1,0 +1,126 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 68,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Classify the Finish Reason, Then Check Truth",
+      "accent": "Finish Reason",
+      "accent_color": "cyan",
+      "subtitle": "Retry only a failure that a later reply can fix"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "reply",
+      "icon": "lucide:message-square",
+      "color": "cyan",
+      "label": "Scripted Reply",
+      "sublabel": "finish_reason and content",
+      "t_in": -1,
+      "x": 960,
+      "y": 300,
+      "w": 700,
+      "h": 170
+    },
+    {
+      "id": "ref",
+      "icon": "lucide:hand",
+      "color": "red",
+      "label": "refusal",
+      "sublabel": "Return refused",
+      "t_in": 10,
+      "x": 400,
+      "y": 560,
+      "w": 480,
+      "h": 170
+    },
+    {
+      "id": "len",
+      "icon": "lucide:scissors",
+      "color": "orange",
+      "label": "length",
+      "sublabel": "Truncated, may retry",
+      "t_in": 18,
+      "x": 960,
+      "y": 560,
+      "w": 500,
+      "h": 170
+    },
+    {
+      "id": "stop",
+      "icon": "lucide:file-json",
+      "color": "cyan",
+      "label": "stop",
+      "sublabel": "Parse, then validate",
+      "t_in": 26,
+      "x": 1520,
+      "y": 560,
+      "w": 480,
+      "h": 170
+    },
+    {
+      "id": "content",
+      "icon": "lucide:search",
+      "color": "green",
+      "label": "Content Check",
+      "sublabel": "Span must match the quote",
+      "t_in": 36,
+      "x": 1520,
+      "y": 840,
+      "w": 560,
+      "h": 170
+    },
+    {
+      "id": "bound",
+      "icon": "lucide:gauge",
+      "color": "orange",
+      "label": "At Most 3 Attempts",
+      "sublabel": "Then give up",
+      "t_in": 46,
+      "x": 480,
+      "y": 840,
+      "w": 540,
+      "h": 170
+    }
+  ],
+  "connectors": [
+    {
+      "from": "reply",
+      "to": "ref",
+      "type": "curve",
+      "color": "red",
+      "t_in": 10.2
+    },
+    {
+      "from": "reply",
+      "to": "len",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 18.2
+    },
+    {
+      "from": "reply",
+      "to": "stop",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 26.2
+    },
+    {
+      "from": "stop",
+      "to": "content",
+      "type": "straight",
+      "color": "green",
+      "t_in": 36.2
+    },
+    {
+      "from": "content",
+      "to": "bound",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 46.2
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "title": "AI Agents with Python 2027 \u2014 Lesson 8: Refusals, Truncation & Validation Retries",
+  "description": "Lesson 8 of AI Agents with Python 2027: RAG, Tools & Evaluation handles refusals, truncation, validation retries, and the difference between valid JSON and true content. A naive handler retries a refusal as if it were bad JSON, and it accepts well-formed JSON whose citation quote does not match the source. The classified loop reads finish_reason first. A refusal stops after one attempt. A truncated reply and a schema failure can be retried, up to three attempts. After the schema passes, the citation quote must match the source span.\n\nChapters:\n0:00 Cold open: a refusal retried, and valid JSON that was wrong\n0:49 Welcome and what you will build\n1:52 Failure first: the naive handler\n3:17 The returns desk analogy\n4:08 Design: classify, then retry only what can change\n5:14 Refusal and truncation, line by line\n6:27 Parse errors and validation retries, line by line\n7:35 Content check, line by line\n8:30 The classified loop stops on a refusal\n9:16 Truncation and validation retries\n10:33 Pause and predict\n11:03 Well formed JSON can still be untrue\n12:22 Bounded give up and pytest\n13:32 Production reality check\n14:16 Recap\n15:04 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "validation retries",
+    "structured outputs",
+    "pydantic",
+    "refusals",
+    "python",
+    "pytest",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson08.srt",
+  "pinned_comment": "Has a model ever refused, returned truncated JSON, or produced valid JSON with a citation that was not in the source? Share how you handle retries, or ask your Lesson 8 question below!\n\nCommands and line-by-line explanations are in the downloadable course guide.",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "Cold open: a refusal retried, and valid JSON that was wrong"
+    },
+    {
+      "time": "0:49",
+      "title": "Welcome and what you will build"
+    },
+    {
+      "time": "1:52",
+      "title": "Failure first: the naive handler"
+    },
+    {
+      "time": "3:17",
+      "title": "The returns desk analogy"
+    },
+    {
+      "time": "4:08",
+      "title": "Design: classify, then retry only what can change"
+    },
+    {
+      "time": "5:14",
+      "title": "Refusal and truncation, line by line"
+    },
+    {
+      "time": "6:27",
+      "title": "Parse errors and validation retries, line by line"
+    },
+    {
+      "time": "7:35",
+      "title": "Content check, line by line"
+    },
+    {
+      "time": "8:30",
+      "title": "The classified loop stops on a refusal"
+    },
+    {
+      "time": "9:16",
+      "title": "Truncation and validation retries"
+    },
+    {
+      "time": "10:33",
+      "title": "Pause and predict"
+    },
+    {
+      "time": "11:03",
+      "title": "Well formed JSON can still be untrue"
+    },
+    {
+      "time": "12:22",
+      "title": "Bounded give up and pytest"
+    },
+    {
+      "time": "13:32",
+      "title": "Production reality check"
+    },
+    {
+      "time": "14:16",
+      "title": "Recap"
+    },
+    {
+      "time": "15:04",
+      "title": "Outro"
+    }
+  ]
+}

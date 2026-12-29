@@ -12,6 +12,7 @@
 | Lesson 5 | Lesson 5: Model Clients, Timeouts, Retries & Version Pinning (2027) | https://youtu.be/kg201TyZiac (Members-only) | https://youtube.com/shorts/V4tetaGO_2Q (Public) | Section 2 / Lecture 5 (with Lesson_05_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 6 | Lesson 6: Deterministic Mock Clients & Replay Fixtures for pytest (2027) | https://youtu.be/Abk1R6X4FoY (Members-only) | https://youtube.com/shorts/qTfKc_npsvA (Public) | Section 2 / Lecture 6 (with Lesson_06_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 7 | Lesson 7: Strict Structured Outputs with Pydantic v2 Schemas (2027) | https://youtu.be/Fh8Hu5zeOqg (Members-only) | https://youtube.com/shorts/64hlFDuo3u8 (Public) | Section 2 / Lecture 7 (with Lesson_07_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 8 | Lesson 8: Refusals, Truncation & Validation Retries (2027) | https://youtu.be/lj7V8yEuZqE (Members-only) | https://youtube.com/shorts/3C77lGsxt_8 (Public) | Section 2 / Lecture 8 (with Lesson_08_Cheat_Sheet.pdf + GitHub external resource + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
@@ -19,3 +20,4 @@
 - **Lesson 5 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 5 video.
 - **Lesson 6 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 6 video.
 - **Lesson 7 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 7 video.
+- **Lesson 8 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson08 until processing is confirmed.
