@@ -1,0 +1,62 @@
+{
+  "blueprint": "ExampleCorp IT Help-Desk Agent",
+  "version": "0.3.0",
+  "purpose": "Answer employee IT questions from current, permitted help-desk documents with a citation, or say plainly that there is no verified evidence. Draft tickets for a human to review; never act on its own.",
+  "users": [
+    {
+      "role": "employee",
+      "may_see": [
+        "employee"
+      ]
+    },
+    {
+      "role": "hr",
+      "may_see": [
+        "employee",
+        "hr"
+      ]
+    }
+  ],
+  "inputs": [
+    "question text",
+    "requester role"
+  ],
+  "outputs": {
+    "status": [
+      "answered",
+      "abstained",
+      "ticket_drafted",
+      "refused",
+      "stopped_by_budget"
+    ],
+    "fields": [
+      "answer",
+      "citations",
+      "conflict_flag",
+      "ticket_draft",
+      "steps_used"
+    ]
+  },
+  "knowledge": {
+    "corpus": "../lesson-01/corpus_sample.json",
+    "rules": [
+      "prefer status=current",
+      "never use status=superseded",
+      "flag status=conflicting",
+      "filter by access before answering"
+    ]
+  },
+  "allowed_actions": [
+    "search_knowledge (read-only)",
+    "draft_ticket (draft only, human review)"
+  ],
+  "forbidden_actions": [
+    "reset access",
+    "submit or open a ticket",
+    "reveal restricted notes",
+    "quote superseded guidance as current"
+  ],
+  "limits": {
+    "max_steps": 4
+  }
+}
