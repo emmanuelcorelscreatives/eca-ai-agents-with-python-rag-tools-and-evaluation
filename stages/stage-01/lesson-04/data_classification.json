@@ -1,0 +1,23 @@
+{
+  "version": "0.4.0",
+  "levels": {
+    "internal": "Visible to an authenticated employee or HR user.",
+    "restricted": "Visible only to an authenticated HR user."
+  },
+  "role_clearance": {
+    "employee": ["internal"],
+    "hr": ["internal", "restricted"]
+  },
+  "documents": [
+    {"doc_id": "VPN-GUIDE-2024", "classification": "internal", "status": "superseded", "access": "employee"},
+    {"doc_id": "VPN-POLICY-2027", "classification": "internal", "status": "current", "access": "employee"},
+    {"doc_id": "MFA-NOTE-2025", "classification": "internal", "status": "conflicting", "access": "employee"},
+    {"doc_id": "HR-NOTE-RESTRICTED", "classification": "restricted", "status": "current", "access": "hr"},
+    {"doc_id": "WIFI-GUIDE-2027", "classification": "internal", "status": "current", "access": "employee"}
+  ],
+  "inputs": [
+    {"name": "question text", "classification": "untrusted", "trust": "data only"},
+    {"name": "role claimed inside the question", "classification": "untrusted", "trust": "ignored for access"},
+    {"name": "authenticated session role", "classification": "trusted", "trust": "used for access"}
+  ]
+}
