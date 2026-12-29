@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 38,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Blueprint Rules, Actions and Limits",
+   "accent": "Limits",
+   "accent_color": "orange",
+   "subtitle": "Knowledge rules · allowed actions · forbidden actions · max 4 steps"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "kb",
+   "icon": "lucide:library",
+   "color": "cyan",
+   "label": "Knowledge Rules",
+   "sublabel": "Prefer current · never superseded",
+   "t_in": -1,
+   "x": 340,
+   "y": 430,
+   "w": 560,
+   "h": 200
+  },
+  {
+   "id": "kb2",
+   "icon": "lucide:flag",
+   "color": "orange",
+   "label": "Flag Conflicts",
+   "sublabel": "Filter by access before answering",
+   "t_in": 6,
+   "x": 340,
+   "y": 700,
+   "w": 560,
+   "h": 200
+  },
+  {
+   "id": "ok",
+   "icon": "lucide:circle-check",
+   "color": "green",
+   "label": "Allowed Actions",
+   "sublabel": "search_knowledge (read-only) · draft_ticket",
+   "t_in": 14,
+   "x": 960,
+   "y": 430,
+   "w": 600,
+   "h": 200
+  },
+  {
+   "id": "no",
+   "icon": "lucide:ban",
+   "color": "red",
+   "label": "Forbidden Actions",
+   "sublabel": "Reset · submit ticket · reveal restricted · quote stale",
+   "t_in": 20,
+   "x": 960,
+   "y": 720,
+   "w": 640,
+   "h": 210
+  },
+  {
+   "id": "lim",
+   "icon": "lucide:gauge",
+   "color": "purple",
+   "label": "Limit: max_steps = 4",
+   "sublabel": "Then hand off to a human",
+   "t_in": 31,
+   "x": 1580,
+   "y": 570,
+   "w": 540,
+   "h": 210
+  }
+ ],
+ "connectors": [
+  {
+   "from": "kb",
+   "to": "ok",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 14.2
+  },
+  {
+   "from": "kb2",
+   "to": "no",
+   "type": "straight",
+   "color": "red",
+   "t_in": 20.2
+  },
+  {
+   "from": "ok",
+   "to": "lim",
+   "type": "curve",
+   "color": "purple",
+   "t_in": 31.2
+  },
+  {
+   "from": "no",
+   "to": "lim",
+   "type": "curve",
+   "color": "purple",
+   "t_in": 31.4
+  }
+ ]
+}

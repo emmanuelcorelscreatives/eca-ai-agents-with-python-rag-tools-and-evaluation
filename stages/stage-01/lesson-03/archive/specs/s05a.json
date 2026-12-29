@@ -1,0 +1,145 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 46,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "The Help-Desk Agent Blueprint",
+   "accent": "Blueprint",
+   "accent_color": "cyan",
+   "subtitle": "Purpose, users, inputs and outputs"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "agent",
+   "icon": "lucide:headset",
+   "color": "cyan",
+   "label": "ExampleCorp IT Help-Desk Agent",
+   "sublabel": "Answer from current, permitted documents",
+   "t_in": -1,
+   "x": 960,
+   "y": 560,
+   "w": 640,
+   "h": 230
+  },
+  {
+   "id": "purpose",
+   "icon": "lucide:target",
+   "color": "green",
+   "label": "Purpose",
+   "sublabel": "Cite current evidence, or say none exists",
+   "t_in": 12,
+   "x": 330,
+   "y": 400,
+   "w": 540,
+   "h": 190
+  },
+  {
+   "id": "draft",
+   "icon": "lucide:ticket",
+   "color": "orange",
+   "label": "Draft Tickets Only",
+   "sublabel": "A human reviews · never acts alone",
+   "t_in": 24,
+   "x": 330,
+   "y": 720,
+   "w": 540,
+   "h": 190
+  },
+  {
+   "id": "emp",
+   "icon": "lucide:user",
+   "color": "cyan",
+   "label": "Employee",
+   "sublabel": "May see: employee documents",
+   "t_in": 29,
+   "x": 1590,
+   "y": 400,
+   "w": 540,
+   "h": 190
+  },
+  {
+   "id": "hr",
+   "icon": "lucide:users",
+   "color": "purple",
+   "label": "HR User",
+   "sublabel": "May see: employee + HR documents",
+   "t_in": 32,
+   "x": 1590,
+   "y": 720,
+   "w": 540,
+   "h": 190
+  },
+  {
+   "id": "in",
+   "icon": "lucide:log-in",
+   "color": "slate",
+   "label": "Inputs",
+   "sublabel": "Question text · requester role",
+   "t_in": 37.5,
+   "x": 620,
+   "y": 940,
+   "w": 500,
+   "h": 170
+  },
+  {
+   "id": "out",
+   "icon": "lucide:log-out",
+   "color": "slate",
+   "label": "Outputs",
+   "sublabel": "Status · answer · citations · steps used",
+   "t_in": 43,
+   "x": 1300,
+   "y": 940,
+   "w": 560,
+   "h": 170
+  }
+ ],
+ "connectors": [
+  {
+   "from": "purpose",
+   "to": "agent",
+   "type": "curve",
+   "color": "green",
+   "t_in": 12.2
+  },
+  {
+   "from": "draft",
+   "to": "agent",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 24.2
+  },
+  {
+   "from": "agent",
+   "to": "emp",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 29.2
+  },
+  {
+   "from": "agent",
+   "to": "hr",
+   "type": "curve",
+   "color": "purple",
+   "t_in": 32.2
+  },
+  {
+   "from": "in",
+   "to": "agent",
+   "type": "straight",
+   "color": "slate",
+   "t_in": 37.7
+  },
+  {
+   "from": "agent",
+   "to": "out",
+   "type": "straight",
+   "color": "slate",
+   "t_in": 43.2
+  }
+ ]
+}

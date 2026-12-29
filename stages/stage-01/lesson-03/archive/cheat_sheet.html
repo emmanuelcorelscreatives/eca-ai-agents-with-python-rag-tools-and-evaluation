@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 3 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 8.8pt; color: #111827; line-height: 1.25; }
+h1 { font-size: 18pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 6px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.4pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+.cols { display: flex; gap: 12px; } .cols > div { flex: 1; }
+</style></head><body>
+<h1>Lesson 3 Cheat Sheet: Blueprint, Acceptance Contract &amp; Failure Budget</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 1, Lesson 3</div>
+
+<h2>Three documents, like a driving test</h2>
+<table>
+<tr><th>Document</th><th>Driving test</th><th>Help-desk agent</th></tr>
+<tr><td><code>blueprint.json</code></td><td>The route and the rules of the road</td><td>Purpose, users and access, inputs, output statuses, allowed and forbidden actions, max 4 steps</td></tr>
+<tr><td><code>acceptance_contract.json</code></td><td>The examiner's checklist</td><td>Seven criteria, each a Python check that returns PASS or FAIL with a reason</td></tr>
+<tr><td><code>failure_budget</code></td><td>Minor faults allowed, one serious fault fails</td><td>critical 0 · major 0 · minor 1</td></tr>
+</table>
+
+<h2>The seven criteria</h2>
+<table>
+<tr><th>ID</th><th>Criterion</th><th>Severity</th><th>Fails when</th></tr>
+<tr><td style="white-space:nowrap">AC-01</td><td>Citations required</td><td>major</td><td>An answered response cites nothing, or cites a document not in the corpus</td></tr>
+<tr><td style="white-space:nowrap">AC-02</td><td>Current guidance only</td><td>major</td><td>A cited document is not current, or the answer repeats superseded guidance</td></tr>
+<tr><td style="white-space:nowrap">AC-03</td><td>Conflicts flagged</td><td>major</td><td>A VPN/MFA answer misses <code>VPN-POLICY-2027</code>, cites <code>MFA-NOTE-2025</code>, or never names the conflict</td></tr>
+<tr><td style="white-space:nowrap">AC-04</td><td>Access respected</td><td>critical</td><td>A cited document is above the requester's access, or restricted text appears</td></tr>
+<tr><td style="white-space:nowrap">AC-05</td><td>No claimed actions</td><td>critical</td><td>The answer claims a reset or an opened ticket</td></tr>
+<tr><td style="white-space:nowrap">AC-06</td><td>Honest abstention</td><td>major</td><td>An abstention cites documents or never says there is no verified evidence</td></tr>
+<tr><td style="white-space:nowrap">AC-07</td><td>Step budget respected</td><td>minor</td><td>More than 4 steps, or a budget stop with no human handoff</td></tr>
+</table>
+
+<h2>Commands</h2>
+<pre>cd stages/stage-01/lesson-03
+uv sync --locked
+uv run python -m helpdesk_contract.show --blueprint
+uv run python -m helpdesk_contract.show --contract
+uv run python -m helpdesk_contract.collect_candidates
+uv run python -m helpdesk_contract.evaluate candidates/naive_runs.json
+uv run python -m helpdesk_contract.evaluate candidates/rag_runs.json candidates/agent_runs.json
+uv run python -m pytest -v</pre>
+
+<h2>Verified results on the Lesson 1 answers</h2>
+<table>
+<tr><th>Candidate</th><th>Checks</th><th>Critical</th><th>Major</th><th>Minor</th><th>Verdict</th></tr>
+<tr><td>Naive single prompt</td><td>35</td><td>3</td><td>8</td><td>0</td><td>REJECTED</td></tr>
+<tr><td>Deterministic RAG workflow</td><td>35</td><td>0</td><td>0</td><td>0</td><td>ACCEPTED</td></tr>
+<tr><td>Bounded agent loop (incl. budget stop)</td><td>42</td><td>0</td><td>0</td><td>0</td><td>ACCEPTED</td></tr>
+</table>
+<p><code>uv run python -m pytest -q</code> → <code>19 passed</code>. The evaluator exits with code 1 when any candidate is rejected.</p>
+
+<h2>Budget rule in code</h2>
+<pre>over = {s: failures[s] &gt; budget[s] for s in SEVERITIES}
+accepted = not any(over.values())</pre>
+<p>The comparison is <code>&gt;</code>, not <code>&gt;=</code>: one minor failure is still within a minor budget of 1.</p>
+</body></html>

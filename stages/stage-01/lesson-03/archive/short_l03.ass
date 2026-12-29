@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.14,Default,,0,0,0,,A help-desk assistant
+Dialogue: 0,0:00:01.14,0:00:02.32,Default,,0,0,0,,said it reset your VPN
+Dialogue: 0,0:00:02.32,0:00:03.76,Default,,0,0,0,,access and opened a
+Dialogue: 0,0:00:03.76,0:00:04.88,Default,,0,0,0,,ticket, and neither
+Dialogue: 0,0:00:04.88,0:00:05.30,Default,,0,0,0,,happened.
+Dialogue: 0,0:00:06.18,0:00:06.96,Default,,0,0,0,,In 2027,
+Dialogue: 0,0:00:06.96,0:00:08.62,Default,,0,0,0,,we judge an AI agent
+Dialogue: 0,0:00:08.62,0:00:09.24,Default,,0,0,0,,with an acceptance
+Dialogue: 0,0:00:09.24,0:00:09.94,Default,,0,0,0,,contract,
+Dialogue: 0,0:00:10.44,0:00:11.08,Default,,0,0,0,,not a feeling.
+Dialogue: 0,0:00:11.92,0:00:12.44,Default,,0,0,0,,Seven measurable
+Dialogue: 0,0:00:12.44,0:00:14.10,Default,,0,0,0,,criteria become Python
+Dialogue: 0,0:00:14.10,0:00:14.58,Default,,0,0,0,,checks: current
+Dialogue: 0,0:00:14.58,0:00:14.76,Default,,0,0,0,,citations, flagged
+Dialogue: 0,0:00:14.76,0:00:14.97,Default,,0,0,0,,conflicts, respected
+Dialogue: 0,0:00:14.97,0:00:15.14,Default,,0,0,0,,access, no claimed
+Dialogue: 0,0:00:15.14,0:00:15.32,Default,,0,0,0,,actions, honest
+Dialogue: 0,0:00:15.32,0:00:16.88,Default,,0,0,0,,abstention, and a step
+Dialogue: 0,0:00:16.88,0:00:17.16,Default,,0,0,0,,budget.
+Dialogue: 0,0:00:17.92,0:00:18.82,Default,,0,0,0,,A failure budget allows
+Dialogue: 0,0:00:18.82,0:00:20.12,Default,,0,0,0,,zero critical failures.
+Dialogue: 0,0:00:20.92,0:00:21.92,Default,,0,0,0,,The naive assistant is
+Dialogue: 0,0:00:21.92,0:00:23.38,Default,,0,0,0,,rejected, and the RAG
+Dialogue: 0,0:00:23.38,0:00:24.50,Default,,0,0,0,,workflow and bounded
+Dialogue: 0,0:00:24.50,0:00:25.54,Default,,0,0,0,,agent are accepted.

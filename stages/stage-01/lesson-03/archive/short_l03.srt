@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:01,140
+A help-desk assistant
+
+2
+00:00:01,140 --> 00:00:02,320
+said it reset your VPN
+
+3
+00:00:02,320 --> 00:00:03,760
+access and opened a
+
+4
+00:00:03,760 --> 00:00:04,880
+ticket, and neither
+
+5
+00:00:04,880 --> 00:00:05,300
+happened.
+
+6
+00:00:06,180 --> 00:00:06,960
+In 2027,
+
+7
+00:00:07,600 --> 00:00:08,620
+we judge an AI agent
+
+8
+00:00:08,620 --> 00:00:09,240
+with an acceptance
+
+9
+00:00:09,240 --> 00:00:09,940
+contract,
+
+10
+00:00:10,440 --> 00:00:11,080
+not a feeling.
+
+11
+00:00:11,920 --> 00:00:12,440
+Seven measurable
+
+12
+00:00:12,440 --> 00:00:14,100
+criteria become Python
+
+13
+00:00:14,100 --> 00:00:14,580
+checks: current
+
+14
+00:00:14,580 --> 00:00:14,763
+citations, flagged
+
+15
+00:00:14,763 --> 00:00:14,969
+conflicts, respected
+
+16
+00:00:14,969 --> 00:00:15,140
+access, no claimed
+
+17
+00:00:15,140 --> 00:00:15,320
+actions, honest
+
+18
+00:00:15,320 --> 00:00:16,880
+abstention, and a step
+
+19
+00:00:16,880 --> 00:00:17,160
+budget.
+
+20
+00:00:17,920 --> 00:00:18,820
+A failure budget allows
+
+21
+00:00:18,820 --> 00:00:20,120
+zero critical failures.
+
+22
+00:00:20,120 --> 00:00:21,920
+The naive assistant is
+
+23
+00:00:21,920 --> 00:00:23,380
+rejected, and the RAG
+
+24
+00:00:23,380 --> 00:00:24,500
+workflow and bounded
+
+25
+00:00:24,500 --> 00:00:25,540
+agent are accepted.

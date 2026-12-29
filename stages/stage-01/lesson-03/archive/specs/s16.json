@@ -1,0 +1,119 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 46,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Production",
+   "accent_color": "orange",
+   "subtitle": "What changes when the contract leaves the lab"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lab",
+   "icon": "lucide:flask-conical",
+   "color": "cyan",
+   "label": "This Lab",
+   "sublabel": "16 recorded answers · known phrases",
+   "t_in": -1,
+   "x": 340,
+   "y": 450,
+   "w": 540,
+   "h": 210
+  },
+  {
+   "id": "gold",
+   "icon": "lucide:database",
+   "color": "green",
+   "label": "Golden Dataset",
+   "sublabel": "Hundreds of real questions, reviewed",
+   "t_in": 9.5,
+   "x": 960,
+   "y": 420,
+   "w": 560,
+   "h": 210
+  },
+  {
+   "id": "para",
+   "icon": "lucide:text",
+   "color": "green",
+   "label": "Handle Paraphrases",
+   "sublabel": "Not just exact phrases",
+   "t_in": 13,
+   "x": 1580,
+   "y": 420,
+   "w": 540,
+   "h": 210
+  },
+  {
+   "id": "sev",
+   "icon": "lucide:users",
+   "color": "orange",
+   "label": "Severity Agreed",
+   "sublabel": "Security and support leads",
+   "t_in": 20.2,
+   "x": 340,
+   "y": 760,
+   "w": 540,
+   "h": 200
+  },
+  {
+   "id": "chg",
+   "icon": "lucide:git-pull-request",
+   "color": "purple",
+   "label": "Reviewed Changes",
+   "sublabel": "Contract and budget changes recorded",
+   "t_in": 25.6,
+   "x": 960,
+   "y": 760,
+   "w": 560,
+   "h": 200
+  },
+  {
+   "id": "ci",
+   "icon": "lucide:repeat",
+   "color": "cyan",
+   "label": "CI and Monitoring",
+   "sublabel": "Every change, and after release",
+   "t_in": 35,
+   "x": 1580,
+   "y": 760,
+   "w": 540,
+   "h": 200
+  }
+ ],
+ "connectors": [
+  {
+   "from": "lab",
+   "to": "gold",
+   "type": "straight",
+   "color": "green",
+   "t_in": 9.7
+  },
+  {
+   "from": "gold",
+   "to": "para",
+   "type": "straight",
+   "color": "green",
+   "t_in": 13.2
+  },
+  {
+   "from": "sev",
+   "to": "chg",
+   "type": "straight",
+   "color": "purple",
+   "t_in": 25.8
+  },
+  {
+   "from": "chg",
+   "to": "ci",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 35.2
+  }
+ ]
+}

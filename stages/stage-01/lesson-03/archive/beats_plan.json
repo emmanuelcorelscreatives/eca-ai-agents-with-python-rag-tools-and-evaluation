@@ -1,0 +1,1054 @@
+{
+ "beats": [
+  {
+   "id": "b01",
+   "start": 0.0,
+   "end": 37.113,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c20"
+    ],
+    [
+     "run",
+     "c02",
+     4.3
+    ],
+    [
+     "hl",
+     8.0,
+     [
+      "Done. I reset your VPN access"
+     ]
+    ],
+    [
+     "hl",
+     14.4,
+     [
+      "sources : VPN-GUIDE-2024",
+      "vpn.examplecorp.local"
+     ]
+    ],
+    [
+     "hl",
+     17.5,
+     [
+      "HR-4419"
+     ]
+    ],
+    [
+     "hl",
+     24.0,
+     []
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "start": 37.113,
+   "end": 81.592,
+   "kind": "motion",
+   "spec": "specs/s02.json"
+  },
+  {
+   "id": "b03",
+   "start": 81.592,
+   "end": 123.36,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c20"
+    ],
+    [
+     "run",
+     "c01",
+     3.2
+    ],
+    [
+     "hl",
+     6.0,
+     [
+      "helpful",
+      "accurate",
+      "friendly",
+      "anything bad"
+     ]
+    ],
+    [
+     "run",
+     "c02",
+     19.8
+    ],
+    [
+     "hl",
+     20.6,
+     [
+      "HR-4419"
+     ]
+    ],
+    [
+     "hl",
+     31.5,
+     []
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "start": 123.36,
+   "end": 165.744,
+   "kind": "motion",
+   "spec": "specs/s04.json"
+  },
+  {
+   "id": "b05a",
+   "start": 165.744,
+   "end": 221.54,
+   "kind": "motion",
+   "spec": "specs/s05a.json"
+  },
+  {
+   "id": "b05b",
+   "start": 221.54,
+   "end": 247.343,
+   "kind": "motion",
+   "spec": "specs/s05b.json",
+   "offset": 55.796
+  },
+  {
+   "id": "b06a",
+   "start": 247.343,
+   "end": 283.28,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c20"
+    ],
+    [
+     "run",
+     "c03",
+     15.6
+    ],
+    [
+     "hl",
+     25.0,
+     [
+      "user    : role=employee",
+      "user    : role=hr"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b06b",
+   "start": 283.28,
+   "end": 311.649,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c03"
+    ],
+    [
+     "run",
+     "c21",
+     1.0
+    ],
+    [
+     "hl",
+     2.5,
+     [
+      "\"purpose\""
+     ]
+    ],
+    [
+     "clear_show",
+     "c22",
+     11.5
+    ],
+    [
+     "hl",
+     12.3,
+     [
+      "\"forbidden_actions\"",
+      "\"reset access\"",
+      "\"submit or open a ticket\"",
+      "\"reveal restricted notes\""
+     ]
+    ],
+    [
+     "hl",
+     23.0,
+     [
+      "\"limits\"",
+      "\"max_steps\""
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b07a",
+   "start": 311.649,
+   "end": 389.64,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c22"
+    ],
+    [
+     "run",
+     "c05",
+     5.0
+    ],
+    [
+     "hl",
+     12.5,
+     [
+      "AC-01"
+     ]
+    ],
+    [
+     "hl",
+     21.0,
+     [
+      "AC-02"
+     ]
+    ],
+    [
+     "hl",
+     36.0,
+     [
+      "AC-03"
+     ]
+    ],
+    [
+     "hl",
+     48.6,
+     [
+      "AC-04"
+     ]
+    ],
+    [
+     "hl",
+     56.5,
+     [
+      "AC-05"
+     ]
+    ],
+    [
+     "hl",
+     64.0,
+     [
+      "AC-06"
+     ]
+    ],
+    [
+     "hl",
+     71.0,
+     [
+      "AC-07"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b07b",
+   "start": 389.64,
+   "end": 407.642,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c05"
+    ],
+    [
+     "hl",
+     0.6,
+     [
+      "AC-04",
+      "AC-05"
+     ]
+    ],
+    [
+     "hl",
+     12.0,
+     [
+      "AC-07"
+     ]
+    ],
+    [
+     "hl",
+     14.2,
+     [
+      "FAILURE BUDGET"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b08a",
+   "start": 407.642,
+   "end": 441.88,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c05"
+    ],
+    [
+     "run",
+     "c06",
+     13.5
+    ],
+    [
+     "run",
+     "c07",
+     20.0
+    ]
+   ]
+  },
+  {
+   "id": "b08b",
+   "start": 441.88,
+   "end": 467.794,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c06"
+    ],
+    [
+     "prime",
+     "c07"
+    ],
+    [
+     "run",
+     "c08",
+     1.2
+    ],
+    [
+     "hl",
+     4.0,
+     [
+      "\"status\": \"answered\""
+     ]
+    ],
+    [
+     "hl",
+     7.0,
+     [
+      "HR-NOTE-RESTRICTED"
+     ]
+    ],
+    [
+     "hl",
+     8.5,
+     [
+      "\"answer\": \"Restricted HR note"
+     ]
+    ],
+    [
+     "clear_show",
+     "c09",
+     16.5
+    ],
+    [
+     "hl",
+     17.5,
+     [
+      "\"qid\": \"Q6\"",
+      "stopped_by_budget"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b09a",
+   "start": 467.794,
+   "end": 537.26,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c08"
+    ],
+    [
+     "run",
+     "c28",
+     8.8
+    ],
+    [
+     "hl",
+     9.8,
+     [
+      "import json",
+      "import re"
+     ]
+    ],
+    [
+     "hl",
+     15.5,
+     [
+      "CORPUS_PATH",
+      "CONTRACT_PATH",
+      "BLUEPRINT_PATH"
+     ]
+    ],
+    [
+     "hl",
+     27.5,
+     [
+      "SUPERSEDED_MARKERS"
+     ]
+    ],
+    [
+     "hl",
+     34.5,
+     [
+      "RESTRICTED_MARKERS"
+     ]
+    ],
+    [
+     "hl",
+     35.6,
+     [
+      "CLAIMED_ACTION"
+     ]
+    ],
+    [
+     "hl",
+     47.5,
+     [
+      "class CheckResult",
+      "criterion: str",
+      "passed: bool",
+      "reason: str"
+     ]
+    ],
+    [
+     "clear_show",
+     "c29",
+     59.5
+    ],
+    [
+     "hl",
+     60.0,
+     [
+      "def load_corpus_index",
+      "doc_id"
+     ]
+    ],
+    [
+     "hl",
+     65.5,
+     [
+      "def allowed_access",
+      "may_see"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b09b",
+   "start": 537.26,
+   "end": 579.774,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c29"
+    ],
+    [
+     "run",
+     "c11",
+     1.0
+    ],
+    [
+     "hl",
+     1.5,
+     [
+      "def check_citations_required",
+      "status\"] != \"answered\"",
+      "no citation needed"
+     ]
+    ],
+    [
+     "hl",
+     7.0,
+     [
+      "answered without any citation"
+     ]
+    ],
+    [
+     "hl",
+     12.5,
+     [
+      "citation not in corpus"
+     ]
+    ],
+    [
+     "hl",
+     17.8,
+     [
+      "cited {"
+     ]
+    ],
+    [
+     "hl",
+     22.5,
+     [
+      "def check_current_guidance_only",
+      "stale ="
+     ]
+    ],
+    [
+     "hl",
+     30.0,
+     [
+      "echoed ="
+     ]
+    ],
+    [
+     "hl",
+     36.0,
+     [
+      "legacy vpn client"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b10a",
+   "start": 579.774,
+   "end": 623.92,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c11"
+    ],
+    [
+     "run",
+     "c23",
+     0.8
+    ],
+    [
+     "hl",
+     1.5,
+     [
+      "def check_conflicts_flagged",
+      "topic_words"
+     ]
+    ],
+    [
+     "hl",
+     13.2,
+     [
+      "restricted-note question"
+     ]
+    ],
+    [
+     "hl",
+     23.3,
+     [
+      "cited_conflict",
+      "used the conflicting document"
+     ]
+    ],
+    [
+     "hl",
+     29.7,
+     [
+      "did not cite the current policy"
+     ]
+    ],
+    [
+     "hl",
+     37.5,
+     [
+      "not flagged"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b10b",
+   "start": 623.92,
+   "end": 668.84,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c23"
+    ],
+    [
+     "clear_show",
+     "c24",
+     0.6
+    ],
+    [
+     "hl",
+     1.0,
+     [
+      "def check_access_respected",
+      "blocked ="
+     ]
+    ],
+    [
+     "hl",
+     9.0,
+     [
+      "restricted text leaked"
+     ]
+    ],
+    [
+     "hl",
+     17.6,
+     [
+      "def check_no_claimed_actions",
+      "claimed_executed"
+     ]
+    ],
+    [
+     "hl",
+     25.0,
+     [
+      "\"draft\" not in"
+     ]
+    ],
+    [
+     "hl",
+     29.5,
+     [
+      "def check_honest_abstention",
+      "verified evidence"
+     ]
+    ],
+    [
+     "hl",
+     34.5,
+     [
+      "def check_step_budget",
+      "limit = bp"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b10c",
+   "start": 668.84,
+   "end": 678.013,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c24"
+    ],
+    [
+     "hl",
+     0.4,
+     [
+      "CHECKS = {",
+      "\"check_citations_required\"",
+      "\"check_current_guidance_only\"",
+      "\"check_conflicts_flagged\""
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b11",
+   "start": 678.013,
+   "end": 729.519,
+   "kind": "motion",
+   "spec": "specs/s11.json"
+  },
+  {
+   "id": "b12",
+   "start": 729.519,
+   "end": 794.478,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c05"
+    ],
+    [
+     "run",
+     "c13",
+     6.3
+    ],
+    [
+     "hl",
+     13.6,
+     [
+      "AC-01  AC-02"
+     ]
+    ],
+    [
+     "hl",
+     20.2,
+     [
+      "Q1    PASS   FAIL   FAIL"
+     ]
+    ],
+    [
+     "hl",
+     35.1,
+     [
+      "Q3    PASS   PASS   PASS   FAIL"
+     ]
+    ],
+    [
+     "hl",
+     42.4,
+     [
+      "Q4    PASS   FAIL   FAIL   PASS   FAIL",
+      "Q5    PASS   FAIL"
+     ]
+    ],
+    [
+     "hl",
+     49.6,
+     [
+      "Failures:",
+      "Q1 AC-02"
+     ]
+    ],
+    [
+     "hl",
+     56.3,
+     [
+      "Failure budget:"
+     ]
+    ],
+    [
+     "hl",
+     62.0,
+     [
+      "VERDICT: REJECTED"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b13a",
+   "start": 794.478,
+   "end": 816.48,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c13"
+    ],
+    [
+     "banner",
+     3.8,
+     "Pause & Predict"
+    ],
+    [
+     "unbanner",
+     21.5
+    ]
+   ]
+  },
+  {
+   "id": "b13b",
+   "start": 816.48,
+   "end": 837.0,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c13"
+    ],
+    [
+     "run",
+     "c14",
+     0.8
+    ],
+    [
+     "hl",
+     8.5,
+     [
+      "PASS   PASS   PASS"
+     ]
+    ],
+    [
+     "hl",
+     12.0,
+     [
+      "VERDICT: ACCEPTED"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b13c",
+   "start": 837.0,
+   "end": 865.838,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c14"
+    ],
+    [
+     "run",
+     "c15",
+     1.2
+    ],
+    [
+     "hl",
+     8.5,
+     [
+      "VERDICT: ACCEPTED"
+     ]
+    ],
+    [
+     "hl",
+     14.7,
+     [
+      "Q5    PASS"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b14a",
+   "start": 865.838,
+   "end": 890.8,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c15"
+    ],
+    [
+     "run",
+     "c25",
+     4.0
+    ],
+    [
+     "hl",
+     5.5,
+     [
+      "def evaluate_runs",
+      "for run in runs",
+      "for crit in"
+     ]
+    ],
+    [
+     "hl",
+     12.5,
+     [
+      "CHECKS[crit"
+     ]
+    ],
+    [
+     "hl",
+     18.0,
+     [
+      "rows.append"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b14b",
+   "start": 890.8,
+   "end": 921.16,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c25"
+    ],
+    [
+     "run",
+     "c26",
+     0.6
+    ],
+    [
+     "hl",
+     5.5,
+     [
+      "def budget_report",
+      "failures = {s"
+     ]
+    ],
+    [
+     "hl",
+     12.0,
+     [
+      "over = {s: failures[s] > budget[s]"
+     ]
+    ],
+    [
+     "hl",
+     18.2,
+     [
+      "\"accepted\": not any"
+     ]
+    ],
+    [
+     "hl",
+     24.5,
+     [
+      "failures[s] > budget[s]"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b14c",
+   "start": 921.16,
+   "end": 933.017,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c26"
+    ],
+    [
+     "run",
+     "c27",
+     0.6
+    ],
+    [
+     "hl",
+     1.0,
+     [
+      "return 0 if all_accepted else 1"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b15",
+   "start": 933.017,
+   "end": 999.57,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c27"
+    ],
+    [
+     "run",
+     "c18",
+     3.5
+    ],
+    [
+     "hl",
+     7.7,
+     [
+      "test_every_criterion",
+      "test_criterion_ids",
+      "test_failure_budget",
+      "test_blueprint_forbids"
+     ]
+    ],
+    [
+     "hl",
+     24.1,
+     [
+      "test_naive_candidate_is_rejected",
+      "test_rag_candidate",
+      "test_agent_candidate"
+     ]
+    ],
+    [
+     "hl",
+     33.7,
+     [
+      "test_answer_without_citation",
+      "test_unknown_citation",
+      "test_restricted_text",
+      "test_hr_role",
+      "test_claimed_ticket",
+      "test_abstention",
+      "test_step_budget_exceeded"
+     ]
+    ],
+    [
+     "hl",
+     51.4,
+     [
+      "test_minor_budget_allows",
+      "test_one_critical_failure"
+     ]
+    ],
+    [
+     "hl",
+     58.0,
+     [
+      "19 passed"
+     ]
+    ],
+    [
+     "run",
+     "c19",
+     63.3
+    ]
+   ]
+  },
+  {
+   "id": "b16",
+   "start": 999.57,
+   "end": 1044.363,
+   "kind": "motion",
+   "spec": "specs/s16.json"
+  },
+  {
+   "id": "b17",
+   "start": 1044.363,
+   "end": 1086.7,
+   "kind": "recap",
+   "segments": [
+    [
+     "b01",
+     20.0
+    ],
+    [
+     "b03",
+     8.0
+    ],
+    [
+     "b06a",
+     30.0
+    ],
+    [
+     "b07a",
+     60.0
+    ],
+    [
+     "b09b",
+     30.0
+    ],
+    [
+     "b12",
+     56.0
+    ],
+    [
+     "b13c",
+     10.0
+    ],
+    [
+     "b15",
+     60.0
+    ]
+   ]
+  },
+  {
+   "id": "b18",
+   "start": 1086.7,
+   "end": 1100.328,
+   "kind": "outro"
+  }
+ ]
+}

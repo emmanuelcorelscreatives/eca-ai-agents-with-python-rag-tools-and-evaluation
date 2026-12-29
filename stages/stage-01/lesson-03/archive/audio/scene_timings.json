@@ -1,0 +1,132 @@
+{
+  "master_duration": 1100.328,
+  "short_duration": 26.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the demo everyone applauded",
+      "start": 0.0,
+      "end": 37.113,
+      "duration": 37.113
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and lesson roadmap",
+      "start": 37.113,
+      "end": 81.592,
+      "duration": 44.479
+    },
+    {
+      "id": "s03",
+      "title": "Why vague requirements fail",
+      "start": 81.592,
+      "end": 123.511,
+      "duration": 41.919
+    },
+    {
+      "id": "s04",
+      "title": "Driving test: a checklist, not a feeling",
+      "start": 123.511,
+      "end": 165.744,
+      "duration": 42.233
+    },
+    {
+      "id": "s05",
+      "title": "The blueprint: purpose, users, inputs, outputs, limits",
+      "start": 165.744,
+      "end": 247.343,
+      "duration": 81.599
+    },
+    {
+      "id": "s06",
+      "title": "blueprint.json in the terminal",
+      "start": 247.343,
+      "end": 311.649,
+      "duration": 64.306
+    },
+    {
+      "id": "s07",
+      "title": "From blueprint to acceptance contract",
+      "start": 311.649,
+      "end": 407.642,
+      "duration": 95.993
+    },
+    {
+      "id": "s08",
+      "title": "Recording the Lesson 1 answers as candidates",
+      "start": 407.642,
+      "end": 467.794,
+      "duration": 60.153
+    },
+    {
+      "id": "s09",
+      "title": "checks.py line by line, part 1: citations and freshness",
+      "start": 467.794,
+      "end": 579.774,
+      "duration": 111.98
+    },
+    {
+      "id": "s10",
+      "title": "checks.py line by line, part 2: conflicts, access, actions",
+      "start": 579.774,
+      "end": 678.013,
+      "duration": 98.239
+    },
+    {
+      "id": "s11",
+      "title": "The failure budget",
+      "start": 678.013,
+      "end": 729.519,
+      "duration": 51.506
+    },
+    {
+      "id": "s12",
+      "title": "Failure first: evaluate the naive candidate",
+      "start": 729.519,
+      "end": 794.478,
+      "duration": 64.959
+    },
+    {
+      "id": "s13",
+      "title": "Pause and predict, then evaluate the RAG and agent candidates",
+      "start": 794.478,
+      "end": 865.838,
+      "duration": 71.359
+    },
+    {
+      "id": "s14",
+      "title": "evaluate.py line by line",
+      "start": 865.838,
+      "end": 933.017,
+      "duration": 67.18
+    },
+    {
+      "id": "s15",
+      "title": "pytest: 19 checks on the contract",
+      "start": 933.017,
+      "end": 999.57,
+      "duration": 66.553
+    },
+    {
+      "id": "s16",
+      "title": "Production reality check",
+      "start": 999.57,
+      "end": 1044.363,
+      "duration": 44.793
+    },
+    {
+      "id": "s17",
+      "title": "Recap montage",
+      "start": 1044.363,
+      "end": 1086.909,
+      "duration": 42.546
+    },
+    {
+      "id": "s18",
+      "title": "Outro",
+      "start": 1086.909,
+      "end": 1100.328,
+      "duration": 13.42
+    }
+  ]
+}

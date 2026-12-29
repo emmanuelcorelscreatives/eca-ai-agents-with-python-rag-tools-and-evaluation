@@ -1,0 +1,174 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 44,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Driving Test: A Checklist, Not a Feeling",
+   "accent": "Checklist",
+   "accent_color": "orange",
+   "subtitle": "Pass or fail on items you can watch and mark"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "exam",
+   "icon": "tabler:clipboard-check",
+   "color": "cyan",
+   "label": "Examiner Checklist",
+   "sublabel": "Not \"drove nicely\"",
+   "t_in": -1,
+   "x": 330,
+   "y": 400,
+   "w": 520,
+   "h": 200
+  },
+  {
+   "id": "stop",
+   "icon": "lucide:octagon",
+   "color": "red",
+   "label": "Full Stop at the Line",
+   "sublabel": "Pass or fail",
+   "t_in": 7.5,
+   "x": 930,
+   "y": 380,
+   "w": 480,
+   "h": 190
+  },
+  {
+   "id": "speed",
+   "icon": "lucide:gauge",
+   "color": "orange",
+   "label": "Under the Speed Limit",
+   "sublabel": "Pass or fail",
+   "t_in": 9.5,
+   "x": 930,
+   "y": 580,
+   "w": 480,
+   "h": 190
+  },
+  {
+   "id": "cone",
+   "icon": "lucide:traffic-cone",
+   "color": "orange",
+   "label": "No Cone Hit Reversing",
+   "sublabel": "Pass or fail",
+   "t_in": 12.1,
+   "x": 930,
+   "y": 760,
+   "w": 480,
+   "h": 190
+  },
+  {
+   "id": "minor",
+   "icon": "lucide:list-checks",
+   "color": "green",
+   "label": "Minor Faults Allowed",
+   "sublabel": "Set in advance",
+   "t_in": 17.8,
+   "x": 1560,
+   "y": 400,
+   "w": 520,
+   "h": 190
+  },
+  {
+   "id": "serious",
+   "icon": "lucide:ban",
+   "color": "red",
+   "label": "One Serious Fault",
+   "sublabel": "Fails the test",
+   "t_in": 21,
+   "x": 1560,
+   "y": 620,
+   "w": 520,
+   "h": 190
+  },
+  {
+   "id": "m1",
+   "icon": "phosphor:blueprint",
+   "color": "cyan",
+   "label": "Blueprint = Route and Rules",
+   "sublabel": "What the agent is for",
+   "t_in": 25.5,
+   "x": 330,
+   "y": 975,
+   "w": 520,
+   "h": 160
+  },
+  {
+   "id": "m2",
+   "icon": "tabler:checklist",
+   "color": "green",
+   "label": "Contract = Checklist",
+   "sublabel": "Seven pass/fail criteria",
+   "t_in": 29.6,
+   "x": 930,
+   "y": 975,
+   "w": 500,
+   "h": 160
+  },
+  {
+   "id": "m3",
+   "icon": "lucide:gauge",
+   "color": "orange",
+   "label": "Budget = Fault Rules",
+   "sublabel": "How many, of which kind",
+   "t_in": 33,
+   "x": 1560,
+   "y": 975,
+   "w": 520,
+   "h": 160
+  },
+  {
+   "id": "py",
+   "icon": "brand:python",
+   "color": "purple",
+   "label": "Examiner = Python Function",
+   "sublabel": "No personal opinion",
+   "t_in": 38,
+   "x": 330,
+   "y": 660,
+   "w": 520,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "exam",
+   "to": "stop",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 7.7
+  },
+  {
+   "from": "exam",
+   "to": "speed",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 9.7
+  },
+  {
+   "from": "exam",
+   "to": "cone",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 12.3
+  },
+  {
+   "from": "stop",
+   "to": "minor",
+   "type": "curve",
+   "color": "green",
+   "t_in": 18
+  },
+  {
+   "from": "speed",
+   "to": "serious",
+   "type": "straight",
+   "color": "red",
+   "t_in": 21.2
+  }
+ ]
+}
