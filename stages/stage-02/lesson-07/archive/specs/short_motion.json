@@ -1,0 +1,69 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 18,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Accepted Is Not Valid",
+   "accent": "Not Valid",
+   "accent_color": "cyan",
+   "subtitle": "Schema checks fields, types, and citations"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "json",
+   "icon": "lucide:file-json",
+   "color": "orange",
+   "label": "Loose JSON",
+   "sublabel": "Citation missing",
+   "t_in": -1,
+   "x": 420,
+   "y": 520,
+   "w": 560,
+   "h": 200
+  },
+  {
+   "id": "schema",
+   "icon": "lucide:file-check",
+   "color": "cyan",
+   "label": "Pydantic Schema",
+   "sublabel": "Fields and types",
+   "t_in": 4,
+   "x": 1100,
+   "y": 520,
+   "w": 580,
+   "h": 200
+  },
+  {
+   "id": "reject",
+   "icon": "lucide:ban",
+   "color": "red",
+   "label": "Reject the Reply",
+   "sublabel": "Do not pass it on",
+   "t_in": 9,
+   "x": 1680,
+   "y": 520,
+   "w": 500,
+   "h": 200
+  }
+ ],
+ "connectors": [
+  {
+   "from": "json",
+   "to": "schema",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 4.2
+  },
+  {
+   "from": "schema",
+   "to": "reject",
+   "type": "straight",
+   "color": "red",
+   "t_in": 9.2
+  }
+ ]
+}

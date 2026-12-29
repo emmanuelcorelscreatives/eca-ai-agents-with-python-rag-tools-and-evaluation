@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 58,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 7: Strict Structured Outputs",
+   "accent": "Structured Outputs",
+   "accent_color": "cyan",
+   "subtitle": "Answer, citation, and ticket schemas in Pydantic v2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l6",
+   "icon": "lucide:repeat",
+   "color": "orange",
+   "label": "Lesson 6 Replay",
+   "sublabel": "Repeatable fixtures",
+   "t_in": -1,
+   "x": 420,
+   "y": 360,
+   "w": 620,
+   "h": 180
+  },
+  {
+   "id": "l7",
+   "icon": "lucide:file-check",
+   "color": "cyan",
+   "label": "Lesson 7 Schemas",
+   "sublabel": "Validated model output",
+   "t_in": -1,
+   "x": 1280,
+   "y": 360,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "cite",
+   "icon": "lucide:quote",
+   "color": "green",
+   "label": "Citation",
+   "sublabel": "Source, quote, and span",
+   "t_in": 8,
+   "x": 360,
+   "y": 760,
+   "w": 520,
+   "h": 190
+  },
+  {
+   "id": "ans",
+   "icon": "lucide:message-square",
+   "color": "cyan",
+   "label": "Answer",
+   "sublabel": "Text, citations, confidence",
+   "t_in": 16,
+   "x": 960,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "tic",
+   "icon": "lucide:ticket",
+   "color": "orange",
+   "label": "Ticket",
+   "sublabel": "Id, category, priority",
+   "t_in": 24,
+   "x": 1560,
+   "y": 760,
+   "w": 520,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "l6",
+   "to": "l7",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 1
+  },
+  {
+   "from": "l7",
+   "to": "cite",
+   "type": "curve",
+   "color": "green",
+   "t_in": 8.2
+  },
+  {
+   "from": "l7",
+   "to": "ans",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 16.2
+  },
+  {
+   "from": "l7",
+   "to": "tic",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 24.2
+  }
+ ]
+}

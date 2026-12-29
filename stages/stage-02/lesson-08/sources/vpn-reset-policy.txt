@@ -1,0 +1,1 @@
+VPN reset policy. If the VPN client fails after a password change, reset the saved profile and sign in again. Do not delete the device certificate unless support asks you to.

@@ -1,0 +1,30 @@
+{
+  "lesson": 7,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 7: Strict Structured Outputs with Pydantic v2",
+    "url": "https://youtu.be/Fh8Hu5zeOqg",
+    "visibility": "members"
+  },
+  "youtube_short": {
+    "title": "JSON Accepted, Citation Missing? Check the Schema (2027)",
+    "url": "https://youtube.com/shorts/64hlFDuo3u8",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 2,
+    "lecture": 7,
+    "title": "Lesson 7: Strict Structured Outputs with Pydantic v2 Schemas (2027)",
+    "resources": [
+      "Lesson_07_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "Udemy is still processing the Lesson 7 video"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

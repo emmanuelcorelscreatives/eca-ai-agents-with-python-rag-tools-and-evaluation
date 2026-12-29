@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 7 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 7 Cheat Sheet: Strict Structured Outputs with Pydantic v2</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 2, Lesson 7</div>
+
+<h2>Printed form: four ideas</h2>
+<table>
+<tr><th>Form</th><th>Schema</th><th>Rule</th></tr>
+<tr><td>Labeled box</td><td>Field</td><td>Each key has a type and a constraint.</td></tr>
+<tr><td>Printed choices</td><td>Enum</td><td>Category and priority accept only the listed values.</td></tr>
+<tr><td>Rule across boxes</td><td>Model validator</td><td>A grounded answer needs a citation. An abstention must not cite a source.</td></tr>
+<tr><td>Margin scribble</td><td>Extra field</td><td><code>extra="forbid"</code> rejects unexpected keys.</td></tr>
+</table>
+
+<h2>Commands</h2>
+<pre>cd stages/stage-02/lesson-07
+uv sync --locked
+uv run python naive/loose_parser.py samples/loose_missing_citation.json
+uv run python -m helpdesk_schemas.demo --answer valid_answer.json
+uv run python -m helpdesk_schemas.demo --answer missing_citation.json
+uv run python -m helpdesk_schemas.demo --answer bad_confidence.json
+uv run python -m helpdesk_schemas.demo --answer extra_field.json
+uv run python -m helpdesk_schemas.demo --ticket valid_ticket.json
+uv run python -m helpdesk_schemas.demo --ticket bad_ticket.json
+uv run python -m pytest -v</pre>
+
+<h2>Schemas</h2>
+<table>
+<tr><th>Model</th><th>Fields</th><th>Rejects</th></tr>
+<tr><td><code>Citation</code></td><td><code>source_id</code>, <code>quote</code>, <code>start</code>, <code>end</code></td><td>Empty source or quote, negative start, <code>end &lt;= start</code></td></tr>
+<tr><td><code>Answer</code></td><td><code>text</code>, <code>citations</code>, <code>confidence</code>, <code>abstained</code></td><td>No citation unless abstained, confidence outside 0 to 1, extra fields</td></tr>
+<tr><td><code>Ticket</code></td><td><code>ticket_id</code>, <code>category</code>, <code>priority</code>, <code>summary</code>, <code>answer</code></td><td>Id not matching <code>HD-</code> plus four digits, unknown category or priority, summary shorter than 8</td></tr>
+</table>
+
+<h2>What the demos print</h2>
+<table>
+<tr><th>Demo</th><th>Result</th></tr>
+<tr><td>Loose parser</td><td><code>ACCEPTED</code> even though the citation is missing and confidence is <code>high</code></td></tr>
+<tr><td>Valid answer</td><td><code>VALID ANSWER</code>, citations 1, confidence 0.91, span <code>vpn-reset-policy [18:66]</code></td></tr>
+<tr><td>Missing citation</td><td><code>a grounded answer needs at least one citation</code></td></tr>
+<tr><td>Bad confidence</td><td><code>confidence: Input should be a valid number</code></td></tr>
+<tr><td>Extra field</td><td><code>debug_note: Extra inputs are not permitted</code></td></tr>
+<tr><td>Valid ticket</td><td><code>VALID TICKET</code>, <code>HD-1042</code>, category vpn, priority normal</td></tr>
+<tr><td>Bad ticket</td><td>3 errors: ticket id pattern, priority enum, summary length</td></tr>
+<tr><td>pytest</td><td><code>12 passed</code></td></tr>
+</table>
+
+<h2>Production note</h2>
+<p>A schema proves shape, not truth. Keep rejected field paths in the log. Do not loosen <code>extra="forbid"</code> to make a noisy model pass. Confidence is a bounded number, not proof that the answer is correct.</p>
+</body></html>

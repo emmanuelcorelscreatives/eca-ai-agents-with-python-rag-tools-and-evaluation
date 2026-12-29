@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,The parser printed
+Dialogue: 0,0:00:01.00,0:00:01.48,Default,,0,0,0,,accepted,
+Dialogue: 0,0:00:02.30,0:00:03.24,Default,,0,0,0,,but the citation was
+Dialogue: 0,0:00:03.24,0:00:04.48,Default,,0,0,0,,missing and the
+Dialogue: 0,0:00:04.48,0:00:05.60,Default,,0,0,0,,confidence was the word
+Dialogue: 0,0:00:05.60,0:00:05.94,Default,,0,0,0,,high.
+Dialogue: 0,0:00:07.04,0:00:08.46,Default,,0,0,0,,A Pydantic schema checks
+Dialogue: 0,0:00:08.46,0:00:08.98,Default,,0,0,0,,the fields,
+Dialogue: 0,0:00:09.64,0:00:09.86,Default,,0,0,0,,the types,
+Dialogue: 0,0:00:10.56,0:00:11.44,Default,,0,0,0,,and the citation rule,
+Dialogue: 0,0:00:11.90,0:00:13.12,Default,,0,0,0,,and it rejects the reply
+Dialogue: 0,0:00:13.12,0:00:14.26,Default,,0,0,0,,instead of passing it
+Dialogue: 0,0:00:14.26,0:00:14.46,Default,,0,0,0,,on.

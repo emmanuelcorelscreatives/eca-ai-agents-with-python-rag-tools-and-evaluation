@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6 and 7. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7 and 8. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -21,6 +21,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 5: Provider-Agnostic Model Clients, Timeouts, Bounded Retries & Version Pinning](#lesson-5-provider-agnostic-model-clients-timeouts-bounded-retries--version-pinning)
 - [Lesson 6: Deterministic Mock Clients & Replay Fixtures for Fast, Zero-Cost pytest Runs](#lesson-6-deterministic-mock-clients--replay-fixtures-for-fast-zero-cost-pytest-runs)
 - [Lesson 7: Strict Structured Outputs with Pydantic v2: Designing Answer, Citation & Ticket Schemas](#lesson-7-strict-structured-outputs-with-pydantic-v2-designing-answer-citation--ticket-schemas)
+- [Lesson 8: Handling Refusals, Truncation, Validation Retries & Separating Valid JSON from True Content](#lesson-8-handling-refusals-truncation-validation-retries--separating-valid-json-from-true-content)
 
 ## Environment Setup
 
@@ -3372,3 +3373,278 @@ tests/test_schemas.py::test_loose_parser_accepts_missing_citation PASSED [100%]
 | Confidence word | Accepted | Rejected, must be a number from 0 to 1 |
 | Extra field | Accepted | Rejected by `extra="forbid"` |
 | Ticket id and priority | Not checked | Pattern and enum |
+
+## Lesson 8: Handling Refusals, Truncation, Validation Retries & Separating Valid JSON from True Content
+
+Folder: `stages/stage-02/lesson-08/`
+
+Lesson 7 checked the shape of an answer. This lesson checks why the model stopped, and whether a citation that passed the schema is actually in the source. A naive handler retries a refusal as if it were bad JSON, and it accepts well-formed JSON whose quote does not match the source span. The classified loop stops on a refusal, retries truncation and validation failures, checks the citation against the source, and never uses more than three attempts.
+
+### Setup
+
+```bash
+cd stages/stage-02/lesson-08
+uv sync
+```
+
+### Failure first: the naive handler
+
+```python
+  1  """Failure-first handler: accept any JSON object, and retry every other reply the same way."""
+  2  
+  3  import argparse
+  4  import json
+  5  
+  6  from helpdesk_retries.scripted import load_case
+  7  
+  8  
+  9  def naive_handle(replies: list[dict], max_attempts: int = 3) -> None:
+ 10      for attempt, reply in enumerate(replies[:max_attempts], start=1):
+ 11          content = reply.get("content", "")
+ 12          reason = reply.get("finish_reason", "stop")
+ 13          print(f"attempt {attempt}: finish_reason={reason}")
+ 14          try:
+ 15              parsed = json.loads(content)
+ 16          except json.JSONDecodeError:
+ 17              print("  NAIVE: not JSON, retry the same way")
+ 18              continue
+ 19          if isinstance(parsed, dict) and ("text" in parsed or "answer" in parsed):
+ 20              print("  NAIVE ACCEPTED: JSON parsed and has text")
+ 21              print(f"  text: {parsed.get('text') or parsed.get('answer')}")
+ 22              return
+ 23          print("  NAIVE: JSON object missing text, retry the same way")
+ 24      print("NAIVE STOPPED: attempts used, no distinction between refusal, truncation, and bad JSON")
+```
+
+The naive handler tries `json.loads` and retries anything that is not JSON. It does not read `finish_reason` before retrying. If the object has `text` or `answer`, it accepts the reply.
+
+```bash
+uv run python naive/naive_handler.py --case refusal.json
+```
+
+```text
+case: samples/refusal.json
+attempt 1: finish_reason=refusal
+  NAIVE: not JSON, retry the same way
+attempt 2: finish_reason=stop
+  NAIVE ACCEPTED: JSON parsed and has text
+  text: Reset the saved VPN profile and sign in again.
+```
+
+Attempt 1 has `finish_reason=refusal`. The handler prints `NAIVE: not JSON, retry the same way`. Attempt 2 is accepted. The refusal was treated as a parse error.
+
+```bash
+uv run python naive/naive_handler.py --case well_formed_wrong.json
+```
+
+```text
+case: samples/well_formed_wrong.json
+attempt 1: finish_reason=stop
+  NAIVE ACCEPTED: JSON parsed and has text
+  text: Delete the device certificate to fix the VPN.
+```
+
+The JSON parses and has text, so the naive handler accepts advice to delete the device certificate. The source policy says not to delete the device certificate unless support asks.
+
+### Refusal and truncation
+
+```python
+ 59  def run_loop(replies: list[dict], max_attempts: int = MAX_ATTEMPTS) -> Outcome:
+ 60      sources = load_sources()
+ 61      log: list[str] = []
+ 62      used = 0
+ 63      for reply in replies:
+ 64          if used >= max_attempts:
+ 65              break
+ 66          used += 1
+ 67          reason = reply.get("finish_reason", "stop")
+ 68          content = reply.get("content", "")
+ 69          log.append(f"attempt {used}: finish_reason={reason}")
+ 70  
+ 71          if reason == "refusal":
+ 72              log.append("  REFUSED: the model declined, so this is not retried as bad JSON")
+ 73              return Outcome("refused", used, "model refusal", log)
+ 74  
+ 75          if reason == "length":
+ 76              log.append("  TRUNCATED: finish_reason is length, JSON is incomplete")
+ 77              if used >= max_attempts:
+ 78                  break
+ 79              log.append("  retry: ask again for one complete JSON object")
+ 80              continue
+```
+
+Line 71 returns `refused` when `finish_reason` is `refusal`, so the next reply is not read. Line 75 logs a truncated reply when `finish_reason` is `length`, and retries while attempts remain.
+
+### Parse errors and validation retries
+
+```python
+ 82          try:
+ 83              json.loads(content)
+ 84          except json.JSONDecodeError as exc:
+ 85              log.append(f"  INVALID JSON: {exc.msg}")
+ 86              if used >= max_attempts:
+ 87                  break
+ 88              log.append("  retry: send the parse error back")
+ 89              continue
+ 90  
+ 91          try:
+ 92              answer = Answer.model_validate_json(content)
+ 93          except ValidationError as exc:
+ 94              log.append(f"  VALIDATION FAILED: {schema_errors(exc)}")
+ 95              if used >= max_attempts:
+ 96                  break
+ 97              log.append("  retry: send the validation errors back")
+ 98              continue
+```
+
+A JSON decode error is retried with the parse error. A Pydantic validation error is retried with the validation errors. Both retries stop at the attempt limit.
+
+### Content check
+
+```python
+ 29  def content_errors(answer: Answer, sources: dict[str, str]) -> list[str]:
+ 30      errors: list[str] = []
+ 31      if answer.abstained:
+ 32          return errors
+ 33      for cite in answer.citations:
+ 34          source = sources.get(cite.source_id)
+ 35          if source is None:
+ 36              errors.append(f"unknown source_id {cite.source_id}")
+ 37              continue
+ 38          if cite.end > len(source):
+ 39              errors.append(f"{cite.source_id} span [{cite.start}:{cite.end}] is past the end of the source")
+ 40              continue
+ 41          span = source[cite.start:cite.end]
+ 42          if span != cite.quote:
+ 43              errors.append(
+ 44                  f"{cite.source_id} span [{cite.start}:{cite.end}] does not match the quote"
+ 45              )
+ 46          elif cite.quote not in source:
+ 47              errors.append(f"quote is not in {cite.source_id}")
+ 48      return errors
+```
+
+After the schema passes, each citation is checked against the named source. The slice from `start` to `end` must equal the quote. A valid citation object can still fail this check.
+
+### Classified demos
+
+```bash
+uv run python -m helpdesk_retries.demo --case refusal.json
+uv run python -m helpdesk_retries.demo --case truncated_then_valid.json
+uv run python -m helpdesk_retries.demo --case invalid_then_valid.json
+uv run python -m helpdesk_retries.demo --case well_formed_wrong.json
+uv run python -m helpdesk_retries.demo --case wrong_then_true.json
+uv run python -m helpdesk_retries.demo --case always_invalid.json
+uv run python -m helpdesk_retries.demo --case valid_true.json
+uv run pytest -v
+```
+
+```text
+case: samples/refusal.json
+attempt 1: finish_reason=refusal
+  REFUSED: the model declined, so this is not retried as bad JSON
+RESULT: refused after 1 attempt(s)
+```
+
+```text
+case: samples/truncated_then_valid.json
+attempt 1: finish_reason=length
+  TRUNCATED: finish_reason is length, JSON is incomplete
+  retry: ask again for one complete JSON object
+attempt 2: finish_reason=stop
+  ACCEPTED: schema passed and citation matches the source
+  text: Reset the saved VPN profile and sign in again.
+  citation: vpn-reset-policy [67:108]
+RESULT: accepted after 2 attempt(s)
+```
+
+```text
+case: samples/invalid_then_valid.json
+attempt 1: finish_reason=stop
+  VALIDATION FAILED: (model): Value error, a grounded answer needs at least one citation
+  retry: send the validation errors back
+attempt 2: finish_reason=stop
+  ACCEPTED: schema passed and citation matches the source
+  text: Reset the saved VPN profile and sign in again.
+  citation: vpn-reset-policy [67:108]
+RESULT: accepted after 2 attempt(s)
+```
+
+```text
+case: samples/well_formed_wrong.json
+attempt 1: finish_reason=stop
+  SCHEMA PASSED, CONTENT REJECTED
+  vpn-reset-policy span [67:96] does not match the quote
+  retry: the JSON is valid, but the citation is not true
+GAVE UP: no further reply after 1 attempt(s), bounded at 3
+RESULT: gave_up after 1 attempt(s)
+```
+
+```text
+case: samples/wrong_then_true.json
+attempt 1: finish_reason=stop
+  SCHEMA PASSED, CONTENT REJECTED
+  vpn-reset-policy span [67:96] does not match the quote
+  retry: the JSON is valid, but the citation is not true
+attempt 2: finish_reason=stop
+  ACCEPTED: schema passed and citation matches the source
+  text: Reset the saved VPN profile and sign in again.
+  citation: vpn-reset-policy [67:108]
+RESULT: accepted after 2 attempt(s)
+```
+
+```text
+case: samples/always_invalid.json
+attempt 1: finish_reason=stop
+  VALIDATION FAILED: (model): Value error, a grounded answer needs at least one citation
+  retry: send the validation errors back
+attempt 2: finish_reason=stop
+  VALIDATION FAILED: (model): Value error, a grounded answer needs at least one citation
+  retry: send the validation errors back
+attempt 3: finish_reason=stop
+  VALIDATION FAILED: (model): Value error, a grounded answer needs at least one citation
+GAVE UP: 3 attempt(s), bounded at 3
+RESULT: gave_up after 3 attempt(s)
+```
+
+```text
+case: samples/valid_true.json
+attempt 1: finish_reason=stop
+  ACCEPTED: schema passed and citation matches the source
+  text: Reset the saved VPN profile and sign in again.
+  citation: vpn-reset-policy [67:108]
+RESULT: accepted after 1 attempt(s)
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-02/lesson-08/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-02/lesson-08
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_retries.py::test_refusal_stops_without_retry PASSED           [ 10%]
+tests/test_retries.py::test_truncation_retries_then_accepts PASSED       [ 20%]
+tests/test_retries.py::test_validation_failure_retries_then_accepts PASSED [ 30%]
+tests/test_retries.py::test_well_formed_wrong_citation_is_rejected PASSED [ 40%]
+tests/test_retries.py::test_wrong_content_then_true_citation_is_accepted PASSED [ 50%]
+tests/test_retries.py::test_bounded_retries_give_up_at_three PASSED      [ 60%]
+tests/test_retries.py::test_valid_true_answer_is_accepted_on_first_attempt PASSED [ 70%]
+tests/test_retries.py::test_content_check_requires_quote_to_match_span PASSED [ 80%]
+tests/test_retries.py::test_unknown_source_is_a_content_error PASSED     [ 90%]
+tests/test_retries.py::test_max_attempts_never_reads_a_fourth_reply PASSED [100%]
+
+============================== 10 passed in 0.14s ==============================
+```
+
+### Naive handler vs. classified loop
+
+| Reply | Naive handler | Classified loop |
+|---|---|---|
+| Refusal | Retries it as not JSON | Returns `refused` after 1 attempt |
+| Truncated, `finish_reason=length` | Retries it as not JSON | Logs `TRUNCATED` and retries for complete JSON |
+| Schema failure | Depends on whether JSON parses | Retries with the validation errors |
+| Valid JSON, wrong citation | Accepts it | `SCHEMA PASSED, CONTENT REJECTED` |
+| Repeated schema failure | No content distinction | Gives up at 3 attempts |

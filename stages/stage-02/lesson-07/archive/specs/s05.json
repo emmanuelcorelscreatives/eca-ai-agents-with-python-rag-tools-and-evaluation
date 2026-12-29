@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 61,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Citation, Then Answer, Then Ticket",
+   "accent": "Then Ticket",
+   "accent_color": "cyan",
+   "subtitle": "Each model forbids extra fields"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cite",
+   "icon": "lucide:quote",
+   "color": "green",
+   "label": "Citation",
+   "sublabel": "source_id, quote, start, end",
+   "t_in": -1,
+   "x": 960,
+   "y": 300,
+   "w": 680,
+   "h": 170
+  },
+  {
+   "id": "ans",
+   "icon": "lucide:message-square",
+   "color": "cyan",
+   "label": "Answer",
+   "sublabel": "text, citations, confidence",
+   "t_in": 10,
+   "x": 960,
+   "y": 560,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "tic",
+   "icon": "lucide:ticket",
+   "color": "orange",
+   "label": "Ticket",
+   "sublabel": "HD-1042 and nested answer",
+   "t_in": 20,
+   "x": 960,
+   "y": 830,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "ok",
+   "icon": "lucide:check",
+   "color": "green",
+   "label": "Valid Shape",
+   "sublabel": "Accepted fields printed",
+   "t_in": 32,
+   "x": 400,
+   "y": 830,
+   "w": 500,
+   "h": 170
+  },
+  {
+   "id": "bad",
+   "icon": "lucide:circle-alert",
+   "color": "red",
+   "label": "Field Errors",
+   "sublabel": "Path and message",
+   "t_in": 38,
+   "x": 1540,
+   "y": 560,
+   "w": 500,
+   "h": 170
+  }
+ ],
+ "connectors": [
+  {
+   "from": "cite",
+   "to": "ans",
+   "type": "straight",
+   "color": "green",
+   "t_in": 10.2
+  },
+  {
+   "from": "ans",
+   "to": "tic",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 20.2
+  },
+  {
+   "from": "tic",
+   "to": "ok",
+   "type": "curve",
+   "color": "green",
+   "t_in": 32.2
+  },
+  {
+   "from": "ans",
+   "to": "bad",
+   "type": "curve",
+   "color": "red",
+   "t_in": 38.2
+  }
+ ]
+}

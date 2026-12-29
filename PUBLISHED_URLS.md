@@ -11,9 +11,11 @@
 | Lesson 4 | Lesson 4: Mapping Trust Boundaries & Data Classification (2027) | https://youtu.be/w8ghV-PjFUE (Members-only) | https://youtube.com/shorts/uLy4VoJpgjA (Public) | Section 1 / Lecture 4 (with Lesson_04_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 5 | Lesson 5: Model Clients, Timeouts, Retries & Version Pinning (2027) | https://youtu.be/kg201TyZiac (Members-only) | https://youtube.com/shorts/V4tetaGO_2Q (Public) | Section 2 / Lecture 5 (with Lesson_05_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 6 | Lesson 6: Deterministic Mock Clients & Replay Fixtures for pytest (2027) | https://youtu.be/Abk1R6X4FoY (Members-only) | https://youtube.com/shorts/qTfKc_npsvA (Public) | Section 2 / Lecture 6 (with Lesson_06_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 7 | Lesson 7: Strict Structured Outputs with Pydantic v2 Schemas (2027) | https://youtu.be/Fh8Hu5zeOqg (Members-only) | https://youtube.com/shorts/64hlFDuo3u8 (Public) | Section 2 / Lecture 7 (with Lesson_07_Cheat_Sheet.pdf + GitHub external resource + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
 - **Lesson 4 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 4 video. Lecture 1 now has the updated commands PDF.
 - **Lesson 5 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 5 video.
 - **Lesson 6 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 6 video.
+- **Lesson 7 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 7 video.

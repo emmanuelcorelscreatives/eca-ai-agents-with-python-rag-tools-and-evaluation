@@ -1,0 +1,1 @@
+The parser printed accepted, but the citation was missing and the confidence was the word high. A Pydantic schema checks the fields, the types, and the citation rule, and it rejects the reply instead of passing it on.

@@ -1,0 +1,1 @@
+Printer queue. If a print job stays queued, cancel that job and restart the print spooler. Do not reinstall the printer driver for a single stuck job.

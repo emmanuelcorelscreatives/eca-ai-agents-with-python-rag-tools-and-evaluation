@@ -1,0 +1,15 @@
+{
+  "title": "JSON Accepted, Citation Missing? Check the Schema (2027)",
+  "description": "The parser printed accepted, but the citation was missing and the confidence was the word high. See how a Pydantic schema checks the fields, the types, and the citation rule.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #pydantic #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "pydantic",
+    "structured outputs",
+    "python"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Do you validate model JSON with a schema, or only check that it parses? Tell us below."
+}

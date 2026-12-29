@@ -13,6 +13,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 2, Lesson 5: Provider-Agnostic Model Clients, Timeouts, Bounded Retries & Version Pinning](stages/stage-02/lesson-05/README.md) — one client interface over mock, Ollama, and cloud APIs, timeouts, bounded retries, version pinning, 13 offline pytest checks, and [Lesson 5 cheat sheet](stages/stage-02/lesson-05/Lesson_05_Cheat_Sheet.pdf)
 - [Stage 2, Lesson 6: Deterministic Mock Clients & Replay Fixtures for Fast, Zero-Cost pytest Runs](stages/stage-02/lesson-06/README.md) — recorded fixtures and a replay client for fast, zero-cost pytest runs, and [Lesson 6 cheat sheet](stages/stage-02/lesson-06/Lesson_06_Cheat_Sheet.pdf)
 - [Stage 2, Lesson 7: Strict Structured Outputs with Pydantic v2: Designing Answer, Citation & Ticket Schemas](stages/stage-02/lesson-07/README.md) — validated answer, citation and ticket models, and [Lesson 7 cheat sheet](stages/stage-02/lesson-07/Lesson_07_Cheat_Sheet.pdf)
+- [Stage 2, Lesson 8: Handling Refusals, Truncation, Validation Retries & Separating Valid JSON from True Content](stages/stage-02/lesson-08/README.md) — retry loop that stops on refusals, retries truncation and validation failures, and rejects well-formed but wrong citations, and [Lesson 8 cheat sheet](stages/stage-02/lesson-08/Lesson_08_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy

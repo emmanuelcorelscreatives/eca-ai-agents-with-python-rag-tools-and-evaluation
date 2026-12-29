@@ -1,0 +1,1041 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.720
+The help desk asked the model for a JSON answer, and the parser printed ACCEPTED.
+
+2
+00:00:05.880 --> 00:00:09.160
+The reply had an answer sentence, and it had a confidence value.
+
+3
+00:00:10.040 --> 00:00:11.160
+It did not have a citation.
+
+4
+00:00:11.920 --> 00:00:14.300
+The confidence was the word high, not a number.
+
+5
+00:00:15.220 --> 00:00:20.480
+A later step that expected a source id and a numeric score would fail, or worse, it
+would
+
+6
+00:00:20.480 --> 00:00:22.440
+show an unsupported answer to an employee.
+
+7
+00:00:23.180 --> 00:00:27.120
+The JSON was well formed. The content was not a valid help-desk answer.
+
+8
+00:00:27.120 --> 00:00:29.660
+That is the difference this lesson teaches.
+
+9
+00:00:30.460 --> 00:00:33.440
+Parsing JSON only proves the brackets and quotes are legal.
+
+10
+00:00:34.080 --> 00:00:38.480
+A schema proves the fields, the types, and the rules between fields are the ones the
+
+11
+00:00:38.480 --> 00:00:39.700
+agent is allowed to use.
+
+12
+00:00:40.300 --> 00:00:43.420
+Welcome back to AI Agents with Python 2027,
+
+13
+00:00:43.940 --> 00:00:45.560
+RAG, Tools and Evaluation.
+
+14
+00:00:46.940 --> 00:00:49.540
+I'm Emmanuel Corels, and this is Lesson 7:
+
+15
+00:00:50.220 --> 00:00:52.960
+strict structured outputs with Pydantic version 2,
+
+16
+00:00:52.960 --> 00:00:56.660
+designing answer, citation, and ticket schemas.
+
+17
+00:00:57.400 --> 00:01:02.440
+In Lesson 6 we made the test double repeatable by recording fixtures and replaying
+them.
+
+18
+00:01:03.200 --> 00:01:05.600
+Today we check the shape of the model output itself.
+
+19
+00:01:06.480 --> 00:01:07.480
+You will build three models.
+
+20
+00:01:08.360 --> 00:01:11.260
+Citation records one quoted span from a retrieved document.
+
+21
+00:01:11.980 --> 00:01:18.520
+Answer holds the reply, the citations, a confidence between zero and one, and an
+abstention flag.
+
+22
+00:01:18.520 --> 00:01:25.460
+Ticket wraps one validated answer with a ticket id, a category, a priority, and a
+summary.
+
+23
+00:01:26.420 --> 00:01:29.980
+The files for this lesson are in the Lesson 7 folder of the course repository,
+
+24
+00:01:30.620 --> 00:01:33.660
+stages, stage-02, lesson-07.
+
+25
+00:01:34.420 --> 00:01:38.560
+Every command and the line-by-line notes are also in the downloadable commands
+guide.
+
+26
+00:01:39.120 --> 00:01:40.040
+Start with the failure.
+
+27
+00:01:40.820 --> 00:01:45.740
+The file naive/loose_parser.py is the failure-first example in the Lesson
+
+28
+00:01:45.740 --> 00:01:46.560
+7 folder.
+
+29
+00:01:47.280 --> 00:01:47.920
+Open it.
+
+30
+00:01:48.500 --> 00:01:53.300
+Loose parse loads the text with json loads, so the only thing it checks first is
+that
+
+31
+00:01:53.300 --> 00:01:54.080
+the text is JSON.
+
+32
+00:01:54.800 --> 00:01:57.560
+If the top level is not an object, it rejects the reply.
+
+33
+00:01:58.420 --> 00:02:01.800
+If the object has neither answer nor text, it rejects the reply.
+
+34
+00:02:02.600 --> 00:02:05.760
+Anything else is accepted, and the object is printed back.
+
+35
+00:02:06.460 --> 00:02:07.620
+There is no check for citations.
+
+36
+00:02:08.540 --> 00:02:10.420
+There is no check that confidence is a number.
+
+37
+00:02:11.180 --> 00:02:12.600
+There is no check for extra fields.
+
+38
+00:02:13.320 --> 00:02:14.220
+Now look at the sample,
+
+39
+00:02:14.740 --> 00:02:18.400
+samples/loose_missing_citation.json.
+
+40
+00:02:19.160 --> 00:02:20.320
+It has an answer sentence,
+
+41
+00:02:20.860 --> 00:02:25.060
+Reset the VPN client and sign in again, and confidence is the word high.
+
+42
+00:02:25.660 --> 00:02:27.300
+Run the loose parser on that file.
+
+43
+00:02:27.940 --> 00:02:30.800
+The output says ACCEPTED, and it prints the object.
+
+44
+00:02:31.520 --> 00:02:34.420
+The parser did its job as written, and that job is too small.
+
+45
+00:02:35.060 --> 00:02:38.300
+A help-desk answer without a citation cannot be traced to a policy.
+
+46
+00:02:38.300 --> 00:02:41.980
+A confidence written as a word cannot be compared with a threshold.
+
+47
+00:02:42.840 --> 00:02:46.780
+If this object moves downstream, the next function has to guess what the model
+meant.
+
+48
+00:02:47.380 --> 00:02:49.720
+Guessing is how unsupported answers slip through.
+
+49
+00:02:50.480 --> 00:02:52.980
+Think of a printed intake form at a service desk.
+
+50
+00:02:53.840 --> 00:02:55.000
+The form has labeled boxes:
+
+51
+00:02:55.660 --> 00:02:58.360
+name, request, source, and priority.
+
+52
+00:02:59.500 --> 00:03:04.240
+A clerk can read a handwritten note and understand it, but the note does not have to
+use those
+
+53
+00:03:04.240 --> 00:03:04.520
+boxes.
+
+54
+00:03:05.580 --> 00:03:07.140
+One note says the confidence is high.
+
+55
+00:03:07.580 --> 00:03:09.140
+Another note forgets the source.
+
+56
+00:03:09.900 --> 00:03:11.700
+A third note adds a scribble in the margin.
+
+57
+00:03:12.440 --> 00:03:16.780
+If the clerk files every note that has some writing on it, the archive fills with
+incomplete
+
+58
+00:03:16.780 --> 00:03:17.280
+records.
+
+59
+00:03:18.140 --> 00:03:19.180
+The printed form is stricter.
+
+60
+00:03:20.020 --> 00:03:22.900
+Each box has a label, a type of answer, and a rule.
+
+61
+00:03:23.580 --> 00:03:25.620
+Priority must be one of the printed choices.
+
+62
+00:03:26.460 --> 00:03:30.120
+A source box cannot be left blank when the form claims to quote a policy.
+
+63
+00:03:31.140 --> 00:03:34.780
+A margin scribble is not a field, so it is not accepted as part of the record.
+
+64
+00:03:35.500 --> 00:03:36.980
+The schema is that printed form.
+
+65
+00:03:37.600 --> 00:03:38.960
+The JSON keys are the labels.
+
+66
+00:03:39.660 --> 00:03:42.080
+The field types are the kind of writing allowed in each box.
+
+67
+00:03:42.740 --> 00:03:47.380
+The validators are the rules that look across boxes, such as requiring a citation
+unless
+
+68
+00:03:47.380 --> 00:03:48.580
+the answer is an abstention.
+
+69
+00:03:49.340 --> 00:03:50.160
+Here is the design.
+
+70
+00:03:51.220 --> 00:03:52.240
+At the bottom is Citation.
+
+71
+00:03:53.460 --> 00:03:58.380
+It names the source document, stores the quoted words, and stores the start and end
+
+72
+00:03:58.380 --> 00:03:59.520
+offsets of that quote.
+
+73
+00:04:00.540 --> 00:04:01.380
+Above it is Answer.
+
+74
+00:04:01.380 --> 00:04:08.040
+An answer contains the reply text, a list of citations, a confidence score, and a
+flag
+
+75
+00:04:08.040 --> 00:04:09.880
+that says whether the agent abstained.
+
+76
+00:04:10.740 --> 00:04:13.120
+A grounded answer must have at least one citation.
+
+77
+00:04:13.980 --> 00:04:18.500
+An abstention must have none, because citing a source while saying there is no
+verified
+
+78
+00:04:18.500 --> 00:04:20.660
+evidence would contradict itself.
+
+79
+00:04:21.540 --> 00:04:22.680
+Above the answer is Ticket.
+
+80
+00:04:23.500 --> 00:04:27.200
+A ticket has an id shaped like HD followed by four digits,
+
+81
+00:04:27.200 --> 00:04:33.540
+a category from a fixed list, a priority from a fixed list, a short summary, and one
+
+82
+00:04:33.540 --> 00:04:34.260
+nested answer.
+
+83
+00:04:35.080 --> 00:04:36.700
+Each model forbids extra fields.
+
+84
+00:04:37.520 --> 00:04:42.140
+If the model invents a debug note, validation fails instead of silently dropping it.
+
+85
+00:04:42.840 --> 00:04:48.060
+The demo reads a sample file, asks Pydantic to validate it, and either prints the
+accepted
+
+86
+00:04:48.060 --> 00:04:50.880
+fields or prints each error with the field path.
+
+87
+00:04:50.880 --> 00:04:56.780
+Open src/helpdesk_schemas/models.py,
+
+88
+00:04:57.600 --> 00:04:58.920
+lines 1 to 28.
+
+89
+00:04:59.700 --> 00:05:05.780
+The imports bring in Enum, BaseModel, ConfigDict, Field, and model validator.
+
+90
+00:05:06.600 --> 00:05:08.020
+Citation is a BaseModel.
+
+91
+00:05:08.920 --> 00:05:13.480
+Its docstring says it is one quoted span from a retrieved help-desk document.
+
+92
+00:05:14.220 --> 00:05:16.260
+Model config sets extra to forbid.
+
+93
+00:05:17.260 --> 00:05:21.840
+That one setting is why an unexpected key is an error, not an ignored leftover.
+
+94
+00:05:22.840 --> 00:05:27.760
+Source id is a string with minimum length 1, so an empty source name is rejected.
+
+95
+00:05:28.640 --> 00:05:33.560
+Quote is a string with the same minimum length, so a citation cannot point at a
+source and
+
+96
+00:05:33.560 --> 00:05:34.200
+quote nothing.
+
+97
+00:05:34.840 --> 00:05:39.640
+Start is an integer greater than or equal to 0, because an offset cannot be
+negative.
+
+98
+00:05:40.620 --> 00:05:45.060
+End is an integer greater than 0, because a span that ends at 0 has no width.
+
+99
+00:05:45.060 --> 00:05:50.200
+Those field checks still allow end to be equal to start, or end to be smaller than
+
+100
+00:05:50.200 --> 00:05:50.480
+start.
+
+101
+00:05:51.200 --> 00:05:53.720
+The model validator runs after the fields are parsed.
+
+102
+00:05:54.400 --> 00:05:56.940
+Mode after means the values already have the right types.
+
+103
+00:05:57.680 --> 00:05:59.180
+End after start compares them.
+
+104
+00:05:59.840 --> 00:06:04.600
+If end is less than or equal to start, it raises a value error that says end must be
+
+105
+00:06:04.600 --> 00:06:05.320
+greater than start.
+
+106
+00:06:06.020 --> 00:06:08.080
+If the span is valid, it returns self.
+
+107
+00:06:08.660 --> 00:06:11.340
+That is the difference between a field rule and a model rule.
+
+108
+00:06:11.820 --> 00:06:13.220
+A field rule sees one value.
+
+109
+00:06:13.220 --> 00:06:17.060
+A model rule sees the finished object and can compare two fields.
+
+110
+00:06:17.520 --> 00:06:21.080
+Continue in models.py, lines 29 to 52.
+
+111
+00:06:22.180 --> 00:06:26.460
+Text is a string with minimum length 1, so an empty reply is rejected.
+
+112
+00:06:27.540 --> 00:06:29.100
+Citations is a list of Citation.
+
+113
+00:06:30.200 --> 00:06:35.520
+Because the item type is Citation, each item is validated with the citation rules we
+just
+
+114
+00:06:35.520 --> 00:06:35.760
+read.
+
+115
+00:06:36.740 --> 00:06:39.180
+A bad span inside the list fails the whole answer.
+
+116
+00:06:40.020 --> 00:06:44.980
+Confidence is a float, greater than or equal to 0 and less than or equal to 1.
+
+117
+00:06:45.700 --> 00:06:47.960
+The word high is not a number, so it fails.
+
+118
+00:06:48.780 --> 00:06:53.400
+The number 1.4 is a number, but it is above 1, so it fails too. Abstained
+
+119
+00:06:54.300 --> 00:06:56.860
+is a boolean, and its default is false.
+
+120
+00:06:57.660 --> 00:07:00.680
+A sample that omits abstained is treated as a grounded answer.
+
+121
+00:07:01.560 --> 00:07:04.620
+The citation rule is another model validator in after mode.
+
+122
+00:07:05.460 --> 00:07:10.380
+If abstained is false and the citations list is empty, it raises a grounded answer
+needs
+
+123
+00:07:10.380 --> 00:07:11.360
+at least one citation.
+
+124
+00:07:12.420 --> 00:07:17.420
+If abstained is true and the list is not empty, it raises an abstention must not
+cite a source.
+
+125
+00:07:18.180 --> 00:07:21.260
+Both branches return the answer only when the combination is allowed.
+
+126
+00:07:22.140 --> 00:07:24.780
+This is why a missing citation is not just a missing key.
+
+127
+00:07:25.420 --> 00:07:29.660
+The key can be present as an empty list, and the rule still rejects a grounded
+answer.
+
+128
+00:07:30.460 --> 00:07:32.300
+Now lines 44 to 66.
+
+129
+00:07:32.880 --> 00:07:35.920
+Category is a string enum with four allowed values:
+
+130
+00:07:36.520 --> 00:07:39.600
+vpn, printer, software, and access.
+
+131
+00:07:40.320 --> 00:07:43.600
+Priority is a string enum with low, normal, and high.
+
+132
+00:07:44.400 --> 00:07:45.520
+An enum is a closed list.
+
+133
+00:07:46.240 --> 00:07:51.420
+The word urgent is not on the priority list, so it is rejected, and the error names
+the
+
+134
+00:07:51.420 --> 00:07:52.080
+allowed values.
+
+135
+00:07:52.720 --> 00:07:55.900
+Ticket is a BaseModel, and it also forbids extra fields.
+
+136
+00:07:56.540 --> 00:07:58.460
+Ticket id is a string with a pattern.
+
+137
+00:07:58.460 --> 00:08:04.520
+The pattern starts with HD, then a hyphen, then exactly four digits, and then the
+end of
+
+138
+00:08:04.520 --> 00:08:04.880
+the string.
+
+139
+00:08:05.480 --> 00:08:09.820
+The id 1042 does not match, because the HD prefix is missing.
+
+140
+00:08:10.860 --> 00:08:12.440
+Category must be a Category value.
+
+141
+00:08:12.900 --> 00:08:14.640
+Priority must be a Priority value.
+
+142
+00:08:15.080 --> 00:08:18.640
+Summary is a string with minimum length 8 and maximum length 160.
+
+143
+00:08:19.900 --> 00:08:24.200
+The summary VPN is only three characters, so it is too short to describe the
+request.
+
+144
+00:08:24.200 --> 00:08:25.860
+Answer is an Answer.
+
+145
+00:08:26.360 --> 00:08:29.160
+Nesting means the ticket does not recheck the answer by hand.
+
+146
+00:08:29.700 --> 00:08:34.180
+Pydantic validates the nested object with the answer rules, including the citation
+list.
+
+147
+00:08:34.800 --> 00:08:37.100
+One invalid nested citation fails the ticket.
+
+148
+00:08:37.900 --> 00:08:42.260
+Run the answer demo on samples/valid_answer.json.
+
+149
+00:08:43.280 --> 00:08:48.700
+The demo calls Answer model validate json, which parses the JSON and validates it in
+
+150
+00:08:48.700 --> 00:08:49.180
+one step.
+
+151
+00:08:50.040 --> 00:08:51.600
+The output says VALID ANSWER.
+
+152
+00:08:51.600 --> 00:08:58.200
+The text is Reset the VPN client, choose Reset profile, and sign in again with MFA.
+
+153
+00:08:59.200 --> 00:09:04.500
+Citations is 1. Confidence is 0.91, a number inside the range.
+
+154
+00:09:05.340 --> 00:09:06.080
+Abstained is False.
+
+155
+00:09:06.980 --> 00:09:12.620
+The first citation is vpn-reset-policy, with the span from 18 to 66.
+
+156
+00:09:13.720 --> 00:09:15.480
+That span is the quoted policy phrase.
+
+157
+00:09:16.260 --> 00:09:20.680
+The demo prints the span so we can see that the citation survived validation as
+structured
+
+158
+00:09:20.680 --> 00:09:22.720
+data, not as a loose string.
+
+159
+00:09:23.480 --> 00:09:24.660
+This is the accepted shape.
+
+160
+00:09:25.400 --> 00:09:27.900
+Every later rejection is a departure from this shape.
+
+161
+00:09:28.660 --> 00:09:29.820
+Now the three answer failures.
+
+162
+00:09:30.800 --> 00:09:32.160
+Run the missing citation sample.
+
+163
+00:09:33.020 --> 00:09:34.780
+Validation failed with 1 error.
+
+164
+00:09:35.700 --> 00:09:40.000
+The location is the model, because the rule compares abstained with the citations
+list,
+
+165
+00:09:40.340 --> 00:09:41.400
+not one field alone.
+
+166
+00:09:42.280 --> 00:09:45.180
+The message says a grounded answer needs at least one citation.
+
+167
+00:09:46.240 --> 00:09:47.620
+Run the bad confidence sample.
+
+168
+00:09:48.240 --> 00:09:50.040
+Validation failed with 1 error.
+
+169
+00:09:50.860 --> 00:09:51.880
+The location is confidence.
+
+170
+00:09:52.760 --> 00:09:57.220
+The message says input should be a valid number, unable to parse string as a number.
+
+171
+00:09:57.980 --> 00:10:01.120
+The word high never becomes 0.91 by guesswork.
+
+172
+00:10:01.740 --> 00:10:03.080
+Run the extra field sample.
+
+173
+00:10:03.960 --> 00:10:05.520
+Validation failed with 1 error.
+
+174
+00:10:06.300 --> 00:10:07.520
+The location is debug note.
+
+175
+00:10:08.340 --> 00:10:10.380
+The message says extra inputs are not permitted.
+
+176
+00:10:11.360 --> 00:10:12.960
+That message comes from extra forbid.
+
+177
+00:10:13.880 --> 00:10:18.480
+If extra fields were ignored, a misspelled key could disappear and the answer would
+look
+
+178
+00:10:18.480 --> 00:10:20.520
+valid while the intended field was missing.
+
+179
+00:10:21.300 --> 00:10:23.740
+Rejecting the extra key makes the mistake visible.
+
+180
+00:10:24.480 --> 00:10:25.700
+Here is a pause and predict.
+
+181
+00:10:26.480 --> 00:10:30.340
+The next file is samples/bad_ticket.json. Its ticket
+
+182
+00:10:31.140 --> 00:10:33.100
+id is 1042,
+
+183
+00:10:34.040 --> 00:10:36.900
+its priority is urgent, and its summary is VPN.
+
+184
+00:10:37.800 --> 00:10:42.880
+Pause the video and predict how many validation errors the ticket schema will
+report, and which
+
+185
+00:10:42.880 --> 00:10:44.000
+fields they belong to.
+
+186
+00:10:44.580 --> 00:10:47.140
+Then we will run it and compare the errors with your prediction.
+
+187
+00:10:47.920 --> 00:10:49.080
+First run the valid ticket,
+
+188
+00:10:49.620 --> 00:10:52.540
+samples/valid_ticket.json.
+
+189
+00:10:53.520 --> 00:10:55.260
+The output says VALID TICKET.
+
+190
+00:10:55.960 --> 00:10:59.440
+Ticket id is HD-1042.
+
+191
+00:11:00.220 --> 00:11:01.220
+Category is vpn.
+
+192
+00:11:02.160 --> 00:11:03.040
+Priority is normal.
+
+193
+00:11:03.960 --> 00:11:06.920
+The summary is Employee cannot reset the VPN client.
+
+194
+00:11:08.080 --> 00:11:09.180
+Answer citations is 1.
+
+195
+00:11:09.180 --> 00:11:13.680
+The nested answer passed the same citation rule as the standalone answer.
+
+196
+00:11:14.700 --> 00:11:15.800
+Now run the bad ticket.
+
+197
+00:11:16.640 --> 00:11:18.360
+Validation failed with 3 errors.
+
+198
+00:11:19.000 --> 00:11:24.440
+Ticket id says the string should match the pattern HD, hyphen, and four digits.
+
+199
+00:11:25.240 --> 00:11:28.580
+Priority says input should be low, normal, or high.
+
+200
+00:11:29.580 --> 00:11:32.100
+Summary says the string should have at least 8 characters.
+
+201
+00:11:33.220 --> 00:11:35.320
+Pydantic reports all three problems together.
+
+202
+00:11:35.320 --> 00:11:39.480
+That matters when a model output is wrong in more than one place.
+
+203
+00:11:40.140 --> 00:11:44.180
+Fixing only the ticket id would still leave the priority and the summary invalid.
+
+204
+00:11:45.080 --> 00:11:47.880
+Seeing every error at once tells you the full repair.
+
+205
+00:11:48.580 --> 00:11:51.620
+Run the tests with pytest in verbose mode.
+
+206
+00:11:52.580 --> 00:11:53.560
+Twelve checks pass.
+
+207
+00:11:54.560 --> 00:11:57.000
+The valid answer test keeps the citation span,
+
+208
+00:11:57.620 --> 00:12:00.360
+source vpn-reset-policy,
+
+209
+00:12:01.140 --> 00:12:02.980
+start 18, and end 66.
+
+210
+00:12:03.980 --> 00:12:07.240
+The grounded answer test expects the missing citation to raise.
+
+211
+00:12:08.020 --> 00:12:11.220
+The confidence word test checks that the error location is confidence.
+
+212
+00:12:12.140 --> 00:12:15.200
+The extra field test expects extra inputs are not permitted.
+
+213
+00:12:16.100 --> 00:12:19.560
+Another test sets confidence to 1.4 and expects rejection.
+
+214
+00:12:20.620 --> 00:12:26.380
+The citation test builds a span whose end equals its start and expects end must be
+greater than start.
+
+215
+00:12:27.220 --> 00:12:31.320
+One abstention test allows an empty citation list when abstained is true.
+
+216
+00:12:31.320 --> 00:12:35.220
+The next abstention test rejects a citation when abstained is true.
+
+217
+00:12:35.820 --> 00:12:40.520
+The valid ticket test checks HD-1042, category vpn, and the nested source id.
+
+218
+00:12:41.300 --> 00:12:43.180
+The bad ticket test expects 3 errors.
+
+219
+00:12:43.860 --> 00:12:46.640
+The unknown category test uses payroll and expects rejection.
+
+220
+00:12:47.680 --> 00:12:51.000
+The last test confirms the loose parser still accepts the incomplete sample,
+
+221
+00:12:51.640 --> 00:12:53.380
+so the failure-first behavior stays documented.
+
+222
+00:12:54.460 --> 00:12:55.340
+These checks run offline.
+
+223
+00:12:56.080 --> 00:12:56.900
+They do not call a model.
+
+224
+00:12:57.720 --> 00:12:59.020
+Production reality check.
+
+225
+00:12:59.660 --> 00:13:01.880
+A schema proves shape, not truth.
+
+226
+00:13:02.720 --> 00:13:07.220
+An answer can have a citation, a numeric confidence, and no extra fields,
+
+227
+00:13:07.760 --> 00:13:10.660
+and still quote the wrong policy or misread the right one.
+
+228
+00:13:11.380 --> 00:13:14.260
+Later lessons verify that a citation supports the claim.
+
+229
+00:13:15.120 --> 00:13:18.200
+Strict validation also depends on the contract staying stable.
+
+230
+00:13:19.200 --> 00:13:21.480
+If the application starts requiring a new field,
+
+231
+00:13:22.260 --> 00:13:25.020
+old fixtures and old prompts must be updated together.
+
+232
+00:13:25.580 --> 00:13:29.180
+Do not loosen extra forbid just to make a noisy model pass.
+
+233
+00:13:29.920 --> 00:13:31.300
+A rejected output is information.
+
+234
+00:13:32.300 --> 00:13:38.240
+Log the field path and the message, then decide whether to retry, abstain, or ask a
+person.
+
+235
+00:13:39.100 --> 00:13:40.720
+And do not treat confidence as a guarantee.
+
+236
+00:13:41.680 --> 00:13:45.300
+It is a number the schema can bound, not proof that the answer is correct.
+
+237
+00:13:46.040 --> 00:13:46.700
+Let us recap.
+
+238
+00:13:47.600 --> 00:13:52.580
+We opened with JSON that the loose parser accepted even though the citation was
+missing
+
+239
+00:13:53.140 --> 00:13:54.900
+and the confidence was the word high.
+
+240
+00:13:55.780 --> 00:14:00.300
+The printed form showed why labels, types, and cross-field rules matter.
+
+241
+00:14:01.160 --> 00:14:06.140
+Citation checks the source, the quote, and a span whose end is greater than its
+start.
+
+242
+00:14:06.900 --> 00:14:10.300
+Answer requires a citation unless the reply is an abstention,
+
+243
+00:14:10.800 --> 00:14:13.040
+and it keeps confidence between zero and one.
+
+244
+00:14:13.740 --> 00:14:17.780
+Ticket adds the HD id pattern, the category and priority lists,
+
+245
+00:14:18.260 --> 00:14:20.300
+the summary length, and a nested answer.
+
+246
+00:14:20.860 --> 00:14:25.940
+Extra forbid rejects unexpected fields. The valid answer and the valid ticket
+passed.
+
+247
+00:14:26.680 --> 00:14:30.420
+The missing citation, the word confidence, the extra debug note,
+
+248
+00:14:30.920 --> 00:14:33.160
+and the bad ticket failed with field-level errors.
+
+249
+00:14:34.040 --> 00:14:36.520
+Twelve offline pytest checks lock those rules.
+
+250
+00:14:37.260 --> 00:14:38.940
+Thanks for learning with us at the Academy.
+
+251
+00:14:39.820 --> 00:14:44.780
+In the next lesson, we handle refusals, truncation, and validation retries,
+
+252
+00:14:45.300 --> 00:14:48.840
+and we separate well-formed JSON from content that is actually true.

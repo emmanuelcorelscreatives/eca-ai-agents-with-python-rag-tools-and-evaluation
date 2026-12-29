@@ -1,0 +1,86 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 7: Strict Structured Outputs with Pydantic v2",
+  "description": "Lesson 7 of AI Agents with Python 2027: RAG, Tools & Evaluation designs strict structured outputs with Pydantic v2. A loose parser accepts JSON that has an answer-like field even when the citation is missing and the confidence is the word high. You build Citation, Answer, and Ticket models that check field types, spans, enums, nested answers, and extra fields. A grounded answer needs at least one citation, an abstention must not cite a source, and extra=forbid rejects unexpected keys. Twelve offline pytest checks lock the behavior. models.py is explained line by line.\n\nChapters:\n0:00 Cold open: JSON that looked valid and was not\n0:40 Welcome and what you will build\n1:39 Failure first: the loose parser\n2:50 Printed form analogy\n3:49 Design: citation, answer, and ticket\n4:51 Citation model line by line\n6:17 Answer model line by line\n7:30 Ticket model line by line\n8:38 A valid answer passes\n9:28 Missing citation, bad confidence, and extra field\n10:24 Pause and predict\n10:47 Ticket validation in action\n11:48 pytest: 12 offline checks\n12:57 Production reality check\n13:46 Recap\n14:37 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "pydantic v2",
+    "structured outputs",
+    "json schema",
+    "citations",
+    "python",
+    "pytest",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson07.srt",
+  "pinned_comment": "Has a model ever returned JSON that parsed cleanly but was missing a citation or used the wrong type? Share how you validate structured outputs, or ask your Lesson 7 question below!\n\nCommands and line-by-line explanations are in the downloadable course guide.",
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "Cold open: JSON that looked valid and was not"
+    },
+    {
+      "time": "0:40",
+      "title": "Welcome and what you will build"
+    },
+    {
+      "time": "1:39",
+      "title": "Failure first: the loose parser"
+    },
+    {
+      "time": "2:50",
+      "title": "Printed form analogy"
+    },
+    {
+      "time": "3:49",
+      "title": "Design: citation, answer, and ticket"
+    },
+    {
+      "time": "4:51",
+      "title": "Citation model line by line"
+    },
+    {
+      "time": "6:17",
+      "title": "Answer model line by line"
+    },
+    {
+      "time": "7:30",
+      "title": "Ticket model line by line"
+    },
+    {
+      "time": "8:38",
+      "title": "A valid answer passes"
+    },
+    {
+      "time": "9:28",
+      "title": "Missing citation, bad confidence, and extra field"
+    },
+    {
+      "time": "10:24",
+      "title": "Pause and predict"
+    },
+    {
+      "time": "10:47",
+      "title": "Ticket validation in action"
+    },
+    {
+      "time": "11:48",
+      "title": "pytest: 12 offline checks"
+    },
+    {
+      "time": "12:57",
+      "title": "Production reality check"
+    },
+    {
+      "time": "13:46",
+      "title": "Recap"
+    },
+    {
+      "time": "14:37",
+      "title": "Outro"
+    }
+  ]
+}

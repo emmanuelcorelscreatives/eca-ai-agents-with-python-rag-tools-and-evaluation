@@ -1,0 +1,8 @@
+{
+  "replies": [
+    {
+      "finish_reason": "stop",
+      "content": "{\"text\": \"Delete the device certificate to fix the VPN.\", \"citations\": [{\"source_id\": \"vpn-reset-policy\", \"quote\": \"delete the device certificate\", \"start\": 67, \"end\": 96}], \"confidence\": 0.88, \"abstained\": false}"
+    }
+  ]
+}

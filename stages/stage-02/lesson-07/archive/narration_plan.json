@@ -1,0 +1,102 @@
+{
+  "lesson": 7,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: JSON that looked valid and was not",
+      "visual": "live terminal loose parser",
+      "text": "The help desk asked the model for a JSON answer, and the parser printed ACCEPTED. The reply had an answer sentence, and it had a confidence value. It did not have a citation. The confidence was the word high, not a number. A later step that expected a source id and a numeric score would fail, or worse, it would show an unsupported answer to an employee. The JSON was well formed. The content was not a valid help-desk answer. That is the difference this lesson teaches. Parsing JSON only proves the brackets and quotes are legal. A schema proves the fields, the types, and the rules between fields are the ones the agent is allowed to use."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "motion welcome",
+      "text": "Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation. I'm Emmanuel Corels, and this is Lesson 7: strict structured outputs with Pydantic version 2, designing answer, citation, and ticket schemas. In Lesson 6 we made the test double repeatable by recording fixtures and replaying them. Today we check the shape of the model output itself. You will build three models. Citation records one quoted span from a retrieved document. Answer holds the reply, the citations, a confidence between zero and one, and an abstention flag. Ticket wraps one validated answer with a ticket id, a category, a priority, and a summary. The files for this lesson are in the Lesson 7 folder of the course repository, stages, stage-02, lesson-07. Every command and the line-by-line notes are also in the downloadable commands guide."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the loose parser",
+      "visual": "terminal naive parser",
+      "text": "Start with the failure. The file naive/loose_parser.py is the failure-first example in the Lesson 7 folder. Open it. Loose parse loads the text with json loads, so the only thing it checks first is that the text is JSON. If the top level is not an object, it rejects the reply. If the object has neither answer nor text, it rejects the reply. Anything else is accepted, and the object is printed back. There is no check for citations. There is no check that confidence is a number. There is no check for extra fields. Now look at the sample, samples/loose_missing_citation.json. It has an answer sentence, Reset the VPN client and sign in again, and confidence is the word high. Run the loose parser on that file. The output says ACCEPTED, and it prints the object. The parser did its job as written, and that job is too small. A help-desk answer without a citation cannot be traced to a policy. A confidence written as a word cannot be compared with a threshold. If this object moves downstream, the next function has to guess what the model meant. Guessing is how unsupported answers slip through."
+    },
+    {
+      "id": "s04",
+      "title": "Printed form analogy",
+      "visual": "motion analogy",
+      "text": "Think of a printed intake form at a service desk. The form has labeled boxes: name, request, source, and priority. A clerk can read a handwritten note and understand it, but the note does not have to use those boxes. One note says the confidence is high. Another note forgets the source. A third note adds a scribble in the margin. If the clerk files every note that has some writing on it, the archive fills with incomplete records. The printed form is stricter. Each box has a label, a type of answer, and a rule. Priority must be one of the printed choices. A source box cannot be left blank when the form claims to quote a policy. A margin scribble is not a field, so it is not accepted as part of the record. The schema is that printed form. The JSON keys are the labels. The field types are the kind of writing allowed in each box. The validators are the rules that look across boxes, such as requiring a citation unless the answer is an abstention."
+    },
+    {
+      "id": "s05",
+      "title": "Design: citation, answer, and ticket",
+      "visual": "motion design",
+      "text": "Here is the design. At the bottom is Citation. It names the source document, stores the quoted words, and stores the start and end offsets of that quote. Above it is Answer. An answer contains the reply text, a list of citations, a confidence score, and a flag that says whether the agent abstained. A grounded answer must have at least one citation. An abstention must have none, because citing a source while saying there is no verified evidence would contradict itself. Above the answer is Ticket. A ticket has an id shaped like HD followed by four digits, a category from a fixed list, a priority from a fixed list, a short summary, and one nested answer. Each model forbids extra fields. If the model invents a debug note, validation fails instead of silently dropping it. The demo reads a sample file, asks Pydantic to validate it, and either prints the accepted fields or prints each error with the field path."
+    },
+    {
+      "id": "s06",
+      "title": "Citation model line by line",
+      "visual": "terminal models.py citation",
+      "text": "Open src/helpdesk_schemas/models.py, lines 1 to 28. The imports bring in Enum, BaseModel, ConfigDict, Field, and model validator. Citation is a BaseModel. Its docstring says it is one quoted span from a retrieved help-desk document. Model config sets extra to forbid. That one setting is why an unexpected key is an error, not an ignored leftover. Source id is a string with minimum length 1, so an empty source name is rejected. Quote is a string with the same minimum length, so a citation cannot point at a source and quote nothing. Start is an integer greater than or equal to 0, because an offset cannot be negative. End is an integer greater than 0, because a span that ends at 0 has no width. Those field checks still allow end to be equal to start, or end to be smaller than start. The model validator runs after the fields are parsed. Mode after means the values already have the right types. End after start compares them. If end is less than or equal to start, it raises a value error that says end must be greater than start. If the span is valid, it returns self. That is the difference between a field rule and a model rule. A field rule sees one value. A model rule sees the finished object and can compare two fields."
+    },
+    {
+      "id": "s07",
+      "title": "Answer model line by line",
+      "visual": "terminal models.py answer",
+      "text": "Continue in models.py, lines 29 to 52. Text is a string with minimum length 1, so an empty reply is rejected. Citations is a list of Citation. Because the item type is Citation, each item is validated with the citation rules we just read. A bad span inside the list fails the whole answer. Confidence is a float, greater than or equal to 0 and less than or equal to 1. The word high is not a number, so it fails. The number 1.4 is a number, but it is above 1, so it fails too. Abstained is a boolean, and its default is false. A sample that omits abstained is treated as a grounded answer. The citation rule is another model validator in after mode. If abstained is false and the citations list is empty, it raises a grounded answer needs at least one citation. If abstained is true and the list is not empty, it raises an abstention must not cite a source. Both branches return the answer only when the combination is allowed. This is why a missing citation is not just a missing key. The key can be present as an empty list, and the rule still rejects a grounded answer."
+    },
+    {
+      "id": "s08",
+      "title": "Ticket model line by line",
+      "visual": "terminal models.py ticket",
+      "text": "Now lines 44 to 66. Category is a string enum with four allowed values: vpn, printer, software, and access. Priority is a string enum with low, normal, and high. An enum is a closed list. The word urgent is not on the priority list, so it is rejected, and the error names the allowed values. Ticket is a BaseModel, and it also forbids extra fields. Ticket id is a string with a pattern. The pattern starts with HD, then a hyphen, then exactly four digits, and then the end of the string. The id 1042 does not match, because the HD prefix is missing. Category must be a Category value. Priority must be a Priority value. Summary is a string with minimum length 8 and maximum length 160. The summary VPN is only three characters, so it is too short to describe the request. Answer is an Answer. Nesting means the ticket does not recheck the answer by hand. Pydantic validates the nested object with the answer rules, including the citation list. One invalid nested citation fails the ticket."
+    },
+    {
+      "id": "s09",
+      "title": "A valid answer passes",
+      "visual": "terminal valid answer",
+      "text": "Run the answer demo on samples/valid_answer.json. The demo calls Answer model validate json, which parses the JSON and validates it in one step. The output says VALID ANSWER. The text is Reset the VPN client, choose Reset profile, and sign in again with MFA. Citations is 1. Confidence is 0.91, a number inside the range. Abstained is False. The first citation is vpn-reset-policy, with the span from 18 to 66. That span is the quoted policy phrase. The demo prints the span so we can see that the citation survived validation as structured data, not as a loose string. This is the accepted shape. Every later rejection is a departure from this shape."
+    },
+    {
+      "id": "s10",
+      "title": "Missing citation, bad confidence, and extra field",
+      "visual": "terminal rejections",
+      "text": "Now the three answer failures. Run the missing citation sample. Validation failed with 1 error. The location is the model, because the rule compares abstained with the citations list, not one field alone. The message says a grounded answer needs at least one citation. Run the bad confidence sample. Validation failed with 1 error. The location is confidence. The message says input should be a valid number, unable to parse string as a number. The word high never becomes 0.91 by guesswork. Run the extra field sample. Validation failed with 1 error. The location is debug note. The message says extra inputs are not permitted. That message comes from extra forbid. If extra fields were ignored, a misspelled key could disappear and the answer would look valid while the intended field was missing. Rejecting the extra key makes the mistake visible."
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "visual": "terminal pause",
+      "text": "Here is a pause and predict. The next file is samples/bad_ticket.json. Its ticket id is 1042, its priority is urgent, and its summary is VPN. Pause the video and predict how many validation errors the ticket schema will report, and which fields they belong to. Then we will run it and compare the errors with your prediction."
+    },
+    {
+      "id": "s12",
+      "title": "Ticket validation in action",
+      "visual": "terminal tickets",
+      "text": "First run the valid ticket, samples/valid_ticket.json. The output says VALID TICKET. Ticket id is HD-1042. Category is vpn. Priority is normal. The summary is Employee cannot reset the VPN client. Answer citations is 1. The nested answer passed the same citation rule as the standalone answer. Now run the bad ticket. Validation failed with 3 errors. Ticket id says the string should match the pattern HD, hyphen, and four digits. Priority says input should be low, normal, or high. Summary says the string should have at least 8 characters. Pydantic reports all three problems together. That matters when a model output is wrong in more than one place. Fixing only the ticket id would still leave the priority and the summary invalid. Seeing every error at once tells you the full repair."
+    },
+    {
+      "id": "s13",
+      "title": "pytest: 12 offline checks",
+      "visual": "terminal pytest",
+      "text": "Run the tests with pytest in verbose mode. Twelve checks pass. The valid answer test keeps the citation span, source vpn-reset-policy, start 18, and end 66. The grounded answer test expects the missing citation to raise. The confidence word test checks that the error location is confidence. The extra field test expects extra inputs are not permitted. Another test sets confidence to 1.4 and expects rejection. The citation test builds a span whose end equals its start and expects end must be greater than start. One abstention test allows an empty citation list when abstained is true. The next abstention test rejects a citation when abstained is true. The valid ticket test checks HD-1042, category vpn, and the nested source id. The bad ticket test expects 3 errors. The unknown category test uses payroll and expects rejection. The last test confirms the loose parser still accepts the incomplete sample, so the failure-first behavior stays documented. These checks run offline. They do not call a model."
+    },
+    {
+      "id": "s14",
+      "title": "Production reality check",
+      "visual": "motion production",
+      "text": "Production reality check. A schema proves shape, not truth. An answer can have a citation, a numeric confidence, and no extra fields, and still quote the wrong policy or misread the right one. Later lessons verify that a citation supports the claim. Strict validation also depends on the contract staying stable. If the application starts requiring a new field, old fixtures and old prompts must be updated together. Do not loosen extra forbid just to make a noisy model pass. A rejected output is information. Log the field path and the message, then decide whether to retry, abstain, or ask a person. And do not treat confidence as a guarantee. It is a number the schema can bound, not proof that the answer is correct."
+    },
+    {
+      "id": "s15",
+      "title": "Recap",
+      "visual": "recap montage",
+      "text": "Let us recap. We opened with JSON that the loose parser accepted even though the citation was missing and the confidence was the word high. The printed form showed why labels, types, and cross-field rules matter. Citation checks the source, the quote, and a span whose end is greater than its start. Answer requires a citation unless the reply is an abstention, and it keeps confidence between zero and one. Ticket adds the HD id pattern, the category and priority lists, the summary length, and a nested answer. Extra forbid rejects unexpected fields. The valid answer and the valid ticket passed. The missing citation, the word confidence, the extra debug note, and the bad ticket failed with field-level errors. Twelve offline pytest checks lock those rules."
+    },
+    {
+      "id": "s16",
+      "title": "Outro",
+      "visual": "outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we handle refusals, truncation, and validation retries, and we separate well-formed JSON from content that is actually true."
+    }
+  ]
+}

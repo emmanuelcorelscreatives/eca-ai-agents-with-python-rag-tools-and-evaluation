@@ -1,0 +1,118 @@
+{
+  "master_duration": 889.43,
+  "short_duration": 15.219,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: JSON that looked valid and was not",
+      "start": 0.0,
+      "end": 40.3,
+      "duration": 40.3
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 40.3,
+      "end": 99.172,
+      "duration": 58.873
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the loose parser",
+      "start": 99.172,
+      "end": 170.531,
+      "duration": 71.359
+    },
+    {
+      "id": "s04",
+      "title": "Printed form analogy",
+      "start": 170.531,
+      "end": 229.404,
+      "duration": 58.873
+    },
+    {
+      "id": "s05",
+      "title": "Design: citation, answer, and ticket",
+      "start": 229.404,
+      "end": 291.464,
+      "duration": 62.06
+    },
+    {
+      "id": "s06",
+      "title": "Citation model line by line",
+      "start": 291.464,
+      "end": 377.53,
+      "duration": 86.066
+    },
+    {
+      "id": "s07",
+      "title": "Answer model line by line",
+      "start": 377.53,
+      "end": 450.483,
+      "duration": 72.953
+    },
+    {
+      "id": "s08",
+      "title": "Ticket model line by line",
+      "start": 450.483,
+      "end": 518.002,
+      "duration": 67.519
+    },
+    {
+      "id": "s09",
+      "title": "A valid answer passes",
+      "start": 518.002,
+      "end": 568.541,
+      "duration": 50.54
+    },
+    {
+      "id": "s10",
+      "title": "Missing citation, bad confidence, and extra field",
+      "start": 568.541,
+      "end": 624.541,
+      "duration": 55.999
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "start": 624.541,
+      "end": 647.887,
+      "duration": 23.346
+    },
+    {
+      "id": "s12",
+      "title": "Ticket validation in action",
+      "start": 647.887,
+      "end": 708.666,
+      "duration": 60.78
+    },
+    {
+      "id": "s13",
+      "title": "pytest: 12 offline checks",
+      "start": 708.666,
+      "end": 777.779,
+      "duration": 69.113
+    },
+    {
+      "id": "s14",
+      "title": "Production reality check",
+      "start": 777.779,
+      "end": 826.098,
+      "duration": 48.319
+    },
+    {
+      "id": "s15",
+      "title": "Recap",
+      "start": 826.098,
+      "end": 877.291,
+      "duration": 51.193
+    },
+    {
+      "id": "s16",
+      "title": "Outro",
+      "start": 877.291,
+      "end": 889.43,
+      "duration": 12.14
+    }
+  ]
+}

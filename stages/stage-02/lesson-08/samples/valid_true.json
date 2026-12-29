@@ -1,0 +1,8 @@
+{
+  "replies": [
+    {
+      "finish_reason": "stop",
+      "content": "{\"text\": \"Reset the saved VPN profile and sign in again.\", \"citations\": [{\"source_id\": \"vpn-reset-policy\", \"quote\": \"reset the saved profile and sign in again\", \"start\": 67, \"end\": 108}], \"confidence\": 0.91, \"abstained\": false}"
+    }
+  ]
+}
