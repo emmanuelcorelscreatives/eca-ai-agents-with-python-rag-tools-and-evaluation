@@ -1,0 +1,22 @@
+[project]
+name = "answer-evaluation"
+version = "0.1.0"
+description = "Lesson 38 DeepEval answer tests for faithfulness and answer relevancy"
+requires-python = ">=3.13"
+dependencies = [
+    "deepeval==4.3.7",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+filterwarnings = ["ignore::pytest.PytestDeprecationWarning", "ignore::DeprecationWarning"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/answer_eval"]

@@ -43,6 +43,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 8, Lesson 35: Preventing Data Exfiltration, PII Leakage & Unauthorized Cross-Tenant Retrieval](stages/stage-08/lesson-35/README.md) — scope retrieval to the caller tenant before ranking, redact PII, and block egress URLs, and [Lesson 35 cheat sheet](stages/stage-08/lesson-35/Lesson_35_Cheat_Sheet.pdf)
 - [Stage 8, Lesson 36: Automated Security Red-Teaming with Promptfoo & Regression-Locking Every Finding](stages/stage-08/lesson-36/README.md) — wire a local Promptfoo security suite into pytest and lock prompt injection, cross-tenant leak, PII exfiltration, and unauthorized tool call, and [Lesson 36 cheat sheet](stages/stage-08/lesson-36/Lesson_36_Cheat_Sheet.pdf)
 - [Stage 9, Lesson 37: Golden Datasets & Retrieval Metrics: Recall@K, MRR, Context Precision & Context Recall](stages/stage-09/lesson-37/README.md) — build a golden dataset and a retrieval metric report for Recall@K, MRR, context precision, and context recall, and [Lesson 37 cheat sheet](stages/stage-09/lesson-37/Lesson_37_Cheat_Sheet.pdf)
+- [Stage 9, Lesson 38: Answer Evaluation in pytest with DeepEval (Faithfulness & Answer Relevancy)](stages/stage-09/lesson-38/README.md) — build DeepEval answer tests in pytest for faithfulness and answer relevancy, and [Lesson 38 cheat sheet](stages/stage-09/lesson-38/Lesson_38_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy

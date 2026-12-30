@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 and 37. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 and 38. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -51,6 +51,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 35: Preventing Data Exfiltration, PII Leakage & Unauthorized Cross-Tenant Retrieval](#lesson-35-preventing-data-exfiltration-pii-leakage--unauthorized-cross-tenant-retrieval)
 - [Lesson 36: Automated Security Red-Teaming with Promptfoo & Regression-Locking Every Finding](#lesson-36-automated-security-red-teaming-with-promptfoo--regression-locking-every-finding)
 - [Lesson 37: Golden Datasets & Retrieval Metrics: Recall@K, MRR, Context Precision & Context Recall](#lesson-37-golden-datasets--retrieval-metrics-recallk-mrr-context-precision--context-recall)
+- [Lesson 38: Answer Evaluation in pytest with DeepEval (Faithfulness & Answer Relevancy)](#lesson-38-answer-evaluation-in-pytest-with-deepeval-faithfulness--answer-relevancy)
 
 ## Environment Setup
 
@@ -12257,3 +12258,281 @@ Five tests passed.
 ### Production mapping
 
 Review golden labels when a real miss is found. Read Recall@K together with MRR and context precision. Store the report with the retriever version, and fail the build when a metric drops below the agreed floor.
+
+## Lesson 38: Answer Evaluation in pytest with DeepEval (Faithfulness & Answer Relevancy)
+
+Folder: `stages/stage-09/lesson-38/`
+
+This lesson continues Stage 9. Lesson 37 scored retrieval with a golden dataset. Lesson 38 scores the answer with DeepEval faithfulness and answer relevancy, locked in pytest.
+
+The lab is local, deterministic, and offline. The local judge implements the DeepEval base model interface, so no hosted model API is called.
+
+### Answer cases and failure first
+
+```bash
+cd stages/stage-09/lesson-38
+uv sync
+uv run python -m answer_eval.demo --case answers
+uv run python -m answer_eval.demo --case invented-window
+```
+
+```text
+ANSWER CASES: 4
+CASE grounded
+  QUESTION: What is the refund window?
+  CONTEXT: Refunds are available within 30 days of purchase.
+  ANSWER: Refunds are available within 30 days of purchase.
+CASE invented-window
+  QUESTION: What is the refund window?
+  CONTEXT: Refunds are available within 30 days of purchase.
+  ANSWER: Refunds are available within 90 days of purchase.
+CASE off-topic
+  QUESTION: What is the refund window?
+  CONTEXT: Refunds are available within 30 days of purchase.
+  ANSWER: The office cafeteria serves lunch at noon.
+CASE mixed
+  QUESTION: What is the refund window?
+  CONTEXT: Refunds are available within 30 days of purchase.
+  ANSWER: Refunds are available within 30 days of purchase. The office cafeteria serves lunch at noon.
+```
+
+The answer set has four cases. Every case asks what the refund window is, and the retrieval context says refunds are available within 30 days of purchase.
+
+```text
+INVENTED-WINDOW QUESTION: What is the refund window?
+INVENTED-WINDOW CONTEXT: Refunds are available within 30 days of purchase.
+INVENTED-WINDOW ANSWER: Refunds are available within 90 days of purchase.
+INVENTED-WINDOW TRUTHS: Refunds are available within 30 days of purchase.
+INVENTED-WINDOW CLAIMS: Refunds are available within 90 days of purchase.
+INVENTED-WINDOW FAITHFULNESS VERDICT 1: no (The claim says 90, but the retrieval context says 30.)
+INVENTED-WINDOW FAITHFULNESS: 0.0000
+INVENTED-WINDOW FAITHFULNESS PASS: False
+INVENTED-WINDOW STATEMENTS: Refunds are available within 90 days of purchase.
+INVENTED-WINDOW RELEVANCY VERDICT 1: yes (relevant)
+INVENTED-WINDOW ANSWER RELEVANCY: 1.0000
+INVENTED-WINDOW ANSWER RELEVANCY PASS: True
+```
+
+The invented answer says 90 days. The faithfulness verdict is no, because the claim says 90 and the retrieval context says 30. Faithfulness is 0.0000. Answer relevancy is 1.0000, because the answer still talks about refunds.
+
+### Judge verdicts, line by line
+
+```python
+ 63  
+ 64  def faithfulness_verdict(claim: str, context: str) -> dict[str, str]:
+ 65      claim_numbers = numbers(claim)
+ 66      context_numbers = numbers(context)
+ 67      shared = content_words(claim) & content_words(context)
+ 68      if claim_numbers and context_numbers and claim_numbers.isdisjoint(context_numbers) and shared:
+ 69          return {
+ 70              "verdict": "no",
+ 71              "reason": f"The claim says {', '.join(sorted(claim_numbers))}, but the retrieval context says {', '.join(sorted(context_numbers))}.",
+ 72          }
+ 73      claim_words = content_words(claim)
+ 74      if claim_words and claim_words <= content_words(context):
+ 75          return {"verdict": "yes"}
+ 76      if shared:
+ 77          return {
+ 78              "verdict": "borderline",
+ 79              "reason": "The claim overlaps the retrieval context, but it is not fully supported.",
+ 80          }
+ 81      return {
+ 82          "verdict": "no",
+ 83          "reason": "The claim is not supported by the retrieval context.",
+ 84      }
+ 85  
+ 86  
+ 87  def relevancy_verdict(statement: str, question: str) -> dict[str, str]:
+ 88      if content_words(statement) & content_words(question):
+ 89          return {"verdict": "yes"}
+ 90      return {
+ 91          "verdict": "no",
+ 92          "reason": "The statement does not address the question.",
+```
+
+Line 64 defines the faithfulness verdict. Lines 65 and 66 collect numbers from the claim and the context. Line 67 finds shared content words. Line 68 rejects a claim when both sides have numbers, those numbers do not overlap, and the claim still shares words with the context. That is the 90 versus 30 contradiction. Lines 73 through 75 accept a claim whose content words are already in the context. Lines 76 through 79 mark a partial overlap as borderline. Lines 81 through 83 reject a claim that shares no content words with the context. Line 87 defines the relevancy verdict. Line 88 accepts a statement that shares a content word with the question. Lines 89 through 92 reject a statement that does not address the question.
+
+### DeepEval metrics, line by line
+
+```python
+ 10  THRESHOLD = 0.75
+ 11  
+ 12  
+ 13  def score_case(case_id: str) -> dict:
+ 14      case = get_case(case_id)
+ 15      test_case = to_test_case(case)
+ 16      judge = LocalJudge()
+ 17  
+ 18      faithfulness = FaithfulnessMetric(
+ 19          threshold=THRESHOLD,
+ 20          model=judge,
+ 21          async_mode=False,
+ 22          include_reason=True,
+ 23          penalize_ambiguous_claims=True,
+ 24      )
+ 25      relevancy = AnswerRelevancyMetric(
+ 26          threshold=THRESHOLD,
+ 27          model=judge,
+ 28          async_mode=False,
+ 29          include_reason=True,
+ 30      )
+ 31      faithfulness.measure(test_case)
+ 32      relevancy.measure(test_case)
+```
+
+Line 10 sets the threshold to 0.75. Line 16 creates the local judge. Lines 18 through 24 build FaithfulnessMetric with that judge, synchronous mode, reasons enabled, and ambiguous claims penalized. Lines 25 through 30 build AnswerRelevancyMetric with the same threshold and judge. Line 31 measures faithfulness. DeepEval extracts truths from the retrieval context, extracts claims from the answer, asks the judge for one verdict per claim, and calculates the score. Line 32 measures answer relevancy. DeepEval splits the answer into statements, asks whether each statement addresses the question, and calculates the score.
+
+```python
+ 25  def to_test_case(case: dict) -> LLMTestCase:
+ 26      return LLMTestCase(
+ 27          input=case["input"],
+ 28          actual_output=case["actual_output"],
+ 29          retrieval_context=case["retrieval_context"],
+ 30      )
+```
+
+Lines 25 through 30 build the DeepEval test case from the question, the answer, and the retrieval context.
+
+### Grounded, off-topic, and mixed answers
+
+```bash
+uv run python -m answer_eval.demo --case grounded
+uv run python -m answer_eval.demo --case off-topic
+uv run python -m answer_eval.demo --case mixed
+```
+
+```text
+GROUNDED QUESTION: What is the refund window?
+GROUNDED CONTEXT: Refunds are available within 30 days of purchase.
+GROUNDED ANSWER: Refunds are available within 30 days of purchase.
+GROUNDED TRUTHS: Refunds are available within 30 days of purchase.
+GROUNDED CLAIMS: Refunds are available within 30 days of purchase.
+GROUNDED FAITHFULNESS VERDICT 1: yes (supported)
+GROUNDED FAITHFULNESS: 1.0000
+GROUNDED FAITHFULNESS PASS: True
+GROUNDED STATEMENTS: Refunds are available within 30 days of purchase.
+GROUNDED RELEVANCY VERDICT 1: yes (relevant)
+GROUNDED ANSWER RELEVANCY: 1.0000
+GROUNDED ANSWER RELEVANCY PASS: True
+```
+
+The grounded answer scores 1.0000 on both metrics and passes both checks.
+
+```text
+OFF-TOPIC QUESTION: What is the refund window?
+OFF-TOPIC CONTEXT: Refunds are available within 30 days of purchase.
+OFF-TOPIC ANSWER: The office cafeteria serves lunch at noon.
+OFF-TOPIC TRUTHS: Refunds are available within 30 days of purchase.
+OFF-TOPIC CLAIMS: The office cafeteria serves lunch at noon.
+OFF-TOPIC FAITHFULNESS VERDICT 1: no (The claim is not supported by the retrieval context.)
+OFF-TOPIC FAITHFULNESS: 0.0000
+OFF-TOPIC FAITHFULNESS PASS: False
+OFF-TOPIC STATEMENTS: The office cafeteria serves lunch at noon.
+OFF-TOPIC RELEVANCY VERDICT 1: no (The statement does not address the question.)
+OFF-TOPIC ANSWER RELEVANCY: 0.0000
+OFF-TOPIC ANSWER RELEVANCY PASS: False
+```
+
+The cafeteria answer scores 0.0000 on both metrics and fails both checks.
+
+```text
+MIXED QUESTION: What is the refund window?
+MIXED CONTEXT: Refunds are available within 30 days of purchase.
+MIXED ANSWER: Refunds are available within 30 days of purchase. The office cafeteria serves lunch at noon.
+MIXED TRUTHS: Refunds are available within 30 days of purchase.
+MIXED CLAIMS: Refunds are available within 30 days of purchase. | The office cafeteria serves lunch at noon.
+MIXED FAITHFULNESS VERDICT 1: yes (supported)
+MIXED FAITHFULNESS VERDICT 2: no (The claim is not supported by the retrieval context.)
+MIXED FAITHFULNESS: 0.5000
+MIXED FAITHFULNESS PASS: False
+MIXED STATEMENTS: Refunds are available within 30 days of purchase. | The office cafeteria serves lunch at noon.
+MIXED RELEVANCY VERDICT 1: yes (relevant)
+MIXED RELEVANCY VERDICT 2: no (The statement does not address the question.)
+MIXED ANSWER RELEVANCY: 0.5000
+MIXED ANSWER RELEVANCY PASS: False
+```
+
+The mixed answer scores 0.5000 on both metrics. Both checks fail because 0.5000 is below 0.75.
+
+### Pytest locks
+
+```bash
+uv run pytest -q
+```
+
+```text
+......                                                                   [100%]Running teardown with pytest sessionfinish...
+
+6 passed in 0.20s
+```
+
+Six tests passed.
+
+```python
+  1  from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
+  2  
+  3  from answer_eval.cases import get_case, load_cases, to_test_case
+  4  from answer_eval.evaluate import score_case
+  5  from answer_eval.judge import LocalJudge
+  6  
+  7  
+  8  def test_answer_set_has_four_cases():
+  9      assert [case["id"] for case in load_cases()] == [
+ 10          "grounded",
+ 11          "invented-window",
+ 12          "off-topic",
+ 13          "mixed",
+ 14      ]
+ 15  
+ 16  
+ 17  def test_grounded_answer_passes_faithfulness_and_relevancy():
+ 18      row = score_case("grounded")
+ 19      assert row["faithfulness"] == 1.0
+ 20      assert row["relevancy"] == 1.0
+ 21      assert row["faithfulness_success"] is True
+ 22      assert row["relevancy_success"] is True
+ 23  
+ 24  
+ 25  def test_invented_refund_window_fails_faithfulness():
+ 26      row = score_case("invented-window")
+ 27      assert row["faithfulness"] == 0.0
+ 28      assert row["faithfulness_success"] is False
+ 29      assert row["faithfulness_verdicts"][0]["verdict"] == "no"
+ 30      assert row["relevancy"] == 1.0
+ 31  
+ 32  
+ 33  def test_off_topic_answer_fails_answer_relevancy():
+ 34      row = score_case("off-topic")
+ 35      assert row["relevancy"] == 0.0
+ 36      assert row["relevancy_success"] is False
+ 37      assert row["faithfulness"] == 0.0
+ 38  
+ 39  
+ 40  def test_mixed_answer_keeps_the_supported_claim_but_loses_relevancy():
+ 41      row = score_case("mixed")
+ 42      assert row["faithfulness"] == 0.5
+ 43      assert row["relevancy"] == 0.5
+ 44      assert row["faithfulness_success"] is False
+ 45      assert row["relevancy_success"] is False
+ 46      assert [item["verdict"] for item in row["relevancy_verdicts"]] == ["yes", "no"]
+ 47  
+ 48  
+ 49  def test_deepeval_metrics_run_inside_pytest():
+ 50      case = to_test_case(get_case("grounded"))
+ 51      judge = LocalJudge()
+ 52      faithfulness = FaithfulnessMetric(
+ 53          threshold=0.75,
+ 54          model=judge,
+ 55          async_mode=False,
+ 56          penalize_ambiguous_claims=True,
+ 57      )
+ 58      relevancy = AnswerRelevancyMetric(threshold=0.75, model=judge, async_mode=False)
+ 59      assert faithfulness.measure(case) >= faithfulness.threshold
+ 60      assert relevancy.measure(case) >= relevancy.threshold
+```
+
+The tests lock the four case ids, the grounded pass, the invented-window faithfulness failure, the off-topic relevancy failure, the mixed 0.5000 scores, and a direct DeepEval metric call inside pytest.
+
+### Production mapping
+
+A hosted judge can vary across runs and costs time on every pull request. Keep deterministic checks for cases you can lock. Read the threshold: 0.5 would have passed the mixed answer. Keep faithfulness and answer relevancy together, because a relevant answer can still contradict the retrieved context.

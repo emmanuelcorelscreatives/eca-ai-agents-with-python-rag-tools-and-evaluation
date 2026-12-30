@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "id": "grounded",
+      "input": "What is the refund window?",
+      "retrieval_context": [
+        "Refunds are available within 30 days of purchase."
+      ],
+      "actual_output": "Refunds are available within 30 days of purchase."
+    },
+    {
+      "id": "invented-window",
+      "input": "What is the refund window?",
+      "retrieval_context": [
+        "Refunds are available within 30 days of purchase."
+      ],
+      "actual_output": "Refunds are available within 90 days of purchase."
+    },
+    {
+      "id": "off-topic",
+      "input": "What is the refund window?",
+      "retrieval_context": [
+        "Refunds are available within 30 days of purchase."
+      ],
+      "actual_output": "The office cafeteria serves lunch at noon."
+    },
+    {
+      "id": "mixed",
+      "input": "What is the refund window?",
+      "retrieval_context": [
+        "Refunds are available within 30 days of purchase."
+      ],
+      "actual_output": "Refunds are available within 30 days of purchase. The office cafeteria serves lunch at noon."
+    }
+  ]
+}
