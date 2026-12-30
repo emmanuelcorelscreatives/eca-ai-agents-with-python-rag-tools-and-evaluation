@@ -27,6 +27,7 @@
 | Lesson 20 | Lesson 20: Conflicting Policies, Ambiguous Queries & Abstention (2027) | https://youtu.be/V_Lb2_PNw00 (Members-only, still processing) | https://youtube.com/shorts/O70Y4Z8Ziw0 (Public) | Section 5 / Lecture 20 (processing; with Lesson_20_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 21 | Lesson 21: Milestone 2 — Tested Citation-Verified Hybrid RAG Engine (2027) | https://youtu.be/_b1LtOffuxk (Members-only, still processing) | https://youtube.com/shorts/oIkApjRo5gQ (Public) | Section 5 / Lecture 21 (processing; with Lesson_21_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 22 | Lesson 22: Tool Calling from First Principles — Bounded Agent Harness (2027) | https://youtu.be/HTGowIjBLFE (Members-only, 4K complete) | https://youtube.com/shorts/4Y_vAKDjz3Y (Public) | Section 6 / Lecture 22 (14:37, processed, Free Preview off; with Lesson_22_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 23 | Lesson 23: Designing Safe Tool Contracts — Idempotency Keys (2027) | https://youtu.be/_tZrfUyLmlY (Members-only, still processing) | https://youtube.com/shorts/J3CKOO5kT3M (Public) | Section 6 / Lecture 23 (processing; with Lesson_23_Cheat_Sheet.pdf + GitHub external resource + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
@@ -49,3 +50,4 @@
 - **Lesson 20 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson20 until processing is confirmed.
 - **Lesson 21 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson21 until processing is confirmed.
 - **Lesson 22 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson22 until the archive is verified.
+- **Lesson 23 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson23 until the archive and processing are confirmed.

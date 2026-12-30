@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 8,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Retry Created a Second Ticket",
+      "accent": "Second",
+      "accent_color": "cyan",
+      "subtitle": "Replay the first ticket with the same key"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:file-warning",
+      "color": "orange",
+      "label": "Naive Retry",
+      "sublabel": "Creates T-2001 and T-2002",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "Safe Contract",
+      "sublabel": "Replays T-2001, stored stays 1",
+      "t_in": 2.2,
+      "x": 1400,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 2.4
+    }
+  ]
+}

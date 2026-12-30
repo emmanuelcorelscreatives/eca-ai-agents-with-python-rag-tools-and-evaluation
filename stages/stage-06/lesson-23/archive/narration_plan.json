@@ -1,0 +1,81 @@
+{
+  "lesson": 23,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a retry created a second ticket",
+      "text": "The help desk asks to create a ticket. The summary is printer is offline. The first call creates ticket T-2001. The same request is sent again, because the first answer was lost. The naive call creates ticket T-2002, with the same summary, printer is offline. Two tickets now exist for one request. The second ticket is not a new problem. It is the same write, repeated. A retry must not become a second ticket."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what a tool contract adds",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 23, designing safe tool contracts, with strict input schemas, idempotency, and read-only versus write tools. Lesson 22 built a bounded Python agent harness. The model proposed a tool call. The harness checked the name and the arguments, and it stopped at a step budget of 3. That check decides whether a call may run. It does not decide whether a second run of the same write is a new action. Today we add a contract for each tool. The contract names the required arguments and their types. It says whether the tool only reads, or whether it writes. A write tool also requires an idempotency key. The first write for that key runs and stores its result. A retry with the same key and the same summary returns the stored result, and it does not write again. The lab lives in stages, stage 06, lesson 23. The files are tools.py, contracts.py, and demo.py. The commands and the line-by-line notes are in the commands and explanations guide."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive retry stores two tickets",
+      "text": "Start with the failure. Run the naive retry case. The case is naive retry. Step 1 says naive create ticket. The decision says executed without a contract. The observation says created ticket T-2001, printer is offline. Tickets stored is 1. Step 2 runs the same naive create ticket again. The decision is again executed without a contract. The observation says created ticket T-2002, printer is offline. Tickets stored is 2. The result says naive result, retry created a second ticket. Nothing in the naive call asks whether this summary was already written. Each call appends a new ticket and gives it the next id. If an agent retries because a response timed out, the help desk now has two records of one printer problem."
+    },
+    {
+      "id": "s04",
+      "title": "A parcel receipt and a repeated pickup request",
+      "text": "Think of a parcel desk. A customer asks the desk to book a pickup, and the desk writes a receipt number on the booking. If the customer comes back and says the receipt was lost, the desk does not book a second pickup. The customer shows the receipt number, or the desk looks up the number it already issued. If that number matches the same pickup, the desk hands back the original booking. If the same receipt number is presented with a different address, the desk stops and asks, because one receipt cannot describe two pickups. A new receipt number is a new booking. Looking up the opening hours is different. That question does not book anything, so it does not need a receipt number, and it must not create a parcel. In this lesson, the receipt number is the idempotency key, the booking is the write, and the opening-hours question is the read-only lookup."
+    },
+    {
+      "id": "s05",
+      "title": "Design: schema, mode, key, replay, or conflict",
+      "text": "The design has a fixed order. First, look up the tool name in the contract table. An unknown name is rejected. Second, check the arguments against that tool's strict schema. The arguments must be an object. Every required key must be present. No extra key is allowed. Each required value must be non-empty text. Third, read the mode. If the mode is read, run the lookup and do not store a ticket. A read-only tool does not take an idempotency key. Fourth, if the mode is write, the idempotency key is required. Fifth, if that key has never been stored, run the write, store the key, the summary, and the observation, and return executed write. Sixth, if the key is already stored and the summary matches, return the stored observation and say replayed. Do not create another ticket. Seventh, if the key is already stored and the summary is different, reject the call. One key cannot stand for two different writes."
+    },
+    {
+      "id": "s06",
+      "title": "The tools, line by line",
+      "text": "Open tools.py. The module docstring says lookup policy is read-only, and create ticket writes. Lines 3 to 5 store one policy. Guest wifi says the guest network is for visitors and does not reach internal systems. Line 7 creates an empty ticket list. Reset tickets, at lines 10 and 11, clears that list so each demo starts from zero tickets. Lookup policy starts at line 14. If the topic is not stored, it returns a sentence saying no policy is stored for that topic. Otherwise it returns the stored policy. This function does not append to the ticket list. Create ticket starts at line 20. Line 21 builds the ticket id from 2001 plus the number of tickets already stored. The first ticket is T-2001. The second ticket is T-2002. Line 22 appends the ticket id and the summary. Line 23 returns created ticket, the id, and the summary. This function always writes when it is called. It does not know whether the call is a retry. That decision belongs to the contract."
+    },
+    {
+      "id": "s07",
+      "title": "The contract table and strict validation, line by line",
+      "text": "Open contracts.py. The docstring says typed tool contracts cover the schema, read-only versus write, and idempotency keys. The contract table starts at line 5. Lookup policy has mode read. It requires topic to be text. Idempotency key is false. Create ticket has mode write. It requires summary to be text. Idempotency key is true. Line 18 creates an empty idempotency store. Reset state clears the tickets and clears that store. Validate arguments starts at line 26. If the name is not in the contract table, it returns unknown tool and the name. If the arguments are not an object, it returns arguments must be an object. Line 31 reads the contract. Line 32 copies the required keys. Lines 33 and 34 add idempotency key, as text, only when the contract requires it. Lines 35 to 37 collect missing keys and return missing argument plus those keys. Lines 38 to 40 collect extra keys and return unexpected argument plus those keys. Lines 41 to 45 check each required value. If the value is not text, the function returns argument, the key, must be text. If the text is empty or only spaces, it returns argument, the key, must not be empty. If every check passes, line 46 returns none, which means the call may continue."
+    },
+    {
+      "id": "s08",
+      "title": "The naive call, line by line",
+      "text": "The naive call starts at line 49. The docstring says it runs the tool with no schema check and no idempotency key. If the name is create ticket, line 52 calls create ticket with the summary, or with empty text if the summary is missing. If the name is lookup policy, line 54 calls lookup policy. Any other name does not raise an error. Line 56 writes claimed success for unregistered tool and the name. Lines 57 to 61 return the decision executed without a contract, the observation, and the number of tickets stored. There is no lookup of an earlier key. A second call with the same summary reaches create ticket again, and create ticket appends another row. That is why the naive retry printed T-2001 and then T-2002."
+    },
+    {
+      "id": "s09",
+      "title": "The safe call, line by line",
+      "text": "The safe call starts at line 64. The docstring says it validates the contract, then executes or replays a stored write. Line 66 calls validate arguments. If problem is not none, lines 67 to 72 return rejected, rejected and the problem, and the ticket count. The tool does not run. Line 73 reads the contract. If the mode is read, line 75 calls lookup policy. Lines 76 to 80 return executed read-only, the policy sentence, and the ticket count. The read path never writes to the idempotency store, and it never appends a ticket. If the mode is write, line 81 reads the idempotency key. Line 82 reads the summary as the fingerprint of this write. Line 83 asks whether the key is already stored. If it is, line 84 reads the stored record. If the stored summary is different, lines 85 to 90 reject the call and say the idempotency key was already used with a different summary. If the summary matches, lines 91 to 95 return replayed and the stored observation. The ticket list is not changed. If the key is new, line 96 calls create ticket. Line 97 stores the summary and the observation under that key. Lines 98 to 102 return executed write."
+    },
+    {
+      "id": "s10",
+      "title": "The safe retry replays the first ticket",
+      "text": "Run the safe retry case. Step 1 says safe create ticket. The decision says executed write. The observation says created ticket T-2001, printer is offline. Tickets stored is 1. Step 2 sends the same summary and the same idempotency key, retry-1. The decision says replayed. The observation is still created ticket T-2001, printer is offline. Tickets stored is still 1. The result says safe result, retry replayed the first ticket. Compare that with the naive retry, which stored T-2002. The safe call recognized the key, compared the summary, and returned the first result."
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict a reused key",
+      "text": "Pause and predict. The first call creates a ticket for printer is offline, with idempotency key retry-1. The second call uses the same key, retry-1, but the summary is laptop will not boot. Will the safe call replay ticket T-2001, create ticket T-2002, or reject the second call? Write your prediction before the next run."
+    },
+    {
+      "id": "s12",
+      "title": "Missing key, wrong type, extra argument, read-only, conflict, new key, and pytest",
+      "text": "Run the missing key case. The summary is present, and the idempotency key is absent. The decision says rejected. The observation says rejected, missing argument idempotency key. Tickets stored is 0. The result says the write was rejected before execution. Next, the wrong type case. The summary is the number 7. The observation says rejected, argument summary must be text. Tickets stored is 0. Next, the extra argument case. The call includes priority, set to high. The observation says rejected, unexpected argument priority. Tickets stored is 0. Next, the read-only case. Lookup policy runs for topic guest wifi. The decision says executed read-only. The observation is the guest network sentence. Tickets stored is 0. The result says the read-only lookup did not create a ticket. Now the reused key. Step 1 executes the write and creates ticket T-2001 for printer is offline. Step 2 uses retry-1 again, with laptop will not boot. The decision says rejected. The observation says rejected, idempotency key retry-1 was already used with a different summary. Tickets stored stays 1. The result says the reused key with a different summary was rejected. Next, a new key. Step 1 creates ticket T-2001. Step 2 uses retry-4 and laptop will not boot. The decision says executed write. The observation says created ticket T-2002, laptop will not boot. Tickets stored is 2. A new key is allowed to create a new ticket. Finally, run pytest. Ten tests pass."
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "text": "Production reality check. This lab stores idempotency keys in memory, and each demo starts from an empty store. A production service keeps those keys in durable storage, so a retry after a restart still finds the first result. The key should come from the caller, and it should be tied to one intended write. Store the result with the key before you tell the caller that the write finished. If two retries arrive at the same time, the store must accept the key only once. Do not treat a read-only lookup as a write, and do not let a write run without its key. Reject a reused key when the arguments changed. Log the key, the decision, and whether the result was executed or replayed. Lesson 24 builds a Python MCP tool server with knowledge and ticketing tools."
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "text": "Recap the lesson. The naive retry created ticket T-2001 and then ticket T-2002 for the same summary, printer is offline. The parcel desk uses a receipt number so a repeated pickup request returns the original booking. The contract table marks lookup policy as read-only and create ticket as a write that requires an idempotency key. Strict validation rejects a missing key, a numeric summary, and an extra argument named priority. The safe retry replays ticket T-2001, and tickets stored stays 1. The read-only lookup returns the guest network sentence and stores no ticket. The same key with a different summary is rejected, and tickets stored stays 1. A new key creates ticket T-2002. Ten tests pass."
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we build a Python MCP tool server, with knowledge and ticketing tools."
+    }
+  ]
+}

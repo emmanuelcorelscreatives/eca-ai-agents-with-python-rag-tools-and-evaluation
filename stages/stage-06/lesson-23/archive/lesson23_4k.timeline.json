@@ -1,0 +1,307 @@
+{
+  "schema": "eca_locked_timeline_v1",
+  "fps": 30,
+  "xfade_dur": 0.45,
+  "xfade_frames": 14,
+  "chunk_size": 16,
+  "audio_path": "/workspace/ai-agents-2027/lesson23/audio/lesson23_master.wav",
+  "audio_dur": 827.6842,
+  "transition_sfx_count": 4,
+  "output": "/workspace/ai-agents-2027/lesson23/lesson23_4k.mp4",
+  "master": null,
+  "total_frames": 24831,
+  "chunks": [
+    {
+      "chunk": 0,
+      "first_beat": 0,
+      "last_beat": 15,
+      "start": 0.0,
+      "end": 616.5333,
+      "frames": 18496
+    },
+    {
+      "chunk": 1,
+      "first_beat": 16,
+      "last_beat": 25,
+      "start": 616.5333,
+      "end": 827.7,
+      "frames": 6335
+    }
+  ],
+  "beats": [
+    {
+      "idx": 0,
+      "start": 0.0,
+      "end": 13.28,
+      "frame_start": 0,
+      "frame_end": 398,
+      "placed_start": 0.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b01a.mp4",
+      "cue_phrase": "the helpdesk asks"
+    },
+    {
+      "idx": 1,
+      "start": 13.28,
+      "end": 29.433,
+      "frame_start": 398,
+      "frame_end": 883,
+      "placed_start": 13.2667,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b01b.mp4",
+      "cue_phrase": "the naive call"
+    },
+    {
+      "idx": 2,
+      "start": 29.433,
+      "end": 95.019,
+      "frame_start": 883,
+      "frame_end": 2851,
+      "placed_start": 29.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b02.mp4",
+      "cue_phrase": "welcome back i"
+    },
+    {
+      "idx": 3,
+      "start": 95.019,
+      "end": 115.44,
+      "frame_start": 2851,
+      "frame_end": 3463,
+      "placed_start": 95.0333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b03a.mp4",
+      "cue_phrase": "start with the"
+    },
+    {
+      "idx": 4,
+      "start": 115.44,
+      "end": 148.771,
+      "frame_start": 3463,
+      "frame_end": 4463,
+      "placed_start": 115.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b03b.mp4",
+      "cue_phrase": "step 2 runs"
+    },
+    {
+      "idx": 5,
+      "start": 148.771,
+      "end": 196.124,
+      "frame_start": 4463,
+      "frame_end": 5884,
+      "placed_start": 148.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b04.mp4",
+      "cue_phrase": "think of a"
+    },
+    {
+      "idx": 6,
+      "start": 196.124,
+      "end": 256.904,
+      "frame_start": 5884,
+      "frame_end": 7707,
+      "placed_start": 196.1333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b05.mp4",
+      "cue_phrase": "the design has"
+    },
+    {
+      "idx": 7,
+      "start": 256.904,
+      "end": 295.38,
+      "frame_start": 7707,
+      "frame_end": 8861,
+      "placed_start": 256.9,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b06a.mp4",
+      "cue_phrase": "open tools py"
+    },
+    {
+      "idx": 8,
+      "start": 295.38,
+      "end": 323.77,
+      "frame_start": 8861,
+      "frame_end": 9713,
+      "placed_start": 295.3667,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b06b.mp4",
+      "cue_phrase": "create ticket starts"
+    },
+    {
+      "idx": 9,
+      "start": 323.77,
+      "end": 357.42,
+      "frame_start": 9713,
+      "frame_end": 10723,
+      "placed_start": 323.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b07a.mp4",
+      "cue_phrase": "open contracts py"
+    },
+    {
+      "idx": 10,
+      "start": 357.42,
+      "end": 411.769,
+      "frame_start": 10723,
+      "frame_end": 12353,
+      "placed_start": 357.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b07b.mp4",
+      "cue_phrase": "validate argument starts"
+    },
+    {
+      "idx": 11,
+      "start": 411.769,
+      "end": 464.242,
+      "frame_start": 12353,
+      "frame_end": 13927,
+      "placed_start": 411.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b08.mp4",
+      "cue_phrase": "the naive call"
+    },
+    {
+      "idx": 12,
+      "start": 464.242,
+      "end": 505.66,
+      "frame_start": 13927,
+      "frame_end": 15170,
+      "placed_start": 464.2333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b09a.mp4",
+      "cue_phrase": "the safe call"
+    },
+    {
+      "idx": 13,
+      "start": 505.66,
+      "end": 547.434,
+      "frame_start": 15170,
+      "frame_end": 16423,
+      "placed_start": 505.6667,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b09b.mp4",
+      "cue_phrase": "if the mode"
+    },
+    {
+      "idx": 14,
+      "start": 547.434,
+      "end": 592.541,
+      "frame_start": 16423,
+      "frame_end": 17776,
+      "placed_start": 547.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b10.mp4",
+      "cue_phrase": "run the safe"
+    },
+    {
+      "idx": 15,
+      "start": 592.541,
+      "end": 616.54,
+      "frame_start": 17776,
+      "frame_end": 18496,
+      "placed_start": 592.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b11.mp4",
+      "cue_phrase": "pause and predict"
+    },
+    {
+      "idx": 16,
+      "start": 616.54,
+      "end": 634.9,
+      "frame_start": 18496,
+      "frame_end": 19047,
+      "placed_start": 616.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b12a.mp4",
+      "cue_phrase": "run the missing"
+    },
+    {
+      "idx": 17,
+      "start": 634.9,
+      "end": 645.34,
+      "frame_start": 19047,
+      "frame_end": 19360,
+      "placed_start": 634.9,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b12b.mp4",
+      "cue_phrase": "next the wrong"
+    },
+    {
+      "idx": 18,
+      "start": 645.34,
+      "end": 656.84,
+      "frame_start": 19360,
+      "frame_end": 19705,
+      "placed_start": 645.3333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b12c.mp4",
+      "cue_phrase": "next the extra"
+    },
+    {
+      "idx": 19,
+      "start": 656.84,
+      "end": 672.06,
+      "frame_start": 19705,
+      "frame_end": 20162,
+      "placed_start": 656.8333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b12d.mp4",
+      "cue_phrase": "next the read"
+    },
+    {
+      "idx": 20,
+      "start": 672.06,
+      "end": 695.94,
+      "frame_start": 20162,
+      "frame_end": 20878,
+      "placed_start": 672.0667,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b12e.mp4",
+      "cue_phrase": "now the reused"
+    },
+    {
+      "idx": 21,
+      "start": 695.94,
+      "end": 713.68,
+      "frame_start": 20878,
+      "frame_end": 21410,
+      "placed_start": 695.9333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b12f.mp4",
+      "cue_phrase": "next a new"
+    },
+    {
+      "idx": 22,
+      "start": 713.68,
+      "end": 716.999,
+      "frame_start": 21410,
+      "frame_end": 21510,
+      "placed_start": 713.6667,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b12g.mp4",
+      "cue_phrase": "finally run pytest"
+    },
+    {
+      "idx": 23,
+      "start": 716.999,
+      "end": 765.318,
+      "frame_start": 21510,
+      "frame_end": 22960,
+      "placed_start": 717.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b13.mp4",
+      "cue_phrase": "production reality check"
+    },
+    {
+      "idx": 24,
+      "start": 765.318,
+      "end": 818.68,
+      "frame_start": 22960,
+      "frame_end": 24560,
+      "placed_start": 765.3333,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b14.mp4",
+      "cue_phrase": "recap the lesson"
+    },
+    {
+      "idx": 25,
+      "start": 818.68,
+      "end": 827.684,
+      "frame_start": 24560,
+      "frame_end": 24831,
+      "placed_start": 818.6667,
+      "clip_path": "/workspace/ai-agents-2027/lesson23/scenes/b15.mp4",
+      "cue_phrase": "thanks for learning"
+    }
+  ],
+  "assembly_mode": "hard_cut_stream_copy",
+  "act_break_indices": [
+    2,
+    6,
+    14,
+    15
+  ],
+  "assembly_stats": {
+    "copied_beats": 22,
+    "losslessly_trimmed_beats": 0,
+    "normalized_beats": 0,
+    "encoded_frames": 56,
+    "copied_frames": 24775
+  }
+}

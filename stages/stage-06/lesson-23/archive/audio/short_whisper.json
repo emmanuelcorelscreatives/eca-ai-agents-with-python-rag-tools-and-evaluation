@@ -1,0 +1,379 @@
+{
+  "text": " A retry can create a second ticket. The naive call creates ticket T20001, then creates ticket T20002 for the same summary. Printer is offline. The safe contract requires an idempotency key. The same key and the same summary replay ticket T20001 and ticket stored stays 1.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 10.02,
+      "text": "A retry can create a second ticket. The naive call creates ticket T20001, then creates ticket T20002 for the same summary.",
+      "tokens": [
+        50363,
+        317,
+        1005,
+        563,
+        460,
+        2251,
+        257,
+        1218,
+        7846,
+        13,
+        383,
+        24354,
+        869,
+        8075,
+        7846,
+        309,
+        11024,
+        16,
+        11,
+        788,
+        8075,
+        7846,
+        309,
+        11024,
+        17,
+        329,
+        262,
+        976,
+        10638,
+        13,
+        50886
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2777375052956974,
+      "compression_ratio": 1.6625766871165644,
+      "no_speech_prob": 0.016406463459134102,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.34,
+          "probability": 0.45254209637641907
+        },
+        {
+          "word": " retry",
+          "start": 0.34,
+          "end": 0.7,
+          "probability": 0.9135838150978088
+        },
+        {
+          "word": " can",
+          "start": 0.7,
+          "end": 0.92,
+          "probability": 0.9906995892524719
+        },
+        {
+          "word": " create",
+          "start": 0.92,
+          "end": 1.24,
+          "probability": 0.9963693618774414
+        },
+        {
+          "word": " a",
+          "start": 1.24,
+          "end": 1.38,
+          "probability": 0.9766169190406799
+        },
+        {
+          "word": " second",
+          "start": 1.38,
+          "end": 1.62,
+          "probability": 0.9887047410011292
+        },
+        {
+          "word": " ticket.",
+          "start": 1.62,
+          "end": 1.92,
+          "probability": 0.9747179746627808
+        },
+        {
+          "word": " The",
+          "start": 2.9,
+          "end": 2.9,
+          "probability": 0.966900110244751
+        },
+        {
+          "word": " naive",
+          "start": 2.9,
+          "end": 3.12,
+          "probability": 0.6925902962684631
+        },
+        {
+          "word": " call",
+          "start": 3.12,
+          "end": 3.44,
+          "probability": 0.9368337392807007
+        },
+        {
+          "word": " creates",
+          "start": 3.44,
+          "end": 3.92,
+          "probability": 0.9890156388282776
+        },
+        {
+          "word": " ticket",
+          "start": 3.92,
+          "end": 4.18,
+          "probability": 0.7907439470291138
+        },
+        {
+          "word": " T20001,",
+          "start": 4.18,
+          "end": 5.74,
+          "probability": 0.6334734608729681
+        },
+        {
+          "word": " then",
+          "start": 6.18,
+          "end": 6.52,
+          "probability": 0.9852395057678223
+        },
+        {
+          "word": " creates",
+          "start": 6.52,
+          "end": 6.78,
+          "probability": 0.9712089896202087
+        },
+        {
+          "word": " ticket",
+          "start": 6.78,
+          "end": 7.1,
+          "probability": 0.9714206457138062
+        },
+        {
+          "word": " T20002",
+          "start": 7.1,
+          "end": 8.68,
+          "probability": 0.9356392621994019
+        },
+        {
+          "word": " for",
+          "start": 8.68,
+          "end": 9.34,
+          "probability": 0.645163357257843
+        },
+        {
+          "word": " the",
+          "start": 9.34,
+          "end": 9.46,
+          "probability": 0.9911372661590576
+        },
+        {
+          "word": " same",
+          "start": 9.46,
+          "end": 9.64,
+          "probability": 0.9942811727523804
+        },
+        {
+          "word": " summary.",
+          "start": 9.64,
+          "end": 10.02,
+          "probability": 0.9926705360412598
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 10.68,
+      "end": 21.64,
+      "text": "Printer is offline. The safe contract requires an idempotency key. The same key and the same summary replay ticket T20001 and ticket stored stays 1.",
+      "tokens": [
+        50886,
+        1736,
+        3849,
+        318,
+        18043,
+        13,
+        383,
+        3338,
+        2775,
+        4433,
+        281,
+        4686,
+        368,
+        13059,
+        1387,
+        1994,
+        13,
+        383,
+        976,
+        1994,
+        290,
+        262,
+        976,
+        10638,
+        24788,
+        7846,
+        309,
+        11024,
+        16,
+        290,
+        7846,
+        8574,
+        14768,
+        352,
+        13,
+        51463
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2777375052956974,
+      "compression_ratio": 1.6625766871165644,
+      "no_speech_prob": 0.016406463459134102,
+      "words": [
+        {
+          "word": " Printer",
+          "start": 10.68,
+          "end": 10.82,
+          "probability": 0.813338428735733
+        },
+        {
+          "word": " is",
+          "start": 10.82,
+          "end": 11.08,
+          "probability": 0.9932236671447754
+        },
+        {
+          "word": " offline.",
+          "start": 11.08,
+          "end": 11.4,
+          "probability": 0.9796238541603088
+        },
+        {
+          "word": " The",
+          "start": 12.42,
+          "end": 12.44,
+          "probability": 0.9871761202812195
+        },
+        {
+          "word": " safe",
+          "start": 12.44,
+          "end": 12.62,
+          "probability": 0.7743464112281799
+        },
+        {
+          "word": " contract",
+          "start": 12.62,
+          "end": 12.94,
+          "probability": 0.9817075729370117
+        },
+        {
+          "word": " requires",
+          "start": 12.94,
+          "end": 13.46,
+          "probability": 0.9955127835273743
+        },
+        {
+          "word": " an",
+          "start": 13.46,
+          "end": 13.72,
+          "probability": 0.9926625490188599
+        },
+        {
+          "word": " idempotency",
+          "start": 13.72,
+          "end": 14.44,
+          "probability": 0.9063916951417923
+        },
+        {
+          "word": " key.",
+          "start": 14.44,
+          "end": 14.84,
+          "probability": 0.9948375821113586
+        },
+        {
+          "word": " The",
+          "start": 15.52,
+          "end": 15.58,
+          "probability": 0.9756896495819092
+        },
+        {
+          "word": " same",
+          "start": 15.58,
+          "end": 15.8,
+          "probability": 0.9971344470977783
+        },
+        {
+          "word": " key",
+          "start": 15.8,
+          "end": 16.08,
+          "probability": 0.9935111403465271
+        },
+        {
+          "word": " and",
+          "start": 16.08,
+          "end": 16.36,
+          "probability": 0.9576959013938904
+        },
+        {
+          "word": " the",
+          "start": 16.36,
+          "end": 16.48,
+          "probability": 0.950810968875885
+        },
+        {
+          "word": " same",
+          "start": 16.48,
+          "end": 16.66,
+          "probability": 0.9838328957557678
+        },
+        {
+          "word": " summary",
+          "start": 16.66,
+          "end": 17.06,
+          "probability": 0.9987169504165649
+        },
+        {
+          "word": " replay",
+          "start": 17.06,
+          "end": 17.46,
+          "probability": 0.5194087028503418
+        },
+        {
+          "word": " ticket",
+          "start": 17.46,
+          "end": 17.9,
+          "probability": 0.9544615745544434
+        },
+        {
+          "word": " T20001",
+          "start": 17.9,
+          "end": 19.64,
+          "probability": 0.9326542218526205
+        },
+        {
+          "word": " and",
+          "start": 19.64,
+          "end": 20.22,
+          "probability": 0.5500626564025879
+        },
+        {
+          "word": " ticket",
+          "start": 20.22,
+          "end": 20.52,
+          "probability": 0.8632331490516663
+        },
+        {
+          "word": " stored",
+          "start": 20.52,
+          "end": 20.88,
+          "probability": 0.7318426370620728
+        },
+        {
+          "word": " stays",
+          "start": 20.88,
+          "end": 21.32,
+          "probability": 0.9422154426574707
+        },
+        {
+          "word": " 1.",
+          "start": 21.32,
+          "end": 21.64,
+          "probability": 0.5392346978187561
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

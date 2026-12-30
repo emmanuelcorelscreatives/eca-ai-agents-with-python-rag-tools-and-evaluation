@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lesson 23 Cheat Sheet</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { font-family: "DejaVu Sans", sans-serif; color: #102033; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 16px 0 6px; color: #0b4f6c; }
+  p, li { font-size: 12.5px; line-height: 1.4; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #c5d0dc; padding: 6px 8px; text-align: left; font-size: 12px; vertical-align: top; }
+  th { background: #e8f4f2; }
+</style>
+</head>
+<body>
+<h1>Lesson 23 Cheat Sheet: Safe Tool Contracts</h1>
+<p>AI Agents with Python 2027. A tool contract says which arguments are allowed, whether the tool only reads or also writes, and how a retried write is recognized.</p>
+<h2>The failure</h2>
+<p>The naive call runs <code>create_ticket</code> twice with summary <code>Printer is offline</code>. There is no idempotency key, so the store keeps <code>T-2001</code> and <code>T-2002</code>. The retry created a second ticket.</p>
+<h2>Contract rules</h2>
+<table>
+<tr><th>Rule</th><th>What the safe call does</th></tr>
+<tr><td>Strict schema</td><td>Reject a missing key, a wrong type, an empty text value, or an extra argument before the tool runs.</td></tr>
+<tr><td>Write needs a key</td><td><code>create_ticket</code> requires <code>idempotency_key</code>. Without it: <code>rejected: missing argument idempotency_key</code>.</td></tr>
+<tr><td>Same key, same summary</td><td>Replay the stored result. The second call says <code>replayed</code> and tickets stored stays 1.</td></tr>
+<tr><td>Same key, different summary</td><td>Reject the conflict. Do not overwrite the first ticket and do not create a second one.</td></tr>
+<tr><td>New key</td><td>Treat the call as a new write. A distinct ticket may be created.</td></tr>
+<tr><td>Read-only</td><td><code>lookup_policy</code> returns the policy. Tickets stored stays 0. An idempotency key on a read is an unexpected argument.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>uv run python -m contracts.demo --case naive_retry</code><br>
+<code>uv run python -m contracts.demo --case safe_retry</code><br>
+<code>uv run python -m contracts.demo --case missing_key</code><br>
+<code>uv run python -m contracts.demo --case read_only</code><br>
+<code>uv run python -m contracts.demo --case key_conflict</code><br>
+<code>uv run pytest -v</code></p>
+<h2>Remember</h2>
+<p>Lesson 22 decided whether a proposed tool may run. Lesson 23 decides whether a retried write is the same write. The idempotency key belongs to the contract, not to the model's later sentence.</p>
+</body>
+</html>

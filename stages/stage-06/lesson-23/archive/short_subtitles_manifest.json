@@ -1,0 +1,700 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "A retry can create a second ticket. The naive call creates ticket T-2001, then creates ticket T-2002 for the same summary, printer is offline. The safe contract requires an idempotency key. The same key and the same summary replay ticket T-2001, and tickets stored stays 1.",
+  "audio_path": "/workspace/ai-agents-2027/lesson23/audio/lesson23_short.wav",
+  "audio_duration": 22.246,
+  "ass_path": "/workspace/ai-agents-2027/lesson23/short_l23.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson23/short_l23.srt",
+  "alignment_stats": {
+    "total_auth_words": 46,
+    "exact_matches": 42,
+    "bracketed_matches": 4,
+    "interpolated": 0,
+    "exact_ratio": 0.913,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "A",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "retry",
+      "start": 0.34,
+      "end": 0.7,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 0.7,
+      "end": 0.92,
+      "match": "exact"
+    },
+    {
+      "word": "create",
+      "start": 0.92,
+      "end": 1.24,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.24,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "second",
+      "start": 1.38,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "ticket.",
+      "start": 1.62,
+      "end": 1.92,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 2.9,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 2.94,
+      "end": 3.12,
+      "match": "exact"
+    },
+    {
+      "word": "call",
+      "start": 3.12,
+      "end": 3.44,
+      "match": "exact"
+    },
+    {
+      "word": "creates",
+      "start": 3.44,
+      "end": 3.92,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 3.92,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "T-2001,",
+      "start": 4.18,
+      "end": 5.72,
+      "match": "bracketed"
+    },
+    {
+      "word": "then",
+      "start": 6.18,
+      "end": 6.52,
+      "match": "exact"
+    },
+    {
+      "word": "creates",
+      "start": 6.52,
+      "end": 6.78,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 6.78,
+      "end": 7.1,
+      "match": "exact"
+    },
+    {
+      "word": "T-2002",
+      "start": 7.1,
+      "end": 8.7,
+      "match": "bracketed"
+    },
+    {
+      "word": "for",
+      "start": 8.7,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.34,
+      "end": 9.46,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 9.46,
+      "end": 9.64,
+      "match": "exact"
+    },
+    {
+      "word": "summary,",
+      "start": 9.64,
+      "end": 10.02,
+      "match": "exact"
+    },
+    {
+      "word": "printer",
+      "start": 10.68,
+      "end": 10.82,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 10.82,
+      "end": 11.1,
+      "match": "exact"
+    },
+    {
+      "word": "offline.",
+      "start": 11.1,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 12.42,
+      "end": 12.46,
+      "match": "exact"
+    },
+    {
+      "word": "safe",
+      "start": 12.44,
+      "end": 12.62,
+      "match": "exact"
+    },
+    {
+      "word": "contract",
+      "start": 12.62,
+      "end": 12.94,
+      "match": "exact"
+    },
+    {
+      "word": "requires",
+      "start": 12.94,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 13.46,
+      "end": 13.72,
+      "match": "exact"
+    },
+    {
+      "word": "idempotency",
+      "start": 13.72,
+      "end": 14.44,
+      "match": "exact"
+    },
+    {
+      "word": "key.",
+      "start": 14.44,
+      "end": 14.84,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 15.52,
+      "end": 15.58,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 15.58,
+      "end": 15.8,
+      "match": "exact"
+    },
+    {
+      "word": "key",
+      "start": 15.8,
+      "end": 16.08,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 16.08,
+      "end": 16.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.36,
+      "end": 16.48,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 16.48,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "summary",
+      "start": 16.66,
+      "end": 17.06,
+      "match": "exact"
+    },
+    {
+      "word": "replay",
+      "start": 17.06,
+      "end": 17.48,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 17.48,
+      "end": 17.9,
+      "match": "exact"
+    },
+    {
+      "word": "T-2001,",
+      "start": 17.9,
+      "end": 19.62,
+      "match": "bracketed"
+    },
+    {
+      "word": "and",
+      "start": 19.62,
+      "end": 20.22,
+      "match": "exact"
+    },
+    {
+      "word": "tickets",
+      "start": 20.22,
+      "end": 20.5,
+      "match": "bracketed"
+    },
+    {
+      "word": "stored",
+      "start": 20.5,
+      "end": 20.88,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 20.88,
+      "end": 21.32,
+      "match": "exact"
+    },
+    {
+      "word": "1.",
+      "start": 21.32,
+      "end": 21.62,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.38,
+      "text": "A retry can create a",
+      "words": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.34,
+          "match": "exact"
+        },
+        {
+          "word": "retry",
+          "start": 0.34,
+          "end": 0.7,
+          "match": "exact"
+        },
+        {
+          "word": "can",
+          "start": 0.7,
+          "end": 0.92,
+          "match": "exact"
+        },
+        {
+          "word": "create",
+          "start": 0.92,
+          "end": 1.24,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 1.24,
+          "end": 1.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.38,
+      "end": 1.92,
+      "text": "second ticket.",
+      "words": [
+        {
+          "word": "second",
+          "start": 1.38,
+          "end": 1.62,
+          "match": "exact"
+        },
+        {
+          "word": "ticket.",
+          "start": 1.62,
+          "end": 1.92,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.9,
+      "end": 3.92,
+      "text": "The naive call creates",
+      "words": [
+        {
+          "word": "The",
+          "start": 2.9,
+          "end": 2.94,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 2.94,
+          "end": 3.12,
+          "match": "exact"
+        },
+        {
+          "word": "call",
+          "start": 3.12,
+          "end": 3.44,
+          "match": "exact"
+        },
+        {
+          "word": "creates",
+          "start": 3.44,
+          "end": 3.92,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.92,
+      "end": 5.72,
+      "text": "ticket T-2001,",
+      "words": [
+        {
+          "word": "ticket",
+          "start": 3.92,
+          "end": 4.18,
+          "match": "exact"
+        },
+        {
+          "word": "T-2001,",
+          "start": 4.18,
+          "end": 5.72,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 6.18,
+      "end": 7.1,
+      "text": "then creates ticket",
+      "words": [
+        {
+          "word": "then",
+          "start": 6.18,
+          "end": 6.52,
+          "match": "exact"
+        },
+        {
+          "word": "creates",
+          "start": 6.52,
+          "end": 6.78,
+          "match": "exact"
+        },
+        {
+          "word": "ticket",
+          "start": 6.78,
+          "end": 7.1,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 7.1,
+      "end": 9.64,
+      "text": "T-2002 for the same",
+      "words": [
+        {
+          "word": "T-2002",
+          "start": 7.1,
+          "end": 8.7,
+          "match": "bracketed"
+        },
+        {
+          "word": "for",
+          "start": 8.7,
+          "end": 9.34,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 9.34,
+          "end": 9.46,
+          "match": "exact"
+        },
+        {
+          "word": "same",
+          "start": 9.46,
+          "end": 9.64,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 9.64,
+      "end": 10.02,
+      "text": "summary,",
+      "words": [
+        {
+          "word": "summary,",
+          "start": 9.64,
+          "end": 10.02,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 10.68,
+      "end": 11.4,
+      "text": "printer is offline.",
+      "words": [
+        {
+          "word": "printer",
+          "start": 10.68,
+          "end": 10.82,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 10.82,
+          "end": 11.1,
+          "match": "exact"
+        },
+        {
+          "word": "offline.",
+          "start": 11.1,
+          "end": 11.4,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 12.42,
+      "end": 12.94,
+      "text": "The safe contract",
+      "words": [
+        {
+          "word": "The",
+          "start": 12.42,
+          "end": 12.46,
+          "match": "exact"
+        },
+        {
+          "word": "safe",
+          "start": 12.44,
+          "end": 12.62,
+          "match": "exact"
+        },
+        {
+          "word": "contract",
+          "start": 12.62,
+          "end": 12.94,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 12.94,
+      "end": 14.44,
+      "text": "requires an idempotency",
+      "words": [
+        {
+          "word": "requires",
+          "start": 12.94,
+          "end": 13.46,
+          "match": "exact"
+        },
+        {
+          "word": "an",
+          "start": 13.46,
+          "end": 13.72,
+          "match": "exact"
+        },
+        {
+          "word": "idempotency",
+          "start": 13.72,
+          "end": 14.44,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 14.44,
+      "end": 14.84,
+      "text": "key.",
+      "words": [
+        {
+          "word": "key.",
+          "start": 14.44,
+          "end": 14.84,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 15.52,
+      "end": 16.48,
+      "text": "The same key and the",
+      "words": [
+        {
+          "word": "The",
+          "start": 15.52,
+          "end": 15.58,
+          "match": "exact"
+        },
+        {
+          "word": "same",
+          "start": 15.58,
+          "end": 15.8,
+          "match": "exact"
+        },
+        {
+          "word": "key",
+          "start": 15.8,
+          "end": 16.08,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 16.08,
+          "end": 16.36,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 16.36,
+          "end": 16.48,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 16.48,
+      "end": 17.48,
+      "text": "same summary replay",
+      "words": [
+        {
+          "word": "same",
+          "start": 16.48,
+          "end": 16.66,
+          "match": "exact"
+        },
+        {
+          "word": "summary",
+          "start": 16.66,
+          "end": 17.06,
+          "match": "exact"
+        },
+        {
+          "word": "replay",
+          "start": 17.06,
+          "end": 17.48,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 17.48,
+      "end": 19.62,
+      "text": "ticket T-2001,",
+      "words": [
+        {
+          "word": "ticket",
+          "start": 17.48,
+          "end": 17.9,
+          "match": "exact"
+        },
+        {
+          "word": "T-2001,",
+          "start": 17.9,
+          "end": 19.62,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 19.62,
+      "end": 21.32,
+      "text": "and tickets stored stays",
+      "words": [
+        {
+          "word": "and",
+          "start": 19.62,
+          "end": 20.22,
+          "match": "exact"
+        },
+        {
+          "word": "tickets",
+          "start": 20.22,
+          "end": 20.5,
+          "match": "bracketed"
+        },
+        {
+          "word": "stored",
+          "start": 20.5,
+          "end": 20.88,
+          "match": "exact"
+        },
+        {
+          "word": "stays",
+          "start": 20.88,
+          "end": 21.32,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 21.32,
+      "end": 21.62,
+      "text": "1.",
+      "words": [
+        {
+          "word": "1.",
+          "start": 21.32,
+          "end": 21.62,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

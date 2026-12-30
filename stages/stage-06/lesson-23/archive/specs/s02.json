@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 68,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 23: Safe Tool Contracts",
+      "accent": "Contracts",
+      "accent_color": "cyan",
+      "subtitle": "Strict schemas, idempotency keys, read versus write"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:file-json",
+      "color": "cyan",
+      "label": "Strict Input Schema",
+      "sublabel": "Required keys and text values",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:key-round",
+      "color": "orange",
+      "label": "Idempotency Key",
+      "sublabel": "Required on every write",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:book-open",
+      "color": "green",
+      "label": "Read-Only Tool",
+      "sublabel": "Lookup does not create a ticket",
+      "t_in": 16,
+      "x": 1540,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:repeat",
+      "color": "cyan",
+      "label": "Replay the Same Write",
+      "sublabel": "Same key, same summary",
+      "t_in": 32,
+      "x": 600,
+      "y": 760,
+      "w": 620,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:pencil",
+      "color": "orange",
+      "label": "Write Tool",
+      "sublabel": "Create ticket stores a row",
+      "t_in": 46,
+      "x": 1340,
+      "y": 760,
+      "w": 620,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 32.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 46.2
+    }
+  ]
+}

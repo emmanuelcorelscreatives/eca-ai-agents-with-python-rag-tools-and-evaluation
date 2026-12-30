@@ -1,0 +1,1 @@
+A retry can create a second ticket. The naive call creates ticket T-2001, then creates ticket T-2002 for the same summary, printer is offline. The safe contract requires an idempotency key. The same key and the same summary replay ticket T-2001, and tickets stored stays 1.

@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.38,Default,,0,0,0,,A retry can create a
+Dialogue: 0,0:00:01.38,0:00:01.92,Default,,0,0,0,,second ticket.
+Dialogue: 0,0:00:02.90,0:00:03.92,Default,,0,0,0,,The naive call creates
+Dialogue: 0,0:00:03.92,0:00:05.72,Default,,0,0,0,,ticket T-2001,
+Dialogue: 0,0:00:06.18,0:00:07.10,Default,,0,0,0,,then creates ticket
+Dialogue: 0,0:00:07.10,0:00:09.64,Default,,0,0,0,,T-2002 for the same
+Dialogue: 0,0:00:09.64,0:00:10.02,Default,,0,0,0,,summary,
+Dialogue: 0,0:00:10.68,0:00:11.40,Default,,0,0,0,,printer is offline.
+Dialogue: 0,0:00:12.42,0:00:12.94,Default,,0,0,0,,The safe contract
+Dialogue: 0,0:00:12.94,0:00:14.44,Default,,0,0,0,,requires an idempotency
+Dialogue: 0,0:00:14.44,0:00:14.84,Default,,0,0,0,,key.
+Dialogue: 0,0:00:15.52,0:00:16.48,Default,,0,0,0,,The same key and the
+Dialogue: 0,0:00:16.48,0:00:17.48,Default,,0,0,0,,same summary replay
+Dialogue: 0,0:00:17.48,0:00:19.62,Default,,0,0,0,,ticket T-2001,
+Dialogue: 0,0:00:19.62,0:00:21.32,Default,,0,0,0,,and tickets stored stays
+Dialogue: 0,0:00:21.32,0:00:21.62,Default,,0,0,0,,1.

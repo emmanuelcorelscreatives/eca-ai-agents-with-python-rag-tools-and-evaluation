@@ -1,0 +1,33 @@
+{
+  "lesson": 23,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 23: Safe Tool Contracts",
+    "url": "https://youtu.be/_tZrfUyLmlY",
+    "visibility": "members",
+    "processing": "still processing"
+  },
+  "youtube_short": {
+    "title": "Retry Created a Second Ticket? Use an Idempotency Key (2027)",
+    "url": "https://youtube.com/shorts/J3CKOO5kT3M",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 6,
+    "section_title": "Stage 6: Tool Calling, MCP Servers & Custom Agent Loops (2027)",
+    "lecture": 23,
+    "title": "Lesson 23: Designing Safe Tool Contracts \u2014 Idempotency Keys (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_23_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

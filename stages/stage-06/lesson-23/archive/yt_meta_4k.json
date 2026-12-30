@@ -1,0 +1,79 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 23: Safe Tool Contracts",
+  "description": "Lesson 23 of AI Agents with Python 2027: RAG, Tools & Evaluation continues Stage 6, Tool Calling, MCP Servers & Custom Agent Loops. It designs safe tool contracts with strict input schemas, idempotency keys, and read-only versus write tools.\n\nLesson 22 built a bounded harness that checks a tool name and its arguments. Lesson 23 adds a contract for each tool. The naive call runs create_ticket twice with the summary Printer is offline and stores T-2001 and T-2002. The safe contract requires an idempotency key on a write. The same key with the same summary replays ticket T-2001. A missing key, a numeric summary, and an extra argument are rejected. A read-only lookup does not create a ticket. The same key with a different summary is rejected. A new key may create a second ticket.\n\nChapters:\n0:00 Cold open: a retry created a second ticket\n0:29 Welcome and what a tool contract adds\n1:35 Failure first: the naive retry stores two tickets\n2:28 A parcel receipt and a repeated pickup request\n3:16 Design: schema, mode, key, replay, or conflict\n4:16 The tools, line by line\n5:23 The contract table and strict validation, line by line\n6:51 The naive call, line by line\n7:44 The safe call, line by line\n9:07 The safe retry replays the first ticket\n9:52 Pause and predict a reused key\n10:16 Missing key, wrong type, extra argument, read-only, conflict, new key, and pytest\n11:56 Production reality check\n12:45 Recap\n13:38 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "tool contracts",
+    "idempotency",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson23.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: a retry created a second ticket"
+    },
+    {
+      "start": "0:29",
+      "title": "Welcome and what a tool contract adds"
+    },
+    {
+      "start": "1:35",
+      "title": "Failure first: the naive retry stores two tickets"
+    },
+    {
+      "start": "2:28",
+      "title": "A parcel receipt and a repeated pickup request"
+    },
+    {
+      "start": "3:16",
+      "title": "Design: schema, mode, key, replay, or conflict"
+    },
+    {
+      "start": "4:16",
+      "title": "The tools, line by line"
+    },
+    {
+      "start": "5:23",
+      "title": "The contract table and strict validation, line by line"
+    },
+    {
+      "start": "6:51",
+      "title": "The naive call, line by line"
+    },
+    {
+      "start": "7:44",
+      "title": "The safe call, line by line"
+    },
+    {
+      "start": "9:07",
+      "title": "The safe retry replays the first ticket"
+    },
+    {
+      "start": "9:52",
+      "title": "Pause and predict a reused key"
+    },
+    {
+      "start": "10:16",
+      "title": "Missing key, wrong type, extra argument, read-only, conflict, new key, and pytest"
+    },
+    {
+      "start": "11:56",
+      "title": "Production reality check"
+    },
+    {
+      "start": "12:45",
+      "title": "Recap"
+    },
+    {
+      "start": "13:38",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "If a write is retried because the first answer was lost, would you create the ticket again, or would you look up the idempotency key and replay the first result? Share the check you would refuse to skip."
+}

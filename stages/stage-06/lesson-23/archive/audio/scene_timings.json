@@ -1,0 +1,111 @@
+{
+  "master_duration": 827.684,
+  "short_duration": 22.246,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a retry created a second ticket",
+      "start": 0.0,
+      "end": 29.433,
+      "duration": 29.433
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what a tool contract adds",
+      "start": 29.433,
+      "end": 95.019,
+      "duration": 65.586
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive retry stores two tickets",
+      "start": 95.019,
+      "end": 148.771,
+      "duration": 53.753
+    },
+    {
+      "id": "s04",
+      "title": "A parcel receipt and a repeated pickup request",
+      "start": 148.771,
+      "end": 196.124,
+      "duration": 47.353
+    },
+    {
+      "id": "s05",
+      "title": "Design: schema, mode, key, replay, or conflict",
+      "start": 196.124,
+      "end": 256.904,
+      "duration": 60.78
+    },
+    {
+      "id": "s06",
+      "title": "The tools, line by line",
+      "start": 256.904,
+      "end": 323.77,
+      "duration": 66.866
+    },
+    {
+      "id": "s07",
+      "title": "The contract table and strict validation, line by line",
+      "start": 323.77,
+      "end": 411.769,
+      "duration": 87.999
+    },
+    {
+      "id": "s08",
+      "title": "The naive call, line by line",
+      "start": 411.769,
+      "end": 464.242,
+      "duration": 52.473
+    },
+    {
+      "id": "s09",
+      "title": "The safe call, line by line",
+      "start": 464.242,
+      "end": 547.434,
+      "duration": 83.193
+    },
+    {
+      "id": "s10",
+      "title": "The safe retry replays the first ticket",
+      "start": 547.434,
+      "end": 592.541,
+      "duration": 45.106
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict a reused key",
+      "start": 592.541,
+      "end": 616.54,
+      "duration": 23.999
+    },
+    {
+      "id": "s12",
+      "title": "Missing key, wrong type, extra argument, read-only, conflict, new key, and pytest",
+      "start": 616.54,
+      "end": 716.999,
+      "duration": 100.46
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "start": 716.999,
+      "end": 765.318,
+      "duration": 48.319
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "start": 765.318,
+      "end": 818.418,
+      "duration": 53.1
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "start": 818.418,
+      "end": 827.684,
+      "duration": 9.266
+    }
+  ]
+}

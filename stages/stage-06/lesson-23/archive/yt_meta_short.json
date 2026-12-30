@@ -1,0 +1,15 @@
+{
+  "title": "Retry Created a Second Ticket? Use an Idempotency Key (2027)",
+  "description": "A retry can create a second ticket. The naive call creates ticket T-2001, then creates ticket T-2002 for the same summary, printer is offline. The safe contract requires an idempotency key. The same key and the same summary replay ticket T-2001, and tickets stored stays 1.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #toolcalling #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "tool contracts",
+    "idempotency"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you let a retried write create a second ticket? Tell us below."
+}

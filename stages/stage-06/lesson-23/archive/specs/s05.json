@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 64,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Schema, Mode, Key, Replay",
+      "accent": "Replay",
+      "accent_color": "cyan",
+      "subtitle": "A reused key with a new summary is rejected"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:list-checks",
+      "color": "cyan",
+      "label": "1. Check the Schema",
+      "sublabel": "Missing, extra, or wrong type",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 500,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:book-open",
+      "color": "orange",
+      "label": "2. Read or Write",
+      "sublabel": "Read-only does not store",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:key-round",
+      "color": "green",
+      "label": "3. Require the Key",
+      "sublabel": "A write without a key stops",
+      "t_in": 18,
+      "x": 1560,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:repeat",
+      "color": "cyan",
+      "label": "4. Replay or Store",
+      "sublabel": "Same key and same summary",
+      "t_in": 34,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:shield-alert",
+      "color": "orange",
+      "label": "5. Conflict",
+      "sublabel": "Same key, different summary",
+      "t_in": 48,
+      "x": 1320,
+      "y": 760,
+      "w": 620,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 34.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 48.2
+    }
+  ]
+}
