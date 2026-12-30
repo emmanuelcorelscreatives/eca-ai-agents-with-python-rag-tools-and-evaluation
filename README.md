@@ -40,6 +40,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 7, Lesson 32: Multi-Agent Handoffs & Routing (Comparing Custom Harness, PydanticAI, LangGraph & OpenAI Agents SDK)](stages/stage-07/lesson-32/README.md) — route a help-desk ticket to a billing, IT, or escalation specialist and compare four frameworks, and [Lesson 32 cheat sheet](stages/stage-07/lesson-32/Lesson_32_Cheat_Sheet.pdf)
 - [Stage 8, Lesson 33: Direct & Indirect Prompt Injection: How Injected Instructions Reach RAG Corpora and Tool Outputs](stages/stage-08/lesson-33/README.md) — show direct user injection and indirect injection through a poisoned RAG document and a poisoned tool output, and [Lesson 33 cheat sheet](stages/stage-08/lesson-33/Lesson_33_Cheat_Sheet.pdf)
 - [Stage 8, Lesson 34: Input/Output Guardrails, Data-vs-Instruction Separation & Least-Privilege Tool Sandboxing](stages/stage-08/lesson-34/README.md) — add input and output guardrails, XML and JSON untrusted envelopes, and a least-privilege tool sandbox, and [Lesson 34 cheat sheet](stages/stage-08/lesson-34/Lesson_34_Cheat_Sheet.pdf)
+- [Stage 8, Lesson 35: Preventing Data Exfiltration, PII Leakage & Unauthorized Cross-Tenant Retrieval](stages/stage-08/lesson-35/README.md) — scope retrieval to the caller tenant before ranking, redact PII, and block egress URLs, and [Lesson 35 cheat sheet](stages/stage-08/lesson-35/Lesson_35_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy

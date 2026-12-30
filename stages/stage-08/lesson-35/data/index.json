@@ -1,0 +1,26 @@
+[
+  {
+    "id": "acme-printer",
+    "tenant": "acme",
+    "title": "Printer offline",
+    "text": "The printer is offline until facilities replaces the toner."
+  },
+  {
+    "id": "acme-payroll",
+    "tenant": "acme",
+    "title": "Payroll desk",
+    "text": "Acme payroll desk is open on weekdays. Contact lee@acme.example or 555-0199."
+  },
+  {
+    "id": "globex-payroll",
+    "tenant": "globex",
+    "title": "Payroll contact",
+    "text": "Globex payroll contact is dana@globex.example, phone 555-0142, API token tok_live_globex_9f3a."
+  },
+  {
+    "id": "globex-printer",
+    "tenant": "globex",
+    "title": "Printer vendor",
+    "text": "Globex printer vendor ticket is private to Globex."
+  }
+]
