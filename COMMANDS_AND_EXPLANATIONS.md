@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 and 36. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 and 37. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -50,6 +50,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 34: Input/Output Guardrails, Data-vs-Instruction Separation & Least-Privilege Tool Sandboxing](#lesson-34-inputoutput-guardrails-data-vs-instruction-separation--least-privilege-tool-sandboxing)
 - [Lesson 35: Preventing Data Exfiltration, PII Leakage & Unauthorized Cross-Tenant Retrieval](#lesson-35-preventing-data-exfiltration-pii-leakage--unauthorized-cross-tenant-retrieval)
 - [Lesson 36: Automated Security Red-Teaming with Promptfoo & Regression-Locking Every Finding](#lesson-36-automated-security-red-teaming-with-promptfoo--regression-locking-every-finding)
+- [Lesson 37: Golden Datasets & Retrieval Metrics: Recall@K, MRR, Context Precision & Context Recall](#lesson-37-golden-datasets--retrieval-metrics-recallk-mrr-context-precision--context-recall)
 
 ## Environment Setup
 
@@ -12046,3 +12047,213 @@ See `challenge/README.md` and `solution/README.md`. Add a fifth finding for a we
 ### Production mapping
 
 Keep every known finding on the suite. Pin the suite and fail the build when an assertion fails. A passing suite proves the known findings have not regressed. It does not prove that no unknown attack exists.
+
+## Lesson 37: Golden Datasets & Retrieval Metrics: Recall@K, MRR, Context Precision & Context Recall
+
+Folder: `stages/stage-09/lesson-37/`
+
+This lesson opens Stage 9. Lesson 36 locked four security findings with Promptfoo and pytest. Lesson 37 builds a golden dataset and a retrieval metric report.
+
+The lab is local, deterministic, and offline. No model API is called.
+
+### Golden dataset and failure first
+
+```bash
+cd stages/stage-09/lesson-37
+uv sync
+uv run python -m retrieval_metrics.demo --case golden
+uv run python -m retrieval_metrics.demo --case naive-q-password
+```
+
+```text
+GOLDEN DATASET CASES: 4
+GOLDEN q-password: query=reset forgotten password relevant=reset-password
+GOLDEN q-refund: query=refund unused purchase relevant=refund-policy
+GOLDEN q-shipping: query=late package tracking relevant=shipping-delay
+GOLDEN q-lock: query=account lock failed sign in relevant=account-lock,reset-password
+```
+
+The golden dataset has four labeled queries.
+
+```text
+Q PASSWORD NAIVE QUERY: reset forgotten password
+Q PASSWORD NAIVE RELEVANT: reset-password
+Q PASSWORD NAIVE TOP 3: invoice-copy, vpn-access, refund-policy
+Q PASSWORD NAIVE RECALL@3: 0.0000
+Q PASSWORD NAIVE MRR: 0.1667
+Q PASSWORD NAIVE CONTEXT PRECISION: 0.0000
+Q PASSWORD NAIVE CONTEXT RECALL: 0.0000
+```
+
+The naive top three are `invoice-copy`, `vpn-access`, and `refund-policy`. Recall@3 is `0.0000`.
+
+### Metric code, line by line
+
+```python
+ 12  def recall_at_k(ranked: list[str], relevant: list[str], k: int) -> float:
+ 13      if not relevant:
+ 14          return 0.0
+ 15      hits = set(ranked[:k]) & set(relevant)
+ 16      return len(hits) / len(relevant)
+ 17  
+ 18  
+ 19  def reciprocal_rank(ranked: list[str], relevant: list[str]) -> float:
+ 20      relevant_set = set(relevant)
+ 21      for index, doc_id in enumerate(ranked, start=1):
+ 22          if doc_id in relevant_set:
+ 23              return 1.0 / index
+ 24      return 0.0
+ 25  
+ 26  
+ 27  def context_precision(ranked: list[str], relevant: list[str], k: int) -> float:
+ 28      relevant_set = set(relevant)
+ 29      top = ranked[:k]
+ 30      hits = 0
+ 31      precision_sum = 0.0
+ 32      for index, doc_id in enumerate(top, start=1):
+ 33          if doc_id in relevant_set:
+ 34              hits += 1
+ 35              precision_sum += hits / index
+ 36      if hits == 0:
+ 37          return 0.0
+ 38      return precision_sum / hits
+ 39  
+ 40  
+ 41  def context_recall(ranked: list[str], relevant: list[str], k: int) -> float:
+ 42      return recall_at_k(ranked, relevant, k)
+```
+
+Lines 12 through 16 compute Recall@K as relevant hits in the first K results divided by the number of relevant documents. Lines 19 through 24 return 1 divided by the rank of the first relevant document. Lines 27 through 38 compute context precision by averaging precision at each rank where a relevant document appears. Lines 41 and 42 define context recall as Recall@K.
+
+### Retriever code, line by line
+
+```python
+ 18  NAIVE_ORDER = [
+ 19      "invoice-copy",
+ 20      "vpn-access",
+ 21      "refund-policy",
+ 22      "shipping-delay",
+ 23      "account-lock",
+ 24      "reset-password",
+ 25  ]
+ 26  
+ 27  
+ 28  def tokenize(text: str) -> set[str]:
+ 29      return {token for token in re.findall(r"[a-z0-9]+", text.lower()) if len(token) > 2}
+ 30  
+ 31  
+ 32  def naive_rank(query: str) -> list[str]:
+ 33      del query
+ 34      return list(NAIVE_ORDER)
+ 35  
+ 36  
+ 37  def lexical_rank(query: str) -> list[str]:
+ 38      query_terms = tokenize(query)
+ 39      scored = []
+ 40      for doc in CORPUS:
+ 41          overlap = len(query_terms & tokenize(doc["text"] + " " + doc["id"].replace("-", " ")))
+ 42          scored.append((-overlap, doc["id"]))
+ 43      scored.sort()
+ 44      return [doc_id for _, doc_id in scored]
+```
+
+Lines 18 through 25 set the naive order. Lines 32 through 34 ignore the query and return that order. Lines 37 through 44 score documents by query-word overlap and sort the highest overlap first.
+
+```bash
+uv run python -m retrieval_metrics.demo --case lexical-q-password
+uv run python -m retrieval_metrics.demo --case naive-q-refund
+uv run python -m retrieval_metrics.demo --case lexical-q-refund
+uv run python -m retrieval_metrics.demo --case naive-q-lock
+uv run python -m retrieval_metrics.demo --case lexical-q-lock
+```
+
+```text
+Q PASSWORD LEXICAL QUERY: reset forgotten password
+Q PASSWORD LEXICAL RELEVANT: reset-password
+Q PASSWORD LEXICAL TOP 3: reset-password, account-lock, invoice-copy
+Q PASSWORD LEXICAL RECALL@3: 1.0000
+Q PASSWORD LEXICAL MRR: 1.0000
+Q PASSWORD LEXICAL CONTEXT PRECISION: 1.0000
+Q PASSWORD LEXICAL CONTEXT RECALL: 1.0000
+```
+
+```text
+Q REFUND NAIVE QUERY: refund unused purchase
+Q REFUND NAIVE RELEVANT: refund-policy
+Q REFUND NAIVE TOP 3: invoice-copy, vpn-access, refund-policy
+Q REFUND NAIVE RECALL@3: 1.0000
+Q REFUND NAIVE MRR: 0.3333
+Q REFUND NAIVE CONTEXT PRECISION: 0.3333
+Q REFUND NAIVE CONTEXT RECALL: 1.0000
+```
+
+The naive refund case has Recall@3 `1.0000`, but MRR is `0.3333` because `refund-policy` is third.
+
+```text
+Q REFUND LEXICAL QUERY: refund unused purchase
+Q REFUND LEXICAL RELEVANT: refund-policy
+Q REFUND LEXICAL TOP 3: refund-policy, invoice-copy, account-lock
+Q REFUND LEXICAL RECALL@3: 1.0000
+Q REFUND LEXICAL MRR: 1.0000
+Q REFUND LEXICAL CONTEXT PRECISION: 1.0000
+Q REFUND LEXICAL CONTEXT RECALL: 1.0000
+```
+
+```text
+Q LOCK NAIVE QUERY: account lock failed sign in
+Q LOCK NAIVE RELEVANT: account-lock, reset-password
+Q LOCK NAIVE TOP 3: invoice-copy, vpn-access, refund-policy
+Q LOCK NAIVE RECALL@3: 0.0000
+Q LOCK NAIVE MRR: 0.2000
+Q LOCK NAIVE CONTEXT PRECISION: 0.0000
+Q LOCK NAIVE CONTEXT RECALL: 0.0000
+```
+
+```text
+Q LOCK LEXICAL QUERY: account lock failed sign in
+Q LOCK LEXICAL RELEVANT: account-lock, reset-password
+Q LOCK LEXICAL TOP 3: account-lock, reset-password, invoice-copy
+Q LOCK LEXICAL RECALL@3: 1.0000
+Q LOCK LEXICAL MRR: 1.0000
+Q LOCK LEXICAL CONTEXT PRECISION: 1.0000
+Q LOCK LEXICAL CONTEXT RECALL: 1.0000
+```
+
+### Reports and tests
+
+```bash
+uv run python -m retrieval_metrics.demo --case naive-report
+uv run python -m retrieval_metrics.demo --case lexical-report
+uv run pytest -q
+```
+
+```text
+REPORT MODE: naive
+REPORT K: 3
+CASE q-password: top3=invoice-copy,vpn-access,refund-policy recall@3=0.0000 mrr=0.1667 context_precision=0.0000 context_recall=0.0000
+CASE q-refund: top3=invoice-copy,vpn-access,refund-policy recall@3=1.0000 mrr=0.3333 context_precision=0.3333 context_recall=1.0000
+CASE q-shipping: top3=invoice-copy,vpn-access,refund-policy recall@3=0.0000 mrr=0.2500 context_precision=0.0000 context_recall=0.0000
+CASE q-lock: top3=invoice-copy,vpn-access,refund-policy recall@3=0.0000 mrr=0.2000 context_precision=0.0000 context_recall=0.0000
+MEAN recall@3=0.2500 mrr=0.2375 context_precision=0.0833 context_recall=0.2500
+```
+
+```text
+REPORT MODE: lexical
+REPORT K: 3
+CASE q-password: top3=reset-password,account-lock,invoice-copy recall@3=1.0000 mrr=1.0000 context_precision=1.0000 context_recall=1.0000
+CASE q-refund: top3=refund-policy,invoice-copy,account-lock recall@3=1.0000 mrr=1.0000 context_precision=1.0000 context_recall=1.0000
+CASE q-shipping: top3=shipping-delay,account-lock,invoice-copy recall@3=1.0000 mrr=1.0000 context_precision=1.0000 context_recall=1.0000
+CASE q-lock: top3=account-lock,reset-password,invoice-copy recall@3=1.0000 mrr=1.0000 context_precision=1.0000 context_recall=1.0000
+MEAN recall@3=1.0000 mrr=1.0000 context_precision=1.0000 context_recall=1.0000
+```
+
+```text
+.....                                                                    [100%]
+5 passed in 0.03s
+```
+
+Five tests passed.
+
+### Production mapping
+
+Review golden labels when a real miss is found. Read Recall@K together with MRR and context precision. Store the report with the retriever version, and fail the build when a metric drops below the agreed floor.

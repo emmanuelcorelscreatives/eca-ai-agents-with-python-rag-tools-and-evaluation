@@ -1,0 +1,10 @@
+{
+  "documents": [
+    {"id": "reset-password", "text": "Reset a forgotten password from the sign in page. A reset link is emailed to the account owner."},
+    {"id": "refund-policy", "text": "Refunds are available within 30 days of purchase if the item is unused."},
+    {"id": "shipping-delay", "text": "A late package can be traced with the tracking number. Delivery delays are reviewed after 5 days."},
+    {"id": "account-lock", "text": "An account lock happens after 5 failed sign in attempts. Unlock it with the emailed code."},
+    {"id": "invoice-copy", "text": "Download an invoice copy from billing history. The invoice lists the purchase date."},
+    {"id": "vpn-access", "text": "VPN access requires a device certificate from IT before the laptop can join the office network."}
+  ]
+}

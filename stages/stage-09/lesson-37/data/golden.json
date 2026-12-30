@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"id": "q-password", "query": "reset forgotten password", "relevant": ["reset-password"]},
+    {"id": "q-refund", "query": "refund unused purchase", "relevant": ["refund-policy"]},
+    {"id": "q-shipping", "query": "late package tracking", "relevant": ["shipping-delay"]},
+    {"id": "q-lock", "query": "account lock failed sign in", "relevant": ["account-lock", "reset-password"]}
+  ]
+}
