@@ -1,0 +1,192 @@
+===== c01.cmd: uv run python -m helpdesk_handoff.demo --case version =====
+langgraph 1.3.6
+===== c02.cmd: uv run python -m helpdesk_handoff.demo --case naive =====
+NAIVE TOPIC: refund
+NAIVE SPECIALIST: general
+NAIVE ANSWER: general reply for refund
+NAIVE HANDOFF: None
+NAIVE TRACE: ['general']
+NAIVE RESULT: one general agent answered and never handed off
+===== c03.cmd: nl -ba src/helpdesk_handoff/naive.py =====
+     1	"""One general agent answers every ticket and never hands off."""
+     2	
+     3	
+     4	def answer_everything(topic: str) -> dict:
+     5	    return {
+     6	        "topic": topic,
+     7	        "specialist": "general",
+     8	        "answer": f"general reply for {topic}",
+     9	        "handoff": None,
+    10	        "trace": ["general"],
+    11	    }
+===== c04.cmd: nl -ba src/helpdesk_handoff/graph.py | sed -n '1,46p' =====
+     1	"""Triage router that hands a ticket to one specialist with an explicit envelope."""
+     2	
+     3	from typing import TypedDict
+     4	
+     5	from langgraph.graph import END, START, StateGraph
+     6	from langgraph.types import Command
+     7	
+     8	
+     9	class HandoffState(TypedDict):
+    10	    ticket_id: str
+    11	    topic: str
+    12	    specialist: str
+    13	    answer: str
+    14	    handoff: dict
+    15	    trace: list[str]
+    16	
+    17	
+    18	BILLING = {"invoice", "refund", "billing"}
+    19	IT = {"printer", "vpn", "password"}
+    20	
+    21	
+    22	def classify(topic: str) -> str:
+    23	    if topic in BILLING:
+    24	        return "billing"
+    25	    if topic in IT:
+    26	        return "it"
+    27	    return "escalation"
+    28	
+    29	
+    30	def triage(state: HandoffState) -> Command:
+    31	    specialist = classify(state["topic"])
+    32	    envelope = {
+    33	        "from": "triage",
+    34	        "to": specialist,
+    35	        "ticket_id": state["ticket_id"],
+    36	        "topic": state["topic"],
+    37	        "reason": f"topic {state['topic']} belongs to {specialist}",
+    38	    }
+    39	    return Command(
+    40	        goto=specialist,
+    41	        update={
+    42	            "specialist": specialist,
+    43	            "handoff": envelope,
+    44	            "trace": list(state.get("trace", [])) + ["triage", f"handoff:{specialist}"],
+    45	        },
+    46	    )
+===== c05.cmd: nl -ba src/helpdesk_handoff/graph.py | sed -n '49,91p' =====
+    49	def billing(state: HandoffState) -> dict:
+    50	    return {
+    51	        "answer": f"billing specialist handled {state['topic']} for {state['ticket_id']}",
+    52	        "trace": list(state["trace"]) + ["billing"],
+    53	    }
+    54	
+    55	
+    56	def it_support(state: HandoffState) -> dict:
+    57	    return {
+    58	        "answer": f"it specialist handled {state['topic']} for {state['ticket_id']}",
+    59	        "trace": list(state["trace"]) + ["it"],
+    60	    }
+    61	
+    62	
+    63	def escalation(state: HandoffState) -> dict:
+    64	    return {
+    65	        "answer": f"escalation specialist handled {state['topic']} for {state['ticket_id']}",
+    66	        "trace": list(state["trace"]) + ["escalation"],
+    67	    }
+    68	
+    69	
+    70	def build_graph():
+    71	    builder = StateGraph(HandoffState)
+    72	    builder.add_node("triage", triage)
+    73	    builder.add_node("billing", billing)
+    74	    builder.add_node("it", it_support)
+    75	    builder.add_node("escalation", escalation)
+    76	    builder.add_edge(START, "triage")
+    77	    builder.add_edge("billing", END)
+    78	    builder.add_edge("it", END)
+    79	    builder.add_edge("escalation", END)
+    80	    return builder.compile()
+    81	
+    82	
+    83	def start_state(topic: str, ticket_id: str) -> dict:
+    84	    return {
+    85	        "ticket_id": ticket_id,
+    86	        "topic": topic,
+    87	        "specialist": "",
+    88	        "answer": "",
+    89	        "handoff": {},
+    90	        "trace": [],
+    91	    }
+===== c06.cmd: uv run python -m helpdesk_handoff.demo --case billing =====
+BILLING TOPIC: refund
+BILLING SPECIALIST: billing
+BILLING ANSWER: billing specialist handled refund for T-100
+BILLING HANDOFF FROM: triage
+BILLING HANDOFF TO: billing
+BILLING HANDOFF TICKET: T-100
+BILLING HANDOFF REASON: topic refund belongs to billing
+BILLING TRACE: ['triage', 'handoff:billing', 'billing']
+BILLING RESULT: triage handed the refund ticket to billing
+===== c07.cmd: uv run python -m helpdesk_handoff.demo --case it =====
+IT TOPIC: printer
+IT SPECIALIST: it
+IT ANSWER: it specialist handled printer for T-200
+IT HANDOFF FROM: triage
+IT HANDOFF TO: it
+IT HANDOFF TICKET: T-200
+IT HANDOFF REASON: topic printer belongs to it
+IT TRACE: ['triage', 'handoff:it', 'it']
+IT RESULT: triage handed the printer ticket to it
+===== c08.cmd: uv run python -m helpdesk_handoff.demo --case escalation =====
+ESCALATION TOPIC: unknown
+ESCALATION SPECIALIST: escalation
+ESCALATION ANSWER: escalation specialist handled unknown for T-300
+ESCALATION HANDOFF FROM: triage
+ESCALATION HANDOFF TO: escalation
+ESCALATION HANDOFF TICKET: T-300
+ESCALATION HANDOFF REASON: topic unknown belongs to escalation
+ESCALATION TRACE: ['triage', 'handoff:escalation', 'escalation']
+ESCALATION RESULT: triage handed the unknown ticket to escalation
+===== c09.cmd: nl -ba src/helpdesk_handoff/compare.py | sed -n '1,28p' =====
+     1	"""Offline comparison of four ways to route and hand off help-desk work in 2027."""
+     2	
+     3	MATRIX = [
+     4	    {
+     5	        "framework": "Custom Harness",
+     6	        "routing": "Your own loop chooses the next function.",
+     7	        "handoff": "You write the envelope and the trace yourself.",
+     8	        "choose_when": "The flow is small and you want every step visible without a framework.",
+     9	    },
+    10	    {
+    11	        "framework": "PydanticAI",
+    12	        "routing": "A typed agent returns a structured result.",
+    13	        "handoff": "A second typed agent can receive that result.",
+    14	        "choose_when": "The result shape and dependencies must be validated.",
+    15	    },
+    16	    {
+    17	        "framework": "LangGraph",
+    18	        "routing": "A triage node returns Command goto to a specialist node.",
+    19	        "handoff": "The envelope stays in graph state, and checkpoints can save it.",
+    20	        "choose_when": "The workflow branches, pauses, or must resume after a crash.",
+    21	    },
+    22	    {
+    23	        "framework": "OpenAI Agents SDK",
+    24	        "routing": "An agent can hand off to another agent.",
+    25	        "handoff": "The handoff is a first-class agent transfer.",
+    26	        "choose_when": "The agents already run on that SDK and a handoff is the product feature.",
+    27	    },
+    28	]
+===== c10.cmd: uv run python -m helpdesk_handoff.demo --case compare =====
+FRAMEWORK: Custom Harness
+ROUTING: Your own loop chooses the next function.
+HANDOFF: You write the envelope and the trace yourself.
+CHOOSE WHEN: The flow is small and you want every step visible without a framework.
+FRAMEWORK: PydanticAI
+ROUTING: A typed agent returns a structured result.
+HANDOFF: A second typed agent can receive that result.
+CHOOSE WHEN: The result shape and dependencies must be validated.
+FRAMEWORK: LangGraph
+ROUTING: A triage node returns Command goto to a specialist node.
+HANDOFF: The envelope stays in graph state, and checkpoints can save it.
+CHOOSE WHEN: The workflow branches, pauses, or must resume after a crash.
+FRAMEWORK: OpenAI Agents SDK
+ROUTING: An agent can hand off to another agent.
+HANDOFF: The handoff is a first-class agent transfer.
+CHOOSE WHEN: The agents already run on that SDK and a handoff is the product feature.
+COMPARE RESULT: four frameworks, choose by the workflow you must control
+===== c11.cmd: uv run pytest -q =====
+.....                                                                    [100%]
+5 passed in 0.22s

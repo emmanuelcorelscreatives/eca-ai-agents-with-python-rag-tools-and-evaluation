@@ -1,0 +1,15 @@
+{
+  "title": "One Agent Answered Every Ticket? Route the Handoff to a Specialist (2027)",
+  "description": "One general agent answered the refund ticket and never handed off. The naive specialist was general, and the naive handoff was none. Triage handed the refund ticket to billing, and the trace was triage, handoff billing, then billing. Triage handed the printer ticket to it. Triage handed the unknown ticket to escalation. A router sends one ticket to one specialist, and the envelope records the handoff.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #langgraph #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "langgraph",
+    "multi-agent"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you let one general agent answer every ticket, or hand each ticket to one specialist?"
+}

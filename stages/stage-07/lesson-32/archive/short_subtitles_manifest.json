@@ -1,0 +1,988 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "One general agent answered the refund ticket and never handed off. The naive specialist was general, and the naive handoff was none. Triage handed the refund ticket to billing, and the trace was triage, handoff billing, then billing. Triage handed the printer ticket to it. Triage handed the unknown ticket to escalation. A router sends one ticket to one specialist, and the envelope records the handoff.",
+  "audio_path": "/workspace/ai-agents-2027/lesson32/audio/lesson32_short.wav",
+  "audio_duration": 26.086,
+  "ass_path": "/workspace/ai-agents-2027/lesson32/short_l32.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson32/short_l32.srt",
+  "alignment_stats": {
+    "total_auth_words": 66,
+    "exact_matches": 65,
+    "bracketed_matches": 1,
+    "interpolated": 0,
+    "exact_ratio": 0.9848,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "One",
+      "start": 0.0,
+      "end": 0.4,
+      "match": "exact"
+    },
+    {
+      "word": "general",
+      "start": 0.4,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 0.64,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "answered",
+      "start": 1.18,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.68,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "refund",
+      "start": 1.96,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 2.1,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.54,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 2.9,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "handed",
+      "start": 3.16,
+      "end": 3.36,
+      "match": "exact"
+    },
+    {
+      "word": "off.",
+      "start": 3.36,
+      "end": 3.7,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 4.6,
+      "end": 4.64,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 4.62,
+      "end": 4.86,
+      "match": "exact"
+    },
+    {
+      "word": "specialist",
+      "start": 4.86,
+      "end": 5.3,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 5.3,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "general,",
+      "start": 5.72,
+      "end": 6.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.0,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.8,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 6.9,
+      "end": 7.16,
+      "match": "exact"
+    },
+    {
+      "word": "handoff",
+      "start": 7.16,
+      "end": 7.66,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 7.66,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "none.",
+      "start": 7.88,
+      "end": 8.14,
+      "match": "bracketed"
+    },
+    {
+      "word": "Triage",
+      "start": 9.16,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "handed",
+      "start": 9.52,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.88,
+      "end": 10.1,
+      "match": "exact"
+    },
+    {
+      "word": "refund",
+      "start": 10.1,
+      "end": 10.32,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 10.32,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 10.68,
+      "end": 10.94,
+      "match": "exact"
+    },
+    {
+      "word": "billing,",
+      "start": 10.94,
+      "end": 11.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.12,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 11.88,
+      "end": 12.0,
+      "match": "exact"
+    },
+    {
+      "word": "trace",
+      "start": 12.0,
+      "end": 12.22,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 12.22,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "triage,",
+      "start": 12.44,
+      "end": 12.9,
+      "match": "exact"
+    },
+    {
+      "word": "handoff",
+      "start": 13.18,
+      "end": 13.4,
+      "match": "exact"
+    },
+    {
+      "word": "billing,",
+      "start": 13.4,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "then",
+      "start": 14.16,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "billing.",
+      "start": 14.26,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "Triage",
+      "start": 15.68,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "handed",
+      "start": 15.88,
+      "end": 16.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.24,
+      "end": 16.4,
+      "match": "exact"
+    },
+    {
+      "word": "printer",
+      "start": 16.4,
+      "end": 16.58,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 16.58,
+      "end": 17.02,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 17.02,
+      "end": 17.28,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 17.28,
+      "end": 17.4,
+      "match": "exact"
+    },
+    {
+      "word": "Triage",
+      "start": 18.28,
+      "end": 18.54,
+      "match": "exact"
+    },
+    {
+      "word": "handed",
+      "start": 18.54,
+      "end": 18.92,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.92,
+      "end": 19.1,
+      "match": "exact"
+    },
+    {
+      "word": "unknown",
+      "start": 19.1,
+      "end": 19.22,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 19.22,
+      "end": 19.66,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 19.66,
+      "end": 19.96,
+      "match": "exact"
+    },
+    {
+      "word": "escalation.",
+      "start": 19.96,
+      "end": 20.12,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 21.12,
+      "end": 21.16,
+      "match": "exact"
+    },
+    {
+      "word": "router",
+      "start": 21.16,
+      "end": 21.3,
+      "match": "exact"
+    },
+    {
+      "word": "sends",
+      "start": 21.3,
+      "end": 21.74,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 21.74,
+      "end": 22.04,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 22.04,
+      "end": 22.28,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 22.28,
+      "end": 22.6,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 22.6,
+      "end": 22.76,
+      "match": "exact"
+    },
+    {
+      "word": "specialist,",
+      "start": 22.76,
+      "end": 23.08,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 23.08,
+      "end": 23.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 23.94,
+      "end": 24.06,
+      "match": "exact"
+    },
+    {
+      "word": "envelope",
+      "start": 24.06,
+      "end": 24.36,
+      "match": "exact"
+    },
+    {
+      "word": "records",
+      "start": 24.36,
+      "end": 24.7,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 24.7,
+      "end": 25.0,
+      "match": "exact"
+    },
+    {
+      "word": "handoff.",
+      "start": 25.0,
+      "end": 25.4,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.18,
+      "text": "One general agent",
+      "words": [
+        {
+          "word": "One",
+          "start": 0.0,
+          "end": 0.4,
+          "match": "exact"
+        },
+        {
+          "word": "general",
+          "start": 0.4,
+          "end": 0.64,
+          "match": "exact"
+        },
+        {
+          "word": "agent",
+          "start": 0.64,
+          "end": 1.18,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.18,
+      "end": 2.1,
+      "text": "answered the refund",
+      "words": [
+        {
+          "word": "answered",
+          "start": 1.18,
+          "end": 1.68,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 1.68,
+          "end": 1.96,
+          "match": "exact"
+        },
+        {
+          "word": "refund",
+          "start": 1.96,
+          "end": 2.1,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.1,
+      "end": 3.36,
+      "text": "ticket and never handed",
+      "words": [
+        {
+          "word": "ticket",
+          "start": 2.1,
+          "end": 2.54,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 2.54,
+          "end": 2.9,
+          "match": "exact"
+        },
+        {
+          "word": "never",
+          "start": 2.9,
+          "end": 3.16,
+          "match": "exact"
+        },
+        {
+          "word": "handed",
+          "start": 3.16,
+          "end": 3.36,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.36,
+      "end": 3.7,
+      "text": "off.",
+      "words": [
+        {
+          "word": "off.",
+          "start": 3.36,
+          "end": 3.7,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 4.6,
+      "end": 5.72,
+      "text": "The naive specialist was",
+      "words": [
+        {
+          "word": "The",
+          "start": 4.6,
+          "end": 4.64,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 4.62,
+          "end": 4.86,
+          "match": "exact"
+        },
+        {
+          "word": "specialist",
+          "start": 4.86,
+          "end": 5.3,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 5.3,
+          "end": 5.72,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 5.72,
+      "end": 7.16,
+      "text": "general, and the naive",
+      "words": [
+        {
+          "word": "general,",
+          "start": 5.72,
+          "end": 6.0,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 6.0,
+          "end": 6.8,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 6.8,
+          "end": 6.9,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 6.9,
+          "end": 7.16,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.16,
+      "end": 8.14,
+      "text": "handoff was none.",
+      "words": [
+        {
+          "word": "handoff",
+          "start": 7.16,
+          "end": 7.66,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 7.66,
+          "end": 7.88,
+          "match": "exact"
+        },
+        {
+          "word": "none.",
+          "start": 7.88,
+          "end": 8.14,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 9.16,
+      "end": 10.32,
+      "text": "Triage handed the refund",
+      "words": [
+        {
+          "word": "Triage",
+          "start": 9.16,
+          "end": 9.52,
+          "match": "exact"
+        },
+        {
+          "word": "handed",
+          "start": 9.52,
+          "end": 9.88,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 9.88,
+          "end": 10.1,
+          "match": "exact"
+        },
+        {
+          "word": "refund",
+          "start": 10.1,
+          "end": 10.32,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 10.32,
+      "end": 11.12,
+      "text": "ticket to billing,",
+      "words": [
+        {
+          "word": "ticket",
+          "start": 10.32,
+          "end": 10.68,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 10.68,
+          "end": 10.94,
+          "match": "exact"
+        },
+        {
+          "word": "billing,",
+          "start": 10.94,
+          "end": 11.12,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 11.12,
+      "end": 12.44,
+      "text": "and the trace was",
+      "words": [
+        {
+          "word": "and",
+          "start": 11.12,
+          "end": 11.88,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 11.88,
+          "end": 12.0,
+          "match": "exact"
+        },
+        {
+          "word": "trace",
+          "start": 12.0,
+          "end": 12.22,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 12.22,
+          "end": 12.44,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 12.44,
+      "end": 13.6,
+      "text": "triage, handoff billing,",
+      "words": [
+        {
+          "word": "triage,",
+          "start": 12.44,
+          "end": 12.9,
+          "match": "exact"
+        },
+        {
+          "word": "handoff",
+          "start": 13.18,
+          "end": 13.4,
+          "match": "exact"
+        },
+        {
+          "word": "billing,",
+          "start": 13.4,
+          "end": 13.6,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 14.16,
+      "end": 14.48,
+      "text": "then billing.",
+      "words": [
+        {
+          "word": "then",
+          "start": 14.16,
+          "end": 14.26,
+          "match": "exact"
+        },
+        {
+          "word": "billing.",
+          "start": 14.26,
+          "end": 14.48,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 15.68,
+      "end": 16.4,
+      "text": "Triage handed the",
+      "words": [
+        {
+          "word": "Triage",
+          "start": 15.68,
+          "end": 15.88,
+          "match": "exact"
+        },
+        {
+          "word": "handed",
+          "start": 15.88,
+          "end": 16.24,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 16.24,
+          "end": 16.4,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 16.4,
+      "end": 17.4,
+      "text": "printer ticket to it.",
+      "words": [
+        {
+          "word": "printer",
+          "start": 16.4,
+          "end": 16.58,
+          "match": "exact"
+        },
+        {
+          "word": "ticket",
+          "start": 16.58,
+          "end": 17.02,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 17.02,
+          "end": 17.28,
+          "match": "exact"
+        },
+        {
+          "word": "it.",
+          "start": 17.28,
+          "end": 17.4,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 18.28,
+      "end": 19.1,
+      "text": "Triage handed the",
+      "words": [
+        {
+          "word": "Triage",
+          "start": 18.28,
+          "end": 18.54,
+          "match": "exact"
+        },
+        {
+          "word": "handed",
+          "start": 18.54,
+          "end": 18.92,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 18.92,
+          "end": 19.1,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 19.1,
+      "end": 19.96,
+      "text": "unknown ticket to",
+      "words": [
+        {
+          "word": "unknown",
+          "start": 19.1,
+          "end": 19.22,
+          "match": "exact"
+        },
+        {
+          "word": "ticket",
+          "start": 19.22,
+          "end": 19.66,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 19.66,
+          "end": 19.96,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 19.96,
+      "end": 20.16,
+      "text": "escalation.",
+      "words": [
+        {
+          "word": "escalation.",
+          "start": 19.96,
+          "end": 20.12,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "start": 21.12,
+      "end": 22.04,
+      "text": "A router sends one",
+      "words": [
+        {
+          "word": "A",
+          "start": 21.12,
+          "end": 21.16,
+          "match": "exact"
+        },
+        {
+          "word": "router",
+          "start": 21.16,
+          "end": 21.3,
+          "match": "exact"
+        },
+        {
+          "word": "sends",
+          "start": 21.3,
+          "end": 21.74,
+          "match": "exact"
+        },
+        {
+          "word": "one",
+          "start": 21.74,
+          "end": 22.04,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "start": 22.04,
+      "end": 22.76,
+      "text": "ticket to one",
+      "words": [
+        {
+          "word": "ticket",
+          "start": 22.04,
+          "end": 22.28,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 22.28,
+          "end": 22.6,
+          "match": "exact"
+        },
+        {
+          "word": "one",
+          "start": 22.6,
+          "end": 22.76,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "start": 22.76,
+      "end": 24.06,
+      "text": "specialist, and the",
+      "words": [
+        {
+          "word": "specialist,",
+          "start": 22.76,
+          "end": 23.08,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 23.08,
+          "end": 23.94,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 23.94,
+          "end": 24.06,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "start": 24.06,
+      "end": 25.0,
+      "text": "envelope records the",
+      "words": [
+        {
+          "word": "envelope",
+          "start": 24.06,
+          "end": 24.36,
+          "match": "exact"
+        },
+        {
+          "word": "records",
+          "start": 24.36,
+          "end": 24.7,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 24.7,
+          "end": 25.0,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "start": 25.0,
+      "end": 25.4,
+      "text": "handoff.",
+      "words": [
+        {
+          "word": "handoff.",
+          "start": 25.0,
+          "end": 25.4,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

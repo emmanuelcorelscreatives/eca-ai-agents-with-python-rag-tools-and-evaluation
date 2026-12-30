@@ -1,0 +1,77 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 32: Multi-Agent Handoffs & Routing",
+  "description": "Lesson 32 of AI Agents with Python 2027: RAG, Tools & Evaluation is the final lesson of Stage 7, Production Agent Frameworks, Durable State & Human-in-the-Loop. It builds a deterministic offline triage router that hands a help-desk ticket to a billing, IT, or escalation specialist, records an explicit handoff envelope and trace, and compares Custom Harness, PydanticAI, LangGraph, and the OpenAI Agents SDK.\n\nOne general agent answers the refund ticket and never hands off. The naive specialist is general, the naive handoff is None, and the naive trace is general.\n\nClassify sends invoice, refund, and billing to billing, printer, vpn, and password to IT, and anything else to escalation. Triage writes an envelope with from, to, ticket id, topic, and reason, then returns Command(goto=specialist). Refund on ticket T-100 goes to billing. Printer on ticket T-200 goes to IT. Unknown on ticket T-300 goes to escalation. Each trace starts with triage, then the handoff, then the specialist.\n\nThe comparison says when to choose each framework in 2027. The custom harness fits a small flow where every step should stay visible. PydanticAI fits a result shape and dependencies that must be validated. LangGraph fits a workflow that branches, pauses, or must resume after a crash. The OpenAI Agents SDK fits agents that already run on that SDK when a handoff is the product feature. This lab runs the LangGraph router and does not call the other frameworks. Five tests passed. The lab keeps langgraph 1.3.6.\n\nChapters:\n0:00 Cold open: one general agent answered and never handed off\n0:21 Welcome and where this lesson sits\n1:17 Failure first: the general agent\n1:48 The hospital triage desk\n2:26 Design of the router and handoff\n3:11 State, classify, and triage, line by line\n4:14 Specialists and compile, line by line\n5:13 Billing and IT handoffs\n6:12 Pause and predict the unknown ticket\n6:27 Escalation handoff\n7:13 Framework comparison, line by line, and tests\n8:29 Production reality check\n9:08 Recap\n10:02 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "langgraph",
+    "multi-agent",
+    "handoffs",
+    "routing",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson32.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: one general agent answered and never handed off"
+    },
+    {
+      "start": "0:21",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:17",
+      "title": "Failure first: the general agent"
+    },
+    {
+      "start": "1:48",
+      "title": "The hospital triage desk"
+    },
+    {
+      "start": "2:26",
+      "title": "Design of the router and handoff"
+    },
+    {
+      "start": "3:11",
+      "title": "State, classify, and triage, line by line"
+    },
+    {
+      "start": "4:14",
+      "title": "Specialists and compile, line by line"
+    },
+    {
+      "start": "5:13",
+      "title": "Billing and IT handoffs"
+    },
+    {
+      "start": "6:12",
+      "title": "Pause and predict the unknown ticket"
+    },
+    {
+      "start": "6:27",
+      "title": "Escalation handoff"
+    },
+    {
+      "start": "7:13",
+      "title": "Framework comparison, line by line, and tests"
+    },
+    {
+      "start": "8:29",
+      "title": "Production reality check"
+    },
+    {
+      "start": "9:08",
+      "title": "Recap"
+    },
+    {
+      "start": "10:02",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "When a refund ticket arrives, should one general agent answer it, or should triage hand it to a billing specialist and record the envelope? Share which framework you would use for that handoff."
+}

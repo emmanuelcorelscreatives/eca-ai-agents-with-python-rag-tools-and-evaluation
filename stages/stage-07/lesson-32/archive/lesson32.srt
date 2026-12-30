@@ -1,0 +1,712 @@
+1
+00:00:00,000 --> 00:00:03,440
+A refund ticket arrives, and one general agent answers it.
+
+2
+00:00:04,300 --> 00:00:05,660
+The naive specialist is general.
+
+3
+00:00:06,480 --> 00:00:08,720
+The naive answer is general reply for refund.
+
+4
+00:00:09,720 --> 00:00:10,920
+The naive handoff is none.
+
+5
+00:00:11,720 --> 00:00:12,800
+The naive trace is general.
+
+6
+00:00:13,600 --> 00:00:17,280
+The naive result says one general agent answered and never handed off.
+
+7
+00:00:18,060 --> 00:00:20,000
+A billing question never reached the billing specialist.
+
+8
+00:00:21,040 --> 00:00:21,640
+Welcome back.
+
+9
+00:00:22,180 --> 00:00:24,940
+I am Emmanuel Corels, and this is lesson 32.
+
+10
+00:00:24,940 --> 00:00:29,300
+Multi-agent handoffs and routing, comparing a custom harness,
+
+11
+00:00:29,960 --> 00:00:34,280
+PydanticAI, LangGraph, and the OpenAI Agents SDK.
+
+12
+00:00:35,420 --> 00:00:39,020
+This is the final lesson of stage 7, production agent frameworks,
+
+13
+00:00:39,700 --> 00:00:41,900
+durable state, and human in the loop.
+
+14
+00:00:42,540 --> 00:00:47,740
+Lesson 31 paused a ticket with interrupt until a reviewer approved or rejected it.
+
+15
+00:00:48,400 --> 00:00:49,960
+That pause waited for a person.
+
+16
+00:00:50,840 --> 00:00:56,320
+This lesson routes a ticket from a triage agent to a billing, IT, or escalation
+specialist,
+
+17
+00:00:57,000 --> 00:00:58,220
+and it records the handoff.
+
+18
+00:00:58,940 --> 00:01:02,340
+The lab lives in stages, stage 07, lesson 32.
+
+19
+00:01:03,180 --> 00:01:05,900
+It keeps LangGraph version 1.3.6.
+
+20
+00:01:06,580 --> 00:01:12,140
+The files are naive.py, graph.py, compare.py, and demo.py.
+
+21
+00:01:13,020 --> 00:01:14,780
+The routing is deterministic and offline.
+
+22
+00:01:15,780 --> 00:01:16,940
+No model provider is called.
+
+23
+00:01:17,560 --> 00:01:18,560
+Start with the failure.
+
+24
+00:01:19,200 --> 00:01:25,160
+The command is uv run python dash m helpdesk handoff demo, with case naive.
+
+25
+00:01:26,240 --> 00:01:27,740
+One function answers every topic.
+
+26
+00:01:28,380 --> 00:01:30,840
+For refund, the naive specialist is general.
+
+27
+00:01:31,640 --> 00:01:33,780
+The naive answer is general reply for refund.
+
+28
+00:01:34,820 --> 00:01:35,960
+The naive handoff is none.
+
+29
+00:01:36,820 --> 00:01:37,860
+The naive trace is general.
+
+30
+00:01:38,660 --> 00:01:42,380
+The naive result says one general agent answered and never handed off.
+
+31
+00:01:42,980 --> 00:01:47,240
+There is no envelope saying who sent the ticket, who should receive it, or why.
+
+32
+00:01:48,040 --> 00:01:49,840
+Think of a hospital triage desk.
+
+33
+00:01:50,760 --> 00:01:53,860
+A nurse reads the complaint and sends the patient to one department.
+
+34
+00:01:55,060 --> 00:01:56,880
+A billing question is not an IT fault,
+
+35
+00:01:57,700 --> 00:02:00,480
+and an unknown complaint is not guessed by the front desk.
+
+36
+00:02:01,420 --> 00:02:03,100
+The triage nurse is the triage node.
+
+37
+00:02:03,960 --> 00:02:07,480
+The department is the specialist: billing, IT, or escalation.
+
+38
+00:02:08,680 --> 00:02:10,700
+The transfer slip is the handoff envelope.
+
+39
+00:02:11,520 --> 00:02:16,920
+It names who sent the ticket, who receives it, the ticket id, the topic, and the
+reason.
+
+40
+00:02:17,240 --> 00:02:19,040
+The chart notes are the trace.
+
+41
+00:02:19,860 --> 00:02:21,860
+The patient is not treated by every department.
+
+42
+00:02:22,640 --> 00:02:25,460
+One specialist receives the handoff and finishes the ticket.
+
+43
+00:02:26,280 --> 00:02:27,540
+The design has five decisions.
+
+44
+00:02:28,860 --> 00:02:33,480
+First, keep one general agent as the failure, so the missing handoff is visible.
+
+45
+00:02:34,820 --> 00:02:38,200
+Second, classify the topic with a small deterministic rule.
+
+46
+00:02:38,940 --> 00:02:41,760
+Refund, invoice, and billing go to billing.
+
+47
+00:02:42,620 --> 00:02:45,640
+Printer, vpn, and password go to IT.
+
+48
+00:02:46,440 --> 00:02:47,680
+Anything else goes to escalation.
+
+49
+00:02:48,640 --> 00:02:53,720
+Third, let triage return command goto, so LangGraph jumps to that specialist.
+
+50
+00:02:54,400 --> 00:03:01,600
+Fourth, write an envelope with from, to, ticket id, topic, and reason, and append
+the trace.
+
+51
+00:03:02,720 --> 00:03:07,040
+Fifth, let the specialist write its own answer and append its name to the trace.
+
+52
+00:03:07,820 --> 00:03:11,000
+Then compare four frameworks, and say when to choose each one.
+
+53
+00:03:11,920 --> 00:03:14,380
+Open graph.py, lines 1 through 46.
+
+54
+00:03:15,260 --> 00:03:16,640
+Line 6 imports command.
+
+55
+00:03:17,400 --> 00:03:20,040
+Lines 9 through 15 define handoff state,
+
+56
+00:03:20,660 --> 00:03:25,780
+with ticket id, topic, specialist, answer, handoff, and trace.
+
+57
+00:03:26,560 --> 00:03:29,980
+Lines 18 and 19 list the billing topics and the IT topics.
+
+58
+00:03:30,760 --> 00:03:33,180
+Lines 22 through 27 define classify.
+
+59
+00:03:34,200 --> 00:03:36,360
+Line 23 checks whether the topic is in billing.
+
+60
+00:03:37,260 --> 00:03:39,360
+Line 25 checks whether the topic is in IT.
+
+61
+00:03:40,260 --> 00:03:43,020
+Line 27 returns escalation when neither set matches.
+
+62
+00:03:43,820 --> 00:03:46,220
+Lines 30 through 46 define triage.
+
+63
+00:03:46,740 --> 00:03:48,180
+Line 31 calls classify.
+
+64
+00:03:48,780 --> 00:03:51,080
+Lines 32 through 38 build the envelope.
+
+65
+00:03:51,700 --> 00:03:52,500
+From is triage.
+
+66
+00:03:53,140 --> 00:03:53,700
+To is the specialist.
+
+67
+00:03:54,520 --> 00:03:56,140
+The ticket id and topic are copied.
+
+68
+00:03:56,840 --> 00:03:59,180
+The reason says which topic belongs to which specialist.
+
+69
+00:03:59,820 --> 00:04:01,980
+Lines 39 through 46 return command.
+
+70
+00:04:02,820 --> 00:04:04,520
+Line 40 sets goto to the specialist.
+
+71
+00:04:05,340 --> 00:04:07,580
+Lines 42 through 44 update specialist,
+
+72
+00:04:08,300 --> 00:04:09,020
+handoff, and trace.
+
+73
+00:04:09,020 --> 00:04:10,860
+The trace gains triage,
+
+74
+00:04:11,360 --> 00:04:13,440
+then handoff, followed by the specialist name.
+
+75
+00:04:14,120 --> 00:04:15,800
+Now lines 49 through 91.
+
+76
+00:04:16,900 --> 00:04:19,660
+Lines 49 through 53 define billing.
+
+77
+00:04:20,560 --> 00:04:23,420
+Line 51 writes billing specialist handled,
+
+78
+00:04:24,460 --> 00:04:24,940
+then the topic,
+
+79
+00:04:25,640 --> 00:04:26,420
+then the ticket id.
+
+80
+00:04:27,780 --> 00:04:30,060
+Line 52 appends billing to the trace.
+
+81
+00:04:30,920 --> 00:04:33,940
+Lines 56 through 60 define IT support,
+
+82
+00:04:34,720 --> 00:04:35,400
+and they append it.
+
+83
+00:04:36,200 --> 00:04:39,000
+Lines 63 through 67 define escalation,
+
+84
+00:04:40,080 --> 00:04:40,820
+and they append escalation.
+
+85
+00:04:41,820 --> 00:04:44,960
+Each specialist reads the envelope that triage already stored.
+
+86
+00:04:45,700 --> 00:04:47,480
+It does not classify the topic again.
+
+87
+00:04:48,220 --> 00:04:50,580
+Lines 70 through 80 build the graph.
+
+88
+00:04:51,420 --> 00:04:53,500
+Line 76 connects start to triage.
+
+89
+00:04:54,320 --> 00:04:59,360
+Lines 77 through 79 connect billing, IT, and escalation to end.
+
+90
+00:05:00,100 --> 00:05:02,420
+There is no fixed edge from triage to a specialist,
+
+91
+00:05:02,980 --> 00:05:05,320
+because command goto chooses the next node.
+
+92
+00:05:06,060 --> 00:05:07,600
+Line 80 compiles the graph.
+
+93
+00:05:08,240 --> 00:05:12,900
+Lines 83 through 91 build the start state for one topic and one ticket id.
+
+94
+00:05:13,520 --> 00:05:14,500
+Run the billing case.
+
+95
+00:05:15,240 --> 00:05:21,840
+The command is uv run python dash m helpdesk handoff demo, with case billing.
+
+96
+00:05:22,740 --> 00:05:24,120
+The billing topic is refund.
+
+97
+00:05:25,100 --> 00:05:26,420
+The billing specialist is billing.
+
+98
+00:05:27,220 --> 00:05:30,920
+The billing answer is billing specialist handled refund for T-100.
+
+99
+00:05:31,640 --> 00:05:33,880
+The billing handoff from is triage.
+
+100
+00:05:34,640 --> 00:05:35,960
+The billing handoff to is billing.
+
+101
+00:05:36,840 --> 00:05:38,660
+The billing handoff ticket is T-100.
+
+102
+00:05:39,600 --> 00:05:42,580
+The billing handoff reason is topic refund belongs to billing.
+
+103
+00:05:43,380 --> 00:05:46,360
+The billing trace is triage, handoff billing, then billing.
+
+104
+00:05:47,240 --> 00:05:50,320
+The billing result says triage handed the refund ticket to billing.
+
+105
+00:05:51,040 --> 00:05:52,040
+Run the IT case.
+
+106
+00:05:52,860 --> 00:05:53,940
+The IT topic is printer.
+
+107
+00:05:54,860 --> 00:05:56,140
+The IT specialist is it.
+
+108
+00:05:56,760 --> 00:05:59,920
+The IT answer is it specialist handled printer for T-200.
+
+109
+00:06:00,480 --> 00:06:02,300
+The IT handoff to is it.
+
+110
+00:06:02,840 --> 00:06:04,660
+The IT handoff ticket is T-200.
+
+111
+00:06:05,540 --> 00:06:08,160
+The IT trace is triage, handoff it, then it.
+
+112
+00:06:08,800 --> 00:06:11,940
+The IT result says triage handed the printer ticket to it.
+
+113
+00:06:12,620 --> 00:06:13,640
+Pause and predict.
+
+114
+00:06:14,360 --> 00:06:18,160
+The next run sends the topic unknown, with ticket T-300.
+
+115
+00:06:19,120 --> 00:06:22,140
+Pause the video and predict which specialist receives it,
+
+116
+00:06:22,140 --> 00:06:23,820
+and what the trace will contain.
+
+117
+00:06:24,900 --> 00:06:26,400
+Then we will run the escalation case.
+
+118
+00:06:27,000 --> 00:06:28,400
+Run the escalation case.
+
+119
+00:06:29,040 --> 00:06:35,240
+The command is uv run python dash m helpdesk handoff demo, with case escalation.
+
+120
+00:06:36,320 --> 00:06:37,840
+The escalation topic is unknown.
+
+121
+00:06:38,640 --> 00:06:40,280
+The escalation specialist is escalation.
+
+122
+00:06:41,180 --> 00:06:45,460
+The escalation answer is escalation specialist handled unknown for T-300.
+
+123
+00:06:46,420 --> 00:06:48,540
+The escalation handoff from is triage.
+
+124
+00:06:49,180 --> 00:06:50,920
+The escalation handoff to is escalation.
+
+125
+00:06:51,820 --> 00:06:54,080
+The escalation handoff ticket is T-300.
+
+126
+00:06:54,800 --> 00:06:58,320
+The escalation handoff reason is topic unknown belongs to escalation.
+
+127
+00:06:59,380 --> 00:07:03,080
+The escalation trace is triage, handoff escalation, then escalation.
+
+128
+00:07:03,980 --> 00:07:07,480
+The escalation result says triage handed the unknown ticket to escalation.
+
+129
+00:07:08,360 --> 00:07:10,460
+Unknown is not forced into billing or IT.
+
+130
+00:07:11,160 --> 00:07:12,620
+The fallback specialist is escalation.
+
+131
+00:07:13,420 --> 00:07:16,780
+Open compare.py, lines 1 through 28.
+
+132
+00:07:17,500 --> 00:07:18,720
+The matrix has four rows.
+
+133
+00:07:19,520 --> 00:07:21,820
+Lines 5 through 8 describe the custom harness.
+
+134
+00:07:22,540 --> 00:07:26,580
+Its routing is your own loop, and its handoff envelope is written by you.
+
+135
+00:07:27,200 --> 00:07:31,160
+Choose it when the flow is small and you want every step visible without a
+framework.
+
+136
+00:07:32,000 --> 00:07:34,840
+Lines 11 through 14 describe PydanticAI.
+
+137
+00:07:35,680 --> 00:07:40,520
+A typed agent returns a structured result, and a second typed agent can receive that
+result.
+
+138
+00:07:41,180 --> 00:07:44,320
+Choose it when the result shape and dependencies must be validated.
+
+139
+00:07:45,460 --> 00:07:47,640
+Lines 17 through 20 describe LangGraph.
+
+140
+00:07:48,340 --> 00:07:51,240
+A triage node returns command goto to a specialist node.
+
+141
+00:07:51,820 --> 00:07:55,220
+The envelope stays in graph state, and checkpoints can save it.
+
+142
+00:07:55,800 --> 00:07:59,660
+Choose it when the workflow branches, pauses, or must resume after a crash.
+
+143
+00:08:00,400 --> 00:08:03,900
+Lines 23 through 26 describe the OpenAI Agents SDK.
+
+144
+00:08:04,780 --> 00:08:09,360
+An agent can hand off to another agent, and the handoff is a first-class agent
+transfer.
+
+145
+00:08:10,040 --> 00:08:14,520
+Choose it when the agents already run on that SDK and a handoff is the product
+feature.
+
+146
+00:08:15,260 --> 00:08:16,260
+Run the compare case.
+
+147
+00:08:16,880 --> 00:08:20,860
+The compare result says four frameworks, choose by the workflow you must control.
+
+148
+00:08:21,420 --> 00:08:23,120
+This lab runs the LangGraph router.
+
+149
+00:08:23,740 --> 00:08:24,980
+It does not call the other frameworks.
+
+150
+00:08:25,760 --> 00:08:27,320
+Finally, run pytest.
+
+151
+00:08:27,740 --> 00:08:28,660
+Five tests passed.
+
+152
+00:08:29,180 --> 00:08:30,540
+Production reality check.
+
+153
+00:08:31,280 --> 00:08:36,460
+A real router may use a model to classify the topic, and that classification can be
+wrong.
+
+154
+00:08:37,280 --> 00:08:42,440
+Keep the allowed specialists explicit, and send an unknown topic to escalation
+instead of guessing.
+
+155
+00:08:43,300 --> 00:08:48,260
+Log the envelope, because the trace shows who handed the ticket and who handled it.
+
+156
+00:08:48,820 --> 00:08:51,540
+Do not let two specialists both submit the same ticket.
+
+157
+00:08:52,500 --> 00:08:56,640
+If the handoff must survive a crash, save the graph state with a checkpointer.
+
+158
+00:08:57,360 --> 00:09:04,140
+A framework comparison is a choice about control, typing, durable state, and the SDK
+you already run.
+
+159
+00:09:04,900 --> 00:09:07,560
+It is not a claim that one framework wins every workflow.
+
+160
+00:09:08,340 --> 00:09:09,180
+Recap the lesson.
+
+161
+00:09:10,300 --> 00:09:13,340
+The general agent answered refund and never handed off.
+
+162
+00:09:14,160 --> 00:09:16,260
+The hospital triage desk is the picture:
+
+163
+00:09:17,060 --> 00:09:21,760
+the nurse sends one patient to one department, and the transfer slip is the
+envelope.
+
+164
+00:09:22,700 --> 00:09:28,720
+Classify sends billing topics to billing, IT topics to IT, and everything else to
+escalation.
+
+165
+00:09:29,740 --> 00:09:32,660
+Triage returns command goto and stores the envelope.
+
+166
+00:09:33,440 --> 00:09:36,100
+Refund went to billing, with ticket T-100.
+
+167
+00:09:37,100 --> 00:09:39,720
+Printer went to IT, with ticket T-200.
+
+168
+00:09:40,800 --> 00:09:43,420
+Unknown went to escalation, with ticket T-300.
+
+169
+00:09:44,060 --> 00:09:48,060
+Each trace starts with triage, then the handoff, then the specialist.
+
+170
+00:09:48,820 --> 00:09:55,400
+The comparison covers custom harness, PydanticAI, LangGraph, and the OpenAI Agents
+SDK.
+
+171
+00:09:56,120 --> 00:09:58,940
+Five tests passed. Stage 7 ends here.
+
+172
+00:09:59,640 --> 00:10:01,760
+The next lesson starts prompt injection defense.
+
+173
+00:10:02,620 --> 00:10:04,480
+Thanks for learning with us at the academy.
+
+174
+00:10:05,320 --> 00:10:09,960
+In the next lesson, we start Stage 8 with direct and indirect prompt injection,
+
+175
+00:10:09,960 --> 00:10:15,620
+and we show how injected instructions reach RAG corpora and tool outputs.

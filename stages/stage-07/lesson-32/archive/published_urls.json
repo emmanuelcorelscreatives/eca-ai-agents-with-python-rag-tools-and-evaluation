@@ -1,0 +1,36 @@
+{
+  "lesson": 32,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 — Lesson 32: Multi-Agent Handoffs & Routing",
+    "url": "https://youtu.be/ZWAXNlAUj6g",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "uploaded"
+  },
+  "youtube_short": {
+    "title": "One Agent Answered Every Ticket? Route the Handoff to a Specialist (2027)",
+    "url": "https://youtube.com/shorts/XQR1GjeSxIk",
+    "visibility": "public",
+    "custom_thumbnail": "uploaded"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 7,
+    "section_title": "Stage 7: Production Agent Frameworks, Durable State & Human-in-the-Loop (2027)",
+    "lecture": 32,
+    "title": "Lesson 32: Multi-Agent Handoffs, Routing and Framework Choice (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_32_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Lecture 32 added at end of Section 7. Lecture 1 commands PDF refreshed. Both custom thumbnails uploaded cleanly. Stage 7 complete."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 24,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "One Agent Never Handed Off",
+      "accent": "Agent",
+      "accent_color": "cyan",
+      "subtitle": "Triage sends one ticket to one specialist"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:user",
+      "color": "orange",
+      "label": "General Agent",
+      "sublabel": "naive handoff is none",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:share-2",
+      "color": "cyan",
+      "label": "Specialist Handoff",
+      "sublabel": "billing, IT, or escalation",
+      "t_in": 6,
+      "x": 1400,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}

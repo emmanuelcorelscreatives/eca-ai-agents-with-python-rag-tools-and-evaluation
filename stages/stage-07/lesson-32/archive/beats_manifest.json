@@ -1,0 +1,212 @@
+{
+  "beats": [
+    {
+      "id": "b01a",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b01a.mp4",
+      "start": 0.0,
+      "end": 14.0,
+      "transition": "smoothleft",
+      "cue_phrase": "a refund ticket",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b01b",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b01b.mp4",
+      "start": 14.0,
+      "end": 21.1,
+      "transition": "wipeleft",
+      "cue_phrase": "result says one",
+      "cue_time": 13.88
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b02.mp4",
+      "start": 21.1,
+      "end": 77.56,
+      "transition": "slideleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 21.04
+    },
+    {
+      "id": "b03a",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b03a.mp4",
+      "start": 77.56,
+      "end": 92.4,
+      "transition": "smoothright",
+      "cue_phrase": "start with the",
+      "cue_time": 77.56
+    },
+    {
+      "id": "b03b",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b03b.mp4",
+      "start": 92.4,
+      "end": 108.125,
+      "transition": "wiperight",
+      "cue_phrase": "is general reply",
+      "cue_time": 92.38
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b04.mp4",
+      "start": 108.125,
+      "end": 146.204,
+      "transition": "circleopen",
+      "cue_phrase": "think of a",
+      "cue_time": 108.04
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b05.mp4",
+      "start": 146.204,
+      "end": 191.92,
+      "transition": "slideup",
+      "cue_phrase": "the design has",
+      "cue_time": 146.28
+    },
+    {
+      "id": "b06a",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b06a.mp4",
+      "start": 191.92,
+      "end": 223.82,
+      "transition": "wipetl",
+      "cue_phrase": "open graph py",
+      "cue_time": 191.92
+    },
+    {
+      "id": "b06b",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b06b.mp4",
+      "start": 223.82,
+      "end": 254.023,
+      "transition": "radial",
+      "cue_phrase": "lines 30 through",
+      "cue_time": 223.78
+    },
+    {
+      "id": "b07a",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b07a.mp4",
+      "start": 254.023,
+      "end": 285.7,
+      "transition": "smoothleft",
+      "cue_phrase": "now lines 49",
+      "cue_time": 254.12
+    },
+    {
+      "id": "b07b",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b07b.mp4",
+      "start": 285.7,
+      "end": 313.523,
+      "transition": "wipeleft",
+      "cue_phrase": "it does not",
+      "cue_time": 285.7
+    },
+    {
+      "id": "b08a",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b08a.mp4",
+      "start": 313.523,
+      "end": 351.04,
+      "transition": "slideleft",
+      "cue_phrase": "run the billing",
+      "cue_time": 313.52
+    },
+    {
+      "id": "b08b",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b08b.mp4",
+      "start": 351.04,
+      "end": 372.709,
+      "transition": "smoothright",
+      "cue_phrase": "run the it",
+      "cue_time": 351.04
+    },
+    {
+      "id": "b09",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b09.mp4",
+      "start": 372.709,
+      "end": 387.095,
+      "transition": "wiperight",
+      "cue_phrase": "pause and predict",
+      "cue_time": 372.62
+    },
+    {
+      "id": "b10a",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b10a.mp4",
+      "start": 387.095,
+      "end": 410.24,
+      "transition": "circleopen",
+      "cue_phrase": "run the escalation",
+      "cue_time": 387.0
+    },
+    {
+      "id": "b10b",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b10b.mp4",
+      "start": 410.24,
+      "end": 433.481,
+      "transition": "slideup",
+      "cue_phrase": "2 is escalation",
+      "cue_time": 410.24
+    },
+    {
+      "id": "b11a",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b11a.mp4",
+      "start": 433.481,
+      "end": 465.46,
+      "transition": "wipetl",
+      "cue_phrase": "open compare py",
+      "cue_time": 433.42
+    },
+    {
+      "id": "b11a2",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b11a2.mp4",
+      "start": 465.46,
+      "end": 495.26,
+      "transition": "radial",
+      "cue_phrase": "lines 17 through",
+      "cue_time": 465.46
+    },
+    {
+      "id": "b11b",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b11b.mp4",
+      "start": 495.26,
+      "end": 505.76,
+      "transition": "smoothleft",
+      "cue_phrase": "run the compare",
+      "cue_time": 495.26
+    },
+    {
+      "id": "b11c",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b11c.mp4",
+      "start": 505.76,
+      "end": 509.307,
+      "transition": "wipeleft",
+      "cue_phrase": "finally run pytest",
+      "cue_time": 505.76
+    },
+    {
+      "id": "b12",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b12.mp4",
+      "start": 509.307,
+      "end": 548.327,
+      "transition": "slideleft",
+      "cue_phrase": "production reality check",
+      "cue_time": 509.18
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b13.mp4",
+      "start": 548.327,
+      "end": 602.706,
+      "transition": "smoothright",
+      "cue_phrase": "recap the lesson",
+      "cue_time": 548.34
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson32/scenes/b14.mp4",
+      "start": 602.706,
+      "end": 616.465,
+      "transition": "wiperight",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 602.62
+    }
+  ],
+  "audio_duration": 616.465
+}

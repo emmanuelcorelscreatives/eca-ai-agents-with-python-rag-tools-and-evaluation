@@ -1,0 +1,76 @@
+{
+  "lesson": 32,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: one general agent answered and never handed off",
+      "text": "A refund ticket arrives, and one general agent answers it. The naive specialist is general. The naive answer is general reply for refund. The naive handoff is none. The naive trace is general. The naive result says one general agent answered and never handed off. A billing question never reached the billing specialist."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 32. Multi-agent handoffs and routing, comparing a custom harness, PydanticAI, LangGraph, and the OpenAI Agents SDK. This is the final lesson of stage 7, production agent frameworks, durable state, and human in the loop. Lesson 31 paused a ticket with interrupt until a reviewer approved or rejected it. That pause waited for a person. This lesson routes a ticket from a triage agent to a billing, IT, or escalation specialist, and it records the handoff. The lab lives in stages, stage 07, lesson 32. It keeps LangGraph version 1.3.6. The files are naive.py, graph.py, compare.py, and demo.py. The routing is deterministic and offline. No model provider is called."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the general agent",
+      "text": "Start with the failure. The command is uv run python dash m helpdesk handoff demo, with case naive. One function answers every topic. For refund, the naive specialist is general. The naive answer is general reply for refund. The naive handoff is none. The naive trace is general. The naive result says one general agent answered and never handed off. There is no envelope saying who sent the ticket, who should receive it, or why."
+    },
+    {
+      "id": "s04",
+      "title": "The hospital triage desk",
+      "text": "Think of a hospital triage desk. A nurse reads the complaint and sends the patient to one department. A billing question is not an IT fault, and an unknown complaint is not guessed by the front desk. The triage nurse is the triage node. The department is the specialist: billing, IT, or escalation. The transfer slip is the handoff envelope. It names who sent the ticket, who receives it, the ticket id, the topic, and the reason. The chart notes are the trace. The patient is not treated by every department. One specialist receives the handoff and finishes the ticket."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the router and handoff",
+      "text": "The design has five decisions. First, keep one general agent as the failure, so the missing handoff is visible. Second, classify the topic with a small deterministic rule. Refund, invoice, and billing go to billing. Printer, vpn, and password go to IT. Anything else goes to escalation. Third, let triage return command goto, so LangGraph jumps to that specialist. Fourth, write an envelope with from, to, ticket id, topic, and reason, and append the trace. Fifth, let the specialist write its own answer and append its name to the trace. Then compare four frameworks, and say when to choose each one."
+    },
+    {
+      "id": "s06",
+      "title": "State, classify, and triage, line by line",
+      "text": "Open graph.py, lines 1 through 46. Line 6 imports command. Lines 9 through 15 define handoff state, with ticket id, topic, specialist, answer, handoff, and trace. Lines 18 and 19 list the billing topics and the IT topics. Lines 22 through 27 define classify. Line 23 checks whether the topic is in billing. Line 25 checks whether the topic is in IT. Line 27 returns escalation when neither set matches. Lines 30 through 46 define triage. Line 31 calls classify. Lines 32 through 38 build the envelope. From is triage. To is the specialist. The ticket id and topic are copied. The reason says which topic belongs to which specialist. Lines 39 through 46 return command. Line 40 sets goto to the specialist. Lines 42 through 44 update specialist, handoff, and trace. The trace gains triage, then handoff, followed by the specialist name."
+    },
+    {
+      "id": "s07",
+      "title": "Specialists and compile, line by line",
+      "text": "Now lines 49 through 91. Lines 49 through 53 define billing. Line 51 writes billing specialist handled, then the topic, then the ticket id. Line 52 appends billing to the trace. Lines 56 through 60 define IT support, and they append it. Lines 63 through 67 define escalation, and they append escalation. Each specialist reads the envelope that triage already stored. It does not classify the topic again. Lines 70 through 80 build the graph. Line 76 connects start to triage. Lines 77 through 79 connect billing, IT, and escalation to end. There is no fixed edge from triage to a specialist, because command goto chooses the next node. Line 80 compiles the graph. Lines 83 through 91 build the start state for one topic and one ticket id."
+    },
+    {
+      "id": "s08",
+      "title": "Billing and IT handoffs",
+      "text": "Run the billing case. The command is uv run python dash m helpdesk handoff demo, with case billing. The billing topic is refund. The billing specialist is billing. The billing answer is billing specialist handled refund for T-100. The billing handoff from is triage. The billing handoff to is billing. The billing handoff ticket is T-100. The billing handoff reason is topic refund belongs to billing. The billing trace is triage, handoff billing, then billing. The billing result says triage handed the refund ticket to billing. Run the IT case. The IT topic is printer. The IT specialist is it. The IT answer is it specialist handled printer for T-200. The IT handoff to is it. The IT handoff ticket is T-200. The IT trace is triage, handoff it, then it. The IT result says triage handed the printer ticket to it."
+    },
+    {
+      "id": "s09",
+      "title": "Pause and predict the unknown ticket",
+      "text": "Pause and predict. The next run sends the topic unknown, with ticket T-300. Pause the video and predict which specialist receives it, and what the trace will contain. Then we will run the escalation case."
+    },
+    {
+      "id": "s10",
+      "title": "Escalation handoff",
+      "text": "Run the escalation case. The command is uv run python dash m helpdesk handoff demo, with case escalation. The escalation topic is unknown. The escalation specialist is escalation. The escalation answer is escalation specialist handled unknown for T-300. The escalation handoff from is triage. The escalation handoff to is escalation. The escalation handoff ticket is T-300. The escalation handoff reason is topic unknown belongs to escalation. The escalation trace is triage, handoff escalation, then escalation. The escalation result says triage handed the unknown ticket to escalation. Unknown is not forced into billing or IT. The fallback specialist is escalation."
+    },
+    {
+      "id": "s11",
+      "title": "Framework comparison, line by line, and tests",
+      "text": "Open compare.py, lines 1 through 28. The matrix has four rows. Lines 5 through 8 describe the custom harness. Its routing is your own loop, and its handoff envelope is written by you. Choose it when the flow is small and you want every step visible without a framework. Lines 11 through 14 describe PydanticAI. A typed agent returns a structured result, and a second typed agent can receive that result. Choose it when the result shape and dependencies must be validated. Lines 17 through 20 describe LangGraph. A triage node returns command goto to a specialist node. The envelope stays in graph state, and checkpoints can save it. Choose it when the workflow branches, pauses, or must resume after a crash. Lines 23 through 26 describe the OpenAI Agents SDK. An agent can hand off to another agent, and the handoff is a first-class agent transfer. Choose it when the agents already run on that SDK and a handoff is the product feature. Run the compare case. The compare result says four frameworks, choose by the workflow you must control. This lab runs the LangGraph router. It does not call the other frameworks. Finally, run pytest. Five tests passed."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A real router may use a model to classify the topic, and that classification can be wrong. Keep the allowed specialists explicit, and send an unknown topic to escalation instead of guessing. Log the envelope, because the trace shows who handed the ticket and who handled it. Do not let two specialists both submit the same ticket. If the handoff must survive a crash, save the graph state with a checkpointer. A framework comparison is a choice about control, typing, durable state, and the SDK you already run. It is not a claim that one framework wins every workflow."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The general agent answered refund and never handed off. The hospital triage desk is the picture: the nurse sends one patient to one department, and the transfer slip is the envelope. Classify sends billing topics to billing, IT topics to IT, and everything else to escalation. Triage returns command goto and stores the envelope. Refund went to billing, with ticket T-100. Printer went to IT, with ticket T-200. Unknown went to escalation, with ticket T-300. Each trace starts with triage, then the handoff, then the specialist. The comparison covers custom harness, PydanticAI, LangGraph, and the OpenAI Agents SDK. Five tests passed. Stage 7 ends here. The next lesson starts prompt injection defense."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we start Stage 8 with direct and indirect prompt injection, and we show how injected instructions reach RAG corpora and tool outputs."
+    }
+  ]
+}

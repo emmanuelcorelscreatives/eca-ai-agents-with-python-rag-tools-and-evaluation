@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 57,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 32: Multi-Agent Handoffs",
+      "accent": "Handoffs",
+      "accent_color": "cyan",
+      "subtitle": "A triage router sends one ticket to one specialist"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:share-2",
+      "color": "cyan",
+      "label": "Lesson 32",
+      "sublabel": "Stage 7 finale",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:layers",
+      "color": "orange",
+      "label": "After Interrupt",
+      "sublabel": "Lesson 31 waited for review",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:git-branch",
+      "color": "green",
+      "label": "Triage Router",
+      "sublabel": "Command goto chooses a specialist",
+      "t_in": 27.6,
+      "x": 1540,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:mail",
+      "color": "cyan",
+      "label": "Handoff Envelope",
+      "sublabel": "From, to, ticket, topic, reason",
+      "t_in": 30.5,
+      "x": 600,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:columns-3",
+      "color": "orange",
+      "label": "Four Frameworks",
+      "sublabel": "Harness, PydanticAI, graph, SDK",
+      "t_in": 32.9,
+      "x": 1340,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 11.0
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 27.8
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 30.7
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 33.1
+    }
+  ]
+}

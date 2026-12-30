@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 39,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Hospital Triage Desk",
+      "accent": "Triage",
+      "accent_color": "cyan",
+      "subtitle": "The nurse sends one patient to one department"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:stethoscope",
+      "color": "cyan",
+      "label": "Triage Nurse",
+      "sublabel": "The triage node",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:building-2",
+      "color": "orange",
+      "label": "One Department",
+      "sublabel": "Billing, IT, or escalation",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:clipboard",
+      "color": "green",
+      "label": "Transfer Slip",
+      "sublabel": "The handoff envelope",
+      "t_in": 13.1,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:list",
+      "color": "orange",
+      "label": "Chart Notes",
+      "sublabel": "The trace of the handoff",
+      "t_in": 22.4,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5.8
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 13.3
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 22.6
+    }
+  ]
+}

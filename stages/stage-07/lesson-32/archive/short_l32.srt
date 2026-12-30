@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:01,180
+One general agent
+
+2
+00:00:01,180 --> 00:00:02,100
+answered the refund
+
+3
+00:00:02,100 --> 00:00:03,360
+ticket and never handed
+
+4
+00:00:03,360 --> 00:00:03,700
+off.
+
+5
+00:00:04,600 --> 00:00:05,720
+The naive specialist was
+
+6
+00:00:05,720 --> 00:00:07,160
+general, and the naive
+
+7
+00:00:07,160 --> 00:00:08,140
+handoff was none.
+
+8
+00:00:09,160 --> 00:00:10,320
+Triage handed the refund
+
+9
+00:00:10,320 --> 00:00:11,120
+ticket to billing,
+
+10
+00:00:11,120 --> 00:00:12,440
+and the trace was
+
+11
+00:00:12,440 --> 00:00:13,600
+triage, handoff billing,
+
+12
+00:00:14,160 --> 00:00:14,480
+then billing.
+
+13
+00:00:15,680 --> 00:00:16,400
+Triage handed the
+
+14
+00:00:16,400 --> 00:00:17,400
+printer ticket to it.
+
+15
+00:00:18,280 --> 00:00:19,100
+Triage handed the
+
+16
+00:00:19,100 --> 00:00:19,960
+unknown ticket to
+
+17
+00:00:19,960 --> 00:00:20,160
+escalation.
+
+18
+00:00:21,120 --> 00:00:22,040
+A router sends one
+
+19
+00:00:22,040 --> 00:00:22,760
+ticket to one
+
+20
+00:00:22,760 --> 00:00:24,060
+specialist, and the
+
+21
+00:00:24,060 --> 00:00:25,000
+envelope records the
+
+22
+00:00:25,000 --> 00:00:25,400
+handoff.

@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 46,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Router and Handoff Design",
+      "accent": "Router",
+      "accent_color": "cyan",
+      "subtitle": "Classify, hand off, then compare"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:circle-alert",
+      "color": "cyan",
+      "label": "1. Keep the Failure",
+      "sublabel": "General agent never hands off",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:filter",
+      "color": "orange",
+      "label": "2. Classify the Topic",
+      "sublabel": "Billing, IT, or escalation",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:corner-down-right",
+      "color": "green",
+      "label": "3. Command Goto",
+      "sublabel": "Triage jumps to one specialist",
+      "t_in": 13.4,
+      "x": 1540,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:mail",
+      "color": "cyan",
+      "label": "4. Write the Envelope",
+      "sublabel": "From, to, ticket, and reason",
+      "t_in": 19.2,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:check",
+      "color": "orange",
+      "label": "5. Specialist Answers",
+      "sublabel": "Append its name to the trace",
+      "t_in": 25.4,
+      "x": 1320,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 9.1
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 13.6
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 19.4
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 25.6
+    }
+  ]
+}

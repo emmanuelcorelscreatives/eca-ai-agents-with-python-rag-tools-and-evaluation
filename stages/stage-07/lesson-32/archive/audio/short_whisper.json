@@ -1,0 +1,584 @@
+{
+  "text": " One general agent answered the refund ticket and never handed off. The naive specialist was general and the naive handoff was known. Triage handed the refund ticket to billing and the trace was triage handoff billing, then billing. Triage handed the printer ticket to it. Triage handed the unknown ticket to escalation. A router sends one ticket to one specialist and the envelope records the handoff.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 3.7,
+      "text": "One general agent answered the refund ticket and never handed off.",
+      "tokens": [
+        50363,
+        1881,
+        2276,
+        5797,
+        9373,
+        262,
+        12929,
+        7846,
+        290,
+        1239,
+        10158,
+        572,
+        13,
+        50573
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23541237205587406,
+      "compression_ratio": 2.110526315789474,
+      "no_speech_prob": 0.023948991671204567,
+      "words": [
+        {
+          "word": " One",
+          "start": 0.0,
+          "end": 0.4,
+          "probability": 0.8150961995124817
+        },
+        {
+          "word": " general",
+          "start": 0.4,
+          "end": 0.64,
+          "probability": 0.934058427810669
+        },
+        {
+          "word": " agent",
+          "start": 0.64,
+          "end": 1.18,
+          "probability": 0.9980816841125488
+        },
+        {
+          "word": " answered",
+          "start": 1.18,
+          "end": 1.68,
+          "probability": 0.9928478002548218
+        },
+        {
+          "word": " the",
+          "start": 1.68,
+          "end": 1.96,
+          "probability": 0.9832977056503296
+        },
+        {
+          "word": " refund",
+          "start": 1.96,
+          "end": 2.1,
+          "probability": 0.4929801821708679
+        },
+        {
+          "word": " ticket",
+          "start": 2.1,
+          "end": 2.54,
+          "probability": 0.9934195876121521
+        },
+        {
+          "word": " and",
+          "start": 2.54,
+          "end": 2.9,
+          "probability": 0.9676494002342224
+        },
+        {
+          "word": " never",
+          "start": 2.9,
+          "end": 3.16,
+          "probability": 0.9971265196800232
+        },
+        {
+          "word": " handed",
+          "start": 3.16,
+          "end": 3.36,
+          "probability": 0.9764586687088013
+        },
+        {
+          "word": " off.",
+          "start": 3.36,
+          "end": 3.7,
+          "probability": 0.9587193131446838
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.58,
+      "end": 8.14,
+      "text": "The naive specialist was general and the naive handoff was known.",
+      "tokens": [
+        50573,
+        383,
+        24354,
+        15670,
+        373,
+        2276,
+        290,
+        262,
+        24354,
+        1021,
+        2364,
+        373,
+        1900,
+        13,
+        50803
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23541237205587406,
+      "compression_ratio": 2.110526315789474,
+      "no_speech_prob": 0.023948991671204567,
+      "words": [
+        {
+          "word": " The",
+          "start": 4.58,
+          "end": 4.62,
+          "probability": 0.9752887487411499
+        },
+        {
+          "word": " naive",
+          "start": 4.62,
+          "end": 4.86,
+          "probability": 0.6015661954879761
+        },
+        {
+          "word": " specialist",
+          "start": 4.86,
+          "end": 5.3,
+          "probability": 0.9711541533470154
+        },
+        {
+          "word": " was",
+          "start": 5.3,
+          "end": 5.72,
+          "probability": 0.9969966411590576
+        },
+        {
+          "word": " general",
+          "start": 5.72,
+          "end": 6.0,
+          "probability": 0.9175516963005066
+        },
+        {
+          "word": " and",
+          "start": 6.0,
+          "end": 6.78,
+          "probability": 0.6867392659187317
+        },
+        {
+          "word": " the",
+          "start": 6.78,
+          "end": 6.9,
+          "probability": 0.9757905602455139
+        },
+        {
+          "word": " naive",
+          "start": 6.9,
+          "end": 7.16,
+          "probability": 0.9327054023742676
+        },
+        {
+          "word": " handoff",
+          "start": 7.16,
+          "end": 7.66,
+          "probability": 0.7874444425106049
+        },
+        {
+          "word": " was",
+          "start": 7.66,
+          "end": 7.88,
+          "probability": 0.9982039928436279
+        },
+        {
+          "word": " known.",
+          "start": 7.88,
+          "end": 8.14,
+          "probability": 0.8460310697555542
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 9.14,
+      "end": 14.48,
+      "text": "Triage handed the refund ticket to billing and the trace was triage handoff billing, then billing.",
+      "tokens": [
+        50803,
+        7563,
+        496,
+        10158,
+        262,
+        12929,
+        7846,
+        284,
+        26297,
+        290,
+        262,
+        12854,
+        373,
+        1333,
+        496,
+        1021,
+        2364,
+        26297,
+        11,
+        788,
+        26297,
+        13,
+        51123
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23541237205587406,
+      "compression_ratio": 2.110526315789474,
+      "no_speech_prob": 0.023948991671204567,
+      "words": [
+        {
+          "word": " Triage",
+          "start": 9.14,
+          "end": 9.52,
+          "probability": 0.5610678568482399
+        },
+        {
+          "word": " handed",
+          "start": 9.52,
+          "end": 9.88,
+          "probability": 0.9803368449211121
+        },
+        {
+          "word": " the",
+          "start": 9.88,
+          "end": 10.1,
+          "probability": 0.9965634942054749
+        },
+        {
+          "word": " refund",
+          "start": 10.1,
+          "end": 10.32,
+          "probability": 0.9889707565307617
+        },
+        {
+          "word": " ticket",
+          "start": 10.32,
+          "end": 10.68,
+          "probability": 0.9970057606697083
+        },
+        {
+          "word": " to",
+          "start": 10.68,
+          "end": 10.94,
+          "probability": 0.9981920123100281
+        },
+        {
+          "word": " billing",
+          "start": 10.94,
+          "end": 11.12,
+          "probability": 0.38316312432289124
+        },
+        {
+          "word": " and",
+          "start": 11.12,
+          "end": 11.88,
+          "probability": 0.8071742057800293
+        },
+        {
+          "word": " the",
+          "start": 11.88,
+          "end": 12.0,
+          "probability": 0.980874240398407
+        },
+        {
+          "word": " trace",
+          "start": 12.0,
+          "end": 12.22,
+          "probability": 0.9694262146949768
+        },
+        {
+          "word": " was",
+          "start": 12.22,
+          "end": 12.44,
+          "probability": 0.9985334873199463
+        },
+        {
+          "word": " triage",
+          "start": 12.44,
+          "end": 12.88,
+          "probability": 0.8808924853801727
+        },
+        {
+          "word": " handoff",
+          "start": 12.88,
+          "end": 13.38,
+          "probability": 0.6414443701505661
+        },
+        {
+          "word": " billing,",
+          "start": 13.38,
+          "end": 13.62,
+          "probability": 0.9673970937728882
+        },
+        {
+          "word": " then",
+          "start": 14.18,
+          "end": 14.26,
+          "probability": 0.9866748452186584
+        },
+        {
+          "word": " billing.",
+          "start": 14.26,
+          "end": 14.48,
+          "probability": 0.987215518951416
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 15.48,
+      "end": 17.4,
+      "text": "Triage handed the printer ticket to it.",
+      "tokens": [
+        51123,
+        7563,
+        496,
+        10158,
+        262,
+        20632,
+        7846,
+        284,
+        340,
+        13,
+        51263
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23541237205587406,
+      "compression_ratio": 2.110526315789474,
+      "no_speech_prob": 0.023948991671204567,
+      "words": [
+        {
+          "word": " Triage",
+          "start": 15.48,
+          "end": 15.88,
+          "probability": 0.9740343689918518
+        },
+        {
+          "word": " handed",
+          "start": 15.88,
+          "end": 16.24,
+          "probability": 0.9982319474220276
+        },
+        {
+          "word": " the",
+          "start": 16.24,
+          "end": 16.4,
+          "probability": 0.9388466477394104
+        },
+        {
+          "word": " printer",
+          "start": 16.4,
+          "end": 16.58,
+          "probability": 0.9302517175674438
+        },
+        {
+          "word": " ticket",
+          "start": 16.58,
+          "end": 17.02,
+          "probability": 0.9965490102767944
+        },
+        {
+          "word": " to",
+          "start": 17.02,
+          "end": 17.28,
+          "probability": 0.9971984624862671
+        },
+        {
+          "word": " it.",
+          "start": 17.28,
+          "end": 17.4,
+          "probability": 0.7415395379066467
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 18.2,
+      "end": 20.1,
+      "text": "Triage handed the unknown ticket to escalation.",
+      "tokens": [
+        51263,
+        7563,
+        496,
+        10158,
+        262,
+        6439,
+        7846,
+        284,
+        29459,
+        13,
+        51403
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23541237205587406,
+      "compression_ratio": 2.110526315789474,
+      "no_speech_prob": 0.023948991671204567,
+      "words": [
+        {
+          "word": " Triage",
+          "start": 18.2,
+          "end": 18.54,
+          "probability": 0.9791432917118073
+        },
+        {
+          "word": " handed",
+          "start": 18.54,
+          "end": 18.92,
+          "probability": 0.9989874958992004
+        },
+        {
+          "word": " the",
+          "start": 18.92,
+          "end": 19.1,
+          "probability": 0.9970285296440125
+        },
+        {
+          "word": " unknown",
+          "start": 19.1,
+          "end": 19.22,
+          "probability": 0.8030796647071838
+        },
+        {
+          "word": " ticket",
+          "start": 19.22,
+          "end": 19.66,
+          "probability": 0.9987106323242188
+        },
+        {
+          "word": " to",
+          "start": 19.66,
+          "end": 19.96,
+          "probability": 0.9977381229400635
+        },
+        {
+          "word": " escalation.",
+          "start": 19.96,
+          "end": 20.1,
+          "probability": 0.9496448636054993
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 21.12,
+      "end": 25.4,
+      "text": "A router sends one ticket to one specialist and the envelope records the handoff.",
+      "tokens": [
+        51403,
+        317,
+        20264,
+        12800,
+        530,
+        7846,
+        284,
+        530,
+        15670,
+        290,
+        262,
+        22878,
+        4406,
+        262,
+        1021,
+        2364,
+        13,
+        51663
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23541237205587406,
+      "compression_ratio": 2.110526315789474,
+      "no_speech_prob": 0.023948991671204567,
+      "words": [
+        {
+          "word": " A",
+          "start": 21.12,
+          "end": 21.12,
+          "probability": 0.6056813597679138
+        },
+        {
+          "word": " router",
+          "start": 21.12,
+          "end": 21.3,
+          "probability": 0.961037278175354
+        },
+        {
+          "word": " sends",
+          "start": 21.3,
+          "end": 21.76,
+          "probability": 0.9953653812408447
+        },
+        {
+          "word": " one",
+          "start": 21.76,
+          "end": 22.04,
+          "probability": 0.9701396226882935
+        },
+        {
+          "word": " ticket",
+          "start": 22.04,
+          "end": 22.3,
+          "probability": 0.9986125230789185
+        },
+        {
+          "word": " to",
+          "start": 22.3,
+          "end": 22.6,
+          "probability": 0.9958177208900452
+        },
+        {
+          "word": " one",
+          "start": 22.6,
+          "end": 22.76,
+          "probability": 0.9958152174949646
+        },
+        {
+          "word": " specialist",
+          "start": 22.76,
+          "end": 23.08,
+          "probability": 0.9866206645965576
+        },
+        {
+          "word": " and",
+          "start": 23.08,
+          "end": 23.94,
+          "probability": 0.9109177589416504
+        },
+        {
+          "word": " the",
+          "start": 23.94,
+          "end": 24.06,
+          "probability": 0.9810971021652222
+        },
+        {
+          "word": " envelope",
+          "start": 24.06,
+          "end": 24.34,
+          "probability": 0.9966712594032288
+        },
+        {
+          "word": " records",
+          "start": 24.34,
+          "end": 24.7,
+          "probability": 0.9986720085144043
+        },
+        {
+          "word": " the",
+          "start": 24.7,
+          "end": 25.0,
+          "probability": 0.9943718910217285
+        },
+        {
+          "word": " handoff.",
+          "start": 25.0,
+          "end": 25.4,
+          "probability": 0.9691134393215179
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

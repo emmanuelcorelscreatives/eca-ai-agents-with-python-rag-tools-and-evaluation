@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 40,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "Keep specialists explicit and log the envelope"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:circle-alert",
+      "color": "cyan",
+      "label": "Classification Can Fail",
+      "sublabel": "Do not guess an unknown topic",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:scroll-text",
+      "color": "orange",
+      "label": "Log the Envelope",
+      "sublabel": "Trace shows who handed it off",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:shield-check",
+      "color": "green",
+      "label": "One Specialist Writes",
+      "sublabel": "Do not submit the same ticket twice",
+      "t_in": 24.9,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:scale",
+      "color": "cyan",
+      "label": "Choose by Control",
+      "sublabel": "Typing, state, or the SDK you run",
+      "t_in": 35.8,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 7.4
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 25.1
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 30.5
+    }
+  ]
+}
