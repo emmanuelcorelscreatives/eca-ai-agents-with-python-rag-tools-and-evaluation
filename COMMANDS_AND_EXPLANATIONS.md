@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 and 19. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 and 20. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -33,6 +33,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 17: Query Rewriting, Multi-Query Expansion & Diagnosing Why Retrieval Missed the Right Chunk](#lesson-17-query-rewriting-multi-query-expansion--diagnosing-why-retrieval-missed-the-right-chunk)
 - [Lesson 18: Grounded Prompting: Enforcing Span-Level Citations Tied to Retrieved Chunk IDs](#lesson-18-grounded-prompting-enforcing-span-level-citations-tied-to-retrieved-chunk-ids)
 - [Lesson 19: Automated Citation Verification & Catching Unsupported Claims Before They Reach Users](#lesson-19-automated-citation-verification--catching-unsupported-claims-before-they-reach-users)
+- [Lesson 20: Handling Conflicting Policies, Ambiguous Queries & Clean Abstention](#lesson-20-handling-conflicting-policies-ambiguous-queries--clean-abstention)
 
 ## Environment Setup
 
@@ -6943,3 +6944,310 @@ Eight tests pass, including the supported policy span, the Lesson 18 acceptance 
 ### Production mapping
 
 A phrase check is a clear rule for this lab, and a real claim can be supported by a paraphrase that does not repeat the policy words. A production verifier often compares the claim with the cited span using a model or an entailment check, and still keeps the Lesson 18 structural checks in front of that comparison. Keep the question, the answer, the citation, and the span together, and reject the answer before a user sees it when the span does not support the claim. A span can be exact and still omit a condition, an exception, or a negation.
+
+## Lesson 20: Handling Conflicting Policies, Ambiguous Queries & Clean Abstention
+
+Folder: `stages/stage-05/lesson-20/`
+
+This lesson continues Stage 5, Grounded Generation, Citations & Abstention. It builds on Lessons 18 and 19.
+
+Lessons 18 and 19 checked that a citation names an exact span and that the cited span supports the claim. That is not enough when two retrieved policies disagree, when the question does not say which policy applies, or when no retrieved chunk has verified evidence.
+
+An employee asks `How do staff join the office Wi-Fi?`. The 2025 policy says to join with the shared 2025 password. The 2027 policy says staff sign in with an account and the shared password was retired. A naive answer copies the 2025 sentence and cites `[wifi-staff-2025:0-93]`.
+
+The decision checks four outcomes in order. If the Wi-Fi question does not say staff, visitor, or guest, it asks `Are you staff, or a visitor?`. If the staff question retrieves both staff policies, it withholds the answer and reports a conflict. If the question asks about the guest network and `wifi-guest` is retrieved, it answers with that span. Otherwise it abstains with `I don't have verified evidence.`
+
+The decision in this lab is deterministic. It does not call a language model. Lesson 21 ships the tested citation-verified hybrid RAG engine.
+
+### Setup
+
+```bash
+cd stages/stage-05/lesson-20
+uv sync
+```
+
+### Failure first: the naive answer quotes the stale password
+
+```bash
+uv run python -m grounded.demo --view naive --case conflict --role employee
+```
+
+```text
+question: How do staff join the office Wi-Fi?
+role: employee
+NAIVE ANSWER: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+NAIVE CITATION: [wifi-staff-2025:0-93]
+NAIVE SPAN: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+NAIVE RESULT: answered from the stale shared-password policy
+```
+
+The naive answer copies the stale shared-password sentence. The citation is `[wifi-staff-2025:0-93]`. The citation can be exact and still come from a policy that disagrees with the 2027 guide.
+
+### The retrieved evidence
+
+```bash
+uv run python -m grounded.demo --view evidence --case conflict --role employee
+```
+
+```text
+question: How do staff join the office Wi-Fi?
+role: employee
+case: conflict
+rank 1: wifi-visitor-log updated=2027-01-04 source=WIFI-HELPDESK-2027 boosted=0.0632
+  text: Staff Wi-Fi join requests from visitors are logged by the help desk.
+  citation: [wifi-visitor-log:0-68]
+rank 2: wifi-staff updated=2027-01-02 source=WIFI-GUIDE-2027 boosted=0.0619
+  text: Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.
+  citation: [wifi-staff:0-103]
+rank 3: wifi-visitor updated=2027-01-02 source=WIFI-GUIDE-2027 boosted=0.0601
+  text: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+  citation: [wifi-visitor:0-94]
+rank 4: wifi-staff-2025 updated=2025-03-01 source=WIFI-GUIDE-2025 boosted=0.0351
+  text: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+  citation: [wifi-staff-2025:0-93]
+rank 5: vpn-remote updated=2027-01-05 source=VPN-POLICY-2027 boosted=0.0302
+  text: To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com.
+  citation: [vpn-remote:0-90]
+```
+
+Rank 2 is `wifi-staff`, updated 2027-01-02: the shared password was retired. Rank 4 is `wifi-staff-2025`, updated 2025-03-01: join with the shared 2025 password. Both staff policies are retrieved for the employee.
+
+### The queries and the decision texts, lines 1 to 34
+
+```bash
+nl -ba src/grounded/decide.py | sed -n "1,34p"
+```
+
+```python
+  1  """Conflict handling, clarifying questions, and clean abstention.
+  2  
+  3  Lessons 18 and 19 checked that a citation names an exact span and that
+  4  the cited span supports the claim. That is not enough when two retrieved
+  5  policies disagree, when the question does not say which policy applies,
+  6  or when no retrieved chunk has verified evidence.
+  7  
+  8  This lab is deterministic. It does not call a language model.
+  9  Lesson 21 ships the tested citation-verified hybrid RAG engine.
+ 10  """
+ 11  
+ 12  from __future__ import annotations
+ 13  
+ 14  from grounded.bm25 import load_chunks
+ 15  from grounded.rewrite import retrieve
+ 16  
+ 17  CONFLICT_QUERY = "How do staff join the office Wi-Fi?"
+ 18  AMBIGUOUS_QUERY = "How do I join the Wi-Fi?"
+ 19  NO_EVIDENCE_QUERY = "Where can I park at the office?"
+ 20  CLEAR_QUERY = "What is the guest network for?"
+ 21  
+ 22  CURRENT_ID = "wifi-staff"
+ 23  STALE_ID = "wifi-staff-2025"
+ 24  GUEST_ID = "wifi-guest"
+ 25  
+ 26  ABSTAIN_TEXT = "I don't have verified evidence."
+ 27  CLARIFY_TEXT = "Are you staff, or a visitor?"
+ 28  
+ 29  CASES = {
+ 30      "conflict": CONFLICT_QUERY,
+ 31      "ambiguous": AMBIGUOUS_QUERY,
+ 32      "no-evidence": NO_EVIDENCE_QUERY,
+ 33      "clear": CLEAR_QUERY,
+ 34  }
+```
+
+Lines 17 to 20 store the conflict, ambiguous, no-evidence, and clear questions. Lines 22 to 24 name `wifi-staff`, `wifi-staff-2025`, and `wifi-guest`. Line 26 is the abstention sentence. Line 27 is the clarifying question.
+
+### The three helpers, lines 75 to 96
+
+```bash
+nl -ba src/grounded/decide.py | sed -n "75,96p"
+```
+
+```python
+ 75  def query_is_ambiguous(query: str) -> bool:
+ 76      lowered = query.lower()
+ 77      asks_wifi = "wi-fi" in lowered or "wifi" in lowered
+ 78      names_audience = any(word in lowered for word in ("staff", "visitor", "guest"))
+ 79      return asks_wifi and "join" in lowered and not names_audience
+ 80  
+ 81  
+ 82  def conflicting_staff_policies(rows: list[dict]) -> list[dict]:
+ 83      found = [row for row in rows if row["chunk_id"] in {CURRENT_ID, STALE_ID}]
+ 84      ids = {row["chunk_id"] for row in found}
+ 85      if ids == {CURRENT_ID, STALE_ID}:
+ 86          return found
+ 87      return []
+ 88  
+ 89  
+ 90  def supporting_guest_row(query: str, rows: list[dict]) -> dict | None:
+ 91      if "guest network" not in query.lower():
+ 92          return None
+ 93      for row in rows:
+ 94          if row["chunk_id"] == GUEST_ID:
+ 95              return row
+ 96      return None
+```
+
+`query_is_ambiguous` returns true only when the query asks about Wi-Fi, contains join, and does not name staff, visitor, or guest. `conflicting_staff_policies` returns the two staff rows only when both ids are present. `supporting_guest_row` looks for `wifi-guest` only when the question contains guest network.
+
+### The decide function, lines 99 to 140
+
+```bash
+nl -ba src/grounded/decide.py | sed -n "99,140p"
+```
+
+```python
+ 99  def decide(query: str, role: str = "employee") -> dict:
+100      rows = retrieved_rows(query, role)
+101      result = {
+102          "question": query,
+103          "role": role,
+104          "retrieved": [row["chunk_id"] for row in rows],
+105          "status": "abstain",
+106          "answer": ABSTAIN_TEXT,
+107          "citation": "none",
+108          "reason": "no verified evidence",
+109      }
+110      if query_is_ambiguous(query):
+111          result["status"] = "clarify"
+112          result["answer"] = CLARIFY_TEXT
+113          result["reason"] = "the question does not say staff or visitor"
+114          return result
+115  
+116      conflicts = conflicting_staff_policies(rows)
+117      if conflicts and "staff" in query.lower():
+118          result["status"] = "conflict"
+119          result["answer"] = "withheld"
+120          result["reason"] = "retrieved policies disagree"
+121          result["conflicts"] = [
+122              {
+123                  "chunk_id": row["chunk_id"],
+124                  "updated": row["updated"],
+125                  "citation": citation_for(row["chunk_id"]),
+126                  "text": row["text"],
+127              }
+128              for row in sorted(conflicts, key=lambda item: item["chunk_id"])
+129          ]
+130          return result
+131  
+132      guest = supporting_guest_row(query, rows)
+133      if guest is not None:
+134          result["status"] = "answer"
+135          result["answer"] = guest["text"]
+136          result["citation"] = citation_for(GUEST_ID)
+137          result["reason"] = "one retrieved span supports the question"
+138          return result
+139  
+140      return result
+```
+
+`decide` starts from abstention. If the query is ambiguous, it returns the clarifying question before the conflict check. If both staff policies are retrieved and the query says staff, it withholds the answer and reports conflict. If the guest span supports the question, it answers and cites `wifi-guest`. Otherwise it returns the default abstention.
+
+### Withhold the conflicting answer
+
+```bash
+uv run python -m grounded.demo --view decide --case conflict --role employee
+```
+
+```text
+question: How do staff join the office Wi-Fi?
+role: employee
+case: conflict
+retrieved: wifi-visitor-log, wifi-staff, wifi-visitor, wifi-staff-2025, vpn-remote
+CONFLICT wifi-staff updated=2027-01-02 citation=[wifi-staff:0-103]
+  text: Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.
+CONFLICT wifi-staff-2025 updated=2025-03-01 citation=[wifi-staff-2025:0-93]
+  text: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+DECISION ANSWER: withheld
+DECISION CITATION: none
+DECISION RESULT: conflict, retrieved policies disagree
+```
+
+Both conflicts are printed. The decision answer is withheld. The decision result is conflict, retrieved policies disagree.
+
+### Ask a clarifying question
+
+```bash
+uv run python -m grounded.demo --view decide --case ambiguous --role employee
+```
+
+```text
+question: How do I join the Wi-Fi?
+role: employee
+case: ambiguous
+retrieved: wifi-visitor-log, wifi-staff, wifi-visitor, wifi-staff-2025, vpn-remote
+DECISION ANSWER: Are you staff, or a visitor?
+DECISION CITATION: none
+DECISION RESULT: clarify, the question does not say staff or visitor
+```
+
+The question `How do I join the Wi-Fi?` does not say staff or visitor. The decision answer is `Are you staff, or a visitor?`. The result is clarify.
+
+### Abstain when there is no verified evidence
+
+```bash
+uv run python -m grounded.demo --view decide --case no-evidence --role employee
+```
+
+```text
+question: Where can I park at the office?
+role: employee
+case: no-evidence
+retrieved: vpn-remote, wifi-staff, wifi-visitor, vpn-split, laptop-request-log
+DECISION ANSWER: I don't have verified evidence.
+DECISION CITATION: none
+DECISION RESULT: abstain, no verified evidence
+```
+
+The parking question has no parking evidence. The decision answer is `I don't have verified evidence.` The result is abstain.
+
+### Answer the clear guest-network question
+
+```bash
+uv run python -m grounded.demo --view decide --case clear --role employee
+```
+
+```text
+question: What is the guest network for?
+role: employee
+case: clear
+retrieved: wifi-guest, wifi-visitor, wifi-staff, wifi-visitor-log, vpn-mfa
+DECISION ANSWER: The guest network is for visitors and does not reach internal systems.
+DECISION CITATION: [wifi-guest:0-70]
+DECISION RESULT: answer, one retrieved span supports the question
+```
+
+The decision answer is the guest network sentence. The citation is `[wifi-guest:0-70]`. The result is answer, one retrieved span supports the question.
+
+### Tests
+
+```bash
+uv run pytest -v
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-05/lesson-20/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-05/lesson-20
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 8 items
+
+tests/test_decide.py::test_naive_conflict_quotes_the_stale_password_policy PASSED [ 12%]
+tests/test_decide.py::test_staff_wifi_question_is_a_conflict PASSED      [ 25%]
+tests/test_decide.py::test_ambiguous_wifi_question_asks_a_clarifying_question PASSED [ 37%]
+tests/test_decide.py::test_parking_question_abstains PASSED              [ 50%]
+tests/test_decide.py::test_guest_network_question_is_answered PASSED     [ 62%]
+tests/test_decide.py::test_staff_question_is_not_treated_as_ambiguous PASSED [ 75%]
+tests/test_decide.py::test_contractor_cannot_see_staff_policies_and_abstains PASSED [ 87%]
+tests/test_decide.py::test_clear_question_is_not_ambiguous PASSED        [100%]
+
+============================== 8 passed in 0.08s ===============================
+```
+
+Eight tests pass, including the naive stale answer, the conflict, the clarifying question, the parking abstention, the guest answer, and the contractor role, which cannot see the staff policies and therefore abstains.
+
+### Production mapping
+
+A real corpus can disagree in wording that does not share a chunk id, and a newer date can be wrong if the older document is still approved. Do not pick a side in silence when retrieved policies disagree. Keep a clarifying question short, and let an abstention say that there is no verified evidence instead of filling the gap with a fluent guess.

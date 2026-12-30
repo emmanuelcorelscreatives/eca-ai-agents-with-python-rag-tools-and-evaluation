@@ -1,0 +1,20 @@
+[project]
+name = "conflict-abstention"
+version = "0.20.0"
+description = "Lesson 20 conflict handling, clarifying questions, and clean abstention"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grounded"]
