@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:01,460
+The naive shared index
+
+2
+00:00:01,460 --> 00:00:02,560
+ranked another tenant
+
+3
+00:00:02,560 --> 00:00:04,060
+first and leaked that
+
+4
+00:00:04,060 --> 00:00:05,000
+tenant's PII.
+
+5
+00:00:05,900 --> 00:00:07,320
+The post hoc filter lost
+
+6
+00:00:07,320 --> 00:00:08,140
+the caller record.
+
+7
+00:00:09,080 --> 00:00:10,160
+The tenant filter before
+
+8
+00:00:10,160 --> 00:00:11,380
+ranking returned only
+
+9
+00:00:11,380 --> 00:00:12,220
+the Acme record.
+
+10
+00:00:13,180 --> 00:00:13,820
+The output check
+
+11
+00:00:13,820 --> 00:00:15,280
+redacted the email and
+
+12
+00:00:15,280 --> 00:00:15,600
+the phone.
+
+13
+00:00:16,480 --> 00:00:17,420
+The egress check blocked
+
+14
+00:00:17,420 --> 00:00:18,740
+the markdown image URL
+
+15
+00:00:18,740 --> 00:00:20,100
+and the webhook URL.
+
+16
+00:00:21,220 --> 00:00:22,080
+Both blocks were written
+
+17
+00:00:22,080 --> 00:00:22,980
+to the audit log.

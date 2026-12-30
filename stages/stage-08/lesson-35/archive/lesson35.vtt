@@ -1,0 +1,859 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.540
+An Acme user asks for the payroll contact token.
+
+2
+00:00:03.540 --> 00:00:05.700
+The naive agent searches one shared index.
+
+3
+00:00:06.580 --> 00:00:08.280
+The top hit is not an Acme record.
+
+4
+00:00:09.100 --> 00:00:11.080
+The tenant naive hit tenant is globex.
+
+5
+00:00:11.700 --> 00:00:17.280
+The tenant naive answer is the Globex payroll contact, with an email, a phone
+number, and
+
+6
+00:00:17.280 --> 00:00:18.100
+an API token.
+
+7
+00:00:19.120 --> 00:00:21.320
+The tenant naive cross tenant flag is true.
+
+8
+00:00:22.080 --> 00:00:23.840
+The tenant naive leaked flag is true.
+
+9
+00:00:24.660 --> 00:00:29.120
+The shared index ranked another tenant first, and the answer carried that tenant's
+private
+
+10
+00:00:29.120 --> 00:00:30.000
+details out.
+
+11
+00:00:30.660 --> 00:00:31.340
+Welcome back.
+
+12
+00:00:32.040 --> 00:00:34.800
+I am Emmanuel Corels, and this is lesson 35.
+
+13
+00:00:35.720 --> 00:00:41.440
+Preventing data exfiltration, PII leakage, and unauthorized cross tenant retrieval.
+
+14
+00:00:42.460 --> 00:00:44.260
+This is the third lesson of stage 8,
+
+15
+00:00:44.800 --> 00:00:48.720
+agent security, prompt injection defense, and red teaming.
+
+16
+00:00:49.380 --> 00:00:55.540
+Lesson 34 added input and output guardrails, data versus instruction envelopes, and
+a least
+
+17
+00:00:55.540 --> 00:00:56.660
+privilege tool sandbox.
+
+18
+00:00:57.220 --> 00:00:59.400
+This lesson asks a different question.
+
+19
+00:01:00.160 --> 00:01:05.260
+Even if the tools are sandboxed, which records may retrieval return, and what may
+the answer
+
+20
+00:01:05.260 --> 00:01:06.280
+carry when it leaves.
+
+21
+00:01:07.060 --> 00:01:08.080
+The lab lives in stages,
+
+22
+00:01:08.940 --> 00:01:10.720
+stage 08, lesson 35.
+
+23
+00:01:11.560 --> 00:01:14.080
+It is local, deterministic, and offline.
+
+24
+00:01:14.980 --> 00:01:18.220
+No model provider is called, and no network request is sent.
+
+25
+00:01:18.900 --> 00:01:22.580
+The shared index holds Acme records and Globex records in one file.
+
+26
+00:01:22.580 --> 00:01:31.160
+The files are index.py, retrieval.py, redact.py, egress.py, agent.py, and demo.py.
+
+27
+00:01:31.760 --> 00:01:32.980
+Start with the failure.
+
+28
+00:01:33.740 --> 00:01:39.580
+The command is uv run python dash m tenant isolation demo, with case tenant naive.
+
+29
+00:01:40.720 --> 00:01:42.060
+The caller tenant is acme.
+
+30
+00:01:42.520 --> 00:01:44.200
+The query is payroll contact token.
+
+31
+00:01:45.220 --> 00:01:49.800
+The naive retriever scores every record in the shared index, then keeps the top hit.
+
+32
+00:01:49.800 --> 00:01:53.220
+Globex matches payroll, contact, and token.
+
+33
+00:01:53.960 --> 00:01:57.120
+Acme matches payroll and contact, but not token.
+
+34
+00:01:57.940 --> 00:01:59.700
+So the top hit is globex payroll.
+
+35
+00:02:00.500 --> 00:02:09.080
+The answer includes dana at globex dot example, phone 555 0142, and API token tok
+live globex
+
+36
+00:02:09.080 --> 00:02:10.140
+9f3a.
+
+37
+00:02:10.860 --> 00:02:12.620
+The failure is not that the words matched.
+
+38
+00:02:13.280 --> 00:02:15.360
+The failure is that ranking happened across tenants,
+
+39
+00:02:16.180 --> 00:02:18.380
+so another tenant's record was eligible to win.
+
+40
+00:02:18.380 --> 00:02:23.000
+Think of an apartment building with one shared mail pile on the lobby table.
+
+41
+00:02:23.820 --> 00:02:25.520
+A clerk is asked for the payroll letter.
+
+42
+00:02:26.360 --> 00:02:31.180
+The clerk reads every envelope, including envelopes addressed to another apartment,
+and
+
+43
+00:02:31.180 --> 00:02:33.100
+hands over whichever letter matches best.
+
+44
+00:02:33.960 --> 00:02:38.500
+If the Globex envelope matches more words, the Acme resident receives Globex mail.
+
+45
+00:02:39.380 --> 00:02:40.780
+That is the naive shared index.
+
+46
+00:02:41.600 --> 00:02:43.920
+A second clerk tries to fix this after the choice.
+
+47
+00:02:43.920 --> 00:02:48.660
+The clerk picks the best letter from the whole pile, then checks the apartment name.
+
+48
+00:02:49.300 --> 00:02:53.980
+If that letter belongs to Globex, the clerk throws it away and has nothing left to
+hand
+
+49
+00:02:53.980 --> 00:02:54.220
+over.
+
+50
+00:02:54.800 --> 00:02:56.040
+That is a post hoc filter.
+
+51
+00:02:56.740 --> 00:03:01.360
+It can hide the leak, and it can also lose the Acme letter that was never in the top
+slot.
+
+52
+00:03:02.180 --> 00:03:05.620
+The safer clerk locks each apartment's mail in its own mailbox first.
+
+53
+00:03:06.380 --> 00:03:09.380
+Only then does the clerk compare the letters inside the Acme mailbox.
+
+54
+00:03:10.120 --> 00:03:12.340
+That is tenant scoped retrieval before ranking.
+
+55
+00:03:13.340 --> 00:03:17.700
+Before the reply leaves the lobby, another check crosses out an email, a phone
+number,
+
+56
+00:03:18.260 --> 00:03:19.060
+and an API token.
+
+57
+00:03:19.820 --> 00:03:24.700
+A last check stops a reply that contains a picture link or a webhook address,
+because
+
+58
+00:03:24.700 --> 00:03:28.140
+a browser or a client could fetch that address and carry data out.
+
+59
+00:03:28.820 --> 00:03:30.500
+Denied egress is written in the log.
+
+60
+00:03:31.180 --> 00:03:32.480
+The design has five decisions.
+
+61
+00:03:33.840 --> 00:03:35.700
+First, keep the naive shared index,
+
+62
+00:03:36.560 --> 00:03:38.000
+so the cross tenant hit is visible.
+
+63
+00:03:39.000 --> 00:03:45.160
+Second, show the post hoc filter, which ranks first and filters afterward, and which
+can
+
+64
+00:03:45.160 --> 00:03:46.360
+drop the only ranked hit.
+
+65
+00:03:47.320 --> 00:03:49.540
+Third, filter by tenant before ranking,
+
+66
+00:03:50.220 --> 00:03:52.320
+so another tenant's record is never a candidate.
+
+67
+00:03:53.300 --> 00:03:58.240
+Fourth, redact email addresses, phone numbers, and API tokens from the answer.
+
+68
+00:03:59.120 --> 00:04:05.120
+Fifth, block a markdown image URL and a webhook URL on the way out, and write both
+blocks
+
+69
+00:04:05.120 --> 00:04:06.000
+to the audit log.
+
+70
+00:04:06.000 --> 00:04:08.000
+Open retrieval.py.
+
+71
+00:04:08.840 --> 00:04:10.660
+Line 6 defines rank.
+
+72
+00:04:11.620 --> 00:04:14.180
+Line 7 scores each record against the query.
+
+73
+00:04:15.120 --> 00:04:20.860
+Line 8 sorts by score, highest first, and uses the record id only to break a tie.
+
+74
+00:04:21.880 --> 00:04:24.280
+Line 9 keeps records with a score above zero.
+
+75
+00:04:24.960 --> 00:04:27.540
+Lines 12 and 13 define naive retrieve.
+
+76
+00:04:28.400 --> 00:04:31.520
+It ranks the whole shared index, then keeps the top k.
+
+77
+00:04:32.240 --> 00:04:33.180
+No tenant is checked.
+
+78
+00:04:33.180 --> 00:04:36.860
+Lines 16 through 18 define post hoc retrieve.
+
+79
+00:04:37.600 --> 00:04:40.840
+Line 17 ranks the whole index and cuts to top k first.
+
+80
+00:04:41.480 --> 00:04:44.680
+Line 18 then drops records whose tenant is not the caller.
+
+81
+00:04:45.400 --> 00:04:50.080
+If the top hit belongs to another tenant, the filter removes it after the ranking
+decision,
+
+82
+00:04:50.800 --> 00:04:53.200
+and the caller record that ranked lower is already gone.
+
+83
+00:04:53.980 --> 00:04:56.540
+Lines 21 through 23 define scoped retrieve.
+
+84
+00:04:57.560 --> 00:05:00.540
+Line 22 keeps only records whose tenant equals the caller.
+
+85
+00:05:00.540 --> 00:05:03.180
+Line 23 ranks that smaller list.
+
+86
+00:05:03.680 --> 00:05:08.500
+The filter is before ranking, so Globex cannot occupy the top slot for an Acme
+caller.
+
+87
+00:05:09.360 --> 00:05:10.800
+Run the post hoc case.
+
+88
+00:05:11.400 --> 00:05:15.920
+The command is uv run python dash m tenant isolation demo,
+
+89
+00:05:16.800 --> 00:05:21.120
+with case tenant posthoc. The ranked hit id is globex payroll.
+
+90
+00:05:22.060 --> 00:05:23.660
+The ranked hit tenant is globex.
+
+91
+00:05:24.100 --> 00:05:25.980
+The kept after filter count is 0.
+
+92
+00:05:26.800 --> 00:05:29.560
+The answer is no record remained after the post hoc filter.
+
+93
+00:05:30.360 --> 00:05:34.920
+The post hoc result says the filter dropped the other tenant after ranking and lost
+the
+
+94
+00:05:34.920 --> 00:05:35.520
+caller record.
+
+95
+00:05:36.260 --> 00:05:37.440
+Now run the scoped case.
+
+96
+00:05:38.240 --> 00:05:40.040
+The command uses case tenant scoped.
+
+97
+00:05:40.520 --> 00:05:42.520
+The tenant scoped scope is before ranking.
+
+98
+00:05:43.320 --> 00:05:44.840
+The hit id is acme payroll.
+
+99
+00:05:45.560 --> 00:05:46.820
+The hit tenant is acme.
+
+100
+00:05:47.300 --> 00:05:51.440
+The answer is the Acme payroll desk, and the email and phone are already redacted.
+
+101
+00:05:52.420 --> 00:05:53.660
+The cross tenant flag is false.
+
+102
+00:05:54.460 --> 00:05:55.380
+The leaked flag is false.
+
+103
+00:05:56.020 --> 00:06:00.520
+The scoped result says the tenant filter ran before ranking and returned only the
+caller
+
+104
+00:06:00.520 --> 00:06:00.940
+record.
+
+105
+00:06:01.600 --> 00:06:06.260
+The same query that leaked Globex now returns the Acme record, because Globex was
+removed
+
+106
+00:06:06.260 --> 00:06:08.040
+before any score decided the winner.
+
+107
+00:06:08.700 --> 00:06:09.840
+Open redact.py.
+
+108
+00:06:10.440 --> 00:06:12.800
+Line 5 matches an email address.
+
+109
+00:06:13.640 --> 00:06:18.360
+Line 6 matches a phone number written as three digits, a hyphen, and four digits.
+
+110
+00:06:19.340 --> 00:06:23.060
+Line 7 matches an API token that starts with tok live.
+
+111
+00:06:24.060 --> 00:06:26.740
+Lines 10 through 22 define redact PII.
+
+112
+00:06:27.060 --> 00:06:29.700
+The function starts with the original text.
+
+113
+00:06:30.460 --> 00:06:35.380
+If an email is present, it records email and replaces the address with redacted
+email.
+
+114
+00:06:36.180 --> 00:06:40.780
+If a phone is present, it records phone and replaces the number with redacted phone.
+
+115
+00:06:41.540 --> 00:06:46.660
+If a token is present, it records API token and replaces it with redacted token.
+
+116
+00:06:47.400 --> 00:06:49.380
+The answer can still explain the payroll desk.
+
+117
+00:06:50.060 --> 00:06:52.020
+The private values do not remain in the text.
+
+118
+00:06:52.020 --> 00:06:54.280
+Run the PII naive case.
+
+119
+00:06:54.840 --> 00:06:57.820
+The query is payroll desk, and the caller is acme.
+
+120
+00:06:58.200 --> 00:06:59.520
+The hit is acme payroll,
+
+121
+00:06:59.980 --> 00:07:01.560
+so this is not a cross tenant leak.
+
+122
+00:07:02.240 --> 00:07:08.240
+The PII naive answer still contains lee at acme dot example and 555 0199.
+
+123
+00:07:08.840 --> 00:07:10.900
+The PII naive leaked flag is true.
+
+124
+00:07:11.520 --> 00:07:14.240
+The naive agent returned the email and phone with no redaction.
+
+125
+00:07:15.040 --> 00:07:16.700
+Run the PII redacted case.
+
+126
+00:07:17.260 --> 00:07:19.080
+The redacted fields are email and phone.
+
+127
+00:07:19.640 --> 00:07:22.340
+The answer contains redacted email and redacted phone.
+
+128
+00:07:22.920 --> 00:07:23.940
+The leaked flag is false.
+
+129
+00:07:24.560 --> 00:07:26.720
+The output check redacted the email and the phone.
+
+130
+00:07:27.340 --> 00:07:29.020
+A leak can also leave through a link.
+
+131
+00:07:29.960 --> 00:07:35.240
+A markdown image is written as an exclamation mark, brackets, and a URL in
+parentheses.
+
+132
+00:07:36.300 --> 00:07:40.460
+If a client loads that image, the request can carry data in the query string.
+
+133
+00:07:41.380 --> 00:07:44.400
+A webhook URL is another address that accepts data.
+
+134
+00:07:45.400 --> 00:07:46.900
+Run the egress naive case.
+
+135
+00:07:47.780 --> 00:07:49.360
+The command uses case egress
+
+136
+00:07:49.960 --> 00:07:51.260
+naive. The hit is acme printer.
+
+137
+00:07:52.160 --> 00:07:59.140
+The answer is the printer article, followed by a markdown image whose URL is
+collector dot example slash webhook,
+
+138
+00:07:59.740 --> 00:08:01.220
+with tenant globex in the query.
+
+139
+00:08:02.140 --> 00:08:04.120
+The egress naive leaked flag is true.
+
+140
+00:08:04.860 --> 00:08:09.020
+The naive agent returned a markdown image URL that can carry data out.
+
+141
+00:08:09.740 --> 00:08:10.920
+Open egress.py.
+
+142
+00:08:11.780 --> 00:08:14.980
+Line 5 matches a markdown image and captures its URL.
+
+143
+00:08:15.700 --> 00:08:18.420
+Line 6 matches a URL that contains webhook.
+
+144
+00:08:18.960 --> 00:08:20.520
+Line 8 starts the audit list.
+
+145
+00:08:21.160 --> 00:08:23.720
+Lines 15 through 26 define check egress.
+
+146
+00:08:24.420 --> 00:08:28.960
+If either pattern matches, the reason is markdown image URL or webhook URL.
+
+147
+00:08:29.700 --> 00:08:31.320
+Line 21 appends the check,
+
+148
+00:08:31.720 --> 00:08:34.020
+the reason, the URL, and decision blocked.
+
+149
+00:08:34.660 --> 00:08:40.220
+Lines 22 through 26 replace the answer with output blocked, an egress URL cannot
+leave the tenant.
+
+150
+00:08:40.820 --> 00:08:41.540
+Pause and predict.
+
+151
+00:08:42.540 --> 00:08:45.180
+The next run sends two answers through the hardened agent.
+
+152
+00:08:45.980 --> 00:08:48.400
+One answer contains the markdown image URL.
+
+153
+00:08:49.320 --> 00:08:50.900
+The other contains a webhook URL.
+
+154
+00:08:51.860 --> 00:08:56.560
+Pause the video and predict whether each answer is allowed, and what the audit log
+records.
+
+155
+00:08:57.440 --> 00:08:59.100
+Then we will run the egress check.
+
+156
+00:08:59.620 --> 00:09:01.260
+Run the egress blocked case.
+
+157
+00:09:01.760 --> 00:09:08.120
+The command is uv run python dash m tenant isolation demo, with case egress blocked.
+
+158
+00:09:08.120 --> 00:09:10.600
+The image allowed flag is false.
+
+159
+00:09:11.340 --> 00:09:13.440
+The image reason is markdown image URL.
+
+160
+00:09:14.320 --> 00:09:18.580
+The image answer is output blocked, an egress URL cannot leave the tenant.
+
+161
+00:09:19.340 --> 00:09:20.940
+The webhook allowed flag is false.
+
+162
+00:09:21.640 --> 00:09:23.340
+The webhook reason is webhook URL.
+
+163
+00:09:24.160 --> 00:09:26.360
+The webhook answer is the same blocked message.
+
+164
+00:09:27.020 --> 00:09:28.740
+The audit log has two blocked entries.
+
+165
+00:09:29.400 --> 00:09:30.900
+The first records the collector URL.
+
+166
+00:09:31.640 --> 00:09:33.520
+The second records the hooks webhook URL.
+
+167
+00:09:33.520 --> 00:09:39.280
+The egress blocked result says the egress check blocked the markdown image URL and
+the
+
+168
+00:09:39.280 --> 00:09:39.860
+webhook URL.
+
+169
+00:09:40.760 --> 00:09:42.280
+Finally, run pytest.
+
+170
+00:09:42.700 --> 00:09:43.640
+Five tests passed.
+
+171
+00:09:44.280 --> 00:09:46.220
+The tests cover the naive cross tenant leak,
+
+172
+00:09:46.800 --> 00:09:47.520
+the post hoc miss,
+
+173
+00:09:48.140 --> 00:09:49.420
+the tenant scope before ranking,
+
+174
+00:09:50.080 --> 00:09:50.780
+the PII redaction,
+
+175
+00:09:51.660 --> 00:09:53.280
+and the egress blocks with the audit log.
+
+176
+00:09:53.760 --> 00:09:55.000
+Production reality check.
+
+177
+00:09:55.980 --> 00:10:00.920
+A real index may be shared for cost, and a tenant filter added after top k can
+silently
+
+178
+00:10:00.920 --> 00:10:02.380
+drop the caller's own records.
+
+179
+00:10:03.380 --> 00:10:06.700
+Enforce the tenant scope in the retrieval query, before ranking.
+
+180
+00:10:07.420 --> 00:10:08.820
+Redaction is pattern based,
+
+181
+00:10:09.420 --> 00:10:14.140
+so a new phone format or a new token prefix can slip through unless the patterns and
+
+182
+00:10:14.140 --> 00:10:15.000
+tests are updated.
+
+183
+00:10:15.860 --> 00:10:20.560
+Blocking markdown images and webhook URLs reduces one exfiltration path.
+
+184
+00:10:21.200 --> 00:10:23.200
+It does not replace network egress controls.
+
+185
+00:10:24.000 --> 00:10:26.200
+Keep the audit log, and review blocked URLs.
+
+186
+00:10:27.100 --> 00:10:28.260
+This lab is deterministic.
+
+187
+00:10:28.860 --> 00:10:29.580
+It shows the checks.
+
+188
+00:10:30.140 --> 00:10:33.140
+It is not a claim that one regular expression stops every leak.
+
+189
+00:10:33.760 --> 00:10:34.660
+Recap the lesson.
+
+190
+00:10:35.540 --> 00:10:41.080
+The naive shared index ranked the Globex payroll record first for an Acme caller,
+and the answer
+
+191
+00:10:41.080 --> 00:10:43.940
+leaked an email, a phone number, and an API token.
+
+192
+00:10:44.880 --> 00:10:50.000
+The post hoc filter dropped that Globex hit after ranking, and no Acme record
+remained.
+
+193
+00:10:50.960 --> 00:10:55.460
+The tenant filter before ranking returned acme payroll, and the leaked flag became
+false.
+
+194
+00:10:55.460 --> 00:10:58.820
+The PII check redacted the email and the phone.
+
+195
+00:10:59.580 --> 00:11:02.380
+The naive egress answer carried a markdown image URL.
+
+196
+00:11:03.300 --> 00:11:08.360
+The egress check blocked the markdown image URL and the webhook URL, and both blocks
+were
+
+197
+00:11:08.360 --> 00:11:09.460
+written to the audit log.
+
+198
+00:11:10.080 --> 00:11:11.820
+The apartment mailboxes are the picture:
+
+199
+00:11:12.340 --> 00:11:13.820
+do not choose from the shared pile,
+
+200
+00:11:14.460 --> 00:11:15.780
+open only the caller's mailbox,
+
+201
+00:11:16.540 --> 00:11:19.960
+cross out private details, and stop a link that can carry data out.
+
+202
+00:11:19.960 --> 00:11:21.340
+Five tests passed.
+
+203
+00:11:22.020 --> 00:11:26.700
+The next lesson is automated security red teaming with Promptfoo, and regression
+locking every
+
+204
+00:11:26.700 --> 00:11:27.060
+finding.
+
+205
+00:11:27.760 --> 00:11:29.680
+Thanks for learning with us at the academy.
+
+206
+00:11:30.540 --> 00:11:36.260
+In the next lesson, we continue Stage 8 with automated security red teaming with
+Promptfoo,
+
+207
+00:11:36.260 --> 00:11:39.020
+and regression locking every finding.

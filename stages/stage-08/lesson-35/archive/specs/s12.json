@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 40,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "Filter in the query, before top k"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:filter",
+      "color": "cyan",
+      "label": "Scope in the Query",
+      "sublabel": "Do not filter after top k",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:eye-off",
+      "color": "orange",
+      "label": "Update Redaction Patterns",
+      "sublabel": "New formats can slip through",
+      "t_in": 9.0,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:link",
+      "color": "green",
+      "label": "Network Egress Controls",
+      "sublabel": "URL blocks are one layer",
+      "t_in": 18.0,
+      "x": 430,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:scroll-text",
+      "color": "cyan",
+      "label": "Keep the Audit Log",
+      "sublabel": "Review blocked URLs",
+      "t_in": 28.0,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 9.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 28.2
+    }
+  ]
+}

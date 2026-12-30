@@ -1,0 +1,15 @@
+{
+  "title": "Shared Index Leaked Another Tenant? Scope Retrieval Before Ranking (2027)",
+  "description": "The naive shared index ranked another tenant first and leaked that tenant's PII. The post hoc filter lost the caller record. The tenant filter before ranking returned only the Acme record. The output check redacted the email and the phone. The egress check blocked the markdown image URL and the webhook URL. Both blocks were written to the audit log.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #tenantisolation #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "tenant isolation",
+    "agent security"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you trust a tenant filter that runs after ranking?"
+}

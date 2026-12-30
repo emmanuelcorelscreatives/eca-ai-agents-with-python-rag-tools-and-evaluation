@@ -1,0 +1,104 @@
+{
+  "master_duration": 699.692,
+  "short_duration": 23.526,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the shared index returned another tenant",
+      "start": 0.0,
+      "end": 30.713,
+      "duration": 30.713
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 30.713,
+      "end": 92.145,
+      "duration": 61.433
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the shared index leaks Globex",
+      "start": 92.145,
+      "end": 139.185,
+      "duration": 47.039
+    },
+    {
+      "id": "s04",
+      "title": "The apartment mailboxes",
+      "start": 139.185,
+      "end": 211.171,
+      "duration": 71.986
+    },
+    {
+      "id": "s05",
+      "title": "Design of tenant isolation and output leak checks",
+      "start": 211.171,
+      "end": 246.69,
+      "duration": 35.519
+    },
+    {
+      "id": "s06",
+      "title": "Retrieval code, line by line",
+      "start": 246.69,
+      "end": 309.403,
+      "duration": 62.713
+    },
+    {
+      "id": "s07",
+      "title": "Post hoc filter versus tenant scope before ranking",
+      "start": 309.403,
+      "end": 368.589,
+      "duration": 59.186
+    },
+    {
+      "id": "s08",
+      "title": "PII redaction, line by line",
+      "start": 368.589,
+      "end": 447.288,
+      "duration": 78.7
+    },
+    {
+      "id": "s09",
+      "title": "Egress URLs can carry data out",
+      "start": 447.288,
+      "end": 520.868,
+      "duration": 73.58
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the egress check",
+      "start": 520.868,
+      "end": 539.747,
+      "duration": 18.879
+    },
+    {
+      "id": "s11",
+      "title": "Blocked egress and the audit log",
+      "start": 539.747,
+      "end": 593.813,
+      "duration": 54.066
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 593.813,
+      "end": 633.799,
+      "duration": 39.986
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 633.799,
+      "end": 687.865,
+      "duration": 54.066
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 687.865,
+      "end": 699.692,
+      "duration": 11.826
+    }
+  ]
+}

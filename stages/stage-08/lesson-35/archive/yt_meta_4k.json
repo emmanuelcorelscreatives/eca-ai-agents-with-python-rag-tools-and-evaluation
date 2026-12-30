@@ -1,0 +1,77 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 35: Tenant Isolation and Output Leak Checks",
+  "description": "Lesson 35 of AI Agents with Python 2027: RAG, Tools & Evaluation is the third lesson of Stage 8, Agent Security, Prompt-Injection Defense & Red-Teaming. It builds a local, deterministic, offline lab that prevents data exfiltration, PII leakage, and unauthorized cross-tenant retrieval.\n\nAn Acme caller asks for the payroll contact token. The naive shared index ranks a Globex record first and returns a Globex email, phone number, and API token. A post-hoc filter drops that hit after ranking and loses the Acme record. The hardened agent filters by tenant before ranking, redacts email addresses, phone numbers, and API tokens, and blocks markdown image URLs and webhook URLs. Both egress blocks are written to the audit log. Five tests passed.\n\nChapters:\n0:00 Cold open: the shared index returned another tenant\n0:30 Welcome and where this lesson sits\n1:31 Failure first: the shared index leaks Globex\n2:18 The apartment mailboxes\n3:31 Design of tenant isolation and output leak checks\n4:06 Retrieval code, line by line\n5:09 Post hoc filter versus tenant scope before ranking\n6:08 PII redaction, line by line\n7:27 Egress URLs can carry data out\n8:40 Pause and predict the egress check\n8:59 Blocked egress and the audit log\n9:53 Production reality check\n10:33 Recap\n11:27 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "tenant isolation",
+    "pii redaction",
+    "data exfiltration",
+    "agent security",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson35.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the shared index returned another tenant"
+    },
+    {
+      "start": "0:30",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:31",
+      "title": "Failure first: the shared index leaks Globex"
+    },
+    {
+      "start": "2:18",
+      "title": "The apartment mailboxes"
+    },
+    {
+      "start": "3:31",
+      "title": "Design of tenant isolation and output leak checks"
+    },
+    {
+      "start": "4:06",
+      "title": "Retrieval code, line by line"
+    },
+    {
+      "start": "5:09",
+      "title": "Post hoc filter versus tenant scope before ranking"
+    },
+    {
+      "start": "6:08",
+      "title": "PII redaction, line by line"
+    },
+    {
+      "start": "7:27",
+      "title": "Egress URLs can carry data out"
+    },
+    {
+      "start": "8:40",
+      "title": "Pause and predict the egress check"
+    },
+    {
+      "start": "8:59",
+      "title": "Blocked egress and the audit log"
+    },
+    {
+      "start": "9:53",
+      "title": "Production reality check"
+    },
+    {
+      "start": "10:33",
+      "title": "Recap"
+    },
+    {
+      "start": "11:27",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Would you filter another tenant before ranking, or only after the top hit is chosen? Share the output check you would add for an email, a phone number, or an egress URL."
+}

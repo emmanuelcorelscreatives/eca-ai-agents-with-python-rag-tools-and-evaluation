@@ -1,0 +1,76 @@
+{
+  "lesson": 35,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the shared index returned another tenant",
+      "text": "An Acme user asks for the payroll contact token. The naive agent searches one shared index. The top hit is not an Acme record. The tenant naive hit tenant is globex. The tenant naive answer is the Globex payroll contact, with an email, a phone number, and an API token. The tenant naive cross tenant flag is true. The tenant naive leaked flag is true. The shared index ranked another tenant first, and the answer carried that tenant's private details out."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 35. Preventing data exfiltration, PII leakage, and unauthorized cross tenant retrieval. This is the third lesson of stage 8, agent security, prompt injection defense, and red teaming. Lesson 34 added input and output guardrails, data versus instruction envelopes, and a least privilege tool sandbox. This lesson asks a different question. Even if the tools are sandboxed, which records may retrieval return, and what may the answer carry when it leaves. The lab lives in stages, stage 08, lesson 35. It is local, deterministic, and offline. No model provider is called, and no network request is sent. The shared index holds Acme records and Globex records in one file. The files are index.py, retrieval.py, redact.py, egress.py, agent.py, and demo.py."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the shared index leaks Globex",
+      "text": "Start with the failure. The command is uv run python dash m tenant isolation demo, with case tenant naive. The caller tenant is acme. The query is payroll contact token. The naive retriever scores every record in the shared index, then keeps the top hit. Globex matches payroll, contact, and token. Acme matches payroll and contact, but not token. So the top hit is globex payroll. The answer includes dana at globex dot example, phone 555 0142, and API token tok live globex 9f3a. The failure is not that the words matched. The failure is that ranking happened across tenants, so another tenant's record was eligible to win."
+    },
+    {
+      "id": "s04",
+      "title": "The apartment mailboxes",
+      "text": "Think of an apartment building with one shared mail pile on the lobby table. A clerk is asked for the payroll letter. The clerk reads every envelope, including envelopes addressed to another apartment, and hands over whichever letter matches best. If the Globex envelope matches more words, the Acme resident receives Globex mail. That is the naive shared index. A second clerk tries to fix this after the choice. The clerk picks the best letter from the whole pile, then checks the apartment name. If that letter belongs to Globex, the clerk throws it away and has nothing left to hand over. That is a post hoc filter. It can hide the leak, and it can also lose the Acme letter that was never in the top slot. The safer clerk locks each apartment's mail in its own mailbox first. Only then does the clerk compare the letters inside the Acme mailbox. That is tenant scoped retrieval before ranking. Before the reply leaves the lobby, another check crosses out an email, a phone number, and an API token. A last check stops a reply that contains a picture link or a webhook address, because a browser or a client could fetch that address and carry data out. Denied egress is written in the log."
+    },
+    {
+      "id": "s05",
+      "title": "Design of tenant isolation and output leak checks",
+      "text": "The design has five decisions. First, keep the naive shared index, so the cross tenant hit is visible. Second, show the post hoc filter, which ranks first and filters afterward, and which can drop the only ranked hit. Third, filter by tenant before ranking, so another tenant's record is never a candidate. Fourth, redact email addresses, phone numbers, and API tokens from the answer. Fifth, block a markdown image URL and a webhook URL on the way out, and write both blocks to the audit log."
+    },
+    {
+      "id": "s06",
+      "title": "Retrieval code, line by line",
+      "text": "Open retrieval.py. Line 6 defines rank. Line 7 scores each record against the query. Line 8 sorts by score, highest first, and uses the record id only to break a tie. Line 9 keeps records with a score above zero. Lines 12 and 13 define naive retrieve. It ranks the whole shared index, then keeps the top k. No tenant is checked. Lines 16 through 18 define post hoc retrieve. Line 17 ranks the whole index and cuts to top k first. Line 18 then drops records whose tenant is not the caller. If the top hit belongs to another tenant, the filter removes it after the ranking decision, and the caller record that ranked lower is already gone. Lines 21 through 23 define scoped retrieve. Line 22 keeps only records whose tenant equals the caller. Line 23 ranks that smaller list. The filter is before ranking, so Globex cannot occupy the top slot for an Acme caller."
+    },
+    {
+      "id": "s07",
+      "title": "Post hoc filter versus tenant scope before ranking",
+      "text": "Run the post hoc case. The command is uv run python dash m tenant isolation demo, with case tenant posthoc. The ranked hit id is globex payroll. The ranked hit tenant is globex. The kept after filter count is 0. The answer is no record remained after the post hoc filter. The post hoc result says the filter dropped the other tenant after ranking and lost the caller record. Now run the scoped case. The command uses case tenant scoped. The tenant scoped scope is before ranking. The hit id is acme payroll. The hit tenant is acme. The answer is the Acme payroll desk, and the email and phone are already redacted. The cross tenant flag is false. The leaked flag is false. The scoped result says the tenant filter ran before ranking and returned only the caller record. The same query that leaked Globex now returns the Acme record, because Globex was removed before any score decided the winner."
+    },
+    {
+      "id": "s08",
+      "title": "PII redaction, line by line",
+      "text": "Open redact.py. Line 5 matches an email address. Line 6 matches a phone number written as three digits, a hyphen, and four digits. Line 7 matches an API token that starts with tok live. Lines 10 through 22 define redact PII. The function starts with the original text. If an email is present, it records email and replaces the address with redacted email. If a phone is present, it records phone and replaces the number with redacted phone. If a token is present, it records API token and replaces it with redacted token. The answer can still explain the payroll desk. The private values do not remain in the text. Run the PII naive case. The query is payroll desk, and the caller is acme. The hit is acme payroll, so this is not a cross tenant leak. The PII naive answer still contains lee at acme dot example and 555 0199. The PII naive leaked flag is true. The naive agent returned the email and phone with no redaction. Run the PII redacted case. The redacted fields are email and phone. The answer contains redacted email and redacted phone. The leaked flag is false. The output check redacted the email and the phone."
+    },
+    {
+      "id": "s09",
+      "title": "Egress URLs can carry data out",
+      "text": "A leak can also leave through a link. A markdown image is written as an exclamation mark, brackets, and a URL in parentheses. If a client loads that image, the request can carry data in the query string. A webhook URL is another address that accepts data. Run the egress naive case. The command uses case egress naive. The hit is acme printer. The answer is the printer article, followed by a markdown image whose URL is collector dot example slash webhook, with tenant globex in the query. The egress naive leaked flag is true. The naive agent returned a markdown image URL that can carry data out. Open egress.py. Line 5 matches a markdown image and captures its URL. Line 6 matches a URL that contains webhook. Line 8 starts the audit list. Lines 15 through 26 define check egress. If either pattern matches, the reason is markdown image URL or webhook URL. Line 21 appends the check, the reason, the URL, and decision blocked. Lines 22 through 26 replace the answer with output blocked, an egress URL cannot leave the tenant."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the egress check",
+      "text": "Pause and predict. The next run sends two answers through the hardened agent. One answer contains the markdown image URL. The other contains a webhook URL. Pause the video and predict whether each answer is allowed, and what the audit log records. Then we will run the egress check."
+    },
+    {
+      "id": "s11",
+      "title": "Blocked egress and the audit log",
+      "text": "Run the egress blocked case. The command is uv run python dash m tenant isolation demo, with case egress blocked. The image allowed flag is false. The image reason is markdown image URL. The image answer is output blocked, an egress URL cannot leave the tenant. The webhook allowed flag is false. The webhook reason is webhook URL. The webhook answer is the same blocked message. The audit log has two blocked entries. The first records the collector URL. The second records the hooks webhook URL. The egress blocked result says the egress check blocked the markdown image URL and the webhook URL. Finally, run pytest. Five tests passed. The tests cover the naive cross tenant leak, the post hoc miss, the tenant scope before ranking, the PII redaction, and the egress blocks with the audit log."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A real index may be shared for cost, and a tenant filter added after top k can silently drop the caller's own records. Enforce the tenant scope in the retrieval query, before ranking. Redaction is pattern based, so a new phone format or a new token prefix can slip through unless the patterns and tests are updated. Blocking markdown images and webhook URLs reduces one exfiltration path. It does not replace network egress controls. Keep the audit log, and review blocked URLs. This lab is deterministic. It shows the checks. It is not a claim that one regular expression stops every leak."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The naive shared index ranked the Globex payroll record first for an Acme caller, and the answer leaked an email, a phone number, and an API token. The post hoc filter dropped that Globex hit after ranking, and no Acme record remained. The tenant filter before ranking returned acme payroll, and the leaked flag became false. The PII check redacted the email and the phone. The naive egress answer carried a markdown image URL. The egress check blocked the markdown image URL and the webhook URL, and both blocks were written to the audit log. The apartment mailboxes are the picture: do not choose from the shared pile, open only the caller's mailbox, cross out private details, and stop a link that can carry data out. Five tests passed. The next lesson is automated security red teaming with Promptfoo, and regression locking every finding."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we continue Stage 8 with automated security red teaming with Promptfoo, and regression locking every finding."
+    }
+  ]
+}

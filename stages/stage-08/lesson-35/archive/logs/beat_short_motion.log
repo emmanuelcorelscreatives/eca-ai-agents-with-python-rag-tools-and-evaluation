@@ -1,0 +1,5 @@
+[cdp_capture] short_motion.mp4: 300/660 frames (145.4s)
+[cdp_capture] short_motion.mp4: 600/660 frames (249.0s)
+[cdp_capture] retry 1 frame 659: CDP timeout (90000ms) on Page.captureScreenshot
+[cdp_capture] short_motion.mp4: 660/660 frames (359.6s)
+rendered short_motion motion frames=660

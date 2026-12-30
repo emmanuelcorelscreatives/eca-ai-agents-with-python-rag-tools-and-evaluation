@@ -1,0 +1,23 @@
+ok   b01a  terminal samples=5 gate_fails=0 opening_sparse=False opening={'std': 27.08, 'edge_energy': 14.32, 'fg_ratio': 0.0858, 'bright_frac': 0.0643, 'bright_rows': 0.66}
+ok   b01b  terminal samples=5 gate_fails=0 opening_sparse=False opening={'std': 27.08, 'edge_energy': 14.32, 'fg_ratio': 0.0858, 'bright_frac': 0.0643, 'bright_rows': 0.66}
+ok   b02   motion   samples=20 gate_fails=0 opening_sparse=False opening={'std': 15.2, 'edge_energy': 1.24, 'fg_ratio': 0.0966, 'bright_frac': 0.0054, 'bright_rows': 0.301}
+ok   b03a  terminal samples=7 gate_fails=0 opening_sparse=False opening={'std': 27.08, 'edge_energy': 14.32, 'fg_ratio': 0.0858, 'bright_frac': 0.0643, 'bright_rows': 0.66}
+ok   b03b  terminal samples=8 gate_fails=0 opening_sparse=False opening={'std': 27.08, 'edge_energy': 14.32, 'fg_ratio': 0.0858, 'bright_frac': 0.0643, 'bright_rows': 0.66}
+ok   b04   motion   samples=24 gate_fails=0 opening_sparse=False opening={'std': 15.33, 'edge_energy': 1.45, 'fg_ratio': 0.1044, 'bright_frac': 0.0044, 'bright_rows': 0.23}
+ok   b05   motion   samples=12 gate_fails=0 opening_sparse=False opening={'std': 15.78, 'edge_energy': 1.79, 'fg_ratio': 0.1013, 'bright_frac': 0.0059, 'bright_rows': 0.234}
+ok   b06a  terminal samples=9 gate_fails=0 opening_sparse=False opening={'std': 27.0, 'edge_energy': 14.65, 'fg_ratio': 0.0827, 'bright_frac': 0.0623, 'bright_rows': 0.641}
+ok   b06b  terminal samples=12 gate_fails=0 opening_sparse=False opening={'std': 27.0, 'edge_energy': 14.65, 'fg_ratio': 0.0827, 'bright_frac': 0.0623, 'bright_rows': 0.641}
+ok   b07a  terminal samples=9 gate_fails=0 opening_sparse=False opening={'std': 29.48, 'edge_energy': 17.5, 'fg_ratio': 0.1026, 'bright_frac': 0.077, 'bright_rows': 0.66}
+ok   b07b  terminal samples=11 gate_fails=0 opening_sparse=False opening={'std': 28.6, 'edge_energy': 15.21, 'fg_ratio': 0.0956, 'bright_frac': 0.0733, 'bright_rows': 0.498}
+ok   b08a  terminal samples=14 gate_fails=0 opening_sparse=False opening={'std': 25.82, 'edge_energy': 12.79, 'fg_ratio': 0.0765, 'bright_frac': 0.0583, 'bright_rows': 0.646}
+ok   b08b  terminal samples=8 gate_fails=0 opening_sparse=False opening={'std': 27.74, 'edge_energy': 14.71, 'fg_ratio': 0.0898, 'bright_frac': 0.0678, 'bright_rows': 0.66}
+ok   b08c  terminal samples=4 gate_fails=0 opening_sparse=False opening={'std': 23.94, 'edge_energy': 9.94, 'fg_ratio': 0.0653, 'bright_frac': 0.0493, 'bright_rows': 0.34}
+ok   b09a  terminal samples=14 gate_fails=0 opening_sparse=False opening={'std': 22.57, 'edge_energy': 8.98, 'fg_ratio': 0.0582, 'bright_frac': 0.0431, 'bright_rows': 0.278}
+ok   b09b  terminal samples=10 gate_fails=0 opening_sparse=False opening={'std': 25.45, 'edge_energy': 12.29, 'fg_ratio': 0.0732, 'bright_frac': 0.0554, 'bright_rows': 0.651}
+ok   b10   terminal samples=6 gate_fails=0 opening_sparse=False opening={'std': 21.78, 'edge_energy': 8.5, 'fg_ratio': 0.0526, 'bright_frac': 0.0394, 'bright_rows': 0.225}
+ok   b11a  terminal samples=14 gate_fails=0 opening_sparse=False opening={'std': 31.06, 'edge_energy': 18.76, 'fg_ratio': 0.1165, 'bright_frac': 0.0883, 'bright_rows': 0.679}
+ok   b11b  terminal samples=4 gate_fails=0 opening_sparse=False opening={'std': 23.12, 'edge_energy': 9.52, 'fg_ratio': 0.0614, 'bright_frac': 0.0464, 'bright_rows': 0.292}
+ok   b12   motion   samples=13 gate_fails=0 opening_sparse=False opening={'std': 15.68, 'edge_energy': 1.48, 'fg_ratio': 0.0992, 'bright_frac': 0.007, 'bright_rows': 0.311}
+ok   b13   recap    samples=18 gate_fails=0 opening_sparse=False opening={'std': 27.08, 'edge_energy': 14.32, 'fg_ratio': 0.086, 'bright_frac': 0.0644, 'bright_rows': 0.665}
+ok   b14   outro    samples=4 gate_fails=0 opening_sparse=False opening={'std': 52.73, 'edge_energy': 12.76, 'fg_ratio': 0.3798, 'bright_frac': 0.2308, 'bright_rows': 0.766}
+PRE-ASSEMBLY SPARSE CHECK PASSED 22

@@ -1,0 +1,19 @@
+Master WAV: 699.692s | Short WAV: 23.526s
+  s01: 0.00s -> 30.71s (30.71s) | Cold open: the shared index returned another tenant
+  s02: 30.71s -> 92.14s (61.43s) | Welcome and where this lesson sits
+  s03: 92.14s -> 139.19s (47.04s) | Failure first: the shared index leaks Globex
+  s04: 139.19s -> 211.17s (71.99s) | The apartment mailboxes
+  s05: 211.17s -> 246.69s (35.52s) | Design of tenant isolation and output leak checks
+  s06: 246.69s -> 309.40s (62.71s) | Retrieval code, line by line
+  s07: 309.40s -> 368.59s (59.19s) | Post hoc filter versus tenant scope before ranking
+  s08: 368.59s -> 447.29s (78.70s) | PII redaction, line by line
+  s09: 447.29s -> 520.87s (73.58s) | Egress URLs can carry data out
+  s10: 520.87s -> 539.75s (18.88s) | Pause and predict the egress check
+  s11: 539.75s -> 593.81s (54.07s) | Blocked egress and the audit log
+  s12: 593.81s -> 633.80s (39.99s) | Production reality check
+  s13: 633.80s -> 687.87s (54.07s) | Recap
+  s14: 687.87s -> 699.69s (11.83s) | Outro
+Wrote lesson35.srt & lesson35.vtt (207 cues)
+[POST-WHISPER QA] 4K Master: segments=207, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+[POST-WHISPER QA] Short: segments=6, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+SRT Emmanuel Corels count: 1

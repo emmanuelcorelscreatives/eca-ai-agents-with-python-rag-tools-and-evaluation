@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 35 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 21px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 35 Cheat Sheet: Tenant Isolation and Output Leak Checks</h1>
+<p>AI Agents with Python 2027. Stage 8, lesson 3. Local, deterministic, and offline. No model provider is called.</p>
+<h2>The failure</h2>
+<p>An Acme caller asks <code>payroll contact token</code>. The naive shared index ranks <code>globex-payroll</code> first and returns a Globex email, phone number, and API token.</p>
+<h2>Checks</h2>
+<table>
+<tr><th>Check</th><th>What it does</th></tr>
+<tr><td>Post-hoc filter</td><td>Ranks the shared index first, then drops other tenants. With top k equal to 1, the caller record can disappear.</td></tr>
+<tr><td>Tenant scope before ranking</td><td>Keeps only the caller tenant, then ranks. Another tenant cannot occupy the top slot.</td></tr>
+<tr><td>PII redaction</td><td>Replaces an email, a phone number, and an API token with redaction markers.</td></tr>
+<tr><td>Egress block</td><td>Blocks a markdown image URL and a webhook URL, and writes both blocks to the audit log.</td></tr>
+</table>
+<h2>Results</h2>
+<table>
+<tr><th>Case</th><th>Result</th></tr>
+<tr><td><code>tenant-naive</code></td><td>Hit tenant Globex. Cross tenant True. Leaked True.</td></tr>
+<tr><td><code>tenant-posthoc</code></td><td>Kept after filter 0. No record remained after the post-hoc filter.</td></tr>
+<tr><td><code>tenant-scoped</code></td><td>Hit <code>acme-payroll</code>. Scope before-ranking. Leaked False.</td></tr>
+<tr><td><code>pii-redacted</code></td><td>Email and phone replaced. Leaked False.</td></tr>
+<tr><td><code>egress-blocked</code></td><td>Markdown image URL and webhook URL blocked. Two audit entries.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-08/lesson-35</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m tenant_isolation.demo --case tenant-naive</code><br>
+<code>uv run python -m tenant_isolation.demo --case tenant-posthoc</code><br>
+<code>uv run python -m tenant_isolation.demo --case tenant-scoped</code><br>
+<code>uv run python -m tenant_isolation.demo --case pii-naive</code><br>
+<code>uv run python -m tenant_isolation.demo --case pii-redacted</code><br>
+<code>uv run python -m tenant_isolation.demo --case egress-naive</code><br>
+<code>uv run python -m tenant_isolation.demo --case egress-blocked</code><br>
+<code>uv run pytest -q</code></p>
+<p>Five tests pass. Filter by tenant before ranking, redact private values, and block egress URLs before the answer leaves.</p>
+</body></html>

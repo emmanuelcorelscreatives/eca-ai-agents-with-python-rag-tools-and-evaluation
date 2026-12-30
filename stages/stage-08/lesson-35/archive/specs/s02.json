@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 62,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 35: Tenant Isolation",
+      "accent": "Tenant",
+      "accent_color": "cyan",
+      "subtitle": "Scope retrieval before ranking"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:building",
+      "color": "cyan",
+      "label": "Lesson 35",
+      "sublabel": "Third lesson of Stage 8",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:users",
+      "color": "orange",
+      "label": "Shared Index",
+      "sublabel": "Acme and Globex together",
+      "t_in": 8.0,
+      "x": 960,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:filter",
+      "color": "green",
+      "label": "Tenant Scope",
+      "sublabel": "Filter before ranking",
+      "t_in": 16.0,
+      "x": 1540,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:eye-off",
+      "color": "cyan",
+      "label": "PII Redaction",
+      "sublabel": "Email, phone, and API token",
+      "t_in": 26.0,
+      "x": 600,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:link",
+      "color": "orange",
+      "label": "Egress Block",
+      "sublabel": "Markdown image and webhook",
+      "t_in": 34.0,
+      "x": 1360,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 26.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 34.2
+    }
+  ]
+}

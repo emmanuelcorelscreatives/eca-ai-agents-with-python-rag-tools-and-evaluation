@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 22,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Tenant Scope Stops the Leak",
+      "accent": "Tenant",
+      "accent_color": "cyan",
+      "subtitle": "Filter before ranking, then check the output"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:users",
+      "color": "orange",
+      "label": "Shared Index",
+      "sublabel": "Globex record ranked first",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:mailbox",
+      "color": "cyan",
+      "label": "Tenant Scope",
+      "sublabel": "Acme only, PII redacted",
+      "t_in": 6,
+      "x": 1400,
+      "y": 560,
+      "w": 700,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}
