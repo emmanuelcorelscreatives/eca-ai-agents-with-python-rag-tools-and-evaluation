@@ -1,0 +1,69 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 40,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Library Shelf Sorted by the First Word",
+   "accent": "Library",
+   "accent_color": "cyan",
+   "subtitle": "The spine says VPN, and the question says home"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ask",
+   "icon": "lucide:circle-help",
+   "color": "orange",
+   "label": "Work From Home",
+   "sublabel": "The reader's question",
+   "t_in": -1,
+   "x": 400,
+   "y": 340,
+   "w": 620,
+   "h": 180
+  },
+  {
+   "id": "spine",
+   "icon": "lucide:book",
+   "color": "cyan",
+   "label": "Spine Says VPN",
+   "sublabel": "The printed words differ",
+   "t_in": 10,
+   "x": 1280,
+   "y": 340,
+   "w": 640,
+   "h": 180
+  },
+  {
+   "id": "sub",
+   "icon": "lucide:tags",
+   "color": "green",
+   "label": "Subject Record",
+   "sublabel": "Remote access is the subject",
+   "t_in": 22,
+   "x": 840,
+   "y": 760,
+   "w": 700,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "ask",
+   "to": "spine",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 10.2
+  },
+  {
+   "from": "spine",
+   "to": "sub",
+   "type": "curve",
+   "color": "green",
+   "t_in": 22.2
+  }
+ ]
+}

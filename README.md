@@ -19,6 +19,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 3, Lesson 11: Structure-Aware & Contextual Chunking: Preventing Split-Policy & Lost-Header Failures](stages/stage-03/lesson-11/README.md) — chunker that keeps rules whole and prepends context, and [Lesson 11 cheat sheet](stages/stage-03/lesson-11/Lesson_11_Cheat_Sheet.pdf)
 - [Stage 3, Lesson 12: Milestone 1 — Building a Verified Corpus Manifest & Reproducible Ingestion Pipeline](stages/stage-03/lesson-12/README.md) — manifest with hashes, versions, and access metadata, and [Lesson 12 cheat sheet](stages/stage-03/lesson-12/Lesson_12_Cheat_Sheet.pdf)
 - [Stage 4, Lesson 13: Embeddings, Similarity Metrics & Local Vector Indexing (SQLite/DuckDB + Qdrant/pgvector)](stages/stage-04/lesson-13/README.md) — local concept embeddings, cosine similarity, and a SQLite vector index, and [Lesson 13 cheat sheet](stages/stage-04/lesson-13/Lesson_13_Cheat_Sheet.pdf)
+- [Stage 4, Lesson 14: Hybrid Retrieval: Combining BM25 Lexical Search + Dense Vectors with Reciprocal Rank Fusion (RRF)](stages/stage-04/lesson-14/README.md) — real BM25, the Lesson 13 dense ranking, and reciprocal rank fusion, and [Lesson 14 cheat sheet](stages/stage-04/lesson-14/Lesson_14_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy

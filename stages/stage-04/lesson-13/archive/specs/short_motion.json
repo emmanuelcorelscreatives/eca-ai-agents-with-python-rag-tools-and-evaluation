@@ -1,0 +1,69 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 22,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Home and VPN Can Still Match",
+   "accent": "Match",
+   "accent_color": "cyan",
+   "subtitle": "Cosine similarity finds the remote-access chunk"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "kw",
+   "icon": "lucide:search",
+   "color": "orange",
+   "label": "Shared Words",
+   "sublabel": "Home does not equal VPN",
+   "t_in": -1,
+   "x": 340,
+   "y": 540,
+   "w": 560,
+   "h": 200
+  },
+  {
+   "id": "vec",
+   "icon": "lucide:binary",
+   "color": "cyan",
+   "label": "Concept Vector",
+   "sublabel": "Home and VPN share a dimension",
+   "t_in": 3,
+   "x": 980,
+   "y": 540,
+   "w": 640,
+   "h": 200
+  },
+  {
+   "id": "top",
+   "icon": "lucide:database",
+   "color": "green",
+   "label": "Nearest Chunk",
+   "sublabel": "vpn-remote ranks first",
+   "t_in": 6,
+   "x": 1680,
+   "y": 540,
+   "w": 540,
+   "h": 200
+  }
+ ],
+ "connectors": [
+  {
+   "from": "kw",
+   "to": "vec",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 3.2
+  },
+  {
+   "from": "vec",
+   "to": "top",
+   "type": "straight",
+   "color": "green",
+   "t_in": 6.2
+  }
+ ]
+}

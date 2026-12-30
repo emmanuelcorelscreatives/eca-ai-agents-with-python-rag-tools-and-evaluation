@@ -1,0 +1,1 @@
+Keyword search misses the VPN rule when the question says home and the chunk says VPN. A local embedding puts home and VPN on the same concept, and cosine similarity ranks the remote-access chunk first. The six vectors are stored in a local SQLite index, so the same question returns the same nearest chunk.

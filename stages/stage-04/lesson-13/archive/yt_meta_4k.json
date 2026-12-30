@@ -1,0 +1,20 @@
+{
+  "title": "AI Agents with Python 2027 \u2014 Lesson 13: Embeddings and Vector Search",
+  "description": "Lesson 13 of AI Agents with Python 2027: RAG, Tools & Evaluation starts Stage 4, Hybrid RAG: Embeddings, Vector Search and Reranking. A keyword search counts shared words, so the question How can I work from home misses the VPN remote-access chunk. The local embedding puts synonyms on the same concept dimension, scales each vector to length 1, and compares directions with cosine similarity. The six vectors are stored in SQLite, and the work-from-home query ranks vpn-remote first at cosine 1.000.\n\nChapters:\n0:00 Cold open: keyword search misses a paraphrase\n0:39 Welcome and what you will build\n1:42 Failure first: the naive keyword search\n2:51 A library shelf sorted by the first word\n3:30 Design: one concept per dimension\n4:37 Embeddings and cosine, line by line\n6:13 The SQLite index and search, line by line\n7:32 Embedding the query and the chunks\n8:40 Store the vectors and search\n9:34 Pause and predict\n9:47 pytest: 10 offline checks\n10:56 Production reality check\n11:53 Recap\n12:34 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "embeddings",
+    "vector search",
+    "cosine similarity",
+    "sqlite",
+    "rag",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson13.srt",
+  "pinned_comment": "Have you seen keyword search miss a rule because the question used different words? Share how you match meaning with embeddings and cosine similarity."
+}

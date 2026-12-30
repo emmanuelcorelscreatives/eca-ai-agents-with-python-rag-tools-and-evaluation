@@ -1,0 +1,15 @@
+{
+  "title": "Asked About Home? Find the VPN Rule (2027)",
+  "description": "Keyword search misses the VPN rule when the question says home and the chunk says VPN. A local embedding puts home and VPN on the same concept, and cosine similarity ranks the remote-access chunk first.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "embeddings"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Does your search find the VPN rule when the question says home? Tell us below."
+}

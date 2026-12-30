@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 58,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Reality",
+   "accent_color": "cyan",
+   "subtitle": "The same embedding model must encode the chunks and the query"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hand",
+   "icon": "lucide:list",
+   "color": "orange",
+   "label": "Hand-Written Concepts",
+   "sublabel": "Only listed synonyms match",
+   "t_in": -1,
+   "x": 380,
+   "y": 340,
+   "w": 640,
+   "h": 180
+  },
+  {
+   "id": "model",
+   "icon": "lucide:brain",
+   "color": "cyan",
+   "label": "Learned Embedding",
+   "sublabel": "A model can still miss a local term",
+   "t_in": 12,
+   "x": 1240,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "same",
+   "icon": "lucide:equal",
+   "color": "green",
+   "label": "Same Model",
+   "sublabel": "Chunks and query share dimensions",
+   "t_in": 28,
+   "x": 380,
+   "y": 760,
+   "w": 640,
+   "h": 180
+  },
+  {
+   "id": "store",
+   "icon": "lucide:database",
+   "color": "orange",
+   "label": "Vector Store",
+   "sublabel": "Qdrant, pgvector, or DuckDB",
+   "t_in": 40,
+   "x": 1240,
+   "y": 760,
+   "w": 680,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "hand",
+   "to": "model",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 12.2
+  },
+  {
+   "from": "hand",
+   "to": "same",
+   "type": "straight",
+   "color": "green",
+   "t_in": 28.2
+  },
+  {
+   "from": "model",
+   "to": "store",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 40.2
+  }
+ ]
+}

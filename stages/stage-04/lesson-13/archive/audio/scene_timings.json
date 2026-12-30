@@ -1,0 +1,104 @@
+{
+  "master_duration": 763.065,
+  "short_duration": 20.966,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: keyword search misses a paraphrase",
+      "start": 0.0,
+      "end": 39.359,
+      "duration": 39.359
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 39.359,
+      "end": 102.385,
+      "duration": 63.026
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive keyword search",
+      "start": 102.385,
+      "end": 171.498,
+      "duration": 69.113
+    },
+    {
+      "id": "s04",
+      "title": "A library shelf sorted by the first word",
+      "start": 171.498,
+      "end": 210.204,
+      "duration": 38.706
+    },
+    {
+      "id": "s05",
+      "title": "Design: one concept per dimension",
+      "start": 210.204,
+      "end": 276.757,
+      "duration": 66.553
+    },
+    {
+      "id": "s06",
+      "title": "Embeddings and cosine, line by line",
+      "start": 276.757,
+      "end": 373.376,
+      "duration": 96.62
+    },
+    {
+      "id": "s07",
+      "title": "The SQLite index and search, line by line",
+      "start": 373.376,
+      "end": 451.763,
+      "duration": 78.386
+    },
+    {
+      "id": "s08",
+      "title": "Embedding the query and the chunks",
+      "start": 451.763,
+      "end": 519.909,
+      "duration": 68.146
+    },
+    {
+      "id": "s09",
+      "title": "Store the vectors and search",
+      "start": 519.909,
+      "end": 573.661,
+      "duration": 53.753
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "start": 573.661,
+      "end": 587.734,
+      "duration": 14.073
+    },
+    {
+      "id": "s11",
+      "title": "pytest: 10 offline checks",
+      "start": 587.734,
+      "end": 656.194,
+      "duration": 68.46
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 656.194,
+      "end": 713.473,
+      "duration": 57.279
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 713.473,
+      "end": 754.112,
+      "duration": 40.639
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 754.112,
+      "end": 763.065,
+      "duration": 8.953
+    }
+  ]
+}

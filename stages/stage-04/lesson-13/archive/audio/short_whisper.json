@@ -1,0 +1,451 @@
+{
+  "text": " Keyword search misses the VPN rule when the question says home, and the chunk says VPN. A local embed inputs home and VPN on the same concept, and cosign similarity ranks the remote access chunk first. The six vectors are stored in a local SQLite index, so the same question returns the same nearest chunk.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.5,
+      "text": "Keyword search misses the VPN rule when the question says home, and the chunk says VPN.",
+      "tokens": [
+        50363,
+        7383,
+        4775,
+        2989,
+        18297,
+        262,
+        21669,
+        3896,
+        618,
+        262,
+        1808,
+        1139,
+        1363,
+        11,
+        290,
+        262,
+        16058,
+        1139,
+        21669,
+        13,
+        50663
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1807904176309075,
+      "compression_ratio": 1.59375,
+      "no_speech_prob": 0.006502458825707436,
+      "words": [
+        {
+          "word": " Keyword",
+          "start": 0.0,
+          "end": 0.58,
+          "probability": 0.8286482393741608
+        },
+        {
+          "word": " search",
+          "start": 0.58,
+          "end": 0.78,
+          "probability": 0.7846616506576538
+        },
+        {
+          "word": " misses",
+          "start": 0.78,
+          "end": 1.22,
+          "probability": 0.9910599589347839
+        },
+        {
+          "word": " the",
+          "start": 1.22,
+          "end": 1.56,
+          "probability": 0.9893710613250732
+        },
+        {
+          "word": " VPN",
+          "start": 1.56,
+          "end": 1.82,
+          "probability": 0.9899064898490906
+        },
+        {
+          "word": " rule",
+          "start": 1.82,
+          "end": 2.28,
+          "probability": 0.9822542071342468
+        },
+        {
+          "word": " when",
+          "start": 2.28,
+          "end": 2.58,
+          "probability": 0.9742392301559448
+        },
+        {
+          "word": " the",
+          "start": 2.58,
+          "end": 2.7,
+          "probability": 0.9964498281478882
+        },
+        {
+          "word": " question",
+          "start": 2.7,
+          "end": 2.98,
+          "probability": 0.9847080707550049
+        },
+        {
+          "word": " says",
+          "start": 2.98,
+          "end": 3.4,
+          "probability": 0.9806885719299316
+        },
+        {
+          "word": " home,",
+          "start": 3.4,
+          "end": 3.72,
+          "probability": 0.21188883483409882
+        },
+        {
+          "word": " and",
+          "start": 4.52,
+          "end": 4.54,
+          "probability": 0.9896960258483887
+        },
+        {
+          "word": " the",
+          "start": 4.54,
+          "end": 4.66,
+          "probability": 0.9897674918174744
+        },
+        {
+          "word": " chunk",
+          "start": 4.66,
+          "end": 4.84,
+          "probability": 0.9674773216247559
+        },
+        {
+          "word": " says",
+          "start": 4.84,
+          "end": 5.22,
+          "probability": 0.9942619800567627
+        },
+        {
+          "word": " VPN.",
+          "start": 5.22,
+          "end": 5.5,
+          "probability": 0.987013041973114
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.78,
+      "end": 13.7,
+      "text": "A local embed inputs home and VPN on the same concept, and cosign similarity ranks the remote access chunk first.",
+      "tokens": [
+        50663,
+        317,
+        1957,
+        11525,
+        17311,
+        1363,
+        290,
+        21669,
+        319,
+        262,
+        976,
+        3721,
+        11,
+        290,
+        8615,
+        570,
+        26789,
+        9803,
+        262,
+        6569,
+        1895,
+        16058,
+        717,
+        13,
+        51063
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1807904176309075,
+      "compression_ratio": 1.59375,
+      "no_speech_prob": 0.006502458825707436,
+      "words": [
+        {
+          "word": " A",
+          "start": 6.78,
+          "end": 6.86,
+          "probability": 0.971261203289032
+        },
+        {
+          "word": " local",
+          "start": 6.86,
+          "end": 7.08,
+          "probability": 0.9904409646987915
+        },
+        {
+          "word": " embed",
+          "start": 7.08,
+          "end": 7.44,
+          "probability": 0.9495888352394104
+        },
+        {
+          "word": " inputs",
+          "start": 7.44,
+          "end": 7.76,
+          "probability": 0.45126256346702576
+        },
+        {
+          "word": " home",
+          "start": 7.76,
+          "end": 8.24,
+          "probability": 0.8464523553848267
+        },
+        {
+          "word": " and",
+          "start": 8.24,
+          "end": 8.6,
+          "probability": 0.8558449745178223
+        },
+        {
+          "word": " VPN",
+          "start": 8.6,
+          "end": 8.94,
+          "probability": 0.9986966252326965
+        },
+        {
+          "word": " on",
+          "start": 8.94,
+          "end": 9.24,
+          "probability": 0.9738257527351379
+        },
+        {
+          "word": " the",
+          "start": 9.24,
+          "end": 9.38,
+          "probability": 0.99774169921875
+        },
+        {
+          "word": " same",
+          "start": 9.38,
+          "end": 9.56,
+          "probability": 0.997983455657959
+        },
+        {
+          "word": " concept,",
+          "start": 9.56,
+          "end": 10.0,
+          "probability": 0.9968485236167908
+        },
+        {
+          "word": " and",
+          "start": 10.56,
+          "end": 10.7,
+          "probability": 0.9940077066421509
+        },
+        {
+          "word": " cosign",
+          "start": 10.7,
+          "end": 11.12,
+          "probability": 0.7553562521934509
+        },
+        {
+          "word": " similarity",
+          "start": 11.12,
+          "end": 11.66,
+          "probability": 0.981661856174469
+        },
+        {
+          "word": " ranks",
+          "start": 11.66,
+          "end": 12.06,
+          "probability": 0.9906056523323059
+        },
+        {
+          "word": " the",
+          "start": 12.06,
+          "end": 12.32,
+          "probability": 0.9980517625808716
+        },
+        {
+          "word": " remote",
+          "start": 12.32,
+          "end": 12.6,
+          "probability": 0.9705163836479187
+        },
+        {
+          "word": " access",
+          "start": 12.6,
+          "end": 12.96,
+          "probability": 0.9388808012008667
+        },
+        {
+          "word": " chunk",
+          "start": 12.96,
+          "end": 13.3,
+          "probability": 0.9899507164955139
+        },
+        {
+          "word": " first.",
+          "start": 13.3,
+          "end": 13.7,
+          "probability": 0.9961722493171692
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 14.62,
+      "end": 20.26,
+      "text": "The six vectors are stored in a local SQLite index, so the same question returns the same nearest chunk.",
+      "tokens": [
+        51063,
+        383,
+        2237,
+        30104,
+        389,
+        8574,
+        287,
+        257,
+        1957,
+        16363,
+        578,
+        6376,
+        11,
+        523,
+        262,
+        976,
+        1808,
+        5860,
+        262,
+        976,
+        16936,
+        16058,
+        13,
+        51413
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1807904176309075,
+      "compression_ratio": 1.59375,
+      "no_speech_prob": 0.006502458825707436,
+      "words": [
+        {
+          "word": " The",
+          "start": 14.62,
+          "end": 14.74,
+          "probability": 0.9922000765800476
+        },
+        {
+          "word": " six",
+          "start": 14.74,
+          "end": 14.92,
+          "probability": 0.8173410296440125
+        },
+        {
+          "word": " vectors",
+          "start": 14.92,
+          "end": 15.2,
+          "probability": 0.9866697788238525
+        },
+        {
+          "word": " are",
+          "start": 15.2,
+          "end": 15.56,
+          "probability": 0.9943872690200806
+        },
+        {
+          "word": " stored",
+          "start": 15.56,
+          "end": 15.76,
+          "probability": 0.9998693466186523
+        },
+        {
+          "word": " in",
+          "start": 15.76,
+          "end": 16.04,
+          "probability": 0.9983067512512207
+        },
+        {
+          "word": " a",
+          "start": 16.04,
+          "end": 16.12,
+          "probability": 0.9600781798362732
+        },
+        {
+          "word": " local",
+          "start": 16.12,
+          "end": 16.34,
+          "probability": 0.912351131439209
+        },
+        {
+          "word": " SQLite",
+          "start": 16.34,
+          "end": 16.96,
+          "probability": 0.8860381245613098
+        },
+        {
+          "word": " index,",
+          "start": 16.96,
+          "end": 17.26,
+          "probability": 0.9643155336380005
+        },
+        {
+          "word": " so",
+          "start": 17.82,
+          "end": 18.04,
+          "probability": 0.9961942434310913
+        },
+        {
+          "word": " the",
+          "start": 18.04,
+          "end": 18.16,
+          "probability": 0.9975584745407104
+        },
+        {
+          "word": " same",
+          "start": 18.16,
+          "end": 18.36,
+          "probability": 0.9982636570930481
+        },
+        {
+          "word": " question",
+          "start": 18.36,
+          "end": 18.66,
+          "probability": 0.9855355024337769
+        },
+        {
+          "word": " returns",
+          "start": 18.66,
+          "end": 19.1,
+          "probability": 0.9966993927955627
+        },
+        {
+          "word": " the",
+          "start": 19.1,
+          "end": 19.44,
+          "probability": 0.9969779253005981
+        },
+        {
+          "word": " same",
+          "start": 19.44,
+          "end": 19.68,
+          "probability": 0.9983365535736084
+        },
+        {
+          "word": " nearest",
+          "start": 19.68,
+          "end": 19.92,
+          "probability": 0.9882563948631287
+        },
+        {
+          "word": " chunk.",
+          "start": 19.92,
+          "end": 20.26,
+          "probability": 0.9968603849411011
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

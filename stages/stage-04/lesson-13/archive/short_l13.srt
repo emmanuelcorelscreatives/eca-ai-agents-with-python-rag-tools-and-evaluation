@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:01,220
+Keyword search misses
+
+2
+00:00:01,220 --> 00:00:02,700
+the VPN rule when the
+
+3
+00:00:02,700 --> 00:00:03,720
+question says home
+
+4
+00:00:04,520 --> 00:00:05,500
+and the chunk says VPN.
+
+5
+00:00:06,780 --> 00:00:07,760
+A local embedding puts
+
+6
+00:00:07,760 --> 00:00:09,380
+home and VPN on the
+
+7
+00:00:09,380 --> 00:00:10,000
+same concept,
+
+8
+00:00:10,540 --> 00:00:11,660
+and cosine similarity
+
+9
+00:00:11,660 --> 00:00:12,960
+ranks the remote-access
+
+10
+00:00:12,960 --> 00:00:13,700
+chunk first.
+
+11
+00:00:14,620 --> 00:00:15,560
+The six vectors are
+
+12
+00:00:15,560 --> 00:00:16,960
+stored in a local SQLite
+
+13
+00:00:16,960 --> 00:00:17,260
+index,
+
+14
+00:00:17,840 --> 00:00:18,660
+so the same question
+
+15
+00:00:18,660 --> 00:00:19,920
+returns the same nearest
+
+16
+00:00:19,920 --> 00:00:20,280
+chunk.

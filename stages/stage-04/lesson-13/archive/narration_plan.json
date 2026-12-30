@@ -1,0 +1,90 @@
+{
+  "lesson": 13,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: keyword search misses a paraphrase",
+      "visual": "live terminal naive search",
+      "text": "A help desk question asks, how can I work from home? The keyword search compares that question with six chunks and counts shared words. Every chunk scores zero. The VPN remote access rule is in the corpus, but it says VPN, not home, so the shared-word count never sees it. The last line says no chunk shares a word with the query, so keyword search misses the VPN remote-access rule. The failure is not that the rule is missing. The failure is that matching letters cannot tell that home and VPN are about the same remote connection. This lesson starts Stage 4 by building embeddings, cosine similarity, and a local vector index."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "motion lesson map",
+      "text": "Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation. I'm Emmanuel Corels, and this is lesson 13, the start of Stage 4, hybrid retrieval with embeddings, vector search, and reranking. Lesson 12 built a verified corpus manifest, with a hash, a version, and an access label for every document. This lesson takes the chunks that are allowed into employee retrieval and turns each one into a vector, so a question can match a rule even when the words are different. You will build the lab in the lesson 13 folder, stages stage 04 lesson 13, package vector index. The chunks file holds six employee chunks: vpn-remote, vpn-split, vpn-mfa, wifi-staff, wifi-guest, and printer-queue. By the end, the query how can I work from home ranks vpn-remote first, with cosine 1.000, and the vectors are stored in a local SQLite index."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive keyword search",
+      "visual": "live terminal naive source and run",
+      "text": "Start with the failure. The file naive/naive_search.py is the failure first example in the lesson 13 folder of the course repository. Open it. The query is fixed as how can I work from home, so every run asks the same question. tokens lowercases the text and keeps only letters and digits. It returns a set, so a repeated word counts once. That is fine for exact overlap, and it is also why a synonym cannot help: home and VPN are different strings. main loads the six chunks. For each chunk it takes the intersection of the query words and the chunk words. The intersection is empty when the two texts share no word. The rows are sorted by shared-word count, then by chunk id, so the printed order is stable. A stable order is not a match. Run the naive search. It prints the query, then six NAIVE lines, each with shared words 0 and none. The last line says keyword search misses the VPN remote-access rule. The script never compares meaning. It only compares the words that are literally present."
+    },
+    {
+      "id": "s04",
+      "title": "A library shelf sorted by the first word",
+      "visual": "motion analogy",
+      "text": "Think of a library shelf sorted only by the first word on the spine. A reader asks for a book about working from home. The spine of the remote-access guide says VPN policy. The first words do not match, so the clerk walks past the right book. A useful catalog records the subject, not only the words printed on the spine. Home access and VPN access can share the subject remote connection. An embedding is that subject record. Cosine similarity asks whether two subject records point the same way. The local index is the catalog drawer that stores those records so the search does not rebuild them from scratch without a saved copy."
+    },
+    {
+      "id": "s05",
+      "title": "Design: one concept per dimension",
+      "visual": "motion design",
+      "text": "Here is the design. Each text becomes a vector with six dimensions, one for each help-desk concept: vpn, split, mfa, wifi, guest, and printer. A dimension counts how often any synonym of that concept appears. The vpn dimension counts vpn, remote, home, and gateway. After the counts are filled, the vector is scaled to length 1. That scaling is why cosine similarity can compare direction without rewarding a longer chunk just for having more words. The vectors are stored in SQLite, one row per chunk, with the chunk id, the source, the text, and the embedding. Search embeds the query with the same concept list, scores every stored vector, and returns the nearest ones. This lab uses a small local concept embedding so every number can be checked by hand. A production embedding model learns its dimensions from data, and stores them in a vector database such as Qdrant or pgvector. The comparison is still cosine similarity."
+    },
+    {
+      "id": "s06",
+      "title": "Embeddings and cosine, line by line",
+      "visual": "live terminal embed.py",
+      "text": "Open src/vector_index/embed.py, lines 8 to 44. CONCEPTS is a tuple, not a list, so the dimension order cannot be changed by accident while the program runs. If the order changed between indexing and search, the same position would mean a different concept, and cosine would compare the wrong dimensions. Each entry is a concept name and its synonyms. home is listed under vpn, which is why the work-from-home question lands on the vpn dimension. tokens lowercases the text and replaces wi-fi with wifi before splitting. Without that replacement, the hyphen would split wi-fi into wi and fi, and the wifi dimension would miss the office network chunk. embed starts with an empty vector and walks CONCEPTS in order. For each concept it counts every synonym in the token list, including repeats, and appends that count. It then normalizes the vector. l2 normalize computes the square root of the sum of squares. If that length is zero, it returns the zero vector unchanged. Without that check, dividing by zero would crash on a text that matches no concept. Otherwise each value is divided by the length, so the vector has length 1. cosine first checks that both vectors have the same number of dimensions. Without that check, zip would silently drop the extra dimensions and return a score for vectors that are not comparable. Because both vectors are already length 1, the dot product is the cosine. If they were not normalized, a long chunk could score higher only because its counts were larger."
+    },
+    {
+      "id": "s07",
+      "title": "The SQLite index and search, line by line",
+      "visual": "live terminal index.py",
+      "text": "Open src/vector_index/index.py, lines 17 to 40. build index creates the output folder if it is missing. If the database file already exists, it deletes it before creating the table. Without that delete, a second run could fail because the table already exists, or it could keep old rows beside new ones. The table stores chunk id as the primary key, so the same chunk cannot be inserted twice. The chunks are sorted by chunk id before they are inserted, so the stored order does not depend on the order in the JSON file. Each embedding is saved as JSON text, because SQLite has no vector type in this lab. The count returned is the number of stored rows. Open lines 41 to 56. search embeds the query with the same embed function used for the chunks. If the query used a different concept list, the dimensions would not line up. It reads every stored row, ordered by chunk id. It turns the stored JSON back into a list, and scores it with cosine. The results are sorted by cosine from high to low, and ties are broken by chunk id, so two runs return the same order. The limit keeps the top three. Without the tie break, equal scores could swap places and make a later comparison look like a different ranking."
+    },
+    {
+      "id": "s08",
+      "title": "Embedding the query and the chunks",
+      "visual": "live terminal embed view",
+      "text": "Run the embedding view with uv run python -m vector_index.demo --view embed. It prints concepts: vpn, split, mfa, wifi, guest, printer. The query is how can I work from home. The query vector is 1.000, 0.000, 0.000, 0.000, 0.000, 0.000. Only the vpn dimension is on, because home is a vpn synonym. vpn-remote has the same vector, and its cosine is 1.000. vpn-split has cosine 0.447, because that chunk says VPN and also split tunneling, so its direction is shared only in part. vpn-mfa has cosine 0.316, because it says VPN and multi-factor authentication. wifi-staff, wifi-guest, and printer-queue have cosine 0.000. They point along other dimensions, so they are not near this question."
+    },
+    {
+      "id": "s09",
+      "title": "Store the vectors and search",
+      "visual": "live terminal index and search",
+      "text": "Run the index view, --view index. It prints index: out/vectors.sqlite, vectors stored: 6, and dimensions: 6. The last line says each chunk is stored once, sorted by chunk id, with its embedding. Run the search view, --view search. It prints the same query. Rank 1 is vpn-remote, cosine 1.000, source VPN-POLICY-2027. Rank 2 is vpn-split, cosine 0.447. Rank 3 is vpn-mfa, cosine 0.316. The last line says vpn-remote is the nearest vector for a work-from-home question. The keyword search scored every chunk zero. The vector search finds the remote-access chunk because home and VPN share the vpn dimension."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "visual": "live terminal pause banner",
+      "text": "Here is a pause and predict. The next command runs the tests. Pause the video and predict whether the work-from-home query still ranks vpn-remote first, and whether a printer chunk stays at cosine 0.000."
+    },
+    {
+      "id": "s11",
+      "title": "pytest: 10 offline checks",
+      "visual": "live terminal pytest",
+      "text": "Run the tests with pytest in verbose mode. Ten checks pass. The home query test expects cosine 1.0 against the VPN remote sentence. The unrelated chunk test expects the printer chunk to score 0.0. The unit length test expects the squared values of a normalized vector to sum to 1. The empty text test expects a zero vector of six zeros, so a blank chunk does not crash the normalizer. The index test expects six stored vectors, with chunk ids in sorted order. The search test expects vpn-remote first, with cosine 1.000. The second-rank test expects vpn-split, with cosine 0.447. The reproducibility test builds the index twice and expects the same ranking. The round-trip test expects the stored JSON to equal the embedding of the vpn-remote text. The limit test expects three results. These checks lock the synonym match, the cosine scores, and the stored index, so a later change cannot quietly turn vector search back into shared-word counting."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "visual": "motion production",
+      "text": "Production reality check. This lab embedding is a small concept list written by hand. It can match home to VPN only because home was listed as a vpn synonym. A word that is not in the list does not move any dimension. A production embedding model learns similarity from many texts, and it can still miss a company-specific term. Keep the same embedding model for the chunks and for the query. If the query is embedded with a different model, the dimensions do not mean the same thing, and cosine compares unrelated numbers. SQLite is enough for a small local index. A larger corpus usually stores vectors in Qdrant, pgvector, or DuckDB, and it uses an index so it does not score every row. Cosine similarity measures direction. It does not prove that the retrieved chunk is allowed for the reader. Access filters still belong in retrieval, which a later lesson applies before ranking."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "visual": "recap montage",
+      "text": "Let us recap. We opened with a keyword search that scored every chunk zero for the question how can I work from home. The library shelf showed why matching the printed words can walk past the right book. The embedding puts synonyms on the same concept dimension, and it normalizes the vector to length 1. Cosine compares those directions. The SQLite index stores six vectors, sorted by chunk id. The work-from-home query ranks vpn-remote first at cosine 1.000, then vpn-split at 0.447, then vpn-mfa at 0.316. Ten tests lock those outcomes."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "visual": "official outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we combine keyword search and vector search with reciprocal rank fusion."
+    }
+  ]
+}

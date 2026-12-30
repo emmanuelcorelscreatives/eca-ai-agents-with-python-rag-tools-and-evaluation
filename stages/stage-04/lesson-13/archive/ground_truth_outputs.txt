@@ -1,0 +1,259 @@
+===== c01 =====
+$ uv run python naive/naive_search.py
+query: How can I work from home?
+NAIVE printer-queue | shared words=0 | none
+NAIVE vpn-mfa | shared words=0 | none
+NAIVE vpn-remote | shared words=0 | none
+NAIVE vpn-split | shared words=0 | none
+NAIVE wifi-guest | shared words=0 | none
+NAIVE wifi-staff | shared words=0 | none
+NAIVE RESULT: no chunk shares a word with the query, so keyword search misses the VPN remote-access rule
+
+===== c02 =====
+$ nl -ba naive/naive_search.py
+     1	"""Failure-first search: rank chunks by exact shared words and ignore meaning."""
+     2	
+     3	import json
+     4	import re
+     5	from pathlib import Path
+     6	
+     7	CHUNKS = Path("chunks/chunks.json")
+     8	QUERY = "How can I work from home?"
+     9	
+    10	
+    11	def tokens(text: str) -> set[str]:
+    12	    return set(re.findall(r"[a-z0-9]+", text.lower()))
+    13	
+    14	
+    15	def main() -> None:
+    16	    chunks = json.loads(CHUNKS.read_text(encoding="utf-8"))
+    17	    query_words = tokens(QUERY)
+    18	    print(f"query: {QUERY}")
+    19	    scored = []
+    20	    for chunk in chunks:
+    21	        shared = sorted(query_words & tokens(chunk["text"]))
+    22	        scored.append((len(shared), chunk["chunk_id"], shared))
+    23	    scored.sort(key=lambda row: (-row[0], row[1]))
+    24	    for score, chunk_id, shared in scored:
+    25	        shown = ", ".join(shared) if shared else "none"
+    26	        print(f"NAIVE {chunk_id} | shared words={score} | {shown}")
+    27	    best = scored[0]
+    28	    if best[0] == 0:
+    29	        print("NAIVE RESULT: no chunk shares a word with the query, so keyword search misses the VPN remote-access rule")
+    30	    else:
+    31	        print(f"NAIVE RESULT: top chunk is {best[1]}")
+    32	
+    33	
+    34	if __name__ == "__main__":
+    35	    main()
+
+===== c03 =====
+$ nl -ba chunks/chunks.json
+     1	[
+     2	  {
+     3	    "chunk_id": "vpn-remote",
+     4	    "source": "VPN-POLICY-2027",
+     5	    "text": "To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com."
+     6	  },
+     7	  {
+     8	    "chunk_id": "vpn-split",
+     9	    "source": "VPN-POLICY-2027",
+    10	    "text": "Split tunneling is disabled on the VPN."
+    11	  },
+    12	  {
+    13	    "chunk_id": "vpn-mfa",
+    14	    "source": "VPN-POLICY-2027",
+    15	    "text": "Multi-factor authentication is required for every VPN connection before the tunnel opens."
+    16	  },
+    17	  {
+    18	    "chunk_id": "wifi-staff",
+    19	    "source": "WIFI-GUIDE-2027",
+    20	    "text": "To join the office Wi-Fi, select the ExampleCorp-Staff network and sign in with your staff account."
+    21	  },
+    22	  {
+    23	    "chunk_id": "wifi-guest",
+    24	    "source": "WIFI-GUIDE-2027",
+    25	    "text": "The guest network is for visitors and does not reach internal systems."
+    26	  },
+    27	  {
+    28	    "chunk_id": "printer-queue",
+    29	    "source": "PRINTER-QUEUE",
+    30	    "text": "If a print job stays in the queue, cancel that job or restart the print spooler."
+    31	  }
+    32	]
+
+===== c04 =====
+$ nl -ba src/vector_index/embed.py | sed -n "1,46p"
+     1	"""Turn text into a local concept vector, then compare vectors with cosine similarity."""
+     2	
+     3	import math
+     4	import re
+     5	
+     6	# Each dimension is one help-desk concept. Synonyms land on the same dimension,
+     7	# so "home" and "VPN" can match even when they share no letters.
+     8	CONCEPTS = (
+     9	    ("vpn", ("vpn", "remote", "home", "gateway")),
+    10	    ("split", ("split", "tunneling")),
+    11	    ("mfa", ("mfa", "multi", "factor", "authentication")),
+    12	    ("wifi", ("wifi", "wireless", "staff")),
+    13	    ("guest", ("guest", "visitor", "visitors")),
+    14	    ("printer", ("printer", "print", "queue", "spooler")),
+    15	)
+    16	
+    17	
+    18	def tokens(text: str) -> list[str]:
+    19	    return re.findall(r"[a-z0-9]+", text.lower().replace("wi-fi", "wifi"))
+    20	
+    21	
+    22	def embed(text: str) -> list[float]:
+    23	    words = tokens(text)
+    24	    vector = []
+    25	    for _name, synonyms in CONCEPTS:
+    26	        vector.append(float(sum(words.count(word) for word in synonyms)))
+    27	    return l2_normalize(vector)
+    28	
+    29	
+    30	def l2_normalize(vector: list[float]) -> list[float]:
+    31	    length = math.sqrt(sum(value * value for value in vector))
+    32	    if length == 0:
+    33	        return vector
+    34	    return [value / length for value in vector]
+    35	
+    36	
+    37	def cosine(left: list[float], right: list[float]) -> float:
+    38	    if len(left) != len(right):
+    39	        raise ValueError("vectors must have the same number of dimensions")
+    40	    return sum(a * b for a, b in zip(left, right))
+    41	
+    42	
+    43	def concept_names() -> list[str]:
+    44	    return [name for name, _synonyms in CONCEPTS]
+
+===== c05 =====
+$ nl -ba src/vector_index/index.py | sed -n "1,40p"
+     1	"""Store chunk vectors in a local SQLite index and search them by cosine similarity."""
+     2	
+     3	import json
+     4	import sqlite3
+     5	from pathlib import Path
+     6	
+     7	from vector_index.embed import cosine, embed
+     8	
+     9	CHUNKS = Path("chunks/chunks.json")
+    10	DB = Path("out/vectors.sqlite")
+    11	
+    12	
+    13	def load_chunks(path: Path = CHUNKS) -> list[dict]:
+    14	    return json.loads(path.read_text(encoding="utf-8"))
+    15	
+    16	
+    17	def build_index(db_path: Path = DB, chunks_path: Path = CHUNKS) -> int:
+    18	    db_path.parent.mkdir(parents=True, exist_ok=True)
+    19	    if db_path.exists():
+    20	        db_path.unlink()
+    21	    conn = sqlite3.connect(db_path)
+    22	    conn.execute(
+    23	        """CREATE TABLE vectors (
+    24	            chunk_id TEXT PRIMARY KEY,
+    25	            source TEXT NOT NULL,
+    26	            text TEXT NOT NULL,
+    27	            embedding TEXT NOT NULL
+    28	        )"""
+    29	    )
+    30	    rows = []
+    31	    for chunk in sorted(load_chunks(chunks_path), key=lambda item: item["chunk_id"]):
+    32	        vector = embed(chunk["text"])
+    33	        rows.append((chunk["chunk_id"], chunk["source"], chunk["text"], json.dumps(vector)))
+    34	    conn.executemany("INSERT INTO vectors VALUES (?, ?, ?, ?)", rows)
+    35	    conn.commit()
+    36	    count = conn.execute("SELECT COUNT(*) FROM vectors").fetchone()[0]
+    37	    conn.close()
+    38	    return count
+    39	
+    40	
+
+===== c06 =====
+$ uv run python -m vector_index.demo --view embed
+concepts: vpn, split, mfa, wifi, guest, printer
+query: How can I work from home?
+query vector: [1.000, 0.000, 0.000, 0.000, 0.000, 0.000]
+EMBED vpn-remote | cosine=1.000 | [1.000, 0.000, 0.000, 0.000, 0.000, 0.000]
+EMBED vpn-split | cosine=0.447 | [0.447, 0.894, 0.000, 0.000, 0.000, 0.000]
+EMBED vpn-mfa | cosine=0.316 | [0.316, 0.000, 0.949, 0.000, 0.000, 0.000]
+EMBED wifi-staff | cosine=0.000 | [0.000, 0.000, 0.000, 1.000, 0.000, 0.000]
+EMBED wifi-guest | cosine=0.000 | [0.000, 0.000, 0.000, 0.000, 1.000, 0.000]
+EMBED printer-queue | cosine=0.000 | [0.000, 0.000, 0.000, 0.000, 0.000, 1.000]
+
+===== c07 =====
+$ uv run python -m vector_index.demo --view index
+index: out/vectors.sqlite
+vectors stored: 6
+dimensions: 6
+INDEX RESULT: each chunk is stored once, sorted by chunk id, with its embedding
+
+===== c08 =====
+$ uv run python -m vector_index.demo --view search
+query: How can I work from home?
+RANK 1 vpn-remote | cosine=1.000 | VPN-POLICY-2027
+RANK 2 vpn-split | cosine=0.447 | VPN-POLICY-2027
+RANK 3 vpn-mfa | cosine=0.316 | VPN-POLICY-2027
+SEARCH RESULT: vpn-remote is the nearest vector for a work-from-home question
+
+===== c09 =====
+$ nl -ba src/vector_index/index.py | sed -n "41,62p"
+    41	def search(query: str, db_path: Path = DB, limit: int = 3) -> list[dict]:
+    42	    query_vector = embed(query)
+    43	    conn = sqlite3.connect(db_path)
+    44	    rows = conn.execute("SELECT chunk_id, source, text, embedding FROM vectors ORDER BY chunk_id").fetchall()
+    45	    conn.close()
+    46	    scored = []
+    47	    for chunk_id, source, text, embedding in rows:
+    48	        score = cosine(query_vector, json.loads(embedding))
+    49	        scored.append({
+    50	            "chunk_id": chunk_id,
+    51	            "source": source,
+    52	            "text": text,
+    53	            "cosine": score,
+    54	        })
+    55	    scored.sort(key=lambda item: (-item["cosine"], item["chunk_id"]))
+    56	    return scored[:limit]
+
+===== c10 =====
+$ uv run pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-04/lesson-13/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-04/lesson-13
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_vector_index.py::test_home_query_matches_vpn_remote PASSED    [ 10%]
+tests/test_vector_index.py::test_unrelated_chunk_scores_zero PASSED      [ 20%]
+tests/test_vector_index.py::test_embedding_is_unit_length PASSED         [ 30%]
+tests/test_vector_index.py::test_empty_text_stays_zero PASSED            [ 40%]
+tests/test_vector_index.py::test_index_stores_six_vectors PASSED         [ 50%]
+tests/test_vector_index.py::test_search_ranks_vpn_remote_first PASSED    [ 60%]
+tests/test_vector_index.py::test_search_second_is_split_tunneling PASSED [ 70%]
+tests/test_vector_index.py::test_search_is_reproducible PASSED           [ 80%]
+tests/test_vector_index.py::test_stored_embedding_round_trips PASSED     [ 90%]
+tests/test_vector_index.py::test_limit_returns_three PASSED              [100%]
+
+============================== 10 passed in 0.02s ==============================
+
+===== c11 =====
+$ nl -ba src/vector_index/embed.py | sed -n "8,20p"
+     8	CONCEPTS = (
+     9	    ("vpn", ("vpn", "remote", "home", "gateway")),
+    10	    ("split", ("split", "tunneling")),
+    11	    ("mfa", ("mfa", "multi", "factor", "authentication")),
+    12	    ("wifi", ("wifi", "wireless", "staff")),
+    13	    ("guest", ("guest", "visitor", "visitors")),
+    14	    ("printer", ("printer", "print", "queue", "spooler")),
+    15	)
+    16	
+    17	
+    18	def tokens(text: str) -> list[str]:
+    19	    return re.findall(r"[a-z0-9]+", text.lower().replace("wi-fi", "wifi"))
+    20	
+

@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 and 13. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 and 14. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -27,6 +27,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 11: Structure-Aware & Contextual Chunking: Preventing Split-Policy & Lost-Header Failures](#lesson-11-structure-aware--contextual-chunking-preventing-split-policy--lost-header-failures)
 - [Lesson 12: Milestone 1 — Building a Verified Corpus Manifest & Reproducible Ingestion Pipeline](#lesson-12-milestone-1--building-a-verified-corpus-manifest--reproducible-ingestion-pipeline)
 - [Lesson 13: Embeddings, Similarity Metrics & Local Vector Indexing (SQLite/DuckDB + Qdrant/pgvector)](#lesson-13-embeddings-similarity-metrics--local-vector-indexing-sqliteduckdb--qdrantpgvector)
+- [Lesson 14: Hybrid Retrieval: Combining BM25 Lexical Search + Dense Vectors with Reciprocal Rank Fusion (RRF)](#lesson-14-hybrid-retrieval-combining-bm25-lexical-search--dense-vectors-with-reciprocal-rank-fusion-rrf)
 
 ## Environment Setup
 
@@ -5032,3 +5033,296 @@ Ten checks pass.
 | Second run | Stable order, no meaning match | Same ranking |
 
 This lab embedding is a small concept list written by hand. It can match home to VPN only because home was listed as a vpn synonym. Keep the same embedding model for the chunks and for the query. SQLite is enough for a small local index. A larger corpus usually stores vectors in Qdrant, pgvector, or DuckDB.
+
+## Lesson 14: Hybrid Retrieval: Combining BM25 Lexical Search + Dense Vectors with Reciprocal Rank Fusion (RRF)
+
+Folder: `stages/stage-04/lesson-14/`
+
+Lesson 13 ranked chunks by cosine similarity. This lesson adds a real Okapi BM25 lexical ranker and real reciprocal rank fusion. BM25 scores shared terms, so the question `How can I work from home?` scores every chunk `0.0000`. The dense side is the Lesson 13 concept embedding. That dense side is a simplified stand-in for a learned embedding model: replace `embed()` with a sentence-transformers encoder, or another embedding model, and keep the same cosine ranking. BM25 and reciprocal rank fusion are the real formulas, not stand-ins.
+
+The opposite failure is the exact hostname `examplecorp.com`. BM25 ranks `vpn-remote` first because that chunk contains `examplecorp` and `com`. The concept embedding has no dimension for those tokens, so every dense score is `0.0000`. Fusion keeps the list that has positive evidence.
+
+### Setup
+
+```bash
+cd stages/stage-04/lesson-14
+uv sync
+```
+
+### BM25, line by line
+
+```python
+  1  """Real Okapi BM25 lexical ranking over the lesson chunks."""
+  2  
+  3  import json
+  4  import math
+  5  import re
+  6  from collections import Counter
+  7  from pathlib import Path
+  8  
+  9  CHUNKS = Path("chunks/chunks.json")
+ 10  
+ 11  # Lucene and Elasticsearch defaults.
+ 12  K1 = 1.5
+ 13  B = 0.75
+ 14  
+ 15  
+ 16  def tokenize(text: str) -> list[str]:
+ 17      return re.findall(r"[a-z0-9]+", text.lower().replace("wi-fi", "wifi"))
+ 18  
+ 19  
+ 20  def load_chunks(path: Path = CHUNKS) -> list[dict]:
+ 21      return json.loads(path.read_text(encoding="utf-8"))
+ 22  
+ 23  
+ 24  def idf(doc_freq: int, doc_count: int) -> float:
+ 25      # Lucene form: always positive, even when a term appears in every chunk.
+ 26      return math.log(1.0 + (doc_count - doc_freq + 0.5) / (doc_freq + 0.5))
+ 27  
+ 28  
+ 29  def bm25_scores(query: str, chunks: list[dict] | None = None) -> list[dict]:
+ 30      chunks = load_chunks() if chunks is None else chunks
+ 31      docs = [(chunk, tokenize(chunk["text"])) for chunk in chunks]
+ 32      doc_count = len(docs)
+ 33      avgdl = sum(len(tokens) for _chunk, tokens in docs) / doc_count
+ 34      query_terms = tokenize(query)
+ 35      df = Counter()
+ 36      for _chunk, tokens in docs:
+ 37          df.update(set(tokens))
+ 38  
+ 39      scored = []
+ 40      for chunk, tokens in docs:
+ 41          tf = Counter(tokens)
+ 42          length = len(tokens)
+ 43          score = 0.0
+ 44          matched = []
+ 45          for term in query_terms:
+ 46              freq = tf.get(term, 0)
+ 47              if freq == 0:
+ 48                  continue
+ 49              matched.append(term)
+ 50              denom = freq + K1 * (1.0 - B + B * length / avgdl)
+ 51              score += idf(df[term], doc_count) * (freq * (K1 + 1.0)) / denom
+ 52          scored.append({
+ 53              "chunk_id": chunk["chunk_id"],
+ 54              "source": chunk["source"],
+ 55              "text": chunk["text"],
+ 56              "bm25": score,
+ 57              "matched": matched,
+ 58          })
+ 59      scored.sort(key=lambda item: (-item["bm25"], item["chunk_id"]))
+ 60      return scored
+```
+
+`K1 = 1.5` and `B = 0.75` are the Lucene and Elasticsearch defaults. `K1` controls how quickly repeated terms stop adding score. `B` controls the penalty for a long chunk.
+
+`tokenize` lowercases the text, replaces `wi-fi` with `wifi`, and keeps runs of letters and digits. `examplecorp.com` becomes `examplecorp` and `com`.
+
+`idf` uses the Lucene form, the log of 1 plus `(N - df + 0.5) / (df + 0.5)`. Adding 1 keeps the weight positive even when a term appears in every chunk.
+
+`bm25_scores` computes the average chunk length, then for each query term that appears in a chunk adds `idf * (freq * (K1 + 1)) / (freq + K1 * (1 - B + B * length / avgdl))`. A missing term adds nothing. Results are sorted by score, highest first, and ties fall back to chunk id. When every score is zero, that tie break can put `printer-queue` first. That order is not a relevance judgment.
+
+### Reciprocal rank fusion, line by line
+
+```python
+  1  """Reciprocal Rank Fusion of ranked lists.
+  2  
+  3  RRF score of a chunk = sum over lists of 1 / (k + rank).
+  4  Ranks start at 1. k defaults to 60, the constant from the original RRF paper
+  5  and the usual default in Elasticsearch and OpenSearch hybrid search.
+  6  
+  7  A hit whose own score is 0 is not evidence. It is left out of that list, so a
+  8  tie broken only by chunk id cannot add fusion credit. If every hit in a list
+  9  scores 0, that list adds nothing.
+ 10  """
+ 11  
+ 12  RRF_K = 60
+ 13  
+ 14  
+ 15  def positive_hits(ranking: list[dict], score_key: str) -> list[dict]:
+ 16      return [hit for hit in ranking if hit[score_key] > 0]
+ 17  
+ 18  
+ 19  def reciprocal_rank_fusion(rankings: list[tuple[list[dict], str]], k: int = RRF_K) -> list[dict]:
+ 20      fused: dict[str, dict] = {}
+ 21      for ranking, score_key in rankings:
+ 22          kept = positive_hits(ranking, score_key)
+ 23          for rank, hit in enumerate(kept, 1):
+ 24              row = fused.setdefault(hit["chunk_id"], {
+ 25                  "chunk_id": hit["chunk_id"],
+ 26                  "source": hit["source"],
+ 27                  "rrf": 0.0,
+ 28                  "ranks": [],
+ 29              })
+ 30              row["rrf"] += 1.0 / (k + rank)
+ 31              row["ranks"].append(f"{score_key}:{rank}")
+ 32      fused_list = list(fused.values())
+ 33      fused_list.sort(key=lambda item: (-item["rrf"], item["chunk_id"]))
+ 34      return fused_list
+```
+
+The fusion score of a chunk is the sum, over lists, of `1 / (k + rank)`. Ranks start at 1. `RRF_K = 60` is the usual default from the reciprocal rank fusion paper and in Elasticsearch and OpenSearch hybrid search.
+
+`positive_hits` drops any hit whose own score is 0. A zero score is not evidence, so a tie broken only by chunk id cannot add fusion credit. If every hit in a list scores 0, that list adds nothing.
+
+`reciprocal_rank_fusion` walks each list, adds `1 / (k + rank)` for each kept hit, and records which list and rank contributed. The fused rows are sorted by fusion score, then by chunk id. Fusion uses rank, not the raw BM25 or cosine value, so the two score scales do not need to match.
+
+### The dense side is a stand-in
+
+```python
+  1  """Lesson 13 concept embedding, reused here as the dense side of hybrid search.
+  2  
+  3  This is a hand-written concept list, not a learned embedding model.
+  4  A production system would replace embed() with a model such as a
+  5  sentence-transformers encoder, or an embedding API, and keep the same
+  6  cosine ranking step.
+  7  """
+  8  
+  9  import math
+ 10  import re
+ 11  
+ 12  CONCEPTS = (
+ 13      ("vpn", ("vpn", "remote", "home", "gateway")),
+ 14      ("split", ("split", "tunneling")),
+ 15      ("mfa", ("mfa", "multi", "factor", "authentication")),
+ 16      ("wifi", ("wifi", "wireless", "staff")),
+ 17      ("guest", ("guest", "visitor", "visitors")),
+ 18      ("printer", ("printer", "print", "queue", "spooler")),
+ 19  )
+```
+
+The docstring says this is the Lesson 13 concept embedding, reused as the dense side. It is a hand-written concept list, not a learned model. In production, replace `embed()` with a learned encoder and keep cosine ranking. Then pass that dense order into the same fusion function.
+
+### Runs
+
+```bash
+uv run python -m hybrid.demo --view bm25 --query home
+uv run python -m hybrid.demo --view dense --query home
+uv run python -m hybrid.demo --view bm25 --query host
+uv run python -m hybrid.demo --view dense --query host
+uv run python -m hybrid.demo --view fuse --query home
+uv run python -m hybrid.demo --view fuse --query host
+uv run python -m hybrid.demo --view fuse --query both
+uv run pytest -v
+```
+
+```text
+query: How can I work from home?
+RANK 1 printer-queue | bm25=0.0000 | matched=none | PRINTER-QUEUE
+RANK 2 vpn-mfa | bm25=0.0000 | matched=none | VPN-POLICY-2027
+RANK 3 vpn-remote | bm25=0.0000 | matched=none | VPN-POLICY-2027
+RANK 4 vpn-split | bm25=0.0000 | matched=none | VPN-POLICY-2027
+RANK 5 wifi-guest | bm25=0.0000 | matched=none | WIFI-GUIDE-2027
+RANK 6 wifi-staff | bm25=0.0000 | matched=none | WIFI-GUIDE-2027
+BM25 RESULT: every chunk scores 0, so lexical search cannot rank the paraphrase
+```
+
+Every BM25 score is `0.0000` and `matched=none`. Lexical search cannot rank the paraphrase.
+
+```text
+query: How can I work from home?
+RANK 1 vpn-remote | cosine=1.0000 | VPN-POLICY-2027
+RANK 2 vpn-split | cosine=0.4472 | VPN-POLICY-2027
+RANK 3 vpn-mfa | cosine=0.3162 | VPN-POLICY-2027
+RANK 4 printer-queue | cosine=0.0000 | PRINTER-QUEUE
+RANK 5 wifi-guest | cosine=0.0000 | WIFI-GUIDE-2027
+RANK 6 wifi-staff | cosine=0.0000 | WIFI-GUIDE-2027
+DENSE RESULT: vpn-remote ranks first by cosine similarity
+```
+
+`vpn-remote` ranks first at cosine `1.0000`.
+
+```text
+query: examplecorp.com
+RANK 1 vpn-remote | bm25=2.3159 | matched=examplecorp,com | VPN-POLICY-2027
+RANK 2 wifi-staff | bm25=0.9278 | matched=examplecorp | WIFI-GUIDE-2027
+RANK 3 printer-queue | bm25=0.0000 | matched=none | PRINTER-QUEUE
+RANK 4 vpn-mfa | bm25=0.0000 | matched=none | VPN-POLICY-2027
+RANK 5 vpn-split | bm25=0.0000 | matched=none | VPN-POLICY-2027
+RANK 6 wifi-guest | bm25=0.0000 | matched=none | WIFI-GUIDE-2027
+BM25 RESULT: vpn-remote ranks first on shared terms
+```
+
+`vpn-remote` ranks first at BM25 `2.3159`, matching `examplecorp` and `com`. `wifi-staff` is second at `0.9278`.
+
+```text
+query: examplecorp.com
+RANK 1 printer-queue | cosine=0.0000 | PRINTER-QUEUE
+RANK 2 vpn-mfa | cosine=0.0000 | VPN-POLICY-2027
+RANK 3 vpn-remote | cosine=0.0000 | VPN-POLICY-2027
+RANK 4 vpn-split | cosine=0.0000 | VPN-POLICY-2027
+RANK 5 wifi-guest | cosine=0.0000 | WIFI-GUIDE-2027
+RANK 6 wifi-staff | cosine=0.0000 | WIFI-GUIDE-2027
+DENSE RESULT: every chunk scores 0, so the concept vector cannot see this exact hostname
+```
+
+Every cosine is `0.0000`. The concept vector cannot see this exact hostname.
+
+```text
+query: How can I work from home?
+rrf k: 60
+lists used: bm25 positive hits=0, dense positive hits=3
+RANK 1 vpn-remote | rrf=0.0164 | from=cosine:1 | VPN-POLICY-2027
+RANK 2 vpn-split | rrf=0.0161 | from=cosine:2 | VPN-POLICY-2027
+RANK 3 vpn-mfa | rrf=0.0159 | from=cosine:3 | VPN-POLICY-2027
+FUSION RESULT: vpn-remote ranks first after reciprocal rank fusion
+```
+
+BM25 has 0 positive hits. Dense has 3. Rank 1 is `vpn-remote` at rrf `0.0164`, from cosine rank 1.
+
+```text
+query: examplecorp.com
+rrf k: 60
+lists used: bm25 positive hits=2, dense positive hits=0
+RANK 1 vpn-remote | rrf=0.0164 | from=bm25:1 | VPN-POLICY-2027
+RANK 2 wifi-staff | rrf=0.0161 | from=bm25:2 | WIFI-GUIDE-2027
+FUSION RESULT: vpn-remote ranks first after reciprocal rank fusion
+```
+
+BM25 has 2 positive hits. Dense has 0. Rank 1 is `vpn-remote` at rrf `0.0164`, from BM25 rank 1.
+
+```text
+query: printer queue home
+rrf k: 60
+lists used: bm25 positive hits=1, dense positive hits=4
+RANK 1 printer-queue | rrf=0.0328 | from=bm25:1,cosine:1 | PRINTER-QUEUE
+RANK 2 vpn-remote | rrf=0.0161 | from=cosine:2 | VPN-POLICY-2027
+RANK 3 vpn-split | rrf=0.0159 | from=cosine:3 | VPN-POLICY-2027
+RANK 4 vpn-mfa | rrf=0.0156 | from=cosine:4 | VPN-POLICY-2027
+FUSION RESULT: printer-queue ranks first after reciprocal rank fusion
+```
+
+The query is `printer queue home`. Both lists have evidence. `printer-queue` is first in both, so its fusion score is `0.0328`. `vpn-remote` stays in the fused list from cosine rank 2, even though BM25 did not match it.
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-04/lesson-14/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-04/lesson-14
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_hybrid.py::test_tokenizer_splits_hostname PASSED              [ 10%]
+tests/test_hybrid.py::test_idf_is_positive_for_common_term PASSED        [ 20%]
+tests/test_hybrid.py::test_bm25_home_paraphrase_scores_zero PASSED       [ 30%]
+tests/test_hybrid.py::test_bm25_hostname_ranks_vpn_remote_first PASSED   [ 40%]
+tests/test_hybrid.py::test_dense_home_ranks_vpn_remote_first PASSED      [ 50%]
+tests/test_hybrid.py::test_dense_hostname_scores_zero PASSED             [ 60%]
+tests/test_hybrid.py::test_fusion_home_keeps_dense_winner PASSED         [ 70%]
+tests/test_hybrid.py::test_fusion_hostname_keeps_bm25_winner PASSED      [ 80%]
+tests/test_hybrid.py::test_fusion_adds_both_lists_when_both_have_evidence PASSED [ 90%]
+tests/test_hybrid.py::test_rrf_uses_rank_not_raw_score PASSED            [100%]
+
+============================== 10 passed in 0.06s ==============================
+```
+
+Ten checks pass.
+
+### BM25 vs dense vs fusion
+
+| Query | BM25 | Dense concept vector | Fusion |
+|---|---|---|---|
+| How can I work from home? | Every score 0 | vpn-remote first, cosine 1.0000 | vpn-remote first, from cosine rank 1 |
+| examplecorp.com | vpn-remote first, BM25 2.3159 | Every score 0 | vpn-remote first, from BM25 rank 1 |
+| printer queue home | printer-queue first | printer-queue first, vpn-remote second | printer-queue first from both lists |

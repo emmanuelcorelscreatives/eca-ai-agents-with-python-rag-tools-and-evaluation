@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.22,Default,,0,0,0,,Keyword search misses
+Dialogue: 0,0:00:01.22,0:00:02.70,Default,,0,0,0,,the VPN rule when the
+Dialogue: 0,0:00:02.70,0:00:03.72,Default,,0,0,0,,question says home
+Dialogue: 0,0:00:04.52,0:00:05.50,Default,,0,0,0,,and the chunk says VPN.
+Dialogue: 0,0:00:06.78,0:00:07.76,Default,,0,0,0,,A local embedding puts
+Dialogue: 0,0:00:07.76,0:00:09.38,Default,,0,0,0,,home and VPN on the
+Dialogue: 0,0:00:09.38,0:00:10.00,Default,,0,0,0,,same concept,
+Dialogue: 0,0:00:10.54,0:00:11.66,Default,,0,0,0,,and cosine similarity
+Dialogue: 0,0:00:11.66,0:00:12.96,Default,,0,0,0,,ranks the remote-access
+Dialogue: 0,0:00:12.96,0:00:13.70,Default,,0,0,0,,chunk first.
+Dialogue: 0,0:00:14.62,0:00:15.56,Default,,0,0,0,,The six vectors are
+Dialogue: 0,0:00:15.56,0:00:16.96,Default,,0,0,0,,stored in a local SQLite
+Dialogue: 0,0:00:16.96,0:00:17.26,Default,,0,0,0,,index,
+Dialogue: 0,0:00:17.84,0:00:18.66,Default,,0,0,0,,so the same question
+Dialogue: 0,0:00:18.66,0:00:19.92,Default,,0,0,0,,returns the same nearest
+Dialogue: 0,0:00:19.92,0:00:20.28,Default,,0,0,0,,chunk.

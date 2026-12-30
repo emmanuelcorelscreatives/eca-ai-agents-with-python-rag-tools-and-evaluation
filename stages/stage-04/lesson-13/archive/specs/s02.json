@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 64,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 13: Embeddings and Vector Search",
+   "accent": "Embeddings",
+   "accent_color": "cyan",
+   "subtitle": "Match meaning when the words are different"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l12",
+   "icon": "lucide:clipboard-check",
+   "color": "cyan",
+   "label": "Lesson 12 Manifest",
+   "sublabel": "Hashes, versions, and access",
+   "t_in": -1,
+   "x": 420,
+   "y": 340,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "l13",
+   "icon": "lucide:search",
+   "color": "orange",
+   "label": "Lesson 13 Vectors",
+   "sublabel": "Cosine search in SQLite",
+   "t_in": 10,
+   "x": 1400,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "emb",
+   "icon": "lucide:binary",
+   "color": "cyan",
+   "label": "Embedding",
+   "sublabel": "One vector per chunk",
+   "t_in": 24,
+   "x": 340,
+   "y": 760,
+   "w": 520,
+   "h": 190
+  },
+  {
+   "id": "cos",
+   "icon": "lucide:compass",
+   "color": "orange",
+   "label": "Cosine Similarity",
+   "sublabel": "Compare vector direction",
+   "t_in": 38,
+   "x": 980,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "idx",
+   "icon": "lucide:database",
+   "color": "green",
+   "label": "SQLite Index",
+   "sublabel": "Store the vectors locally",
+   "t_in": 50,
+   "x": 1620,
+   "y": 760,
+   "w": 540,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "l12",
+   "to": "l13",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 10.2
+  },
+  {
+   "from": "l13",
+   "to": "emb",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 24.2
+  },
+  {
+   "from": "l13",
+   "to": "cos",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 38.2
+  },
+  {
+   "from": "l13",
+   "to": "idx",
+   "type": "curve",
+   "color": "green",
+   "t_in": 50.2
+  }
+ ]
+}

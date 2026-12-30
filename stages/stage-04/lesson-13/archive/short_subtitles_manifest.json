@@ -1,0 +1,796 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "Keyword search misses the VPN rule when the question says home and the chunk says VPN. A local embedding puts home and VPN on the same concept, and cosine similarity ranks the remote-access chunk first. The six vectors are stored in a local SQLite index, so the same question returns the same nearest chunk.",
+  "audio_path": "/workspace/ai-agents-2027/lesson13/audio/lesson13_short.wav",
+  "audio_duration": 20.966,
+  "ass_path": "/workspace/ai-agents-2027/lesson13/short_l13.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson13/short_l13.srt",
+  "alignment_stats": {
+    "total_auth_words": 54,
+    "exact_matches": 51,
+    "bracketed_matches": 3,
+    "interpolated": 0,
+    "exact_ratio": 0.9444,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "Keyword",
+      "start": 0.0,
+      "end": 0.58,
+      "match": "exact"
+    },
+    {
+      "word": "search",
+      "start": 0.58,
+      "end": 0.78,
+      "match": "exact"
+    },
+    {
+      "word": "misses",
+      "start": 0.78,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.22,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "VPN",
+      "start": 1.56,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "rule",
+      "start": 1.82,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 2.28,
+      "end": 2.58,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.58,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "question",
+      "start": 2.7,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "says",
+      "start": 2.98,
+      "end": 3.4,
+      "match": "exact"
+    },
+    {
+      "word": "home",
+      "start": 3.4,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.52,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.54,
+      "end": 4.66,
+      "match": "exact"
+    },
+    {
+      "word": "chunk",
+      "start": 4.66,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "says",
+      "start": 4.84,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "VPN.",
+      "start": 5.22,
+      "end": 5.5,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 6.78,
+      "end": 6.86,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 6.86,
+      "end": 7.08,
+      "match": "exact"
+    },
+    {
+      "word": "embedding",
+      "start": 7.08,
+      "end": 7.551,
+      "match": "bracketed"
+    },
+    {
+      "word": "puts",
+      "start": 7.551,
+      "end": 7.76,
+      "match": "bracketed"
+    },
+    {
+      "word": "home",
+      "start": 7.76,
+      "end": 8.24,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.24,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "VPN",
+      "start": 8.6,
+      "end": 8.94,
+      "match": "exact"
+    },
+    {
+      "word": "on",
+      "start": 8.94,
+      "end": 9.24,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.24,
+      "end": 9.38,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 9.38,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "concept,",
+      "start": 9.56,
+      "end": 10.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.54,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "cosine",
+      "start": 10.7,
+      "end": 11.12,
+      "match": "bracketed"
+    },
+    {
+      "word": "similarity",
+      "start": 11.12,
+      "end": 11.66,
+      "match": "exact"
+    },
+    {
+      "word": "ranks",
+      "start": 11.66,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.06,
+      "end": 12.32,
+      "match": "exact"
+    },
+    {
+      "word": "remote-access",
+      "start": 12.32,
+      "end": 12.96,
+      "match": "exact"
+    },
+    {
+      "word": "chunk",
+      "start": 12.96,
+      "end": 13.3,
+      "match": "exact"
+    },
+    {
+      "word": "first.",
+      "start": 13.3,
+      "end": 13.7,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 14.62,
+      "end": 14.74,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 14.74,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "vectors",
+      "start": 14.92,
+      "end": 15.2,
+      "match": "exact"
+    },
+    {
+      "word": "are",
+      "start": 15.2,
+      "end": 15.56,
+      "match": "exact"
+    },
+    {
+      "word": "stored",
+      "start": 15.56,
+      "end": 15.76,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 15.76,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 16.04,
+      "end": 16.12,
+      "match": "exact"
+    },
+    {
+      "word": "local",
+      "start": 16.12,
+      "end": 16.34,
+      "match": "exact"
+    },
+    {
+      "word": "SQLite",
+      "start": 16.34,
+      "end": 16.96,
+      "match": "exact"
+    },
+    {
+      "word": "index,",
+      "start": 16.96,
+      "end": 17.26,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 17.84,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.04,
+      "end": 18.16,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 18.16,
+      "end": 18.36,
+      "match": "exact"
+    },
+    {
+      "word": "question",
+      "start": 18.36,
+      "end": 18.66,
+      "match": "exact"
+    },
+    {
+      "word": "returns",
+      "start": 18.66,
+      "end": 19.1,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.1,
+      "end": 19.44,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 19.44,
+      "end": 19.68,
+      "match": "exact"
+    },
+    {
+      "word": "nearest",
+      "start": 19.68,
+      "end": 19.92,
+      "match": "exact"
+    },
+    {
+      "word": "chunk.",
+      "start": 19.92,
+      "end": 20.28,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.22,
+      "text": "Keyword search misses",
+      "words": [
+        {
+          "word": "Keyword",
+          "start": 0.0,
+          "end": 0.58,
+          "match": "exact"
+        },
+        {
+          "word": "search",
+          "start": 0.58,
+          "end": 0.78,
+          "match": "exact"
+        },
+        {
+          "word": "misses",
+          "start": 0.78,
+          "end": 1.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.22,
+      "end": 2.7,
+      "text": "the VPN rule when the",
+      "words": [
+        {
+          "word": "the",
+          "start": 1.22,
+          "end": 1.56,
+          "match": "exact"
+        },
+        {
+          "word": "VPN",
+          "start": 1.56,
+          "end": 1.82,
+          "match": "exact"
+        },
+        {
+          "word": "rule",
+          "start": 1.82,
+          "end": 2.28,
+          "match": "exact"
+        },
+        {
+          "word": "when",
+          "start": 2.28,
+          "end": 2.58,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 2.58,
+          "end": 2.7,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.7,
+      "end": 3.72,
+      "text": "question says home",
+      "words": [
+        {
+          "word": "question",
+          "start": 2.7,
+          "end": 2.98,
+          "match": "exact"
+        },
+        {
+          "word": "says",
+          "start": 2.98,
+          "end": 3.4,
+          "match": "exact"
+        },
+        {
+          "word": "home",
+          "start": 3.4,
+          "end": 3.72,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 4.52,
+      "end": 5.5,
+      "text": "and the chunk says VPN.",
+      "words": [
+        {
+          "word": "and",
+          "start": 4.52,
+          "end": 4.56,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 4.54,
+          "end": 4.66,
+          "match": "exact"
+        },
+        {
+          "word": "chunk",
+          "start": 4.66,
+          "end": 4.84,
+          "match": "exact"
+        },
+        {
+          "word": "says",
+          "start": 4.84,
+          "end": 5.22,
+          "match": "exact"
+        },
+        {
+          "word": "VPN.",
+          "start": 5.22,
+          "end": 5.5,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 6.78,
+      "end": 7.76,
+      "text": "A local embedding puts",
+      "words": [
+        {
+          "word": "A",
+          "start": 6.78,
+          "end": 6.86,
+          "match": "exact"
+        },
+        {
+          "word": "local",
+          "start": 6.86,
+          "end": 7.08,
+          "match": "exact"
+        },
+        {
+          "word": "embedding",
+          "start": 7.08,
+          "end": 7.551,
+          "match": "bracketed"
+        },
+        {
+          "word": "puts",
+          "start": 7.551,
+          "end": 7.76,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 7.76,
+      "end": 9.38,
+      "text": "home and VPN on the",
+      "words": [
+        {
+          "word": "home",
+          "start": 7.76,
+          "end": 8.24,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 8.24,
+          "end": 8.6,
+          "match": "exact"
+        },
+        {
+          "word": "VPN",
+          "start": 8.6,
+          "end": 8.94,
+          "match": "exact"
+        },
+        {
+          "word": "on",
+          "start": 8.94,
+          "end": 9.24,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 9.24,
+          "end": 9.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 9.38,
+      "end": 10.0,
+      "text": "same concept,",
+      "words": [
+        {
+          "word": "same",
+          "start": 9.38,
+          "end": 9.56,
+          "match": "exact"
+        },
+        {
+          "word": "concept,",
+          "start": 9.56,
+          "end": 10.0,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 10.54,
+      "end": 11.66,
+      "text": "and cosine similarity",
+      "words": [
+        {
+          "word": "and",
+          "start": 10.54,
+          "end": 10.7,
+          "match": "exact"
+        },
+        {
+          "word": "cosine",
+          "start": 10.7,
+          "end": 11.12,
+          "match": "bracketed"
+        },
+        {
+          "word": "similarity",
+          "start": 11.12,
+          "end": 11.66,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 11.66,
+      "end": 12.96,
+      "text": "ranks the remote-access",
+      "words": [
+        {
+          "word": "ranks",
+          "start": 11.66,
+          "end": 12.06,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 12.06,
+          "end": 12.32,
+          "match": "exact"
+        },
+        {
+          "word": "remote-access",
+          "start": 12.32,
+          "end": 12.96,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 12.96,
+      "end": 13.7,
+      "text": "chunk first.",
+      "words": [
+        {
+          "word": "chunk",
+          "start": 12.96,
+          "end": 13.3,
+          "match": "exact"
+        },
+        {
+          "word": "first.",
+          "start": 13.3,
+          "end": 13.7,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 14.62,
+      "end": 15.56,
+      "text": "The six vectors are",
+      "words": [
+        {
+          "word": "The",
+          "start": 14.62,
+          "end": 14.74,
+          "match": "exact"
+        },
+        {
+          "word": "six",
+          "start": 14.74,
+          "end": 14.92,
+          "match": "exact"
+        },
+        {
+          "word": "vectors",
+          "start": 14.92,
+          "end": 15.2,
+          "match": "exact"
+        },
+        {
+          "word": "are",
+          "start": 15.2,
+          "end": 15.56,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 15.56,
+      "end": 16.96,
+      "text": "stored in a local SQLite",
+      "words": [
+        {
+          "word": "stored",
+          "start": 15.56,
+          "end": 15.76,
+          "match": "exact"
+        },
+        {
+          "word": "in",
+          "start": 15.76,
+          "end": 16.04,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 16.04,
+          "end": 16.12,
+          "match": "exact"
+        },
+        {
+          "word": "local",
+          "start": 16.12,
+          "end": 16.34,
+          "match": "exact"
+        },
+        {
+          "word": "SQLite",
+          "start": 16.34,
+          "end": 16.96,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 16.96,
+      "end": 17.26,
+      "text": "index,",
+      "words": [
+        {
+          "word": "index,",
+          "start": 16.96,
+          "end": 17.26,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 17.84,
+      "end": 18.66,
+      "text": "so the same question",
+      "words": [
+        {
+          "word": "so",
+          "start": 17.84,
+          "end": 18.04,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 18.04,
+          "end": 18.16,
+          "match": "exact"
+        },
+        {
+          "word": "same",
+          "start": 18.16,
+          "end": 18.36,
+          "match": "exact"
+        },
+        {
+          "word": "question",
+          "start": 18.36,
+          "end": 18.66,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 18.66,
+      "end": 19.92,
+      "text": "returns the same nearest",
+      "words": [
+        {
+          "word": "returns",
+          "start": 18.66,
+          "end": 19.1,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 19.1,
+          "end": 19.44,
+          "match": "exact"
+        },
+        {
+          "word": "same",
+          "start": 19.44,
+          "end": 19.68,
+          "match": "exact"
+        },
+        {
+          "word": "nearest",
+          "start": 19.68,
+          "end": 19.92,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 19.92,
+      "end": 20.28,
+      "text": "chunk.",
+      "words": [
+        {
+          "word": "chunk.",
+          "start": 19.92,
+          "end": 20.28,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

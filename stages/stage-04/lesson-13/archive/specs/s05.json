@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 68,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "One Concept per Dimension",
+   "accent": "Concept",
+   "accent_color": "cyan",
+   "subtitle": "Synonyms share a dimension, then the vector is scaled to length 1"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "home",
+   "icon": "lucide:house",
+   "color": "orange",
+   "label": "Home",
+   "sublabel": "A synonym of remote access",
+   "t_in": -1,
+   "x": 360,
+   "y": 340,
+   "w": 560,
+   "h": 180
+  },
+  {
+   "id": "vpn",
+   "icon": "lucide:shield",
+   "color": "cyan",
+   "label": "VPN Dimension",
+   "sublabel": "vpn, remote, home, gateway",
+   "t_in": 12,
+   "x": 1100,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "unit",
+   "icon": "lucide:ruler",
+   "color": "green",
+   "label": "Length 1",
+   "sublabel": "Normalize before cosine",
+   "t_in": 32,
+   "x": 360,
+   "y": 760,
+   "w": 560,
+   "h": 180
+  },
+  {
+   "id": "db",
+   "icon": "lucide:database",
+   "color": "cyan",
+   "label": "SQLite Row",
+   "sublabel": "Chunk id, text, and vector",
+   "t_in": 46,
+   "x": 1200,
+   "y": 760,
+   "w": 640,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "home",
+   "to": "vpn",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 12.2
+  },
+  {
+   "from": "vpn",
+   "to": "unit",
+   "type": "curve",
+   "color": "green",
+   "t_in": 32.2
+  },
+  {
+   "from": "unit",
+   "to": "db",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 46.2
+  }
+ ]
+}
