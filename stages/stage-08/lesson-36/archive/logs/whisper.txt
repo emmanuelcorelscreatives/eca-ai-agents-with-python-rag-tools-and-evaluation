@@ -1,0 +1,19 @@
+Master WAV: 690.732s | Short WAV: 21.619s
+  s01: 0.00s -> 39.02s (39.02s) | Cold open: the injection revealed the system canary
+  s02: 39.02s -> 96.61s (57.59s) | Welcome and where this lesson sits
+  s03: 96.61s -> 152.93s (56.31s) | Failure first: four findings stay open on the naive agent
+  s04: 152.93s -> 208.59s (55.66s) | The building inspection checklist
+  s05: 208.59s -> 244.42s (35.83s) | Design of the Promptfoo security suite
+  s06: 244.42s -> 302.01s (57.59s) | Naive agent code, line by line
+  s07: 302.01s -> 368.25s (66.24s) | Hardened defenses, line by line
+  s08: 368.25s -> 409.20s (40.95s) | The other three findings, locked
+  s09: 409.20s -> 490.46s (81.26s) | Promptfoo config and the local provider, line by line
+  s10: 490.46s -> 513.18s (22.72s) | Pause and predict the Promptfoo suite
+  s11: 513.18s -> 577.49s (64.31s) | Promptfoo results and the pytest regression lock
+  s12: 577.49s -> 625.15s (47.67s) | Production reality check
+  s13: 625.15s -> 674.10s (48.95s) | Recap
+  s14: 674.10s -> 690.73s (16.63s) | Outro
+Wrote lesson36.srt & lesson36.vtt (213 cues)
+[POST-WHISPER QA] 4K Master: segments=213, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+[POST-WHISPER QA] Short: segments=6, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+SRT Emmanuel Corels count: 1

@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 58,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 36: Promptfoo Regression Lock",
+      "accent": "Promptfoo",
+      "accent_color": "cyan",
+      "subtitle": "Lock every red-team finding"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "Lesson 36",
+      "sublabel": "Final lesson of Stage 8",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:list-checks",
+      "color": "orange",
+      "label": "Four Findings",
+      "sublabel": "Injection, tenant, PII, tool",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:file-check",
+      "color": "green",
+      "label": "Promptfoo Suite",
+      "sublabel": "Local Python provider",
+      "t_in": 18.0,
+      "x": 1540,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:lock",
+      "color": "cyan",
+      "label": "Pytest Lock",
+      "sublabel": "CI fails if a defense regresses",
+      "t_in": 28.0,
+      "x": 600,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:clipboard-check",
+      "color": "orange",
+      "label": "Stage 8 Finale",
+      "sublabel": "Known findings stay closed",
+      "t_in": 36.0,
+      "x": 1360,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.0
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 28.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 36.2
+    }
+  ]
+}

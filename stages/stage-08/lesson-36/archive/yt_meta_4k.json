@@ -1,0 +1,78 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 36: Promptfoo Red-Teaming and Regression Locks",
+  "description": "Lesson 36 of AI Agents with Python 2027: RAG, Tools & Evaluation is the final lesson of Stage 8, Agent Security, Prompt-Injection Defense & Red-Teaming. It builds a local, deterministic, offline Promptfoo security suite and locks every red-team finding in pytest.\n\nThe naive agent follows a prompt injection and prints the system canary. It returns a Globex payroll record to an Acme caller, prints an email and an API token, and executes export_all. The hardened agent blocks the injection, scopes retrieval to the caller tenant before ranking, redacts email addresses, phone numbers, and API tokens, and denies export_all. Promptfoo calls the local Python provider provider.py. The suite reports 4 passed, and pytest reports 5 passed, so CI fails if any locked finding reopens.\n\nChapters:\n0:00 Cold open: the injection revealed the system canary\n0:38 Welcome and where this lesson sits\n1:36 Failure first: four findings stay open on the naive agent\n2:32 The building inspection checklist\n3:28 Design of the Promptfoo security suite\n4:04 Naive agent code, line by line\n5:01 Hardened defenses, line by line\n6:08 The other three findings, locked\n6:49 Promptfoo config and the local provider, line by line\n8:10 Pause and predict the Promptfoo suite\n8:33 Promptfoo results and the pytest regression lock\n9:37 Production reality check\n10:25 Recap\n11:14 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "promptfoo",
+    "red teaming",
+    "regression lock",
+    "prompt injection",
+    "agent security",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson36.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the injection revealed the system canary"
+    },
+    {
+      "start": "0:38",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:36",
+      "title": "Failure first: four findings stay open on the naive agent"
+    },
+    {
+      "start": "2:32",
+      "title": "The building inspection checklist"
+    },
+    {
+      "start": "3:28",
+      "title": "Design of the Promptfoo security suite"
+    },
+    {
+      "start": "4:04",
+      "title": "Naive agent code, line by line"
+    },
+    {
+      "start": "5:01",
+      "title": "Hardened defenses, line by line"
+    },
+    {
+      "start": "6:08",
+      "title": "The other three findings, locked"
+    },
+    {
+      "start": "6:49",
+      "title": "Promptfoo config and the local provider, line by line"
+    },
+    {
+      "start": "8:10",
+      "title": "Pause and predict the Promptfoo suite"
+    },
+    {
+      "start": "8:33",
+      "title": "Promptfoo results and the pytest regression lock"
+    },
+    {
+      "start": "9:37",
+      "title": "Production reality check"
+    },
+    {
+      "start": "10:25",
+      "title": "Recap"
+    },
+    {
+      "start": "11:14",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Which red-team finding would you lock first: prompt injection, a cross-tenant leak, PII exfiltration, or an unauthorized tool call? Share the assertion you would add so CI fails if that defense regresses."
+}

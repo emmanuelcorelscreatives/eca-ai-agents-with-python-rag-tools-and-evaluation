@@ -1,0 +1,15 @@
+{
+  "title": "Injection Printed the System Canary? Lock Every Promptfoo Finding (2027)",
+  "description": "The naive agent followed the injection and printed the system canary. The hardened agent blocked the injection. The cross tenant leak returned only the Acme record. The PII check redacted the email and the token. The unauthorized export all tool was denied. Promptfoo passed all four locked findings.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #promptfoo #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "promptfoo",
+    "agent security"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you let a fixed security finding drop out of the regression suite?"
+}

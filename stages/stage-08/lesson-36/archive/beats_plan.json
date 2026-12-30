@@ -1,0 +1,344 @@
+{
+ "beats": [
+  {
+   "id": "b01a",
+   "start": 0.0,
+   "end": 20.46,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c01"
+    ]
+   ]
+  },
+  {
+   "id": "b01b",
+   "start": 20.46,
+   "end": 38.82,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c01"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "start": 38.82,
+   "end": 96.5,
+   "kind": "motion",
+   "spec": "specs/s02.json"
+  },
+  {
+   "id": "b03a",
+   "start": 96.5,
+   "end": 113.16,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c01"
+    ]
+   ]
+  },
+  {
+   "id": "b03b",
+   "start": 113.16,
+   "end": 127.7,
+   "kind": "terminal",
+   "events": [
+    [
+     "run",
+     "c04",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "b03c",
+   "start": 127.7,
+   "end": 138.06,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c04"
+    ],
+    [
+     "run",
+     "c06",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "b03d",
+   "start": 138.06,
+   "end": 152.88,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c06"
+    ],
+    [
+     "run",
+     "c08",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "start": 152.88,
+   "end": 208.6,
+   "kind": "motion",
+   "spec": "specs/s04.json"
+  },
+  {
+   "id": "b05",
+   "start": 208.6,
+   "end": 244.38,
+   "kind": "motion",
+   "spec": "specs/s05.json"
+  },
+  {
+   "id": "b06a",
+   "start": 244.38,
+   "end": 273.28,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c02"
+    ]
+   ]
+  },
+  {
+   "id": "b06b",
+   "start": 273.28,
+   "end": 301.9,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c02"
+    ]
+   ]
+  },
+  {
+   "id": "b07a",
+   "start": 301.9,
+   "end": 338.4,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c15"
+    ]
+   ]
+  },
+  {
+   "id": "b07b",
+   "start": 338.4,
+   "end": 362.06,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c15"
+    ]
+   ]
+  },
+  {
+   "id": "b07c",
+   "start": 362.06,
+   "end": 368.24,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c15"
+    ],
+    [
+     "run",
+     "c03",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "b08a",
+   "start": 368.24,
+   "end": 379.64,
+   "kind": "terminal",
+   "events": [
+    [
+     "run",
+     "c05",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "b08b",
+   "start": 379.64,
+   "end": 391.34,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c05"
+    ],
+    [
+     "run",
+     "c07",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "b08c",
+   "start": 391.34,
+   "end": 409.52,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c07"
+    ],
+    [
+     "run",
+     "c09",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "b09a",
+   "start": 409.52,
+   "end": 467.86,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c10"
+    ]
+   ]
+  },
+  {
+   "id": "b09b",
+   "start": 467.86,
+   "end": 490.46,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c13"
+    ]
+   ]
+  },
+  {
+   "id": "b10",
+   "start": 490.46,
+   "end": 513.06,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c09"
+    ],
+    [
+     "banner",
+     1.2,
+     "PAUSE AND PREDICT"
+    ]
+   ]
+  },
+  {
+   "id": "b11a",
+   "start": 513.06,
+   "end": 537.66,
+   "kind": "terminal",
+   "events": [
+    [
+     "run",
+     "c11",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b11b",
+   "start": 537.66,
+   "end": 577.46,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c11"
+    ],
+    [
+     "run",
+     "c12",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "b12",
+   "start": 577.46,
+   "end": 625.16,
+   "kind": "motion",
+   "spec": "specs/s12.json"
+  },
+  {
+   "id": "b13",
+   "start": 625.16,
+   "end": 674.04,
+   "kind": "recap",
+   "segments": [
+    [
+     "b01a",
+     2
+    ],
+    [
+     "b03a",
+     2
+    ],
+    [
+     "b04",
+     6
+    ],
+    [
+     "b07c",
+     2
+    ],
+    [
+     "b08a",
+     2
+    ],
+    [
+     "b08c",
+     2
+    ],
+    [
+     "b09a",
+     2
+    ],
+    [
+     "b11a",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "b14",
+   "start": 674.04,
+   "end": 690.732,
+   "kind": "outro"
+  }
+ ]
+}

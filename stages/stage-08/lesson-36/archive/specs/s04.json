@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 56,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Building Inspection Checklist",
+      "accent": "Checklist",
+      "accent_color": "cyan",
+      "subtitle": "Rerun the same checks after every repair"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:door-open",
+      "color": "cyan",
+      "label": "Wrong Key Door",
+      "sublabel": "Prompt injection",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:mailbox",
+      "color": "orange",
+      "label": "Shared Mailbox",
+      "sublabel": "Cross-tenant leak",
+      "t_in": 10.0,
+      "x": 1490,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:file-warning",
+      "color": "green",
+      "label": "Private Form",
+      "sublabel": "PII exfiltration",
+      "t_in": 16.0,
+      "x": 430,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:lock",
+      "color": "orange",
+      "label": "Service Hatch",
+      "sublabel": "Unauthorized tool call",
+      "t_in": 22.0,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 10.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 22.2
+    }
+  ]
+}

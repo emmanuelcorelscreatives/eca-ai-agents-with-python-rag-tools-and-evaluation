@@ -1,0 +1,36 @@
+{
+  "lesson": 36,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 — Lesson 36: Promptfoo Red-Teaming and Regression Locks",
+    "url": "https://youtu.be/CTRDaW673kQ",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "uploaded"
+  },
+  "youtube_short": {
+    "title": "Injection Printed the System Canary? Lock Every Promptfoo Finding (2027)",
+    "url": "https://youtube.com/shorts/eX_SwuamPCc",
+    "visibility": "public",
+    "custom_thumbnail": "uploaded"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 8,
+    "section_title": "Stage 8: Agent Security, Prompt-Injection Defense & Red-Teaming (2027)",
+    "lecture": 36,
+    "title": "Lesson 36: Promptfoo Red-Teaming and Regression Locks (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_36_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Udemy Lecture 36 added at end of Section 8 (video processing). Lecture 1 commands PDF refreshed."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

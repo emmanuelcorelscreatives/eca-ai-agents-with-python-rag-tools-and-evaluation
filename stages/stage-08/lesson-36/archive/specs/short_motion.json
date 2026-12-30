@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 22,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lock Every Red-Team Finding",
+      "accent": "Lock",
+      "accent_color": "cyan",
+      "subtitle": "Promptfoo suite wired into pytest"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:unlink",
+      "color": "orange",
+      "label": "Naive Agent",
+      "sublabel": "Four findings stay open",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:lock",
+      "color": "cyan",
+      "label": "Regression Lock",
+      "sublabel": "Promptfoo passes all four",
+      "t_in": 6,
+      "x": 1400,
+      "y": 560,
+      "w": 700,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "master_duration": 690.732,
+  "short_duration": 21.619,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the injection revealed the system canary",
+      "start": 0.0,
+      "end": 39.02,
+      "duration": 39.02
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 39.02,
+      "end": 96.612,
+      "duration": 57.593
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: four findings stay open on the naive agent",
+      "start": 96.612,
+      "end": 152.925,
+      "duration": 56.313
+    },
+    {
+      "id": "s04",
+      "title": "The building inspection checklist",
+      "start": 152.925,
+      "end": 208.585,
+      "duration": 55.66
+    },
+    {
+      "id": "s05",
+      "title": "Design of the Promptfoo security suite",
+      "start": 208.585,
+      "end": 244.417,
+      "duration": 35.833
+    },
+    {
+      "id": "s06",
+      "title": "Naive agent code, line by line",
+      "start": 244.417,
+      "end": 302.01,
+      "duration": 57.593
+    },
+    {
+      "id": "s07",
+      "title": "Hardened defenses, line by line",
+      "start": 302.01,
+      "end": 368.249,
+      "duration": 66.239
+    },
+    {
+      "id": "s08",
+      "title": "The other three findings, locked",
+      "start": 368.249,
+      "end": 409.202,
+      "duration": 40.953
+    },
+    {
+      "id": "s09",
+      "title": "Promptfoo config and the local provider, line by line",
+      "start": 409.202,
+      "end": 490.461,
+      "duration": 81.26
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the Promptfoo suite",
+      "start": 490.461,
+      "end": 513.181,
+      "duration": 22.719
+    },
+    {
+      "id": "s11",
+      "title": "Promptfoo results and the pytest regression lock",
+      "start": 513.181,
+      "end": 577.487,
+      "duration": 64.306
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 577.487,
+      "end": 625.153,
+      "duration": 47.666
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 625.153,
+      "end": 674.099,
+      "duration": 48.946
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 674.099,
+      "end": 690.732,
+      "duration": 16.633
+    }
+  ]
+}
