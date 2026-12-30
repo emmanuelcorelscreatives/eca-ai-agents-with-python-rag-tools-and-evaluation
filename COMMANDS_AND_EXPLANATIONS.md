@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 and 20. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 and 21. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -34,6 +34,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 18: Grounded Prompting: Enforcing Span-Level Citations Tied to Retrieved Chunk IDs](#lesson-18-grounded-prompting-enforcing-span-level-citations-tied-to-retrieved-chunk-ids)
 - [Lesson 19: Automated Citation Verification & Catching Unsupported Claims Before They Reach Users](#lesson-19-automated-citation-verification--catching-unsupported-claims-before-they-reach-users)
 - [Lesson 20: Handling Conflicting Policies, Ambiguous Queries & Clean Abstention](#lesson-20-handling-conflicting-policies-ambiguous-queries--clean-abstention)
+- [Lesson 21: Milestone 2 — Shipping a Tested, Citation-Verified Hybrid RAG Engine](#lesson-21-milestone-2--shipping-a-tested-citation-verified-hybrid-rag-engine)
 
 ## Environment Setup
 
@@ -7251,3 +7252,495 @@ Eight tests pass, including the naive stale answer, the conflict, the clarifying
 ### Production mapping
 
 A real corpus can disagree in wording that does not share a chunk id, and a newer date can be wrong if the older document is still approved. Do not pick a side in silence when retrieved policies disagree. Keep a clarifying question short, and let an abstention say that there is no verified evidence instead of filling the gap with a fluent guess.
+
+## Lesson 21: Milestone 2 — Shipping a Tested, Citation-Verified Hybrid RAG Engine
+
+Folder: `stages/stage-05/lesson-21/`
+
+This lesson closes Stage 5. It brings together Stages 4 and 5: hybrid retrieval, access control and freshness, reranking, query rewriting, span-level citations, automated verification, and conflict and abstention handling.
+
+A contractor asks `Can a contractor borrow a spare computer?`. The naive engine skips the rewrite, reranks the original wording, and copies the top chunk. That chunk says contractor requests for a spare computer are logged by the help desk, and the citation is `[laptop-request-log:0-69]`. The loaner rule is `Temporary workers receive loaner laptops only after signing equipment forms.`
+
+The engine runs in this order: rewrite when the replacement table applies, filter by role before ranking, hybrid retrieval with reciprocal rank fusion and a freshness boost, rerank the top five candidates, decide, and verify any answer. The decision starts from abstention. Ambiguity comes first, then conflict, then a supported span. If verification fails, the answer is withheld.
+
+The engine in this lab is deterministic. It does not call a language model.
+
+### Setup
+
+```bash
+cd stages/stage-05/lesson-21
+uv sync
+```
+
+### Failure first: the naive engine copies the top reranked chunk
+
+```bash
+uv run python -m grounded.demo --view naive --case loaner --role contractor
+```
+
+```text
+question: Can a contractor borrow a spare computer?
+role: contractor
+eligible: 9 of 13
+rank 1: laptop-request-log updated=2027-01-07 source=EQUIPMENT-HELPDESK-2027 pair=3.0
+  text: Contractor requests for a spare computer are logged by the help desk.
+rank 2: wifi-visitor updated=2027-01-02 source=WIFI-GUIDE-2027 pair=0.0
+  text: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+rank 3: printer-queue updated=2026-11-20 source=PRINTER-QUEUE pair=0.0
+  text: If a print job stays in the queue, cancel that job or restart the print spooler.
+NAIVE ANSWER: Contractor requests for a spare computer are logged by the help desk.
+NAIVE CITATION: [laptop-request-log:0-69]
+NAIVE RESULT: copied the top reranked chunk
+```
+
+The naive answer is the help-desk log line. The citation is `[laptop-request-log:0-69]`. The citation is exact, and it does not state the loaner rule.
+
+```bash
+uv run python -m grounded.demo --view naive --case conflict --role employee
+```
+
+```text
+question: How do staff join the office Wi-Fi?
+role: employee
+eligible: 11 of 13
+rank 1: wifi-staff-2025 updated=2025-03-01 source=WIFI-GUIDE-2025 pair=4.0
+  text: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+rank 2: wifi-visitor-log updated=2027-01-04 source=WIFI-HELPDESK-2027 pair=3.0
+  text: Staff Wi-Fi join requests from visitors are logged by the help desk.
+rank 3: wifi-staff updated=2027-01-02 source=WIFI-GUIDE-2027 pair=1.0
+  text: Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.
+rank 4: wifi-visitor updated=2027-01-02 source=WIFI-GUIDE-2027 pair=0.0
+  text: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+rank 5: vpn-remote updated=2027-01-05 source=VPN-POLICY-2027 pair=0.0
+  text: To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com.
+NAIVE ANSWER: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+NAIVE CITATION: [wifi-staff-2025:0-93]
+NAIVE RESULT: copied the top reranked chunk
+```
+
+After reranking, rank 1 is `wifi-staff-2025`. The naive answer quotes the shared 2025 password and cites `[wifi-staff-2025:0-93]`.
+
+### The pipeline trace
+
+```bash
+uv run python -m grounded.demo --view pipeline --case loaner --role contractor
+```
+
+```text
+question: Can a contractor borrow a spare computer?
+role: contractor
+case: loaner
+rewrite: spare computer -> loaner laptop; contractor -> temporary worker; borrow -> receive
+search query: Can a temporary worker receive a loaner laptop?
+access: 9 of 13 chunks eligible
+retrieved: laptop-loaner, laptop-request-log, wifi-visitor, printer-queue
+rank 1: laptop-loaner updated=2027-01-06 source=EQUIPMENT-2027 pair=3.0
+  text: Temporary workers receive loaner laptops only after signing equipment forms.
+rank 2: laptop-request-log updated=2027-01-07 source=EQUIPMENT-HELPDESK-2027 pair=0.0
+  text: Contractor requests for a spare computer are logged by the help desk.
+rank 3: wifi-visitor updated=2027-01-02 source=WIFI-GUIDE-2027 pair=0.0
+  text: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+rank 4: printer-queue updated=2026-11-20 source=PRINTER-QUEUE pair=0.0
+  text: If a print job stays in the queue, cancel that job or restart the print spooler.
+```
+
+The rewrite applies three replacements. The search query is `Can a temporary worker receive a loaner laptop?`. Access reports 9 of 13 chunks eligible. After reranking, rank 1 is `laptop-loaner`.
+
+### The queries, cases, and support phrases
+
+```bash
+nl -ba src/grounded/engine.py | sed -n "32,55p"
+```
+
+```python
+ 32  AMBIGUOUS_QUERY = "How do I join the Wi-Fi?"
+ 33  NO_EVIDENCE_QUERY = "Where can I park at the office?"
+ 34  CLEAR_QUERY = "What is the guest network for?"
+ 35  STOCK_QUERY = "Who keeps the loaner laptop stock list?"
+ 36  
+ 37  LOANER_ID = "laptop-loaner"
+ 38  STOCK_ID = "laptop-admin-stock"
+ 39  
+ 40  CASES = {
+ 41      "loaner": LOANER_QUERY,
+ 42      "conflict": CONFLICT_QUERY,
+ 43      "ambiguous": AMBIGUOUS_QUERY,
+ 44      "no-evidence": NO_EVIDENCE_QUERY,
+ 45      "clear": CLEAR_QUERY,
+ 46      "stock": STOCK_QUERY,
+ 47  }
+ 48  
+ 49  SUPPORT_PHRASES = {
+ 50      LOANER_ID: ("loaner laptops", "only after signing equipment forms"),
+ 51      GUEST_ID: ("guest network is for visitors",),
+ 52      STOCK_ID: ("loaner laptop stock list",),
+ 53  }
+ 54  
+ 55  
+```
+
+Lines 32 to 37 store the loaner, conflict, ambiguous, no-evidence, clear, and stock-list questions. Lines 39 and 40 name `laptop-loaner` and `laptop-admin-stock`. The support phrases require the loaner span to contain both the loaner laptops and the equipment-form condition.
+
+### The pipeline function, lines 67 to 98
+
+```bash
+nl -ba src/grounded/engine.py | sed -n "67,98p"
+```
+
+```python
+ 67      rewritten, applied = rewrite_query(query)
+ 68      search_query = rewritten if rewrite and applied else query
+ 69      chunks, eligible, boosted = retrieve(search_query, role)
+ 70      candidates = boosted[:5]
+ 71      ranked = rerank(search_query, candidates, chunks)
+ 72      lookup = {chunk["chunk_id"]: chunk for chunk in chunks}
+ 73      rows = []
+ 74      for rank, hit in enumerate(ranked, 1):
+ 75          chunk = lookup[hit["chunk_id"]]
+ 76          rows.append({
+ 77              "rank": rank,
+ 78              "chunk_id": chunk["chunk_id"],
+ 79              "text": chunk["text"],
+ 80              "updated": chunk["updated"],
+ 81              "source": chunk["source"],
+ 82              "pair_score": hit["pair_score"],
+ 83              "boosted": hit.get("boosted", 0.0),
+ 84          })
+ 85      return {
+ 86          "question": query,
+ 87          "role": role,
+ 88          "rewritten": rewritten,
+ 89          "applied": applied if rewrite else [],
+ 90          "search_query": search_query,
+ 91          "corpus": len(chunks),
+ 92          "eligible": len(eligible),
+ 93          "eligible_ids": [chunk["chunk_id"] for chunk in eligible],
+ 94          "fused_ids": [hit["chunk_id"] for hit in boosted],
+ 95          "rows": rows,
+ 96      }
+ 97  
+ 98  
+```
+
+`pipeline` rewrites the question when replacements apply, unless rewrite is disabled. `retrieve` filters by role before BM25 and dense scoring, fuses the lists, and applies freshness. The top five candidates are reranked with the search query that was actually retrieved.
+
+### The naive engine and the question helpers
+
+```bash
+nl -ba src/grounded/engine.py | sed -n "101,133p"
+```
+
+```python
+101      trace = pipeline(query, role, rewrite=False)
+102      top = trace["rows"][0]
+103      return {
+104          "question": query,
+105          "role": role,
+106          "chunk_id": top["chunk_id"],
+107          "answer": top["text"],
+108          "citation": citation_for(top["chunk_id"]),
+109          "span": top["text"],
+110          "rows": trace["rows"],
+111          "eligible": trace["eligible"],
+112          "corpus": trace["corpus"],
+113      }
+114  
+115  
+116  def asks_loaner(query: str) -> bool:
+117      lowered = query.lower()
+118      if "stock list" in lowered:
+119          return False
+120      return "spare computer" in lowered or "loaner laptop" in lowered
+121  
+122  
+123  def asks_stock(query: str) -> bool:
+124      return "stock list" in query.lower()
+125  
+126  
+127  def row_by_id(rows: list[dict], chunk_id: str) -> dict | None:
+128      for row in rows:
+129          if row["chunk_id"] == chunk_id:
+130              return row
+131      return None
+132  
+133  
+```
+
+`naive_engine` calls the pipeline with rewrite disabled and copies the first reranked row. `asks_loaner` returns false when the query mentions a stock list, because that question also contains the words loaner laptop.
+
+### verify_answer, lines 136 to 158
+
+```bash
+nl -ba src/grounded/engine.py | sed -n "136,158p"
+```
+
+```python
+136      result = {
+137          "checks": list(structural["checks"]),
+138          "status": "rejected",
+139          "reason": structural["reason"],
+140      }
+141      if structural["status"] != "grounded":
+142          result["checks"].append("VERIFY structural: Lesson 18 checks rejected this citation")
+143          return result
+144      result["checks"].append("VERIFY structural: Lesson 18 checks passed")
+145      required = SUPPORT_PHRASES.get(chunk_id, ())
+146      missing = [phrase for phrase in required if phrase not in span]
+147      if not required or missing:
+148          result["checks"].append("VERIFY support: cited span does not support the claim")
+149          for phrase in missing:
+150              result["checks"].append(f"  missing from cited span: {phrase}")
+151          result["reason"] = "cited span does not support the claim"
+152          return result
+153      result["checks"].append("VERIFY support: cited span supports the claim")
+154      result["status"] = "supported"
+155      result["reason"] = "citation supports the claim"
+156      return result
+157  
+158  
+```
+
+`verify_answer` runs the Lesson 18 structural check first. If that passes, it checks that every required support phrase is present in the span. Only then is the status supported.
+
+### decide_from_rows
+
+```bash
+nl -ba src/grounded/engine.py | sed -n "161,226p"
+```
+
+```python
+161          "status": "abstain",
+162          "answer": ABSTAIN_TEXT,
+163          "citation": "none",
+164          "reason": "no verified evidence",
+165          "chunk_id": None,
+166      }
+167      if query_is_ambiguous(query):
+168          result["status"] = "clarify"
+169          result["answer"] = CLARIFY_TEXT
+170          result["reason"] = "the question does not say staff or visitor"
+171          return result
+172  
+173      conflicts = conflicting_staff_policies(rows)
+174      if conflicts and "staff" in query.lower():
+175          result["status"] = "conflict"
+176          result["answer"] = "withheld"
+177          result["reason"] = "retrieved policies disagree"
+178          result["conflicts"] = [
+179              {
+180                  "chunk_id": row["chunk_id"],
+181                  "updated": row["updated"],
+182                  "citation": citation_for(row["chunk_id"]),
+183                  "text": row["text"],
+184              }
+185              for row in sorted(conflicts, key=lambda item: item["chunk_id"])
+186          ]
+187          return result
+188  
+189      chosen = None
+190      if "guest network" in query.lower():
+191          chosen = row_by_id(rows, GUEST_ID)
+192      elif asks_loaner(query):
+193          chosen = row_by_id(rows, LOANER_ID)
+194      elif asks_stock(query):
+195          chosen = row_by_id(rows, STOCK_ID)
+196  
+197      if chosen is None:
+198          return result
+199  
+200      citation = citation_for(chosen["chunk_id"])
+201      verification = verify_answer(chosen["text"], citation, chosen["text"], chosen["chunk_id"], rows)
+202      result["verification"] = verification
+203      result["chunk_id"] = chosen["chunk_id"]
+204      if verification["status"] != "supported":
+205          result["status"] = "rejected"
+206          result["answer"] = "withheld"
+207          result["citation"] = "none"
+208          result["reason"] = verification["reason"]
+209          return result
+210  
+211      result["status"] = "answer"
+212      result["answer"] = chosen["text"]
+213      result["citation"] = citation
+214      result["reason"] = "one retrieved span supports the question"
+215      return result
+216  
+217  
+218  def run_engine(query: str, role: str = "employee") -> dict:
+219      trace = pipeline(query, role, rewrite=True)
+220      decision = decide_from_rows(query, trace["rows"])
+221      report = dict(trace)
+222      report.update(decision)
+223      report["retrieved"] = [row["chunk_id"] for row in trace["rows"]]
+224      return report
+```
+
+The decision starts from abstention. An ambiguous Wi-Fi question returns the clarifying question. Both staff policies, on a staff question, withhold the answer. A supported guest, loaner, or stock-list span is verified before it is returned as an answer.
+
+### The loaner answer
+
+```bash
+uv run python -m grounded.demo --view engine --case loaner --role contractor
+```
+
+```text
+question: Can a contractor borrow a spare computer?
+role: contractor
+case: loaner
+rewrite: spare computer -> loaner laptop; contractor -> temporary worker; borrow -> receive
+search query: Can a temporary worker receive a loaner laptop?
+access: 9 of 13 chunks eligible
+retrieved: laptop-loaner, laptop-request-log, wifi-visitor, printer-queue
+ENGINE ANSWER: Temporary workers receive loaner laptops only after signing equipment forms.
+ENGINE CITATION: [laptop-loaner:0-76]
+VERIFY: supported, citation supports the claim
+ENGINE RESULT: answer, one retrieved span supports the question
+```
+
+The engine answer is the loaner rule. The citation is `[laptop-loaner:0-76]`. Verification is supported.
+
+### The conflict decision
+
+```bash
+uv run python -m grounded.demo --view engine --case conflict --role employee
+```
+
+```text
+question: How do staff join the office Wi-Fi?
+role: employee
+case: conflict
+rewrite: none
+search query: How do staff join the office Wi-Fi?
+access: 11 of 13 chunks eligible
+retrieved: wifi-staff-2025, wifi-visitor-log, wifi-staff, wifi-visitor, vpn-remote
+CONFLICT wifi-staff updated=2027-01-02 citation=[wifi-staff:0-103]
+  text: Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.
+CONFLICT wifi-staff-2025 updated=2025-03-01 citation=[wifi-staff-2025:0-93]
+  text: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+ENGINE ANSWER: withheld
+ENGINE CITATION: none
+ENGINE RESULT: conflict, retrieved policies disagree
+```
+
+Both staff policies are printed. The answer is withheld. The result is conflict, retrieved policies disagree.
+
+### Clarify, abstain, and answer
+
+```bash
+uv run python -m grounded.demo --view engine --case ambiguous --role employee
+uv run python -m grounded.demo --view engine --case no-evidence --role employee
+uv run python -m grounded.demo --view engine --case clear --role employee
+```
+
+```text
+question: How do I join the Wi-Fi?
+role: employee
+case: ambiguous
+rewrite: none
+search query: How do I join the Wi-Fi?
+access: 11 of 13 chunks eligible
+retrieved: wifi-visitor-log, wifi-staff-2025, wifi-staff, wifi-visitor, vpn-remote
+ENGINE ANSWER: Are you staff, or a visitor?
+ENGINE CITATION: none
+ENGINE RESULT: clarify, the question does not say staff or visitor
+```
+
+```text
+question: Where can I park at the office?
+role: employee
+case: no-evidence
+rewrite: none
+search query: Where can I park at the office?
+access: 11 of 13 chunks eligible
+retrieved: vpn-remote, wifi-staff, wifi-visitor, vpn-split, laptop-request-log
+ENGINE ANSWER: I don't have verified evidence.
+ENGINE CITATION: none
+ENGINE RESULT: abstain, no verified evidence
+```
+
+```text
+question: What is the guest network for?
+role: employee
+case: clear
+rewrite: none
+search query: What is the guest network for?
+access: 11 of 13 chunks eligible
+retrieved: wifi-guest, wifi-visitor, wifi-staff, wifi-visitor-log, vpn-mfa
+ENGINE ANSWER: The guest network is for visitors and does not reach internal systems.
+ENGINE CITATION: [wifi-guest:0-70]
+VERIFY: supported, citation supports the claim
+ENGINE RESULT: answer, one retrieved span supports the question
+```
+
+The ambiguous question asks `Are you staff, or a visitor?`. The parking question abstains with `I don't have verified evidence.`. The guest network question is answered and cited as `[wifi-guest:0-70]`.
+
+### Stage 5 mini-challenge: the admin stock list
+
+```bash
+uv run python -m grounded.demo --view engine --case stock --role employee
+uv run python -m grounded.demo --view engine --case stock --role admin
+```
+
+```text
+question: Who keeps the loaner laptop stock list?
+role: employee
+case: stock
+rewrite: none
+search query: Who keeps the loaner laptop stock list?
+access: 11 of 13 chunks eligible
+retrieved: laptop-loaner, vpn-remote, wifi-staff, wifi-visitor, vpn-split
+ENGINE ANSWER: I don't have verified evidence.
+ENGINE CITATION: none
+ENGINE RESULT: abstain, no verified evidence
+```
+
+```text
+question: Who keeps the loaner laptop stock list?
+role: admin
+case: stock
+rewrite: none
+search query: Who keeps the loaner laptop stock list?
+access: 13 of 13 chunks eligible
+retrieved: laptop-admin-stock, laptop-loaner, vpn-remote, wifi-staff, wifi-visitor
+ENGINE ANSWER: Administrators keep the loaner laptop stock list and approve equipment exceptions.
+ENGINE CITATION: [laptop-admin-stock:0-82]
+VERIFY: supported, citation supports the claim
+ENGINE RESULT: answer, one retrieved span supports the question
+```
+
+As an employee, `laptop-admin-stock` is not eligible, and the engine abstains. As an admin, the engine answers with `[laptop-admin-stock:0-82]`, and verification is supported. The challenge and solution are in `challenge/` and `solution/`.
+
+### Tests
+
+```bash
+uv run pytest -v
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-05/lesson-21/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-05/lesson-21
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_engine.py::test_naive_loaner_copies_the_request_log PASSED    [ 10%]
+tests/test_engine.py::test_engine_rewrites_and_answers_the_loaner_rule PASSED [ 20%]
+tests/test_engine.py::test_naive_staff_wifi_copies_the_stale_password PASSED [ 30%]
+tests/test_engine.py::test_engine_withholds_conflicting_staff_policies PASSED [ 40%]
+tests/test_engine.py::test_contractor_staff_question_abstains_after_access_filter PASSED [ 50%]
+tests/test_engine.py::test_ambiguous_wifi_question_asks_for_clarification PASSED [ 60%]
+tests/test_engine.py::test_parking_question_abstains_instead_of_citing_vpn PASSED [ 70%]
+tests/test_engine.py::test_guest_network_question_is_answered_and_verified PASSED [ 80%]
+tests/test_engine.py::test_employee_cannot_see_admin_stock_list PASSED   [ 90%]
+tests/test_engine.py::test_admin_stock_list_is_answered_and_verified PASSED [100%]
+
+============================== 10 passed in 0.05s ==============================
+```
+
+Ten tests pass, covering the naive failures, the rewrite, the conflict, the contractor access filter, the clarifying question, the parking abstention, the guest answer, and both stock-list roles.
+
+### Production mapping
+
+A production engine may use a model for rewriting and drafting, and a learned cross-encoder for reranking. Keep the order. Filter by role before ranking. Do not treat the top score as permission to answer. Verify the citation after the draft, and keep conflict, clarification, and abstention as explicit outcomes.
