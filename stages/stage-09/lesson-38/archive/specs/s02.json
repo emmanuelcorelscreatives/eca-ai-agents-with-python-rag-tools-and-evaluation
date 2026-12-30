@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 48,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 38: DeepEval Answer Tests",
+      "accent": "DeepEval",
+      "accent_color": "cyan",
+      "subtitle": "Faithfulness and answer relevancy in pytest"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:search",
+      "color": "cyan",
+      "label": "Lesson 37",
+      "sublabel": "Retrieval metrics scored documents",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:scale",
+      "color": "orange",
+      "label": "Answer Evaluation",
+      "sublabel": "Score the answer itself",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:receipt",
+      "color": "green",
+      "label": "Faithfulness",
+      "sublabel": "Claims versus retrieval context",
+      "t_in": 18.0,
+      "x": 1540,
+      "y": 360,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:message-circle-question",
+      "color": "cyan",
+      "label": "Answer Relevancy",
+      "sublabel": "Statements versus the question",
+      "t_in": 28.0,
+      "x": 620,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:lock",
+      "color": "orange",
+      "label": "Pytest Lock",
+      "sublabel": "Six DeepEval answer tests",
+      "t_in": 36.0,
+      "x": 1320,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.0
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 28.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 36.2
+    }
+  ]
+}

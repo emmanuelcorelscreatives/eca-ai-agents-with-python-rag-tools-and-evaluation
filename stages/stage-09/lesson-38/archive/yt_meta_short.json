@@ -1,0 +1,15 @@
+{
+  "title": "Refund Answer Said 90 Days? Score Faithfulness with DeepEval (2027)",
+  "description": "The refund answer said 90 days, but the policy said 30 days. Faithfulness was zero, even though answer relevancy was one. DeepEval scored faithfulness and answer relevancy in pytest. The grounded answer passed both checks. The mixed answer scored one half, and both checks failed the threshold.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #deepeval #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "deepeval",
+    "faithfulness"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you trust an answer that is relevant to the question but contradicts the retrieved policy?"
+}

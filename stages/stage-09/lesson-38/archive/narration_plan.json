@@ -1,0 +1,76 @@
+{
+  "lesson": 38,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the refund answer invented 90 days",
+      "text": "A customer asks what the refund window is. The retrieved policy says refunds are available within 30 days of purchase. The answer says refunds are available within 90 days of purchase. The answer is on topic, so answer relevancy is 1.0000. The number is invented, so faithfulness is 0.0000, and the faithfulness check fails. A fluent answer can still contradict the documents it was given."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 38. Answer evaluation in pytest with DeepEval, covering faithfulness and answer relevancy. This lesson continues stage 9, evaluation, tracing, and reliability engineering. Lesson 37 scored retrieval with a golden dataset. Recall at k, mean reciprocal rank, context precision, and context recall asked whether the right documents came back. They did not ask whether the answer stayed faithful to those documents, or whether the answer addressed the question. That is the gap this lesson closes. The lab lives in the course repository, in stages, stage 09, lesson 38. Every file we open comes from that lesson folder."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: four answer cases",
+      "text": "Start with the failure, then look at the answer set. The files are in stages, stage 09, lesson 38. First list the four cases. The command is uv run python dash m answer eval demo, with case answers. There are four cases. The grounded case asks what the refund window is. The context says 30 days, and the answer says 30 days. The invented window case uses the same question and the same context, but the answer says 90 days. The off topic case answers that the office cafeteria serves lunch at noon. The mixed case keeps the correct 30 day sentence, and then adds the cafeteria sentence. Now run the invented window case. The command is uv run python dash m answer eval demo, with case invented window. The truth extracted from the context is refunds are available within 30 days of purchase. The claim extracted from the answer is refunds are available within 90 days of purchase. The faithfulness verdict is no, because the claim says 90, but the retrieval context says 30. Faithfulness is 0.0000, and faithfulness pass is false. Answer relevancy is 1.0000, and answer relevancy pass is true, because the answer still talks about refunds. Relevancy alone would have accepted the invented window."
+    },
+    {
+      "id": "s04",
+      "title": "The receipt and the question on the counter",
+      "text": "Think of a shop counter with two checks. The customer asks one question, and the clerk reads from a receipt. The first check asks whether the clerk stayed faithful to the receipt. If the receipt says 30 days and the clerk says 90 days, that check fails, even if the clerk sounds sure. The second check asks whether the clerk answered the question that was asked. If the customer asks about the refund window and the clerk talks about the cafeteria, that check fails, even if the cafeteria sentence is true somewhere else. Faithfulness compares the answer with the retrieved context. Answer relevancy compares the answer with the question. An answer can pass one check and fail the other. The invented 90 day answer is relevant and unfaithful. The cafeteria answer fails both checks."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the DeepEval answer tests",
+      "text": "The design has five decisions. First, keep four answer cases in data, answers dot json, so every score can be checked by eye. Second, turn each case into a DeepEval test case with the question, the answer, and the retrieval context. Third, use a local deterministic judge, so pytest stays offline and repeatable. DeepEval version 4.3.7 is installed in this lab, and the judge implements the DeepEval base model interface. Fourth, score faithfulness and answer relevancy with a threshold of 0.75. Fifth, lock the expected scores in pytest, so a later change cannot quietly accept an invented or off topic answer."
+    },
+    {
+      "id": "s06",
+      "title": "Judge verdicts, line by line",
+      "text": "Open judge dot py, lines 63 through 92. Line 64 defines the faithfulness verdict. Lines 65 and 66 collect the numbers in the claim and in the context. Line 67 finds the content words shared by the claim and the context. Line 68 is the contradiction check. If both sides have numbers, the numbers do not overlap, and the claim still shares words with the context, the verdict is no. That is why 90 contradicts 30. Lines 73 through 75 accept a claim when every content word of the claim is already in the context. Lines 76 through 79 mark a partial overlap as borderline. Lines 81 through 83 reject a claim that shares no content words with the context. Line 87 defines the relevancy verdict. Line 88 marks a statement relevant when it shares a content word with the question. Refund and refunds match, because the stem drops a trailing s. Lines 89 through 92 mark a statement irrelevant when it does not address the question."
+    },
+    {
+      "id": "s07",
+      "title": "DeepEval metrics and the local judge, line by line",
+      "text": "Open evaluate dot py, lines 10 through 32. Line 10 sets the threshold to 0.75. A score must reach 0.75 to pass. Line 16 creates the local judge. Lines 18 through 24 build the faithfulness metric. The threshold is 0.75. The model is the local judge, so DeepEval does not call a hosted model. Async mode is false, so the score is computed in order. Include reason is true, so the verdict reasons are kept. Penalize ambiguous claims is true, so a borderline claim does not count as a pass. Lines 25 through 30 build the answer relevancy metric with the same threshold and the same local judge. Line 31 asks faithfulness to measure the test case. DeepEval extracts truths from the retrieval context, extracts claims from the answer, asks the judge for one verdict per claim, and then calculates the score. Line 32 asks answer relevancy to measure the same test case. DeepEval breaks the answer into statements, asks the judge whether each statement addresses the question, and then calculates the score. The local judge reads the prompt DeepEval built. When the schema is truths, it splits the context into sentences. When the schema is claims, it splits the answer into sentences. When the schema is verdicts and the prompt contains retrieval contexts, it judges faithfulness. Otherwise a verdicts request is an answer relevancy judgment."
+    },
+    {
+      "id": "s08",
+      "title": "The grounded answer passes both checks",
+      "text": "Run the grounded case. The command is uv run python dash m answer eval demo, with case grounded. The question is what is the refund window. The context and the answer both say refunds are available within 30 days of purchase. The faithfulness verdict is yes, supported. Faithfulness is 1.0000, and faithfulness pass is true. The relevancy verdict is yes, relevant. Answer relevancy is 1.0000, and answer relevancy pass is true. This is the answer we want the suite to keep accepting."
+    },
+    {
+      "id": "s09",
+      "title": "Off topic and mixed answers",
+      "text": "Run the off topic case. The command is uv run python dash m answer eval demo, with case off topic. The answer is the office cafeteria serves lunch at noon. The faithfulness verdict is no, because the claim is not supported by the retrieval context. Faithfulness is 0.0000. The relevancy verdict is no, because the statement does not address the question. Answer relevancy is 0.0000. Both checks fail. Now run the mixed case. The command is uv run python dash m answer eval demo, with case mixed. The answer has two sentences. The first sentence is the correct 30 day refund sentence. The second sentence is the cafeteria sentence. Faithfulness verdict 1 is yes. Faithfulness verdict 2 is no. Faithfulness is 0.5000, and faithfulness pass is false, because 0.5000 is below the threshold of 0.75. Relevancy verdict 1 is yes. Relevancy verdict 2 is no. Answer relevancy is 0.5000, and answer relevancy pass is false. Half of a correct answer is not enough to pass."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "text": "Pause and predict. The next command runs pytest on the six answer tests. Pause the video and predict how many tests pass, and whether the mixed answer is locked as a failure. Then we will run it and read the result."
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks and the test file",
+      "text": "Run pytest. The command is uv run pytest dash q. Six tests passed. The first test checks that the answer set has the four cases, grounded, invented window, off topic, and mixed. The second test checks that the grounded answer passes faithfulness and answer relevancy, both at 1.0. The third test checks that the invented refund window fails faithfulness at 0.0, while answer relevancy stays 1.0. The fourth test checks that the off topic answer fails answer relevancy at 0.0, and also fails faithfulness. The fifth test checks that the mixed answer scores 0.5 on both metrics, and that both checks fail the 0.75 threshold. The sixth test builds the DeepEval metrics directly inside pytest and checks that the grounded answer meets the threshold. Open the test file if you want the exact assertions. The downloadable commands guide lists them line by line."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A hosted judge model can disagree with itself across runs, and it costs time and money on every pull request. This lab uses a local deterministic judge, so the same answer gets the same verdict every time. That judge is deliberately narrow. It compares numbers, content words, and sentence splits. It will not understand a paraphrase that uses none of the same words. In production, keep the deterministic checks for the cases you can lock, and review judge prompts when you add a hosted model. Also read the threshold. A threshold of 0.5 would have passed the mixed answer, because 0.5000 meets 0.5. This suite uses 0.75, so a half supported answer fails. Faithfulness and answer relevancy answer different questions. Keep both scores, and do not let a relevant answer hide a contradicted fact."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The invented answer said 90 days while the retrieval context said 30 days. Faithfulness was 0.0000, and answer relevancy was 1.0000. The four cases were grounded, invented window, off topic, and mixed. Faithfulness compared claims in the answer with truths in the retrieval context. Answer relevancy compared statements in the answer with the question. The grounded answer scored 1.0000 on both metrics. The off topic cafeteria answer scored 0.0000 on both metrics. The mixed answer scored 0.5000 on both metrics, and both checks failed the 0.75 threshold. Pytest locked those results in six passing tests."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we test agent trajectories in DeepEval, including tool choice, arguments, and plan adherence."
+    }
+  ]
+}

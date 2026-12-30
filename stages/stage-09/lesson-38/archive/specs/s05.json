@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 46,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "DeepEval Answer Test Design",
+      "accent": "Design",
+      "accent_color": "cyan",
+      "subtitle": "Four cases, a local judge, and a pytest lock"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:list-checks",
+      "color": "cyan",
+      "label": "1. Four Answer Cases",
+      "sublabel": "Grounded, invented, off topic, mixed",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 600,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:file-check",
+      "color": "orange",
+      "label": "2. DeepEval Test Case",
+      "sublabel": "Question, answer, context",
+      "t_in": 8.0,
+      "x": 980,
+      "y": 380,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:scale",
+      "color": "green",
+      "label": "3. Local Judge",
+      "sublabel": "Offline and repeatable",
+      "t_in": 16.0,
+      "x": 1560,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:gauge",
+      "color": "cyan",
+      "label": "4. Threshold 0.75",
+      "sublabel": "Faithfulness and relevancy",
+      "t_in": 26.0,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:lock",
+      "color": "orange",
+      "label": "5. Pytest Lock",
+      "sublabel": "Fail if a bad answer passes",
+      "t_in": 34.0,
+      "x": 1320,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 26.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 34.2
+    }
+  ]
+}

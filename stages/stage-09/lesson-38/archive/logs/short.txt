@@ -1,0 +1,3 @@
+Short audio duration: 20.966125
+Short subtitle manifest written
+SHORT BUILT: /workspace/ai-agents-2027/lesson38/lesson38_short.mp4

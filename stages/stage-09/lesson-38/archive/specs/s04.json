@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 49,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Two Checks at the Shop Counter",
+      "accent": "Checks",
+      "accent_color": "cyan",
+      "subtitle": "Stay faithful to the receipt, and answer the question"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:message-circle-question",
+      "color": "cyan",
+      "label": "Customer Question",
+      "sublabel": "What is the refund window?",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:receipt",
+      "color": "orange",
+      "label": "Receipt",
+      "sublabel": "Refunds within 30 days",
+      "t_in": 8.0,
+      "x": 1490,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:scale",
+      "color": "green",
+      "label": "Faithfulness Check",
+      "sublabel": "90 days contradicts 30 days",
+      "t_in": 16.0,
+      "x": 430,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:circle-x",
+      "color": "orange",
+      "label": "Relevancy Check",
+      "sublabel": "Cafeteria answer misses the question",
+      "t_in": 24.0,
+      "x": 1490,
+      "y": 760,
+      "w": 720,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 24.2
+    }
+  ]
+}

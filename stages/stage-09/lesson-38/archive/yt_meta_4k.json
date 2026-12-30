@@ -1,0 +1,78 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 38: DeepEval Faithfulness and Answer Relevancy",
+  "description": "Lesson 38 of AI Agents with Python 2027 continues Stage 9, Evaluation, Tracing & Reliability Engineering. It builds DeepEval answer tests in pytest for faithfulness and answer relevancy.\n\nA customer asks what the refund window is. The retrieved policy says refunds are available within 30 days of purchase. The answer says 90 days. Faithfulness is 0.0000, and answer relevancy is 1.0000, because the answer is still about refunds. Four cases are scored with a local deterministic judge: grounded, invented window, off topic, and mixed. The grounded answer scores 1.0000 on both metrics. The mixed answer scores 0.5000 on both metrics and fails the 0.75 threshold. Six pytest tests passed.\n\nChapters:\n0:00 Cold open: the refund answer invented 90 days\n0:27 Welcome and where this lesson sits\n1:15 Failure first: four answer cases\n2:38 The receipt and the question on the counter\n3:26 Design of the DeepEval answer tests\n4:11 Judge verdicts, line by line\n5:18 DeepEval metrics and the local judge, line by line\n6:49 The grounded answer passes both checks\n7:28 Off topic and mixed answers\n8:43 Pause and predict the pytest result\n8:57 Pytest locks and the test file\n9:57 Production reality check\n10:52 Recap\n11:41 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "deepeval",
+    "faithfulness",
+    "answer relevancy",
+    "pytest",
+    "rag evaluation",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson38.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the refund answer invented 90 days"
+    },
+    {
+      "start": "0:27",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:15",
+      "title": "Failure first: four answer cases"
+    },
+    {
+      "start": "2:38",
+      "title": "The receipt and the question on the counter"
+    },
+    {
+      "start": "3:26",
+      "title": "Design of the DeepEval answer tests"
+    },
+    {
+      "start": "4:11",
+      "title": "Judge verdicts, line by line"
+    },
+    {
+      "start": "5:18",
+      "title": "DeepEval metrics and the local judge, line by line"
+    },
+    {
+      "start": "6:49",
+      "title": "The grounded answer passes both checks"
+    },
+    {
+      "start": "7:28",
+      "title": "Off topic and mixed answers"
+    },
+    {
+      "start": "8:43",
+      "title": "Pause and predict the pytest result"
+    },
+    {
+      "start": "8:57",
+      "title": "Pytest locks and the test file"
+    },
+    {
+      "start": "9:57",
+      "title": "Production reality check"
+    },
+    {
+      "start": "10:52",
+      "title": "Recap"
+    },
+    {
+      "start": "11:41",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Would you trust an answer that is relevant to the question but contradicts the retrieved policy? Share which score you would check first: faithfulness or answer relevancy."
+}

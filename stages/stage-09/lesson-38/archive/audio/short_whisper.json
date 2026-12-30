@@ -1,0 +1,446 @@
+{
+  "text": " The refund answer said 90 days but the policy said 30 days. Faithfulness was zero even though answer relevancy was one. Deep eviles called faithfulness and answer relevancy in pie test. The grounded answer passed both checks. The mixed answers scored one half and both checks failed the threshold.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 4.28,
+      "text": "The refund answer said 90 days but the policy said 30 days.",
+      "tokens": [
+        50363,
+        383,
+        12929,
+        3280,
+        531,
+        4101,
+        1528,
+        475,
+        262,
+        2450,
+        531,
+        1542,
+        1528,
+        13,
+        50599
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.34163247214423287,
+      "compression_ratio": 1.6592178770949721,
+      "no_speech_prob": 0.00519920326769352,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.34,
+          "probability": 0.8748117089271545
+        },
+        {
+          "word": " refund",
+          "start": 0.34,
+          "end": 0.56,
+          "probability": 0.6255422830581665
+        },
+        {
+          "word": " answer",
+          "start": 0.56,
+          "end": 0.92,
+          "probability": 0.7615859508514404
+        },
+        {
+          "word": " said",
+          "start": 0.92,
+          "end": 1.4,
+          "probability": 0.9375600814819336
+        },
+        {
+          "word": " 90",
+          "start": 1.4,
+          "end": 1.9,
+          "probability": 0.9162859320640564
+        },
+        {
+          "word": " days",
+          "start": 1.9,
+          "end": 2.18,
+          "probability": 0.992225170135498
+        },
+        {
+          "word": " but",
+          "start": 2.18,
+          "end": 2.72,
+          "probability": 0.5184144377708435
+        },
+        {
+          "word": " the",
+          "start": 2.72,
+          "end": 2.84,
+          "probability": 0.9690020084381104
+        },
+        {
+          "word": " policy",
+          "start": 2.84,
+          "end": 3.08,
+          "probability": 0.8953269124031067
+        },
+        {
+          "word": " said",
+          "start": 3.08,
+          "end": 3.5,
+          "probability": 0.9938509464263916
+        },
+        {
+          "word": " 30",
+          "start": 3.5,
+          "end": 3.9,
+          "probability": 0.9959755539894104
+        },
+        {
+          "word": " days.",
+          "start": 3.9,
+          "end": 4.28,
+          "probability": 0.9937816262245178
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 5.0,
+      "end": 8.6,
+      "text": "Faithfulness was zero even though answer relevancy was one.",
+      "tokens": [
+        50599,
+        16463,
+        15538,
+        373,
+        6632,
+        772,
+        996,
+        3280,
+        1889,
+        85,
+        3883,
+        373,
+        530,
+        13,
+        50825
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.34163247214423287,
+      "compression_ratio": 1.6592178770949721,
+      "no_speech_prob": 0.00519920326769352,
+      "words": [
+        {
+          "word": " Faithfulness",
+          "start": 5.0,
+          "end": 5.46,
+          "probability": 0.7939817905426025
+        },
+        {
+          "word": " was",
+          "start": 5.46,
+          "end": 5.82,
+          "probability": 0.9969101548194885
+        },
+        {
+          "word": " zero",
+          "start": 5.82,
+          "end": 6.18,
+          "probability": 0.6222755312919617
+        },
+        {
+          "word": " even",
+          "start": 6.18,
+          "end": 6.9,
+          "probability": 0.7608938217163086
+        },
+        {
+          "word": " though",
+          "start": 6.9,
+          "end": 7.12,
+          "probability": 0.9910295009613037
+        },
+        {
+          "word": " answer",
+          "start": 7.12,
+          "end": 7.48,
+          "probability": 0.9171198010444641
+        },
+        {
+          "word": " relevancy",
+          "start": 7.48,
+          "end": 8.06,
+          "probability": 0.9789632757504781
+        },
+        {
+          "word": " was",
+          "start": 8.06,
+          "end": 8.32,
+          "probability": 0.9978042244911194
+        },
+        {
+          "word": " one.",
+          "start": 8.32,
+          "end": 8.6,
+          "probability": 0.728641152381897
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 9.78,
+      "end": 13.24,
+      "text": "Deep eviles called faithfulness and answer relevancy in pie test.",
+      "tokens": [
+        50825,
+        10766,
+        819,
+        2915,
+        1444,
+        4562,
+        15538,
+        290,
+        3280,
+        1889,
+        85,
+        3883,
+        287,
+        2508,
+        1332,
+        13,
+        51057
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.34163247214423287,
+      "compression_ratio": 1.6592178770949721,
+      "no_speech_prob": 0.00519920326769352,
+      "words": [
+        {
+          "word": " Deep",
+          "start": 9.78,
+          "end": 9.78,
+          "probability": 0.9477350115776062
+        },
+        {
+          "word": " eviles",
+          "start": 9.78,
+          "end": 10.2,
+          "probability": 0.22644859552383423
+        },
+        {
+          "word": " called",
+          "start": 10.2,
+          "end": 10.52,
+          "probability": 0.5944361686706543
+        },
+        {
+          "word": " faithfulness",
+          "start": 10.52,
+          "end": 11.08,
+          "probability": 0.7678899466991425
+        },
+        {
+          "word": " and",
+          "start": 11.08,
+          "end": 11.52,
+          "probability": 0.7523233890533447
+        },
+        {
+          "word": " answer",
+          "start": 11.52,
+          "end": 11.9,
+          "probability": 0.9849596619606018
+        },
+        {
+          "word": " relevancy",
+          "start": 11.9,
+          "end": 12.52,
+          "probability": 0.9925396045049032
+        },
+        {
+          "word": " in",
+          "start": 12.52,
+          "end": 12.74,
+          "probability": 0.9959057569503784
+        },
+        {
+          "word": " pie",
+          "start": 12.74,
+          "end": 12.92,
+          "probability": 0.23269881308078766
+        },
+        {
+          "word": " test.",
+          "start": 12.92,
+          "end": 13.24,
+          "probability": 0.508870005607605
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 14.24,
+      "end": 15.94,
+      "text": "The grounded answer passed both checks.",
+      "tokens": [
+        51057,
+        383,
+        22804,
+        3280,
+        3804,
+        1111,
+        8794,
+        13,
+        51191
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.34163247214423287,
+      "compression_ratio": 1.6592178770949721,
+      "no_speech_prob": 0.00519920326769352,
+      "words": [
+        {
+          "word": " The",
+          "start": 14.24,
+          "end": 14.26,
+          "probability": 0.9596883654594421
+        },
+        {
+          "word": " grounded",
+          "start": 14.26,
+          "end": 14.5,
+          "probability": 0.9564017057418823
+        },
+        {
+          "word": " answer",
+          "start": 14.5,
+          "end": 15.0,
+          "probability": 0.9933661818504333
+        },
+        {
+          "word": " passed",
+          "start": 15.0,
+          "end": 15.34,
+          "probability": 0.9952713847160339
+        },
+        {
+          "word": " both",
+          "start": 15.34,
+          "end": 15.68,
+          "probability": 0.9982165694236755
+        },
+        {
+          "word": " checks.",
+          "start": 15.68,
+          "end": 15.94,
+          "probability": 0.9530419707298279
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 16.86,
+      "end": 20.18,
+      "text": "The mixed answers scored one half and both checks failed the threshold.",
+      "tokens": [
+        51191,
+        383,
+        7668,
+        7429,
+        7781,
+        530,
+        2063,
+        290,
+        1111,
+        8794,
+        4054,
+        262,
+        11387,
+        13,
+        51403
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.34163247214423287,
+      "compression_ratio": 1.6592178770949721,
+      "no_speech_prob": 0.00519920326769352,
+      "words": [
+        {
+          "word": " The",
+          "start": 16.86,
+          "end": 16.88,
+          "probability": 0.9814015030860901
+        },
+        {
+          "word": " mixed",
+          "start": 16.88,
+          "end": 17.04,
+          "probability": 0.9753182530403137
+        },
+        {
+          "word": " answers",
+          "start": 17.04,
+          "end": 17.34,
+          "probability": 0.8822572827339172
+        },
+        {
+          "word": " scored",
+          "start": 17.34,
+          "end": 17.82,
+          "probability": 0.9450257420539856
+        },
+        {
+          "word": " one",
+          "start": 17.82,
+          "end": 18.16,
+          "probability": 0.5901775360107422
+        },
+        {
+          "word": " half",
+          "start": 18.16,
+          "end": 18.42,
+          "probability": 0.88496333360672
+        },
+        {
+          "word": " and",
+          "start": 18.42,
+          "end": 18.88,
+          "probability": 0.9552250504493713
+        },
+        {
+          "word": " both",
+          "start": 18.88,
+          "end": 19.08,
+          "probability": 0.9975650310516357
+        },
+        {
+          "word": " checks",
+          "start": 19.08,
+          "end": 19.4,
+          "probability": 0.979001522064209
+        },
+        {
+          "word": " failed",
+          "start": 19.4,
+          "end": 19.7,
+          "probability": 0.9679545760154724
+        },
+        {
+          "word": " the",
+          "start": 19.7,
+          "end": 19.9,
+          "probability": 0.9505981206893921
+        },
+        {
+          "word": " threshold.",
+          "start": 19.9,
+          "end": 20.18,
+          "probability": 0.9932509064674377
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

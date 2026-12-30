@@ -1,0 +1,104 @@
+{
+  "master_duration": 711.525,
+  "short_duration": 20.966,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the refund answer invented 90 days",
+      "start": 0.0,
+      "end": 27.839,
+      "duration": 27.839
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 27.839,
+      "end": 75.505,
+      "duration": 47.666
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: four answer cases",
+      "start": 75.505,
+      "end": 158.045,
+      "duration": 82.54
+    },
+    {
+      "id": "s04",
+      "title": "The receipt and the question on the counter",
+      "start": 158.045,
+      "end": 206.364,
+      "duration": 48.319
+    },
+    {
+      "id": "s05",
+      "title": "Design of the DeepEval answer tests",
+      "start": 206.364,
+      "end": 251.47,
+      "duration": 45.106
+    },
+    {
+      "id": "s06",
+      "title": "Judge verdicts, line by line",
+      "start": 251.47,
+      "end": 318.023,
+      "duration": 66.553
+    },
+    {
+      "id": "s07",
+      "title": "DeepEval metrics and the local judge, line by line",
+      "start": 318.023,
+      "end": 409.523,
+      "duration": 91.5
+    },
+    {
+      "id": "s08",
+      "title": "The grounded answer passes both checks",
+      "start": 409.523,
+      "end": 448.229,
+      "duration": 38.706
+    },
+    {
+      "id": "s09",
+      "title": "Off topic and mixed answers",
+      "start": 448.229,
+      "end": 523.741,
+      "duration": 75.513
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "start": 523.741,
+      "end": 537.814,
+      "duration": 14.073
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks and the test file",
+      "start": 537.814,
+      "end": 597.967,
+      "duration": 60.153
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 597.967,
+      "end": 652.346,
+      "duration": 54.38
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 652.346,
+      "end": 701.606,
+      "duration": 49.26
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 701.606,
+      "end": 711.525,
+      "duration": 9.919
+    }
+  ]
+}

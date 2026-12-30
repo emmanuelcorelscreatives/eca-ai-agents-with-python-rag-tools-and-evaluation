@@ -1,0 +1,1 @@
+The refund answer said 90 days, but the policy said 30 days. Faithfulness was zero, even though answer relevancy was one. DeepEval scored faithfulness and answer relevancy in pytest. The grounded answer passed both checks. The mixed answer scored one half, and both checks failed the threshold.

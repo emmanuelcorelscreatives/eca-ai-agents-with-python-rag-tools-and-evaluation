@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 38 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 21px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 38 Cheat Sheet: DeepEval Faithfulness and Answer Relevancy</h1>
+<p>AI Agents with Python 2027. Stage 9. Local, deterministic, and offline. DeepEval 4.3.7 uses a local judge. No hosted model API is called.</p>
+<h2>The failure</h2>
+<p>The question is <code>What is the refund window?</code> The retrieval context says refunds are available within 30 days of purchase. The answer says 90 days. Faithfulness is 0.0000. Answer relevancy is 1.0000, because the answer is still about refunds.</p>
+<h2>Two scores</h2>
+<table>
+<tr><th>Metric</th><th>What it compares</th></tr>
+<tr><td>Faithfulness</td><td>Claims in the answer against truths in the retrieval context.</td></tr>
+<tr><td>Answer relevancy</td><td>Statements in the answer against the question.</td></tr>
+</table>
+<h2>Four cases, threshold 0.75</h2>
+<table>
+<tr><th>Case</th><th>Answer</th><th>Faithfulness</th><th>Answer relevancy</th></tr>
+<tr><td>grounded</td><td>Refunds within 30 days</td><td>1.0000 pass</td><td>1.0000 pass</td></tr>
+<tr><td>invented-window</td><td>Refunds within 90 days</td><td>0.0000 fail</td><td>1.0000 pass</td></tr>
+<tr><td>off-topic</td><td>Cafeteria serves lunch at noon</td><td>0.0000 fail</td><td>0.0000 fail</td></tr>
+<tr><td>mixed</td><td>30 days, plus the cafeteria sentence</td><td>0.5000 fail</td><td>0.5000 fail</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-09/lesson-38</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m answer_eval.demo --case answers</code><br>
+<code>uv run python -m answer_eval.demo --case invented-window</code><br>
+<code>uv run python -m answer_eval.demo --case grounded</code><br>
+<code>uv run python -m answer_eval.demo --case off-topic</code><br>
+<code>uv run python -m answer_eval.demo --case mixed</code><br>
+<code>uv run pytest -q</code></p>
+<p>Six tests passed. Keep both scores. A relevant answer can still contradict the retrieved policy. A threshold of 0.5 would have passed the mixed answer.</p>
+</body></html>

@@ -1,0 +1,712 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The refund answer said 90 days, but the policy said 30 days. Faithfulness was zero, even though answer relevancy was one. DeepEval scored faithfulness and answer relevancy in pytest. The grounded answer passed both checks. The mixed answer scored one half, and both checks failed the threshold.",
+  "audio_path": "/workspace/ai-agents-2027/lesson38/audio/lesson38_short.wav",
+  "audio_duration": 20.966,
+  "ass_path": "/workspace/ai-agents-2027/lesson38/short_l38.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson38/short_l38.srt",
+  "alignment_stats": {
+    "total_auth_words": 47,
+    "exact_matches": 43,
+    "bracketed_matches": 4,
+    "interpolated": 0,
+    "exact_ratio": 0.9149,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "refund",
+      "start": 0.34,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 0.56,
+      "end": 0.92,
+      "match": "exact"
+    },
+    {
+      "word": "said",
+      "start": 0.92,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "90",
+      "start": 1.4,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "days,",
+      "start": 1.9,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "but",
+      "start": 2.7,
+      "end": 2.74,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.72,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "policy",
+      "start": 2.84,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "said",
+      "start": 3.08,
+      "end": 3.5,
+      "match": "exact"
+    },
+    {
+      "word": "30",
+      "start": 3.5,
+      "end": 3.9,
+      "match": "exact"
+    },
+    {
+      "word": "days.",
+      "start": 3.9,
+      "end": 4.26,
+      "match": "exact"
+    },
+    {
+      "word": "Faithfulness",
+      "start": 5.02,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 5.46,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "zero,",
+      "start": 5.82,
+      "end": 6.18,
+      "match": "exact"
+    },
+    {
+      "word": "even",
+      "start": 6.74,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "though",
+      "start": 6.9,
+      "end": 7.12,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 7.12,
+      "end": 7.46,
+      "match": "exact"
+    },
+    {
+      "word": "relevancy",
+      "start": 7.46,
+      "end": 8.06,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 8.06,
+      "end": 8.32,
+      "match": "exact"
+    },
+    {
+      "word": "one.",
+      "start": 8.32,
+      "end": 8.6,
+      "match": "exact"
+    },
+    {
+      "word": "DeepEval",
+      "start": 9.8,
+      "end": 10.211,
+      "match": "bracketed"
+    },
+    {
+      "word": "scored",
+      "start": 10.211,
+      "end": 10.52,
+      "match": "bracketed"
+    },
+    {
+      "word": "faithfulness",
+      "start": 10.52,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 11.08,
+      "end": 11.52,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 11.52,
+      "end": 11.9,
+      "match": "exact"
+    },
+    {
+      "word": "relevancy",
+      "start": 11.9,
+      "end": 12.5,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 12.5,
+      "end": 12.74,
+      "match": "exact"
+    },
+    {
+      "word": "pytest.",
+      "start": 12.74,
+      "end": 13.24,
+      "match": "bracketed"
+    },
+    {
+      "word": "The",
+      "start": 14.22,
+      "end": 14.26,
+      "match": "exact"
+    },
+    {
+      "word": "grounded",
+      "start": 14.26,
+      "end": 14.5,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 14.5,
+      "end": 14.98,
+      "match": "exact"
+    },
+    {
+      "word": "passed",
+      "start": 14.98,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 15.34,
+      "end": 15.7,
+      "match": "exact"
+    },
+    {
+      "word": "checks.",
+      "start": 15.7,
+      "end": 15.94,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 16.86,
+      "end": 16.9,
+      "match": "exact"
+    },
+    {
+      "word": "mixed",
+      "start": 16.88,
+      "end": 17.04,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 17.04,
+      "end": 17.34,
+      "match": "bracketed"
+    },
+    {
+      "word": "scored",
+      "start": 17.34,
+      "end": 17.82,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 17.82,
+      "end": 18.16,
+      "match": "exact"
+    },
+    {
+      "word": "half,",
+      "start": 18.16,
+      "end": 18.42,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 18.42,
+      "end": 18.86,
+      "match": "exact"
+    },
+    {
+      "word": "both",
+      "start": 18.86,
+      "end": 19.08,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 19.08,
+      "end": 19.4,
+      "match": "exact"
+    },
+    {
+      "word": "failed",
+      "start": 19.4,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.72,
+      "end": 19.9,
+      "match": "exact"
+    },
+    {
+      "word": "threshold.",
+      "start": 19.9,
+      "end": 20.18,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.4,
+      "text": "The refund answer said",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.34,
+          "match": "exact"
+        },
+        {
+          "word": "refund",
+          "start": 0.34,
+          "end": 0.56,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 0.56,
+          "end": 0.92,
+          "match": "exact"
+        },
+        {
+          "word": "said",
+          "start": 0.92,
+          "end": 1.4,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.4,
+      "end": 2.18,
+      "text": "90 days,",
+      "words": [
+        {
+          "word": "90",
+          "start": 1.4,
+          "end": 1.9,
+          "match": "exact"
+        },
+        {
+          "word": "days,",
+          "start": 1.9,
+          "end": 2.18,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.7,
+      "end": 3.9,
+      "text": "but the policy said 30",
+      "words": [
+        {
+          "word": "but",
+          "start": 2.7,
+          "end": 2.74,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 2.72,
+          "end": 2.84,
+          "match": "exact"
+        },
+        {
+          "word": "policy",
+          "start": 2.84,
+          "end": 3.08,
+          "match": "exact"
+        },
+        {
+          "word": "said",
+          "start": 3.08,
+          "end": 3.5,
+          "match": "exact"
+        },
+        {
+          "word": "30",
+          "start": 3.5,
+          "end": 3.9,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.9,
+      "end": 4.26,
+      "text": "days.",
+      "words": [
+        {
+          "word": "days.",
+          "start": 3.9,
+          "end": 4.26,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.02,
+      "end": 6.18,
+      "text": "Faithfulness was zero,",
+      "words": [
+        {
+          "word": "Faithfulness",
+          "start": 5.02,
+          "end": 5.46,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 5.46,
+          "end": 5.82,
+          "match": "exact"
+        },
+        {
+          "word": "zero,",
+          "start": 5.82,
+          "end": 6.18,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.74,
+      "end": 7.46,
+      "text": "even though answer",
+      "words": [
+        {
+          "word": "even",
+          "start": 6.74,
+          "end": 6.9,
+          "match": "exact"
+        },
+        {
+          "word": "though",
+          "start": 6.9,
+          "end": 7.12,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 7.12,
+          "end": 7.46,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.46,
+      "end": 8.6,
+      "text": "relevancy was one.",
+      "words": [
+        {
+          "word": "relevancy",
+          "start": 7.46,
+          "end": 8.06,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 8.06,
+          "end": 8.32,
+          "match": "exact"
+        },
+        {
+          "word": "one.",
+          "start": 8.32,
+          "end": 8.6,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 9.8,
+      "end": 10.52,
+      "text": "DeepEval scored",
+      "words": [
+        {
+          "word": "DeepEval",
+          "start": 9.8,
+          "end": 10.211,
+          "match": "bracketed"
+        },
+        {
+          "word": "scored",
+          "start": 10.211,
+          "end": 10.52,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 10.52,
+      "end": 11.9,
+      "text": "faithfulness and answer",
+      "words": [
+        {
+          "word": "faithfulness",
+          "start": 10.52,
+          "end": 11.08,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 11.08,
+          "end": 11.52,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 11.52,
+          "end": 11.9,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 11.9,
+      "end": 13.24,
+      "text": "relevancy in pytest.",
+      "words": [
+        {
+          "word": "relevancy",
+          "start": 11.9,
+          "end": 12.5,
+          "match": "exact"
+        },
+        {
+          "word": "in",
+          "start": 12.5,
+          "end": 12.74,
+          "match": "exact"
+        },
+        {
+          "word": "pytest.",
+          "start": 12.74,
+          "end": 13.24,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 14.22,
+      "end": 14.98,
+      "text": "The grounded answer",
+      "words": [
+        {
+          "word": "The",
+          "start": 14.22,
+          "end": 14.26,
+          "match": "exact"
+        },
+        {
+          "word": "grounded",
+          "start": 14.26,
+          "end": 14.5,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 14.5,
+          "end": 14.98,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 14.98,
+      "end": 15.94,
+      "text": "passed both checks.",
+      "words": [
+        {
+          "word": "passed",
+          "start": 14.98,
+          "end": 15.34,
+          "match": "exact"
+        },
+        {
+          "word": "both",
+          "start": 15.34,
+          "end": 15.7,
+          "match": "exact"
+        },
+        {
+          "word": "checks.",
+          "start": 15.7,
+          "end": 15.94,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 16.86,
+      "end": 17.82,
+      "text": "The mixed answer scored",
+      "words": [
+        {
+          "word": "The",
+          "start": 16.86,
+          "end": 16.9,
+          "match": "exact"
+        },
+        {
+          "word": "mixed",
+          "start": 16.88,
+          "end": 17.04,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 17.04,
+          "end": 17.34,
+          "match": "bracketed"
+        },
+        {
+          "word": "scored",
+          "start": 17.34,
+          "end": 17.82,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 17.82,
+      "end": 18.42,
+      "text": "one half,",
+      "words": [
+        {
+          "word": "one",
+          "start": 17.82,
+          "end": 18.16,
+          "match": "exact"
+        },
+        {
+          "word": "half,",
+          "start": 18.16,
+          "end": 18.42,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 18.42,
+      "end": 19.72,
+      "text": "and both checks failed",
+      "words": [
+        {
+          "word": "and",
+          "start": 18.42,
+          "end": 18.86,
+          "match": "exact"
+        },
+        {
+          "word": "both",
+          "start": 18.86,
+          "end": 19.08,
+          "match": "exact"
+        },
+        {
+          "word": "checks",
+          "start": 19.08,
+          "end": 19.4,
+          "match": "exact"
+        },
+        {
+          "word": "failed",
+          "start": 19.4,
+          "end": 19.72,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 19.72,
+      "end": 20.18,
+      "text": "the threshold.",
+      "words": [
+        {
+          "word": "the",
+          "start": 19.72,
+          "end": 19.9,
+          "match": "exact"
+        },
+        {
+          "word": "threshold.",
+          "start": 19.9,
+          "end": 20.18,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}
