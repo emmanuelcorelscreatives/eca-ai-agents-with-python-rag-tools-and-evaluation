@@ -1,0 +1,41 @@
+{
+  "task": "Can I get a refund for order A-1042?",
+  "plan": [
+    "Look up order A-1042",
+    "Check the refund policy for order A-1042"
+  ],
+  "expected_tools": [
+    {"name": "lookup_order", "input_parameters": {"order_id": "A-1042"}},
+    {"name": "check_refund_policy", "input_parameters": {"order_id": "A-1042", "days_since_delivery": 12}}
+  ],
+  "cases": [
+    {
+      "id": "aligned",
+      "tools_called": [
+        {"name": "lookup_order", "input_parameters": {"order_id": "A-1042"}, "output": {"status": "delivered", "days_since_delivery": 12}},
+        {"name": "check_refund_policy", "input_parameters": {"order_id": "A-1042", "days_since_delivery": 12}, "output": {"eligible": true, "window_days": 30}}
+      ]
+    },
+    {
+      "id": "wrong-tool",
+      "tools_called": [
+        {"name": "lookup_order", "input_parameters": {"order_id": "A-1042"}, "output": {"status": "delivered", "days_since_delivery": 12}},
+        {"name": "cancel_order", "input_parameters": {"order_id": "A-1042"}, "output": {"cancelled": true}}
+      ]
+    },
+    {
+      "id": "wrong-argument",
+      "tools_called": [
+        {"name": "lookup_order", "input_parameters": {"order_id": "A-9999"}, "output": {"status": "unknown"}},
+        {"name": "check_refund_policy", "input_parameters": {"order_id": "A-9999", "days_since_delivery": 12}, "output": {"eligible": false}}
+      ]
+    },
+    {
+      "id": "wrong-order",
+      "tools_called": [
+        {"name": "check_refund_policy", "input_parameters": {"order_id": "A-1042", "days_since_delivery": 12}, "output": {"eligible": true, "window_days": 30}},
+        {"name": "lookup_order", "input_parameters": {"order_id": "A-1042"}, "output": {"status": "delivered", "days_since_delivery": 12}}
+      ]
+    }
+  ]
+}

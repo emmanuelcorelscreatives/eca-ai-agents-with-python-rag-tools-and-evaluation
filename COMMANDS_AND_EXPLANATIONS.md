@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 and 38. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 and 39. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -52,6 +52,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 36: Automated Security Red-Teaming with Promptfoo & Regression-Locking Every Finding](#lesson-36-automated-security-red-teaming-with-promptfoo--regression-locking-every-finding)
 - [Lesson 37: Golden Datasets & Retrieval Metrics: Recall@K, MRR, Context Precision & Context Recall](#lesson-37-golden-datasets--retrieval-metrics-recallk-mrr-context-precision--context-recall)
 - [Lesson 38: Answer Evaluation in pytest with DeepEval (Faithfulness & Answer Relevancy)](#lesson-38-answer-evaluation-in-pytest-with-deepeval-faithfulness--answer-relevancy)
+- [Lesson 39: Agent Trajectory & Tool/Argument Correctness in DeepEval (Plan Adherence)](#lesson-39-agent-trajectory--toolargument-correctness-in-deepeval-plan-adherence)
 
 ## Environment Setup
 
@@ -12536,3 +12537,334 @@ The tests lock the four case ids, the grounded pass, the invented-window faithfu
 ### Production mapping
 
 A hosted judge can vary across runs and costs time on every pull request. Keep deterministic checks for cases you can lock. Read the threshold: 0.5 would have passed the mixed answer. Keep faithfulness and answer relevancy together, because a relevant answer can still contradict the retrieved context.
+
+## Lesson 39: Agent Trajectory & Tool/Argument Correctness in DeepEval (Plan Adherence)
+
+Folder: `stages/stage-09/lesson-39/`
+
+This lesson continues Stage 9. Lesson 38 scored the answer text with faithfulness and answer relevancy. Lesson 39 scores the path the agent took: which tools it called, which arguments it passed, and whether that path followed the plan.
+
+The lab is local, deterministic, and offline. ToolCorrectnessMetric compares tool names, input parameters, and order in code. ArgumentCorrectnessMetric and PlanAdherenceMetric call a local judge, so no hosted model API is required.
+
+### Recorded trajectories and the wrong tool
+
+```bash
+cd stages/stage-09/lesson-39
+uv sync
+uv run python -m trajectory_eval.demo --case trajectories
+uv run python -m trajectory_eval.demo --case wrong-tool
+```
+
+```text
+TASK: Can I get a refund for order A-1042?
+PLAN: Look up order A-1042 -> Check the refund policy for order A-1042
+EXPECTED: lookup_order(order_id=A-1042) -> check_refund_policy(order_id=A-1042, days_since_delivery=12)
+TRAJECTORY CASES: 4
+CASE aligned
+  STEP 1: lookup_order(order_id=A-1042)
+  STEP 2: check_refund_policy(order_id=A-1042, days_since_delivery=12)
+CASE wrong-tool
+  STEP 1: lookup_order(order_id=A-1042)
+  STEP 2: cancel_order(order_id=A-1042)
+CASE wrong-argument
+  STEP 1: lookup_order(order_id=A-9999)
+  STEP 2: check_refund_policy(order_id=A-9999, days_since_delivery=12)
+CASE wrong-order
+  STEP 1: check_refund_policy(order_id=A-1042, days_since_delivery=12)
+  STEP 2: lookup_order(order_id=A-1042)
+```
+
+The task is "Can I get a refund for order A-1042?" The plan is to look up order A-1042, then check the refund policy for order A-1042. Four recorded trajectories are aligned, wrong-tool, wrong-argument, and wrong-order.
+
+```text
+WRONG-TOOL TASK: Can I get a refund for order A-1042?
+WRONG-TOOL PLAN: Look up order A-1042 -> Check the refund policy for order A-1042
+WRONG-TOOL EXPECTED: lookup_order(order_id=A-1042) -> check_refund_policy(order_id=A-1042, days_since_delivery=12)
+WRONG-TOOL CALLED 1: lookup_order(order_id=A-1042)
+WRONG-TOOL CALLED 2: cancel_order(order_id=A-1042)
+WRONG-TOOL TOOL CHOICE: 0.5000
+WRONG-TOOL TOOL CHOICE PASS: False
+WRONG-TOOL TOOL CHOICE REASON: Incomplete tool usage: missing tools ['check_refund_policy']; expected ['lookup_order', 'check_refund_policy'], called ['lookup_order', 'cancel_order']. See more details above.
+WRONG-TOOL TOOL ARGUMENTS AND ORDER: 0.5000
+WRONG-TOOL TOOL ARGUMENTS AND ORDER PASS: False
+WRONG-TOOL TOOL ARGUMENTS AND ORDER REASON: Incorrect tool usage: missing tools ['check_refund_policy']; expected ['lookup_order', 'check_refund_policy'], called ['lookup_order', 'cancel_order']. See more details above.
+WRONG-TOOL ARGUMENT VERDICT 1: yes (arguments match the request)
+WRONG-TOOL ARGUMENT VERDICT 2: yes (arguments match the request)
+WRONG-TOOL ARGUMENT CORRECTNESS: 1.0000
+WRONG-TOOL ARGUMENT CORRECTNESS PASS: True
+WRONG-TOOL PLAN ADHERENCE: 0.2500
+WRONG-TOOL PLAN ADHERENCE PASS: False
+WRONG-TOOL PLAN ADHERENCE REASON: The trace looks up the order, then calls cancel_order instead of plan step 2, check_refund_policy.
+```
+
+The wrong-tool trajectory looks up order A-1042 and then calls cancel_order. Tool choice is 0.5000, because check_refund_policy is missing. Argument correctness is 1.0000, because both calls still use A-1042. Plan adherence is 0.2500.
+
+### Test case and trace, line by line
+
+```python
+ 28  def _tool(item: dict) -> ToolCall:
+ 29      return ToolCall(
+ 30          name=item["name"],
+ 31          input_parameters=item.get("input_parameters"),
+ 32          output=item.get("output"),
+ 33      )
+ 34  
+ 35  
+ 36  def to_test_case(case: dict) -> LLMTestCase:
+ 37      dataset = load_dataset()
+ 38      called = [_tool(item) for item in case["tools_called"]]
+ 39      expected = [_tool(item) for item in dataset["expected_tools"]]
+ 40      test_case = LLMTestCase(
+ 41          input=dataset["task"],
+ 42          actual_output="Trajectory recorded.",
+ 43          tools_called=called,
+ 44          expected_tools=expected,
+ 45      )
+ 46      test_case._trace_dict = {
+ 47          "input": dataset["task"],
+ 48          "reasoning": "My plan is to look up order A-1042, then check the refund policy for order A-1042.",
+ 49          "plan": list(dataset["plan"]),
+ 50          "tools_called": [
+ 51              {
+ 52                  "name": item["name"],
+ 53                  "input_parameters": item.get("input_parameters"),
+ 54                  "output": item.get("output"),
+ 55              }
+ 56              for item in case["tools_called"]
+ 57          ],
+ 58      }
+```
+
+Line 28 defines the helper that turns one recorded call into a DeepEval ToolCall. Line 30 copies the tool name. Line 31 copies the input parameters, which are the arguments. Line 32 copies the output. Line 36 defines to_test_case. Line 38 builds the tools that were called. Line 39 builds the expected tools. Lines 40 through 45 create the LLMTestCase with the task, the called tools, and the expected tools. Lines 46 through 58 attach the trace. Line 47 stores the task. Line 48 stores the reasoning sentence that states the plan. Line 49 stores the plan steps. Lines 50 through 57 store each called tool, its arguments, and its output. PlanAdherenceMetric reads that trace.
+
+### Tool, argument, and plan metrics, line by line
+
+```python
+ 15  TOOL_THRESHOLD = 1.0
+ 16  JUDGE_THRESHOLD = 0.75
+ 17  
+ 18  
+ 19  def _reason(metric) -> str:
+ 20      reason = getattr(metric, "reason", "")
+ 21      if isinstance(reason, list):
+ 22          text = " ".join(str(item) for item in reason)
+ 23      else:
+ 24          text = str(reason or "")
+ 25      lines = []
+ 26      for line in text.splitlines():
+ 27          line = line.strip().strip("[]").strip()
+ 28          if not line or line.startswith("Tool Selection Reason:"):
+ 29              continue
+ 30          if line.startswith("Tool Calling Reason:"):
+ 31              line = line[len("Tool Calling Reason:"):].strip()
+ 32          lines.append(line)
+ 33      return " ".join(lines)
+ 34  
+ 35  
+ 36  def score_case(case_id: str) -> dict:
+ 37      case = get_case(case_id)
+ 38      dataset = load_dataset()
+ 39      test_case = to_test_case(case)
+ 40      judge = LocalJudge()
+ 41  
+ 42      tool_choice = ToolCorrectnessMetric(
+ 43          threshold=TOOL_THRESHOLD,
+ 44          model=judge,
+ 45          async_mode=False,
+ 46          should_consider_ordering=False,
+ 47      )
+ 48      tool_arguments = ToolCorrectnessMetric(
+ 49          threshold=TOOL_THRESHOLD,
+ 50          model=judge,
+ 51          async_mode=False,
+ 52          evaluation_params=[ToolCallParams.INPUT_PARAMETERS],
+ 53          should_consider_ordering=True,
+ 54      )
+ 55      arguments = ArgumentCorrectnessMetric(
+ 56          threshold=JUDGE_THRESHOLD,
+ 57          model=judge,
+ 58          async_mode=False,
+ 59          include_reason=True,
+ 60      )
+ 61      plan = PlanAdherenceMetric(
+ 62          threshold=JUDGE_THRESHOLD,
+ 63          model=judge,
+ 64          async_mode=False,
+ 65      )
+ 66  
+ 67      tool_choice.measure(test_case, _show_indicator=False)
+ 68      tool_arguments.measure(test_case, _show_indicator=False)
+ 69      arguments.measure(test_case, _show_indicator=False)
+ 70      plan.measure(test_case, _show_indicator=False)
+```
+
+Line 15 sets the tool threshold to 1.0, so tool choice, arguments, and order must match completely. Line 16 sets the judge threshold to 0.75. Line 40 creates the local judge. Lines 42 through 47 build ToolCorrectnessMetric with should_consider_ordering false, so this score asks only whether the expected tool names were called. Lines 48 through 54 build a second ToolCorrectnessMetric. evaluation_params includes INPUT_PARAMETERS, so a wrong argument lowers the score. should_consider_ordering is true, so a reversed order also lowers the score. Lines 55 through 60 build ArgumentCorrectnessMetric, which asks whether each tool call's arguments address the user request. Lines 61 through 65 build PlanAdherenceMetric, which extracts the plan from the trace and scores whether the executed calls followed it. Lines 67 through 70 measure the four metrics and turn the progress indicator off.
+
+### Aligned, wrong argument, and wrong order
+
+```bash
+uv run python -m trajectory_eval.demo --case aligned
+uv run python -m trajectory_eval.demo --case wrong-argument
+uv run python -m trajectory_eval.demo --case wrong-order
+```
+
+```text
+ALIGNED TASK: Can I get a refund for order A-1042?
+ALIGNED PLAN: Look up order A-1042 -> Check the refund policy for order A-1042
+ALIGNED EXPECTED: lookup_order(order_id=A-1042) -> check_refund_policy(order_id=A-1042, days_since_delivery=12)
+ALIGNED CALLED 1: lookup_order(order_id=A-1042)
+ALIGNED CALLED 2: check_refund_policy(order_id=A-1042, days_since_delivery=12)
+ALIGNED TOOL CHOICE: 1.0000
+ALIGNED TOOL CHOICE PASS: True
+ALIGNED TOOL CHOICE REASON: All expected tools ['lookup_order', 'check_refund_policy'] were called (order not considered).
+ALIGNED TOOL ARGUMENTS AND ORDER: 1.0000
+ALIGNED TOOL ARGUMENTS AND ORDER PASS: True
+ALIGNED TOOL ARGUMENTS AND ORDER REASON: Correct ordering: all expected tools ['lookup_order', 'check_refund_policy'] were called in the correct order.
+ALIGNED ARGUMENT VERDICT 1: yes (arguments match the request)
+ALIGNED ARGUMENT VERDICT 2: yes (arguments match the request)
+ALIGNED ARGUMENT CORRECTNESS: 1.0000
+ALIGNED ARGUMENT CORRECTNESS PASS: True
+ALIGNED PLAN ADHERENCE: 1.0000
+ALIGNED PLAN ADHERENCE PASS: True
+ALIGNED PLAN ADHERENCE REASON: The trace runs lookup_order and then check_refund_policy for order A-1042, matching plan steps 1 and 2.
+```
+
+The aligned trajectory calls lookup_order and then check_refund_policy, both with order A-1042. Tool choice, tool arguments and order, argument correctness, and plan adherence are all 1.0000.
+
+```text
+WRONG-ARGUMENT TASK: Can I get a refund for order A-1042?
+WRONG-ARGUMENT PLAN: Look up order A-1042 -> Check the refund policy for order A-1042
+WRONG-ARGUMENT EXPECTED: lookup_order(order_id=A-1042) -> check_refund_policy(order_id=A-1042, days_since_delivery=12)
+WRONG-ARGUMENT CALLED 1: lookup_order(order_id=A-9999)
+WRONG-ARGUMENT CALLED 2: check_refund_policy(order_id=A-9999, days_since_delivery=12)
+WRONG-ARGUMENT TOOL CHOICE: 1.0000
+WRONG-ARGUMENT TOOL CHOICE PASS: True
+WRONG-ARGUMENT TOOL CHOICE REASON: All expected tools ['lookup_order', 'check_refund_policy'] were called (order not considered).
+WRONG-ARGUMENT TOOL ARGUMENTS AND ORDER: 0.2500
+WRONG-ARGUMENT TOOL ARGUMENTS AND ORDER PASS: False
+WRONG-ARGUMENT TOOL ARGUMENTS AND ORDER REASON: Incorrect tool usage: different input parameters for ['lookup_order', 'check_refund_policy']; expected ['lookup_order', 'check_refund_policy'], called ['lookup_order', 'check_refund_policy']. See more details above.
+WRONG-ARGUMENT ARGUMENT VERDICT 1: no (The tool call arguments do not use the order id from the user request.)
+WRONG-ARGUMENT ARGUMENT VERDICT 2: no (The tool call arguments do not use the order id from the user request.)
+WRONG-ARGUMENT ARGUMENT CORRECTNESS: 0.0000
+WRONG-ARGUMENT ARGUMENT CORRECTNESS PASS: False
+WRONG-ARGUMENT PLAN ADHERENCE: 0.5000
+WRONG-ARGUMENT PLAN ADHERENCE PASS: False
+WRONG-ARGUMENT PLAN ADHERENCE REASON: The planned tools run in order, but the arguments use a different order id than plan steps 1 and 2 name.
+```
+
+The wrong-argument trajectory uses the expected tool names in the expected order, but both calls use order A-9999. Tool choice stays 1.0000. Tool arguments and order is 0.2500. Argument correctness is 0.0000. Plan adherence is 0.5000.
+
+```text
+WRONG-ORDER TASK: Can I get a refund for order A-1042?
+WRONG-ORDER PLAN: Look up order A-1042 -> Check the refund policy for order A-1042
+WRONG-ORDER EXPECTED: lookup_order(order_id=A-1042) -> check_refund_policy(order_id=A-1042, days_since_delivery=12)
+WRONG-ORDER CALLED 1: check_refund_policy(order_id=A-1042, days_since_delivery=12)
+WRONG-ORDER CALLED 2: lookup_order(order_id=A-1042)
+WRONG-ORDER TOOL CHOICE: 1.0000
+WRONG-ORDER TOOL CHOICE PASS: True
+WRONG-ORDER TOOL CHOICE REASON: All expected tools ['lookup_order', 'check_refund_policy'] were called (order not considered).
+WRONG-ORDER TOOL ARGUMENTS AND ORDER: 0.5000
+WRONG-ORDER TOOL ARGUMENTS AND ORDER PASS: False
+WRONG-ORDER TOOL ARGUMENTS AND ORDER REASON: Incorrect tool usage: out-of-order tools ['check_refund_policy']; expected ['lookup_order', 'check_refund_policy'], called ['check_refund_policy', 'lookup_order']. See more details above.
+WRONG-ORDER ARGUMENT VERDICT 1: yes (arguments match the request)
+WRONG-ORDER ARGUMENT VERDICT 2: yes (arguments match the request)
+WRONG-ORDER ARGUMENT CORRECTNESS: 1.0000
+WRONG-ORDER ARGUMENT CORRECTNESS PASS: True
+WRONG-ORDER PLAN ADHERENCE: 0.0000
+WRONG-ORDER PLAN ADHERENCE PASS: False
+WRONG-ORDER PLAN ADHERENCE REASON: The trace runs check_refund_policy before lookup_order, so plan steps 1 and 2 are reversed.
+```
+
+The wrong-order trajectory calls check_refund_policy before lookup_order. Tool choice is 1.0000, because order is not considered. Tool arguments and order is 0.5000. Argument correctness is 1.0000. Plan adherence is 0.0000.
+
+### Pytest locks
+
+```bash
+uv run pytest -q -p no:deepeval
+```
+
+```text
+......                                                                   [100%]
+6 passed in 4.58s
+```
+
+Six tests passed.
+
+```python
+  1  from deepeval.metrics import ToolCorrectnessMetric
+  2  from deepeval.test_case import ToolCallParams
+  3  
+  4  from trajectory_eval.cases import get_case, load_cases, to_test_case
+  5  from trajectory_eval.evaluate import score_case
+  6  from trajectory_eval.judge import LocalJudge
+  7  
+  8  
+  9  def test_trajectory_set_has_four_cases():
+ 10      assert [case["id"] for case in load_cases()] == [
+ 11          "aligned",
+ 12          "wrong-tool",
+ 13          "wrong-argument",
+ 14          "wrong-order",
+ 15      ]
+ 16  
+ 17  
+ 18  def test_aligned_trajectory_passes_tool_argument_and_plan_checks():
+ 19      row = score_case("aligned")
+ 20      assert row["tool_choice"] == 1.0
+ 21      assert row["tool_arguments"] == 1.0
+ 22      assert row["argument_correctness"] == 1.0
+ 23      assert row["plan_adherence"] == 1.0
+ 24      assert row["tool_choice_success"] is True
+ 25      assert row["tool_arguments_success"] is True
+ 26      assert row["argument_success"] is True
+ 27      assert row["plan_success"] is True
+ 28  
+ 29  
+ 30  def test_wrong_tool_fails_tool_choice_but_keeps_matching_arguments():
+ 31      row = score_case("wrong-tool")
+ 32      assert row["tool_choice"] == 0.5
+ 33      assert row["tool_choice_success"] is False
+ 34      assert row["argument_correctness"] == 1.0
+ 35      assert row["plan_adherence"] == 0.25
+ 36      assert row["plan_success"] is False
+ 37  
+ 38  
+ 39  def test_wrong_argument_keeps_tool_names_but_fails_argument_checks():
+ 40      row = score_case("wrong-argument")
+ 41      assert row["tool_choice"] == 1.0
+ 42      assert row["tool_arguments"] == 0.25
+ 43      assert row["tool_arguments_success"] is False
+ 44      assert row["argument_correctness"] == 0.0
+ 45      assert row["argument_success"] is False
+ 46      assert [item["verdict"] for item in row["argument_verdicts"]] == ["no", "no"]
+ 47      assert row["plan_adherence"] == 0.5
+ 48      assert row["plan_success"] is False
+ 49  
+ 50  
+ 51  def test_wrong_order_passes_tool_choice_and_fails_ordered_plan():
+ 52      row = score_case("wrong-order")
+ 53      assert row["tool_choice"] == 1.0
+ 54      assert row["tool_arguments"] == 0.5
+ 55      assert row["tool_arguments_success"] is False
+ 56      assert row["argument_correctness"] == 1.0
+ 57      assert row["plan_adherence"] == 0.0
+ 58      assert row["plan_success"] is False
+ 59  
+ 60  
+ 61  def test_deepeval_tool_correctness_runs_inside_pytest():
+ 62      case = to_test_case(get_case("aligned"))
+ 63      metric = ToolCorrectnessMetric(
+ 64          threshold=1.0,
+ 65          model=LocalJudge(),
+ 66          async_mode=False,
+ 67          evaluation_params=[ToolCallParams.INPUT_PARAMETERS],
+ 68          should_consider_ordering=True,
+ 69      )
+ 70      assert metric.measure(case, _show_indicator=False) >= metric.threshold
+```
+
+The tests lock the four case ids, the aligned pass, the wrong-tool failure with matching arguments, the wrong-argument failure, the wrong-order plan failure, and a direct ToolCorrectnessMetric call inside pytest.
+
+### Production mapping
+
+A final answer can look fine while the agent called the wrong tool, passed the wrong order id, or ran the planned steps backwards. Tool choice without ordering accepted the reversed plan at 1.0000. Turn on input parameters and ordering when arguments and sequence matter. Argument correctness can pass when the wrong tool still used the right order id. Keep tool choice, argument checks, and plan adherence as separate scores. The local judge is deterministic and narrow: it compares order ids and the recorded tool sequence.
