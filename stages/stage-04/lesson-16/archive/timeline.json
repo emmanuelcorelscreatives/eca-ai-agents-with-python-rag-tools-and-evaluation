@@ -1,0 +1,237 @@
+{
+  "schema": "eca_locked_timeline_v1",
+  "fps": 30,
+  "xfade_dur": 0.45,
+  "xfade_frames": 14,
+  "chunk_size": 16,
+  "audio_path": "/workspace/ai-agents-2027/lesson16/audio/lesson16_master.wav",
+  "audio_dur": 696.5046,
+  "transition_sfx_count": 4,
+  "output": "/workspace/ai-agents-2027/lesson16/lesson16_4k.mp4",
+  "master": null,
+  "total_frames": 20895,
+  "chunks": [
+    {
+      "chunk": 0,
+      "first_beat": 0,
+      "last_beat": 15,
+      "start": 0.0,
+      "end": 579.7333,
+      "frames": 17392
+    },
+    {
+      "chunk": 1,
+      "first_beat": 16,
+      "last_beat": 18,
+      "start": 579.7333,
+      "end": 696.5,
+      "frames": 3503
+    }
+  ],
+  "beats": [
+    {
+      "idx": 0,
+      "start": 0.0,
+      "end": 19.48,
+      "frame_start": 0,
+      "frame_end": 584,
+      "placed_start": 0.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b01a.mp4",
+      "cue_phrase": "a contractor asks"
+    },
+    {
+      "idx": 1,
+      "start": 19.48,
+      "end": 47.353,
+      "frame_start": 584,
+      "frame_end": 1421,
+      "placed_start": 19.4667,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b01b.mp4",
+      "cue_phrase": "that chunk says"
+    },
+    {
+      "idx": 2,
+      "start": 47.353,
+      "end": 99.825,
+      "frame_start": 1421,
+      "frame_end": 2995,
+      "placed_start": 47.3667,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b02.mp4",
+      "cue_phrase": "welcome back i"
+    },
+    {
+      "idx": 3,
+      "start": 99.825,
+      "end": 123.4,
+      "frame_start": 2995,
+      "frame_end": 3702,
+      "placed_start": 99.8333,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b03a.mp4",
+      "cue_phrase": "start with the"
+    },
+    {
+      "idx": 4,
+      "start": 123.4,
+      "end": 170.845,
+      "frame_start": 3702,
+      "frame_end": 5125,
+      "placed_start": 123.4,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b03b.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 5,
+      "start": 170.845,
+      "end": 217.231,
+      "frame_start": 5125,
+      "frame_end": 6517,
+      "placed_start": 170.8333,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b04.mp4",
+      "cue_phrase": "think of a"
+    },
+    {
+      "idx": 6,
+      "start": 217.231,
+      "end": 267.144,
+      "frame_start": 6517,
+      "frame_end": 8014,
+      "placed_start": 217.2333,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b05.mp4",
+      "cue_phrase": "the design keeps"
+    },
+    {
+      "idx": 7,
+      "start": 267.144,
+      "end": 300.48,
+      "frame_start": 8014,
+      "frame_end": 9014,
+      "placed_start": 267.1333,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b06a.mp4",
+      "cue_phrase": "open the top"
+    },
+    {
+      "idx": 8,
+      "start": 300.48,
+      "end": 353.863,
+      "frame_start": 9014,
+      "frame_end": 10616,
+      "placed_start": 300.4667,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b06b.mp4",
+      "cue_phrase": "now look at"
+    },
+    {
+      "idx": 9,
+      "start": 353.863,
+      "end": 406.649,
+      "frame_start": 10616,
+      "frame_end": 12199,
+      "placed_start": 353.8667,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b07.mp4",
+      "cue_phrase": "run the pair"
+    },
+    {
+      "idx": 10,
+      "start": 406.649,
+      "end": 455.595,
+      "frame_start": 12199,
+      "frame_end": 13668,
+      "placed_start": 406.6333,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b08.mp4",
+      "cue_phrase": "run the re"
+    },
+    {
+      "idx": 11,
+      "start": 455.595,
+      "end": 508.695,
+      "frame_start": 13668,
+      "frame_end": 15261,
+      "placed_start": 455.6,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b09.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 12,
+      "start": 508.695,
+      "end": 527.574,
+      "frame_start": 15261,
+      "frame_end": 15827,
+      "placed_start": 508.7,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b10.mp4",
+      "cue_phrase": "pause and predict"
+    },
+    {
+      "idx": 13,
+      "start": 527.574,
+      "end": 544.28,
+      "frame_start": 15827,
+      "frame_end": 16328,
+      "placed_start": 527.5667,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b11a.mp4",
+      "cue_phrase": "here is the"
+    },
+    {
+      "idx": 14,
+      "start": 544.28,
+      "end": 569.76,
+      "frame_start": 16328,
+      "frame_end": 17093,
+      "placed_start": 544.2667,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b11b.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 15,
+      "start": 569.76,
+      "end": 579.733,
+      "frame_start": 17093,
+      "frame_end": 17392,
+      "placed_start": 569.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b11c.mp4",
+      "cue_phrase": "then run pi"
+    },
+    {
+      "idx": 16,
+      "start": 579.733,
+      "end": 637.012,
+      "frame_start": 17392,
+      "frame_end": 19110,
+      "placed_start": 579.7333,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b12.mp4",
+      "cue_phrase": "production reality check"
+    },
+    {
+      "idx": 17,
+      "start": 637.012,
+      "end": 688.68,
+      "frame_start": 19110,
+      "frame_end": 20660,
+      "placed_start": 637.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b13.mp4",
+      "cue_phrase": "recap for the"
+    },
+    {
+      "idx": 18,
+      "start": 688.68,
+      "end": 696.505,
+      "frame_start": 20660,
+      "frame_end": 20895,
+      "placed_start": 688.6667,
+      "clip_path": "/workspace/ai-agents-2027/lesson16/scenes/b14.mp4",
+      "cue_phrase": "thanks for learning"
+    }
+  ],
+  "assembly_mode": "hard_cut_stream_copy",
+  "act_break_indices": [
+    2,
+    6,
+    14,
+    15
+  ],
+  "assembly_stats": {
+    "copied_beats": 15,
+    "losslessly_trimmed_beats": 0,
+    "normalized_beats": 0,
+    "encoded_frames": 56,
+    "copied_frames": 20839
+  }
+}

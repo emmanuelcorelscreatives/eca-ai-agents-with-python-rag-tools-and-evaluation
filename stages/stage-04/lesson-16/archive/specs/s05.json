@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 54,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Shortlist First, Then Score Each Pair",
+      "accent": "Shortlist",
+      "accent_color": "cyan",
+      "subtitle": "The reranker cannot recover a chunk outside the cutoff"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "role",
+      "icon": "lucide:shield",
+      "color": "orange",
+      "label": "1. Role Filter",
+      "sublabel": "Keep chunks this caller may read",
+      "t_in": -1,
+      "x": 180,
+      "y": 320,
+      "w": 620,
+      "h": 170
+    },
+    {
+      "id": "fuse",
+      "icon": "lucide:git-merge",
+      "color": "cyan",
+      "label": "2. Fuse and Boost",
+      "sublabel": "BM25, dense, RRF, freshness",
+      "t_in": 8,
+      "x": 980,
+      "y": 320,
+      "w": 700,
+      "h": 170
+    },
+    {
+      "id": "cut",
+      "icon": "lucide:list",
+      "color": "green",
+      "label": "3. Top Candidates",
+      "sublabel": "Five in the main run",
+      "t_in": 18,
+      "x": 180,
+      "y": 720,
+      "w": 620,
+      "h": 170
+    },
+    {
+      "id": "pair",
+      "icon": "lucide:scan-search",
+      "color": "orange",
+      "label": "4. Pair Score",
+      "sublabel": "Reorder only that shortlist",
+      "t_in": 30,
+      "x": 980,
+      "y": 720,
+      "w": 700,
+      "h": 170
+    }
+  ],
+  "connectors": [
+    {
+      "from": "role",
+      "to": "fuse",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 8.2
+    },
+    {
+      "from": "fuse",
+      "to": "cut",
+      "type": "curve",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "cut",
+      "to": "pair",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 30.2
+    }
+  ]
+}

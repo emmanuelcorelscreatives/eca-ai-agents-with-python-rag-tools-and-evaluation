@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 62,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "Rerank a shortlist; do not send forbidden chunks"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model",
+      "icon": "lucide:cpu",
+      "color": "cyan",
+      "label": "Learned Cross Encoder",
+      "sublabel": "One score for query plus passage",
+      "t_in": -1,
+      "x": 180,
+      "y": 330,
+      "w": 740,
+      "h": 190
+    },
+    {
+      "id": "cost",
+      "icon": "lucide:timer",
+      "color": "orange",
+      "label": "One Call per Candidate",
+      "sublabel": "Too slow for the whole corpus",
+      "t_in": 10,
+      "x": 1040,
+      "y": 330,
+      "w": 720,
+      "h": 190
+    },
+    {
+      "id": "short",
+      "icon": "lucide:list-ordered",
+      "color": "green",
+      "label": "Shortlist Then Rerank",
+      "sublabel": "Often 20 to 100 candidates",
+      "t_in": 22,
+      "x": 180,
+      "y": 740,
+      "w": 740,
+      "h": 190
+    },
+    {
+      "id": "guard",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "Keep the Role Filter",
+      "sublabel": "Forbidden chunks never enter",
+      "t_in": 34,
+      "x": 1040,
+      "y": 740,
+      "w": 720,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "model",
+      "to": "cost",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 10.2
+    },
+    {
+      "from": "cost",
+      "to": "short",
+      "type": "curve",
+      "color": "green",
+      "t_in": 22.2
+    },
+    {
+      "from": "short",
+      "to": "guard",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 34.2
+    }
+  ]
+}

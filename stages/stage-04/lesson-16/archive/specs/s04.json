@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 50,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Read the Question and the Page Together",
+      "accent": "Together",
+      "accent_color": "cyan",
+      "subtitle": "Shared words shortlist the pages; the pair decides the answer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "stack",
+      "icon": "lucide:files",
+      "color": "cyan",
+      "label": "Candidate Stack",
+      "sublabel": "Sorted by shared words",
+      "t_in": -1,
+      "x": 180,
+      "y": 360,
+      "w": 640,
+      "h": 190
+    },
+    {
+      "id": "log",
+      "icon": "lucide:clipboard-list",
+      "color": "orange",
+      "label": "Logged Requests",
+      "sublabel": "Repeats visitor, join, staff, Wi-Fi",
+      "t_in": 8,
+      "x": 980,
+      "y": 300,
+      "w": 760,
+      "h": 190
+    },
+    {
+      "id": "rule",
+      "icon": "lucide:user-check",
+      "color": "green",
+      "label": "Visitor Rule",
+      "sublabel": "Not admitted to employee wireless",
+      "t_in": 18,
+      "x": 980,
+      "y": 620,
+      "w": 760,
+      "h": 190
+    },
+    {
+      "id": "read",
+      "icon": "lucide:book-open",
+      "color": "cyan",
+      "label": "Read the Pair",
+      "sublabel": "Question plus one page",
+      "t_in": 30,
+      "x": 180,
+      "y": 700,
+      "w": 640,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "stack",
+      "to": "log",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 8.2
+    },
+    {
+      "from": "log",
+      "to": "rule",
+      "type": "curve",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "read",
+      "to": "rule",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 30.2
+    }
+  ]
+}

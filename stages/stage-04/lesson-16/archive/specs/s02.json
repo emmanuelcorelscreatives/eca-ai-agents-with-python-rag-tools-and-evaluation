@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 56,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 16: Rerank the Shortlist",
+      "accent": "Rerank",
+      "accent_color": "cyan",
+      "subtitle": "Fusion gathers candidates; the pair score reorders them"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "l15",
+      "icon": "lucide:list-ordered",
+      "color": "cyan",
+      "label": "Lesson 15 Candidates",
+      "sublabel": "Role filter, fusion, freshness",
+      "t_in": -1,
+      "x": 220,
+      "y": 340,
+      "w": 720,
+      "h": 190
+    },
+    {
+      "id": "short",
+      "icon": "lucide:scissors",
+      "color": "orange",
+      "label": "Top Candidates",
+      "sublabel": "Keep a short fused list",
+      "t_in": 10,
+      "x": 1100,
+      "y": 340,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "pair",
+      "icon": "lucide:scan-search",
+      "color": "green",
+      "label": "Score Each Pair",
+      "sublabel": "Read the query with the chunk",
+      "t_in": 22,
+      "x": 220,
+      "y": 760,
+      "w": 720,
+      "h": 190
+    },
+    {
+      "id": "prec",
+      "icon": "lucide:arrow-up",
+      "color": "orange",
+      "label": "Precision Rerank",
+      "sublabel": "The answering chunk can move up",
+      "t_in": 34,
+      "x": 1100,
+      "y": 760,
+      "w": 700,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "l15",
+      "to": "short",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 10.2
+    },
+    {
+      "from": "short",
+      "to": "pair",
+      "type": "curve",
+      "color": "green",
+      "t_in": 22.2
+    },
+    {
+      "from": "pair",
+      "to": "prec",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 34.2
+    }
+  ]
+}

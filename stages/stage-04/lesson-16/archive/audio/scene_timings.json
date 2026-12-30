@@ -1,0 +1,104 @@
+{
+  "master_duration": 696.505,
+  "short_duration": 25.459,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the top candidate does not answer the question",
+      "start": 0.0,
+      "end": 47.353,
+      "duration": 47.353
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 47.353,
+      "end": 99.825,
+      "duration": 52.473
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: fusion rewards shared words",
+      "start": 99.825,
+      "end": 170.845,
+      "duration": 71.02
+    },
+    {
+      "id": "s04",
+      "title": "Read the question and the page together",
+      "start": 170.845,
+      "end": 217.231,
+      "duration": 46.386
+    },
+    {
+      "id": "s05",
+      "title": "Design: shortlist first, then score each pair",
+      "start": 217.231,
+      "end": 267.144,
+      "duration": 49.913
+    },
+    {
+      "id": "s06",
+      "title": "The pair score, line by line",
+      "start": 267.144,
+      "end": 353.863,
+      "duration": 86.719
+    },
+    {
+      "id": "s07",
+      "title": "Pair scores on the contractor shortlist",
+      "start": 353.863,
+      "end": 406.649,
+      "duration": 52.786
+    },
+    {
+      "id": "s08",
+      "title": "Reranking lifts the visitor rule",
+      "start": 406.649,
+      "end": 455.595,
+      "duration": 48.946
+    },
+    {
+      "id": "s09",
+      "title": "An employee can read the staff guide",
+      "start": 455.595,
+      "end": 508.695,
+      "duration": 53.1
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "start": 508.695,
+      "end": 527.574,
+      "duration": 18.879
+    },
+    {
+      "id": "s11",
+      "title": "A short cutoff cannot recover the answer, then pytest",
+      "start": 527.574,
+      "end": 579.733,
+      "duration": 52.159
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 579.733,
+      "end": 637.012,
+      "duration": 57.279
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 637.012,
+      "end": 688.518,
+      "duration": 51.506
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 688.518,
+      "end": 696.505,
+      "duration": 7.986
+    }
+  ]
+}

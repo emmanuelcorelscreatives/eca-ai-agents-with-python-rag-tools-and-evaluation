@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.26,Default,,0,0,0,,A contractor asks
+Dialogue: 0,0:00:01.26,0:00:02.38,Default,,0,0,0,,whether visitors can
+Dialogue: 0,0:00:02.38,0:00:03.72,Default,,0,0,0,,join the staff Wi-Fi,
+Dialogue: 0,0:00:04.18,0:00:05.36,Default,,0,0,0,,and the candidate list
+Dialogue: 0,0:00:05.36,0:00:06.70,Default,,0,0,0,,puts a help desk log
+Dialogue: 0,0:00:06.70,0:00:06.98,Default,,0,0,0,,first.
+Dialogue: 0,0:00:07.84,0:00:08.96,Default,,0,0,0,,That log repeats the
+Dialogue: 0,0:00:08.96,0:00:09.60,Default,,0,0,0,,question words,
+Dialogue: 0,0:00:10.12,0:00:11.04,Default,,0,0,0,,but it never says
+Dialogue: 0,0:00:11.04,0:00:12.14,Default,,0,0,0,,whether a visitor may
+Dialogue: 0,0:00:12.14,0:00:12.34,Default,,0,0,0,,join.
+Dialogue: 0,0:00:13.10,0:00:14.18,Default,,0,0,0,,The pair score reads the
+Dialogue: 0,0:00:14.18,0:00:15.06,Default,,0,0,0,,question and each
+Dialogue: 0,0:00:15.06,0:00:15.88,Default,,0,0,0,,candidate together,
+Dialogue: 0,0:00:15.88,0:00:17.82,Default,,0,0,0,,and wifi-visitor moves
+Dialogue: 0,0:00:17.82,0:00:18.54,Default,,0,0,0,,to rank 1.
+Dialogue: 0,0:00:19.20,0:00:20.30,Default,,0,0,0,,If the shortlist is cut
+Dialogue: 0,0:00:20.30,0:00:21.08,Default,,0,0,0,,to the top 2,
+Dialogue: 0,0:00:21.62,0:00:22.50,Default,,0,0,0,,that answer is missing,
+Dialogue: 0,0:00:22.50,0:00:24.08,Default,,0,0,0,,and reranking cannot
+Dialogue: 0,0:00:24.08,0:00:24.76,Default,,0,0,0,,bring it back.

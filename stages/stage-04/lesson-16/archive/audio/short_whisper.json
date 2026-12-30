@@ -1,0 +1,603 @@
+{
+  "text": " A contractor asks whether visitors can join the staff Wi-Fi, and a candidate list puts a help desk log first. That log repeats the question words, but it never says whether a visitor may join. The pair score reads the question and each candidate together and Wi-Fi visitor moves to rank 1. If the shortlist is caught to the top two, that answer is missing and re-ranking cannot bring it back.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 6.98,
+      "text": "A contractor asks whether visitors can join the staff Wi-Fi, and a candidate list puts a help desk log first.",
+      "tokens": [
+        50363,
+        317,
+        17195,
+        7893,
+        1771,
+        9692,
+        460,
+        4654,
+        262,
+        3085,
+        11759,
+        12,
+        10547,
+        11,
+        290,
+        257,
+        4540,
+        1351,
+        7584,
+        257,
+        1037,
+        6915,
+        2604,
+        717,
+        13,
+        50738
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19448732822499376,
+      "compression_ratio": 1.6752136752136753,
+      "no_speech_prob": 0.015305665321648121,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.32,
+          "probability": 0.968346893787384
+        },
+        {
+          "word": " contractor",
+          "start": 0.32,
+          "end": 0.62,
+          "probability": 0.9710966944694519
+        },
+        {
+          "word": " asks",
+          "start": 0.62,
+          "end": 1.26,
+          "probability": 0.9891217350959778
+        },
+        {
+          "word": " whether",
+          "start": 1.26,
+          "end": 1.58,
+          "probability": 0.9779605269432068
+        },
+        {
+          "word": " visitors",
+          "start": 1.58,
+          "end": 1.96,
+          "probability": 0.9848363995552063
+        },
+        {
+          "word": " can",
+          "start": 1.96,
+          "end": 2.38,
+          "probability": 0.997214138507843
+        },
+        {
+          "word": " join",
+          "start": 2.38,
+          "end": 2.72,
+          "probability": 0.9940894842147827
+        },
+        {
+          "word": " the",
+          "start": 2.72,
+          "end": 2.92,
+          "probability": 0.9823678731918335
+        },
+        {
+          "word": " staff",
+          "start": 2.92,
+          "end": 3.16,
+          "probability": 0.9748423099517822
+        },
+        {
+          "word": " Wi",
+          "start": 3.16,
+          "end": 3.44,
+          "probability": 0.736011803150177
+        },
+        {
+          "word": "-Fi,",
+          "start": 3.44,
+          "end": 3.72,
+          "probability": 0.9879614114761353
+        },
+        {
+          "word": " and",
+          "start": 4.18,
+          "end": 4.56,
+          "probability": 0.9896531701087952
+        },
+        {
+          "word": " a",
+          "start": 4.56,
+          "end": 4.66,
+          "probability": 0.8438184857368469
+        },
+        {
+          "word": " candidate",
+          "start": 4.66,
+          "end": 4.96,
+          "probability": 0.9670546054840088
+        },
+        {
+          "word": " list",
+          "start": 4.96,
+          "end": 5.36,
+          "probability": 0.9553138613700867
+        },
+        {
+          "word": " puts",
+          "start": 5.36,
+          "end": 5.72,
+          "probability": 0.9910607933998108
+        },
+        {
+          "word": " a",
+          "start": 5.72,
+          "end": 5.96,
+          "probability": 0.9837379455566406
+        },
+        {
+          "word": " help",
+          "start": 5.96,
+          "end": 6.16,
+          "probability": 0.8157151341438293
+        },
+        {
+          "word": " desk",
+          "start": 6.16,
+          "end": 6.38,
+          "probability": 0.8702178597450256
+        },
+        {
+          "word": " log",
+          "start": 6.38,
+          "end": 6.7,
+          "probability": 0.9238165616989136
+        },
+        {
+          "word": " first.",
+          "start": 6.7,
+          "end": 6.98,
+          "probability": 0.9932122230529785
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.84,
+      "end": 12.32,
+      "text": "That log repeats the question words, but it never says whether a visitor may join.",
+      "tokens": [
+        50738,
+        1320,
+        2604,
+        29819,
+        262,
+        1808,
+        2456,
+        11,
+        475,
+        340,
+        1239,
+        1139,
+        1771,
+        257,
+        21493,
+        743,
+        4654,
+        13,
+        51003
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19448732822499376,
+      "compression_ratio": 1.6752136752136753,
+      "no_speech_prob": 0.015305665321648121,
+      "words": [
+        {
+          "word": " That",
+          "start": 7.84,
+          "end": 8.08,
+          "probability": 0.9891547560691833
+        },
+        {
+          "word": " log",
+          "start": 8.08,
+          "end": 8.38,
+          "probability": 0.9912202954292297
+        },
+        {
+          "word": " repeats",
+          "start": 8.38,
+          "end": 8.72,
+          "probability": 0.997031569480896
+        },
+        {
+          "word": " the",
+          "start": 8.72,
+          "end": 8.96,
+          "probability": 0.9991138577461243
+        },
+        {
+          "word": " question",
+          "start": 8.96,
+          "end": 9.16,
+          "probability": 0.9899799823760986
+        },
+        {
+          "word": " words,",
+          "start": 9.16,
+          "end": 9.6,
+          "probability": 0.993127703666687
+        },
+        {
+          "word": " but",
+          "start": 10.12,
+          "end": 10.38,
+          "probability": 0.9968234300613403
+        },
+        {
+          "word": " it",
+          "start": 10.38,
+          "end": 10.5,
+          "probability": 0.9975138902664185
+        },
+        {
+          "word": " never",
+          "start": 10.5,
+          "end": 10.68,
+          "probability": 0.9992939233779907
+        },
+        {
+          "word": " says",
+          "start": 10.68,
+          "end": 11.04,
+          "probability": 0.9864675402641296
+        },
+        {
+          "word": " whether",
+          "start": 11.04,
+          "end": 11.34,
+          "probability": 0.9948421120643616
+        },
+        {
+          "word": " a",
+          "start": 11.34,
+          "end": 11.54,
+          "probability": 0.9978446960449219
+        },
+        {
+          "word": " visitor",
+          "start": 11.54,
+          "end": 11.84,
+          "probability": 0.9930134415626526
+        },
+        {
+          "word": " may",
+          "start": 11.84,
+          "end": 12.14,
+          "probability": 0.996721088886261
+        },
+        {
+          "word": " join.",
+          "start": 12.14,
+          "end": 12.32,
+          "probability": 0.9997228980064392
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 13.1,
+      "end": 18.54,
+      "text": "The pair score reads the question and each candidate together and Wi-Fi visitor moves to rank 1.",
+      "tokens": [
+        51003,
+        383,
+        5166,
+        4776,
+        9743,
+        262,
+        1808,
+        290,
+        1123,
+        4540,
+        1978,
+        290,
+        11759,
+        12,
+        10547,
+        21493,
+        6100,
+        284,
+        4279,
+        352,
+        13,
+        51313
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19448732822499376,
+      "compression_ratio": 1.6752136752136753,
+      "no_speech_prob": 0.015305665321648121,
+      "words": [
+        {
+          "word": " The",
+          "start": 13.1,
+          "end": 13.18,
+          "probability": 0.9909753203392029
+        },
+        {
+          "word": " pair",
+          "start": 13.18,
+          "end": 13.38,
+          "probability": 0.2389804571866989
+        },
+        {
+          "word": " score",
+          "start": 13.38,
+          "end": 13.64,
+          "probability": 0.6303495168685913
+        },
+        {
+          "word": " reads",
+          "start": 13.64,
+          "end": 14.0,
+          "probability": 0.9978263974189758
+        },
+        {
+          "word": " the",
+          "start": 14.0,
+          "end": 14.18,
+          "probability": 0.9983554482460022
+        },
+        {
+          "word": " question",
+          "start": 14.18,
+          "end": 14.48,
+          "probability": 0.9937832355499268
+        },
+        {
+          "word": " and",
+          "start": 14.48,
+          "end": 14.86,
+          "probability": 0.8522109985351562
+        },
+        {
+          "word": " each",
+          "start": 14.86,
+          "end": 15.06,
+          "probability": 0.9990002512931824
+        },
+        {
+          "word": " candidate",
+          "start": 15.06,
+          "end": 15.34,
+          "probability": 0.9991551637649536
+        },
+        {
+          "word": " together",
+          "start": 15.34,
+          "end": 15.88,
+          "probability": 0.9938185811042786
+        },
+        {
+          "word": " and",
+          "start": 15.88,
+          "end": 16.66,
+          "probability": 0.5426172018051147
+        },
+        {
+          "word": " Wi",
+          "start": 16.66,
+          "end": 16.82,
+          "probability": 0.9763294458389282
+        },
+        {
+          "word": "-Fi",
+          "start": 16.82,
+          "end": 17.08,
+          "probability": 0.9974542260169983
+        },
+        {
+          "word": " visitor",
+          "start": 17.08,
+          "end": 17.38,
+          "probability": 0.9816868305206299
+        },
+        {
+          "word": " moves",
+          "start": 17.38,
+          "end": 17.82,
+          "probability": 0.9889033436775208
+        },
+        {
+          "word": " to",
+          "start": 17.82,
+          "end": 18.02,
+          "probability": 0.9984939098358154
+        },
+        {
+          "word": " rank",
+          "start": 18.02,
+          "end": 18.16,
+          "probability": 0.7330242395401001
+        },
+        {
+          "word": " 1.",
+          "start": 18.16,
+          "end": 18.54,
+          "probability": 0.7238186001777649
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 19.2,
+      "end": 24.76,
+      "text": "If the shortlist is caught to the top two, that answer is missing and re-ranking cannot bring it back.",
+      "tokens": [
+        51313,
+        1002,
+        262,
+        1790,
+        4868,
+        318,
+        4978,
+        284,
+        262,
+        1353,
+        734,
+        11,
+        326,
+        3280,
+        318,
+        4814,
+        290,
+        302,
+        12,
+        28405,
+        2314,
+        2222,
+        340,
+        736,
+        13,
+        51623
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19448732822499376,
+      "compression_ratio": 1.6752136752136753,
+      "no_speech_prob": 0.015305665321648121,
+      "words": [
+        {
+          "word": " If",
+          "start": 19.2,
+          "end": 19.38,
+          "probability": 0.9945293068885803
+        },
+        {
+          "word": " the",
+          "start": 19.38,
+          "end": 19.5,
+          "probability": 0.9927914142608643
+        },
+        {
+          "word": " shortlist",
+          "start": 19.5,
+          "end": 19.9,
+          "probability": 0.8337244093418121
+        },
+        {
+          "word": " is",
+          "start": 19.9,
+          "end": 20.08,
+          "probability": 0.9988435506820679
+        },
+        {
+          "word": " caught",
+          "start": 20.08,
+          "end": 20.32,
+          "probability": 0.5464339852333069
+        },
+        {
+          "word": " to",
+          "start": 20.32,
+          "end": 20.5,
+          "probability": 0.9959558844566345
+        },
+        {
+          "word": " the",
+          "start": 20.5,
+          "end": 20.6,
+          "probability": 0.9908040761947632
+        },
+        {
+          "word": " top",
+          "start": 20.6,
+          "end": 20.78,
+          "probability": 0.9734729528427124
+        },
+        {
+          "word": " two,",
+          "start": 20.78,
+          "end": 21.08,
+          "probability": 0.4510364532470703
+        },
+        {
+          "word": " that",
+          "start": 21.66,
+          "end": 21.74,
+          "probability": 0.9975662231445312
+        },
+        {
+          "word": " answer",
+          "start": 21.74,
+          "end": 21.98,
+          "probability": 0.9784925580024719
+        },
+        {
+          "word": " is",
+          "start": 21.98,
+          "end": 22.3,
+          "probability": 0.998298704624176
+        },
+        {
+          "word": " missing",
+          "start": 22.3,
+          "end": 22.52,
+          "probability": 0.9863751530647278
+        },
+        {
+          "word": " and",
+          "start": 22.52,
+          "end": 23.34,
+          "probability": 0.6383463144302368
+        },
+        {
+          "word": " re",
+          "start": 23.34,
+          "end": 23.48,
+          "probability": 0.9936178922653198
+        },
+        {
+          "word": "-ranking",
+          "start": 23.48,
+          "end": 23.74,
+          "probability": 0.72792649269104
+        },
+        {
+          "word": " cannot",
+          "start": 23.74,
+          "end": 24.08,
+          "probability": 0.9439219832420349
+        },
+        {
+          "word": " bring",
+          "start": 24.08,
+          "end": 24.4,
+          "probability": 0.9983686804771423
+        },
+        {
+          "word": " it",
+          "start": 24.4,
+          "end": 24.56,
+          "probability": 0.9990980625152588
+        },
+        {
+          "word": " back.",
+          "start": 24.56,
+          "end": 24.76,
+          "probability": 0.9998297691345215
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

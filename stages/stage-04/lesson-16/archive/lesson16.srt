@@ -1,0 +1,619 @@
+1
+00:00:00,000 --> 00:00:03,320
+A contractor asks whether visitors can join the staff Wi-Fi.
+
+2
+00:00:04,060 --> 00:00:10,080
+The Lesson 15 pipeline has already filtered by role, fused BM25 with the dense
+ranking,
+
+3
+00:00:10,840 --> 00:00:12,040
+and applied the freshness boost.
+
+4
+00:00:12,820 --> 00:00:18,460
+The first candidate is wifi-visitor-log, with a boosted score of 0.0642.
+
+5
+00:00:19,480 --> 00:00:24,080
+That chunk says staff Wi-Fi join requests from visitors are logged by the help desk.
+
+6
+00:00:24,080 --> 00:00:30,080
+It repeats visitors, join, staff, and Wi-Fi, but it never says whether a visitor may
+join.
+
+7
+00:00:30,960 --> 00:00:33,280
+The chunk that does answer is wifi-visitor.
+
+8
+00:00:34,000 --> 00:00:39,120
+It says a visitor is placed on the guest network and is not admitted to the employee
+wireless network.
+
+9
+00:00:39,960 --> 00:00:41,600
+That answer is only candidate 3.
+
+10
+00:00:42,480 --> 00:00:43,740
+Word overlap found the log.
+
+11
+00:00:44,340 --> 00:00:46,660
+It did not check whether the passage answers the question.
+
+12
+00:00:47,240 --> 00:00:47,940
+Welcome back.
+
+13
+00:00:47,940 --> 00:00:54,760
+I am Emmanuel Corels, and this is Lesson 16 of AI Agents with Python 2027.
+
+14
+00:00:55,720 --> 00:01:01,460
+The lab lives in the course repository, in stages, stage 04, lesson 16.
+
+15
+00:01:02,260 --> 00:01:07,840
+It builds on Lesson 14 hybrid retrieval and Lesson 15 access control and freshness.
+
+16
+00:01:08,540 --> 00:01:14,060
+We keep the role filter before ranking, reciprocal rank fusion, and the freshness
+boost.
+
+17
+00:01:14,620 --> 00:01:16,840
+Then we rerank the short candidate list.
+
+18
+00:01:17,620 --> 00:01:22,060
+A cross encoder reads the query and one candidate together and scores that pair.
+
+19
+00:01:22,880 --> 00:01:25,320
+The first stage is cheap and casts a wide net.
+
+20
+00:01:26,160 --> 00:01:30,040
+The reranker is slower, so it only reorders the few candidates that survived.
+
+21
+00:01:30,940 --> 00:01:35,660
+In this lab the pair score is a deterministic stand-in for a learned cross encoder,
+
+22
+00:01:35,660 --> 00:01:38,960
+and we will say exactly how that maps to a production model.
+
+23
+00:01:39,740 --> 00:01:41,800
+Start with the new chunks in the lesson folder.
+
+24
+00:01:41,800 --> 00:01:50,460
+Lines 58 through 71 of chunks dot json add wifi-visitor and wifi-visitor-log.
+
+25
+00:01:51,060 --> 00:01:53,700
+wifi-visitor is the permission rule.
+
+26
+00:01:54,520 --> 00:01:58,680
+wifi-visitor-log is a help desk note about logging requests.
+
+27
+00:01:59,520 --> 00:02:02,280
+Both allow employee, contractor, and admin.
+
+28
+00:02:03,400 --> 00:02:06,800
+Now run the candidates view for a contractor and the visitor question.
+
+29
+00:02:07,800 --> 00:02:08,940
+The corpus has 10 chunks.
+
+30
+00:02:09,720 --> 00:02:11,300
+Eligible before ranking is 7.
+
+31
+00:02:11,880 --> 00:02:17,960
+Removed before ranking is vpn-breakglass, wifi-staff, and wifi-staff-2025.
+
+32
+00:02:18,780 --> 00:02:23,040
+The candidate cutoff is the top 5 after fusion and the freshness boost.
+
+33
+00:02:23,680 --> 00:02:28,120
+Candidate 1 is wifi-visitor-log, boosted 0.0642.
+
+34
+00:02:28,820 --> 00:02:32,960
+Candidate 2 is wifi-guest, boosted 0.0624.
+
+35
+00:02:32,960 --> 00:02:37,840
+Candidate 3 is wifi-visitor, boosted 0.0596.
+
+36
+00:02:38,580 --> 00:02:42,540
+The candidate result says wifi-visitor-log is first before reranking.
+
+37
+00:02:43,220 --> 00:02:45,380
+Fusion is doing its job as a recall step.
+
+38
+00:02:45,940 --> 00:02:47,040
+It gathered related chunks.
+
+39
+00:02:47,800 --> 00:02:50,180
+It did not judge which one answers a permission question.
+
+40
+00:02:50,740 --> 00:02:53,320
+Think of a librarian with a stack of candidate pages.
+
+41
+00:02:54,400 --> 00:02:58,160
+The first pass sorted those pages by how many words they share with the question.
+
+42
+00:02:58,160 --> 00:03:06,020
+A page about logging visitor requests shares visitors, join, staff, and Wi-Fi, so it
+sits on top.
+
+43
+00:03:06,940 --> 00:03:09,740
+Now the librarian reads the question and one page together.
+
+44
+00:03:10,780 --> 00:03:12,740
+The question asks whether visitors can join.
+
+45
+00:03:13,720 --> 00:03:16,000
+The log page talks about logging, not permission.
+
+46
+00:03:17,160 --> 00:03:21,060
+The visitor rule says the visitor is not admitted to the employee wireless network.
+
+47
+00:03:21,920 --> 00:03:23,980
+Reading the pair together changes the order.
+
+48
+00:03:23,980 --> 00:03:28,640
+The shared words still matter, but they no longer decide the answer by themselves.
+
+49
+00:03:29,740 --> 00:03:36,680
+A page that was never pulled into the stack cannot be promoted, because the
+librarian only rereads the candidates already on the desk.
+
+50
+00:03:37,300 --> 00:03:40,620
+The design keeps the Lesson 15 order and adds one step.
+
+51
+00:03:41,520 --> 00:03:45,120
+First, the role filter removes chunks this caller cannot read.
+
+52
+00:03:46,460 --> 00:03:50,660
+Second, BM25 and the dense ranking score only the eligible chunks.
+
+53
+00:03:51,660 --> 00:03:54,860
+Third, reciprocal rank fusion combines those lists.
+
+54
+00:03:55,720 --> 00:03:58,680
+Fourth, the freshness boost adjusts the fused scores.
+
+55
+00:03:59,480 --> 00:04:02,860
+Fifth, keep only the top candidates, five in the main run.
+
+56
+00:04:03,500 --> 00:04:08,180
+Sixth, score each query and candidate pair, then sort by that pair score.
+
+57
+00:04:08,980 --> 00:04:14,420
+The reranker cannot add a chunk that the role filter removed, and it cannot add a
+chunk below the cutoff.
+
+58
+00:04:15,200 --> 00:04:19,460
+If the right chunk never enters the shortlist, reranking cannot recover it.
+
+59
+00:04:19,460 --> 00:04:26,320
+That is why the first stage still has to recall the answer, and the second stage
+only improves precision inside that list.
+
+60
+00:04:27,080 --> 00:04:29,380
+Open the top of cross encoder dot py.
+
+61
+00:04:30,320 --> 00:04:37,500
+The docstring says a bi-encoder, and the Lesson 14 fusion step, scores the query and
+a chunk separately.
+
+62
+00:04:38,520 --> 00:04:41,260
+A cross encoder reads the query and the chunk together.
+
+63
+00:04:42,160 --> 00:04:46,540
+This lab uses a deterministic pair scorer, not a learned cross encoder.
+
+64
+00:04:46,540 --> 00:04:59,820
+The formula is shared content terms, plus 4 if the query asks permission and the
+chunk states a permission decision, minus 3 if the query asks permission and the
+chunk only says a request was logged.
+
+65
+00:05:00,480 --> 00:05:02,880
+Now look at lines 39 through 76.
+
+66
+00:05:03,400 --> 00:05:12,520
+tokens lowercases the text, turns Wi-Fi into wifi, and treats visitors as visitor,
+so the singular and the plural count as the same term.
+
+67
+00:05:12,520 --> 00:05:16,340
+content terms drops stop words such as can and the.
+
+68
+00:05:16,760 --> 00:05:22,340
+asks permission is true when the query says allowed, or when it says can together
+with join or visitor.
+
+69
+00:05:23,200 --> 00:05:29,940
+states decision is true when the chunk contains not admitted, cannot, must use, use
+the guest, or instead.
+
+70
+00:05:30,780 --> 00:05:32,760
+pair score counts the shared content terms.
+
+71
+00:05:33,560 --> 00:05:37,640
+If this is a permission question and the chunk states a decision, it adds 4.
+
+72
+00:05:37,640 --> 00:05:43,640
+If this is a permission question and the chunk says logged without stating a
+decision, it subtracts 3.
+
+73
+00:05:44,320 --> 00:05:53,100
+The returned fields show shared terms, whether the query is a permission question,
+whether the chunk states a decision, whether it is logged only, and the pair score.
+
+74
+00:05:53,780 --> 00:05:56,940
+Run the pair view for the contractor and the visitor question.
+
+75
+00:05:57,720 --> 00:06:03,140
+PAIR wifi-visitor-log shares join, staff, visitor, and wifi.
+
+76
+00:06:03,140 --> 00:06:08,860
+permission question is true. decision is false. logged only is true.
+
+77
+00:06:09,580 --> 00:06:13,640
+The four shared terms minus 3 give pair score 1.0.
+
+78
+00:06:14,380 --> 00:06:19,980
+PAIR wifi-guest shares visitor, decision is false, pair score 1.0.
+
+79
+00:06:19,980 --> 00:06:27,500
+PAIR wifi-visitor shares visitor, decision is true, so 1 plus 4 gives pair score
+5.0.
+
+80
+00:06:27,500 --> 00:06:33,520
+vpn-remote and vpn-split share none, and each pair score is 0.0.
+
+81
+00:06:33,520 --> 00:06:40,920
+The log has the most shared words, and it still loses, because logging a request is
+not an answer to whether visitors can join.
+
+82
+00:06:41,820 --> 00:06:46,060
+The visitor rule shares only visitor, and it wins because it states the decision.
+
+83
+00:06:46,680 --> 00:06:49,140
+Run the rerank view for the same contractor question.
+
+84
+00:06:50,200 --> 00:06:53,840
+Before reranking, candidate 1 is still wifi-visitor-log.
+
+85
+00:06:54,420 --> 00:07:00,860
+After cross encoder reranking, rerank 1 is wifi-visitor, pair score 5.0,
+
+86
+00:07:00,860 --> 00:07:07,120
+was candidate 3. Rerank 2 is wifi-visitor-log, pair score 1.0,
+
+87
+00:07:07,120 --> 00:07:12,760
+was candidate 1. Rerank 3 is wifi-guest, pair score 1.0.
+
+88
+00:07:12,760 --> 00:07:17,100
+The access result says the reranker only saw chunks this role may read.
+
+89
+00:07:17,860 --> 00:07:21,080
+The candidate result says the reranker only reordered the shortlist.
+
+90
+00:07:21,080 --> 00:07:25,360
+The rerank result says wifi-visitor ranks first after reranking.
+
+91
+00:07:26,100 --> 00:07:32,560
+wifi-staff and wifi-staff-2025 stay absent, because the contractor role filter
+removed them before ranking.
+
+92
+00:07:33,280 --> 00:07:34,920
+Reranking does not reopen them.
+
+93
+00:07:35,560 --> 00:07:37,880
+Now run the same visitor question as an employee.
+
+94
+00:07:38,780 --> 00:07:41,980
+Removed before ranking is only vpn-breakglass.
+
+95
+00:07:42,880 --> 00:07:46,640
+The employee may read the staff guides, so they can enter the shortlist.
+
+96
+00:07:46,640 --> 00:07:51,000
+Before reranking, wifi-visitor-log is still first.
+
+97
+00:07:51,820 --> 00:07:58,560
+After reranking, rerank 1 is wifi-staff, pair score 6.0, was candidate 2.
+
+98
+00:07:59,280 --> 00:08:04,480
+That guide says visitors use the guest network instead, and instead counts as a
+permission decision.
+
+99
+00:08:05,540 --> 00:08:06,940
+It also shares staff and visitor.
+
+100
+00:08:07,900 --> 00:08:13,140
+Rerank 2 is wifi-visitor, pair score 5.0, was candidate 4.
+
+101
+00:08:13,140 --> 00:08:17,160
+The log falls to rerank 4, pair score 1.0.
+
+102
+00:08:17,900 --> 00:08:21,760
+The rerank result says wifi-staff ranks first after reranking.
+
+103
+00:08:22,620 --> 00:08:27,940
+The role changes which chunks are eligible, so it can change which answer the
+reranker is allowed to promote.
+
+104
+00:08:28,620 --> 00:08:29,400
+Pause and predict.
+
+105
+00:08:30,400 --> 00:08:33,720
+The next run keeps the contractor role and the same visitor question,
+
+106
+00:08:34,680 --> 00:08:36,240
+but it keeps only the top 2 candidates.
+
+107
+00:08:37,280 --> 00:08:40,460
+wifi-visitor was candidate 3 when the cutoff was 5.
+
+108
+00:08:40,460 --> 00:08:46,800
+If the shortlist stops at 2, can the reranker still move wifi-visitor to rank 1?
+
+109
+00:08:47,500 --> 00:08:49,620
+Here is the candidates view with top 2.
+
+110
+00:08:50,560 --> 00:08:54,320
+The candidate cutoff is top 2 after fusion and the freshness boost.
+
+111
+00:08:55,160 --> 00:08:57,620
+Candidate 1 is wifi-visitor-log.
+
+112
+00:08:58,400 --> 00:09:00,320
+Candidate 2 is wifi-guest.
+
+113
+00:09:01,100 --> 00:09:03,360
+wifi-visitor is not in this shortlist.
+
+114
+00:09:04,280 --> 00:09:06,240
+Now run the rerank view with top 2.
+
+115
+00:09:06,240 --> 00:09:10,620
+After reranking, rerank 1 is still wifi-visitor-log, pair
+
+116
+00:09:11,220 --> 00:09:14,080
+score 1.0, was candidate 1.
+
+117
+00:09:14,880 --> 00:09:18,680
+The rerank result says wifi-visitor-log ranks first after reranking.
+
+118
+00:09:19,480 --> 00:09:21,840
+The reranker did not fail to score the visitor rule.
+
+119
+00:09:22,480 --> 00:09:24,420
+The visitor rule was never handed to it.
+
+120
+00:09:25,100 --> 00:09:28,700
+A cutoff that is too small throws away the answer before the precise scorer runs.
+
+121
+00:09:29,760 --> 00:09:30,480
+Then run pytest. Eight
+
+122
+00:09:30,480 --> 00:09:35,300
+tests pass, including the check that a top 2 cutoff hides wifi-visitor,
+
+123
+00:09:35,300 --> 00:09:38,980
+and the check that reranking does not restore the filtered staff guides.
+
+124
+00:09:39,700 --> 00:09:41,000
+Production reality check.
+
+125
+00:09:41,760 --> 00:09:45,140
+A learned cross encoder concatenates the query and the passage,
+
+126
+00:09:45,860 --> 00:09:50,300
+often with separator tokens, and returns one relevance score for that pair.
+
+127
+00:09:51,180 --> 00:09:56,300
+It can notice negation, the asked entity, and whether the passage actually answers,
+
+128
+00:09:56,300 --> 00:09:58,420
+which separate embeddings miss.
+
+129
+00:09:58,420 --> 00:10:02,920
+It is also expensive, because the model runs once per candidate.
+
+130
+00:10:03,720 --> 00:10:09,440
+So production systems retrieve a shortlist with BM25, dense search, or fusion,
+
+131
+00:10:09,980 --> 00:10:13,840
+often 20 to 100 candidates, and rerank only that shortlist.
+
+132
+00:10:14,520 --> 00:10:18,180
+In this lab, replace pair score with a local cross encoder,
+
+133
+00:10:18,800 --> 00:10:21,100
+such as a sentence transformers CrossEncoder,
+
+134
+00:10:21,660 --> 00:10:25,100
+and keep the role filter, the candidate cutoff, and the sort.
+
+135
+00:10:25,100 --> 00:10:28,060
+Do not send forbidden chunks to the reranker.
+
+136
+00:10:28,420 --> 00:10:32,040
+And do not set the cutoff so small that the right chunk never arrives.
+
+137
+00:10:32,700 --> 00:10:36,200
+Reranking improves precision. It does not repair a recall miss.
+
+138
+00:10:36,940 --> 00:10:37,220
+Recap.
+
+139
+00:10:38,220 --> 00:10:44,180
+For the contractor visitor question, the Lesson 15 candidate list put
+wifi-visitor-log first,
+
+140
+00:10:44,820 --> 00:10:49,840
+boosted 0.0642, even though that chunk only says requests are logged.
+
+141
+00:10:50,840 --> 00:10:55,600
+wifi-visitor, the rule that says a visitor is not admitted, was candidate 3.
+
+142
+00:10:56,320 --> 00:11:00,600
+The pair score counted shared content terms, added 4 for a permission decision,
+
+143
+00:11:01,340 --> 00:11:04,820
+and subtracted 3 when a permission question met a logged-only chunk.
+
+144
+00:11:05,680 --> 00:11:09,260
+wifi-visitor scored 5.0 and moved to rank 1.
+
+145
+00:11:09,920 --> 00:11:19,820
+The log scored 1.0 and fell. An employee, who may read wifi-staff, saw wifi-staff
+first after reranking, with pair score 6.0.
+
+146
+00:11:19,820 --> 00:11:24,780
+With top 2, wifi-visitor was outside the shortlist, so the log stayed first.
+
+147
+00:11:25,500 --> 00:11:27,640
+The reranker only reorders candidates it receives.
+
+148
+00:11:28,680 --> 00:11:30,140
+Thanks for learning with us at the Academy.
+
+149
+00:11:30,960 --> 00:11:35,760
+In the next lesson, we rewrite the query and diagnose why retrieval missed the right
+chunk.

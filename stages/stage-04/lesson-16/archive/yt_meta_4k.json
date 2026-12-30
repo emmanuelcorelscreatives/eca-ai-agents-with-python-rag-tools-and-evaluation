@@ -1,0 +1,19 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 16: Cross-Encoder Reranking",
+  "description": "Lesson 16 of AI Agents with Python 2027: RAG, Tools & Evaluation continues Stage 4, Hybrid RAG: Embeddings, Vector Search and Reranking. A contractor asks whether visitors can join the staff Wi-Fi. After the Lesson 15 role filter, fusion, and freshness boost, the first candidate is wifi-visitor-log. That chunk repeats the question words, but it only says the help desk logs join requests. The answering chunk, wifi-visitor, is candidate 3. The pair score reads the query and each candidate together, adds credit when the chunk states a permission decision, and penalizes a logged-only chunk. wifi-visitor moves to rank 1. An employee, who may read wifi-staff, sees that guide first after reranking. A cutoff of top 2 leaves wifi-visitor outside the shortlist, so reranking cannot bring it back. The pair score is a deterministic stand-in for a learned cross-encoder.\n\nChapters:\n0:00 Cold open: the top candidate does not answer the question\n0:47 Welcome and what you will build\n1:39 Failure first: fusion rewards shared words\n2:50 Read the question and the page together\n3:37 Design: shortlist first, then score each pair\n4:27 The pair score, line by line\n5:53 Pair scores on the contractor shortlist\n6:46 Reranking lifts the visitor rule\n7:35 An employee can read the staff guide\n8:28 Pause and predict\n8:47 A short cutoff cannot recover the answer, then pytest\n9:39 Production reality check\n10:37 Recap\n11:28 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "cross encoder",
+    "reranking",
+    "hybrid search",
+    "rag",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson16.srt",
+  "pinned_comment": "Should the first retrieval stage decide the final order, or should a reranker read the question and each candidate together? Share how you choose the shortlist size."
+}

@@ -1,0 +1,33 @@
+{
+  "lesson": 16,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 16: Cross-Encoder Reranking",
+    "url": "https://youtu.be/Yjue9yq-jvw",
+    "visibility": "members",
+    "processing": "still processing"
+  },
+  "youtube_short": {
+    "title": "Rerank the Pair? Shared Words Miss the Answer (2027)",
+    "url": "https://youtube.com/shorts/vf9swf4B85c",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 4,
+    "section_title": "Stage 4: Hybrid RAG \u2014 Embeddings, Vector Search & Reranking (2027)",
+    "lecture": 16,
+    "placement": "end of Section 4",
+    "title": "Lesson 16: Cross-Encoder Reranking for Precision (2027)",
+    "resources": [
+      "Lesson_16_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "Keep lesson16 until processing is confirmed"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

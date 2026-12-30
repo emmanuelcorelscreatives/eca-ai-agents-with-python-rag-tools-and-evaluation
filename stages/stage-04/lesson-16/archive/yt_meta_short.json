@@ -1,0 +1,15 @@
+{
+  "title": "Rerank the Pair? Shared Words Miss the Answer (2027)",
+  "description": "A contractor asks whether visitors can join the staff Wi-Fi, and the candidate list puts a help desk log first. The pair score reads the question and each candidate together, and wifi-visitor moves to rank 1. If the shortlist is cut to the top 2, that answer is missing, and reranking cannot bring it back.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "reranking"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you trust the candidate that shares the most words, or reread the question with each candidate before you choose? Tell us below."
+}

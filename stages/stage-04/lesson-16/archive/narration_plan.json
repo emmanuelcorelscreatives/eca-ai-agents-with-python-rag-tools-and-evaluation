@@ -1,0 +1,90 @@
+{
+  "lesson": 16,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the top candidate does not answer the question",
+      "visual": "terminal",
+      "text": "A contractor asks whether visitors can join the staff Wi-Fi. The Lesson 15 pipeline has already filtered by role, fused BM25 with the dense ranking, and applied the freshness boost. The first candidate is wifi-visitor-log, with a boosted score of 0.0642. That chunk says staff Wi-Fi join requests from visitors are logged by the help desk. It repeats visitors, join, staff, and Wi-Fi, but it never says whether a visitor may join. The chunk that does answer is wifi-visitor. It says a visitor is placed on the guest network and is not admitted to the employee wireless network. That answer is only candidate 3. Word overlap found the log. It did not check whether the passage answers the question."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "motion",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 16 of AI Agents with Python 2027. The lab lives in the course repository, in stages, stage 04, lesson 16. It builds on Lesson 14 hybrid retrieval and Lesson 15 access control and freshness. We keep the role filter before ranking, reciprocal rank fusion, and the freshness boost. Then we rerank the short candidate list. A cross encoder reads the query and one candidate together and scores that pair. The first stage is cheap and casts a wide net. The reranker is slower, so it only reorders the few candidates that survived. In this lab the pair score is a deterministic stand-in for a learned cross encoder, and we will say exactly how that maps to a production model."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: fusion rewards shared words",
+      "visual": "terminal",
+      "text": "Start with the new chunks in the lesson folder. Lines 58 through 71 of chunks dot json add wifi-visitor and wifi-visitor-log. wifi-visitor is the permission rule. wifi-visitor-log is a help desk note about logging requests. Both allow employee, contractor, and admin. Now run the candidates view for a contractor and the visitor question. The corpus has 10 chunks. Eligible before ranking is 7. Removed before ranking is vpn-breakglass, wifi-staff, and wifi-staff-2025. The candidate cutoff is the top 5 after fusion and the freshness boost. Candidate 1 is wifi-visitor-log, boosted 0.0642. Candidate 2 is wifi-guest, boosted 0.0624. Candidate 3 is wifi-visitor, boosted 0.0596. The candidate result says wifi-visitor-log is first before reranking. Fusion is doing its job as a recall step. It gathered related chunks. It did not judge which one answers a permission question."
+    },
+    {
+      "id": "s04",
+      "title": "Read the question and the page together",
+      "visual": "motion",
+      "text": "Think of a librarian with a stack of candidate pages. The first pass sorted those pages by how many words they share with the question. A page about logging visitor requests shares visitors, join, staff, and Wi-Fi, so it sits on top. Now the librarian reads the question and one page together. The question asks whether visitors can join. The log page talks about logging, not permission. The visitor rule says the visitor is not admitted to the employee wireless network. Reading the pair together changes the order. The shared words still matter, but they no longer decide the answer by themselves. A page that was never pulled into the stack cannot be promoted, because the librarian only rereads the candidates already on the desk."
+    },
+    {
+      "id": "s05",
+      "title": "Design: shortlist first, then score each pair",
+      "visual": "motion",
+      "text": "The design keeps the Lesson 15 order and adds one step. First, the role filter removes chunks this caller cannot read. Second, BM25 and the dense ranking score only the eligible chunks. Third, reciprocal rank fusion combines those lists. Fourth, the freshness boost adjusts the fused scores. Fifth, keep only the top candidates, five in the main run. Sixth, score each query and candidate pair, then sort by that pair score. The reranker cannot add a chunk that the role filter removed, and it cannot add a chunk below the cutoff. If the right chunk never enters the shortlist, reranking cannot recover it. That is why the first stage still has to recall the answer, and the second stage only improves precision inside that list."
+    },
+    {
+      "id": "s06",
+      "title": "The pair score, line by line",
+      "visual": "terminal",
+      "text": "Open the top of cross encoder dot py. The docstring says a bi-encoder, and the Lesson 14 fusion step, scores the query and a chunk separately. A cross encoder reads the query and the chunk together. This lab uses a deterministic pair scorer, not a learned cross encoder. The formula is shared content terms, plus 4 if the query asks permission and the chunk states a permission decision, minus 3 if the query asks permission and the chunk only says a request was logged. Now look at lines 39 through 76. tokens lowercases the text, turns Wi-Fi into wifi, and treats visitors as visitor, so the singular and the plural count as the same term. content terms drops stop words such as can and the. asks permission is true when the query says allowed, or when it says can together with join or visitor. states decision is true when the chunk contains not admitted, cannot, must use, use the guest, or instead. pair score counts the shared content terms. If this is a permission question and the chunk states a decision, it adds 4. If this is a permission question and the chunk says logged without stating a decision, it subtracts 3. The returned fields show shared terms, whether the query is a permission question, whether the chunk states a decision, whether it is logged only, and the pair score."
+    },
+    {
+      "id": "s07",
+      "title": "Pair scores on the contractor shortlist",
+      "visual": "terminal",
+      "text": "Run the pair view for the contractor and the visitor question. PAIR wifi-visitor-log shares join, staff, visitor, and wifi. permission question is true. decision is false. logged only is true. The four shared terms minus 3 give pair score 1.0. PAIR wifi-guest shares visitor, decision is false, pair score 1.0. PAIR wifi-visitor shares visitor, decision is true, so 1 plus 4 gives pair score 5.0. vpn-remote and vpn-split share none, and each pair score is 0.0. The log has the most shared words, and it still loses, because logging a request is not an answer to whether visitors can join. The visitor rule shares only visitor, and it wins because it states the decision."
+    },
+    {
+      "id": "s08",
+      "title": "Reranking lifts the visitor rule",
+      "visual": "terminal",
+      "text": "Run the rerank view for the same contractor question. Before reranking, candidate 1 is still wifi-visitor-log. After cross encoder reranking, rerank 1 is wifi-visitor, pair score 5.0, was candidate 3. Rerank 2 is wifi-visitor-log, pair score 1.0, was candidate 1. Rerank 3 is wifi-guest, pair score 1.0. The access result says the reranker only saw chunks this role may read. The candidate result says the reranker only reordered the shortlist. The rerank result says wifi-visitor ranks first after reranking. wifi-staff and wifi-staff-2025 stay absent, because the contractor role filter removed them before ranking. Reranking does not reopen them."
+    },
+    {
+      "id": "s09",
+      "title": "An employee can read the staff guide",
+      "visual": "terminal",
+      "text": "Now run the same visitor question as an employee. Removed before ranking is only vpn-breakglass. The employee may read the staff guides, so they can enter the shortlist. Before reranking, wifi-visitor-log is still first. After reranking, rerank 1 is wifi-staff, pair score 6.0, was candidate 2. That guide says visitors use the guest network instead, and instead counts as a permission decision. It also shares staff and visitor. Rerank 2 is wifi-visitor, pair score 5.0, was candidate 4. The log falls to rerank 4, pair score 1.0. The rerank result says wifi-staff ranks first after reranking. The role changes which chunks are eligible, so it can change which answer the reranker is allowed to promote."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "visual": "terminal",
+      "text": "Pause and predict. The next run keeps the contractor role and the same visitor question, but it keeps only the top 2 candidates. wifi-visitor was candidate 3 when the cutoff was 5. If the shortlist stops at 2, can the reranker still move wifi-visitor to rank 1?"
+    },
+    {
+      "id": "s11",
+      "title": "A short cutoff cannot recover the answer, then pytest",
+      "visual": "terminal",
+      "text": "Here is the candidates view with top 2. The candidate cutoff is top 2 after fusion and the freshness boost. Candidate 1 is wifi-visitor-log. Candidate 2 is wifi-guest. wifi-visitor is not in this shortlist. Now run the rerank view with top 2. After reranking, rerank 1 is still wifi-visitor-log, pair score 1.0, was candidate 1. The rerank result says wifi-visitor-log ranks first after reranking. The reranker did not fail to score the visitor rule. The visitor rule was never handed to it. A cutoff that is too small throws away the answer before the precise scorer runs. Then run pytest. Eight tests pass, including the check that a top 2 cutoff hides wifi-visitor, and the check that reranking does not restore the filtered staff guides."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "visual": "motion",
+      "text": "Production reality check. A learned cross encoder concatenates the query and the passage, often with separator tokens, and returns one relevance score for that pair. It can notice negation, the asked entity, and whether the passage actually answers, which separate embeddings miss. It is also expensive, because the model runs once per candidate. So production systems retrieve a shortlist with BM25, dense search, or fusion, often 20 to 100 candidates, and rerank only that shortlist. In this lab, replace pair score with a local cross encoder, such as a sentence transformers CrossEncoder, and keep the role filter, the candidate cutoff, and the sort. Do not send forbidden chunks to the reranker. And do not set the cutoff so small that the right chunk never arrives. Reranking improves precision. It does not repair a recall miss."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "visual": "recap",
+      "text": "Recap. For the contractor visitor question, the Lesson 15 candidate list put wifi-visitor-log first, boosted 0.0642, even though that chunk only says requests are logged. wifi-visitor, the rule that says a visitor is not admitted, was candidate 3. The pair score counted shared content terms, added 4 for a permission decision, and subtracted 3 when a permission question met a logged-only chunk. wifi-visitor scored 5.0 and moved to rank 1. The log scored 1.0 and fell. An employee, who may read wifi-staff, saw wifi-staff first after reranking, with pair score 6.0. With top 2, wifi-visitor was outside the shortlist, so the log stayed first. The reranker only reorders candidates it receives."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "visual": "outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we rewrite the query and diagnose why retrieval missed the right chunk."
+    }
+  ]
+}

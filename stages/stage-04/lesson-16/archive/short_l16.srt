@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:01,260
+A contractor asks
+
+2
+00:00:01,260 --> 00:00:02,380
+whether visitors can
+
+3
+00:00:02,380 --> 00:00:03,720
+join the staff Wi-Fi,
+
+4
+00:00:04,180 --> 00:00:05,360
+and the candidate list
+
+5
+00:00:05,360 --> 00:00:06,700
+puts a help desk log
+
+6
+00:00:06,700 --> 00:00:06,980
+first.
+
+7
+00:00:07,840 --> 00:00:08,960
+That log repeats the
+
+8
+00:00:08,960 --> 00:00:09,600
+question words,
+
+9
+00:00:10,120 --> 00:00:11,040
+but it never says
+
+10
+00:00:11,040 --> 00:00:12,140
+whether a visitor may
+
+11
+00:00:12,140 --> 00:00:12,340
+join.
+
+12
+00:00:13,100 --> 00:00:14,180
+The pair score reads the
+
+13
+00:00:14,180 --> 00:00:15,060
+question and each
+
+14
+00:00:15,060 --> 00:00:15,880
+candidate together,
+
+15
+00:00:15,880 --> 00:00:17,820
+and wifi-visitor moves
+
+16
+00:00:17,820 --> 00:00:18,540
+to rank 1.
+
+17
+00:00:19,200 --> 00:00:20,300
+If the shortlist is cut
+
+18
+00:00:20,300 --> 00:00:21,080
+to the top 2,
+
+19
+00:00:21,620 --> 00:00:22,500
+that answer is missing,
+
+20
+00:00:22,500 --> 00:00:24,080
+and reranking cannot
+
+21
+00:00:24,080 --> 00:00:24,760
+bring it back.

@@ -1,0 +1,1028 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "A contractor asks whether visitors can join the staff Wi-Fi, and the candidate list puts a help desk log first. That log repeats the question words, but it never says whether a visitor may join. The pair score reads the question and each candidate together, and wifi-visitor moves to rank 1. If the shortlist is cut to the top 2, that answer is missing, and reranking cannot bring it back.",
+  "audio_path": "/workspace/ai-agents-2027/lesson16/audio/lesson16_short.wav",
+  "audio_duration": 25.459,
+  "ass_path": "/workspace/ai-agents-2027/lesson16/short_l16.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson16/short_l16.srt",
+  "alignment_stats": {
+    "total_auth_words": 70,
+    "exact_matches": 67,
+    "bracketed_matches": 3,
+    "interpolated": 0,
+    "exact_ratio": 0.9571,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "A",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "contractor",
+      "start": 0.32,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "asks",
+      "start": 0.62,
+      "end": 1.26,
+      "match": "exact"
+    },
+    {
+      "word": "whether",
+      "start": 1.26,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "visitors",
+      "start": 1.58,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 1.96,
+      "end": 2.38,
+      "match": "exact"
+    },
+    {
+      "word": "join",
+      "start": 2.38,
+      "end": 2.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.72,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "staff",
+      "start": 2.92,
+      "end": 3.16,
+      "match": "exact"
+    },
+    {
+      "word": "Wi-Fi,",
+      "start": 3.16,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.18,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.56,
+      "end": 4.66,
+      "match": "bracketed"
+    },
+    {
+      "word": "candidate",
+      "start": 4.66,
+      "end": 4.96,
+      "match": "exact"
+    },
+    {
+      "word": "list",
+      "start": 4.96,
+      "end": 5.36,
+      "match": "exact"
+    },
+    {
+      "word": "puts",
+      "start": 5.36,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.72,
+      "end": 5.96,
+      "match": "exact"
+    },
+    {
+      "word": "help",
+      "start": 5.96,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "desk",
+      "start": 6.16,
+      "end": 6.38,
+      "match": "exact"
+    },
+    {
+      "word": "log",
+      "start": 6.38,
+      "end": 6.7,
+      "match": "exact"
+    },
+    {
+      "word": "first.",
+      "start": 6.7,
+      "end": 6.98,
+      "match": "exact"
+    },
+    {
+      "word": "That",
+      "start": 7.84,
+      "end": 8.08,
+      "match": "exact"
+    },
+    {
+      "word": "log",
+      "start": 8.08,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "repeats",
+      "start": 8.38,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.72,
+      "end": 8.96,
+      "match": "exact"
+    },
+    {
+      "word": "question",
+      "start": 8.96,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "words,",
+      "start": 9.16,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "but",
+      "start": 10.12,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 10.38,
+      "end": 10.5,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 10.5,
+      "end": 10.68,
+      "match": "exact"
+    },
+    {
+      "word": "says",
+      "start": 10.68,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "whether",
+      "start": 11.04,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 11.34,
+      "end": 11.54,
+      "match": "exact"
+    },
+    {
+      "word": "visitor",
+      "start": 11.54,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "may",
+      "start": 11.84,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "join.",
+      "start": 12.14,
+      "end": 12.32,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 13.1,
+      "end": 13.18,
+      "match": "exact"
+    },
+    {
+      "word": "pair",
+      "start": 13.18,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "score",
+      "start": 13.38,
+      "end": 13.64,
+      "match": "exact"
+    },
+    {
+      "word": "reads",
+      "start": 13.64,
+      "end": 14.0,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.0,
+      "end": 14.18,
+      "match": "exact"
+    },
+    {
+      "word": "question",
+      "start": 14.18,
+      "end": 14.48,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.48,
+      "end": 14.86,
+      "match": "exact"
+    },
+    {
+      "word": "each",
+      "start": 14.86,
+      "end": 15.06,
+      "match": "exact"
+    },
+    {
+      "word": "candidate",
+      "start": 15.06,
+      "end": 15.34,
+      "match": "exact"
+    },
+    {
+      "word": "together,",
+      "start": 15.34,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.88,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "wifi-visitor",
+      "start": 17.08,
+      "end": 17.38,
+      "match": "exact"
+    },
+    {
+      "word": "moves",
+      "start": 17.38,
+      "end": 17.82,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 17.82,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "rank",
+      "start": 18.02,
+      "end": 18.16,
+      "match": "exact"
+    },
+    {
+      "word": "1.",
+      "start": 18.16,
+      "end": 18.54,
+      "match": "exact"
+    },
+    {
+      "word": "If",
+      "start": 19.2,
+      "end": 19.38,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.38,
+      "end": 19.5,
+      "match": "exact"
+    },
+    {
+      "word": "shortlist",
+      "start": 19.5,
+      "end": 19.9,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 19.9,
+      "end": 20.08,
+      "match": "exact"
+    },
+    {
+      "word": "cut",
+      "start": 20.08,
+      "end": 20.3,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 20.3,
+      "end": 20.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.5,
+      "end": 20.6,
+      "match": "exact"
+    },
+    {
+      "word": "top",
+      "start": 20.6,
+      "end": 20.78,
+      "match": "exact"
+    },
+    {
+      "word": "2,",
+      "start": 20.78,
+      "end": 21.08,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 21.62,
+      "end": 21.76,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 21.76,
+      "end": 21.96,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 21.96,
+      "end": 22.3,
+      "match": "exact"
+    },
+    {
+      "word": "missing,",
+      "start": 22.3,
+      "end": 22.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.5,
+      "end": 23.34,
+      "match": "exact"
+    },
+    {
+      "word": "reranking",
+      "start": 23.34,
+      "end": 23.74,
+      "match": "bracketed"
+    },
+    {
+      "word": "cannot",
+      "start": 23.74,
+      "end": 24.08,
+      "match": "exact"
+    },
+    {
+      "word": "bring",
+      "start": 24.08,
+      "end": 24.4,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 24.4,
+      "end": 24.54,
+      "match": "bracketed"
+    },
+    {
+      "word": "back.",
+      "start": 24.54,
+      "end": 24.76,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.26,
+      "text": "A contractor asks",
+      "words": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.32,
+          "match": "exact"
+        },
+        {
+          "word": "contractor",
+          "start": 0.32,
+          "end": 0.62,
+          "match": "exact"
+        },
+        {
+          "word": "asks",
+          "start": 0.62,
+          "end": 1.26,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.26,
+      "end": 2.38,
+      "text": "whether visitors can",
+      "words": [
+        {
+          "word": "whether",
+          "start": 1.26,
+          "end": 1.58,
+          "match": "exact"
+        },
+        {
+          "word": "visitors",
+          "start": 1.58,
+          "end": 1.96,
+          "match": "exact"
+        },
+        {
+          "word": "can",
+          "start": 1.96,
+          "end": 2.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.38,
+      "end": 3.72,
+      "text": "join the staff Wi-Fi,",
+      "words": [
+        {
+          "word": "join",
+          "start": 2.38,
+          "end": 2.72,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 2.72,
+          "end": 2.92,
+          "match": "exact"
+        },
+        {
+          "word": "staff",
+          "start": 2.92,
+          "end": 3.16,
+          "match": "exact"
+        },
+        {
+          "word": "Wi-Fi,",
+          "start": 3.16,
+          "end": 3.72,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 4.18,
+      "end": 5.36,
+      "text": "and the candidate list",
+      "words": [
+        {
+          "word": "and",
+          "start": 4.18,
+          "end": 4.56,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 4.56,
+          "end": 4.66,
+          "match": "bracketed"
+        },
+        {
+          "word": "candidate",
+          "start": 4.66,
+          "end": 4.96,
+          "match": "exact"
+        },
+        {
+          "word": "list",
+          "start": 4.96,
+          "end": 5.36,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.36,
+      "end": 6.7,
+      "text": "puts a help desk log",
+      "words": [
+        {
+          "word": "puts",
+          "start": 5.36,
+          "end": 5.72,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 5.72,
+          "end": 5.96,
+          "match": "exact"
+        },
+        {
+          "word": "help",
+          "start": 5.96,
+          "end": 6.16,
+          "match": "exact"
+        },
+        {
+          "word": "desk",
+          "start": 6.16,
+          "end": 6.38,
+          "match": "exact"
+        },
+        {
+          "word": "log",
+          "start": 6.38,
+          "end": 6.7,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.7,
+      "end": 6.98,
+      "text": "first.",
+      "words": [
+        {
+          "word": "first.",
+          "start": 6.7,
+          "end": 6.98,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.84,
+      "end": 8.96,
+      "text": "That log repeats the",
+      "words": [
+        {
+          "word": "That",
+          "start": 7.84,
+          "end": 8.08,
+          "match": "exact"
+        },
+        {
+          "word": "log",
+          "start": 8.08,
+          "end": 8.38,
+          "match": "exact"
+        },
+        {
+          "word": "repeats",
+          "start": 8.38,
+          "end": 8.72,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 8.72,
+          "end": 8.96,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 8.96,
+      "end": 9.6,
+      "text": "question words,",
+      "words": [
+        {
+          "word": "question",
+          "start": 8.96,
+          "end": 9.16,
+          "match": "exact"
+        },
+        {
+          "word": "words,",
+          "start": 9.16,
+          "end": 9.6,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 10.12,
+      "end": 11.04,
+      "text": "but it never says",
+      "words": [
+        {
+          "word": "but",
+          "start": 10.12,
+          "end": 10.38,
+          "match": "exact"
+        },
+        {
+          "word": "it",
+          "start": 10.38,
+          "end": 10.5,
+          "match": "exact"
+        },
+        {
+          "word": "never",
+          "start": 10.5,
+          "end": 10.68,
+          "match": "exact"
+        },
+        {
+          "word": "says",
+          "start": 10.68,
+          "end": 11.04,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 11.04,
+      "end": 12.14,
+      "text": "whether a visitor may",
+      "words": [
+        {
+          "word": "whether",
+          "start": 11.04,
+          "end": 11.34,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 11.34,
+          "end": 11.54,
+          "match": "exact"
+        },
+        {
+          "word": "visitor",
+          "start": 11.54,
+          "end": 11.84,
+          "match": "exact"
+        },
+        {
+          "word": "may",
+          "start": 11.84,
+          "end": 12.14,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 12.14,
+      "end": 12.34,
+      "text": "join.",
+      "words": [
+        {
+          "word": "join.",
+          "start": 12.14,
+          "end": 12.32,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 13.1,
+      "end": 14.18,
+      "text": "The pair score reads the",
+      "words": [
+        {
+          "word": "The",
+          "start": 13.1,
+          "end": 13.18,
+          "match": "exact"
+        },
+        {
+          "word": "pair",
+          "start": 13.18,
+          "end": 13.38,
+          "match": "exact"
+        },
+        {
+          "word": "score",
+          "start": 13.38,
+          "end": 13.64,
+          "match": "exact"
+        },
+        {
+          "word": "reads",
+          "start": 13.64,
+          "end": 14.0,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 14.0,
+          "end": 14.18,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 14.18,
+      "end": 15.06,
+      "text": "question and each",
+      "words": [
+        {
+          "word": "question",
+          "start": 14.18,
+          "end": 14.48,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 14.48,
+          "end": 14.86,
+          "match": "exact"
+        },
+        {
+          "word": "each",
+          "start": 14.86,
+          "end": 15.06,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 15.06,
+      "end": 15.88,
+      "text": "candidate together,",
+      "words": [
+        {
+          "word": "candidate",
+          "start": 15.06,
+          "end": 15.34,
+          "match": "exact"
+        },
+        {
+          "word": "together,",
+          "start": 15.34,
+          "end": 15.88,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 15.88,
+      "end": 17.82,
+      "text": "and wifi-visitor moves",
+      "words": [
+        {
+          "word": "and",
+          "start": 15.88,
+          "end": 16.66,
+          "match": "exact"
+        },
+        {
+          "word": "wifi-visitor",
+          "start": 17.08,
+          "end": 17.38,
+          "match": "exact"
+        },
+        {
+          "word": "moves",
+          "start": 17.38,
+          "end": 17.82,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 17.82,
+      "end": 18.54,
+      "text": "to rank 1.",
+      "words": [
+        {
+          "word": "to",
+          "start": 17.82,
+          "end": 18.02,
+          "match": "exact"
+        },
+        {
+          "word": "rank",
+          "start": 18.02,
+          "end": 18.16,
+          "match": "exact"
+        },
+        {
+          "word": "1.",
+          "start": 18.16,
+          "end": 18.54,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 19.2,
+      "end": 20.3,
+      "text": "If the shortlist is cut",
+      "words": [
+        {
+          "word": "If",
+          "start": 19.2,
+          "end": 19.38,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 19.38,
+          "end": 19.5,
+          "match": "exact"
+        },
+        {
+          "word": "shortlist",
+          "start": 19.5,
+          "end": 19.9,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 19.9,
+          "end": 20.08,
+          "match": "exact"
+        },
+        {
+          "word": "cut",
+          "start": 20.08,
+          "end": 20.3,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "start": 20.3,
+      "end": 21.08,
+      "text": "to the top 2,",
+      "words": [
+        {
+          "word": "to",
+          "start": 20.3,
+          "end": 20.5,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 20.5,
+          "end": 20.6,
+          "match": "exact"
+        },
+        {
+          "word": "top",
+          "start": 20.6,
+          "end": 20.78,
+          "match": "exact"
+        },
+        {
+          "word": "2,",
+          "start": 20.78,
+          "end": 21.08,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "start": 21.62,
+      "end": 22.5,
+      "text": "that answer is missing,",
+      "words": [
+        {
+          "word": "that",
+          "start": 21.62,
+          "end": 21.76,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 21.76,
+          "end": 21.96,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 21.96,
+          "end": 22.3,
+          "match": "exact"
+        },
+        {
+          "word": "missing,",
+          "start": 22.3,
+          "end": 22.5,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "start": 22.5,
+      "end": 24.08,
+      "text": "and reranking cannot",
+      "words": [
+        {
+          "word": "and",
+          "start": 22.5,
+          "end": 23.34,
+          "match": "exact"
+        },
+        {
+          "word": "reranking",
+          "start": 23.34,
+          "end": 23.74,
+          "match": "bracketed"
+        },
+        {
+          "word": "cannot",
+          "start": 23.74,
+          "end": 24.08,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "start": 24.08,
+      "end": 24.76,
+      "text": "bring it back.",
+      "words": [
+        {
+          "word": "bring",
+          "start": 24.08,
+          "end": 24.4,
+          "match": "exact"
+        },
+        {
+          "word": "it",
+          "start": 24.4,
+          "end": 24.54,
+          "match": "bracketed"
+        },
+        {
+          "word": "back.",
+          "start": 24.54,
+          "end": 24.76,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}
