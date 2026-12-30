@@ -1,0 +1,15 @@
+{
+  "title": "Direct Call Submitted the Ticket Twice? Publish an MCP Tool (2027)",
+  "description": "A direct call can submit the same ticket twice. The naive handler submits ticket D-3001, then submits ticket D-3002 for the same summary, printer is offline. The MCP server publishes draft ticket with an idempotency key. The same key replays draft D-3001, and drafts stored stays 1.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #mcp #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "mcp",
+    "tool server"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you let a direct retry submit a second ticket? Tell us below."
+}

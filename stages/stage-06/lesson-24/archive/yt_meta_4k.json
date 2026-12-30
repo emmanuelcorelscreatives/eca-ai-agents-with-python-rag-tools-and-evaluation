@@ -1,0 +1,79 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 24: Python MCP Tool Server",
+  "description": "Lesson 24 of AI Agents with Python 2027: RAG, Tools & Evaluation continues Stage 6, Tool Calling, MCP Servers & Custom Agent Loops. It builds a Python MCP tool server that exposes search and ticket-draft tools.\n\nA direct call has no published tool list. The naive handler submits ticket D-3001 and then submits ticket D-3002 for the same summary, Printer is offline. The MCP server publishes search_knowledge as read-only and draft_ticket as a write that requires an idempotency key. Listing tools shows the names, required inputs, and annotations. A retry with the same key replays draft D-3001. A missing key and a numeric summary are errors.\n\nChapters:\n0:00 Cold open: a direct call submitted the ticket twice\n0:31 Welcome and what an MCP tool server adds\n1:35 Failure first: a retry submits twice, and an unknown tool claims success\n2:34 A service counter that posts its menu\n3:25 Design: publish the tools, validate the inputs, then search or draft\n4:34 Knowledge articles and ticket drafts, line by line\n5:58 The naive handler, line by line\n6:47 The MCP server, line by line\n8:11 Listing the published tools\n8:57 Search the knowledge base and draft one ticket\n9:33 Pause and predict a missing idempotency key\n9:54 Retry, missing key, wrong type, conflict, and pytest\n11:05 Production reality check\n11:53 Recap\n12:42 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "mcp",
+    "model context protocol",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson24.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: a direct call submitted the ticket twice"
+    },
+    {
+      "start": "0:31",
+      "title": "Welcome and what an MCP tool server adds"
+    },
+    {
+      "start": "1:35",
+      "title": "Failure first: a retry submits twice, and an unknown tool claims success"
+    },
+    {
+      "start": "2:34",
+      "title": "A service counter that posts its menu"
+    },
+    {
+      "start": "3:25",
+      "title": "Design: publish the tools, validate the inputs, then search or draft"
+    },
+    {
+      "start": "4:34",
+      "title": "Knowledge articles and ticket drafts, line by line"
+    },
+    {
+      "start": "5:58",
+      "title": "The naive handler, line by line"
+    },
+    {
+      "start": "6:47",
+      "title": "The MCP server, line by line"
+    },
+    {
+      "start": "8:11",
+      "title": "Listing the published tools"
+    },
+    {
+      "start": "8:57",
+      "title": "Search the knowledge base and draft one ticket"
+    },
+    {
+      "start": "9:33",
+      "title": "Pause and predict a missing idempotency key"
+    },
+    {
+      "start": "9:54",
+      "title": "Retry, missing key, wrong type, conflict, and pytest"
+    },
+    {
+      "start": "11:05",
+      "title": "Production reality check"
+    },
+    {
+      "start": "11:53",
+      "title": "Recap"
+    },
+    {
+      "start": "12:42",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "If another program can call your ticket tool directly, would you let a retry submit a second ticket, or would you publish the tool through an MCP server that checks the schema and the idempotency key? Share the check you would refuse to skip."
+}

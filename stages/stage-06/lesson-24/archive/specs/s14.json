@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 52,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "Keep the order, even when a model drafts"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:shield",
+      "color": "cyan",
+      "label": "Filter Before Ranking",
+      "sublabel": "Access is a boundary",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:ban",
+      "color": "orange",
+      "label": "Rank Is Not Permission",
+      "sublabel": "Do not copy the top chunk",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:file-check",
+      "color": "green",
+      "label": "Verify After the Draft",
+      "sublabel": "Exact span and support",
+      "t_in": 16,
+      "x": 430,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:scroll-text",
+      "color": "cyan",
+      "label": "Log Each Stage",
+      "sublabel": "Rewrite, roles, decision, check",
+      "t_in": 30,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 30.2
+    }
+  ]
+}

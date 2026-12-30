@@ -1,0 +1,111 @@
+{
+  "master_duration": 771.364,
+  "short_duration": 22.56,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a direct call submitted the ticket twice",
+      "start": 0.0,
+      "end": 31.993,
+      "duration": 31.993
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what an MCP tool server adds",
+      "start": 31.993,
+      "end": 95.672,
+      "duration": 63.679
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: a retry submits twice, and an unknown tool claims success",
+      "start": 95.672,
+      "end": 154.231,
+      "duration": 58.559
+    },
+    {
+      "id": "s04",
+      "title": "A service counter that posts its menu",
+      "start": 154.231,
+      "end": 205.424,
+      "duration": 51.193
+    },
+    {
+      "id": "s05",
+      "title": "Design: publish the tools, validate the inputs, then search or draft",
+      "start": 205.424,
+      "end": 274.85,
+      "duration": 69.426
+    },
+    {
+      "id": "s06",
+      "title": "Knowledge articles and ticket drafts, line by line",
+      "start": 274.85,
+      "end": 358.669,
+      "duration": 83.82
+    },
+    {
+      "id": "s07",
+      "title": "The naive handler, line by line",
+      "start": 358.669,
+      "end": 407.302,
+      "duration": 48.633
+    },
+    {
+      "id": "s08",
+      "title": "The MCP server, line by line",
+      "start": 407.302,
+      "end": 491.461,
+      "duration": 84.159
+    },
+    {
+      "id": "s09",
+      "title": "Listing the published tools",
+      "start": 491.461,
+      "end": 537.534,
+      "duration": 46.073
+    },
+    {
+      "id": "s10",
+      "title": "Search the knowledge base and draft one ticket",
+      "start": 537.534,
+      "end": 573.68,
+      "duration": 36.146
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict a missing idempotency key",
+      "start": 573.68,
+      "end": 594.78,
+      "duration": 21.1
+    },
+    {
+      "id": "s12",
+      "title": "Retry, missing key, wrong type, conflict, and pytest",
+      "start": 594.78,
+      "end": 665.799,
+      "duration": 71.02
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "start": 665.799,
+      "end": 713.779,
+      "duration": 47.98
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "start": 713.779,
+      "end": 762.412,
+      "duration": 48.633
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "start": 762.412,
+      "end": 771.364,
+      "duration": 8.953
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "beats": [
+    {
+      "id": "b01a",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b01a.mp4",
+      "start": 0.0,
+      "end": 13.6,
+      "transition": "smoothleft",
+      "cue_phrase": "a help desk",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b01b",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b01b.mp4",
+      "start": 13.6,
+      "end": 31.99,
+      "transition": "wipeleft",
+      "cue_phrase": "the second call",
+      "cue_time": 13.6
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b02.mp4",
+      "start": 31.99,
+      "end": 95.67,
+      "transition": "slideleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 31.92
+    },
+    {
+      "id": "b03a",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b03a.mp4",
+      "start": 95.67,
+      "end": 133.16,
+      "transition": "smoothright",
+      "cue_phrase": "start with the",
+      "cue_time": 95.72
+    },
+    {
+      "id": "b03b",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b03b.mp4",
+      "start": 133.16,
+      "end": 154.23,
+      "transition": "wiperight",
+      "cue_phrase": "now run the",
+      "cue_time": 133.16
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b04.mp4",
+      "start": 154.23,
+      "end": 205.42,
+      "transition": "circleopen",
+      "cue_phrase": "think of a",
+      "cue_time": 154.16
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b05.mp4",
+      "start": 205.42,
+      "end": 275.54,
+      "transition": "slideup",
+      "cue_phrase": "the design has",
+      "cue_time": 205.4
+    },
+    {
+      "id": "b06a",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b06a.mp4",
+      "start": 275.54,
+      "end": 313.9,
+      "transition": "wipetl",
+      "cue_phrase": "py the docstrain",
+      "cue_time": 275.54
+    },
+    {
+      "id": "b06b",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b06b.mp4",
+      "start": 313.9,
+      "end": 358.67,
+      "transition": "radial",
+      "cue_phrase": "opentecas py line",
+      "cue_time": 313.9
+    },
+    {
+      "id": "b07",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b07.mp4",
+      "start": 358.67,
+      "end": 407.56,
+      "transition": "smoothleft",
+      "cue_phrase": "open naive py",
+      "cue_time": 358.74
+    },
+    {
+      "id": "b08a",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b08a.mp4",
+      "start": 407.56,
+      "end": 458.08,
+      "transition": "wipeleft",
+      "cue_phrase": "sever py line",
+      "cue_time": 407.56
+    },
+    {
+      "id": "b08b",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b08b.mp4",
+      "start": 458.08,
+      "end": 491.66,
+      "transition": "slideleft",
+      "cue_phrase": "the draft tool",
+      "cue_time": 458.08
+    },
+    {
+      "id": "b09",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b09.mp4",
+      "start": 491.66,
+      "end": 537.53,
+      "transition": "smoothright",
+      "cue_phrase": "the list tools",
+      "cue_time": 491.66
+    },
+    {
+      "id": "b10a",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b10a.mp4",
+      "start": 537.53,
+      "end": 553.96,
+      "transition": "wiperight",
+      "cue_phrase": "run the search",
+      "cue_time": 537.46
+    },
+    {
+      "id": "b10b",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b10b.mp4",
+      "start": 553.96,
+      "end": 573.68,
+      "transition": "circleopen",
+      "cue_phrase": "now run the",
+      "cue_time": 553.96
+    },
+    {
+      "id": "b11",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b11.mp4",
+      "start": 573.68,
+      "end": 594.78,
+      "transition": "slideup",
+      "cue_phrase": "false and predict",
+      "cue_time": 573.7
+    },
+    {
+      "id": "b12a",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b12a.mp4",
+      "start": 594.78,
+      "end": 618.48,
+      "transition": "wipetl",
+      "cue_phrase": "run the draft",
+      "cue_time": 594.74
+    },
+    {
+      "id": "b12b",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b12b.mp4",
+      "start": 618.48,
+      "end": 634.18,
+      "transition": "radial",
+      "cue_phrase": "now the missing",
+      "cue_time": 618.48
+    },
+    {
+      "id": "b12c",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b12c.mp4",
+      "start": 634.18,
+      "end": 643.68,
+      "transition": "smoothleft",
+      "cue_phrase": "next the wrong",
+      "cue_time": 634.18
+    },
+    {
+      "id": "b12d",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b12d.mp4",
+      "start": 643.68,
+      "end": 661.92,
+      "transition": "wipeleft",
+      "cue_phrase": "next the key",
+      "cue_time": 643.68
+    },
+    {
+      "id": "b12e",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b12e.mp4",
+      "start": 661.92,
+      "end": 665.8,
+      "transition": "slideleft",
+      "cue_phrase": "finally run pytest",
+      "cue_time": 661.92
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b13.mp4",
+      "start": 665.8,
+      "end": 713.78,
+      "transition": "smoothright",
+      "cue_phrase": "production reality check",
+      "cue_time": 665.74
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b14.mp4",
+      "start": 713.78,
+      "end": 762.41,
+      "transition": "wiperight",
+      "cue_phrase": "recap the lesson",
+      "cue_time": 713.72
+    },
+    {
+      "id": "b15",
+      "clip_path": "/workspace/ai-agents-2027/lesson24/scenes/b15.mp4",
+      "start": 762.41,
+      "end": 771.364,
+      "transition": "circleopen",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 762.36
+    }
+  ],
+  "audio_duration": 771.364
+}

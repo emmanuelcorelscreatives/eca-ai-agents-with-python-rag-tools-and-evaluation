@@ -1,0 +1,1 @@
+A direct call can submit the same ticket twice. The naive handler submits ticket D-3001, then submits ticket D-3002 for the same summary, printer is offline. The MCP server publishes draft ticket with an idempotency key. The same key replays draft D-3001, and drafts stored stays 1.

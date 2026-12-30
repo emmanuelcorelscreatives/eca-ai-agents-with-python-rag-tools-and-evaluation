@@ -1,0 +1,34 @@
+{
+  "lesson": 24,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 24: Python MCP Tool Server",
+    "url": "https://youtu.be/ztAI7tLhBiY",
+    "visibility": "members",
+    "custom_thumbnail": "pending backfill after YouTube 24h custom thumbnail quota resets"
+  },
+  "youtube_short": {
+    "title": "Direct Call Submitted the Ticket Twice? Publish an MCP Tool (2027)",
+    "url": "https://youtube.com/shorts/rsPEvv-5Zec",
+    "visibility": "public",
+    "custom_thumbnail": "pending backfill after YouTube 24h custom thumbnail quota resets"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 6,
+    "section_title": "Stage 6: Tool Calling, MCP Servers & Custom Agent Loops (2027)",
+    "lecture": 24,
+    "title": "Lesson 24: Building a Python MCP Tool Server \u2014 Search and Drafts (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_24_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 72,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Publish, Validate, Search or Draft",
+      "accent": "Validate",
+      "accent_color": "cyan",
+      "subtitle": "The schema is checked before the tool runs"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:server",
+      "color": "cyan",
+      "label": "1. Create the Server",
+      "sublabel": "Named helpdesk tools",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 500,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:list-checks",
+      "color": "orange",
+      "label": "2. Register Two Tools",
+      "sublabel": "Search and draft ticket",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:shield-check",
+      "color": "green",
+      "label": "3. Check the Schema",
+      "sublabel": "Missing key or wrong type",
+      "t_in": 18,
+      "x": 1560,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:search",
+      "color": "cyan",
+      "label": "4. Search Reads",
+      "sublabel": "Returns the matching article",
+      "t_in": 34,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:file-pen",
+      "color": "orange",
+      "label": "5. Draft or Replay",
+      "sublabel": "Same key returns D-3001",
+      "t_in": 48,
+      "x": 1320,
+      "y": 760,
+      "w": 620,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 34.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 48.2
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 24 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 16mm; }
+body { font-family: "DejaVu Sans", sans-serif; color: #102033; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+h2 { font-size: 16px; margin: 16px 0 6px; color: #0b4f6c; }
+p, li { font-size: 12.5px; line-height: 1.4; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 6px 8px; text-align: left; font-size: 12px; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 24 Cheat Sheet: Python MCP Tool Server</h1>
+<p>AI Agents with Python 2027. An MCP server publishes tools so a client can list their names, input schemas, and annotations before calling them.</p>
+<h2>The failure</h2>
+<p>The naive handler calls <code>draft_ticket</code> directly. The first call submits <code>D-3001</code>. The retry submits <code>D-3002</code>. An unknown tool, <code>close_ticket</code>, is reported as claimed success.</p>
+<h2>Published tools</h2>
+<table>
+<tr><th>Tool</th><th>Required inputs</th><th>Annotation</th></tr>
+<tr><td><code>search_knowledge</code></td><td><code>query</code>, string</td><td>read-only hint true</td></tr>
+<tr><td><code>draft_ticket</code></td><td><code>summary</code> and <code>idempotency_key</code>, both strings</td><td>read-only hint false, idempotent hint true</td></tr>
+</table>
+<h2>Results</h2>
+<table>
+<tr><th>Case</th><th>What happens</th></tr>
+<tr><td>Search guest</td><td><code>KB-01 Guest Wi-Fi</code>. No draft is stored.</td></tr>
+<tr><td>First draft</td><td><code>drafted: Drafted ticket D-3001</code>. The draft is not submitted.</td></tr>
+<tr><td>Same key retry</td><td><code>replayed</code>. Drafts stored stays 1.</td></tr>
+<tr><td>Missing key</td><td>Error: <code>idempotency_key</code> field required.</td></tr>
+<tr><td>Numeric summary</td><td>Error: input should be a valid string.</td></tr>
+<tr><td>Same key, different summary</td><td>Rejected. Drafts stored stays 1.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>uv run python -m helpdesk_mcp.demo --case list_tools</code><br>
+<code>uv run python -m helpdesk_mcp.demo --case search</code><br>
+<code>uv run python -m helpdesk_mcp.demo --case draft_retry</code><br>
+<code>uv run pytest -v</code></p>
+</body></html>

@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 66,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 24: Python MCP Tool Server",
+      "accent": "MCP",
+      "accent_color": "cyan",
+      "subtitle": "Publish search and ticket-draft tools"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:server",
+      "color": "cyan",
+      "label": "MCP Server",
+      "sublabel": "Publishes the tool list",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:search",
+      "color": "orange",
+      "label": "Search Knowledge",
+      "sublabel": "Read-only article lookup",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:file-pen",
+      "color": "green",
+      "label": "Draft Ticket",
+      "sublabel": "Stored, not submitted",
+      "t_in": 16,
+      "x": 1540,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:list-checks",
+      "color": "cyan",
+      "label": "Input Schema",
+      "sublabel": "Required text fields",
+      "t_in": 32,
+      "x": 600,
+      "y": 760,
+      "w": 620,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:key-round",
+      "color": "orange",
+      "label": "Idempotency Key",
+      "sublabel": "A retry replays the draft",
+      "t_in": 46,
+      "x": 1340,
+      "y": 760,
+      "w": 620,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 32.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 46.2
+    }
+  ]
+}

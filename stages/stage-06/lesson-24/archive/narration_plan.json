@@ -1,0 +1,81 @@
+{
+  "lesson": 24,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a direct call submitted the ticket twice",
+      "text": "A help desk tool is called directly, with no server contract in front of it. The summary is printer is offline. The first call says submitted ticket D-3001. The same request is sent again. The second call says submitted ticket D-3002, printer is offline. Two submitted tickets now exist for one request, and neither call went through a listed tool contract. A tool that other programs can call needs a server that publishes its name, its inputs, and what the call is allowed to change."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what an MCP tool server adds",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 24, building a Python MCP tool server, with knowledge and ticketing tools. MCP means Model Context Protocol. Lesson 22 built a bounded harness that checks a tool name before it runs. Lesson 23 added strict input schemas, idempotency keys, and the difference between a read-only tool and a write tool. Those checks lived inside one program. An MCP server publishes those tools so a client can discover them, read their input schemas, and call them through the protocol. Today the server exposes two tools. Search knowledge only reads. Draft ticket stores a draft and does not submit it. The lab lives in stages, stage 06, lesson 24. The files are knowledge.py, tickets.py, naive.py, server.py, and demo.py. The commands and the line-by-line notes are in the commands and explanations guide."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: a retry submits twice, and an unknown tool claims success",
+      "text": "Start with the failure. Run the naive retry case. Step 1 says submitted ticket D-3001, printer is offline. Drafts stored is 1. Step 2 calls draft ticket again with the same summary. It says submitted ticket D-3002, printer is offline. Drafts stored is 2. The result says naive result, retry submitted a second ticket. The naive handler also marks the ticket as submitted, even though this lesson only wants a draft. Now run the naive unknown case. The name is close ticket. The decision says called directly. The result says claimed success for unknown tool close_ticket. The naive result says unknown tool was reported as success. Nothing listed the tools, so nothing could say that close ticket is not one of them."
+    },
+    {
+      "id": "s04",
+      "title": "A service counter that posts its menu",
+      "text": "Think of a service counter in a library. The counter posts a menu of the services it offers. One line says look up a catalog entry, and that service only reads. Another line says prepare a hold slip, and that service writes a slip but does not hand the book out. Each line also says what information the visitor must provide. A visitor does not reach behind the counter and run a private function. The visitor reads the menu, fills in the requested details, and hands the request to the counter. If the same hold slip is requested again with the same receipt number, the counter returns the slip it already prepared. If a visitor asks for a service that is not on the menu, the counter does not pretend it was done. In this lesson, the posted menu is the MCP tool list, the catalog lookup is search knowledge, and the hold slip is the ticket draft."
+    },
+    {
+      "id": "s05",
+      "title": "Design: publish the tools, validate the inputs, then search or draft",
+      "text": "The design has a fixed order. First, create one MCP server named helpdesk tools. Second, register search knowledge. Its input is a query, and the query must be non-empty text. Its annotation says the tool is read-only. Third, register draft ticket. Its inputs are a summary and an idempotency key, and both must be non-empty text. Its annotation says the tool is not read-only, and that repeating the same call is safe because the key makes it idempotent. Fourth, a client asks the server to list tools. The list returns each name, description, required inputs, and annotation. Fifth, a call is checked against that input schema before the function runs. A missing idempotency key, or a summary that is not text, is returned as an error. Sixth, a valid search returns the matching article and stores no draft. Seventh, the first valid draft stores draft D-3001 and leaves it unsubmitted. The same key and the same summary replay that draft. The same key with a different summary is rejected."
+    },
+    {
+      "id": "s06",
+      "title": "Knowledge articles and ticket drafts, line by line",
+      "text": "Open knowledge.py. The docstring says these are synthetic help-desk knowledge articles searched by the MCP server. Lines 3 to 19 store three articles. KB-01 is guest Wi-Fi, and it says the guest network is for visitors and does not reach internal systems. KB-02 is printer offline. KB-03 is loaner laptop. Search articles starts at line 22. Line 23 strips the query and lowercases it. Lines 25 to 28 keep an article when the query appears in its title or its text. The function returns the matching articles. It does not change them. Open tickets.py. Line 3 creates an empty draft list. Line 4 creates an empty idempotency store. Draft ticket starts at line 12. Line 13 asks whether the key is already stored. If it is, and the stored summary is different, lines 16 to 20 return rejected. If the summary matches, lines 21 to 25 return replayed and the stored message. If the key is new, line 26 builds the draft id from 3001 plus the number of drafts already stored. Line 27 appends the draft and sets submitted to false. That false is the difference between a draft and a submitted ticket. Line 29 stores the summary and the message under the key. Line 30 returns drafted."
+    },
+    {
+      "id": "s07",
+      "title": "The naive handler, line by line",
+      "text": "Open naive.py. The docstring says this handler has no protocol listing, no schema, and no idempotency key. Naive call starts at line 7. If the name is draft ticket, line 12 reads the summary, or empty text if it is missing. Line 13 builds the next draft id. Line 14 appends the row and sets submitted to true. Line 17 returns submitted ticket, the id, and the summary. A second call does the same thing again, so the retry creates D-3002. If the name is not search knowledge and not draft ticket, lines 20 to 23 return claimed success for unknown tool and the name. There is no tool list to consult, and there is no schema to reject a missing key."
+    },
+    {
+      "id": "s08",
+      "title": "The MCP server, line by line",
+      "text": "Open server.py. Line 5 imports MCPServer from the MCP server package. This lab uses MCP Python SDK version 2.4.1, where the server class is MCPServer. Lines 12 to 15 create the server named helpdesk tools. The instructions say it searches help-desk knowledge and drafts tickets, and that drafts are not submitted. The search tool starts at line 18. The decorator registers the name search knowledge. The description says the tool only reads. Line 21 sets read only hint to true and idempotent hint to true. Line 24 declares query as text, with a minimum length of 1. Lines 26 to 29 search the articles and return either the no-match sentence or the matching article text. The draft tool starts at line 32. The description says the draft is stored and is not submitted. Line 35 sets read only hint to false and idempotent hint to true. Line 38 requires summary to be text of at least one character. Line 39 requires idempotency key to be text of at least one character. Line 41 calls draft ticket. Line 42 returns the status, the message, and the number of drafts stored. Line 46 starts the server on standard input and output, which is the stdio transport."
+    },
+    {
+      "id": "s09",
+      "title": "Listing the published tools",
+      "text": "Run the list tools case. The demo starts the server as a child process and speaks MCP over stdio. The case is list tools. The first tool is search knowledge. The description says search help-desk knowledge articles, this tool only reads. Required is query. Query is string. Read only hint is true. Idempotent hint is true. The second tool is draft ticket. The description says draft a help-desk ticket, the draft is stored and is not submitted. Required is summary and idempotency key. Both are string. Read only hint is false. Idempotent hint is true. This list is the posted menu. A client can see the names and the inputs before it calls anything."
+    },
+    {
+      "id": "s10",
+      "title": "Search the knowledge base and draft one ticket",
+      "text": "Run the search case. Step 1 calls search knowledge with query guest. The status is ok. The result is KB-01 guest Wi-Fi, the guest network is for visitors and does not reach internal systems. The search only reads. Now run the draft case. Step 1 calls draft ticket with summary printer is offline and idempotency key draft-1. The status is ok. The result says drafted, drafted ticket D-3001, printer is offline, drafts stored 1. The ticket was drafted, not submitted."
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict a missing idempotency key",
+      "text": "Pause and predict. The next call is draft ticket, and the summary is printer is offline, but the idempotency key is missing. Will the server draft ticket D-3001 anyway, or will it reject the call because the published schema requires idempotency key? Write your prediction before the next run."
+    },
+    {
+      "id": "s12",
+      "title": "Retry, missing key, wrong type, conflict, and pytest",
+      "text": "Run the draft retry case. Step 1 drafts ticket D-3001, and drafts stored is 1. Step 2 sends the same summary and the same key, draft-1. The result says replayed, drafted ticket D-3001, printer is offline, drafts stored 1. The retry did not store a second draft. Now the missing key case. Step 1 calls draft ticket with only the summary. The status is error. The result says error executing tool draft ticket, idempotency key, field required. The function did not draft a ticket. Next, the wrong type case. The summary is the number 7. The status is error. The result says summary, input should be a valid string. Next, the key conflict. Step 1 drafts ticket D-3001 for printer is offline. Step 2 uses draft-1 again, with laptop will not boot. The result says rejected, idempotency key draft-1 was already used with a different summary, drafts stored 1. Finally, run pytest. Ten tests pass."
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "text": "Production reality check. This lab keeps drafts in memory, and each server process starts empty. A production MCP server stores drafts and idempotency keys durably, so a retry after a restart still finds the first draft. The stdio transport is a local pipe between a client and a server on the same machine. A remote server needs authentication, and it should not expose a write tool to every caller. Tool annotations are hints for the client. They do not replace the checks inside the tool. Keep the schema strict, keep drafts unsubmitted until a separate approval step, and log the tool name, the key, and whether the result was drafted, replayed, or rejected. Lesson 25 consumes MCP tools and discovers resources from a Python client."
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "text": "Recap the lesson. The naive retry submitted ticket D-3001 and then submitted ticket D-3002 for the same summary. The naive unknown call claimed success for close ticket. The library counter posts a menu, and visitors use only the services on that menu. The MCP server publishes search knowledge as read-only and draft ticket as a write that requires an idempotency key. Listing tools shows the names, the required inputs, and the annotations. Search returns KB-01 for guest. A draft stores D-3001 and leaves it unsubmitted. A retry with the same key replays D-3001. A missing key and a numeric summary are errors. The same key with a different summary is rejected, and drafts stored stays 1. Ten tests pass."
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we consume MCP tools and discover resources from a Python client."
+    }
+  ]
+}

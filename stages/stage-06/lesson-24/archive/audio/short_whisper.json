@@ -1,0 +1,429 @@
+{
+  "text": " A direct call can submit the same ticket twice. The naive handler submits ticket D301, then submits ticket D302 for the same summary, printize offline. The MCP server publishes draft ticket with an idempotency key. The same key replace drafts D301 and draft stored stays one.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 2.52,
+      "text": "A direct call can submit the same ticket twice.",
+      "tokens": [
+        50363,
+        317,
+        1277,
+        869,
+        460,
+        9199,
+        262,
+        976,
+        7846,
+        5403,
+        13,
+        50523
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.34132291192877784,
+      "compression_ratio": 1.5895953757225434,
+      "no_speech_prob": 0.016634436324238777,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.32,
+          "probability": 0.8162562251091003
+        },
+        {
+          "word": " direct",
+          "start": 0.32,
+          "end": 0.6,
+          "probability": 0.936366856098175
+        },
+        {
+          "word": " call",
+          "start": 0.6,
+          "end": 0.92,
+          "probability": 0.9844928979873657
+        },
+        {
+          "word": " can",
+          "start": 0.92,
+          "end": 1.2,
+          "probability": 0.9945323467254639
+        },
+        {
+          "word": " submit",
+          "start": 1.2,
+          "end": 1.58,
+          "probability": 0.9974321722984314
+        },
+        {
+          "word": " the",
+          "start": 1.58,
+          "end": 1.74,
+          "probability": 0.9928076267242432
+        },
+        {
+          "word": " same",
+          "start": 1.74,
+          "end": 1.92,
+          "probability": 0.5696666836738586
+        },
+        {
+          "word": " ticket",
+          "start": 1.92,
+          "end": 2.14,
+          "probability": 0.9714042544364929
+        },
+        {
+          "word": " twice.",
+          "start": 2.14,
+          "end": 2.52,
+          "probability": 0.9923478364944458
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 3.48,
+      "end": 10.3,
+      "text": "The naive handler submits ticket D301, then submits ticket D302 for the same summary,",
+      "tokens": [
+        50523,
+        383,
+        24354,
+        21360,
+        850,
+        24883,
+        7846,
+        360,
+        18938,
+        11,
+        788,
+        850,
+        24883,
+        7846,
+        360,
+        22709,
+        329,
+        262,
+        976,
+        10638,
+        11,
+        50903
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.34132291192877784,
+      "compression_ratio": 1.5895953757225434,
+      "no_speech_prob": 0.016634436324238777,
+      "words": [
+        {
+          "word": " The",
+          "start": 3.48,
+          "end": 3.56,
+          "probability": 0.9338617920875549
+        },
+        {
+          "word": " naive",
+          "start": 3.56,
+          "end": 3.8,
+          "probability": 0.5920594930648804
+        },
+        {
+          "word": " handler",
+          "start": 3.8,
+          "end": 4.14,
+          "probability": 0.6488065123558044
+        },
+        {
+          "word": " submits",
+          "start": 4.14,
+          "end": 4.76,
+          "probability": 0.7839568257331848
+        },
+        {
+          "word": " ticket",
+          "start": 4.76,
+          "end": 5.02,
+          "probability": 0.9523983001708984
+        },
+        {
+          "word": " D301,",
+          "start": 5.02,
+          "end": 5.8,
+          "probability": 0.6852447688579559
+        },
+        {
+          "word": " then",
+          "start": 7.18,
+          "end": 7.4,
+          "probability": 0.9917702674865723
+        },
+        {
+          "word": " submits",
+          "start": 7.4,
+          "end": 7.76,
+          "probability": 0.9861320853233337
+        },
+        {
+          "word": " ticket",
+          "start": 7.76,
+          "end": 7.98,
+          "probability": 0.9903870224952698
+        },
+        {
+          "word": " D302",
+          "start": 7.98,
+          "end": 8.76,
+          "probability": 0.6634193956851959
+        },
+        {
+          "word": " for",
+          "start": 8.76,
+          "end": 9.74,
+          "probability": 0.9829977750778198
+        },
+        {
+          "word": " the",
+          "start": 9.74,
+          "end": 9.84,
+          "probability": 0.9934897422790527
+        },
+        {
+          "word": " same",
+          "start": 9.84,
+          "end": 10.02,
+          "probability": 0.9291942715644836
+        },
+        {
+          "word": " summary,",
+          "start": 10.02,
+          "end": 10.3,
+          "probability": 0.9917569756507874
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 10.94,
+      "end": 11.56,
+      "text": "printize offline.",
+      "tokens": [
+        50903,
+        3601,
+        1096,
+        18043,
+        13,
+        50983
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.34132291192877784,
+      "compression_ratio": 1.5895953757225434,
+      "no_speech_prob": 0.016634436324238777,
+      "words": [
+        {
+          "word": " printize",
+          "start": 10.94,
+          "end": 11.3,
+          "probability": 0.31983421742916107
+        },
+        {
+          "word": " offline.",
+          "start": 11.3,
+          "end": 11.56,
+          "probability": 0.9548599720001221
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 12.62,
+      "end": 16.14,
+      "text": "The MCP server publishes draft ticket with an idempotency key.",
+      "tokens": [
+        50983,
+        383,
+        337,
+        8697,
+        4382,
+        34134,
+        4538,
+        7846,
+        351,
+        281,
+        4686,
+        368,
+        13059,
+        1387,
+        1994,
+        13,
+        51199
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.34132291192877784,
+      "compression_ratio": 1.5895953757225434,
+      "no_speech_prob": 0.016634436324238777,
+      "words": [
+        {
+          "word": " The",
+          "start": 12.62,
+          "end": 12.64,
+          "probability": 0.9871678948402405
+        },
+        {
+          "word": " MCP",
+          "start": 12.64,
+          "end": 12.94,
+          "probability": 0.8856285214424133
+        },
+        {
+          "word": " server",
+          "start": 12.94,
+          "end": 13.4,
+          "probability": 0.5138699412345886
+        },
+        {
+          "word": " publishes",
+          "start": 13.4,
+          "end": 13.84,
+          "probability": 0.993057370185852
+        },
+        {
+          "word": " draft",
+          "start": 13.84,
+          "end": 14.2,
+          "probability": 0.9730170965194702
+        },
+        {
+          "word": " ticket",
+          "start": 14.2,
+          "end": 14.52,
+          "probability": 0.955188512802124
+        },
+        {
+          "word": " with",
+          "start": 14.52,
+          "end": 14.9,
+          "probability": 0.9965764880180359
+        },
+        {
+          "word": " an",
+          "start": 14.9,
+          "end": 15.06,
+          "probability": 0.989048182964325
+        },
+        {
+          "word": " idempotency",
+          "start": 15.06,
+          "end": 15.76,
+          "probability": 0.952450692653656
+        },
+        {
+          "word": " key.",
+          "start": 15.76,
+          "end": 16.14,
+          "probability": 0.9962452054023743
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 16.92,
+      "end": 21.82,
+      "text": "The same key replace drafts D301 and draft stored stays one.",
+      "tokens": [
+        51199,
+        383,
+        976,
+        1994,
+        6330,
+        30247,
+        360,
+        18938,
+        290,
+        4538,
+        8574,
+        14768,
+        530,
+        13,
+        51475
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.34132291192877784,
+      "compression_ratio": 1.5895953757225434,
+      "no_speech_prob": 0.016634436324238777,
+      "words": [
+        {
+          "word": " The",
+          "start": 16.92,
+          "end": 16.98,
+          "probability": 0.9895776510238647
+        },
+        {
+          "word": " same",
+          "start": 16.98,
+          "end": 17.18,
+          "probability": 0.9813992381095886
+        },
+        {
+          "word": " key",
+          "start": 17.18,
+          "end": 17.42,
+          "probability": 0.9908175468444824
+        },
+        {
+          "word": " replace",
+          "start": 17.42,
+          "end": 17.74,
+          "probability": 0.29574790596961975
+        },
+        {
+          "word": " drafts",
+          "start": 17.74,
+          "end": 18.1,
+          "probability": 0.4235939383506775
+        },
+        {
+          "word": " D301",
+          "start": 18.1,
+          "end": 19.0,
+          "probability": 0.9612993001937866
+        },
+        {
+          "word": " and",
+          "start": 19.0,
+          "end": 20.44,
+          "probability": 0.726651668548584
+        },
+        {
+          "word": " drafts",
+          "start": 20.44,
+          "end": 20.68,
+          "probability": 0.9650579690933228
+        },
+        {
+          "word": " stored",
+          "start": 20.68,
+          "end": 21.08,
+          "probability": 0.6494402885437012
+        },
+        {
+          "word": " stays",
+          "start": 21.08,
+          "end": 21.5,
+          "probability": 0.8881212472915649
+        },
+        {
+          "word": " one.",
+          "start": 21.5,
+          "end": 21.82,
+          "probability": 0.7097076773643494
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

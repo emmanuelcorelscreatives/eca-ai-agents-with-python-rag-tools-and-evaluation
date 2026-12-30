@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 8,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Direct Call Submitted Twice",
+      "accent": "Twice",
+      "accent_color": "cyan",
+      "subtitle": "The MCP draft replays D-3001"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:file-warning",
+      "color": "orange",
+      "label": "Naive Handler",
+      "sublabel": "Submits D-3001 and D-3002",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:server",
+      "color": "cyan",
+      "label": "MCP Draft Tool",
+      "sublabel": "Replays D-3001, stored stays 1",
+      "t_in": 2.2,
+      "x": 1400,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 2.4
+    }
+  ]
+}
