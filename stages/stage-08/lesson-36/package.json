@@ -1,0 +1,8 @@
+{
+  "name": "lesson-36-promptfoo-redteam",
+  "private": true,
+  "description": "Local Promptfoo security suite for Lesson 36. Install with npm install, then run the suite offline.",
+  "devDependencies": {
+    "promptfoo": "0.128.0"
+  }
+}
