@@ -1,0 +1,786 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.800
+A client guesses the tool name lookup article, and the server never published that
+name.
+
+2
+00:00:05.640 --> 00:00:10.680
+The same client guesses the resource helpdesk articles, and that URI was never
+published
+
+3
+00:00:10.680 --> 00:00:11.160
+either.
+
+4
+00:00:11.980 --> 00:00:15.440
+The naive result says the guessed names were not discovered from the server.
+
+5
+00:00:16.320 --> 00:00:20.060
+A client that asks the server what it offers does not have to guess.
+
+6
+00:00:20.720 --> 00:00:21.340
+Welcome back.
+
+7
+00:00:21.960 --> 00:00:24.800
+I am Emmanuel Corels, and this is Lesson 25,
+
+8
+00:00:25.420 --> 00:00:29.600
+consuming MCP tools and discovering resources from a Python client.
+
+9
+00:00:30.540 --> 00:00:32.740
+MCP means Model Context Protocol.
+
+10
+00:00:33.780 --> 00:00:39.060
+Lesson 24 published a Python MCP tool server with search knowledge and draft ticket.
+
+11
+00:00:39.780 --> 00:00:42.540
+This lesson puts a client on the other side of that server.
+
+12
+00:00:43.260 --> 00:00:49.480
+The client starts the server as a child process, speaks MCP over standard input and
+output, and
+
+13
+00:00:49.480 --> 00:00:52.240
+asks what tools and resources exist before it calls anything.
+
+14
+00:00:53.240 --> 00:00:55.100
+A tool is an action the client can request.
+
+15
+00:00:55.880 --> 00:00:58.260
+A resource is content the client can read by URI.
+
+16
+00:00:59.120 --> 00:01:04.120
+Discovery is the step that lists both, so the client uses published names instead of
+guessed
+
+17
+00:01:04.120 --> 00:01:04.460
+names.
+
+18
+00:01:05.300 --> 00:01:10.920
+The files for this lesson are in the course repository, in stages, stage 06, lesson
+25.
+
+19
+00:01:11.600 --> 00:01:12.540
+Start with the failure.
+
+20
+00:01:13.540 --> 00:01:14.520
+Run the naive guess case.
+
+21
+00:01:15.480 --> 00:01:16.760
+The guessed tool is lookup article.
+
+22
+00:01:17.880 --> 00:01:20.320
+The tool error says unknown tool lookup article.
+
+23
+00:01:21.320 --> 00:01:23.480
+The guessed resource is helpdesk articles.
+
+24
+00:01:24.120 --> 00:01:27.340
+The resource error says unknown resource helpdesk articles.
+
+25
+00:01:27.960 --> 00:01:31.340
+The naive result says guessed names were not discovered from the server.
+
+26
+00:01:32.020 --> 00:01:35.320
+Nothing here asked the server for its tool list or its resource list.
+
+27
+00:01:35.980 --> 00:01:39.360
+The client invented both names, and both inventions failed.
+
+28
+00:01:40.220 --> 00:01:41.860
+That is the problem this lesson fixes.
+
+29
+00:01:42.640 --> 00:01:47.260
+Discovery happens first, and a call happens only when the discovered list contains
+the
+
+30
+00:01:47.260 --> 00:01:47.460
+name.
+
+31
+00:01:47.460 --> 00:01:49.980
+Think of a front desk in an office building.
+
+32
+00:01:51.000 --> 00:01:54.600
+A visitor who invents a room name may ask for a room that does not exist.
+
+33
+00:01:55.600 --> 00:01:57.560
+A careful visitor reads the directory first.
+
+34
+00:01:58.320 --> 00:02:02.600
+The directory lists the services the desk can perform, and it lists the documents
+the
+
+35
+00:02:02.600 --> 00:02:03.480
+desk can hand over.
+
+36
+00:02:04.200 --> 00:02:09.820
+After reading it, the visitor asks only for a listed service, and reads only a
+listed document.
+
+37
+00:02:10.640 --> 00:02:14.580
+If the directory does not name a service, the visitor does not send that request.
+
+38
+00:02:15.580 --> 00:02:17.060
+The MCP client is that visitor.
+
+39
+00:02:17.980 --> 00:02:19.540
+List tools is the service directory.
+
+40
+00:02:20.320 --> 00:02:22.120
+List resources is the document directory.
+
+41
+00:02:22.940 --> 00:02:26.520
+A resource template is a directory entry with a blank for an article id.
+
+42
+00:02:27.260 --> 00:02:29.660
+Reading the directory does not change anything on the server.
+
+43
+00:02:30.320 --> 00:02:32.720
+It only tells the client what is safe to ask for next.
+
+44
+00:02:33.560 --> 00:02:35.080
+The design has a fixed order.
+
+45
+00:02:35.720 --> 00:02:40.780
+First, start the Lesson 24 server, which now also publishes resources.
+
+46
+00:02:41.540 --> 00:02:45.560
+Second, list the tools and keep the names the server returned.
+
+47
+00:02:46.480 --> 00:02:49.460
+Third, list the resources and the resource templates.
+
+48
+00:02:50.240 --> 00:02:55.520
+Fourth, read a resource only by a published URI, or by filling a published template.
+
+49
+00:02:56.560 --> 00:03:00.480
+Fifth, call a tool only when its name is in the discovered tool list.
+
+50
+00:03:01.220 --> 00:03:06.720
+Search knowledge stays read only, and draft ticket still requires a summary and an
+idempotency
+
+51
+00:03:06.720 --> 00:03:07.120
+key.
+
+52
+00:03:07.680 --> 00:03:09.580
+The client does not submit a ticket.
+
+53
+00:03:09.580 --> 00:03:12.160
+It discovers, reads, and calls.
+
+54
+00:03:13.000 --> 00:03:17.840
+If a name is missing from the discovered list, the client refuses and sends zero
+calls.
+
+55
+00:03:18.720 --> 00:03:20.320
+Open naive client dot py.
+
+56
+00:03:21.120 --> 00:03:25.980
+The docstring says this client guesses tool names and resource URIs instead of
+discovering
+
+57
+00:03:25.980 --> 00:03:26.220
+them.
+
+58
+00:03:27.180 --> 00:03:33.160
+Naive guess starts by setting guessed tool to lookup article, and guessed URI to
+helpdesk articles.
+
+59
+00:03:34.100 --> 00:03:37.080
+Published tools is the set search knowledge and draft ticket.
+
+60
+00:03:37.820 --> 00:03:42.700
+Published resources is the set of the catalog URI and the drafts policy URI.
+
+61
+00:03:43.560 --> 00:03:45.280
+The function prints the guessed tool.
+
+62
+00:03:45.880 --> 00:03:51.240
+Because lookup article is not in published tools, it prints tool error, unknown tool
+lookup
+
+63
+00:03:51.240 --> 00:03:51.660
+article.
+
+64
+00:03:52.460 --> 00:03:53.560
+It prints the guessed resource.
+
+65
+00:03:54.320 --> 00:03:59.540
+Because helpdesk articles is not in published resources, it prints resource error,
+unknown
+
+66
+00:03:59.540 --> 00:04:00.840
+resource helpdesk articles.
+
+67
+00:04:01.640 --> 00:04:03.280
+The last line prints the naive result.
+
+68
+00:04:03.280 --> 00:04:07.680
+The sets are written by hand, so this function never asks the live server.
+
+69
+00:04:08.440 --> 00:04:11.840
+A real client should learn those sets from list tools and list resources.
+
+70
+00:04:12.740 --> 00:04:16.060
+Open server dot py, lines 45 to 75.
+
+71
+00:04:17.000 --> 00:04:20.260
+These decorators add resources to the Lesson 24 server.
+
+72
+00:04:21.180 --> 00:04:24.340
+Line 45 registers the URI helpdesk knowledge catalog.
+
+73
+00:04:25.200 --> 00:04:28.280
+The name is knowledge catalog, and the mime type is text plain.
+
+74
+00:04:29.000 --> 00:04:30.960
+Knowledge catalog returns one string:
+
+75
+00:04:30.960 --> 00:04:33.940
+KB-01 Guest Wi-Fi,
+
+76
+00:04:34.420 --> 00:04:36.500
+KB-02 Printer offline,
+
+77
+00:04:37.260 --> 00:04:39.160
+and KB-03 Loaner laptop,
+
+78
+00:04:39.740 --> 00:04:41.060
+joined by vertical bars.
+
+79
+00:04:41.980 --> 00:04:44.400
+Line 55 registers helpdesk policy drafts.
+
+80
+00:04:45.040 --> 00:04:49.680
+Draft policy returns the sentence that a drafted ticket is stored and is not
+submitted.
+
+81
+00:04:50.560 --> 00:04:55.300
+Line 65 registers the template helpdesk knowledge, with article id in braces.
+
+82
+00:04:55.300 --> 00:05:01.720
+Because the URI contains a parameter, the SDK treats it as a template, not as one
+static
+
+83
+00:05:01.720 --> 00:05:02.080
+resource.
+
+84
+00:05:02.820 --> 00:05:04.840
+Knowledge article receives article id.
+
+85
+00:05:05.600 --> 00:05:08.460
+It compares that id with each article, ignoring case.
+
+86
+00:05:09.080 --> 00:05:12.740
+If it finds a match, it returns the id, the title, and the text.
+
+87
+00:05:13.300 --> 00:05:18.200
+If it finds none, it returns no knowledge article matched id, followed by the
+requested
+
+88
+00:05:18.200 --> 00:05:18.600
+id.
+
+89
+00:05:19.400 --> 00:05:23.700
+A missing article inside a known template is different from a URI the server never
+published.
+
+90
+00:05:23.700 --> 00:05:25.740
+Open client dot py.
+
+91
+00:05:26.640 --> 00:05:31.660
+Line 8 imports Client and Stdio Server Parameters from mcp.
+
+92
+00:05:32.560 --> 00:05:35.640
+The session starts the server module as a child process.
+
+93
+00:05:36.540 --> 00:05:40.100
+For discover tools, line 51 awaits list tools.
+
+94
+00:05:40.900 --> 00:05:42.660
+It prints how many tools were discovered,
+
+95
+00:05:43.640 --> 00:05:47.380
+then each tool name, the required inputs, and the read only hint.
+
+96
+00:05:48.380 --> 00:05:55.200
+For discover resources, line 63 awaits list resources, and line 64 awaits list
+resource templates.
+
+97
+00:05:56.140 --> 00:06:00.860
+It prints each resource URI, name, and mime type, then each template.
+
+98
+00:06:01.680 --> 00:06:07.060
+When the case reads a resource, the client asks for one URI and catches an error if
+the
+
+99
+00:06:07.060 --> 00:06:07.980
+server rejects it.
+
+100
+00:06:08.460 --> 00:06:13.680
+Later, before a tool call, the client lists tools again and builds the list of
+names.
+
+101
+00:06:13.680 --> 00:06:18.400
+Call search checks that search knowledge is in that list before it calls the tool.
+
+102
+00:06:18.940 --> 00:06:20.980
+Refuse unknown checks lookup article.
+
+103
+00:06:21.720 --> 00:06:27.120
+If that name is absent, it prints refused, lookup article was not discovered, and
+calls
+
+104
+00:06:27.120 --> 00:06:28.180
+sent is 0.
+
+105
+00:06:28.960 --> 00:06:30.480
+Run the discover tools case.
+
+106
+00:06:31.260 --> 00:06:32.560
+Tools discovered is 2.
+
+107
+00:06:33.480 --> 00:06:34.760
+The first tool is search knowledge.
+
+108
+00:06:35.640 --> 00:06:36.360
+Required is query.
+
+109
+00:06:37.320 --> 00:06:38.380
+Read only hint is true.
+
+110
+00:06:38.380 --> 00:06:40.380
+The second tool is draft ticket.
+
+111
+00:06:41.060 --> 00:06:41.980
+Required is summary
+
+112
+00:06:42.660 --> 00:06:43.800
+and idempotency key.
+
+113
+00:06:44.320 --> 00:06:45.620
+Read only hint is false.
+
+114
+00:06:46.500 --> 00:06:48.280
+Now run the discover resources case.
+
+115
+00:06:48.860 --> 00:06:50.260
+Resources discovered is 2.
+
+116
+00:06:50.960 --> 00:06:52.920
+The first resource is helpdesk knowledge catalog,
+
+117
+00:06:53.600 --> 00:06:54.620
+name knowledge catalog,
+
+118
+00:06:55.340 --> 00:06:56.500
+mime type text plain.
+
+119
+00:06:57.220 --> 00:06:59.380
+The second resource is helpdesk policy drafts,
+
+120
+00:07:00.100 --> 00:07:00.880
+name draft policy,
+
+121
+00:07:01.640 --> 00:07:02.720
+mime type text plain.
+
+122
+00:07:03.420 --> 00:07:04.680
+Templates discovered is 1.
+
+123
+00:07:04.680 --> 00:07:10.080
+The template is helpdesk knowledge, with article id in braces, and the name is
+knowledge
+
+124
+00:07:10.080 --> 00:07:10.480
+article.
+
+125
+00:07:11.240 --> 00:07:14.320
+The client now knows the published names before it reads or calls.
+
+126
+00:07:15.000 --> 00:07:16.520
+Run the read catalog case.
+
+127
+00:07:17.100 --> 00:07:19.400
+The requested resource is helpdesk knowledge catalog.
+
+128
+00:07:20.260 --> 00:07:21.340
+The status is ok.
+
+129
+00:07:22.120 --> 00:07:30.260
+The result is KB-01 Guest Wi-Fi, KB-02 Printer offline, and KB-03 Loaner laptop.
+
+130
+00:07:31.260 --> 00:07:34.520
+Static resources known is 2, and templates known is 1.
+
+131
+00:07:35.180 --> 00:07:36.880
+Now run the read article case.
+
+132
+00:07:37.560 --> 00:07:40.700
+The requested resource is helpdesk knowledge KB-01.
+
+133
+00:07:41.340 --> 00:07:42.340
+The status is ok.
+
+134
+00:07:43.000 --> 00:07:45.640
+The result is KB-01 Guest Wi-Fi:
+
+135
+00:07:46.300 --> 00:07:49.440
+the guest network is for visitors and does not reach internal systems.
+
+136
+00:07:50.360 --> 00:07:55.580
+The template filled article id with KB-01, and the server returned that one article.
+
+137
+00:07:56.260 --> 00:07:57.280
+Pause and predict.
+
+138
+00:07:57.280 --> 00:08:01.120
+The next read asks for helpdesk knowledge KB-99.
+
+139
+00:08:01.940 --> 00:08:05.020
+The template exists, but no article has that id.
+
+140
+00:08:05.720 --> 00:08:10.140
+Will the server return an unknown resource error, or will it return a message that
+no
+
+141
+00:08:10.140 --> 00:08:12.620
+knowledge article matched id KB-99?
+
+142
+00:08:13.340 --> 00:08:15.900
+Write your prediction, then watch the next run.
+
+143
+00:08:16.420 --> 00:08:17.880
+Run the read missing case.
+
+144
+00:08:18.480 --> 00:08:22.280
+The requested resource is helpdesk knowledge KB-99.
+
+145
+00:08:23.040 --> 00:08:24.140
+The status is ok.
+
+146
+00:08:24.140 --> 00:08:28.460
+The result says no knowledge article matched id KB-99.
+
+147
+00:08:29.320 --> 00:08:34.240
+The template accepted the URI, and the function reported that the article id was
+missing.
+
+148
+00:08:35.220 --> 00:08:37.260
+Next, run the read unknown case.
+
+149
+00:08:38.040 --> 00:08:40.040
+The requested resource is helpdesk articles.
+
+150
+00:08:40.960 --> 00:08:41.760
+The status is error.
+
+151
+00:08:42.480 --> 00:08:45.120
+The result says unknown resource helpdesk articles.
+
+152
+00:08:45.760 --> 00:08:49.080
+That URI is not a published resource and does not match the template.
+
+153
+00:08:49.860 --> 00:08:51.340
+Now run the call search case.
+
+154
+00:08:51.340 --> 00:08:54.460
+Tools discovered are search knowledge and draft ticket.
+
+155
+00:08:55.180 --> 00:08:57.240
+The call is search knowledge with query guest.
+
+156
+00:08:57.760 --> 00:08:58.860
+The status is ok.
+
+157
+00:08:59.500 --> 00:09:02.040
+The result is KB-01 Guest Wi-Fi.
+
+158
+00:09:02.760 --> 00:09:04.720
+Next, run the refuse unknown case.
+
+159
+00:09:05.280 --> 00:09:10.300
+Lookup article was not discovered, so the client prints refused, and calls sent is
+0.
+
+160
+00:09:11.140 --> 00:09:12.900
+Finally, run pytest. Ten tests passed.
+
+161
+00:09:13.720 --> 00:09:15.020
+Production reality check.
+
+162
+00:09:15.760 --> 00:09:21.000
+This lab starts one local server over standard input and output, and the client
+trusts the
+
+163
+00:09:21.000 --> 00:09:22.020
+lists that server returns.
+
+164
+00:09:23.140 --> 00:09:27.580
+A production client may talk to a remote server, so it authenticates the connection
+before
+
+165
+00:09:27.580 --> 00:09:28.580
+it trusts discovery.
+
+166
+00:09:29.480 --> 00:09:35.180
+Tool lists and resource lists can change between calls, so a client that caches
+discovery should
+
+167
+00:09:35.180 --> 00:09:37.260
+refresh it and refuse a name that disappeared.
+
+168
+00:09:38.280 --> 00:09:40.640
+Annotations are hints, not permission checks.
+
+169
+00:09:41.500 --> 00:09:43.560
+A read only hint does not replace authorization.
+
+170
+00:09:44.680 --> 00:09:49.440
+Reading a resource can still expose private text, so the server must decide who may
+read
+
+171
+00:09:49.440 --> 00:09:50.080
+each URI.
+
+172
+00:09:50.820 --> 00:09:55.700
+Log the discovered names, the URI that was read, and whether a call was refused.
+
+173
+00:09:56.580 --> 00:09:57.460
+Recap the lesson.
+
+174
+00:09:58.420 --> 00:10:03.280
+The naive client guessed lookup article and helpdesk articles, and both guesses
+failed.
+
+175
+00:10:04.200 --> 00:10:06.280
+The front desk directory is the picture for discovery:
+
+176
+00:10:07.260 --> 00:10:09.840
+read the listed services and documents before asking.
+
+177
+00:10:10.760 --> 00:10:15.660
+The server publishes two tools, two static resources, and one article template.
+
+178
+00:10:15.660 --> 00:10:19.040
+Discover tools returned search knowledge and draft ticket.
+
+179
+00:10:19.680 --> 00:10:23.980
+Discover resources returned the catalog, the drafts policy, and the template.
+
+180
+00:10:24.620 --> 00:10:26.980
+Reading the catalog and KB-01 succeeded.
+
+181
+00:10:27.920 --> 00:10:31.480
+KB-99 returned a missing article message with status ok.
+
+182
+00:10:32.340 --> 00:10:34.240
+Helpdesk articles returned unknown resource.
+
+183
+00:10:34.880 --> 00:10:39.100
+The client called search knowledge only after discovering it, and it refused lookup
+article
+
+184
+00:10:39.100 --> 00:10:40.840
+with calls sent equal to 0.
+
+185
+00:10:41.580 --> 00:10:42.320
+Ten tests passed.
+
+186
+00:10:43.020 --> 00:10:44.720
+Thanks for learning with us at the Academy.
+
+187
+00:10:45.660 --> 00:10:51.960
+In the next lesson, we add loop guards, step budgets, and context compaction so a
+tool-call
+
+188
+00:10:51.960 --> 00:10:53.300
+loop cannot run forever.

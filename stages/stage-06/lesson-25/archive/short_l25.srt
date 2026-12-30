@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:01,120
+A client guessed the
+
+2
+00:00:01,120 --> 00:00:01,980
+tool lookup article,
+
+3
+00:00:01,980 --> 00:00:03,320
+and the server never
+
+4
+00:00:03,320 --> 00:00:04,300
+published that name.
+
+5
+00:00:05,120 --> 00:00:06,040
+The same client guessed
+
+6
+00:00:06,040 --> 00:00:07,260
+the resource helpdesk
+
+7
+00:00:07,260 --> 00:00:08,780
+articles, and that URI
+
+8
+00:00:08,780 --> 00:00:09,880
+was never published
+
+9
+00:00:09,880 --> 00:00:10,380
+either.
+
+10
+00:00:11,340 --> 00:00:12,480
+The MCP client lists
+
+11
+00:00:12,480 --> 00:00:13,540
+tools and resources
+
+12
+00:00:13,540 --> 00:00:14,340
+first.
+
+13
+00:00:14,340 --> 00:00:15,640
+It then reads the
+
+14
+00:00:15,640 --> 00:00:16,760
+catalog and refuses
+
+15
+00:00:16,760 --> 00:00:17,640
+lookup article,
+
+16
+00:00:17,640 --> 00:00:19,660
+and calls sent stays 0.

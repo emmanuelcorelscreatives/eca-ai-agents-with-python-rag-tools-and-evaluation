@@ -1,0 +1,760 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "A client guessed the tool lookup article, and the server never published that name. The same client guessed the resource helpdesk articles, and that URI was never published either. The MCP client lists tools and resources first. It then reads the catalog and refuses lookup article, and calls sent stays 0.",
+  "audio_path": "/workspace/ai-agents-2027/lesson25/audio/lesson25_short.wav",
+  "audio_duration": 20.339,
+  "ass_path": "/workspace/ai-agents-2027/lesson25/short_l25.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson25/short_l25.srt",
+  "alignment_stats": {
+    "total_auth_words": 51,
+    "exact_matches": 44,
+    "bracketed_matches": 7,
+    "interpolated": 0,
+    "exact_ratio": 0.8627,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "A",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "client",
+      "start": 0.32,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "guessed",
+      "start": 0.62,
+      "end": 0.86,
+      "match": "bracketed"
+    },
+    {
+      "word": "the",
+      "start": 0.86,
+      "end": 1.12,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 1.12,
+      "end": 1.34,
+      "match": "bracketed"
+    },
+    {
+      "word": "lookup",
+      "start": 1.34,
+      "end": 1.54,
+      "match": "exact"
+    },
+    {
+      "word": "article,",
+      "start": 1.54,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 1.98,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.64,
+      "end": 2.76,
+      "match": "exact"
+    },
+    {
+      "word": "server",
+      "start": 2.76,
+      "end": 3.02,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 3.02,
+      "end": 3.32,
+      "match": "exact"
+    },
+    {
+      "word": "published",
+      "start": 3.32,
+      "end": 3.78,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 3.78,
+      "end": 4.02,
+      "match": "exact"
+    },
+    {
+      "word": "name.",
+      "start": 4.02,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 5.12,
+      "end": 5.22,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 5.22,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "client",
+      "start": 5.4,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "guessed",
+      "start": 5.72,
+      "end": 6.04,
+      "match": "bracketed"
+    },
+    {
+      "word": "the",
+      "start": 6.04,
+      "end": 6.28,
+      "match": "exact"
+    },
+    {
+      "word": "resource",
+      "start": 6.28,
+      "end": 6.56,
+      "match": "exact"
+    },
+    {
+      "word": "helpdesk",
+      "start": 6.56,
+      "end": 7.26,
+      "match": "exact"
+    },
+    {
+      "word": "articles,",
+      "start": 7.26,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 7.4,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 8.38,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "URI",
+      "start": 8.52,
+      "end": 8.78,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 8.78,
+      "end": 9.26,
+      "match": "exact"
+    },
+    {
+      "word": "never",
+      "start": 9.26,
+      "end": 9.52,
+      "match": "exact"
+    },
+    {
+      "word": "published",
+      "start": 9.52,
+      "end": 9.88,
+      "match": "exact"
+    },
+    {
+      "word": "either.",
+      "start": 9.88,
+      "end": 10.38,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 11.34,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "MCP",
+      "start": 11.36,
+      "end": 11.7,
+      "match": "exact"
+    },
+    {
+      "word": "client",
+      "start": 11.7,
+      "end": 12.14,
+      "match": "exact"
+    },
+    {
+      "word": "lists",
+      "start": 12.14,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "tools",
+      "start": 12.48,
+      "end": 12.94,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.94,
+      "end": 13.26,
+      "match": "exact"
+    },
+    {
+      "word": "resources",
+      "start": 13.26,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "first.",
+      "start": 13.54,
+      "end": 14.34,
+      "match": "bracketed"
+    },
+    {
+      "word": "It",
+      "start": 14.34,
+      "end": 15.0,
+      "match": "exact"
+    },
+    {
+      "word": "then",
+      "start": 15.0,
+      "end": 15.18,
+      "match": "exact"
+    },
+    {
+      "word": "reads",
+      "start": 15.18,
+      "end": 15.42,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.42,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "catalog",
+      "start": 15.64,
+      "end": 15.88,
+      "match": "bracketed"
+    },
+    {
+      "word": "and",
+      "start": 15.88,
+      "end": 16.42,
+      "match": "exact"
+    },
+    {
+      "word": "refuses",
+      "start": 16.42,
+      "end": 16.76,
+      "match": "exact"
+    },
+    {
+      "word": "lookup",
+      "start": 16.76,
+      "end": 17.16,
+      "match": "exact"
+    },
+    {
+      "word": "article,",
+      "start": 17.16,
+      "end": 17.64,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.64,
+      "end": 18.34,
+      "match": "exact"
+    },
+    {
+      "word": "calls",
+      "start": 18.34,
+      "end": 18.6,
+      "match": "exact"
+    },
+    {
+      "word": "sent",
+      "start": 18.6,
+      "end": 18.884,
+      "match": "bracketed"
+    },
+    {
+      "word": "stays",
+      "start": 18.884,
+      "end": 19.24,
+      "match": "bracketed"
+    },
+    {
+      "word": "0.",
+      "start": 19.24,
+      "end": 19.66,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.12,
+      "text": "A client guessed the",
+      "words": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.32,
+          "match": "exact"
+        },
+        {
+          "word": "client",
+          "start": 0.32,
+          "end": 0.62,
+          "match": "exact"
+        },
+        {
+          "word": "guessed",
+          "start": 0.62,
+          "end": 0.86,
+          "match": "bracketed"
+        },
+        {
+          "word": "the",
+          "start": 0.86,
+          "end": 1.12,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.12,
+      "end": 1.98,
+      "text": "tool lookup article,",
+      "words": [
+        {
+          "word": "tool",
+          "start": 1.12,
+          "end": 1.34,
+          "match": "bracketed"
+        },
+        {
+          "word": "lookup",
+          "start": 1.34,
+          "end": 1.54,
+          "match": "exact"
+        },
+        {
+          "word": "article,",
+          "start": 1.54,
+          "end": 1.98,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 1.98,
+      "end": 3.32,
+      "text": "and the server never",
+      "words": [
+        {
+          "word": "and",
+          "start": 1.98,
+          "end": 2.64,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 2.64,
+          "end": 2.76,
+          "match": "exact"
+        },
+        {
+          "word": "server",
+          "start": 2.76,
+          "end": 3.02,
+          "match": "exact"
+        },
+        {
+          "word": "never",
+          "start": 3.02,
+          "end": 3.32,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.32,
+      "end": 4.3,
+      "text": "published that name.",
+      "words": [
+        {
+          "word": "published",
+          "start": 3.32,
+          "end": 3.78,
+          "match": "exact"
+        },
+        {
+          "word": "that",
+          "start": 3.78,
+          "end": 4.02,
+          "match": "exact"
+        },
+        {
+          "word": "name.",
+          "start": 4.02,
+          "end": 4.3,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.12,
+      "end": 6.04,
+      "text": "The same client guessed",
+      "words": [
+        {
+          "word": "The",
+          "start": 5.12,
+          "end": 5.22,
+          "match": "exact"
+        },
+        {
+          "word": "same",
+          "start": 5.22,
+          "end": 5.4,
+          "match": "exact"
+        },
+        {
+          "word": "client",
+          "start": 5.4,
+          "end": 5.72,
+          "match": "exact"
+        },
+        {
+          "word": "guessed",
+          "start": 5.72,
+          "end": 6.04,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.04,
+      "end": 7.26,
+      "text": "the resource helpdesk",
+      "words": [
+        {
+          "word": "the",
+          "start": 6.04,
+          "end": 6.28,
+          "match": "exact"
+        },
+        {
+          "word": "resource",
+          "start": 6.28,
+          "end": 6.56,
+          "match": "exact"
+        },
+        {
+          "word": "helpdesk",
+          "start": 6.56,
+          "end": 7.26,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.26,
+      "end": 8.78,
+      "text": "articles, and that URI",
+      "words": [
+        {
+          "word": "articles,",
+          "start": 7.26,
+          "end": 7.4,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 7.4,
+          "end": 8.38,
+          "match": "exact"
+        },
+        {
+          "word": "that",
+          "start": 8.38,
+          "end": 8.52,
+          "match": "exact"
+        },
+        {
+          "word": "URI",
+          "start": 8.52,
+          "end": 8.78,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 8.78,
+      "end": 9.88,
+      "text": "was never published",
+      "words": [
+        {
+          "word": "was",
+          "start": 8.78,
+          "end": 9.26,
+          "match": "exact"
+        },
+        {
+          "word": "never",
+          "start": 9.26,
+          "end": 9.52,
+          "match": "exact"
+        },
+        {
+          "word": "published",
+          "start": 9.52,
+          "end": 9.88,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 9.88,
+      "end": 10.38,
+      "text": "either.",
+      "words": [
+        {
+          "word": "either.",
+          "start": 9.88,
+          "end": 10.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 11.34,
+      "end": 12.48,
+      "text": "The MCP client lists",
+      "words": [
+        {
+          "word": "The",
+          "start": 11.34,
+          "end": 11.38,
+          "match": "exact"
+        },
+        {
+          "word": "MCP",
+          "start": 11.36,
+          "end": 11.7,
+          "match": "exact"
+        },
+        {
+          "word": "client",
+          "start": 11.7,
+          "end": 12.14,
+          "match": "exact"
+        },
+        {
+          "word": "lists",
+          "start": 12.14,
+          "end": 12.48,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 12.48,
+      "end": 13.54,
+      "text": "tools and resources",
+      "words": [
+        {
+          "word": "tools",
+          "start": 12.48,
+          "end": 12.94,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 12.94,
+          "end": 13.26,
+          "match": "exact"
+        },
+        {
+          "word": "resources",
+          "start": 13.26,
+          "end": 13.54,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 13.54,
+      "end": 14.34,
+      "text": "first.",
+      "words": [
+        {
+          "word": "first.",
+          "start": 13.54,
+          "end": 14.34,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 14.34,
+      "end": 15.64,
+      "text": "It then reads the",
+      "words": [
+        {
+          "word": "It",
+          "start": 14.34,
+          "end": 15.0,
+          "match": "exact"
+        },
+        {
+          "word": "then",
+          "start": 15.0,
+          "end": 15.18,
+          "match": "exact"
+        },
+        {
+          "word": "reads",
+          "start": 15.18,
+          "end": 15.42,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 15.42,
+          "end": 15.64,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 15.64,
+      "end": 16.76,
+      "text": "catalog and refuses",
+      "words": [
+        {
+          "word": "catalog",
+          "start": 15.64,
+          "end": 15.88,
+          "match": "bracketed"
+        },
+        {
+          "word": "and",
+          "start": 15.88,
+          "end": 16.42,
+          "match": "exact"
+        },
+        {
+          "word": "refuses",
+          "start": 16.42,
+          "end": 16.76,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 16.76,
+      "end": 17.64,
+      "text": "lookup article,",
+      "words": [
+        {
+          "word": "lookup",
+          "start": 16.76,
+          "end": 17.16,
+          "match": "exact"
+        },
+        {
+          "word": "article,",
+          "start": 17.16,
+          "end": 17.64,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 17.64,
+      "end": 19.66,
+      "text": "and calls sent stays 0.",
+      "words": [
+        {
+          "word": "and",
+          "start": 17.64,
+          "end": 18.34,
+          "match": "exact"
+        },
+        {
+          "word": "calls",
+          "start": 18.34,
+          "end": 18.6,
+          "match": "exact"
+        },
+        {
+          "word": "sent",
+          "start": 18.6,
+          "end": 18.884,
+          "match": "bracketed"
+        },
+        {
+          "word": "stays",
+          "start": 18.884,
+          "end": 19.24,
+          "match": "bracketed"
+        },
+        {
+          "word": "0.",
+          "start": 19.24,
+          "end": 19.66,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

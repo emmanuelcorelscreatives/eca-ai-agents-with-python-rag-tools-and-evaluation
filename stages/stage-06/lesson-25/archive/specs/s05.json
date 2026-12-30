@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 46,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Discover, Read, Then Call",
+      "accent": "Discover",
+      "accent_color": "cyan",
+      "subtitle": "A missing name is refused before any call"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:server",
+      "color": "cyan",
+      "label": "1. Start the Server",
+      "sublabel": "Lesson 24 server plus resources",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:list-checks",
+      "color": "orange",
+      "label": "2. List the Tools",
+      "sublabel": "Keep the returned names",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:book-open",
+      "color": "green",
+      "label": "3. List Resources",
+      "sublabel": "Static URIs and templates",
+      "t_in": 14,
+      "x": 1540,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:file-text",
+      "color": "cyan",
+      "label": "4. Read a Published URI",
+      "sublabel": "Catalog or one article",
+      "t_in": 26,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "5. Call or Refuse",
+      "sublabel": "Only a discovered tool",
+      "t_in": 36,
+      "x": 1320,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 14.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 26.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 36.2
+    }
+  ]
+}

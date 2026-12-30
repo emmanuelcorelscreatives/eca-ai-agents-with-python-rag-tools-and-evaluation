@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 8,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Guessed Tool Was Never Published",
+      "accent": "Guessed",
+      "accent_color": "cyan",
+      "subtitle": "The client lists tools and resources first"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:file-warning",
+      "color": "orange",
+      "label": "Guessed Client",
+      "sublabel": "lookup_article was not published",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:search",
+      "color": "cyan",
+      "label": "Discovering Client",
+      "sublabel": "Refuses it, calls sent stays 0",
+      "t_in": 2.2,
+      "x": 1400,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 2.4
+    }
+  ]
+}

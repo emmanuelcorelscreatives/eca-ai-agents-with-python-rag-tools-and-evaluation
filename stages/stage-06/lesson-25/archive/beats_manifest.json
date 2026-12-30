@@ -1,0 +1,221 @@
+{
+  "beats": [
+    {
+      "id": "b01a",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b01a.mp4",
+      "start": 0.0,
+      "end": 11.98,
+      "transition": "smoothleft",
+      "cue_phrase": "a client guesses",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b01b",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b01b.mp4",
+      "start": 11.98,
+      "end": 20.72,
+      "transition": "wipeleft",
+      "cue_phrase": "the naive result",
+      "cue_time": 11.98
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b02.mp4",
+      "start": 20.72,
+      "end": 71.6,
+      "transition": "slideleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 20.72
+    },
+    {
+      "id": "b03",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b03.mp4",
+      "start": 71.6,
+      "end": 107.46,
+      "transition": "smoothright",
+      "cue_phrase": "start with the",
+      "cue_time": 71.6
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b04.mp4",
+      "start": 107.46,
+      "end": 153.56,
+      "transition": "wiperight",
+      "cue_phrase": "think of a",
+      "cue_time": 107.46
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b05.mp4",
+      "start": 153.56,
+      "end": 198.72,
+      "transition": "circleopen",
+      "cue_phrase": "the design has",
+      "cue_time": 153.56
+    },
+    {
+      "id": "b06",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b06.mp4",
+      "start": 198.72,
+      "end": 252.74,
+      "transition": "slideup",
+      "cue_phrase": "open naiveclient py",
+      "cue_time": 198.72
+    },
+    {
+      "id": "b07a",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b07a.mp4",
+      "start": 252.74,
+      "end": 290.56,
+      "transition": "wipetl",
+      "cue_phrase": "open server py",
+      "cue_time": 252.74
+    },
+    {
+      "id": "b07b",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b07b.mp4",
+      "start": 290.56,
+      "end": 323.7,
+      "transition": "radial",
+      "cue_phrase": "line 65 registers",
+      "cue_time": 290.56
+    },
+    {
+      "id": "b08a",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b08a.mp4",
+      "start": 323.7,
+      "end": 361.68,
+      "transition": "smoothleft",
+      "cue_phrase": "open client py",
+      "cue_time": 323.7
+    },
+    {
+      "id": "b08b",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b08b.mp4",
+      "start": 361.68,
+      "end": 388.96,
+      "transition": "wipeleft",
+      "cue_phrase": "when the case",
+      "cue_time": 361.68
+    },
+    {
+      "id": "b09a",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b09a.mp4",
+      "start": 388.96,
+      "end": 406.5,
+      "transition": "slideleft",
+      "cue_phrase": "run the discover",
+      "cue_time": 388.96
+    },
+    {
+      "id": "b09b",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b09b.mp4",
+      "start": 406.5,
+      "end": 435.0,
+      "transition": "smoothright",
+      "cue_phrase": "now run the",
+      "cue_time": 406.5
+    },
+    {
+      "id": "b10a",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b10a.mp4",
+      "start": 435.0,
+      "end": 455.18,
+      "transition": "wiperight",
+      "cue_phrase": "run the read",
+      "cue_time": 435.0
+    },
+    {
+      "id": "b10b",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b10b.mp4",
+      "start": 455.18,
+      "end": 476.26,
+      "transition": "circleopen",
+      "cue_phrase": "now run the",
+      "cue_time": 455.18
+    },
+    {
+      "id": "b11",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b11.mp4",
+      "start": 476.26,
+      "end": 496.42,
+      "transition": "slideup",
+      "cue_phrase": "pause and predict",
+      "cue_time": 476.26
+    },
+    {
+      "id": "b12a",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b12a.mp4",
+      "start": 496.42,
+      "end": 515.22,
+      "transition": "wipetl",
+      "cue_phrase": "run the read",
+      "cue_time": 496.42
+    },
+    {
+      "id": "b12b",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b12b.mp4",
+      "start": 515.22,
+      "end": 529.86,
+      "transition": "radial",
+      "cue_phrase": "next run the",
+      "cue_time": 515.22
+    },
+    {
+      "id": "b12c",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b12c.mp4",
+      "start": 529.86,
+      "end": 542.76,
+      "transition": "smoothleft",
+      "cue_phrase": "now run the",
+      "cue_time": 529.86
+    },
+    {
+      "id": "b12d",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b12d.mp4",
+      "start": 542.76,
+      "end": 551.14,
+      "transition": "wipeleft",
+      "cue_phrase": "next run the",
+      "cue_time": 542.76
+    },
+    {
+      "id": "b12e",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b12e.mp4",
+      "start": 551.14,
+      "end": 553.72,
+      "transition": "slideleft",
+      "cue_phrase": "finally run pi",
+      "cue_time": 551.14
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b13.mp4",
+      "start": 553.72,
+      "end": 596.58,
+      "transition": "smoothright",
+      "cue_phrase": "production reality check",
+      "cue_time": 553.72
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b14.mp4",
+      "start": 596.58,
+      "end": 643.02,
+      "transition": "wiperight",
+      "cue_phrase": "recap the lesson",
+      "cue_time": 596.58
+    },
+    {
+      "id": "b15",
+      "clip_path": "/workspace/ai-agents-2027/lesson25/scenes/b15.mp4",
+      "start": 643.02,
+      "end": 654.231,
+      "transition": "circleopen",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 643.02
+    }
+  ],
+  "audio_duration": 654.231
+}

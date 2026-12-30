@@ -1,0 +1,35 @@
+{
+  "lesson": 25,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 — Lesson 25: MCP Client Discovery",
+    "url": "https://youtu.be/jQ92Nf5q-5g",
+    "visibility": "members",
+    "video_processing": "processing",
+    "custom_thumbnail": "pending backfill after YouTube 24h custom thumbnail quota resets"
+  },
+  "youtube_short": {
+    "title": "Guessed Tool Name Was Never Published? Discover MCP Tools First (2027)",
+    "url": "https://youtube.com/shorts/ZVvpfL7awxE",
+    "visibility": "public",
+    "custom_thumbnail": "pending backfill after YouTube 24h custom thumbnail quota resets"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 6,
+    "section_title": "Stage 6: Tool Calling, MCP Servers & Custom Agent Loops (2027)",
+    "lecture": 25,
+    "title": "Lesson 25: Consuming MCP Tools and Resource Discovery from a Client (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_25_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

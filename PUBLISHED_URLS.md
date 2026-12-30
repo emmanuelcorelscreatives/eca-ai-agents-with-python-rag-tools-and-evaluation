@@ -29,6 +29,7 @@
 | Lesson 22 | Lesson 22: Tool Calling from First Principles — Bounded Agent Harness (2027) | https://youtu.be/HTGowIjBLFE (Members-only, 4K complete) | https://youtube.com/shorts/4Y_vAKDjz3Y (Public) | Section 6 / Lecture 22 (14:37, processed, Free Preview off; with Lesson_22_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 23 | Lesson 23: Designing Safe Tool Contracts — Idempotency Keys (2027) | https://youtu.be/_tZrfUyLmlY (Members-only, still processing) | https://youtube.com/shorts/J3CKOO5kT3M (Public) | Section 6 / Lecture 23 (processing; with Lesson_23_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 24 | Lesson 24: Building a Python MCP Tool Server — Search and Drafts (2027) | https://youtu.be/ztAI7tLhBiY (Members-only; custom thumbnail pending quota reset) | https://youtube.com/shorts/rsPEvv-5Zec (Public; custom thumbnail pending quota reset) | Section 6 / Lecture 24 (processing; with Lesson_24_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 25 | Lesson 25: Consuming MCP Tools and Resource Discovery from a Client (2027) | https://youtu.be/jQ92Nf5q-5g (Members-only, processing; custom thumbnail pending quota reset) | https://youtube.com/shorts/ZVvpfL7awxE (Public; custom thumbnail pending quota reset) | Section 6 / Lecture 25 (processing; with Lesson_25_Cheat_Sheet.pdf + GitHub external resource + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
@@ -53,3 +54,4 @@
 - **Lesson 22 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson22 until the archive is verified.
 - **Lesson 23 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson23 until the archive and processing are confirmed.
 - **Lesson 24 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson24 until the archive and processing are confirmed. Custom thumbnails are pending backfill after the YouTube 24h quota resets.
+- **Lesson 25 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson25 until the archive and processing are confirmed. Custom thumbnails are pending backfill after the YouTube 24h quota resets.

@@ -1,0 +1,79 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 25: MCP Client Discovery",
+  "description": "Lesson 25 of AI Agents with Python 2027: RAG, Tools & Evaluation continues Stage 6, Tool Calling, MCP Servers & Custom Agent Loops. It builds an MCP client that discovers and calls tools and resources, building on Lesson 24's Python MCP tool server.\n\nA naive client guesses the tool lookup_article and the resource helpdesk://articles. Neither name was published. The discovering client lists tools, lists resources and resource templates, reads the knowledge catalog and one article, and calls search_knowledge only after discovering it. KB-99 matches the template and reports that no article matched. helpdesk://articles is an unknown resource error. lookup_article is refused, and calls sent stays 0.\n\nChapters:\n0:00 Cold open: a guessed tool name\n0:20 Welcome and what discovery adds\n1:11 Failure first: guessed names\n1:47 The front desk directory\n2:33 Design of the discovering client\n3:18 The naive client, line by line\n4:12 Resources on the server, line by line\n5:23 The discovering client, line by line\n6:28 Discover tools and resources\n7:15 Read the catalog and one article\n7:56 Pause and predict\n8:16 Missing article, unknown URI, call, refuse, and pytest\n9:13 Production reality check\n9:56 Recap\n10:43 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "mcp",
+    "model context protocol",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson25.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: a guessed tool name"
+    },
+    {
+      "start": "0:20",
+      "title": "Welcome and what discovery adds"
+    },
+    {
+      "start": "1:11",
+      "title": "Failure first: guessed names"
+    },
+    {
+      "start": "1:47",
+      "title": "The front desk directory"
+    },
+    {
+      "start": "2:33",
+      "title": "Design of the discovering client"
+    },
+    {
+      "start": "3:18",
+      "title": "The naive client, line by line"
+    },
+    {
+      "start": "4:12",
+      "title": "Resources on the server, line by line"
+    },
+    {
+      "start": "5:23",
+      "title": "The discovering client, line by line"
+    },
+    {
+      "start": "6:28",
+      "title": "Discover tools and resources"
+    },
+    {
+      "start": "7:15",
+      "title": "Read the catalog and one article"
+    },
+    {
+      "start": "7:56",
+      "title": "Pause and predict"
+    },
+    {
+      "start": "8:16",
+      "title": "Missing article, unknown URI, call, refuse, and pytest"
+    },
+    {
+      "start": "9:13",
+      "title": "Production reality check"
+    },
+    {
+      "start": "9:56",
+      "title": "Recap"
+    },
+    {
+      "start": "10:43",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "If a client can guess a tool name, would you let it call that name, or would you make it list the tools and resources first and refuse anything the server did not publish? Share the discovery check you would refuse to skip."
+}

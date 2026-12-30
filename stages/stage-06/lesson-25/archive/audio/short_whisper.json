@@ -1,0 +1,455 @@
+{
+  "text": " A client gets the two look-up article and the server never published that name. The same client gets the resource helpdesk articles and that URI was never published either. The MCP client lists tools and resources firsts. It then reads the catalogue and refuses look-up article and calls send stay zero.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 4.32,
+      "text": "A client gets the two look-up article and the server never published that name.",
+      "tokens": [
+        50363,
+        317,
+        5456,
+        3011,
+        262,
+        734,
+        804,
+        12,
+        929,
+        2708,
+        290,
+        262,
+        4382,
+        1239,
+        3199,
+        326,
+        1438,
+        13,
+        50621
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2719999772531015,
+      "compression_ratio": 1.625,
+      "no_speech_prob": 0.011795846745371819,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.32,
+          "probability": 0.9054612517356873
+        },
+        {
+          "word": " client",
+          "start": 0.32,
+          "end": 0.62,
+          "probability": 0.9638985991477966
+        },
+        {
+          "word": " gets",
+          "start": 0.62,
+          "end": 0.86,
+          "probability": 0.7855472564697266
+        },
+        {
+          "word": " the",
+          "start": 0.86,
+          "end": 1.12,
+          "probability": 0.9888972640037537
+        },
+        {
+          "word": " two",
+          "start": 1.12,
+          "end": 1.32,
+          "probability": 0.3658928871154785
+        },
+        {
+          "word": " look",
+          "start": 1.32,
+          "end": 1.52,
+          "probability": 0.43398916721343994
+        },
+        {
+          "word": "-up",
+          "start": 1.52,
+          "end": 1.68,
+          "probability": 0.6448853313922882
+        },
+        {
+          "word": " article",
+          "start": 1.68,
+          "end": 1.92,
+          "probability": 0.9846903085708618
+        },
+        {
+          "word": " and",
+          "start": 1.92,
+          "end": 2.64,
+          "probability": 0.5453168749809265
+        },
+        {
+          "word": " the",
+          "start": 2.64,
+          "end": 2.76,
+          "probability": 0.9648663401603699
+        },
+        {
+          "word": " server",
+          "start": 2.76,
+          "end": 3.02,
+          "probability": 0.7596439719200134
+        },
+        {
+          "word": " never",
+          "start": 3.02,
+          "end": 3.32,
+          "probability": 0.9987589120864868
+        },
+        {
+          "word": " published",
+          "start": 3.32,
+          "end": 3.76,
+          "probability": 0.8339790105819702
+        },
+        {
+          "word": " that",
+          "start": 3.76,
+          "end": 4.02,
+          "probability": 0.9950066804885864
+        },
+        {
+          "word": " name.",
+          "start": 4.02,
+          "end": 4.32,
+          "probability": 0.9988208413124084
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 5.12,
+      "end": 10.38,
+      "text": "The same client gets the resource helpdesk articles and that URI was never published either.",
+      "tokens": [
+        50621,
+        383,
+        976,
+        5456,
+        3011,
+        262,
+        8271,
+        1037,
+        8906,
+        74,
+        6685,
+        290,
+        326,
+        43975,
+        373,
+        1239,
+        3199,
+        2035,
+        13,
+        50929
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2719999772531015,
+      "compression_ratio": 1.625,
+      "no_speech_prob": 0.011795846745371819,
+      "words": [
+        {
+          "word": " The",
+          "start": 5.12,
+          "end": 5.22,
+          "probability": 0.9926317930221558
+        },
+        {
+          "word": " same",
+          "start": 5.22,
+          "end": 5.4,
+          "probability": 0.9973106384277344
+        },
+        {
+          "word": " client",
+          "start": 5.4,
+          "end": 5.72,
+          "probability": 0.998382568359375
+        },
+        {
+          "word": " gets",
+          "start": 5.72,
+          "end": 6.04,
+          "probability": 0.9789525270462036
+        },
+        {
+          "word": " the",
+          "start": 6.04,
+          "end": 6.28,
+          "probability": 0.9943585991859436
+        },
+        {
+          "word": " resource",
+          "start": 6.28,
+          "end": 6.56,
+          "probability": 0.844732940196991
+        },
+        {
+          "word": " helpdesk",
+          "start": 6.56,
+          "end": 7.26,
+          "probability": 0.7909803986549377
+        },
+        {
+          "word": " articles",
+          "start": 7.26,
+          "end": 7.4,
+          "probability": 0.9810645580291748
+        },
+        {
+          "word": " and",
+          "start": 7.4,
+          "end": 8.38,
+          "probability": 0.7423830628395081
+        },
+        {
+          "word": " that",
+          "start": 8.38,
+          "end": 8.52,
+          "probability": 0.9958664178848267
+        },
+        {
+          "word": " URI",
+          "start": 8.52,
+          "end": 8.78,
+          "probability": 0.9375911951065063
+        },
+        {
+          "word": " was",
+          "start": 8.78,
+          "end": 9.26,
+          "probability": 0.9981189370155334
+        },
+        {
+          "word": " never",
+          "start": 9.26,
+          "end": 9.52,
+          "probability": 0.9987530708312988
+        },
+        {
+          "word": " published",
+          "start": 9.52,
+          "end": 9.9,
+          "probability": 0.9988948702812195
+        },
+        {
+          "word": " either.",
+          "start": 9.9,
+          "end": 10.38,
+          "probability": 0.964708685874939
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.34,
+      "end": 14.34,
+      "text": "The MCP client lists tools and resources firsts.",
+      "tokens": [
+        50929,
+        383,
+        337,
+        8697,
+        5456,
+        8341,
+        4899,
+        290,
+        4133,
+        717,
+        82,
+        13,
+        51111
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2719999772531015,
+      "compression_ratio": 1.625,
+      "no_speech_prob": 0.011795846745371819,
+      "words": [
+        {
+          "word": " The",
+          "start": 11.34,
+          "end": 11.36,
+          "probability": 0.9880043864250183
+        },
+        {
+          "word": " MCP",
+          "start": 11.36,
+          "end": 11.7,
+          "probability": 0.8817175328731537
+        },
+        {
+          "word": " client",
+          "start": 11.7,
+          "end": 12.14,
+          "probability": 0.926291286945343
+        },
+        {
+          "word": " lists",
+          "start": 12.14,
+          "end": 12.48,
+          "probability": 0.971802294254303
+        },
+        {
+          "word": " tools",
+          "start": 12.48,
+          "end": 12.94,
+          "probability": 0.8311392068862915
+        },
+        {
+          "word": " and",
+          "start": 12.94,
+          "end": 13.26,
+          "probability": 0.9947226047515869
+        },
+        {
+          "word": " resources",
+          "start": 13.26,
+          "end": 13.54,
+          "probability": 0.9972796440124512
+        },
+        {
+          "word": " firsts.",
+          "start": 13.54,
+          "end": 14.34,
+          "probability": 0.8484691381454468
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 1434,
+      "start": 14.34,
+      "end": 19.66,
+      "text": "It then reads the catalogue and refuses look-up article and calls send stay zero.",
+      "tokens": [
+        50363,
+        632,
+        788,
+        9743,
+        262,
+        34614,
+        290,
+        17567,
+        804,
+        12,
+        929,
+        2708,
+        290,
+        3848,
+        3758,
+        2652,
+        6632,
+        13,
+        50643
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4606363296508789,
+      "compression_ratio": 1.0657894736842106,
+      "no_speech_prob": 0.7456132173538208,
+      "words": [
+        {
+          "word": " It",
+          "start": 14.34,
+          "end": 15.0,
+          "probability": 0.8447414040565491
+        },
+        {
+          "word": " then",
+          "start": 15.0,
+          "end": 15.2,
+          "probability": 0.9897243976593018
+        },
+        {
+          "word": " reads",
+          "start": 15.2,
+          "end": 15.42,
+          "probability": 0.9711737036705017
+        },
+        {
+          "word": " the",
+          "start": 15.42,
+          "end": 15.64,
+          "probability": 0.9878069758415222
+        },
+        {
+          "word": " catalogue",
+          "start": 15.64,
+          "end": 15.86,
+          "probability": 0.4498172402381897
+        },
+        {
+          "word": " and",
+          "start": 15.86,
+          "end": 16.42,
+          "probability": 0.9568970203399658
+        },
+        {
+          "word": " refuses",
+          "start": 16.42,
+          "end": 16.76,
+          "probability": 0.9939752221107483
+        },
+        {
+          "word": " look",
+          "start": 16.76,
+          "end": 17.14,
+          "probability": 0.4099382758140564
+        },
+        {
+          "word": "-up",
+          "start": 17.14,
+          "end": 17.32,
+          "probability": 0.6055035218596458
+        },
+        {
+          "word": " article",
+          "start": 17.32,
+          "end": 17.58,
+          "probability": 0.9918861389160156
+        },
+        {
+          "word": " and",
+          "start": 17.58,
+          "end": 18.32,
+          "probability": 0.8735009431838989
+        },
+        {
+          "word": " calls",
+          "start": 18.32,
+          "end": 18.6,
+          "probability": 0.813408374786377
+        },
+        {
+          "word": " send",
+          "start": 18.6,
+          "end": 18.94,
+          "probability": 0.6588873267173767
+        },
+        {
+          "word": " stay",
+          "start": 18.94,
+          "end": 19.28,
+          "probability": 0.37449634075164795
+        },
+        {
+          "word": " zero.",
+          "start": 19.28,
+          "end": 19.66,
+          "probability": 0.707595705986023
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

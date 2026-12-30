@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 51,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 25: MCP Client Discovery",
+      "accent": "Discovery",
+      "accent_color": "cyan",
+      "subtitle": "Discover tools and resources before calling"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:monitor",
+      "color": "cyan",
+      "label": "Python MCP Client",
+      "sublabel": "Starts the Lesson 24 server",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:list-checks",
+      "color": "orange",
+      "label": "List Tools",
+      "sublabel": "search_knowledge, draft_ticket",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:book-open",
+      "color": "green",
+      "label": "List Resources",
+      "sublabel": "Catalog, policy, and template",
+      "t_in": 14,
+      "x": 1540,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:file-text",
+      "color": "cyan",
+      "label": "Read a Resource",
+      "sublabel": "Published URI or template",
+      "t_in": 28,
+      "x": 600,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "Call Only Discovered",
+      "sublabel": "Refuse an unpublished name",
+      "t_in": 40,
+      "x": 1340,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 14.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 28.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 40.2
+    }
+  ]
+}

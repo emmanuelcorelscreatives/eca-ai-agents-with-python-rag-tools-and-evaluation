@@ -1,0 +1,1 @@
+A client guessed the tool lookup article, and the server never published that name. The same client guessed the resource helpdesk articles, and that URI was never published either. The MCP client lists tools and resources first. It then reads the catalog and refuses lookup article, and calls sent stays 0.

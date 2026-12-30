@@ -1,0 +1,15 @@
+{
+  "title": "Guessed Tool Name Was Never Published? Discover MCP Tools First (2027)",
+  "description": "A client guessed the tool lookup article, and the server never published that name. The same client guessed the resource helpdesk articles, and that URI was never published either. The MCP client lists tools and resources first. It then reads the catalog and refuses lookup article, and calls sent stays 0.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #mcp #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "mcp",
+    "client discovery"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you let a client guess a tool name? Tell us below."
+}

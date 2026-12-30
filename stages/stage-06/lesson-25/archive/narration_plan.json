@@ -1,0 +1,81 @@
+{
+  "lesson": 25,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a guessed tool name",
+      "text": "A client guesses the tool name lookup article, and the server never published that name. The same client guesses the resource helpdesk articles, and that URI was never published either. The naive result says the guessed names were not discovered from the server. A client that asks the server what it offers does not have to guess."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what discovery adds",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 25, consuming MCP tools and discovering resources from a Python client. MCP means Model Context Protocol. Lesson 24 published a Python MCP tool server with search knowledge and draft ticket. This lesson puts a client on the other side of that server. The client starts the server as a child process, speaks MCP over standard input and output, and asks what tools and resources exist before it calls anything. A tool is an action the client can request. A resource is content the client can read by URI. Discovery is the step that lists both, so the client uses published names instead of guessed names. The files for this lesson are in the course repository, in stages, stage 06, lesson 25."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: guessed names",
+      "text": "Start with the failure. Run the naive guess case. The guessed tool is lookup article. The tool error says unknown tool lookup article. The guessed resource is helpdesk articles. The resource error says unknown resource helpdesk articles. The naive result says guessed names were not discovered from the server. Nothing here asked the server for its tool list or its resource list. The client invented both names, and both inventions failed. That is the problem this lesson fixes. Discovery happens first, and a call happens only when the discovered list contains the name."
+    },
+    {
+      "id": "s04",
+      "title": "The front desk directory",
+      "text": "Think of a front desk in an office building. A visitor who invents a room name may ask for a room that does not exist. A careful visitor reads the directory first. The directory lists the services the desk can perform, and it lists the documents the desk can hand over. After reading it, the visitor asks only for a listed service, and reads only a listed document. If the directory does not name a service, the visitor does not send that request. The MCP client is that visitor. List tools is the service directory. List resources is the document directory. A resource template is a directory entry with a blank for an article id. Reading the directory does not change anything on the server. It only tells the client what is safe to ask for next."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the discovering client",
+      "text": "The design has a fixed order. First, start the Lesson 24 server, which now also publishes resources. Second, list the tools and keep the names the server returned. Third, list the resources and the resource templates. Fourth, read a resource only by a published URI, or by filling a published template. Fifth, call a tool only when its name is in the discovered tool list. Search knowledge stays read only, and draft ticket still requires a summary and an idempotency key. The client does not submit a ticket. It discovers, reads, and calls. If a name is missing from the discovered list, the client refuses and sends zero calls."
+    },
+    {
+      "id": "s06",
+      "title": "The naive client, line by line",
+      "text": "Open naive client dot py. The docstring says this client guesses tool names and resource URIs instead of discovering them. Naive guess starts by setting guessed tool to lookup article, and guessed URI to helpdesk articles. Published tools is the set search knowledge and draft ticket. Published resources is the set of the catalog URI and the drafts policy URI. The function prints the guessed tool. Because lookup article is not in published tools, it prints tool error, unknown tool lookup article. It prints the guessed resource. Because helpdesk articles is not in published resources, it prints resource error, unknown resource helpdesk articles. The last line prints the naive result. The sets are written by hand, so this function never asks the live server. A real client should learn those sets from list tools and list resources."
+    },
+    {
+      "id": "s07",
+      "title": "Resources on the server, line by line",
+      "text": "Open server dot py, lines 45 to 75. These decorators add resources to the Lesson 24 server. Line 45 registers the URI helpdesk knowledge catalog. The name is knowledge catalog, and the mime type is text plain. Knowledge catalog returns one string: KB-01 Guest Wi-Fi, KB-02 Printer offline, and KB-03 Loaner laptop, joined by vertical bars. Line 55 registers helpdesk policy drafts. Draft policy returns the sentence that a drafted ticket is stored and is not submitted. Line 65 registers the template helpdesk knowledge, with article id in braces. Because the URI contains a parameter, the SDK treats it as a template, not as one static resource. Knowledge article receives article id. It compares that id with each article, ignoring case. If it finds a match, it returns the id, the title, and the text. If it finds none, it returns no knowledge article matched id, followed by the requested id. A missing article inside a known template is different from a URI the server never published."
+    },
+    {
+      "id": "s08",
+      "title": "The discovering client, line by line",
+      "text": "Open client dot py. Line 8 imports Client and Stdio Server Parameters from mcp. The session starts the server module as a child process. For discover tools, line 51 awaits list tools. It prints how many tools were discovered, then each tool name, the required inputs, and the read only hint. For discover resources, line 63 awaits list resources, and line 64 awaits list resource templates. It prints each resource URI, name, and mime type, then each template. When the case reads a resource, the client asks for one URI and catches an error if the server rejects it. Later, before a tool call, the client lists tools again and builds the list of names. Call search checks that search knowledge is in that list before it calls the tool. Refuse unknown checks lookup article. If that name is absent, it prints refused, lookup article was not discovered, and calls sent is 0."
+    },
+    {
+      "id": "s09",
+      "title": "Discover tools and resources",
+      "text": "Run the discover tools case. Tools discovered is 2. The first tool is search knowledge. Required is query. Read only hint is true. The second tool is draft ticket. Required is summary and idempotency key. Read only hint is false. Now run the discover resources case. Resources discovered is 2. The first resource is helpdesk knowledge catalog, name knowledge catalog, mime type text plain. The second resource is helpdesk policy drafts, name draft policy, mime type text plain. Templates discovered is 1. The template is helpdesk knowledge, with article id in braces, and the name is knowledge article. The client now knows the published names before it reads or calls."
+    },
+    {
+      "id": "s10",
+      "title": "Read the catalog and one article",
+      "text": "Run the read catalog case. The requested resource is helpdesk knowledge catalog. The status is ok. The result is KB-01 Guest Wi-Fi, KB-02 Printer offline, and KB-03 Loaner laptop. Static resources known is 2, and templates known is 1. Now run the read article case. The requested resource is helpdesk knowledge KB-01. The status is ok. The result is KB-01 Guest Wi-Fi: the guest network is for visitors and does not reach internal systems. The template filled article id with KB-01, and the server returned that one article."
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "text": "Pause and predict. The next read asks for helpdesk knowledge KB-99. The template exists, but no article has that id. Will the server return an unknown resource error, or will it return a message that no knowledge article matched id KB-99? Write your prediction, then watch the next run."
+    },
+    {
+      "id": "s12",
+      "title": "Missing article, unknown URI, call, refuse, tests",
+      "text": "Run the read missing case. The requested resource is helpdesk knowledge KB-99. The status is ok. The result says no knowledge article matched id KB-99. The template accepted the URI, and the function reported that the article id was missing. Next, run the read unknown case. The requested resource is helpdesk articles. The status is error. The result says unknown resource helpdesk articles. That URI is not a published resource and does not match the template. Now run the call search case. Tools discovered are search knowledge and draft ticket. The call is search knowledge with query guest. The status is ok. The result is KB-01 Guest Wi-Fi. Next, run the refuse unknown case. Lookup article was not discovered, so the client prints refused, and calls sent is 0. Finally, run pytest. Ten tests passed."
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "text": "Production reality check. This lab starts one local server over standard input and output, and the client trusts the lists that server returns. A production client may talk to a remote server, so it authenticates the connection before it trusts discovery. Tool lists and resource lists can change between calls, so a client that caches discovery should refresh it and refuse a name that disappeared. Annotations are hints, not permission checks. A read only hint does not replace authorization. Reading a resource can still expose private text, so the server must decide who may read each URI. Log the discovered names, the URI that was read, and whether a call was refused."
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "text": "Recap the lesson. The naive client guessed lookup article and helpdesk articles, and both guesses failed. The front desk directory is the picture for discovery: read the listed services and documents before asking. The server publishes two tools, two static resources, and one article template. Discover tools returned search knowledge and draft ticket. Discover resources returned the catalog, the drafts policy, and the template. Reading the catalog and KB-01 succeeded. KB-99 returned a missing article message with status ok. Helpdesk articles returned unknown resource. The client called search knowledge only after discovering it, and it refused lookup article with calls sent equal to 0. Ten tests passed."
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we add loop guards, step budgets, and context compaction so a tool-call loop cannot run forever."
+    }
+  ]
+}

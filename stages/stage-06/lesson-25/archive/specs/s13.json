@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 43,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "Discovery is not authorization"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:lock",
+      "color": "cyan",
+      "label": "Authenticate First",
+      "sublabel": "Trust lists after the connection",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:refresh-cw",
+      "color": "orange",
+      "label": "Refresh Discovery",
+      "sublabel": "Lists can change between calls",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:shield",
+      "color": "green",
+      "label": "Hints Are Not Permission",
+      "sublabel": "Read-only does not authorize",
+      "t_in": 16,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:scroll-text",
+      "color": "cyan",
+      "label": "Log the Decision",
+      "sublabel": "Discovered, read, or refused",
+      "t_in": 30,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 30.2
+    }
+  ]
+}

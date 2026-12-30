@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 47,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Front Desk Directory",
+      "accent": "Directory",
+      "accent_color": "cyan",
+      "subtitle": "Ask only for a listed service or document"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:clipboard-list",
+      "color": "cyan",
+      "label": "Front Desk Directory",
+      "sublabel": "Read it before asking",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:list-checks",
+      "color": "orange",
+      "label": "Listed Services",
+      "sublabel": "The discovered tool list",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:book-open",
+      "color": "green",
+      "label": "Listed Documents",
+      "sublabel": "The discovered resources",
+      "t_in": 16,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:ban",
+      "color": "cyan",
+      "label": "Invented Room Name",
+      "sublabel": "Not sent if it is unlisted",
+      "t_in": 30,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 30.2
+    }
+  ]
+}

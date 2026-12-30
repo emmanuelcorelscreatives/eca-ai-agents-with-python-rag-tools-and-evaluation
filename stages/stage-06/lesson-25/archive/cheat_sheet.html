@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 25 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 16mm; }
+body { font-family: "DejaVu Sans", sans-serif; color: #102033; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+h2 { font-size: 16px; margin: 16px 0 6px; color: #0b4f6c; }
+p, li { font-size: 12.5px; line-height: 1.4; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 6px 8px; text-align: left; font-size: 12px; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 25 Cheat Sheet: MCP Client Discovery</h1>
+<p>AI Agents with Python 2027. A Python MCP client lists tools and resources before it reads a URI or calls a tool.</p>
+<h2>The failure</h2>
+<p>The naive client guesses <code>lookup_article</code> and <code>helpdesk://articles</code>. Both names are unknown because they were never discovered from the server.</p>
+<h2>What the server publishes</h2>
+<table>
+<tr><th>Kind</th><th>Name</th><th>Result</th></tr>
+<tr><td>Tool</td><td><code>search_knowledge</code></td><td>Requires <code>query</code>. Read-only hint true.</td></tr>
+<tr><td>Tool</td><td><code>draft_ticket</code></td><td>Requires <code>summary</code> and <code>idempotency_key</code>.</td></tr>
+<tr><td>Resource</td><td><code>helpdesk://knowledge/catalog</code></td><td>KB-01 Guest Wi-Fi, KB-02 Printer offline, KB-03 Loaner laptop.</td></tr>
+<tr><td>Resource</td><td><code>helpdesk://policy/drafts</code></td><td>A drafted ticket is stored and is not submitted.</td></tr>
+<tr><td>Template</td><td><code>helpdesk://knowledge/{article_id}</code></td><td>One article, or a missing-article message.</td></tr>
+</table>
+<h2>Results</h2>
+<table>
+<tr><th>Case</th><th>What happens</th></tr>
+<tr><td>Read catalog</td><td>Status ok. The three article titles are returned.</td></tr>
+<tr><td>Read KB-01</td><td>Status ok. Guest Wi-Fi article text is returned.</td></tr>
+<tr><td>Read KB-99</td><td>Status ok. No knowledge article matched id KB-99.</td></tr>
+<tr><td>Read helpdesk://articles</td><td>Status error. Unknown resource.</td></tr>
+<tr><td>Call search</td><td>Called only after discovery. Returns KB-01.</td></tr>
+<tr><td>Refuse lookup_article</td><td>Refused. Calls sent is 0.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>uv run python -m helpdesk_mcp.client --case discover_tools</code><br>
+<code>uv run python -m helpdesk_mcp.client --case discover_resources</code><br>
+<code>uv run python -m helpdesk_mcp.client --case read_catalog</code><br>
+<code>uv run python -m helpdesk_mcp.client --case refuse_unknown</code><br>
+<code>uv run pytest -v</code></p>
+</body></html>
