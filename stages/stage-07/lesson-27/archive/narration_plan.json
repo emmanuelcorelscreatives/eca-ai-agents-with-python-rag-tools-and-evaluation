@@ -1,0 +1,76 @@
+{
+  "lesson": 27,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the free-text answer cannot be split",
+      "text": "The help desk answers in one free-text sentence: The guest network is for visitors and does not reach internal systems. The caller then tries to split that sentence on a vertical bar, expecting a topic, an answer, and a source. There is no bar. The split finds 1 part, and the naive parse fails. A sentence can be correct and still be unusable, if the next step needs named fields."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what opens Stage 7",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 27, type-safe agents with PydanticAI 2.x: typed agents, dependency injection, and structured results. This lesson opens Stage 7, production agent frameworks, durable state, and human in the loop. Stage 6 ended with loop guards around a custom harness and an MCP client. MCP means Model Context Protocol. Those guards decide whether a tool call may run. They do not decide what shape the final answer must have. This lesson hands that job to PydanticAI. A typed agent declares the dependencies it needs and the result type it must return. Dependency injection passes the desk and its knowledge into the run, instead of hiding them inside the agent. A structured result is a Pydantic model, so a missing field is rejected instead of passed along as prose. The lab lives in stages, stage 07, lesson 27. It pins pydantic-ai version 2.85.0. The files are deps dot py, models dot py, agent dot py, and demo dot py."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive string parse",
+      "text": "Start with the failure. The command is uv run python dash m helpdesk agent demo, with case naive. The naive agent uses output type str, and a scripted function model returns one sentence. The naive output type is str. The raw text is The guest network is for visitors and does not reach internal systems. Split parts is 1. The naive parse failed, because it expected topic, bar, answer, bar, source, and it got 1 part. Nothing in a plain string promises those three fields. The next program has to guess where the topic ends and where the source begins. If the model writes a normal sentence, the guess fails, even though the sentence itself is true."
+    },
+    {
+      "id": "s04",
+      "title": "The clinic intake form with a desk stamp",
+      "text": "Think of a clinic intake desk. A patient explains the visit in a free sentence. The sentence may be accurate, but the records clerk cannot file it unless the form has labeled boxes. The careful desk uses a printed form with three boxes: topic, answer, and source. If the source box is empty, the form is handed back. That printed form is the structured result. The clerk also does not carry every desk's notes in memory. The front desk hands over its own stamp and its own folder. The night desk hands over a different stamp and a different folder. The clerk is the same person. That handoff is dependency injection. PydanticAI is the clerk. The dependency object is the stamp and the folder. The DeskAnswer model is the printed form."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the typed agent",
+      "text": "The design has five decisions. First, the dependencies are a frozen dataclass named HelpDeskDeps, with a desk name and a knowledge dictionary. Two instances exist: front desk and night desk. Second, the result is a Pydantic model named DeskAnswer, with topic, answer, and source. Each field is a string, and each field is required. Third, the agent sets deps type to HelpDeskDeps and output type to DeskAnswer. The tool lookup article reads the knowledge from the run context, not from a global variable. Fourth, the lab does not call a provider. FunctionModel scripts the tool call and the structured result, so the run is deterministic and offline. TestModel is also offline, but it fills structured fields with placeholder values. Fifth, the real provider name is stored as openai colon gpt 4.1. A live run would pass that name to Agent and set the OpenAI API key. This lesson explains that configuration and does not make the live call."
+    },
+    {
+      "id": "s06",
+      "title": "Dependencies and the result model, line by line",
+      "text": "Open deps dot py. Line 4 marks HelpDeskDeps as a frozen dataclass, so a run cannot quietly rewrite the desk it was given. Line 6 stores the desk name. Line 7 stores the knowledge dictionary. Lines 10 through 16 build the front desk. Its desk name is front-desk. Its guest article says the guest network is for visitors and does not reach internal systems. Lines 18 through 24 build the night desk. Its desk name is night-desk. Its guest article says after hours, guest access is issued only with a staff escort. The same topic has two answers, because the desk is injected. Now open models dot py. Line 4 defines DeskAnswer as a Pydantic model. Line 5 requires topic. Line 6 requires answer. Line 7 requires source. The descriptions say what each field means. Because these fields are required, a result that omits source is not a DeskAnswer."
+    },
+    {
+      "id": "s07",
+      "title": "The typed agent, line by line",
+      "text": "Open agent dot py. Line 1 imports Agent and RunContext from pydantic ai. Line 8 stores the provider model name, openai colon gpt 4.1. The comment above it says the lab never calls a provider. Line 10 creates the agent without passing that provider name, so constructing the agent does not contact a model service. Line 11 sets deps type to HelpDeskDeps. That tells the agent which dependency object the tools and instructions may read. Line 12 sets output type to DeskAnswer. That tells the agent the final result must validate as that model. Lines 13 through 17 are the instructions. They tell the model to look up the topic with lookup article, to copy the answer from that lookup, and to use the injected desk name as the source. Line 18 sets defer model check to true, so the agent can be created before a model is attached. Lines 22 through 24 add dynamic instructions. The function receives the run context and returns The active desk is, followed by the injected desk name. Lines 27 through 30 define the tool. lookup article receives the run context and a topic. Line 30 returns the article from ctx dot deps dot knowledge, or not found. The tool does not import FRONT DESK or NIGHT DESK. It reads whichever desk was injected for this run."
+    },
+    {
+      "id": "s08",
+      "title": "The scripted FunctionModel, line by line",
+      "text": "Open demo dot py, lines 22 through 53. Line 22 defines scripted lookup, which takes a topic and the dependencies for this run. Line 23 starts a turn counter at zero. Line 26 adds one to that counter on every model turn. Lines 27 and 28 are the first turn. The script returns a tool call named lookup article, with the topic. The agent runs that tool against the injected knowledge and sends the article back. Lines 29 and 30 prepare the second turn. The answer is read from the same dependencies, and the output tool name comes from info dot output tools. In this version that output tool is final result. Lines 31 through 36 return a tool call to that output tool, with topic, answer, and source. The source is deps dot desk name. Line 40 wraps the script in FunctionModel. Lines 43 through 46 define the naive prose model, which returns the guest sentence as text. Lines 49 through 53 define the invalid result. It calls the output tool with topic and answer, and it leaves source out. FunctionModel is the deterministic stand-in. It is not a live language model."
+    },
+    {
+      "id": "s09",
+      "title": "The typed front desk returns a DeskAnswer",
+      "text": "Run the typed case. The command is uv run python dash m helpdesk agent demo, with case typed. The front desk is injected. The scripted model calls lookup article with topic guest, then returns the structured result. The front desk type is DeskAnswer. Topic is guest. The answer is The guest network is for visitors and does not reach internal systems. Source is front-desk. Requests is 2, because the model spoke once to call the tool and once to return the result. Tool calls is 1. The result is an object with named fields, not a sentence that must be split."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the night desk",
+      "text": "Pause and predict. The next run uses the same agent and the same question, What is the guest network? The only change is the injected dependency. The night desk replaces the front desk. Pause the video and predict whether the source stays front-desk, and whether the guest answer stays the visitor sentence. Then we will run it."
+    },
+    {
+      "id": "s11",
+      "title": "Night desk, rejected result, TestModel, provider, and tests",
+      "text": "Run the night case. The command is uv run python dash m helpdesk agent demo, with case night. The front desk result is unchanged: source front-desk, and the visitor sentence. Then the same agent runs with the night desk. The night desk type is DeskAnswer. Topic is guest. The answer is After hours, guest access is issued only with a staff escort. Source is night-desk. Desk changed is yes. The agent code did not change. The injected dependency changed the article and the source. Next, run the invalid case. The scripted result omits source. The typed result is rejected. The error is OutputRetriesExceeded. The message says exceeded maximum output retries, 1. The validation line says source Field required. PydanticAI asked again, and the second result still omitted source, so the run failed instead of returning a partial object. Next, run the TestModel case. The type is DeskAnswer, but topic, answer, and source are all the letter a. The note says these are placeholder values, not the guest article. TestModel is deterministic, and it is useful for checking that the agent can run. It is not a substitute for a scripted answer when the lesson needs the real article. Next, run the provider case. The provider model is openai colon gpt 4.1. The lab model is FunctionModel or TestModel. Provider called is no. A live run would need the OpenAI API key. Finally, run pytest. Seven tests passed."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. This lab injects a small dictionary, and FunctionModel returns exactly the fields we script. A production agent calls a real provider, and that provider can omit a field, invent a source, or return a topic that was never looked up. Keep the output model strict, and treat a validation failure as a failed run, not as an answer to show a user. Inject dependencies at the boundary: the knowledge base, the desk name, and any client the tool needs. Do not read those from hidden globals, because tests and night-desk runs need to swap them. TestModel proves the wiring, but its placeholder values can hide a wrong article. Use FunctionModel, or a recorded fixture, when the test must check the actual answer. A live provider also needs credentials, timeouts, and a cost limit. Structured output makes the result checkable. It does not make the model's facts true."
+    },
+    {
+      "id": "s13",
+      "title": "Recap and next step",
+      "text": "Recap the lesson. The naive string answer could not be split into topic, answer, and source. The split found 1 part, and the naive parse failed. The clinic form is the picture: labeled boxes for the result, and a desk that hands the clerk its own stamp and folder. HelpDeskDeps carries the desk name and the knowledge. DeskAnswer requires topic, answer, and source. The agent sets deps type and output type, and lookup article reads ctx dot deps. The typed front desk returned a DeskAnswer with source front-desk. The same agent with the night desk returned source night-desk and the after-hours answer. The missing source was rejected, with source Field required. TestModel returned the placeholder a. The provider name openai colon gpt 4.1 is recorded, and the provider was not called. Seven tests passed. Stage 7 starts here. The next lesson holds write actions for review with deferred tool approvals."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we continue Stage 7 with deferred tool approvals, holding write actions for review."
+    }
+  ]
+}

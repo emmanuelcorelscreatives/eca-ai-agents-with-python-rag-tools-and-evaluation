@@ -1,0 +1,500 @@
+{
+  "text": " The naive helped desk return one sentence, and splitting it into topic, answer, and source failed. The typed agent returned a desk answer with source front desk. The same agent with the night desk returned source night desk. A result that omitted source was rejected. Structured output makes the fields checkable before the next step uses them.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 6.16,
+      "text": "The naive helped desk return one sentence, and splitting it into topic, answer, and source failed.",
+      "tokens": [
+        50363,
+        383,
+        24354,
+        4193,
+        6915,
+        1441,
+        530,
+        6827,
+        11,
+        290,
+        26021,
+        340,
+        656,
+        7243,
+        11,
+        3280,
+        11,
+        290,
+        2723,
+        4054,
+        13,
+        50713
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.17581374828632063,
+      "compression_ratio": 1.764102564102564,
+      "no_speech_prob": 0.00576108880341053,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.8751972317695618
+        },
+        {
+          "word": " naive",
+          "start": 0.36,
+          "end": 0.66,
+          "probability": 0.3551883399486542
+        },
+        {
+          "word": " helped",
+          "start": 0.66,
+          "end": 0.94,
+          "probability": 0.570759654045105
+        },
+        {
+          "word": " desk",
+          "start": 0.94,
+          "end": 1.2,
+          "probability": 0.661692202091217
+        },
+        {
+          "word": " return",
+          "start": 1.2,
+          "end": 1.52,
+          "probability": 0.8185439109802246
+        },
+        {
+          "word": " one",
+          "start": 1.52,
+          "end": 1.8,
+          "probability": 0.7491930723190308
+        },
+        {
+          "word": " sentence,",
+          "start": 1.8,
+          "end": 2.3,
+          "probability": 0.9927950501441956
+        },
+        {
+          "word": " and",
+          "start": 3.08,
+          "end": 3.16,
+          "probability": 0.9167678952217102
+        },
+        {
+          "word": " splitting",
+          "start": 3.16,
+          "end": 3.48,
+          "probability": 0.9073097109794617
+        },
+        {
+          "word": " it",
+          "start": 3.48,
+          "end": 3.8,
+          "probability": 0.9903489351272583
+        },
+        {
+          "word": " into",
+          "start": 3.8,
+          "end": 3.98,
+          "probability": 0.9790528416633606
+        },
+        {
+          "word": " topic,",
+          "start": 3.98,
+          "end": 4.34,
+          "probability": 0.8883429169654846
+        },
+        {
+          "word": " answer,",
+          "start": 4.86,
+          "end": 5.04,
+          "probability": 0.9801551699638367
+        },
+        {
+          "word": " and",
+          "start": 5.52,
+          "end": 5.54,
+          "probability": 0.9929307699203491
+        },
+        {
+          "word": " source",
+          "start": 5.54,
+          "end": 5.8,
+          "probability": 0.982772707939148
+        },
+        {
+          "word": " failed.",
+          "start": 5.8,
+          "end": 6.16,
+          "probability": 0.9666683673858643
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.2,
+      "end": 10.24,
+      "text": "The typed agent returned a desk answer with source front desk.",
+      "tokens": [
+        50713,
+        383,
+        25683,
+        5797,
+        4504,
+        257,
+        6915,
+        3280,
+        351,
+        2723,
+        2166,
+        6915,
+        13,
+        50913
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.17581374828632063,
+      "compression_ratio": 1.764102564102564,
+      "no_speech_prob": 0.00576108880341053,
+      "words": [
+        {
+          "word": " The",
+          "start": 7.2,
+          "end": 7.22,
+          "probability": 0.9745802879333496
+        },
+        {
+          "word": " typed",
+          "start": 7.22,
+          "end": 7.42,
+          "probability": 0.9961024522781372
+        },
+        {
+          "word": " agent",
+          "start": 7.42,
+          "end": 7.9,
+          "probability": 0.9553005695343018
+        },
+        {
+          "word": " returned",
+          "start": 7.9,
+          "end": 8.18,
+          "probability": 0.9886931777000427
+        },
+        {
+          "word": " a",
+          "start": 8.18,
+          "end": 8.46,
+          "probability": 0.8468241691589355
+        },
+        {
+          "word": " desk",
+          "start": 8.46,
+          "end": 8.7,
+          "probability": 0.9285613894462585
+        },
+        {
+          "word": " answer",
+          "start": 8.7,
+          "end": 9.04,
+          "probability": 0.9787468314170837
+        },
+        {
+          "word": " with",
+          "start": 9.04,
+          "end": 9.36,
+          "probability": 0.9908587336540222
+        },
+        {
+          "word": " source",
+          "start": 9.36,
+          "end": 9.6,
+          "probability": 0.9428902864456177
+        },
+        {
+          "word": " front",
+          "start": 9.6,
+          "end": 9.92,
+          "probability": 0.9286266565322876
+        },
+        {
+          "word": " desk.",
+          "start": 9.92,
+          "end": 10.24,
+          "probability": 0.9558591842651367
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.14,
+      "end": 14.1,
+      "text": "The same agent with the night desk returned source night desk.",
+      "tokens": [
+        50913,
+        383,
+        976,
+        5797,
+        351,
+        262,
+        1755,
+        6915,
+        4504,
+        2723,
+        1755,
+        6915,
+        13,
+        51113
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.17581374828632063,
+      "compression_ratio": 1.764102564102564,
+      "no_speech_prob": 0.00576108880341053,
+      "words": [
+        {
+          "word": " The",
+          "start": 11.14,
+          "end": 11.24,
+          "probability": 0.9921565055847168
+        },
+        {
+          "word": " same",
+          "start": 11.24,
+          "end": 11.4,
+          "probability": 0.8105805516242981
+        },
+        {
+          "word": " agent",
+          "start": 11.4,
+          "end": 11.86,
+          "probability": 0.9976102113723755
+        },
+        {
+          "word": " with",
+          "start": 11.86,
+          "end": 12.1,
+          "probability": 0.9913328289985657
+        },
+        {
+          "word": " the",
+          "start": 12.1,
+          "end": 12.24,
+          "probability": 0.79322350025177
+        },
+        {
+          "word": " night",
+          "start": 12.24,
+          "end": 12.42,
+          "probability": 0.6572321057319641
+        },
+        {
+          "word": " desk",
+          "start": 12.42,
+          "end": 12.76,
+          "probability": 0.9419453144073486
+        },
+        {
+          "word": " returned",
+          "start": 12.76,
+          "end": 13.0,
+          "probability": 0.913485050201416
+        },
+        {
+          "word": " source",
+          "start": 13.0,
+          "end": 13.46,
+          "probability": 0.9915378093719482
+        },
+        {
+          "word": " night",
+          "start": 13.46,
+          "end": 13.8,
+          "probability": 0.9249277114868164
+        },
+        {
+          "word": " desk.",
+          "start": 13.8,
+          "end": 14.1,
+          "probability": 0.8839575052261353
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 14.92,
+      "end": 16.88,
+      "text": "A result that omitted source was rejected.",
+      "tokens": [
+        51113,
+        317,
+        1255,
+        326,
+        22532,
+        2723,
+        373,
+        8606,
+        13,
+        51263
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.17581374828632063,
+      "compression_ratio": 1.764102564102564,
+      "no_speech_prob": 0.00576108880341053,
+      "words": [
+        {
+          "word": " A",
+          "start": 14.92,
+          "end": 15.02,
+          "probability": 0.9838489294052124
+        },
+        {
+          "word": " result",
+          "start": 15.02,
+          "end": 15.32,
+          "probability": 0.9510481357574463
+        },
+        {
+          "word": " that",
+          "start": 15.32,
+          "end": 15.54,
+          "probability": 0.9842262864112854
+        },
+        {
+          "word": " omitted",
+          "start": 15.54,
+          "end": 15.78,
+          "probability": 0.9783921241760254
+        },
+        {
+          "word": " source",
+          "start": 15.78,
+          "end": 16.22,
+          "probability": 0.9971400499343872
+        },
+        {
+          "word": " was",
+          "start": 16.22,
+          "end": 16.54,
+          "probability": 0.9977452158927917
+        },
+        {
+          "word": " rejected.",
+          "start": 16.54,
+          "end": 16.88,
+          "probability": 0.9996604919433594
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 18.1,
+      "end": 21.5,
+      "text": "Structured output makes the fields checkable before the next step uses them.",
+      "tokens": [
+        51263,
+        32112,
+        1522,
+        5072,
+        1838,
+        262,
+        7032,
+        2198,
+        540,
+        878,
+        262,
+        1306,
+        2239,
+        3544,
+        606,
+        13,
+        51463
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.17581374828632063,
+      "compression_ratio": 1.764102564102564,
+      "no_speech_prob": 0.00576108880341053,
+      "words": [
+        {
+          "word": " Structured",
+          "start": 18.1,
+          "end": 18.3,
+          "probability": 0.9923682510852814
+        },
+        {
+          "word": " output",
+          "start": 18.3,
+          "end": 18.58,
+          "probability": 0.9829114675521851
+        },
+        {
+          "word": " makes",
+          "start": 18.58,
+          "end": 19.02,
+          "probability": 0.9935083389282227
+        },
+        {
+          "word": " the",
+          "start": 19.02,
+          "end": 19.22,
+          "probability": 0.9976955056190491
+        },
+        {
+          "word": " fields",
+          "start": 19.22,
+          "end": 19.44,
+          "probability": 0.9484366178512573
+        },
+        {
+          "word": " checkable",
+          "start": 19.44,
+          "end": 20.0,
+          "probability": 0.9739015996456146
+        },
+        {
+          "word": " before",
+          "start": 20.0,
+          "end": 20.26,
+          "probability": 0.9932345747947693
+        },
+        {
+          "word": " the",
+          "start": 20.26,
+          "end": 20.5,
+          "probability": 0.9982659220695496
+        },
+        {
+          "word": " next",
+          "start": 20.5,
+          "end": 20.66,
+          "probability": 0.997969925403595
+        },
+        {
+          "word": " step",
+          "start": 20.66,
+          "end": 20.96,
+          "probability": 0.984525740146637
+        },
+        {
+          "word": " uses",
+          "start": 20.96,
+          "end": 21.22,
+          "probability": 0.996310293674469
+        },
+        {
+          "word": " them.",
+          "start": 21.22,
+          "end": 21.5,
+          "probability": 0.9982459545135498
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

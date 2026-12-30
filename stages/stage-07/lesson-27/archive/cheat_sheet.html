@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 27 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 22px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 27 Cheat Sheet: Typed Agents</h1>
+<p>AI Agents with Python 2027. Stage 7 opens with PydanticAI 2.85.0: typed agents, dependency injection, and structured results.</p>
+<h2>The failure</h2>
+<p>The naive agent returns one sentence. Splitting it on <code>|</code> expects topic, answer, and source. The split finds 1 part, and the naive parse fails.</p>
+<h2>Typed agent</h2>
+<table>
+<tr><th>Piece</th><th>Role</th></tr>
+<tr><td><code>HelpDeskDeps</code></td><td>Frozen dependencies: <code>desk_name</code> and <code>knowledge</code>. Front desk and night desk are separate instances.</td></tr>
+<tr><td><code>DeskAnswer</code></td><td>Required fields: <code>topic</code>, <code>answer</code>, and <code>source</code>.</td></tr>
+<tr><td><code>deps_type</code></td><td>Tells the agent which dependency object tools may read.</td></tr>
+<tr><td><code>output_type</code></td><td>Requires the final result to validate as <code>DeskAnswer</code>.</td></tr>
+<tr><td><code>lookup_article</code></td><td>Reads <code>ctx.deps.knowledge</code>, not a global desk.</td></tr>
+</table>
+<h2>Results</h2>
+<table>
+<tr><th>Case</th><th>What happens</th></tr>
+<tr><td>naive</td><td>Output type str. Split parts 1. Naive parse failed.</td></tr>
+<tr><td>typed</td><td>DeskAnswer. Source front-desk. Requests 2. Tool calls 1.</td></tr>
+<tr><td>night</td><td>Same agent. Source night-desk. After-hours answer. Desk changed: yes.</td></tr>
+<tr><td>invalid</td><td>Rejected. OutputRetriesExceeded. source Field required.</td></tr>
+<tr><td>testmodel</td><td>DeskAnswer, but topic, answer, and source are the placeholder a.</td></tr>
+<tr><td>provider</td><td>openai:gpt-4.1 recorded. Provider called: no.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-07/lesson-27</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m helpdesk_agent.demo --case naive</code><br>
+<code>uv run python -m helpdesk_agent.demo --case typed</code><br>
+<code>uv run python -m helpdesk_agent.demo --case night</code><br>
+<code>uv run python -m helpdesk_agent.demo --case invalid</code><br>
+<code>uv run python -m helpdesk_agent.demo --case testmodel</code><br>
+<code>uv run pytest -q</code></p>
+<p>Seven tests pass. FunctionModel scripts the offline run. A live provider needs <code>OPENAI_API_KEY</code>.</p>
+</body></html>

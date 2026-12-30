@@ -1,0 +1,36 @@
+{
+  "lesson": 27,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 27: Typed Agents with PydanticAI",
+    "url": "https://youtu.be/BOzklt0hRh8",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "pending backfill after YouTube 24h custom thumbnail quota resets"
+  },
+  "youtube_short": {
+    "title": "Free-Text Agent Answer Could Not Be Split? Return a Typed Result (2027)",
+    "url": "https://youtube.com/shorts/e0acwhBYMdQ",
+    "visibility": "public",
+    "custom_thumbnail": "pending backfill after YouTube 24h custom thumbnail quota resets"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 7,
+    "section_title": "Stage 7: Production Agent Frameworks, Durable State & Human-in-the-Loop (2027)",
+    "lecture": 27,
+    "title": "Lesson 27: Typed Agents, Dependency Injection and Structured Results (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_27_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Section 7 created and Lecture 27 added. Lecture 1 commands PDF refreshed."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

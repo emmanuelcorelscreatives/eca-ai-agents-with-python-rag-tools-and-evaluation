@@ -1,0 +1,77 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 27: Typed Agents with PydanticAI",
+  "description": "Lesson 27 of AI Agents with Python 2027: RAG, Tools & Evaluation opens Stage 7, Production Agent Frameworks, Durable State & Human-in-the-Loop. It builds a typed PydanticAI agent with injected dependencies and structured results.\n\nA naive agent returns one sentence. Splitting that sentence into topic, answer, and source finds 1 part, and the naive parse fails. The typed agent injects a front desk or a night desk, looks up the topic from the injected knowledge, and returns DeskAnswer. The same agent returns source front-desk or night-desk depending on the injected desk. A result that omits source is rejected. FunctionModel and TestModel keep the lab offline. The provider name openai:gpt-4.1 is recorded and is not called.\n\nChapters:\n0:00 Cold open: the free-text answer cannot be split\n0:26 Welcome and what opens Stage 7\n1:40 Failure first: the naive string parse\n2:26 The clinic intake form with a desk stamp\n3:15 Design of the typed agent\n4:19 Dependencies and the result model, line by line\n5:20 The typed agent, line by line\n6:48 The scripted FunctionModel, line by line\n8:03 The typed front desk returns a DeskAnswer\n8:44 Pause and predict the night desk\n9:05 Night desk, rejected result, TestModel, provider, and tests\n10:43 Production reality check\n11:38 Recap and next step\n12:41 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "pydanticai",
+    "typed agents",
+    "dependency injection",
+    "structured output",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson27.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the free-text answer cannot be split"
+    },
+    {
+      "start": "0:26",
+      "title": "Welcome and what opens Stage 7"
+    },
+    {
+      "start": "1:40",
+      "title": "Failure first: the naive string parse"
+    },
+    {
+      "start": "2:26",
+      "title": "The clinic intake form with a desk stamp"
+    },
+    {
+      "start": "3:15",
+      "title": "Design of the typed agent"
+    },
+    {
+      "start": "4:19",
+      "title": "Dependencies and the result model, line by line"
+    },
+    {
+      "start": "5:20",
+      "title": "The typed agent, line by line"
+    },
+    {
+      "start": "6:48",
+      "title": "The scripted FunctionModel, line by line"
+    },
+    {
+      "start": "8:03",
+      "title": "The typed front desk returns a DeskAnswer"
+    },
+    {
+      "start": "8:44",
+      "title": "Pause and predict the night desk"
+    },
+    {
+      "start": "9:05",
+      "title": "Night desk, rejected result, TestModel, provider, and tests"
+    },
+    {
+      "start": "10:43",
+      "title": "Production reality check"
+    },
+    {
+      "start": "11:38",
+      "title": "Recap and next step"
+    },
+    {
+      "start": "12:41",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "If a model returns a correct sentence, would you still require named fields before the next step uses it? Share whether you would inject the desk, or keep that data inside the agent."
+}

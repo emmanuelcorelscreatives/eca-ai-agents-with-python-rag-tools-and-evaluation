@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 68,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Typed Agent Design",
+      "accent": "Typed",
+      "accent_color": "cyan",
+      "subtitle": "Dependencies in, structured result out"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:stamp",
+      "color": "cyan",
+      "label": "1. HelpDeskDeps",
+      "sublabel": "Desk name and knowledge",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:form",
+      "color": "orange",
+      "label": "2. DeskAnswer",
+      "sublabel": "Topic, answer, and source",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:search",
+      "color": "green",
+      "label": "3. Lookup Tool",
+      "sublabel": "Reads ctx.deps knowledge",
+      "t_in": 16,
+      "x": 1540,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:flask-conical",
+      "color": "cyan",
+      "label": "4. FunctionModel",
+      "sublabel": "Scripted offline turns",
+      "t_in": 32,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:cloud",
+      "color": "orange",
+      "label": "5. Provider Name",
+      "sublabel": "Recorded, not called",
+      "t_in": 46,
+      "x": 1320,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 32.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 46.2
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "master_duration": 770.745,
+  "short_duration": 22.246,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the free-text answer cannot be split",
+      "start": 0.0,
+      "end": 26.22,
+      "duration": 26.22
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what opens Stage 7",
+      "start": 26.22,
+      "end": 100.139,
+      "duration": 73.919
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive string parse",
+      "start": 100.139,
+      "end": 146.211,
+      "duration": 46.073
+    },
+    {
+      "id": "s04",
+      "title": "The clinic intake form with a desk stamp",
+      "start": 146.211,
+      "end": 194.844,
+      "duration": 48.633
+    },
+    {
+      "id": "s05",
+      "title": "Design of the typed agent",
+      "start": 194.844,
+      "end": 258.837,
+      "duration": 63.993
+    },
+    {
+      "id": "s06",
+      "title": "Dependencies and the result model, line by line",
+      "start": 258.837,
+      "end": 319.616,
+      "duration": 60.78
+    },
+    {
+      "id": "s07",
+      "title": "The typed agent, line by line",
+      "start": 319.616,
+      "end": 407.929,
+      "duration": 88.313
+    },
+    {
+      "id": "s08",
+      "title": "The scripted FunctionModel, line by line",
+      "start": 407.929,
+      "end": 483.442,
+      "duration": 75.513
+    },
+    {
+      "id": "s09",
+      "title": "The typed front desk returns a DeskAnswer",
+      "start": 483.442,
+      "end": 524.081,
+      "duration": 40.639
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the night desk",
+      "start": 524.081,
+      "end": 545.181,
+      "duration": 21.1
+    },
+    {
+      "id": "s11",
+      "title": "Night desk, rejected result, TestModel, provider, and tests",
+      "start": 545.181,
+      "end": 643.42,
+      "duration": 98.239
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 643.42,
+      "end": 698.452,
+      "duration": 55.033
+    },
+    {
+      "id": "s13",
+      "title": "Recap and next step",
+      "start": 698.452,
+      "end": 760.512,
+      "duration": 62.06
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 760.512,
+      "end": 770.745,
+      "duration": 10.233
+    }
+  ]
+}

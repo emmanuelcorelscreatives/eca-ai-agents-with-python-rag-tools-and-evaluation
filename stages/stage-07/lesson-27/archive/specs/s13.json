@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 58,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "A valid shape is not a true fact"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:form",
+      "color": "cyan",
+      "label": "Keep Output Strict",
+      "sublabel": "Reject a missing field",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:stamp",
+      "color": "orange",
+      "label": "Inject at the Edge",
+      "sublabel": "Swap the desk in tests",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:flask-conical",
+      "color": "green",
+      "label": "Check Real Answers",
+      "sublabel": "Placeholders can hide errors",
+      "t_in": 18,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:cloud",
+      "color": "cyan",
+      "label": "Guard the Live Call",
+      "sublabel": "Credentials, timeout, and cost",
+      "t_in": 34,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 34.2
+    }
+  ]
+}

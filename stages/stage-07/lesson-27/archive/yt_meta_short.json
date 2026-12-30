@@ -1,0 +1,15 @@
+{
+  "title": "Free-Text Agent Answer Could Not Be Split? Return a Typed Result (2027)",
+  "description": "The naive help desk returned one sentence, and splitting it into topic, answer, and source failed. The typed agent returned a DeskAnswer with source front-desk. The same agent with the night desk returned source night-desk. A result that omitted source was rejected.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #pydanticai #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "pydanticai",
+    "typed agents"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you trust a free-text answer, or require topic, answer, and source before the next step uses it?"
+}

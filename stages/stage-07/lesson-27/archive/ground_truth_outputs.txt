@@ -1,0 +1,167 @@
+===== c01.cmd uv run python -m helpdesk_agent.demo --case naive =====
+NAIVE OUTPUT TYPE: str
+RAW: The guest network is for visitors and does not reach internal systems.
+SPLIT PARTS: 1
+NAIVE PARSE FAILED: expected topic|answer|source, got 1 part
+===== c02.cmd uv run python -m helpdesk_agent.demo --case version =====
+pydantic-ai 2.85.0
+===== c03.cmd nl -ba src/helpdesk_agent/deps.py =====
+     1	from dataclasses import dataclass
+     2	
+     3	
+     4	@dataclass(frozen=True)
+     5	class HelpDeskDeps:
+     6	    desk_name: str
+     7	    knowledge: dict[str, str]
+     8	
+     9	
+    10	FRONT_DESK = HelpDeskDeps(
+    11	    desk_name="front-desk",
+    12	    knowledge={
+    13	        "guest": "The guest network is for visitors and does not reach internal systems.",
+    14	        "printer": "The printer is offline until facilities replaces the toner.",
+    15	    },
+    16	)
+    17	
+    18	NIGHT_DESK = HelpDeskDeps(
+    19	    desk_name="night-desk",
+    20	    knowledge={
+    21	        "guest": "After hours, guest access is issued only with a staff escort.",
+    22	        "printer": "Night shift logs printer faults for the morning facilities team.",
+    23	    },
+    24	)
+===== c04.cmd nl -ba src/helpdesk_agent/models.py =====
+     1	from pydantic import BaseModel, Field
+     2	
+     3	
+     4	class DeskAnswer(BaseModel):
+     5	    topic: str = Field(description="Knowledge topic that was looked up")
+     6	    answer: str = Field(description="Answer copied from the injected knowledge base")
+     7	    source: str = Field(description="Desk that supplied the knowledge")
+===== c05.cmd nl -ba src/helpdesk_agent/agent.py =====
+     1	from pydantic_ai import Agent, RunContext
+     2	
+     3	from helpdesk_agent.deps import HelpDeskDeps
+     4	from helpdesk_agent.models import DeskAnswer
+     5	
+     6	# Real provider configuration. This lab never calls a provider.
+     7	# A live run would pass PROVIDER_MODEL to Agent and set OPENAI_API_KEY.
+     8	PROVIDER_MODEL = "openai:gpt-4.1"
+     9	
+    10	agent = Agent(
+    11	    deps_type=HelpDeskDeps,
+    12	    output_type=DeskAnswer,
+    13	    instructions=(
+    14	        "Look up the topic with lookup_article. "
+    15	        "Return a DeskAnswer whose answer comes from that lookup "
+    16	        "and whose source is the injected desk name."
+    17	    ),
+    18	    defer_model_check=True,
+    19	)
+    20	
+    21	
+    22	@agent.instructions
+    23	def desk_instructions(ctx: RunContext[HelpDeskDeps]) -> str:
+    24	    return f"The active desk is {ctx.deps.desk_name}."
+    25	
+    26	
+    27	@agent.tool
+    28	def lookup_article(ctx: RunContext[HelpDeskDeps], topic: str) -> str:
+    29	    """Return the knowledge-base article for one topic."""
+    30	    return ctx.deps.knowledge.get(topic, "not found")
+===== c06.cmd nl -ba src/helpdesk_agent/demo.py | sed -n '22,53p' =====
+    22	def scripted_lookup(topic: str, deps: HelpDeskDeps):
+    23	    turns = {"n": 0}
+    24	
+    25	    def script(messages, info):
+    26	        turns["n"] += 1
+    27	        if turns["n"] == 1:
+    28	            return ModelResponse(parts=[ToolCallPart(tool_name="lookup_article", args={"topic": topic})])
+    29	        answer = deps.knowledge.get(topic, "not found")
+    30	        output_name = info.output_tools[0].name
+    31	        return ModelResponse(
+    32	            parts=[
+    33	                ToolCallPart(
+    34	                    tool_name=output_name,
+    35	                    args={"topic": topic, "answer": answer, "source": deps.desk_name},
+    36	                )
+    37	            ]
+    38	        )
+    39	
+    40	    return FunctionModel(script)
+    41	
+    42	
+    43	def naive_prose(messages, info):
+    44	    return ModelResponse(
+    45	        parts=[TextPart(content="The guest network is for visitors and does not reach internal systems.")]
+    46	    )
+    47	
+    48	
+    49	def missing_source(messages, info):
+    50	    output_name = info.output_tools[0].name
+    51	    return ModelResponse(
+    52	        parts=[ToolCallPart(tool_name=output_name, args={"topic": "guest", "answer": "visitors"})]
+    53	    )
+===== c07.cmd uv run python -m helpdesk_agent.demo --case typed =====
+FRONT DESK type: DeskAnswer
+topic: guest
+answer: The guest network is for visitors and does not reach internal systems.
+source: front-desk
+requests: 2
+tool calls: 1
+===== c08.cmd uv run python -m helpdesk_agent.demo --case night =====
+FRONT DESK type: DeskAnswer
+topic: guest
+answer: The guest network is for visitors and does not reach internal systems.
+source: front-desk
+requests: 2
+tool calls: 1
+---
+NIGHT DESK type: DeskAnswer
+topic: guest
+answer: After hours, guest access is issued only with a staff escort.
+source: night-desk
+requests: 2
+tool calls: 1
+desk changed: yes
+===== c09.cmd uv run python -m helpdesk_agent.demo --case invalid =====
+TYPED RESULT: rejected
+error: OutputRetriesExceeded
+Exceeded maximum output retries (1)
+validation: source Field required
+===== c10.cmd uv run python -m helpdesk_agent.demo --case testmodel =====
+TESTMODEL type: DeskAnswer
+topic: a
+answer: a
+source: a
+TESTMODEL NOTE: placeholder values, not the guest article
+===== c11.cmd uv run python -m helpdesk_agent.demo --case provider =====
+provider model: openai:gpt-4.1
+lab model: FunctionModel or TestModel
+provider called: no
+OPENAI_API_KEY required for a live run: yes
+===== c12.cmd uv run pytest -q =====
+.......                                                                  [100%]
+7 passed in 0.70s
+===== c13.cmd nl -ba pyproject.toml =====
+     1	[project]
+     2	name = "helpdesk-agent"
+     3	version = "0.1.0"
+     4	requires-python = ">=3.13"
+     5	dependencies = [
+     6	    "pydantic-ai==2.85.0",
+     7	]
+     8	
+     9	[dependency-groups]
+    10	dev = ["pytest>=8"]
+    11	
+    12	[tool.pytest.ini_options]
+    13	testpaths = ["tests"]
+    14	pythonpath = ["src"]
+    15	
+    16	[build-system]
+    17	requires = ["hatchling"]
+    18	build-backend = "hatchling.build"
+    19	
+    20	[tool.hatch.build.targets.wheel]
+    21	packages = ["src/helpdesk_agent"]

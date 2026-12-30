@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 24,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Free Text Could Not Be Split",
+      "accent": "Free",
+      "accent_color": "cyan",
+      "subtitle": "Typed fields keep topic, answer, and source"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:file-warning",
+      "color": "orange",
+      "label": "Naive Sentence",
+      "sublabel": "Split found 1 part",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:form",
+      "color": "cyan",
+      "label": "DeskAnswer",
+      "sublabel": "topic, answer, source",
+      "t_in": 6,
+      "x": 1400,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}

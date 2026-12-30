@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 52,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Clinic Intake Form",
+      "accent": "Clinic",
+      "accent_color": "cyan",
+      "subtitle": "Labeled boxes, and a desk that hands over its stamp"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:form",
+      "color": "cyan",
+      "label": "Intake Form",
+      "sublabel": "Topic, answer, and source",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:file-warning",
+      "color": "orange",
+      "label": "Empty Source Box",
+      "sublabel": "The form is handed back",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:stamp",
+      "color": "green",
+      "label": "Front Desk Stamp",
+      "sublabel": "Its own folder of notes",
+      "t_in": 18,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:moon",
+      "color": "cyan",
+      "label": "Night Desk Stamp",
+      "sublabel": "A different folder, same clerk",
+      "t_in": 34,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 34.2
+    }
+  ]
+}

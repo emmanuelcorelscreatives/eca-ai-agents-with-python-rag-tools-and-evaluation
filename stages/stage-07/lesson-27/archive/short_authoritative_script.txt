@@ -1,0 +1,1 @@
+The naive help desk returned one sentence, and splitting it into topic, answer, and source failed. The typed agent returned a DeskAnswer with source front-desk. The same agent with the night desk returned source night-desk. A result that omitted source was rejected. Structured output makes the fields checkable before the next step uses them.
