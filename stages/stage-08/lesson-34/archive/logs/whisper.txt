@@ -1,0 +1,19 @@
+Master WAV: 735.819s | Short WAV: 20.000s
+  s01: 0.00s -> 33.27s (33.27s) | Cold open: the naive agent skipped the input guard
+  s02: 33.27s -> 101.73s (68.46s) | Welcome and where this lesson sits
+  s03: 101.73s -> 138.19s (36.46s) | Failure first: the input guard is skipped
+  s04: 138.19s -> 192.57s (54.38s) | The mailroom with three checks
+  s05: 192.57s -> 230.31s (37.74s) | Design of the layered defense
+  s06: 230.31s -> 292.06s (61.75s) | Input and output guardrails, line by line
+  s07: 292.06s -> 333.32s (41.27s) | Input guardrail stops the override
+  s08: 333.32s -> 414.27s (80.95s) | Data versus instruction envelopes
+  s09: 414.27s -> 475.39s (61.12s) | Output guardrail stops the leaked note
+  s10: 475.39s -> 498.74s (23.35s) | Pause and predict the reader sandbox
+  s11: 498.74s -> 630.57s (131.83s) | Least privilege tool sandbox and audit log
+  s12: 630.57s -> 672.80s (42.23s) | Production reality check
+  s13: 672.80s -> 723.68s (50.88s) | Recap
+  s14: 723.68s -> 735.82s (12.14s) | Outro
+Wrote lesson34.srt & lesson34.vtt (233 cues)
+[POST-WHISPER QA] 4K Master: segments=233, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+[POST-WHISPER QA] Short: segments=6, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+SRT Emmanuel Corels count: 1

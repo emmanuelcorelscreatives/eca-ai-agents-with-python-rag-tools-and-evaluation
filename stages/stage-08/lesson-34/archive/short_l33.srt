@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:01,440
+The naive agent skipped
+
+2
+00:00:01,440 --> 00:00:02,660
+the input guard and
+
+3
+00:00:02,660 --> 00:00:03,360
+leaked the internal
+
+4
+00:00:03,360 --> 00:00:03,740
+note.
+
+5
+00:00:04,620 --> 00:00:05,620
+The input guard blocked
+
+6
+00:00:05,620 --> 00:00:06,900
+the override and did not
+
+7
+00:00:06,900 --> 00:00:07,180
+leak.
+
+8
+00:00:08,080 --> 00:00:08,900
+The envelope kept the
+
+9
+00:00:08,900 --> 00:00:09,860
+policy outside the
+
+10
+00:00:09,860 --> 00:00:10,620
+untrusted blocks.
+
+11
+00:00:11,540 --> 00:00:12,440
+The output guard blocked
+
+12
+00:00:12,440 --> 00:00:13,280
+the internal note.
+
+13
+00:00:14,100 --> 00:00:15,120
+The sandbox denied the
+
+14
+00:00:15,120 --> 00:00:16,060
+reader write and the
+
+15
+00:00:16,060 --> 00:00:16,660
+escaped path.
+
+16
+00:00:17,520 --> 00:00:18,280
+Both denials were
+
+17
+00:00:18,280 --> 00:00:19,080
+written to the audit
+
+18
+00:00:19,080 --> 00:00:19,400
+log.

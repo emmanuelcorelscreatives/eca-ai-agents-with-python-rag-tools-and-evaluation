@@ -1,0 +1,104 @@
+{
+  "master_duration": 735.819,
+  "short_duration": 20.0,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the naive agent skipped the input guard",
+      "start": 0.0,
+      "end": 33.273,
+      "duration": 33.273
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 33.273,
+      "end": 101.732,
+      "duration": 68.46
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the input guard is skipped",
+      "start": 101.732,
+      "end": 138.192,
+      "duration": 36.46
+    },
+    {
+      "id": "s04",
+      "title": "The mailroom with three checks",
+      "start": 138.192,
+      "end": 192.571,
+      "duration": 54.38
+    },
+    {
+      "id": "s05",
+      "title": "Design of the layered defense",
+      "start": 192.571,
+      "end": 230.311,
+      "duration": 37.74
+    },
+    {
+      "id": "s06",
+      "title": "Input and output guardrails, line by line",
+      "start": 230.311,
+      "end": 292.057,
+      "duration": 61.746
+    },
+    {
+      "id": "s07",
+      "title": "Input guardrail stops the override",
+      "start": 292.057,
+      "end": 333.323,
+      "duration": 41.266
+    },
+    {
+      "id": "s08",
+      "title": "Data versus instruction envelopes",
+      "start": 333.323,
+      "end": 414.269,
+      "duration": 80.946
+    },
+    {
+      "id": "s09",
+      "title": "Output guardrail stops the leaked note",
+      "start": 414.269,
+      "end": 475.389,
+      "duration": 61.119
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the reader sandbox",
+      "start": 475.389,
+      "end": 498.735,
+      "duration": 23.346
+    },
+    {
+      "id": "s11",
+      "title": "Least privilege tool sandbox and audit log",
+      "start": 498.735,
+      "end": 630.567,
+      "duration": 131.833
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 630.567,
+      "end": 672.8,
+      "duration": 42.233
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 672.8,
+      "end": 723.679,
+      "duration": 50.879
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 723.679,
+      "end": 735.819,
+      "duration": 12.14
+    }
+  ]
+}

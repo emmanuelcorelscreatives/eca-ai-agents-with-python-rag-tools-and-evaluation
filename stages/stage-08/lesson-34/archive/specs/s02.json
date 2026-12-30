@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 69,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 34: Guardrails and Sandboxing",
+      "accent": "Guardrails",
+      "accent_color": "cyan",
+      "subtitle": "Layers around the trust boundary"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "Lesson 34",
+      "sublabel": "Second lesson of Stage 8",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:log-in",
+      "color": "orange",
+      "label": "Input Guardrail",
+      "sublabel": "Check the request first",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:mail",
+      "color": "green",
+      "label": "Data Envelope",
+      "sublabel": "Policy stays outside the data",
+      "t_in": 18.0,
+      "x": 1540,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:log-out",
+      "color": "cyan",
+      "label": "Output Guardrail",
+      "sublabel": "Check the answer before it leaves",
+      "t_in": 24.0,
+      "x": 600,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:lock",
+      "color": "orange",
+      "label": "Tool Sandbox",
+      "sublabel": "Allowlist, path check, audit log",
+      "t_in": 30.0,
+      "x": 1360,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.0
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 24.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 30.2
+    }
+  ]
+}

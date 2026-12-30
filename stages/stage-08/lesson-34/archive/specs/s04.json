@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 55,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Mailroom with Three Checks",
+      "accent": "Mailroom",
+      "accent_color": "cyan",
+      "subtitle": "The posted rule stays on the wall"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:door-open",
+      "color": "cyan",
+      "label": "Check at the Door",
+      "sublabel": "Input guardrail",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:inbox",
+      "color": "orange",
+      "label": "Labeled Tray",
+      "sublabel": "Untrusted data, not a new rule",
+      "t_in": 13.0,
+      "x": 1490,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:mail-check",
+      "color": "green",
+      "label": "Check the Reply",
+      "sublabel": "Output guardrail",
+      "t_in": 28.0,
+      "x": 430,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:archive",
+      "color": "orange",
+      "label": "Tool Cabinet",
+      "sublabel": "Least privilege sandbox",
+      "t_in": 38.0,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 13.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 28.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 38.2
+    }
+  ]
+}

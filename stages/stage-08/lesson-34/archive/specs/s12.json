@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 43,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "Use more than one layer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:shield-alert",
+      "color": "cyan",
+      "label": "Wording Can Vary",
+      "sublabel": "A phrase list can miss a rewrite",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:layers",
+      "color": "orange",
+      "label": "Layer the Checks",
+      "sublabel": "Input, envelope, and output",
+      "t_in": 9.0,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:lock",
+      "color": "green",
+      "label": "Smallest Allowlist",
+      "sublabel": "Then validate paths and arguments",
+      "t_in": 18.0,
+      "x": 430,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:scroll-text",
+      "color": "cyan",
+      "label": "Keep the Audit Log",
+      "sublabel": "Review denied writes and paths",
+      "t_in": 29.0,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 9.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 29.2
+    }
+  ]
+}

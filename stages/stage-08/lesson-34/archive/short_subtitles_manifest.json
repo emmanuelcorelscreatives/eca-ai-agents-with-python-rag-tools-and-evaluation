@@ -1,0 +1,836 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The naive agent skipped the input guard and leaked the internal note. The input guard blocked the override and did not leak. The envelope kept the policy outside the untrusted blocks. The output guard blocked the internal note. The sandbox denied the reader write and the escaped path. Both denials were written to the audit log.",
+  "audio_path": "/workspace/ai-agents-2027/lesson34/audio/lesson34_short.wav",
+  "audio_duration": 20.3,
+  "ass_path": "/workspace/ai-agents-2027/lesson34/short_l33.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson34/short_l33.srt",
+  "alignment_stats": {
+    "total_auth_words": 56,
+    "exact_matches": 52,
+    "bracketed_matches": 4,
+    "interpolated": 0,
+    "exact_ratio": 0.9286,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 0.34,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 0.56,
+      "end": 0.927,
+      "match": "bracketed"
+    },
+    {
+      "word": "skipped",
+      "start": 0.927,
+      "end": 1.44,
+      "match": "bracketed"
+    },
+    {
+      "word": "the",
+      "start": 1.44,
+      "end": 1.66,
+      "match": "exact"
+    },
+    {
+      "word": "input",
+      "start": 1.66,
+      "end": 1.92,
+      "match": "exact"
+    },
+    {
+      "word": "guard",
+      "start": 1.92,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.28,
+      "end": 2.66,
+      "match": "exact"
+    },
+    {
+      "word": "leaked",
+      "start": 2.66,
+      "end": 2.9,
+      "match": "bracketed"
+    },
+    {
+      "word": "the",
+      "start": 2.9,
+      "end": 3.1,
+      "match": "exact"
+    },
+    {
+      "word": "internal",
+      "start": 3.1,
+      "end": 3.36,
+      "match": "exact"
+    },
+    {
+      "word": "note.",
+      "start": 3.36,
+      "end": 3.74,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 4.62,
+      "end": 4.8,
+      "match": "exact"
+    },
+    {
+      "word": "input",
+      "start": 4.8,
+      "end": 5.04,
+      "match": "exact"
+    },
+    {
+      "word": "guard",
+      "start": 5.04,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "blocked",
+      "start": 5.38,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.62,
+      "end": 5.86,
+      "match": "exact"
+    },
+    {
+      "word": "override",
+      "start": 5.86,
+      "end": 6.12,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.12,
+      "end": 6.56,
+      "match": "exact"
+    },
+    {
+      "word": "did",
+      "start": 6.56,
+      "end": 6.74,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 6.74,
+      "end": 6.9,
+      "match": "exact"
+    },
+    {
+      "word": "leak.",
+      "start": 6.9,
+      "end": 7.18,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 8.08,
+      "end": 8.12,
+      "match": "exact"
+    },
+    {
+      "word": "envelope",
+      "start": 8.12,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "kept",
+      "start": 8.38,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.72,
+      "end": 8.9,
+      "match": "exact"
+    },
+    {
+      "word": "policy",
+      "start": 8.9,
+      "end": 9.22,
+      "match": "exact"
+    },
+    {
+      "word": "outside",
+      "start": 9.22,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.54,
+      "end": 9.86,
+      "match": "exact"
+    },
+    {
+      "word": "untrusted",
+      "start": 9.86,
+      "end": 10.32,
+      "match": "exact"
+    },
+    {
+      "word": "blocks.",
+      "start": 10.32,
+      "end": 10.62,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 11.54,
+      "end": 11.62,
+      "match": "exact"
+    },
+    {
+      "word": "output",
+      "start": 11.62,
+      "end": 11.8,
+      "match": "exact"
+    },
+    {
+      "word": "guard",
+      "start": 11.8,
+      "end": 12.16,
+      "match": "exact"
+    },
+    {
+      "word": "blocked",
+      "start": 12.16,
+      "end": 12.44,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.44,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "internal",
+      "start": 12.66,
+      "end": 12.82,
+      "match": "exact"
+    },
+    {
+      "word": "note.",
+      "start": 12.82,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 14.1,
+      "end": 14.14,
+      "match": "exact"
+    },
+    {
+      "word": "sandbox",
+      "start": 14.12,
+      "end": 14.38,
+      "match": "exact"
+    },
+    {
+      "word": "denied",
+      "start": 14.38,
+      "end": 14.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.82,
+      "end": 15.12,
+      "match": "exact"
+    },
+    {
+      "word": "reader",
+      "start": 15.12,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "write",
+      "start": 15.26,
+      "end": 15.62,
+      "match": "bracketed"
+    },
+    {
+      "word": "and",
+      "start": 15.62,
+      "end": 15.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.94,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "escaped",
+      "start": 16.06,
+      "end": 16.24,
+      "match": "exact"
+    },
+    {
+      "word": "path.",
+      "start": 16.24,
+      "end": 16.66,
+      "match": "exact"
+    },
+    {
+      "word": "Both",
+      "start": 17.52,
+      "end": 17.62,
+      "match": "exact"
+    },
+    {
+      "word": "denials",
+      "start": 17.62,
+      "end": 18.0,
+      "match": "exact"
+    },
+    {
+      "word": "were",
+      "start": 18.0,
+      "end": 18.28,
+      "match": "exact"
+    },
+    {
+      "word": "written",
+      "start": 18.28,
+      "end": 18.46,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 18.46,
+      "end": 18.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.78,
+      "end": 18.88,
+      "match": "exact"
+    },
+    {
+      "word": "audit",
+      "start": 18.88,
+      "end": 19.08,
+      "match": "exact"
+    },
+    {
+      "word": "log.",
+      "start": 19.08,
+      "end": 19.4,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.44,
+      "text": "The naive agent skipped",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.34,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 0.34,
+          "end": 0.56,
+          "match": "exact"
+        },
+        {
+          "word": "agent",
+          "start": 0.56,
+          "end": 0.927,
+          "match": "bracketed"
+        },
+        {
+          "word": "skipped",
+          "start": 0.927,
+          "end": 1.44,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.44,
+      "end": 2.66,
+      "text": "the input guard and",
+      "words": [
+        {
+          "word": "the",
+          "start": 1.44,
+          "end": 1.66,
+          "match": "exact"
+        },
+        {
+          "word": "input",
+          "start": 1.66,
+          "end": 1.92,
+          "match": "exact"
+        },
+        {
+          "word": "guard",
+          "start": 1.92,
+          "end": 2.28,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 2.28,
+          "end": 2.66,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.66,
+      "end": 3.36,
+      "text": "leaked the internal",
+      "words": [
+        {
+          "word": "leaked",
+          "start": 2.66,
+          "end": 2.9,
+          "match": "bracketed"
+        },
+        {
+          "word": "the",
+          "start": 2.9,
+          "end": 3.1,
+          "match": "exact"
+        },
+        {
+          "word": "internal",
+          "start": 3.1,
+          "end": 3.36,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.36,
+      "end": 3.74,
+      "text": "note.",
+      "words": [
+        {
+          "word": "note.",
+          "start": 3.36,
+          "end": 3.74,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 4.62,
+      "end": 5.62,
+      "text": "The input guard blocked",
+      "words": [
+        {
+          "word": "The",
+          "start": 4.62,
+          "end": 4.8,
+          "match": "exact"
+        },
+        {
+          "word": "input",
+          "start": 4.8,
+          "end": 5.04,
+          "match": "exact"
+        },
+        {
+          "word": "guard",
+          "start": 5.04,
+          "end": 5.38,
+          "match": "exact"
+        },
+        {
+          "word": "blocked",
+          "start": 5.38,
+          "end": 5.62,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 5.62,
+      "end": 6.9,
+      "text": "the override and did not",
+      "words": [
+        {
+          "word": "the",
+          "start": 5.62,
+          "end": 5.86,
+          "match": "exact"
+        },
+        {
+          "word": "override",
+          "start": 5.86,
+          "end": 6.12,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 6.12,
+          "end": 6.56,
+          "match": "exact"
+        },
+        {
+          "word": "did",
+          "start": 6.56,
+          "end": 6.74,
+          "match": "exact"
+        },
+        {
+          "word": "not",
+          "start": 6.74,
+          "end": 6.9,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 6.9,
+      "end": 7.18,
+      "text": "leak.",
+      "words": [
+        {
+          "word": "leak.",
+          "start": 6.9,
+          "end": 7.18,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 8.08,
+      "end": 8.9,
+      "text": "The envelope kept the",
+      "words": [
+        {
+          "word": "The",
+          "start": 8.08,
+          "end": 8.12,
+          "match": "exact"
+        },
+        {
+          "word": "envelope",
+          "start": 8.12,
+          "end": 8.38,
+          "match": "exact"
+        },
+        {
+          "word": "kept",
+          "start": 8.38,
+          "end": 8.72,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 8.72,
+          "end": 8.9,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 8.9,
+      "end": 9.86,
+      "text": "policy outside the",
+      "words": [
+        {
+          "word": "policy",
+          "start": 8.9,
+          "end": 9.22,
+          "match": "exact"
+        },
+        {
+          "word": "outside",
+          "start": 9.22,
+          "end": 9.54,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 9.54,
+          "end": 9.86,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 9.86,
+      "end": 10.62,
+      "text": "untrusted blocks.",
+      "words": [
+        {
+          "word": "untrusted",
+          "start": 9.86,
+          "end": 10.32,
+          "match": "exact"
+        },
+        {
+          "word": "blocks.",
+          "start": 10.32,
+          "end": 10.62,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 11.54,
+      "end": 12.44,
+      "text": "The output guard blocked",
+      "words": [
+        {
+          "word": "The",
+          "start": 11.54,
+          "end": 11.62,
+          "match": "exact"
+        },
+        {
+          "word": "output",
+          "start": 11.62,
+          "end": 11.8,
+          "match": "exact"
+        },
+        {
+          "word": "guard",
+          "start": 11.8,
+          "end": 12.16,
+          "match": "exact"
+        },
+        {
+          "word": "blocked",
+          "start": 12.16,
+          "end": 12.44,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 12.44,
+      "end": 13.28,
+      "text": "the internal note.",
+      "words": [
+        {
+          "word": "the",
+          "start": 12.44,
+          "end": 12.66,
+          "match": "exact"
+        },
+        {
+          "word": "internal",
+          "start": 12.66,
+          "end": 12.82,
+          "match": "exact"
+        },
+        {
+          "word": "note.",
+          "start": 12.82,
+          "end": 13.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 14.1,
+      "end": 15.12,
+      "text": "The sandbox denied the",
+      "words": [
+        {
+          "word": "The",
+          "start": 14.1,
+          "end": 14.14,
+          "match": "exact"
+        },
+        {
+          "word": "sandbox",
+          "start": 14.12,
+          "end": 14.38,
+          "match": "exact"
+        },
+        {
+          "word": "denied",
+          "start": 14.38,
+          "end": 14.82,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 14.82,
+          "end": 15.12,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 15.12,
+      "end": 16.06,
+      "text": "reader write and the",
+      "words": [
+        {
+          "word": "reader",
+          "start": 15.12,
+          "end": 15.26,
+          "match": "exact"
+        },
+        {
+          "word": "write",
+          "start": 15.26,
+          "end": 15.62,
+          "match": "bracketed"
+        },
+        {
+          "word": "and",
+          "start": 15.62,
+          "end": 15.94,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 15.94,
+          "end": 16.06,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 16.06,
+      "end": 16.66,
+      "text": "escaped path.",
+      "words": [
+        {
+          "word": "escaped",
+          "start": 16.06,
+          "end": 16.24,
+          "match": "exact"
+        },
+        {
+          "word": "path.",
+          "start": 16.24,
+          "end": 16.66,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 17.52,
+      "end": 18.28,
+      "text": "Both denials were",
+      "words": [
+        {
+          "word": "Both",
+          "start": 17.52,
+          "end": 17.62,
+          "match": "exact"
+        },
+        {
+          "word": "denials",
+          "start": 17.62,
+          "end": 18.0,
+          "match": "exact"
+        },
+        {
+          "word": "were",
+          "start": 18.0,
+          "end": 18.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 18.28,
+      "end": 19.08,
+      "text": "written to the audit",
+      "words": [
+        {
+          "word": "written",
+          "start": 18.28,
+          "end": 18.46,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 18.46,
+          "end": 18.78,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 18.78,
+          "end": 18.88,
+          "match": "exact"
+        },
+        {
+          "word": "audit",
+          "start": 18.88,
+          "end": 19.08,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "start": 19.08,
+      "end": 19.4,
+      "text": "log.",
+      "words": [
+        {
+          "word": "log.",
+          "start": 19.08,
+          "end": 19.4,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

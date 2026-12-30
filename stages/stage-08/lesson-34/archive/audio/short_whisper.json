@@ -1,0 +1,509 @@
+{
+  "text": " The naive agents keep the input guard and leak the internal note. The input guard blocked the override and did not leak. The envelope kept the policy outside the untrusted blocks. The output guard blocked the internal note. The sandbox denied the reader right and the escaped path. Both denials were written to the audit log.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 3.74,
+      "text": "The naive agents keep the input guard and leak the internal note.",
+      "tokens": [
+        50363,
+        383,
+        24354,
+        6554,
+        1394,
+        262,
+        5128,
+        4860,
+        290,
+        13044,
+        262,
+        5387,
+        3465,
+        13,
+        50583
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21950362278864935,
+      "compression_ratio": 1.8361581920903955,
+      "no_speech_prob": 0.008696594275534153,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.34,
+          "probability": 0.8489934802055359
+        },
+        {
+          "word": " naive",
+          "start": 0.34,
+          "end": 0.56,
+          "probability": 0.5964436531066895
+        },
+        {
+          "word": " agents",
+          "start": 0.56,
+          "end": 1.12,
+          "probability": 0.978532075881958
+        },
+        {
+          "word": " keep",
+          "start": 1.12,
+          "end": 1.44,
+          "probability": 0.6760352849960327
+        },
+        {
+          "word": " the",
+          "start": 1.44,
+          "end": 1.66,
+          "probability": 0.9948011636734009
+        },
+        {
+          "word": " input",
+          "start": 1.66,
+          "end": 1.92,
+          "probability": 0.9363082051277161
+        },
+        {
+          "word": " guard",
+          "start": 1.92,
+          "end": 2.28,
+          "probability": 0.9818356037139893
+        },
+        {
+          "word": " and",
+          "start": 2.28,
+          "end": 2.66,
+          "probability": 0.979308545589447
+        },
+        {
+          "word": " leak",
+          "start": 2.66,
+          "end": 2.9,
+          "probability": 0.7202351689338684
+        },
+        {
+          "word": " the",
+          "start": 2.9,
+          "end": 3.1,
+          "probability": 0.9967330694198608
+        },
+        {
+          "word": " internal",
+          "start": 3.1,
+          "end": 3.36,
+          "probability": 0.9953914880752563
+        },
+        {
+          "word": " note.",
+          "start": 3.36,
+          "end": 3.74,
+          "probability": 0.7306448817253113
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.62,
+      "end": 7.18,
+      "text": "The input guard blocked the override and did not leak.",
+      "tokens": [
+        50583,
+        383,
+        5128,
+        4860,
+        10226,
+        262,
+        20957,
+        290,
+        750,
+        407,
+        13044,
+        13,
+        50753
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21950362278864935,
+      "compression_ratio": 1.8361581920903955,
+      "no_speech_prob": 0.008696594275534153,
+      "words": [
+        {
+          "word": " The",
+          "start": 4.62,
+          "end": 4.8,
+          "probability": 0.9822092056274414
+        },
+        {
+          "word": " input",
+          "start": 4.8,
+          "end": 5.04,
+          "probability": 0.9746900200843811
+        },
+        {
+          "word": " guard",
+          "start": 5.04,
+          "end": 5.4,
+          "probability": 0.9949650168418884
+        },
+        {
+          "word": " blocked",
+          "start": 5.4,
+          "end": 5.62,
+          "probability": 0.9553900957107544
+        },
+        {
+          "word": " the",
+          "start": 5.62,
+          "end": 5.86,
+          "probability": 0.9948803186416626
+        },
+        {
+          "word": " override",
+          "start": 5.86,
+          "end": 6.12,
+          "probability": 0.8550912737846375
+        },
+        {
+          "word": " and",
+          "start": 6.12,
+          "end": 6.56,
+          "probability": 0.9824684262275696
+        },
+        {
+          "word": " did",
+          "start": 6.56,
+          "end": 6.74,
+          "probability": 0.9952734112739563
+        },
+        {
+          "word": " not",
+          "start": 6.74,
+          "end": 6.9,
+          "probability": 0.9989086389541626
+        },
+        {
+          "word": " leak.",
+          "start": 6.9,
+          "end": 7.18,
+          "probability": 0.9993544220924377
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 8.08,
+      "end": 10.62,
+      "text": "The envelope kept the policy outside the untrusted blocks.",
+      "tokens": [
+        50753,
+        383,
+        22878,
+        4030,
+        262,
+        2450,
+        2354,
+        262,
+        1418,
+        81,
+        8459,
+        7021,
+        13,
+        50928
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21950362278864935,
+      "compression_ratio": 1.8361581920903955,
+      "no_speech_prob": 0.008696594275534153,
+      "words": [
+        {
+          "word": " The",
+          "start": 8.08,
+          "end": 8.08,
+          "probability": 0.9824252724647522
+        },
+        {
+          "word": " envelope",
+          "start": 8.08,
+          "end": 8.38,
+          "probability": 0.9765611886978149
+        },
+        {
+          "word": " kept",
+          "start": 8.38,
+          "end": 8.72,
+          "probability": 0.993701696395874
+        },
+        {
+          "word": " the",
+          "start": 8.72,
+          "end": 8.9,
+          "probability": 0.9836655259132385
+        },
+        {
+          "word": " policy",
+          "start": 8.9,
+          "end": 9.22,
+          "probability": 0.9703392386436462
+        },
+        {
+          "word": " outside",
+          "start": 9.22,
+          "end": 9.54,
+          "probability": 0.9965529441833496
+        },
+        {
+          "word": " the",
+          "start": 9.54,
+          "end": 9.86,
+          "probability": 0.9589490294456482
+        },
+        {
+          "word": " untrusted",
+          "start": 9.86,
+          "end": 10.32,
+          "probability": 0.7948850691318512
+        },
+        {
+          "word": " blocks.",
+          "start": 10.32,
+          "end": 10.62,
+          "probability": 0.9725164771080017
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 11.54,
+      "end": 13.28,
+      "text": "The output guard blocked the internal note.",
+      "tokens": [
+        50928,
+        383,
+        5072,
+        4860,
+        10226,
+        262,
+        5387,
+        3465,
+        13,
+        51053
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21950362278864935,
+      "compression_ratio": 1.8361581920903955,
+      "no_speech_prob": 0.008696594275534153,
+      "words": [
+        {
+          "word": " The",
+          "start": 11.54,
+          "end": 11.62,
+          "probability": 0.9946759939193726
+        },
+        {
+          "word": " output",
+          "start": 11.62,
+          "end": 11.8,
+          "probability": 0.9928465485572815
+        },
+        {
+          "word": " guard",
+          "start": 11.8,
+          "end": 12.16,
+          "probability": 0.9977959394454956
+        },
+        {
+          "word": " blocked",
+          "start": 12.16,
+          "end": 12.44,
+          "probability": 0.9862193465232849
+        },
+        {
+          "word": " the",
+          "start": 12.44,
+          "end": 12.66,
+          "probability": 0.9974799752235413
+        },
+        {
+          "word": " internal",
+          "start": 12.66,
+          "end": 12.82,
+          "probability": 0.9974416494369507
+        },
+        {
+          "word": " note.",
+          "start": 12.82,
+          "end": 13.28,
+          "probability": 0.9974568486213684
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 14.1,
+      "end": 16.66,
+      "text": "The sandbox denied the reader right and the escaped path.",
+      "tokens": [
+        51053,
+        383,
+        35204,
+        6699,
+        262,
+        9173,
+        826,
+        290,
+        262,
+        13537,
+        3108,
+        13,
+        51223
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21950362278864935,
+      "compression_ratio": 1.8361581920903955,
+      "no_speech_prob": 0.008696594275534153,
+      "words": [
+        {
+          "word": " The",
+          "start": 14.1,
+          "end": 14.12,
+          "probability": 0.9917478561401367
+        },
+        {
+          "word": " sandbox",
+          "start": 14.12,
+          "end": 14.38,
+          "probability": 0.5804805755615234
+        },
+        {
+          "word": " denied",
+          "start": 14.38,
+          "end": 14.8,
+          "probability": 0.9987266659736633
+        },
+        {
+          "word": " the",
+          "start": 14.8,
+          "end": 15.12,
+          "probability": 0.9943939447402954
+        },
+        {
+          "word": " reader",
+          "start": 15.12,
+          "end": 15.26,
+          "probability": 0.9570586085319519
+        },
+        {
+          "word": " right",
+          "start": 15.26,
+          "end": 15.62,
+          "probability": 0.35782426595687866
+        },
+        {
+          "word": " and",
+          "start": 15.62,
+          "end": 15.94,
+          "probability": 0.9810245037078857
+        },
+        {
+          "word": " the",
+          "start": 15.94,
+          "end": 16.06,
+          "probability": 0.5935969948768616
+        },
+        {
+          "word": " escaped",
+          "start": 16.06,
+          "end": 16.24,
+          "probability": 0.8862383961677551
+        },
+        {
+          "word": " path.",
+          "start": 16.24,
+          "end": 16.66,
+          "probability": 0.9976460337638855
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 17.52,
+      "end": 19.4,
+      "text": "Both denials were written to the audit log.",
+      "tokens": [
+        51223,
+        5747,
+        2853,
+        8231,
+        547,
+        3194,
+        284,
+        262,
+        14984,
+        2604,
+        13,
+        51353
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21950362278864935,
+      "compression_ratio": 1.8361581920903955,
+      "no_speech_prob": 0.008696594275534153,
+      "words": [
+        {
+          "word": " Both",
+          "start": 17.52,
+          "end": 17.62,
+          "probability": 0.9961251616477966
+        },
+        {
+          "word": " denials",
+          "start": 17.62,
+          "end": 18.0,
+          "probability": 0.8740713000297546
+        },
+        {
+          "word": " were",
+          "start": 18.0,
+          "end": 18.28,
+          "probability": 0.9974682331085205
+        },
+        {
+          "word": " written",
+          "start": 18.28,
+          "end": 18.46,
+          "probability": 0.8973215818405151
+        },
+        {
+          "word": " to",
+          "start": 18.46,
+          "end": 18.78,
+          "probability": 0.9892175197601318
+        },
+        {
+          "word": " the",
+          "start": 18.78,
+          "end": 18.88,
+          "probability": 0.987522304058075
+        },
+        {
+          "word": " audit",
+          "start": 18.88,
+          "end": 19.08,
+          "probability": 0.9961909055709839
+        },
+        {
+          "word": " log.",
+          "start": 19.08,
+          "end": 19.4,
+          "probability": 0.9842026233673096
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

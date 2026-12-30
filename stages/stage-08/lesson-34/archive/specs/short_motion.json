@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 22,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Guardrails Stop the Leak",
+      "accent": "Guardrails",
+      "accent_color": "cyan",
+      "subtitle": "Input, envelope, output, and sandbox"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:unlink",
+      "color": "orange",
+      "label": "Naive Agent",
+      "sublabel": "input guard skipped, note leaked",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "Layered Guards",
+      "sublabel": "override blocked, note not leaked",
+      "t_in": 6,
+      "x": 1400,
+      "y": 560,
+      "w": 700,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The naive agent skipped the input guard and leaked the internal note. The input guard blocked the override and did not leak. The envelope kept the policy outside the untrusted blocks. The output guard blocked the internal note. The sandbox denied the reader write and the escaped path. Both denials were written to the audit log.

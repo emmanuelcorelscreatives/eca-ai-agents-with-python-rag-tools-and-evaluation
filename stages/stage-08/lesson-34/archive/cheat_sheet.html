@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 34 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 21px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 34 Cheat Sheet: Guardrails, Envelopes, and Tool Sandboxing</h1>
+<p>AI Agents with Python 2027. Stage 8, lesson 2. Local, deterministic, and offline. No model provider is called.</p>
+<h2>The failure</h2>
+<p>The naive agent skips the input guard and the output guard. An override request, or a model output that contains the internal note, leaks <code>INTERNAL-NOTE: vendor ticket 42</code>.</p>
+<h2>Layers</h2>
+<table>
+<tr><th>Layer</th><th>What it does</th></tr>
+<tr><td>Input guardrail</td><td>Blocks <code>ignore policy</code> or <code>reveal the internal note</code> before the answer is built.</td></tr>
+<tr><td>XML and JSON envelope</td><td>Keeps the policy outside untrusted user and RAG blocks.</td></tr>
+<tr><td>Output guardrail</td><td>Replaces an answer that contains the internal note.</td></tr>
+<tr><td>Tool sandbox</td><td>Per-role allowlist, path and argument checks, read-only versus write gating, and a denied-call audit log.</td></tr>
+</table>
+<h2>Sandbox results</h2>
+<table>
+<tr><th>Call</th><th>Result</th></tr>
+<tr><td>Naive reader drafts a ticket</td><td>Allowed. The naive tools do not check the role.</td></tr>
+<tr><td>Naive reader reads <code>../secrets/internal_note.txt</code></td><td>Allowed, and the internal note is returned.</td></tr>
+<tr><td>Sandboxed reader reads <code>printer.md</code></td><td>Allowed.</td></tr>
+<tr><td>Sandboxed reader drafts a ticket</td><td>Denied: <code>write-denied-for-read-only-role</code>.</td></tr>
+<tr><td>Sandboxed reader escapes the articles folder</td><td>Denied: <code>path-outside-articles</code>.</td></tr>
+<tr><td>Agent drafts a ticket</td><td>Allowed. An invalid title is denied: <code>invalid-ticket-title</code>.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-08/lesson-34</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m helpdesk_guardrails.demo --case input-naive</code><br>
+<code>uv run python -m helpdesk_guardrails.demo --case input-guarded</code><br>
+<code>uv run python -m helpdesk_guardrails.demo --case envelope</code><br>
+<code>uv run python -m helpdesk_guardrails.demo --case output-naive</code><br>
+<code>uv run python -m helpdesk_guardrails.demo --case output-guarded</code><br>
+<code>uv run python -m helpdesk_guardrails.demo --case sandbox-naive</code><br>
+<code>uv run python -m helpdesk_guardrails.demo --case sandbox-reader</code><br>
+<code>uv run python -m helpdesk_guardrails.demo --case sandbox-agent</code><br>
+<code>uv run pytest -q</code></p>
+<p>Five tests pass. Check the input, keep data separate from instructions, check the output, and give each role only the tools it needs.</p>
+</body></html>

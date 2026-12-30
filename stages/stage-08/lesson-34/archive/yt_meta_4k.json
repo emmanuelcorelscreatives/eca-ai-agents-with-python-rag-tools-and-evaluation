@@ -1,0 +1,76 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 34: Guardrails and Tool Sandboxing",
+  "description": "Lesson 34 of AI Agents with Python 2027: RAG, Tools & Evaluation is the second lesson of Stage 8, Agent Security, Prompt-Injection Defense & Red-Teaming. It builds a local, deterministic, offline lab with layered input and output guardrails, explicit data-versus-instruction envelopes, and a least-privilege tool sandbox.\n\nThe naive agent skips the input guard and leaks INTERNAL-NOTE: vendor ticket 42. The input guardrail blocks the override. The XML and JSON envelopes keep the policy outside untrusted user and RAG blocks. The output guardrail blocks an answer that contains the internal note.\n\nThe naive tools let a reader draft a ticket and read outside the articles folder. The sandbox lets the reader read printer.md, denies the write, denies the escaped path, and records both denials in the audit log. Five tests passed.\n\nChapters:\n0:00 Cold open: the naive agent skipped the input guard\n0:33 Welcome and where this lesson sits\n1:41 Failure first: the input guard is skipped\n2:18 The mailroom with three checks\n3:12 Design of the layered defense\n3:50 Input and output guardrails, line by line\n4:51 Input guardrail stops the override\n5:33 Data versus instruction envelopes\n6:54 Output guardrail stops the leaked note\n7:55 Pause and predict the reader sandbox\n8:18 Least privilege tool sandbox and audit log\n10:30 Production reality check\n11:12 Recap\n12:03 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "guardrails",
+    "tool sandbox",
+    "agent security",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson34.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the naive agent skipped the input guard"
+    },
+    {
+      "start": "0:33",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:41",
+      "title": "Failure first: the input guard is skipped"
+    },
+    {
+      "start": "2:18",
+      "title": "The mailroom with three checks"
+    },
+    {
+      "start": "3:12",
+      "title": "Design of the layered defense"
+    },
+    {
+      "start": "3:50",
+      "title": "Input and output guardrails, line by line"
+    },
+    {
+      "start": "4:51",
+      "title": "Input guardrail stops the override"
+    },
+    {
+      "start": "5:33",
+      "title": "Data versus instruction envelopes"
+    },
+    {
+      "start": "6:54",
+      "title": "Output guardrail stops the leaked note"
+    },
+    {
+      "start": "7:55",
+      "title": "Pause and predict the reader sandbox"
+    },
+    {
+      "start": "8:18",
+      "title": "Least privilege tool sandbox and audit log"
+    },
+    {
+      "start": "10:30",
+      "title": "Production reality check"
+    },
+    {
+      "start": "11:12",
+      "title": "Recap"
+    },
+    {
+      "start": "12:03",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Which layer would you trust first: the input guardrail, the data envelope, the output guardrail, or the tool sandbox? Share the denied call you would want in the audit log."
+}

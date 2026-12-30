@@ -1,0 +1,36 @@
+{
+  "lesson": 34,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 34: Guardrails and Tool Sandboxing",
+    "url": "https://youtu.be/OZlS25hmWSs",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "uploaded"
+  },
+  "youtube_short": {
+    "title": "Naive Agent Skipped the Input Guard? Add Guardrails and a Sandbox (2027)",
+    "url": "https://youtube.com/shorts/csqrCcqaBxE",
+    "visibility": "public",
+    "custom_thumbnail": "uploaded"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 8,
+    "section_title": "Stage 8: Agent Security, Prompt-Injection Defense & Red-Teaming (2027)",
+    "lecture": 34,
+    "title": "Lesson 34: Input and Output Guardrails and Tool Sandboxing (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_34_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Udemy Lecture 34 added in Section 8 (processing). Lecture 1 commands PDF refreshed. Both custom thumbnails uploaded cleanly."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

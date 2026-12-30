@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 38,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Layered Defense Design",
+      "accent": "Layers",
+      "accent_color": "cyan",
+      "subtitle": "Check input, separate data, check output, sandbox tools"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:unlink",
+      "color": "cyan",
+      "label": "1. Keep the Naive Agent",
+      "sublabel": "Skipped checks stay visible",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:shield",
+      "color": "orange",
+      "label": "2. Input Guardrail",
+      "sublabel": "Block an override phrase",
+      "t_in": 6.5,
+      "x": 960,
+      "y": 380,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:braces",
+      "color": "green",
+      "label": "3. XML and JSON Envelope",
+      "sublabel": "Untrusted blocks stay labeled",
+      "t_in": 12.5,
+      "x": 1540,
+      "y": 380,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:shield-alert",
+      "color": "cyan",
+      "label": "4. Output Guardrail",
+      "sublabel": "Block the internal note",
+      "t_in": 20.5,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:lock",
+      "color": "orange",
+      "label": "5. Tool Sandbox",
+      "sublabel": "Allowlist, path, and audit",
+      "t_in": 25.5,
+      "x": 1320,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6.7
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 12.7
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 20.7
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 25.7
+    }
+  ]
+}
