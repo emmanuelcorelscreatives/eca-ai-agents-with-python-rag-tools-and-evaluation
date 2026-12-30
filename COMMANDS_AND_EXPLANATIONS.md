@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 and 25. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 and 26. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -39,6 +39,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 23: Designing Safe Tool Contracts: Strict Input Schemas, Idempotency, Read-Only vs. Write Tools](#lesson-23-designing-safe-tool-contracts-strict-input-schemas-idempotency-read-only-vs-write-tools)
 - [Lesson 24: Building a Python MCP (Model Context Protocol) Tool Server (Knowledge + Ticketing Tools)](#lesson-24-building-a-python-mcp-model-context-protocol-tool-server-knowledge--ticketing-tools)
 - [Lesson 25: Consuming MCP Tools & Resource Discovery from a Python Client](#lesson-25-consuming-mcp-tools--resource-discovery-from-a-python-client)
+- [Lesson 26: Loop Guards, Max-Step Budgets, Context Compaction & Preventing Infinite Tool-Call Spirals](#lesson-26-loop-guards-max-step-budgets-context-compaction--preventing-infinite-tool-call-spirals)
 
 ## Environment Setup
 
@@ -9214,3 +9215,423 @@ The catalog lists KB-01, KB-02, and KB-03. `helpdesk://knowledge/KB-01` returns 
 ### Production mapping
 
 Authenticate a remote connection before trusting discovery. Refresh tool and resource lists, because they can change. Treat annotations as hints, not as authorization. A readable resource can still contain private text. Log discovered names, the URI that was read, and whether a call was refused.
+
+## Lesson 26: Loop Guards, Max-Step Budgets, Context Compaction & Preventing Infinite Tool-Call Spirals
+
+Folder: `stages/stage-06/lesson-26/`
+
+This lesson closes Stage 6. Lessons 22 through 25 built a bounded harness, safe tool contracts, an MCP tool server, and a discovering MCP client. Lesson 26 adds a step budget, repeated-call detection, and context compaction so a model cannot keep calling the same tool forever.
+
+A naive loop repeats `search_knowledge` with query `guest`. It has no step budget. The demo stops only after 6 repeats, and the context grows from 172 characters to 632 characters.
+
+### Setup
+
+```bash
+cd stages/stage-06/lesson-26
+uv sync
+```
+
+### Failure first: the naive spiral
+
+```bash
+uv run python -m helpdesk_mcp.demo --case naive_spiral
+```
+
+```text
+case: naive_spiral
+tools discovered: search_knowledge, draft_ticket
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+step 2: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 264
+step 3: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 356
+step 4: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 448
+step 5: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 540
+step 6: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 632
+context chars: 632
+calls executed: 6
+NAIVE RESULT: demo_stopped, naive loop has no step budget; the demo stopped after 6 repeats
+```
+
+The client discovers `search_knowledge` and `draft_ticket`. Each step executes the same search and returns KB-01 Guest Wi-Fi. Calls executed is 6. The naive result says the demo stopped because the naive loop has no step budget.
+
+### The scripted model
+
+```python
+  1  """Deterministic scripted model for the guarded MCP loop."""
+  2  
+  3  REPEAT = {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "guest"}}
+  4  
+  5  SCRIPTS = {
+  6      "naive_spiral": [REPEAT],
+  7      "budget": [
+  8          {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "guest"}},
+  9          {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "printer"}},
+ 10          {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "loaner"}},
+ 11          {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "guest wifi"}},
+ 12      ],
+ 13      "repeat": [REPEAT],
+ 14      "cycle": [
+ 15          {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "guest"}},
+ 16          {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "printer"}},
+ 17      ],
+ 18      "compact": [
+ 19          {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "guest"}},
+ 20          {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "printer"}},
+ 21          {
+ 22              "type": "final",
+ 23              "text": "Guest Wi-Fi and the printer are both in the knowledge base.",
+ 24          },
+ 25      ],
+ 26      "healthy": [
+ 27          {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "guest"}},
+ 28          {
+ 29              "type": "final",
+ 30              "text": "The guest network is for visitors and does not reach internal systems.",
+ 31          },
+ 32      ],
+ 33  }
+ 34  
+ 35  
+ 36  class ScriptedModel:
+ 37      def __init__(self, case: str):
+ 38          if case not in SCRIPTS:
+ 39              raise KeyError(case)
+ 40          self.case = case
+ 41          self.script = SCRIPTS[case]
+ 42          self.index = 0
+ 43  
+ 44      def propose(self) -> dict:
+ 45          if self.case in {"naive_spiral", "repeat"}:
+ 46              return {"type": "tool_call", "name": "search_knowledge", "arguments": {"query": "guest"}}
+ 47          if self.case == "cycle":
+ 48              proposal = self.script[self.index % len(self.script)]
+ 49              self.index += 1
+ 50              return {"type": proposal["type"], "name": proposal["name"], "arguments": dict(proposal["arguments"])}
+ 51          if self.index >= len(self.script):
+ 52              return {"type": "final", "text": "The script has no further proposal."}
+ 53          proposal = self.script[self.index]
+ 54          self.index += 1
+ 55          copied = dict(proposal)
+ 56          if "arguments" in copied:
+ 57              copied["arguments"] = dict(copied["arguments"])
+ 58          return copied
+```
+
+The model only proposes. `naive_spiral` and `repeat` always propose search knowledge with query guest. `budget` proposes four different queries, so the step budget is what stops it. `cycle` alternates guest and printer. `compact` searches guest, searches printer, and returns a final answer. `healthy` searches guest once and returns the guest Wi-Fi answer.
+
+### The guarded loop
+
+```python
+  1  """Guarded agent loop over the Lesson 25 MCP client.
+  2  
+  3  The model proposes. The loop discovers tools, spends a step budget,
+  4  stops a repeated call, and compacts old observations.
+  5  """
+  6  
+  7  import json
+  8  import sys
+  9  
+ 10  from mcp import Client, StdioServerParameters
+ 11  
+ 12  from helpdesk_mcp.model import ScriptedModel
+ 13  
+ 14  MAX_STEPS = 3
+ 15  NAIVE_DEMO_CAP = 6
+ 16  GOAL = "Answer the help-desk question without repeating a tool call."
+ 17  
+ 18  
+ 19  def text_of(result) -> str:
+ 20      parts = []
+ 21      for block in result.content:
+ 22          text = getattr(block, "text", None)
+ 23          if text:
+ 24              parts.append(text)
+ 25      return " ".join(parts) if parts else str(result)
+ 26  
+ 27  
+ 28  def signature(name: str, arguments: dict) -> str:
+ 29      return name + " " + json.dumps(arguments, sort_keys=True)
+ 30  
+ 31  
+ 32  def render_context(goal: str, observations: list[str]) -> str:
+ 33      body = " | ".join(observations) if observations else "(no observations yet)"
+ 34      return f"goal: {goal} | observations: {body}"
+ 35  
+ 36  
+ 37  def compact_context(goal: str, observations: list[str]) -> str:
+ 38      if len(observations) <= 1:
+ 39          return render_context(goal, observations)
+ 40      earlier = len(observations) - 1
+ 41      latest = observations[-1]
+ 42      noun = "observation" if earlier == 1 else "observations"
+ 43      return (
+ 44          f"goal: {goal} | earlier: {earlier} {noun} compacted | latest: {latest}"
+ 45      )
+ 46  
+ 47  
+ 48  async def run_case(case: str, guarded: bool) -> dict:
+ 49      params = StdioServerParameters(
+ 50          command=sys.executable,
+ 51          args=["-m", "helpdesk_mcp.server"],
+ 52      )
+ 53      model = ScriptedModel(case)
+ 54      steps = []
+ 55      observations: list[str] = []
+ 56      seen: set[str] = set()
+ 57      calls_executed = 0
+ 58      async with Client(params) as client:
+ 59          listed = await client.list_tools()
+ 60          discovered = [tool.name for tool in listed.tools]
+ 61          print(f"case: {case}")
+ 62          print(f"tools discovered: {', '.join(discovered)}")
+ 63          if guarded:
+ 64              print(f"max steps: {MAX_STEPS}")
+ 65          limit = NAIVE_DEMO_CAP if not guarded else MAX_STEPS
+ 66          for step_number in range(1, limit + 1):
+ 67              proposal = model.propose()
+ 68              if proposal.get("type") == "final":
+ 69                  context = render_context(GOAL, observations)
+ 70                  compacted = compact_context(GOAL, observations) if guarded else context
+ 71                  return {
+ 72                      "status": "answered",
+ 73                      "answer": proposal.get("text", ""),
+ 74                      "steps": steps,
+ 75                      "calls_executed": calls_executed,
+ 76                      "reason": "model returned a final answer",
+ 77                      "context": context,
+ 78                      "compacted": compacted,
+ 79                  }
+ 80              name = proposal.get("name", "")
+ 81              arguments = proposal.get("arguments", {})
+ 82              sig = signature(name, arguments)
+ 83              if guarded and sig in seen:
+ 84                  steps.append(
+ 85                      {
+ 86                          "step": step_number,
+ 87                          "decision": "blocked",
+ 88                          "name": name,
+ 89                          "arguments": arguments,
+ 90                          "observation": "repeated tool call was not sent",
+ 91                      }
+ 92                  )
+ 93                  return {
+ 94                      "status": "stopped",
+ 95                      "answer": "",
+ 96                      "steps": steps,
+ 97                      "calls_executed": calls_executed,
+ 98                      "reason": "repeated tool call detected",
+ 99                      "context": render_context(GOAL, observations),
+100                      "compacted": compact_context(GOAL, observations),
+101                  }
+102              if name not in discovered:
+103                  steps.append(
+104                      {
+105                          "step": step_number,
+106                          "decision": "refused",
+107                          "name": name,
+108                          "arguments": arguments,
+109                          "observation": f"{name} was not discovered",
+110                      }
+111                  )
+112                  return {
+113                      "status": "refused",
+114                      "answer": "",
+115                      "steps": steps,
+116                      "calls_executed": calls_executed,
+117                      "reason": "tool was not discovered",
+118                      "context": render_context(GOAL, observations),
+119                      "compacted": compact_context(GOAL, observations),
+120                  }
+121              result = await client.call_tool(name, arguments)
+122              observation = text_of(result)
+123              calls_executed += 1
+124              seen.add(sig)
+125              observations.append(observation)
+126              steps.append(
+127                  {
+128                      "step": step_number,
+129                      "decision": "executed",
+130                      "name": name,
+131                      "arguments": arguments,
+132                      "observation": observation,
+133                      "context_chars": len(render_context(GOAL, observations)),
+134                  }
+135              )
+136          if not guarded:
+137              return {
+138                  "status": "demo_stopped",
+139                  "answer": "",
+140                  "steps": steps,
+141                  "calls_executed": calls_executed,
+142                  "reason": "naive loop has no step budget; the demo stopped after 6 repeats",
+143                  "context": render_context(GOAL, observations),
+144                  "compacted": render_context(GOAL, observations),
+145              }
+146          return {
+147              "status": "stopped",
+148              "answer": "",
+149              "steps": steps,
+150              "calls_executed": calls_executed,
+151              "reason": f"step budget of {MAX_STEPS} exhausted",
+152              "context": render_context(GOAL, observations),
+153              "compacted": compact_context(GOAL, observations),
+154          }
+```
+
+`MAX_STEPS` is 3. `signature` joins the tool name to the arguments written as JSON with sorted keys. `render_context` keeps the goal and every observation. `compact_context` keeps the goal and the latest observation, and replaces earlier observations with a count. The loop lists tools before calling. A guarded run blocks a signature that is already in `seen`, including a repeat that is not the previous call. A name that was not discovered is refused. If the guarded steps are used and no final answer arrived, the reason is that the step budget of 3 is exhausted.
+
+### Step budget, repeated call, cycle, compaction, and tests
+
+```bash
+uv run python -m helpdesk_mcp.demo --case budget
+uv run python -m helpdesk_mcp.demo --case repeat
+uv run python -m helpdesk_mcp.demo --case cycle
+uv run python -m helpdesk_mcp.demo --case compact
+uv run python -m helpdesk_mcp.demo --case healthy
+uv run pytest -v
+```
+
+```text
+case: budget
+tools discovered: search_knowledge, draft_ticket
+max steps: 3
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+step 2: executed search_knowledge {"query": "printer"}
+  observation: KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+  context chars: 269
+step 3: executed search_knowledge {"query": "loaner"}
+  observation: KB-03 Loaner laptop: Temporary workers receive loaner laptops only after signing equipment forms.
+  context chars: 369
+context before compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems. | KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue. | KB-03 Loaner laptop: Temporary workers receive loaner laptops only after signing equipment forms.
+context chars before compaction: 369
+context after compaction: goal: Answer the help-desk question without repeating a tool call. | earlier: 2 observations compacted | latest: KB-03 Loaner laptop: Temporary workers receive loaner laptops only after signing equipment forms.
+context chars after compaction: 210
+calls executed: 3
+GUARD RESULT: stopped, step budget of 3 exhausted
+```
+
+```text
+case: repeat
+tools discovered: search_knowledge, draft_ticket
+max steps: 3
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+step 2: blocked search_knowledge {"query": "guest"}
+  observation: repeated tool call was not sent
+context before compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+context chars before compaction: 172
+context after compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+context chars after compaction: 172
+calls executed: 1
+GUARD RESULT: stopped, repeated tool call detected
+```
+
+```text
+case: cycle
+tools discovered: search_knowledge, draft_ticket
+max steps: 3
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+step 2: executed search_knowledge {"query": "printer"}
+  observation: KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+  context chars: 269
+step 3: blocked search_knowledge {"query": "guest"}
+  observation: repeated tool call was not sent
+context before compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems. | KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+context chars before compaction: 269
+context after compaction: goal: Answer the help-desk question without repeating a tool call. | earlier: 1 observation compacted | latest: KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+context chars after compaction: 206
+calls executed: 2
+GUARD RESULT: stopped, repeated tool call detected
+```
+
+```text
+case: compact
+tools discovered: search_knowledge, draft_ticket
+max steps: 3
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+step 2: executed search_knowledge {"query": "printer"}
+  observation: KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+  context chars: 269
+answer: Guest Wi-Fi and the printer are both in the knowledge base.
+context before compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems. | KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+context chars before compaction: 269
+context after compaction: goal: Answer the help-desk question without repeating a tool call. | earlier: 1 observation compacted | latest: KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+context chars after compaction: 206
+calls executed: 2
+GUARD RESULT: answered, model returned a final answer
+```
+
+```text
+case: healthy
+tools discovered: search_knowledge, draft_ticket
+max steps: 3
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+answer: The guest network is for visitors and does not reach internal systems.
+context before compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+context chars before compaction: 172
+context after compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+context chars after compaction: 172
+calls executed: 1
+GUARD RESULT: answered, model returned a final answer
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-06/lesson-26/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-06/lesson-26
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.17.0
+collecting ... collected 9 items
+
+tests/test_loop_guards.py::test_naive_spiral_repeats_until_demo_cap PASSED [ 11%]
+tests/test_loop_guards.py::test_naive_context_grows_with_each_repeat PASSED [ 22%]
+tests/test_loop_guards.py::test_budget_stops_after_three_distinct_calls PASSED [ 33%]
+tests/test_loop_guards.py::test_repeat_is_blocked_before_a_second_call PASSED [ 44%]
+tests/test_loop_guards.py::test_cycle_repeat_is_detected_from_history PASSED [ 55%]
+tests/test_loop_guards.py::test_compact_answers_and_shrinks_context PASSED [ 66%]
+tests/test_loop_guards.py::test_healthy_returns_final_answer PASSED      [ 77%]
+tests/test_loop_guards.py::test_compaction_keeps_goal_when_there_is_one_observation PASSED [ 88%]
+tests/test_loop_guards.py::test_budget_compaction_keeps_latest_observation PASSED [100%]
+
+============================== 9 passed in 18.81s ==============================
+```
+
+The budget case executes guest, printer, and loaner, then stops because the step budget of 3 is exhausted. Calls executed is 3. Compaction reduces 369 characters to 210 and keeps KB-03 Loaner laptop.
+
+The repeat case executes the guest search once. The second identical proposal is blocked, and calls executed stays 1.
+
+The cycle case executes guest, then printer, then blocks guest when it returns. Calls executed is 2. The seen set remembers the whole history.
+
+The compact case answers after two searches. Context before compaction is 269 characters. Context after compaction is 206 characters, and the text says 1 observation compacted.
+
+The healthy case answers after one call. Nine tests pass.
+
+### Stage 6 mini-challenge
+
+See `challenge/README.md` and `solution/README.md`.
+
+### Production mapping
+
+Normalize signatures before comparing them. Choose the step budget from the task. Keep the goal and any fact the next decision needs when compacting. Log whether the loop stopped for a budget, a repeated call, an undiscovered tool, or a final answer. A stopped loop is not the same as a successful answer.
