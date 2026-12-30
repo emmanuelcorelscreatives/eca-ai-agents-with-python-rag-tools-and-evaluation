@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29 and 30. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 and 31. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -44,6 +44,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 28: PydanticAI Deferred Tool Approvals: Holding Write Actions for Review](#lesson-28-pydanticai-deferred-tool-approvals-holding-write-actions-for-review)
 - [Lesson 29: Stateful Workflows with LangGraph 1.3.x: Directed State Graphs, Nodes & Conditional Edges](#lesson-29-stateful-workflows-with-langgraph-13x-directed-state-graphs-nodes--conditional-edges)
 - [Lesson 30: LangGraph SQLite/PostgreSQL Checkpointing & Crash Recovery](#lesson-30-langgraph-sqlitepostgresql-checkpointing--crash-recovery)
+- [Lesson 31: Human-in-the-Loop interrupt() Ticket Approval Queue: Drafting, Reviewing & Executing Support Tickets Safely](#lesson-31-human-in-the-loop-interrupt-ticket-approval-queue-drafting-reviewing--executing-support-tickets-safely)
 
 ## Environment Setup
 
@@ -10572,3 +10573,244 @@ The postgres case imports `PostgresSaver` and does not open a server. Five tests
 ### Production mapping
 
 SQLite is a local file, which is enough for one machine and for these offline tests. A production service can run more than one worker, so the checkpoint store should be shared. That is why `PostgresSaver` exists. Call `setup` once when the tables are first created. Keep the thread id stable for one ticket, and do not reuse it for a different ticket. Resume with `invoke(None)` only when the saved next node is the step you intend to continue. A checkpoint saves progress. It does not prove the saved article is still correct. Protect the database, because it holds the help-desk state.
+
+## Lesson 31: Human-in-the-Loop interrupt() Ticket Approval Queue: Drafting, Reviewing & Executing Support Tickets Safely
+
+Folder: `stages/stage-07/lesson-31/`
+
+This is the fifth lesson of Stage 7. Lesson 30 saved each graph step to SQLite and resumed the same thread after a crash. That checkpoint kept progress, but it did not ask a person before a write. Lesson 31 pauses the graph with `interrupt()`, keeps the pending ticket in SQLite, and resumes with `Command(resume=...)` when a reviewer approves or rejects.
+
+The straight-through flow submits the printer ticket before any review. The naive decision is `none`, the naive status is `submitted`, the naive submitted flag is `True`, and the naive path is `draft`, then `submit`.
+
+The lab keeps `langgraph==1.3.6` and `langgraph-checkpoint-sqlite==3.2.0`.
+
+### Setup
+
+```bash
+cd stages/stage-07/lesson-31
+uv sync
+uv run python -m helpdesk_approval.demo --case version
+```
+
+```text
+langgraph 1.3.6
+langgraph-checkpoint-sqlite 3.2.0
+```
+
+### Failure first: the straight-through submission
+
+```bash
+uv run python -m helpdesk_approval.demo --case naive
+```
+
+```text
+NAIVE DRAFT: Ticket for printer: The printer is offline until facilities replaces the toner.
+NAIVE DECISION: none
+NAIVE STATUS: submitted
+NAIVE SUBMITTED: True
+NAIVE PATH: ['draft', 'submit']
+NAIVE RESULT: ticket submitted before any review
+```
+
+```python
+  1  """Straight-through ticket flow that submits before any review."""
+  2  
+  3  from helpdesk_approval.knowledge import lookup_article
+  4  
+  5  
+  6  def submit_without_review(topic: str) -> dict:
+  7      article = lookup_article(topic)
+  8      draft = f"Ticket for {topic}: {article}"
+  9      return {
+ 10          "topic": topic,
+ 11          "draft": draft,
+ 12          "decision": "none",
+ 13          "status": "submitted",
+ 14          "submitted": True,
+ 15          "path": ["draft", "submit"],
+ 16      }
+```
+
+Line 7 looks up the topic. Line 8 builds the draft. Line 13 sets status to `submitted`, and line 14 sets `submitted` to `True`. Line 15 records the path `draft`, then `submit`. Nothing asks a reviewer.
+
+### State, draft, and interrupt
+
+```python
+  1  """Approval queue that pauses with interrupt() before a ticket is submitted."""
+  2  
+  3  from typing import TypedDict
+  4  
+  5  from langgraph.graph import END, START, StateGraph
+  6  from langgraph.types import interrupt
+  7  
+  8  from helpdesk_approval.knowledge import lookup_article
+  9  
+ 10  
+ 11  class ApprovalState(TypedDict):
+ 12      topic: str
+ 13      draft: str
+ 14      decision: str
+ 15      status: str
+ 16      submitted: bool
+ 17      path: list[str]
+ 18  
+ 19  
+ 20  def draft_ticket(state: ApprovalState) -> dict:
+ 21      article = lookup_article(state["topic"])
+ 22      draft = f"Ticket for {state['topic']}: {article}"
+ 23      return {
+ 24          "draft": draft,
+ 25          "status": "drafted",
+ 26          "submitted": False,
+ 27          "path": list(state.get("path", [])) + ["draft"],
+ 28      }
+ 29  
+ 30  
+ 31  def review_ticket(state: ApprovalState) -> dict:
+ 32      decision = interrupt(
+ 33          {
+ 34              "question": "Approve this support ticket?",
+ 35              "draft": state["draft"],
+ 36              "status": state["status"],
+ 37          }
+ 38      )
+ 39      return {
+ 40          "decision": str(decision),
+ 41          "path": list(state["path"]) + ["review"],
+ 42      }
+```
+
+Line 6 imports `interrupt`. Lines 11 through 17 define `ApprovalState`. Lines 20 through 28 define `draft_ticket`. Line 25 sets status to `drafted`. Line 26 sets `submitted` to `False`. Lines 31 through 42 define `review_ticket`. Line 32 calls `interrupt` with the question `Approve this support ticket?`, the draft, and the status. The first time this node runs, `interrupt` stops the graph. On resume, the node starts again, and `interrupt` returns the reviewer's decision.
+
+### Router, execute, reject, and compile
+
+```python
+ 45  def route_after_review(state: ApprovalState) -> str:
+ 46      if state["decision"] == "approve":
+ 47          return "execute"
+ 48      return "reject"
+ 49  
+ 50  
+ 51  def execute_ticket(state: ApprovalState) -> dict:
+ 52      return {
+ 53          "status": "submitted",
+ 54          "submitted": True,
+ 55          "path": list(state["path"]) + ["execute"],
+ 56      }
+ 57  
+ 58  
+ 59  def reject_ticket(state: ApprovalState) -> dict:
+ 60      return {
+ 61          "status": "rejected",
+ 62          "submitted": False,
+ 63          "path": list(state["path"]) + ["reject"],
+ 64      }
+ 65  
+ 66  
+ 67  def build_graph(checkpointer=None):
+ 68      builder = StateGraph(ApprovalState)
+ 69      builder.add_node("draft", draft_ticket)
+ 70      builder.add_node("review", review_ticket)
+ 71      builder.add_node("execute", execute_ticket)
+ 72      builder.add_node("reject", reject_ticket)
+ 73      builder.add_edge(START, "draft")
+ 74      builder.add_edge("draft", "review")
+ 75      builder.add_conditional_edges(
+ 76          "review",
+ 77          route_after_review,
+ 78          {"execute": "execute", "reject": "reject"},
+ 79      )
+ 80      builder.add_edge("execute", END)
+ 81      builder.add_edge("reject", END)
+ 82      return builder.compile(checkpointer=checkpointer)
+ 83  
+ 84  
+ 85  START_STATE = {
+ 86      "topic": "printer",
+ 87      "draft": "",
+ 88      "decision": "",
+ 89      "status": "",
+ 90      "submitted": False,
+ 91      "path": [],
+ 92  }
+ 93  
+ 94  
+ 95  def thread(thread_id: str) -> dict:
+ 96      return {"configurable": {"thread_id": thread_id}}
+```
+
+Lines 45 through 48 define `route_after_review`. It returns `execute` only when the decision is `approve`, and `reject` otherwise. Lines 51 through 56 submit the ticket. Lines 59 through 64 reject it and keep `submitted` false. Line 82 compiles with the checkpointer, which `interrupt` needs so the pause can be saved. Lines 95 and 96 build a thread config.
+
+### Pause and pending ticket
+
+```bash
+uv run python -m helpdesk_approval.demo --case pause
+uv run python -m helpdesk_approval.demo --case pending
+```
+
+```text
+PAUSE THREAD: ticket-approve
+PAUSE NEXT: review
+PAUSE DRAFT: Ticket for printer: The printer is offline until facilities replaces the toner.
+PAUSE STATUS: drafted
+PAUSE SUBMITTED: False
+PAUSE PATH: ['draft']
+PAUSE QUESTION: Approve this support ticket?
+PAUSE FILE: out/approvals.sqlite
+PAUSE RESULT: graph paused before ticket submission
+```
+
+```text
+PENDING THREAD: ticket-approve
+PENDING NEXT: review
+PENDING DRAFT: Ticket for printer: The printer is offline until facilities replaces the toner.
+PENDING STATUS: drafted
+PENDING SUBMITTED: False
+PENDING QUESTION: Approve this support ticket?
+PENDING RESULT: pending ticket survived in SQLite
+```
+
+The pause uses thread `ticket-approve`. Next is `review`, status is `drafted`, and submitted is `False`. Reopening SQLite still shows the pending question.
+
+### Approve and reject
+
+```bash
+uv run python -m helpdesk_approval.demo --case approve
+uv run python -m helpdesk_approval.demo --case reject
+uv run pytest -q
+```
+
+```text
+APPROVE THREAD: ticket-approve
+APPROVE DECISION: approve
+APPROVE STATUS: submitted
+APPROVE SUBMITTED: True
+APPROVE PATH: ['draft', 'review', 'execute']
+APPROVE RESULT: approved ticket was submitted
+```
+
+```text
+REJECT PAUSE THREAD: ticket-reject
+REJECT PAUSE NEXT: review
+REJECT PAUSE SUBMITTED: False
+REJECT DECISION: reject
+REJECT STATUS: rejected
+REJECT SUBMITTED: False
+REJECT PATH: ['draft', 'review', 'reject']
+APPROVE THREAD STATUS: submitted
+APPROVE THREAD SUBMITTED: True
+SQLITE TABLES: ['checkpoints', 'writes']
+SQLITE THREADS: ['ticket-approve', 'ticket-reject']
+REJECT RESULT: rejected ticket was not submitted
+```
+
+```text
+.....                                                                    [100%]
+5 passed in 0.56s
+```
+
+`Command(resume="approve")` continues thread `ticket-approve`. The status is `submitted`, and the path is `draft`, `review`, then `execute`. A second thread, `ticket-reject`, resumes with `reject`. Its status is `rejected`, submitted is `False`, and the path is `draft`, `review`, then `reject`. The approved thread stays submitted. Five tests passed.
+
+### Production mapping
+
+A real approval can wait minutes or days, so the pending ticket must live in a durable store. SQLite is enough for this offline lab. A service with several workers should use a shared checkpoint store, such as PostgreSQL, with the same thread id. Show the reviewer the draft that `interrupt` returned, and do not submit from the draft node. Treat only the exact decision `approve` as permission to execute. Keep one thread id for one ticket. An approval queue pauses the write. It does not prove the draft is correct.
