@@ -1,0 +1,452 @@
+{
+  "text": " The naive extractor flattened the help desk sources and dropped the heading path and the source location. The governed extractors keep the heading path, the line or the page. Markdown, HTML, PDF and table rows stay tight to where they came from, so a later citation can point back to the original section and page.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.72,
+      "text": " The naive extractor flattened the help desk sources and dropped the heading path and the source location.",
+      "tokens": [
+        50363,
+        383,
+        24354,
+        7925,
+        273,
+        45096,
+        262,
+        1037,
+        6915,
+        4237,
+        290,
+        5710,
+        262,
+        9087,
+        3108,
+        290,
+        262,
+        2723,
+        4067,
+        13,
+        50688
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19630848036872017,
+      "compression_ratio": 1.57,
+      "no_speech_prob": 0.007299360353499651,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.38,
+          "probability": 0.8378865122795105
+        },
+        {
+          "word": " naive",
+          "start": 0.38,
+          "end": 0.64,
+          "probability": 0.604576051235199
+        },
+        {
+          "word": " extractor",
+          "start": 0.64,
+          "end": 1.36,
+          "probability": 0.9170976877212524
+        },
+        {
+          "word": " flattened",
+          "start": 1.36,
+          "end": 1.6,
+          "probability": 0.513957142829895
+        },
+        {
+          "word": " the",
+          "start": 1.6,
+          "end": 2.0,
+          "probability": 0.9911916851997375
+        },
+        {
+          "word": " help",
+          "start": 2.0,
+          "end": 2.18,
+          "probability": 0.816200315952301
+        },
+        {
+          "word": " desk",
+          "start": 2.18,
+          "end": 2.4,
+          "probability": 0.9025272130966187
+        },
+        {
+          "word": " sources",
+          "start": 2.4,
+          "end": 2.8,
+          "probability": 0.9314438104629517
+        },
+        {
+          "word": " and",
+          "start": 2.8,
+          "end": 3.34,
+          "probability": 0.9025226831436157
+        },
+        {
+          "word": " dropped",
+          "start": 3.34,
+          "end": 3.58,
+          "probability": 0.9693664312362671
+        },
+        {
+          "word": " the",
+          "start": 3.58,
+          "end": 3.78,
+          "probability": 0.9799348711967468
+        },
+        {
+          "word": " heading",
+          "start": 3.78,
+          "end": 3.98,
+          "probability": 0.8660318851470947
+        },
+        {
+          "word": " path",
+          "start": 3.98,
+          "end": 4.34,
+          "probability": 0.9896847009658813
+        },
+        {
+          "word": " and",
+          "start": 4.34,
+          "end": 4.96,
+          "probability": 0.9267722964286804
+        },
+        {
+          "word": " the",
+          "start": 4.96,
+          "end": 5.08,
+          "probability": 0.9297287464141846
+        },
+        {
+          "word": " source",
+          "start": 5.08,
+          "end": 5.28,
+          "probability": 0.9890621304512024
+        },
+        {
+          "word": " location.",
+          "start": 5.28,
+          "end": 5.72,
+          "probability": 0.9910867810249329
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.76,
+      "end": 10.3,
+      "text": " The governed extractors keep the heading path, the line or the page.",
+      "tokens": [
+        50688,
+        383,
+        21825,
+        7925,
+        669,
+        1394,
+        262,
+        9087,
+        3108,
+        11,
+        262,
+        1627,
+        393,
+        262,
+        2443,
+        13,
+        50913
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19630848036872017,
+      "compression_ratio": 1.57,
+      "no_speech_prob": 0.007299360353499651,
+      "words": [
+        {
+          "word": " The",
+          "start": 6.76,
+          "end": 6.88,
+          "probability": 0.9898390769958496
+        },
+        {
+          "word": " governed",
+          "start": 6.88,
+          "end": 7.14,
+          "probability": 0.9305235147476196
+        },
+        {
+          "word": " extractors",
+          "start": 7.14,
+          "end": 7.88,
+          "probability": 0.9896993637084961
+        },
+        {
+          "word": " keep",
+          "start": 7.88,
+          "end": 8.1,
+          "probability": 0.8529886603355408
+        },
+        {
+          "word": " the",
+          "start": 8.1,
+          "end": 8.28,
+          "probability": 0.9954742789268494
+        },
+        {
+          "word": " heading",
+          "start": 8.28,
+          "end": 8.5,
+          "probability": 0.9839863777160645
+        },
+        {
+          "word": " path,",
+          "start": 8.5,
+          "end": 8.86,
+          "probability": 0.99708491563797
+        },
+        {
+          "word": " the",
+          "start": 9.14,
+          "end": 9.32,
+          "probability": 0.9868199229240417
+        },
+        {
+          "word": " line",
+          "start": 9.32,
+          "end": 9.58,
+          "probability": 0.995063841342926
+        },
+        {
+          "word": " or",
+          "start": 9.58,
+          "end": 9.94,
+          "probability": 0.7474551796913147
+        },
+        {
+          "word": " the",
+          "start": 9.94,
+          "end": 10.06,
+          "probability": 0.9718387722969055
+        },
+        {
+          "word": " page.",
+          "start": 10.06,
+          "end": 10.3,
+          "probability": 0.9972419738769531
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.120000000000001,
+      "end": 20.46,
+      "text": " Markdown, HTML, PDF and table rows stay tight to where they came from, so a later citation can point back to the original section and page.",
+      "tokens": [
+        50913,
+        2940,
+        2902,
+        11,
+        11532,
+        11,
+        12960,
+        290,
+        3084,
+        15274,
+        2652,
+        5381,
+        284,
+        810,
+        484,
+        1625,
+        422,
+        11,
+        523,
+        257,
+        1568,
+        27860,
+        460,
+        966,
+        736,
+        284,
+        262,
+        2656,
+        2665,
+        290,
+        2443,
+        13,
+        51413
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19630848036872017,
+      "compression_ratio": 1.57,
+      "no_speech_prob": 0.007299360353499651,
+      "words": [
+        {
+          "word": " Markdown,",
+          "start": 11.120000000000001,
+          "end": 11.64,
+          "probability": 0.7739636600017548
+        },
+        {
+          "word": " HTML,",
+          "start": 12.22,
+          "end": 12.3,
+          "probability": 0.7488850951194763
+        },
+        {
+          "word": " PDF",
+          "start": 13.46,
+          "end": 13.46,
+          "probability": 0.9362673163414001
+        },
+        {
+          "word": " and",
+          "start": 13.46,
+          "end": 14.16,
+          "probability": 0.7530321478843689
+        },
+        {
+          "word": " table",
+          "start": 14.16,
+          "end": 14.34,
+          "probability": 0.8835691213607788
+        },
+        {
+          "word": " rows",
+          "start": 14.34,
+          "end": 14.68,
+          "probability": 0.6228848099708557
+        },
+        {
+          "word": " stay",
+          "start": 14.68,
+          "end": 15.16,
+          "probability": 0.5911287665367126
+        },
+        {
+          "word": " tight",
+          "start": 15.16,
+          "end": 15.4,
+          "probability": 0.6618627905845642
+        },
+        {
+          "word": " to",
+          "start": 15.4,
+          "end": 15.74,
+          "probability": 0.9792572855949402
+        },
+        {
+          "word": " where",
+          "start": 15.74,
+          "end": 15.9,
+          "probability": 0.9988492727279663
+        },
+        {
+          "word": " they",
+          "start": 15.9,
+          "end": 16.04,
+          "probability": 0.9943031072616577
+        },
+        {
+          "word": " came",
+          "start": 16.04,
+          "end": 16.22,
+          "probability": 0.9434003233909607
+        },
+        {
+          "word": " from,",
+          "start": 16.22,
+          "end": 16.54,
+          "probability": 0.9973471164703369
+        },
+        {
+          "word": " so",
+          "start": 17.02,
+          "end": 17.18,
+          "probability": 0.995890736579895
+        },
+        {
+          "word": " a",
+          "start": 17.18,
+          "end": 17.28,
+          "probability": 0.9935821294784546
+        },
+        {
+          "word": " later",
+          "start": 17.28,
+          "end": 17.5,
+          "probability": 0.9461185932159424
+        },
+        {
+          "word": " citation",
+          "start": 17.5,
+          "end": 17.84,
+          "probability": 0.9982411861419678
+        },
+        {
+          "word": " can",
+          "start": 17.84,
+          "end": 18.44,
+          "probability": 0.9978653788566589
+        },
+        {
+          "word": " point",
+          "start": 18.44,
+          "end": 18.7,
+          "probability": 0.9945905208587646
+        },
+        {
+          "word": " back",
+          "start": 18.7,
+          "end": 18.96,
+          "probability": 0.9954051971435547
+        },
+        {
+          "word": " to",
+          "start": 18.96,
+          "end": 19.18,
+          "probability": 0.9962232112884521
+        },
+        {
+          "word": " the",
+          "start": 19.18,
+          "end": 19.28,
+          "probability": 0.9970953464508057
+        },
+        {
+          "word": " original",
+          "start": 19.28,
+          "end": 19.52,
+          "probability": 0.9713043570518494
+        },
+        {
+          "word": " section",
+          "start": 19.52,
+          "end": 19.92,
+          "probability": 0.9920618534088135
+        },
+        {
+          "word": " and",
+          "start": 19.92,
+          "end": 20.22,
+          "probability": 0.9706821441650391
+        },
+        {
+          "word": " page.",
+          "start": 20.22,
+          "end": 20.46,
+          "probability": 0.9975613355636597
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

@@ -1,0 +1,676 @@
+1
+00:00:00,000 --> 00:00:04,540
+Four help desk sources are extracted, and the result is a pile of plain lines.
+
+2
+00:00:05,400 --> 00:00:17,540
+The Markdown VPN policy, the HTML WiFi guide, the printer table, and the two-page
+PDF handbook all come out as text, but the heading path is gone and the source
+location is gone.
+
+3
+00:00:18,280 --> 00:00:27,260
+A line that says split tunneling is disabled no longer says it sits under Split
+Tunneling, and it no longer says which line of vpn-policy.md held it.
+
+4
+00:00:27,260 --> 00:00:32,120
+A PDF sentence about connecting the client no longer says it came from page 2.
+
+5
+00:00:32,880 --> 00:00:34,880
+A table row no longer keeps its column names.
+
+6
+00:00:35,640 --> 00:00:41,060
+If retrieval cites this text, the citation cannot point back to the heading or to
+the line or page.
+
+7
+00:00:41,740 --> 00:00:49,000
+This lesson builds extractors that keep the heading path and the source location for
+Markdown, HTML, PDF, and tables.
+
+8
+00:00:50,280 --> 00:00:52,900
+Welcome back to AI Agents with Python 2027,
+
+9
+00:00:53,500 --> 00:00:54,880
+RAG, Tools and Evaluation.
+
+10
+00:00:54,880 --> 00:00:58,760
+I'm Emmanuel Corels, and this is Lesson 10:
+
+11
+00:00:59,260 --> 00:01:06,400
+clean extraction from PDF, Markdown, HTML, and tables while preserving headings and
+provenance.
+
+12
+00:01:07,200 --> 00:01:07,980
+Lesson 9
+
+13
+00:01:09,040 --> 00:01:14,320
+inventoried the corpus and held back stale, conflicting, restricted, and unlabeled
+documents.
+
+14
+00:01:15,220 --> 00:01:20,600
+This lesson takes the documents that remain and extracts their text without losing
+where each passage sits.
+
+15
+00:01:20,600 --> 00:01:23,940
+You will build the extractors in the Lesson 10 folder,
+
+16
+00:01:24,500 --> 00:01:26,620
+stages stage 03 lesson 10,
+
+17
+00:01:27,020 --> 00:01:28,060
+package doc extract.
+
+18
+00:01:28,920 --> 00:01:40,500
+The sources folder holds vpn-policy.md, wifi-guide.html, printer-queue.md, and
+vpn-client-handbook.pdf.
+
+19
+00:01:41,040 --> 00:01:46,780
+By the end, every extracted block keeps its source file, its heading path, and its
+line or page.
+
+20
+00:01:47,400 --> 00:01:48,380
+Start with the failure.
+
+21
+00:01:48,380 --> 00:01:56,460
+The file naive/naive_extract.py is the failure first example in the Lesson 10 folder
+of the course repository.
+
+22
+00:01:57,530 --> 00:01:58,040
+Open it.
+
+23
+00:01:58,700 --> 00:02:02,880
+The script reads every Markdown, HTML, and PDF file in sources.
+
+24
+00:02:03,980 --> 00:02:06,020
+For a PDF it calls pdftotext.
+
+25
+00:02:07,060 --> 00:02:12,300
+Then flatten removes HTML tags, strips leading hash marks, and drops table pipes.
+
+26
+00:02:12,300 --> 00:02:17,680
+It prints each remaining line, and it prints that headings and source locations were
+dropped.
+
+27
+00:02:18,360 --> 00:02:19,680
+Run the naive extractor.
+
+28
+00:02:20,200 --> 00:02:20,840
+It prints files:
+
+29
+00:02:21,560 --> 00:02:21,780
+4.
+
+30
+00:02:22,360 --> 00:02:27,280
+For each file it reports the line count and says headings dropped, source locations
+dropped.
+
+31
+00:02:28,080 --> 00:02:32,140
+The printer table becomes Symptom Action, then Queued job Cancel that job.
+
+32
+00:02:32,720 --> 00:02:35,040
+The PDF sentence is split after multi-factor.
+
+33
+00:02:35,500 --> 00:02:41,140
+The last line says NAIVE RESULT: extracted text has no heading path and no source
+location.
+
+34
+00:02:41,810 --> 00:02:43,600
+The failure is not that the words are missing.
+
+35
+00:02:44,260 --> 00:02:47,780
+The failure is that the words no longer carry the heading or the place they came
+from.
+
+36
+00:02:48,260 --> 00:02:49,420
+Think of a filing cabinet.
+
+37
+00:02:50,360 --> 00:02:54,720
+Each folder has a label on the tab, and each page has a page number in the corner.
+
+38
+00:02:55,660 --> 00:03:05,560
+If a clerk copies every sentence onto blank slips and throws the folders away, the
+sentences still exist, but nobody can say which folder or which page they came from.
+
+39
+00:03:06,480 --> 00:03:08,140
+The heading path is the folder tab.
+
+40
+00:03:08,780 --> 00:03:14,200
+VPN Policy 2027, then Split Tunneling, is the path to that rule.
+
+41
+00:03:15,020 --> 00:03:17,620
+The line number or page number is the corner of the page.
+
+42
+00:03:18,380 --> 00:03:19,800
+Provenance means keeping both.
+
+43
+00:03:20,540 --> 00:03:30,000
+A later citation can say the rule came from vpn-policy.md, under VPN Policy 2027 and
+Split Tunneling, at line 7.
+
+44
+00:03:30,540 --> 00:03:35,600
+Without that record, two similar sentences from different sections cannot be told
+apart.
+
+45
+00:03:36,160 --> 00:03:37,020
+Here is the design.
+
+46
+00:03:37,680 --> 00:03:39,340
+Every extractor returns blocks.
+
+47
+00:03:40,180 --> 00:03:46,000
+A block stores the source file name, the kind, the heading path, the location, and
+the text.
+
+48
+00:03:46,740 --> 00:03:49,280
+The kind is heading, paragraph, or table.
+
+49
+00:03:50,180 --> 00:03:54,080
+The heading path joins the headings above the block with a greater-than sign.
+
+50
+00:03:54,860 --> 00:03:58,060
+For Markdown and HTML, the location is the line number.
+
+51
+00:03:58,780 --> 00:04:01,280
+For a PDF, the location is the page number.
+
+52
+00:04:01,840 --> 00:04:08,160
+For a table, the location is the line range of the table, and the text keeps each
+column name beside its value.
+
+53
+00:04:08,880 --> 00:04:15,780
+Markdown headings are marked by hash marks. HTML headings are marked by h1, h2, and
+h3 tags.
+
+54
+00:04:16,600 --> 00:04:25,700
+A PDF has no hash marks, so the extractor recognizes the handbook headings and
+splits pages on the form feed that pdftotext writes between pages.
+
+55
+00:04:26,360 --> 00:04:30,840
+Wrapped PDF lines are joined back into one sentence, and the page stays the same.
+
+56
+00:04:31,700 --> 00:04:39,300
+Open src/doc_extract/extract.py, lines 22 to 56.
+
+57
+00:04:40,060 --> 00:04:44,440
+extract markdown starts with an empty block list and an empty heading list.
+
+58
+00:04:45,060 --> 00:04:48,380
+It reads the file into lines and walks them with an index.
+
+59
+00:04:49,120 --> 00:04:52,820
+If a line starts with a pipe, the extractor treats it as a table.
+
+60
+00:04:53,460 --> 00:04:58,420
+It records the start line, collects the rows, and skips the separator row made of
+dashes.
+
+61
+00:04:59,400 --> 00:05:06,100
+The first kept row is the header. Each later row becomes column equals value pairs,
+joined by semicolons.
+
+62
+00:05:06,600 --> 00:05:08,500
+The location is lines start to end.
+
+63
+00:05:09,120 --> 00:05:12,820
+If a line starts with hash marks, the number of hash marks is the level.
+
+64
+00:05:13,380 --> 00:05:17,360
+The heading list is cut to the parent headings, and the new title is appended.
+
+65
+00:05:18,100 --> 00:05:23,180
+That is how Split Tunneling becomes VPN Policy 2027, then Split Tunneling.
+
+66
+00:05:23,580 --> 00:05:30,220
+A normal non-empty line is a paragraph under the current heading path, and its
+location is line, then the line number.
+
+67
+00:05:30,780 --> 00:05:33,080
+HTML uses the standard library parser.
+
+68
+00:05:34,200 --> 00:05:41,180
+When an h1, h2, h3, or p tag starts, the parser remembers the tag and the line where
+it started.
+
+69
+00:05:42,060 --> 00:05:45,020
+When that tag ends, the text is collapsed to single spaces.
+
+70
+00:05:46,100 --> 00:05:50,820
+A heading updates the heading path the same way Markdown does, using the number in
+the tag.
+
+71
+00:05:51,520 --> 00:05:53,600
+A paragraph keeps the current heading path.
+
+72
+00:05:54,320 --> 00:05:57,300
+The location is line, then the line where the tag started.
+
+73
+00:05:58,100 --> 00:06:04,620
+PDF extraction runs pdftotext with layout, then splits the text on the form feed,
+which is the page break.
+
+74
+00:06:05,600 --> 00:06:06,620
+Page numbers start at 1.
+
+75
+00:06:07,440 --> 00:06:11,420
+The handbook headings are VPN Client Handbook, Install, and Connect.
+
+76
+00:06:12,280 --> 00:06:15,360
+A heading updates the path and records page, then the page number.
+
+77
+00:06:15,870 --> 00:06:22,740
+If a paragraph does not end with a period, colon, question mark, or exclamation
+mark, the next line is joined to it.
+
+78
+00:06:23,360 --> 00:06:27,840
+That joins approve the multi-factor, and prompt, into one sentence on page 2.
+
+79
+00:06:28,440 --> 00:06:35,140
+Run the governed extraction with uv run python -m doc_extract.demo --view all.
+
+80
+00:06:35,880 --> 00:06:40,420
+It prints blocks: 23. printer-queue.md starts with heading Printer Queue Guide at
+line 1.
+
+81
+00:06:40,980 --> 00:06:43,620
+Under Printer Queue Guide, then Queue Actions,
+
+82
+00:06:44,340 --> 00:06:45,340
+two table rows appear.
+
+83
+00:06:46,160 --> 00:06:48,160
+The first is Symptom equals Queued job,
+
+84
+00:06:48,680 --> 00:06:52,040
+Action equals Cancel that job, at lines 7 to 10.
+
+85
+00:06:52,840 --> 00:06:55,000
+The second is Symptom equals Stuck spooler,
+
+86
+00:06:55,440 --> 00:06:57,440
+Action equals Restart the print spooler.
+
+87
+00:06:58,020 --> 00:07:03,400
+vpn-client-handbook.pdf keeps page 1 for Install, and page 2 for Connect.
+
+88
+00:07:04,040 --> 00:07:10,500
+The Connect paragraph is Open the client, choose vpn.examplecorp.local, and approve
+the multi-factor
+
+89
+00:07:10,600 --> 00:07:15,420
+prompt. vpn-policy.md keeps line 7 for the split tunneling sentence,
+
+90
+00:07:16,080 --> 00:07:27,620
+under VPN Policy 2027, then Split Tunneling. wifi-guide.html keeps line 9 for the
+guest network sentence, under WiFi Guide 2027, then Guest Network.
+
+91
+00:07:28,260 --> 00:07:31,740
+Every block names its source, its heading path, and its location.
+
+92
+00:07:32,580 --> 00:07:34,900
+Run the Markdown view, --view markdown.
+
+93
+00:07:35,520 --> 00:07:37,160
+It prints blocks: 9.
+
+94
+00:07:37,160 --> 00:07:43,180
+The printer guide headings and its paragraph are included, and the table rows are
+left for the table view.
+
+95
+00:07:44,080 --> 00:07:50,340
+vpn-policy.md shows heading VPN Policy 2027 at line 1,
+
+96
+00:07:50,900 --> 00:07:56,020
+the gateway paragraph at line 3, heading Split Tunneling at line 5, and the disabled
+split tunneling sentence at line 7.
+
+97
+00:07:56,820 --> 00:08:02,140
+The multi-factor heading is at line 9, and the required multi-factor sentence is at
+line 11.
+
+98
+00:08:02,960 --> 00:08:04,600
+Next run the HTML view,
+
+99
+00:08:04,600 --> 00:08:05,660
+--view html.
+
+100
+00:08:06,200 --> 00:08:07,600
+It prints blocks: 6.
+
+101
+00:08:08,260 --> 00:08:13,780
+wifi-guide.html shows WiFi Guide 2027 at line 4,
+
+102
+00:08:14,420 --> 00:08:18,860
+the office network heading at line 6, and the guest network sentence at line 9.
+
+103
+00:08:19,520 --> 00:08:23,720
+The HTML tags are gone from the text, but the heading path and the line remain.
+
+104
+00:08:24,420 --> 00:08:25,820
+Here is a pause and predict.
+
+105
+00:08:26,680 --> 00:08:28,580
+The next view is the PDF view.
+
+106
+00:08:28,580 --> 00:08:34,960
+The Connect section starts on the second page of vpn-client-handbook.pdf.
+
+107
+00:08:35,890 --> 00:08:43,380
+Pause the video and predict whether that paragraph is recorded as page 1 or page 2,
+and whether its heading path still includes Connect.
+
+108
+00:08:44,080 --> 00:08:45,420
+Run --view pdf.
+
+109
+00:08:46,460 --> 00:08:48,200
+It prints blocks: 6.
+
+110
+00:08:49,300 --> 00:08:52,240
+VPN Client Handbook is a heading on page 1.
+
+111
+00:08:53,100 --> 00:08:55,180
+The Install heading is on page 1,
+
+112
+00:08:55,580 --> 00:08:57,260
+under VPN Client Handbook,
+
+113
+00:08:57,660 --> 00:08:58,320
+then Install.
+
+114
+00:08:59,280 --> 00:09:01,220
+The Connect heading is on page 2,
+
+115
+00:09:01,720 --> 00:09:03,320
+under VPN Client Handbook,
+
+116
+00:09:03,780 --> 00:09:04,260
+then Connect.
+
+117
+00:09:05,240 --> 00:09:09,180
+The connection sentence is on page 2, and it is one sentence again.
+
+118
+00:09:10,020 --> 00:09:11,100
+Run --view table.
+
+119
+00:09:11,980 --> 00:09:13,440
+It prints blocks: 2.
+
+120
+00:09:14,160 --> 00:09:16,320
+Both rows are under Printer Queue Guide,
+
+121
+00:09:17,180 --> 00:09:17,740
+then Queue Actions,
+
+122
+00:09:18,760 --> 00:09:21,020
+and both locations are lines 7 to 10.
+
+123
+00:09:21,690 --> 00:09:26,760
+The first row keeps Symptom equals Queued job and Action equals Cancel that job.
+
+124
+00:09:27,660 --> 00:09:32,600
+The second keeps Symptom equals Stuck spooler and Action equals Restart the print
+spooler.
+
+125
+00:09:33,380 --> 00:09:35,300
+The column names stay attached to the values.
+
+126
+00:09:36,120 --> 00:09:38,960
+Run the tests with pytest in verbose mode.
+
+127
+00:09:39,840 --> 00:09:40,640
+Ten checks pass.
+
+128
+00:09:41,560 --> 00:09:43,560
+The sources test expects the four files.
+
+129
+00:09:44,480 --> 00:09:50,140
+The Markdown test expects the split tunneling sentence to keep heading VPN Policy
+2027,
+
+130
+00:09:50,690 --> 00:09:53,480
+then Split Tunneling, and location line 7.
+
+131
+00:09:54,300 --> 00:09:59,180
+The HTML test expects the guest network sentence to keep WiFi Guide 2027,
+
+132
+00:09:59,900 --> 00:10:01,860
+then Guest Network, and line 9.
+
+133
+00:10:02,600 --> 00:10:06,660
+The PDF test expects the connection sentence to keep Connect and page 2,
+
+134
+00:10:07,040 --> 00:10:08,740
+and to end with multi-factor prompt.
+
+135
+00:10:09,620 --> 00:10:11,080
+The table test expects two rows,
+
+136
+00:10:11,740 --> 00:10:13,080
+both at lines 7 to 10.
+
+137
+00:10:13,840 --> 00:10:17,420
+The provenance test expects every block to have a heading path and a location.
+
+138
+00:10:18,140 --> 00:10:20,160
+The count test expects 23 blocks.
+
+139
+00:10:20,940 --> 00:10:26,500
+These checks lock the heading path and the source location, so a later change cannot
+quietly flatten them away.
+
+140
+00:10:27,060 --> 00:10:28,260
+Production reality check.
+
+141
+00:10:28,980 --> 00:10:32,280
+Real PDFs do not always mark headings with a stable style,
+
+142
+00:10:33,060 --> 00:10:35,480
+and a scanned page may have no text layer at all.
+
+143
+00:10:36,360 --> 00:10:41,300
+A heading detector that depends on known titles must be reviewed when a new handbook
+arrives.
+
+144
+00:10:42,220 --> 00:10:47,000
+HTML can hide headings in styled divs instead of h1 and h2 tags.
+
+145
+00:10:47,820 --> 00:10:52,740
+Tables can span pages, and a row can lose its header if the extractor drops the
+first row.
+
+146
+00:10:53,440 --> 00:11:02,500
+Keep the source file, the heading path, and the line or page with every block, and
+check a sample of extracted blocks against the original document before indexing
+them.
+
+147
+00:11:03,060 --> 00:11:03,780
+Let us recap.
+
+148
+00:11:04,780 --> 00:11:10,040
+We opened with a naive extractor that flattened four sources and dropped headings
+and source locations.
+
+149
+00:11:10,040 --> 00:11:15,760
+The filing cabinet picture separated the sentence from the folder tab and the page
+number.
+
+150
+00:11:16,600 --> 00:11:21,140
+Markdown headings use hash marks, and the heading path keeps the parent titles.
+
+151
+00:11:22,080 --> 00:11:28,820
+HTML headings use h1, h2, and h3, and the location is the line where the tag
+started.
+
+152
+00:11:29,580 --> 00:11:34,580
+PDF pages are split on the form feed, and wrapped lines are joined without losing
+the page.
+
+153
+00:11:35,400 --> 00:11:38,140
+Table rows keep column names and the table line range.
+
+154
+00:11:38,780 --> 00:11:44,400
+The governed extraction keeps 23 blocks, each with a source, a heading path, and a
+location.
+
+155
+00:11:45,520 --> 00:11:46,860
+Ten tests lock those outcomes.
+
+156
+00:11:47,720 --> 00:11:49,400
+Thanks for learning with us at the Academy.
+
+157
+00:11:50,360 --> 00:11:57,780
+In the next lesson, we build structure-aware and contextual chunking, so a policy is
+not split and a heading is not lost.

@@ -1,0 +1,317 @@
+===== c01 =====
+$ uv run python naive/naive_extract.py
+files: 4
+NAIVE printer-queue.md: 6 lines, headings dropped, source locations dropped
+  Printer Queue Guide
+  Use this table when a print job does not leave the queue.
+  Queue Actions
+  Symptom Action
+  Queued job Cancel that job
+  Stuck spooler Restart the print spooler
+NAIVE vpn-client-handbook.pdf: 7 lines, headings dropped, source locations dropped
+  VPN Client Handbook
+  Install the current VPN client before the first connection.
+  Install
+  Download the signed client from the internal software catalog.
+  Connect
+  Open the client, choose vpn.examplecorp.local, and approve the multi-factor
+  prompt.
+NAIVE vpn-policy.md: 6 lines, headings dropped, source locations dropped
+  VPN Policy 2027
+  Employees connect through the VPN gateway.
+  Split Tunneling
+  Split tunneling is disabled for every VPN connection.
+  Multi-Factor Authentication
+  Multi-factor authentication is required for every VPN connection.
+NAIVE wifi-guide.html: 6 lines, headings dropped, source locations dropped
+  WiFi Guide 2027
+  Connect to the office wireless network with your employee account.
+  Office Network
+  The office network requires the employee password and device certificate.
+  Guest Network
+  The guest network is for visitors and does not reach internal systems.
+NAIVE RESULT: extracted text has no heading path and no source location
+
+===== c02 =====
+$ ls sources
+printer-queue.md
+vpn-client-handbook.pdf
+vpn-policy.md
+wifi-guide.html
+
+===== c03 =====
+$ nl -ba naive/naive_extract.py
+     1	"""Failure-first extraction: flatten every source into plain lines and drop headings and locations."""
+     2	
+     3	import re
+     4	import subprocess
+     5	from pathlib import Path
+     6	
+     7	SOURCES = Path("sources")
+     8	
+     9	
+    10	def flatten(text: str) -> list[str]:
+    11	    text = re.sub(r"<[^>]+>", " ", text)
+    12	    lines = []
+    13	    for raw in text.splitlines():
+    14	        line = raw.strip().lstrip("#").strip()
+    15	        if not line or set(line) <= {"|", "-", ":", " "}:
+    16	            continue
+    17	        line = line.replace("|", " ")
+    18	        line = re.sub(r"\s+", " ", line).strip()
+    19	        if line:
+    20	            lines.append(line)
+    21	    return lines
+    22	
+    23	
+    24	def main() -> None:
+    25	    files = sorted(p for p in SOURCES.iterdir() if p.suffix in {".md", ".html", ".pdf"})
+    26	    print(f"files: {len(files)}")
+    27	    for path in files:
+    28	        if path.suffix == ".pdf":
+    29	            text = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], text=True)
+    30	        else:
+    31	            text = path.read_text(encoding="utf-8")
+    32	        lines = flatten(text)
+    33	        print(f"NAIVE {path.name}: {len(lines)} lines, headings dropped, source locations dropped")
+    34	        for line in lines:
+    35	            print(f"  {line}")
+    36	    print("NAIVE RESULT: extracted text has no heading path and no source location")
+    37	
+    38	
+    39	if __name__ == "__main__":
+    40	    main()
+
+===== c04 =====
+$ nl -ba sources/vpn-policy.md
+     1	# VPN Policy 2027
+     2	
+     3	Employees connect through the VPN gateway.
+     4	
+     5	## Split Tunneling
+     6	
+     7	Split tunneling is disabled for every VPN connection.
+     8	
+     9	## Multi-Factor Authentication
+    10	
+    11	Multi-factor authentication is required for every VPN connection.
+
+===== c05 =====
+$ nl -ba sources/wifi-guide.html
+     1	<!doctype html>
+     2	<html>
+     3	<body>
+     4	<h1>WiFi Guide 2027</h1>
+     5	<p>Connect to the office wireless network with your employee account.</p>
+     6	<h2>Office Network</h2>
+     7	<p>The office network requires the employee password and device certificate.</p>
+     8	<h2>Guest Network</h2>
+     9	<p>The guest network is for visitors and does not reach internal systems.</p>
+    10	</body>
+    11	</html>
+
+===== c06 =====
+$ nl -ba src/doc_extract/extract.py | sed -n "22,56p"
+    22	    blocks = []
+    23	    headings = []
+    24	    lines = path.read_text(encoding="utf-8").splitlines()
+    25	    i = 0
+    26	    while i < len(lines):
+    27	        line = lines[i]
+    28	        stripped = line.strip()
+    29	        if stripped.startswith("|"):
+    30	            start = i + 1
+    31	            rows = []
+    32	            while i < len(lines) and lines[i].strip().startswith("|"):
+    33	                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+    34	                if not all(set(c) <= {"-", ":", " "} for c in cells):
+    35	                    rows.append(cells)
+    36	                i += 1
+    37	            end = i
+    38	            header = rows[0]
+    39	            for offset, row in enumerate(rows[1:], start=1):
+    40	                pairs = "; ".join(f"{h}={v}" for h, v in zip(header, row))
+    41	                blocks.append(_block(
+    42	                    path.name, "table", " > ".join(headings), f"lines {start}-{end}", pairs
+    43	                ))
+    44	            continue
+    45	        match = re.match(r"^(#{1,6})\s+(.*)", stripped)
+    46	        if match:
+    47	            level = len(match.group(1))
+    48	            title = match.group(2).strip()
+    49	            headings = headings[: level - 1] + [title]
+    50	            blocks.append(_block(path.name, "heading", " > ".join(headings), f"line {i + 1}", title))
+    51	        elif stripped:
+    52	            blocks.append(_block(path.name, "paragraph", " > ".join(headings), f"line {i + 1}", stripped))
+    53	        i += 1
+    54	    return blocks
+    55	
+    56	
+
+===== c07 =====
+$ nl -ba src/doc_extract/extract.py | sed -n "88,112p"
+    88	        self._tag = None
+    89	        self._buf = []
+    90	
+    91	
+    92	def extract_html(path: Path) -> list[dict]:
+    93	    parser = _HtmlBlocks(path.name)
+    94	    parser.feed(path.read_text(encoding="utf-8"))
+    95	    return parser.blocks
+    96	
+    97	
+    98	def extract_pdf(path: Path) -> list[dict]:
+    99	    text = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], text=True)
+   100	    pages = text.split("\f")
+   101	    blocks = []
+   102	    headings = []
+   103	    known_headings = {"VPN Client Handbook": 1, "Install": 2, "Connect": 2}
+   104	    for page_no, page in enumerate(pages, start=1):
+   105	        pending = None
+   106	        for raw in page.splitlines():
+   107	            line = raw.strip()
+   108	            if not line:
+   109	                continue
+   110	            if line in known_headings:
+   111	                if pending:
+   112	                    blocks.append(pending)
+
+===== c08 =====
+$ uv run python -m doc_extract.demo --view all
+blocks: 23
+HEADING printer-queue.md | heading=Printer Queue Guide | line 1 | Printer Queue Guide
+PARAGRAPH printer-queue.md | heading=Printer Queue Guide | line 3 | Use this table when a print job does not leave the queue.
+HEADING printer-queue.md | heading=Printer Queue Guide > Queue Actions | line 5 | Queue Actions
+TABLE printer-queue.md | heading=Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Queued job; Action=Cancel that job
+TABLE printer-queue.md | heading=Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Stuck spooler; Action=Restart the print spooler
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook | page 1 | VPN Client Handbook
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook | page 1 | Install the current VPN client before the first connection.
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook > Install | page 1 | Install
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook > Install | page 1 | Download the signed client from the internal software catalog.
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook > Connect | page 2 | Connect
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook > Connect | page 2 | Open the client, choose vpn.examplecorp.local, and approve the multi-factor prompt.
+HEADING vpn-policy.md | heading=VPN Policy 2027 | line 1 | VPN Policy 2027
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 | line 3 | Employees connect through the VPN gateway.
+HEADING vpn-policy.md | heading=VPN Policy 2027 > Split Tunneling | line 5 | Split Tunneling
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 > Split Tunneling | line 7 | Split tunneling is disabled for every VPN connection.
+HEADING vpn-policy.md | heading=VPN Policy 2027 > Multi-Factor Authentication | line 9 | Multi-Factor Authentication
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 > Multi-Factor Authentication | line 11 | Multi-factor authentication is required for every VPN connection.
+HEADING wifi-guide.html | heading=WiFi Guide 2027 | line 4 | WiFi Guide 2027
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 | line 5 | Connect to the office wireless network with your employee account.
+HEADING wifi-guide.html | heading=WiFi Guide 2027 > Office Network | line 6 | Office Network
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 > Office Network | line 7 | The office network requires the employee password and device certificate.
+HEADING wifi-guide.html | heading=WiFi Guide 2027 > Guest Network | line 8 | Guest Network
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 > Guest Network | line 9 | The guest network is for visitors and does not reach internal systems.
+
+===== c09 =====
+$ uv run python -m doc_extract.demo --view markdown
+blocks: 9
+HEADING printer-queue.md | heading=Printer Queue Guide | line 1 | Printer Queue Guide
+PARAGRAPH printer-queue.md | heading=Printer Queue Guide | line 3 | Use this table when a print job does not leave the queue.
+HEADING printer-queue.md | heading=Printer Queue Guide > Queue Actions | line 5 | Queue Actions
+HEADING vpn-policy.md | heading=VPN Policy 2027 | line 1 | VPN Policy 2027
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 | line 3 | Employees connect through the VPN gateway.
+HEADING vpn-policy.md | heading=VPN Policy 2027 > Split Tunneling | line 5 | Split Tunneling
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 > Split Tunneling | line 7 | Split tunneling is disabled for every VPN connection.
+HEADING vpn-policy.md | heading=VPN Policy 2027 > Multi-Factor Authentication | line 9 | Multi-Factor Authentication
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 > Multi-Factor Authentication | line 11 | Multi-factor authentication is required for every VPN connection.
+
+===== c10 =====
+$ uv run python -m doc_extract.demo --view html
+blocks: 6
+HEADING wifi-guide.html | heading=WiFi Guide 2027 | line 4 | WiFi Guide 2027
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 | line 5 | Connect to the office wireless network with your employee account.
+HEADING wifi-guide.html | heading=WiFi Guide 2027 > Office Network | line 6 | Office Network
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 > Office Network | line 7 | The office network requires the employee password and device certificate.
+HEADING wifi-guide.html | heading=WiFi Guide 2027 > Guest Network | line 8 | Guest Network
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 > Guest Network | line 9 | The guest network is for visitors and does not reach internal systems.
+
+===== c11 =====
+$ uv run python -m doc_extract.demo --view pdf
+blocks: 6
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook | page 1 | VPN Client Handbook
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook | page 1 | Install the current VPN client before the first connection.
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook > Install | page 1 | Install
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook > Install | page 1 | Download the signed client from the internal software catalog.
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook > Connect | page 2 | Connect
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook > Connect | page 2 | Open the client, choose vpn.examplecorp.local, and approve the multi-factor prompt.
+
+===== c12 =====
+$ uv run python -m doc_extract.demo --view table
+blocks: 2
+TABLE printer-queue.md | heading=Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Queued job; Action=Cancel that job
+TABLE printer-queue.md | heading=Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Stuck spooler; Action=Restart the print spooler
+
+===== c13 =====
+$ uv run pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-03/lesson-10/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-03/lesson-10
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_extract.py::test_four_sources_are_present PASSED              [ 10%]
+tests/test_extract.py::test_markdown_keeps_heading_path_and_line PASSED  [ 20%]
+tests/test_extract.py::test_markdown_mfa_heading_path PASSED             [ 30%]
+tests/test_extract.py::test_html_keeps_heading_path_and_line PASSED      [ 40%]
+tests/test_extract.py::test_pdf_keeps_page_and_heading_path PASSED       [ 50%]
+tests/test_extract.py::test_pdf_page_one_install_section PASSED          [ 60%]
+tests/test_extract.py::test_table_rows_keep_columns_and_heading PASSED   [ 70%]
+tests/test_extract.py::test_every_block_has_heading_and_location PASSED  [ 80%]
+tests/test_extract.py::test_all_view_has_twenty_three_blocks PASSED      [ 90%]
+tests/test_extract.py::test_sources_name_the_file PASSED                 [100%]
+
+============================== 10 passed in 0.09s ==============================
+
+===== c14 =====
+$ nl -ba sources/printer-queue.md
+     1	# Printer Queue Guide
+     2	
+     3	Use this table when a print job does not leave the queue.
+     4	
+     5	## Queue Actions
+     6	
+     7	| Symptom | Action |
+     8	|---|---|
+     9	| Queued job | Cancel that job |
+    10	| Stuck spooler | Restart the print spooler |
+
+===== c15 =====
+$ pdftotext -layout sources/vpn-client-handbook.pdf -
+VPN Client Handbook
+Install the current VPN client before the first connection.
+Install
+Download the signed client from the internal software catalog.
+Connect
+Open the client, choose vpn.examplecorp.local, and approve the multi-factor
+prompt.
+
+===== c16 =====
+$ nl -ba src/doc_extract/extract.py | sed -n "115,150p"
+   115	                headings = headings[: level - 1] + [line]
+   116	                blocks.append(_block(path.name, "heading", " > ".join(headings), f"page {page_no}", line))
+   117	                continue
+   118	            if pending and not pending["text"].endswith((".", ":", "?", "!")):
+   119	                pending["text"] = pending["text"] + " " + line
+   120	            else:
+   121	                if pending:
+   122	                    blocks.append(pending)
+   123	                pending = _block(path.name, "paragraph", " > ".join(headings), f"page {page_no}", line)
+   124	        if pending:
+   125	            blocks.append(pending)
+   126	    return blocks
+   127	
+   128	
+   129	def extract_all(folder: Path = SOURCES) -> list[dict]:
+   130	    blocks = []
+   131	    for path in sorted(folder.iterdir()):
+   132	        if path.suffix == ".md":
+   133	            blocks.extend(extract_markdown(path))
+   134	        elif path.suffix == ".html":
+   135	            blocks.extend(extract_html(path))
+   136	        elif path.suffix == ".pdf":
+   137	            blocks.extend(extract_pdf(path))
+   138	    return blocks
+

@@ -1,0 +1,96 @@
+{
+  "lesson": 10,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: extracted text with no heading and no location",
+      "visual": "live terminal naive extraction",
+      "text": "Four help desk sources are extracted, and the result is a pile of plain lines. The Markdown VPN policy, the HTML WiFi guide, the printer table, and the two-page PDF handbook all come out as text, but the heading path is gone and the source location is gone. A line that says split tunneling is disabled no longer says it sits under Split Tunneling, and it no longer says which line of vpn-policy.md held it. A PDF sentence about connecting the client no longer says it came from page 2. A table row no longer keeps its column names. If retrieval cites this text, the citation cannot point back to the heading or to the line or page. This lesson builds extractors that keep the heading path and the source location for Markdown, HTML, PDF, and tables."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "welcome motion",
+      "text": "Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation. I'm Emmanuel Corels, and this is Lesson 10: clean extraction from PDF, Markdown, HTML, and tables while preserving headings and provenance. Lesson 9 inventoried the corpus and held back stale, conflicting, restricted, and unlabeled documents. This lesson takes the documents that remain and extracts their text without losing where each passage sits. You will build the extractors in the Lesson 10 folder, stages stage 03 lesson 10, package doc extract. The sources folder holds vpn-policy.md, wifi-guide.html, printer-queue.md, and vpn-client-handbook.pdf. By the end, every extracted block keeps its source file, its heading path, and its line or page."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive extractor",
+      "visual": "live terminal naive listing",
+      "text": "Start with the failure. The file naive/naive_extract.py is the failure first example in the Lesson 10 folder of the course repository. Open it. The script reads every Markdown, HTML, and PDF file in sources. For a PDF it calls pdftotext. Then flatten removes HTML tags, strips leading hash marks, and drops table pipes. It prints each remaining line, and it prints that headings and source locations were dropped. Run the naive extractor. It prints files: 4. For each file it reports the line count and says headings dropped, source locations dropped. The printer table becomes Symptom Action, then Queued job Cancel that job. The PDF sentence is split after multi-factor. The last line says NAIVE RESULT: extracted text has no heading path and no source location. The failure is not that the words are missing. The failure is that the words no longer carry the heading or the place they came from."
+    },
+    {
+      "id": "s04",
+      "title": "The filing cabinet analogy",
+      "visual": "analogy motion",
+      "text": "Think of a filing cabinet. Each folder has a label on the tab, and each page has a page number in the corner. If a clerk copies every sentence onto blank slips and throws the folders away, the sentences still exist, but nobody can say which folder or which page they came from. The heading path is the folder tab. VPN Policy 2027, then Split Tunneling, is the path to that rule. The line number or page number is the corner of the page. Provenance means keeping both. A later citation can say the rule came from vpn-policy.md, under VPN Policy 2027 and Split Tunneling, at line 7. Without that record, two similar sentences from different sections cannot be told apart."
+    },
+    {
+      "id": "s05",
+      "title": "Design: one block, with heading path and location",
+      "visual": "design motion",
+      "text": "Here is the design. Every extractor returns blocks. A block stores the source file name, the kind, the heading path, the location, and the text. The kind is heading, paragraph, or table. The heading path joins the headings above the block with a greater-than sign. For Markdown and HTML, the location is the line number. For a PDF, the location is the page number. For a table, the location is the line range of the table, and the text keeps each column name beside its value. Markdown headings are marked by hash marks. HTML headings are marked by h1, h2, and h3 tags. A PDF has no hash marks, so the extractor recognizes the handbook headings and splits pages on the form feed that pdftotext writes between pages. Wrapped PDF lines are joined back into one sentence, and the page stays the same."
+    },
+    {
+      "id": "s06",
+      "title": "Markdown extraction, line by line",
+      "visual": "live terminal markdown listing",
+      "text": "Open src/doc_extract/extract.py, lines 22 to 56. extract markdown starts with an empty block list and an empty heading list. It reads the file into lines and walks them with an index. If a line starts with a pipe, the extractor treats it as a table. It records the start line, collects the rows, and skips the separator row made of dashes. The first kept row is the header. Each later row becomes column equals value pairs, joined by semicolons. The location is lines start to end. If a line starts with hash marks, the number of hash marks is the level. The heading list is cut to the parent headings, and the new title is appended. That is how Split Tunneling becomes VPN Policy 2027, then Split Tunneling. A normal non-empty line is a paragraph under the current heading path, and its location is line, then the line number."
+    },
+    {
+      "id": "s07",
+      "title": "HTML and PDF extraction, line by line",
+      "visual": "live terminal html pdf listing",
+      "text": "HTML uses the standard library parser. When an h1, h2, h3, or p tag starts, the parser remembers the tag and the line where it started. When that tag ends, the text is collapsed to single spaces. A heading updates the heading path the same way Markdown does, using the number in the tag. A paragraph keeps the current heading path. The location is line, then the line where the tag started. PDF extraction runs pdftotext with layout, then splits the text on the form feed, which is the page break. Page numbers start at 1. The handbook headings are VPN Client Handbook, Install, and Connect. A heading updates the path and records page, then the page number. If a paragraph does not end with a period, colon, question mark, or exclamation mark, the next line is joined to it. That joins approve the multi-factor, and prompt, into one sentence on page 2."
+    },
+    {
+      "id": "s08",
+      "title": "The governed extraction",
+      "visual": "live terminal full extraction",
+      "text": "Run the governed extraction with uv run python -m doc_extract.demo --view all. It prints blocks: 23. printer-queue.md starts with heading Printer Queue Guide at line 1. Under Printer Queue Guide, then Queue Actions, two table rows appear. The first is Symptom equals Queued job, Action equals Cancel that job, at lines 7 to 10. The second is Symptom equals Stuck spooler, Action equals Restart the print spooler. vpn-client-handbook.pdf keeps page 1 for Install, and page 2 for Connect. The Connect paragraph is Open the client, choose vpn.examplecorp.local, and approve the multi-factor prompt. vpn-policy.md keeps line 7 for the split tunneling sentence, under VPN Policy 2027, then Split Tunneling. wifi-guide.html keeps line 9 for the guest network sentence, under WiFi Guide 2027, then Guest Network. Every block names its source, its heading path, and its location."
+    },
+    {
+      "id": "s09",
+      "title": "Markdown and HTML views",
+      "visual": "live terminal markdown and html views",
+      "text": "Run the Markdown view, --view markdown. It prints blocks: 9. The printer guide headings and its paragraph are included, and the table rows are left for the table view. vpn-policy.md shows heading VPN Policy 2027 at line 1, the gateway paragraph at line 3, heading Split Tunneling at line 5, and the disabled split tunneling sentence at line 7. The multi-factor heading is at line 9, and the required multi-factor sentence is at line 11. Next run the HTML view, --view html. It prints blocks: 6. wifi-guide.html shows WiFi Guide 2027 at line 4, the office network heading at line 6, and the guest network sentence at line 9. The HTML tags are gone from the text, but the heading path and the line remain."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "visual": "pause banner",
+      "text": "Here is a pause and predict. The next view is the PDF view. The Connect section starts on the second page of vpn-client-handbook.pdf. Pause the video and predict whether that paragraph is recorded as page 1 or page 2, and whether its heading path still includes Connect."
+    },
+    {
+      "id": "s11",
+      "title": "PDF and table views",
+      "visual": "live terminal pdf and table views",
+      "text": "Run --view pdf. It prints blocks: 6. VPN Client Handbook is a heading on page 1. The Install heading is on page 1, under VPN Client Handbook, then Install. The Connect heading is on page 2, under VPN Client Handbook, then Connect. The connection sentence is on page 2, and it is one sentence again. Run --view table. It prints blocks: 2. Both rows are under Printer Queue Guide, then Queue Actions, and both locations are lines 7 to 10. The first row keeps Symptom equals Queued job and Action equals Cancel that job. The second keeps Symptom equals Stuck spooler and Action equals Restart the print spooler. The column names stay attached to the values."
+    },
+    {
+      "id": "s12",
+      "title": "pytest: 10 offline checks",
+      "visual": "live terminal pytest",
+      "text": "Run the tests with pytest in verbose mode. Ten checks pass. The sources test expects the four files. The Markdown test expects the split tunneling sentence to keep heading VPN Policy 2027, then Split Tunneling, and location line 7. The HTML test expects the guest network sentence to keep WiFi Guide 2027, then Guest Network, and line 9. The PDF test expects the connection sentence to keep Connect and page 2, and to end with multi-factor prompt. The table test expects two rows, both at lines 7 to 10. The provenance test expects every block to have a heading path and a location. The count test expects 23 blocks. These checks lock the heading path and the source location, so a later change cannot quietly flatten them away."
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "visual": "production motion",
+      "text": "Production reality check. Real PDFs do not always mark headings with a stable style, and a scanned page may have no text layer at all. A heading detector that depends on known titles must be reviewed when a new handbook arrives. HTML can hide headings in styled divs instead of h1 and h2 tags. Tables can span pages, and a row can lose its header if the extractor drops the first row. Keep the source file, the heading path, and the line or page with every block, and check a sample of extracted blocks against the original document before indexing them."
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "visual": "recap montage",
+      "text": "Let us recap. We opened with a naive extractor that flattened four sources and dropped headings and source locations. The filing cabinet picture separated the sentence from the folder tab and the page number. Markdown headings use hash marks, and the heading path keeps the parent titles. HTML headings use h1, h2, and h3, and the location is the line where the tag started. PDF pages are split on the form feed, and wrapped lines are joined without losing the page. Table rows keep column names and the table line range. The governed extraction keeps 23 blocks, each with a source, a heading path, and a location. Ten tests lock those outcomes."
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "visual": "official outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we build structure-aware and contextual chunking, so a policy is not split and a heading is not lost."
+    }
+  ]
+}

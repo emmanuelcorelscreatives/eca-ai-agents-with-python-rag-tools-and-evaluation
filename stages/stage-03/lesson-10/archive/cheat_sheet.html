@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 10 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 10 Cheat Sheet: Clean Extraction from PDF, Markdown, HTML &amp; Tables</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 3, Lesson 10</div>
+<h2>What a block keeps</h2>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td>source</td><td>The file name the passage came from.</td></tr>
+<tr><td>kind</td><td><code>heading</code>, <code>paragraph</code>, or <code>table</code>.</td></tr>
+<tr><td>heading_path</td><td>The headings above the block, joined with <code> &gt; </code>.</td></tr>
+<tr><td>location</td><td>A line number or line range for markdown, HTML, and tables. A page number for PDF.</td></tr>
+<tr><td>text</td><td>The extracted passage, with table column names kept beside the values.</td></tr>
+</table>
+<h2>Commands</h2>
+<pre>cd stages/stage-03/lesson-10
+uv sync
+uv run python naive/naive_extract.py
+uv run python -m doc_extract.demo --view all
+uv run python -m doc_extract.demo --view markdown
+uv run python -m doc_extract.demo --view html
+uv run python -m doc_extract.demo --view pdf
+uv run python -m doc_extract.demo --view table
+uv run pytest -v</pre>
+<h2>What the demos print</h2>
+<table>
+<tr><th>View</th><th>Result</th></tr>
+<tr><td>Naive extractor</td><td>4 files flattened. Headings and source locations dropped. The PDF sentence splits after multi-factor.</td></tr>
+<tr><td>All</td><td><code>blocks: 23</code>, each with a source, heading path, and location.</td></tr>
+<tr><td>Markdown</td><td>Split tunneling sentence keeps <code>VPN Policy 2027 &gt; Split Tunneling</code> and line 7.</td></tr>
+<tr><td>HTML</td><td>Guest network sentence keeps <code>WiFi Guide 2027 &gt; Guest Network</code> and line 9.</td></tr>
+<tr><td>PDF</td><td>Connect section is on page 2, and the wrapped sentence is joined again.</td></tr>
+<tr><td>Table</td><td>Two rows keep <code>symptom=...</code> and <code>action=...</code> at lines 7-10.</td></tr>
+<tr><td>Tests</td><td>10 passed.</td></tr>
+</table>
+<h2>Production checks</h2>
+<p>Real PDFs do not always mark headings with a stable style, and a scanned page may have no text layer. HTML can hide headings in styled divs. Tables can span pages. Keep the source file, the heading path, and the line or page with every block, and check a sample against the original document before indexing.</p>
+</body></html>

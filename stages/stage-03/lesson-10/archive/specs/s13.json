@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 40,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Reality",
+   "accent_color": "cyan",
+   "subtitle": "Real documents do not always mark headings the same way"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pdf",
+   "icon": "lucide:file",
+   "color": "orange",
+   "label": "Unstable PDF Headings",
+   "sublabel": "Review known titles",
+   "t_in": -1,
+   "x": 400,
+   "y": 400,
+   "w": 640,
+   "h": 190
+  },
+  {
+   "id": "scan",
+   "icon": "lucide:scan",
+   "color": "red",
+   "label": "Scanned Page",
+   "sublabel": "May have no text layer",
+   "t_in": 10,
+   "x": 1280,
+   "y": 400,
+   "w": 620,
+   "h": 190
+  },
+  {
+   "id": "html",
+   "icon": "lucide:code",
+   "color": "cyan",
+   "label": "Styled HTML",
+   "sublabel": "Headings may not be h1",
+   "t_in": 20,
+   "x": 400,
+   "y": 820,
+   "w": 640,
+   "h": 190
+  },
+  {
+   "id": "chk",
+   "icon": "lucide:file-check",
+   "color": "green",
+   "label": "Check a Sample",
+   "sublabel": "Compare blocks to the source",
+   "t_in": 30,
+   "x": 1280,
+   "y": 820,
+   "w": 680,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "pdf",
+   "to": "scan",
+   "type": "straight",
+   "color": "red",
+   "t_in": 10.2
+  },
+  {
+   "from": "pdf",
+   "to": "html",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 20.2
+  },
+  {
+   "from": "scan",
+   "to": "chk",
+   "type": "curve",
+   "color": "green",
+   "t_in": 30.2
+  }
+ ]
+}

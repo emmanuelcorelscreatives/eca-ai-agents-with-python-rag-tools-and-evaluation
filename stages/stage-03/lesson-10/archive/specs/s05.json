@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 58,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "One Block Keeps Heading Path and Location",
+   "accent": "Location",
+   "accent_color": "cyan",
+   "subtitle": "Source, kind, heading path, location, and text"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blk",
+   "icon": "lucide:file-text",
+   "color": "cyan",
+   "label": "Extracted Block",
+   "sublabel": "Source, kind, path, location",
+   "t_in": -1,
+   "x": 960,
+   "y": 290,
+   "w": 740,
+   "h": 170
+  },
+  {
+   "id": "md",
+   "icon": "lucide:file-code",
+   "color": "cyan",
+   "label": "Markdown Line",
+   "sublabel": "Hash marks set the level",
+   "t_in": 10,
+   "x": 320,
+   "y": 620,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "html",
+   "icon": "lucide:code",
+   "color": "orange",
+   "label": "HTML Line",
+   "sublabel": "Tag start is the line",
+   "t_in": 20,
+   "x": 960,
+   "y": 620,
+   "w": 500,
+   "h": 180
+  },
+  {
+   "id": "pdf",
+   "icon": "lucide:file",
+   "color": "red",
+   "label": "PDF Page",
+   "sublabel": "Form feed splits pages",
+   "t_in": 30,
+   "x": 1560,
+   "y": 620,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "tbl",
+   "icon": "lucide:table",
+   "color": "green",
+   "label": "Table Row",
+   "sublabel": "Column names stay with values",
+   "t_in": 42,
+   "x": 960,
+   "y": 900,
+   "w": 640,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "blk",
+   "to": "md",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 10.2
+  },
+  {
+   "from": "blk",
+   "to": "html",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 20.2
+  },
+  {
+   "from": "blk",
+   "to": "pdf",
+   "type": "curve",
+   "color": "red",
+   "t_in": 30.2
+  },
+  {
+   "from": "blk",
+   "to": "tbl",
+   "type": "straight",
+   "color": "green",
+   "t_in": 42.2
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Extracted Text Lost Its Place? Keep Headings and Source (2027)",
+  "description": "The naive extractor flattened the help desk sources and dropped the heading path and the source location. The governed extractors keep the heading path, the line, or the page, so a later citation can point back to the original section.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "document extraction"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Does your extractor keep the heading path and the line or page with every passage? Tell us below."
+}

@@ -1,0 +1,19 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 10: Clean Extraction & Provenance",
+  "description": "Lesson 10 of AI Agents with Python 2027: RAG, Tools & Evaluation continues Stage 3, Document Governance, Ingestion and Chunking. It extracts text from PDF, markdown, HTML, and tables while preserving headings and provenance. A naive extractor flattens four help-desk sources and drops the heading path and the source location. The governed extractors return blocks that keep the source file, the heading path, and the line or page.\n\nChapters:\n0:00 Cold open: extracted text lost its place\n0:50 Welcome and what you will build\n1:47 Failure first: the naive extractor\n2:48 The filing cabinet analogy\n3:36 Design: one block keeps heading path and location\n4:32 Markdown extraction, line by line\n5:31 HTML and PDF extraction, line by line\n6:28 The governed extraction\n7:33 Markdown and HTML views\n8:24 Pause and predict\n8:44 PDF and table views\n9:36 pytest: 10 offline checks\n10:27 Production reality check\n11:03 Recap\n11:48 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "document extraction",
+    "rag",
+    "provenance",
+    "python",
+    "pytest",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson10.srt",
+  "pinned_comment": "Have you ever retrieved a sentence that no longer said which heading or which page it came from? Share how you keep headings and source locations during extraction."
+}

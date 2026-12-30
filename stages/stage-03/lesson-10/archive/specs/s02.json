@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 60,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 10: Clean Extraction",
+   "accent": "Extraction",
+   "accent_color": "cyan",
+   "subtitle": "Keep the heading path and the source location"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l9",
+   "icon": "lucide:library",
+   "color": "cyan",
+   "label": "Lesson 9 Inventory",
+   "sublabel": "Status, date, and access",
+   "t_in": -1,
+   "x": 500,
+   "y": 340,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "l10",
+   "icon": "lucide:file-text",
+   "color": "orange",
+   "label": "Lesson 10 Extraction",
+   "sublabel": "Headings and provenance",
+   "t_in": 8,
+   "x": 1400,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "md",
+   "icon": "lucide:file-code",
+   "color": "cyan",
+   "label": "Markdown",
+   "sublabel": "Hash headings and lines",
+   "t_in": 18,
+   "x": 340,
+   "y": 760,
+   "w": 520,
+   "h": 190
+  },
+  {
+   "id": "html",
+   "icon": "lucide:code",
+   "color": "orange",
+   "label": "HTML",
+   "sublabel": "h1, h2, h3 and lines",
+   "t_in": 28,
+   "x": 980,
+   "y": 760,
+   "w": 520,
+   "h": 190
+  },
+  {
+   "id": "pdf",
+   "icon": "lucide:file",
+   "color": "red",
+   "label": "PDF and Tables",
+   "sublabel": "Pages, rows, and columns",
+   "t_in": 38,
+   "x": 1600,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "l9",
+   "to": "l10",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 8.2
+  },
+  {
+   "from": "l10",
+   "to": "md",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 18.2
+  },
+  {
+   "from": "l10",
+   "to": "html",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 28.2
+  },
+  {
+   "from": "l10",
+   "to": "pdf",
+   "type": "curve",
+   "color": "red",
+   "t_in": 38.2
+  }
+ ]
+}

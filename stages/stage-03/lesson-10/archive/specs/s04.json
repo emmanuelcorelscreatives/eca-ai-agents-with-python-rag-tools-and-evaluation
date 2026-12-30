@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 50,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Filing Cabinet Keeps the Folder and the Page",
+   "accent": "Folder",
+   "accent_color": "cyan",
+   "subtitle": "The heading path is the tab, and the line or page is the corner"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cab",
+   "icon": "lucide:archive",
+   "color": "cyan",
+   "label": "Filing Cabinet",
+   "sublabel": "Folders and numbered pages",
+   "t_in": -1,
+   "x": 960,
+   "y": 330,
+   "w": 720,
+   "h": 180
+  },
+  {
+   "id": "tab",
+   "icon": "lucide:bookmark",
+   "color": "orange",
+   "label": "Folder Tab",
+   "sublabel": "Heading path to the rule",
+   "t_in": 8,
+   "x": 360,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "page",
+   "icon": "lucide:file-text",
+   "color": "cyan",
+   "label": "Page Corner",
+   "sublabel": "Line number or page number",
+   "t_in": 18,
+   "x": 1000,
+   "y": 760,
+   "w": 580,
+   "h": 190
+  },
+  {
+   "id": "slip",
+   "icon": "lucide:file-question",
+   "color": "red",
+   "label": "Blank Slip",
+   "sublabel": "Sentence copied, source lost",
+   "t_in": 28,
+   "x": 1640,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "cab",
+   "to": "tab",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 8.2
+  },
+  {
+   "from": "cab",
+   "to": "page",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 18.2
+  },
+  {
+   "from": "cab",
+   "to": "slip",
+   "type": "curve",
+   "color": "red",
+   "t_in": 28.2
+  }
+ ]
+}

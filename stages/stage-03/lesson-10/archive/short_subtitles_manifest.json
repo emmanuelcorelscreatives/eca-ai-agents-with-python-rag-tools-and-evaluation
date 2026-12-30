@@ -1,0 +1,824 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The naive extractor flattened the help desk sources and dropped the heading path and the source location. The governed extractors keep the heading path, the line, or the page. Markdown, HTML, PDF, and table rows stay tied to where they came from, so a later citation can point back to the original section and page.",
+  "audio_path": "/workspace/ai-agents-2027/lesson10/audio/lesson10_short.wav",
+  "audio_duration": 21.37,
+  "ass_path": "/workspace/ai-agents-2027/lesson10/short_l10.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson10/short_l10.srt",
+  "alignment_stats": {
+    "total_auth_words": 55,
+    "exact_matches": 54,
+    "bracketed_matches": 1,
+    "interpolated": 0,
+    "exact_ratio": 0.9818,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.38,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 0.38,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "extractor",
+      "start": 0.64,
+      "end": 1.36,
+      "match": "exact"
+    },
+    {
+      "word": "flattened",
+      "start": 1.36,
+      "end": 1.6,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.6,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "help",
+      "start": 2.0,
+      "end": 2.18,
+      "match": "exact"
+    },
+    {
+      "word": "desk",
+      "start": 2.18,
+      "end": 2.4,
+      "match": "exact"
+    },
+    {
+      "word": "sources",
+      "start": 2.4,
+      "end": 2.8,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.8,
+      "end": 3.34,
+      "match": "exact"
+    },
+    {
+      "word": "dropped",
+      "start": 3.34,
+      "end": 3.58,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.58,
+      "end": 3.78,
+      "match": "exact"
+    },
+    {
+      "word": "heading",
+      "start": 3.78,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "path",
+      "start": 3.98,
+      "end": 4.34,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.34,
+      "end": 4.96,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.96,
+      "end": 5.08,
+      "match": "exact"
+    },
+    {
+      "word": "source",
+      "start": 5.08,
+      "end": 5.28,
+      "match": "exact"
+    },
+    {
+      "word": "location.",
+      "start": 5.28,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 6.76,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "governed",
+      "start": 6.88,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "extractors",
+      "start": 7.14,
+      "end": 7.88,
+      "match": "exact"
+    },
+    {
+      "word": "keep",
+      "start": 7.88,
+      "end": 8.1,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.1,
+      "end": 8.28,
+      "match": "exact"
+    },
+    {
+      "word": "heading",
+      "start": 8.28,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "path,",
+      "start": 8.5,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.14,
+      "end": 9.32,
+      "match": "exact"
+    },
+    {
+      "word": "line,",
+      "start": 9.32,
+      "end": 9.58,
+      "match": "exact"
+    },
+    {
+      "word": "or",
+      "start": 9.58,
+      "end": 9.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.94,
+      "end": 10.06,
+      "match": "exact"
+    },
+    {
+      "word": "page.",
+      "start": 10.06,
+      "end": 10.3,
+      "match": "exact"
+    },
+    {
+      "word": "Markdown,",
+      "start": 11.12,
+      "end": 11.64,
+      "match": "exact"
+    },
+    {
+      "word": "HTML,",
+      "start": 12.22,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "PDF,",
+      "start": 13.46,
+      "end": 13.5,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 13.5,
+      "end": 14.16,
+      "match": "exact"
+    },
+    {
+      "word": "table",
+      "start": 14.16,
+      "end": 14.34,
+      "match": "exact"
+    },
+    {
+      "word": "rows",
+      "start": 14.34,
+      "end": 14.68,
+      "match": "exact"
+    },
+    {
+      "word": "stay",
+      "start": 14.68,
+      "end": 15.16,
+      "match": "exact"
+    },
+    {
+      "word": "tied",
+      "start": 15.16,
+      "end": 15.4,
+      "match": "bracketed"
+    },
+    {
+      "word": "to",
+      "start": 15.4,
+      "end": 15.74,
+      "match": "exact"
+    },
+    {
+      "word": "where",
+      "start": 15.74,
+      "end": 15.9,
+      "match": "exact"
+    },
+    {
+      "word": "they",
+      "start": 15.9,
+      "end": 16.04,
+      "match": "exact"
+    },
+    {
+      "word": "came",
+      "start": 16.04,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "from,",
+      "start": 16.22,
+      "end": 16.54,
+      "match": "exact"
+    },
+    {
+      "word": "so",
+      "start": 17.02,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 17.18,
+      "end": 17.28,
+      "match": "exact"
+    },
+    {
+      "word": "later",
+      "start": 17.28,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "citation",
+      "start": 17.5,
+      "end": 17.84,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 17.84,
+      "end": 18.44,
+      "match": "exact"
+    },
+    {
+      "word": "point",
+      "start": 18.44,
+      "end": 18.7,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 18.7,
+      "end": 18.96,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 18.96,
+      "end": 19.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.18,
+      "end": 19.28,
+      "match": "exact"
+    },
+    {
+      "word": "original",
+      "start": 19.28,
+      "end": 19.52,
+      "match": "exact"
+    },
+    {
+      "word": "section",
+      "start": 19.52,
+      "end": 19.92,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 19.92,
+      "end": 20.22,
+      "match": "exact"
+    },
+    {
+      "word": "page.",
+      "start": 20.22,
+      "end": 20.46,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.36,
+      "text": "The naive extractor",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.38,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 0.38,
+          "end": 0.64,
+          "match": "exact"
+        },
+        {
+          "word": "extractor",
+          "start": 0.64,
+          "end": 1.36,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.36,
+      "end": 2.4,
+      "text": "flattened the help desk",
+      "words": [
+        {
+          "word": "flattened",
+          "start": 1.36,
+          "end": 1.6,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 1.6,
+          "end": 2.0,
+          "match": "exact"
+        },
+        {
+          "word": "help",
+          "start": 2.0,
+          "end": 2.18,
+          "match": "exact"
+        },
+        {
+          "word": "desk",
+          "start": 2.18,
+          "end": 2.4,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.4,
+      "end": 3.78,
+      "text": "sources and dropped the",
+      "words": [
+        {
+          "word": "sources",
+          "start": 2.4,
+          "end": 2.8,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 2.8,
+          "end": 3.34,
+          "match": "exact"
+        },
+        {
+          "word": "dropped",
+          "start": 3.34,
+          "end": 3.58,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 3.58,
+          "end": 3.78,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.78,
+      "end": 5.08,
+      "text": "heading path and the",
+      "words": [
+        {
+          "word": "heading",
+          "start": 3.78,
+          "end": 3.98,
+          "match": "exact"
+        },
+        {
+          "word": "path",
+          "start": 3.98,
+          "end": 4.34,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 4.34,
+          "end": 4.96,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 4.96,
+          "end": 5.08,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.08,
+      "end": 5.72,
+      "text": "source location.",
+      "words": [
+        {
+          "word": "source",
+          "start": 5.08,
+          "end": 5.28,
+          "match": "exact"
+        },
+        {
+          "word": "location.",
+          "start": 5.28,
+          "end": 5.72,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.76,
+      "end": 7.88,
+      "text": "The governed extractors",
+      "words": [
+        {
+          "word": "The",
+          "start": 6.76,
+          "end": 6.88,
+          "match": "exact"
+        },
+        {
+          "word": "governed",
+          "start": 6.88,
+          "end": 7.14,
+          "match": "exact"
+        },
+        {
+          "word": "extractors",
+          "start": 7.14,
+          "end": 7.88,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.88,
+      "end": 8.86,
+      "text": "keep the heading path,",
+      "words": [
+        {
+          "word": "keep",
+          "start": 7.88,
+          "end": 8.1,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 8.1,
+          "end": 8.28,
+          "match": "exact"
+        },
+        {
+          "word": "heading",
+          "start": 8.28,
+          "end": 8.5,
+          "match": "exact"
+        },
+        {
+          "word": "path,",
+          "start": 8.5,
+          "end": 8.86,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 9.14,
+      "end": 9.58,
+      "text": "the line,",
+      "words": [
+        {
+          "word": "the",
+          "start": 9.14,
+          "end": 9.32,
+          "match": "exact"
+        },
+        {
+          "word": "line,",
+          "start": 9.32,
+          "end": 9.58,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 9.58,
+      "end": 10.3,
+      "text": "or the page.",
+      "words": [
+        {
+          "word": "or",
+          "start": 9.58,
+          "end": 9.94,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 9.94,
+          "end": 10.06,
+          "match": "exact"
+        },
+        {
+          "word": "page.",
+          "start": 10.06,
+          "end": 10.3,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 11.12,
+      "end": 11.64,
+      "text": "Markdown,",
+      "words": [
+        {
+          "word": "Markdown,",
+          "start": 11.12,
+          "end": 11.64,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 12.22,
+      "end": 12.42,
+      "text": "HTML,",
+      "words": [
+        {
+          "word": "HTML,",
+          "start": 12.22,
+          "end": 12.3,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 13.46,
+      "end": 15.16,
+      "text": "PDF, and table rows stay",
+      "words": [
+        {
+          "word": "PDF,",
+          "start": 13.46,
+          "end": 13.5,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 13.5,
+          "end": 14.16,
+          "match": "exact"
+        },
+        {
+          "word": "table",
+          "start": 14.16,
+          "end": 14.34,
+          "match": "exact"
+        },
+        {
+          "word": "rows",
+          "start": 14.34,
+          "end": 14.68,
+          "match": "exact"
+        },
+        {
+          "word": "stay",
+          "start": 14.68,
+          "end": 15.16,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 15.16,
+      "end": 16.22,
+      "text": "tied to where they came",
+      "words": [
+        {
+          "word": "tied",
+          "start": 15.16,
+          "end": 15.4,
+          "match": "bracketed"
+        },
+        {
+          "word": "to",
+          "start": 15.4,
+          "end": 15.74,
+          "match": "exact"
+        },
+        {
+          "word": "where",
+          "start": 15.74,
+          "end": 15.9,
+          "match": "exact"
+        },
+        {
+          "word": "they",
+          "start": 15.9,
+          "end": 16.04,
+          "match": "exact"
+        },
+        {
+          "word": "came",
+          "start": 16.04,
+          "end": 16.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 16.22,
+      "end": 16.54,
+      "text": "from,",
+      "words": [
+        {
+          "word": "from,",
+          "start": 16.22,
+          "end": 16.54,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 17.02,
+      "end": 18.44,
+      "text": "so a later citation can",
+      "words": [
+        {
+          "word": "so",
+          "start": 17.02,
+          "end": 17.18,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 17.18,
+          "end": 17.28,
+          "match": "exact"
+        },
+        {
+          "word": "later",
+          "start": 17.28,
+          "end": 17.5,
+          "match": "exact"
+        },
+        {
+          "word": "citation",
+          "start": 17.5,
+          "end": 17.84,
+          "match": "exact"
+        },
+        {
+          "word": "can",
+          "start": 17.84,
+          "end": 18.44,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 18.44,
+      "end": 19.28,
+      "text": "point back to the",
+      "words": [
+        {
+          "word": "point",
+          "start": 18.44,
+          "end": 18.7,
+          "match": "exact"
+        },
+        {
+          "word": "back",
+          "start": 18.7,
+          "end": 18.96,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 18.96,
+          "end": 19.18,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 19.18,
+          "end": 19.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 19.28,
+      "end": 20.22,
+      "text": "original section and",
+      "words": [
+        {
+          "word": "original",
+          "start": 19.28,
+          "end": 19.52,
+          "match": "exact"
+        },
+        {
+          "word": "section",
+          "start": 19.52,
+          "end": 19.92,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 19.92,
+          "end": 20.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "start": 20.22,
+      "end": 20.46,
+      "text": "page.",
+      "words": [
+        {
+          "word": "page.",
+          "start": 20.22,
+          "end": 20.46,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

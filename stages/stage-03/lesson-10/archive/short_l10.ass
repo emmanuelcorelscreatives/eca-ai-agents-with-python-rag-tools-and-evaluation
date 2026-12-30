@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.36,Default,,0,0,0,,The naive extractor
+Dialogue: 0,0:00:01.36,0:00:02.40,Default,,0,0,0,,flattened the help desk
+Dialogue: 0,0:00:02.40,0:00:03.78,Default,,0,0,0,,sources and dropped the
+Dialogue: 0,0:00:03.78,0:00:05.08,Default,,0,0,0,,heading path and the
+Dialogue: 0,0:00:05.08,0:00:05.72,Default,,0,0,0,,source location.
+Dialogue: 0,0:00:06.76,0:00:07.88,Default,,0,0,0,,The governed extractors
+Dialogue: 0,0:00:07.88,0:00:08.86,Default,,0,0,0,,keep the heading path,
+Dialogue: 0,0:00:09.14,0:00:09.58,Default,,0,0,0,,the line,
+Dialogue: 0,0:00:09.58,0:00:10.30,Default,,0,0,0,,or the page.
+Dialogue: 0,0:00:11.12,0:00:11.64,Default,,0,0,0,,Markdown,
+Dialogue: 0,0:00:12.22,0:00:12.42,Default,,0,0,0,,HTML,
+Dialogue: 0,0:00:13.46,0:00:15.16,Default,,0,0,0,,PDF, and table rows stay
+Dialogue: 0,0:00:15.16,0:00:16.22,Default,,0,0,0,,tied to where they came
+Dialogue: 0,0:00:16.22,0:00:16.54,Default,,0,0,0,,from,
+Dialogue: 0,0:00:17.02,0:00:18.44,Default,,0,0,0,,so a later citation can
+Dialogue: 0,0:00:18.44,0:00:19.28,Default,,0,0,0,,point back to the
+Dialogue: 0,0:00:19.28,0:00:20.22,Default,,0,0,0,,original section and
+Dialogue: 0,0:00:20.22,0:00:20.46,Default,,0,0,0,,page.

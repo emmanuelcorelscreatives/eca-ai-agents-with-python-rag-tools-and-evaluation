@@ -1,0 +1,1 @@
+The naive extractor flattened the help desk sources and dropped the heading path and the source location. The governed extractors keep the heading path, the line, or the page. Markdown, HTML, PDF, and table rows stay tied to where they came from, so a later citation can point back to the original section and page.

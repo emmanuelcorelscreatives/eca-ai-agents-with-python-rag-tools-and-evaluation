@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 and 11. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -24,6 +24,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 8: Handling Refusals, Truncation, Validation Retries & Separating Valid JSON from True Content](#lesson-8-handling-refusals-truncation-validation-retries--separating-valid-json-from-true-content)
 - [Lesson 9: Corpus Governance: Inventorying Messy Docs, Stale Policies, Conflicts & Access-Control Metadata](#lesson-9-corpus-governance-inventorying-messy-docs-stale-policies-conflicts--access-control-metadata)
 - [Lesson 10: Clean Extraction from PDF, Markdown, HTML & Tables While Preserving Headings & Provenance](#lesson-10-clean-extraction-from-pdf-markdown-html--tables-while-preserving-headings--provenance)
+- [Lesson 11: Structure-Aware & Contextual Chunking: Preventing Split-Policy & Lost-Header Failures](#lesson-11-structure-aware--contextual-chunking-preventing-split-policy--lost-header-failures)
 
 ## Environment Setup
 
@@ -4230,3 +4231,227 @@ Ten checks pass. They lock the heading path and the source location, so a later 
 | wifi-guide.html | Tags stripped, headings dropped | Guest network sentence keeps `WiFi Guide 2027 > Guest Network` and line 9 |
 | vpn-client-handbook.pdf | Sentence split after multi-factor, page dropped | Connection sentence rejoined and kept on page 2 |
 | printer-queue.md | Column names separated from values | Each row keeps `symptom=...; action=...` and lines 7-10 |
+
+## Lesson 11: Structure-Aware & Contextual Chunking: Preventing Split-Policy & Lost-Header Failures
+
+Folder: `stages/stage-03/lesson-11/`
+
+Lesson 10 extracted text and kept the heading path and the source location. This lesson turns those blocks into chunks. The naive chunker joins every extracted line and cuts fixed windows of 90 characters, which can split a policy and drop the heading. The structure-aware chunker keeps each paragraph and table row whole. The contextual chunker prepends the source file, the heading path, and the line or page.
+
+### Setup
+
+```bash
+cd stages/stage-03/lesson-11
+uv sync
+```
+
+### Failure first: the naive chunker
+
+```python
+  1  """Failure-first chunking: join every extracted line, then cut fixed-size windows."""
+  2  
+  3  from pathlib import Path
+  4  
+  5  from doc_chunk.extract import extract_all
+  6  
+  7  WINDOW = 90
+  8  
+  9  
+ 10  def naive_chunks(folder: Path = Path("sources"), window: int = WINDOW) -> list[str]:
+ 11      text = " ".join(block["text"] for block in extract_all(folder))
+ 12      return [text[i:i + window] for i in range(0, len(text), window)]
+ 13  
+ 14  
+ 15  def main() -> None:
+ 16      chunks = naive_chunks()
+ 17      print(f"chunks: {len(chunks)}")
+ 18      print(f"window: {WINDOW} characters, headings not attached")
+ 19      for i, chunk in enumerate(chunks, start=1):
+ 20          print(f"NAIVE CHUNK {i}: {chunk}")
+ 21      print("NAIVE RESULT: fixed windows can split a policy and drop the heading")
+ 22  
+ 23  
+ 24  if __name__ == "__main__":
+ 25      main()
+```
+
+The naive script imports `extract_all`, the Lesson 10 extractor, so the input is the extracted blocks. `WINDOW` is 90. `naive_chunks` joins every block text with a space, then slices that string every 90 characters. It does not look at headings, sentences, or source files.
+
+```bash
+uv run python naive/naive_chunk.py
+```
+
+```text
+chunks: 11
+window: 90 characters, headings not attached
+NAIVE CHUNK 1: Printer Queue Guide Use this table when a print job does not leave the queue. Queue Action
+NAIVE CHUNK 2: s Symptom=Queued job; Action=Cancel that job Symptom=Stuck spooler; Action=Restart the pri
+NAIVE CHUNK 3: nt spooler VPN Client Handbook Install the current VPN client before the first connection.
+NAIVE CHUNK 4:  Install Download the signed client from the internal software catalog. Connect Open the c
+NAIVE CHUNK 5: lient, choose vpn.examplecorp.local, and approve the multi-factor prompt. VPN Policy 2027 
+NAIVE CHUNK 6: Employees connect through the VPN gateway. Split Tunneling Split tunneling is disabled for
+NAIVE CHUNK 7:  every VPN connection. Multi-Factor Authentication Multi-factor authentication is required
+NAIVE CHUNK 8:  for every VPN connection. WiFi Guide 2027 Connect to the office wireless network with you
+NAIVE CHUNK 9: r employee account. Office Network The office network requires the employee password and d
+NAIVE CHUNK 10: evice certificate. Guest Network The guest network is for visitors and does not reach inte
+NAIVE CHUNK 11: rnal systems.
+NAIVE RESULT: fixed windows can split a policy and drop the heading
+```
+
+It prints `chunks: 11`. Chunk 6 ends with `split tunneling is disabled for`, and chunk 7 begins with `every VPN connection`. The last line says fixed windows can split a policy and drop the heading.
+
+### The chunker, line by line
+
+```python
+  1  """Keep each rule whole and prepend the heading path and source location."""
+  2  
+  3  from pathlib import Path
+  4  
+  5  from doc_chunk.extract import extract_all
+  6  
+  7  
+  8  def _chunk(block: dict, index: int) -> dict:
+  9      heading = block["heading_path"] or "(none)"
+ 10      context = f"{block['source']} | {heading} | {block['location']}"
+ 11      return {
+ 12          "id": f"chunk-{index:02d}",
+ 13          "source": block["source"],
+ 14          "heading_path": heading,
+ 15          "location": block["location"],
+ 16          "kind": block["kind"],
+ 17          "text": block["text"],
+ 18          "context": context,
+ 19          "contextual_text": f"{context}\n{block['text']}",
+ 20      }
+ 21  
+ 22  
+ 23  def chunk_blocks(blocks: list[dict]) -> list[dict]:
+ 24      chunks = []
+ 25      for block in blocks:
+ 26          if block["kind"] == "heading":
+ 27              continue
+ 28          chunks.append(_chunk(block, len(chunks) + 1))
+ 29      return chunks
+ 30  
+ 31  
+ 32  def chunk_all(folder: Path = Path("sources")) -> list[dict]:
+ 33      return chunk_blocks(extract_all(folder))
+ 34  
+ 35  
+ 36  def rule_is_whole(chunks: list[dict], sentence: str) -> bool:
+ 37      return any(sentence in chunk["text"] for chunk in chunks)
+```
+
+`_chunk` builds one chunk from one block. If the heading path is empty, `heading` becomes `(none)`, so the context line still has a place for the heading. The context joins the source, the heading, and the location with a vertical bar. The returned dictionary keeps an id, the source, the heading path, the location, the kind, the text, the context, and the contextual text. The contextual text is the context, then a newline, then the rule.
+
+`chunk_blocks` starts with an empty list and walks the extracted blocks. If a block is a heading, it continues, and that heading is not stored as its own chunk. Otherwise it appends one chunk. A rule is not cut in the middle because the unit is the extracted block, and Lesson 10 already kept each paragraph and each table row whole. `chunk_all` extracts the sources folder and passes those blocks to `chunk_blocks`. `rule_is_whole` checks whether a sentence appears inside one chunk text.
+
+### Governed chunk views
+
+```bash
+uv run python -m doc_chunk.demo --view all
+uv run python -m doc_chunk.demo --view policy
+uv run python -m doc_chunk.demo --view context
+uv run python -m doc_chunk.demo --view tables
+uv run pytest -v
+```
+
+```text
+chunks: 12
+chunk-01 printer-queue.md | Printer Queue Guide | line 3 | Use this table when a print job does not leave the queue.
+chunk-02 printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Queued job; Action=Cancel that job
+chunk-03 printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Stuck spooler; Action=Restart the print spooler
+chunk-04 vpn-client-handbook.pdf | VPN Client Handbook | page 1 | Install the current VPN client before the first connection.
+chunk-05 vpn-client-handbook.pdf | VPN Client Handbook > Install | page 1 | Download the signed client from the internal software catalog.
+chunk-06 vpn-client-handbook.pdf | VPN Client Handbook > Connect | page 2 | Open the client, choose vpn.examplecorp.local, and approve the multi-factor prompt.
+chunk-07 vpn-policy.md | VPN Policy 2027 | line 3 | Employees connect through the VPN gateway.
+chunk-08 vpn-policy.md | VPN Policy 2027 > Split Tunneling | line 7 | Split tunneling is disabled for every VPN connection.
+chunk-09 vpn-policy.md | VPN Policy 2027 > Multi-Factor Authentication | line 11 | Multi-factor authentication is required for every VPN connection.
+chunk-10 wifi-guide.html | WiFi Guide 2027 | line 5 | Connect to the office wireless network with your employee account.
+chunk-11 wifi-guide.html | WiFi Guide 2027 > Office Network | line 7 | The office network requires the employee password and device certificate.
+chunk-12 wifi-guide.html | WiFi Guide 2027 > Guest Network | line 9 | The guest network is for visitors and does not reach internal systems.
+CHUNK RESULT: each rule stays whole, with its heading path and source location
+```
+
+The full view prints `chunks: 12`. Heading blocks are skipped. `chunk-08` keeps the whole split tunneling sentence under `VPN Policy 2027 > Split Tunneling` at line 7.
+
+```text
+chunks: 3
+chunk-07 vpn-policy.md | VPN Policy 2027 | line 3 | Employees connect through the VPN gateway.
+chunk-08 vpn-policy.md | VPN Policy 2027 > Split Tunneling | line 7 | Split tunneling is disabled for every VPN connection.
+chunk-09 vpn-policy.md | VPN Policy 2027 > Multi-Factor Authentication | line 11 | Multi-factor authentication is required for every VPN connection.
+```
+
+The policy view prints three chunks from `vpn-policy.md`. The split tunneling sentence stays in one chunk.
+
+```text
+chunks: 12
+chunk-01 CONTEXT: printer-queue.md | Printer Queue Guide | line 3
+  TEXT: Use this table when a print job does not leave the queue.
+chunk-02 CONTEXT: printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10
+  TEXT: Symptom=Queued job; Action=Cancel that job
+chunk-03 CONTEXT: printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10
+  TEXT: Symptom=Stuck spooler; Action=Restart the print spooler
+chunk-04 CONTEXT: vpn-client-handbook.pdf | VPN Client Handbook | page 1
+  TEXT: Install the current VPN client before the first connection.
+chunk-05 CONTEXT: vpn-client-handbook.pdf | VPN Client Handbook > Install | page 1
+  TEXT: Download the signed client from the internal software catalog.
+chunk-06 CONTEXT: vpn-client-handbook.pdf | VPN Client Handbook > Connect | page 2
+  TEXT: Open the client, choose vpn.examplecorp.local, and approve the multi-factor prompt.
+chunk-07 CONTEXT: vpn-policy.md | VPN Policy 2027 | line 3
+  TEXT: Employees connect through the VPN gateway.
+chunk-08 CONTEXT: vpn-policy.md | VPN Policy 2027 > Split Tunneling | line 7
+  TEXT: Split tunneling is disabled for every VPN connection.
+chunk-09 CONTEXT: vpn-policy.md | VPN Policy 2027 > Multi-Factor Authentication | line 11
+  TEXT: Multi-factor authentication is required for every VPN connection.
+chunk-10 CONTEXT: wifi-guide.html | WiFi Guide 2027 | line 5
+  TEXT: Connect to the office wireless network with your employee account.
+chunk-11 CONTEXT: wifi-guide.html | WiFi Guide 2027 > Office Network | line 7
+  TEXT: The office network requires the employee password and device certificate.
+chunk-12 CONTEXT: wifi-guide.html | WiFi Guide 2027 > Guest Network | line 9
+  TEXT: The guest network is for visitors and does not reach internal systems.
+```
+
+The context view prints the context line, then the text. The split tunneling chunk starts with `vpn-policy.md | VPN Policy 2027 > Split Tunneling | line 7`.
+
+```text
+chunks: 2
+chunk-02 printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Queued job; Action=Cancel that job
+chunk-03 printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Stuck spooler; Action=Restart the print spooler
+```
+
+Both table rows stay whole, with column names attached to the values, under `Printer Queue Guide > Queue Actions` at lines 7-10.
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-03/lesson-11/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-03/lesson-11
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_chunk.py::test_four_sources_are_present PASSED                [ 10%]
+tests/test_chunk.py::test_twelve_content_chunks PASSED                   [ 20%]
+tests/test_chunk.py::test_split_tunneling_rule_stays_whole PASSED        [ 30%]
+tests/test_chunk.py::test_split_tunneling_keeps_heading_and_line PASSED  [ 40%]
+tests/test_chunk.py::test_context_is_prepended PASSED                    [ 50%]
+tests/test_chunk.py::test_pdf_connect_rule_keeps_page_two PASSED         [ 60%]
+tests/test_chunk.py::test_html_guest_network_keeps_heading_and_line PASSED [ 70%]
+tests/test_chunk.py::test_table_rows_stay_whole_with_columns PASSED      [ 80%]
+tests/test_chunk.py::test_headings_are_not_separate_chunks PASSED        [ 90%]
+tests/test_chunk.py::test_every_chunk_has_context PASSED                 [100%]
+
+============================== 10 passed in 0.24s ==============================
+```
+
+Ten checks pass. They lock the whole rule and the prepended context.
+
+### Naive windows vs. structure-aware chunks
+
+| Case | Naive chunker | Governed chunker |
+|---|---|---|
+| Split tunneling rule | Split across chunk 6 and chunk 7 | One chunk, whole sentence, line 7 |
+| Heading path | Not attached | Prepended with the source and location |
+| Table row | Can be cut by the 90-character window | One row, with symptom and action together |
+| Heading block | Joined into the character stream | Skipped as its own chunk, kept as context |
