@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 and 28. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 and 29. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -42,6 +42,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 26: Loop Guards, Max-Step Budgets, Context Compaction & Preventing Infinite Tool-Call Spirals](#lesson-26-loop-guards-max-step-budgets-context-compaction--preventing-infinite-tool-call-spirals)
 - [Lesson 27: Type-Safe Agents with PydanticAI 2.x: Typed Agents, Dependency Injection & Structured Results](#lesson-27-type-safe-agents-with-pydanticai-2x-typed-agents-dependency-injection--structured-results)
 - [Lesson 28: PydanticAI Deferred Tool Approvals: Holding Write Actions for Review](#lesson-28-pydanticai-deferred-tool-approvals-holding-write-actions-for-review)
+- [Lesson 29: Stateful Workflows with LangGraph 1.3.x: Directed State Graphs, Nodes & Conditional Edges](#lesson-29-stateful-workflows-with-langgraph-13x-directed-state-graphs-nodes--conditional-edges)
 
 ## Environment Setup
 
@@ -10134,3 +10135,215 @@ Five tests pass. The hold test also checks `TestModel`: it proposes `draft_ticke
 ### Production mapping
 
 This lab keeps the held run in memory and answers it in the same process. A production review can happen minutes or hours later, so the message history and the tool call id must be stored durably before the reviewer answers. Approve only the exact call that was shown. If the arguments can change after review, the approval no longer matches the write. A denial should say why, because that message is what the model sees next. Do not treat a held request as a completed ticket. Log who approved or denied the call. A live provider still needs credentials, and a human approval does not make the model's proposed title correct.
+
+## Lesson 29: Stateful Workflows with LangGraph 1.3.x: Directed State Graphs, Nodes & Conditional Edges
+
+Folder: `stages/stage-07/lesson-29/`
+
+This is the third lesson of Stage 7. Lesson 28 held a PydanticAI write until a reviewer approved or denied it. That decision happened outside the agent run. Lesson 29 keeps the help-desk state inside a LangGraph state graph and lets a conditional edge choose the next node.
+
+A straight-line flow always takes the answer step. For the unknown topic `vpn`, the naive article is `not found`, the naive route is still `answer`, the naive answer is `answered: not found`, and the naive path is `lookup`, then `answer`.
+
+The state graph looks up the topic first. `route_after_lookup` returns `missing` when the article is `not found`, and `answer` otherwise. The printer case ends with route `answer` and path `lookup`, then `answer`. The unknown case ends with route `missing` and path `lookup`, then `missing`.
+
+The lab installs `langgraph==1.3.6` and stays offline. No model provider is called.
+
+### Setup
+
+```bash
+cd stages/stage-07/lesson-29
+uv sync
+uv run python -m helpdesk_graph.demo --case version
+```
+
+```text
+langgraph 1.3.6
+```
+
+### Failure first: the straight-line flow
+
+```bash
+uv run python -m helpdesk_graph.demo --case naive
+```
+
+```text
+NAIVE TOPIC: vpn
+NAIVE ARTICLE: not found
+NAIVE ROUTE: answer
+NAIVE ANSWER: answered: not found
+NAIVE PATH: ['lookup', 'answer']
+NAIVE RESULT: unknown topic still took the answer step
+```
+
+The naive flow looks up `vpn`. The lookup returns `not found`. The function still sets route to `answer` and still records the path `lookup`, then `answer`.
+
+### Naive flow
+
+```python
+  1  """Straight-line help-desk flow. Every topic takes the answer step."""
+  2  
+  3  from helpdesk_graph.knowledge import lookup_article
+  4  
+  5  
+  6  def naive_flow(topic: str) -> dict:
+  7      article = lookup_article(topic)
+  8      return {
+  9          "topic": topic,
+ 10          "article": article,
+ 11          "route": "answer",
+ 12          "answer": f"answered: {article}",
+ 13          "path": ["lookup", "answer"],
+ 14      }
+```
+
+Line 6 defines `naive_flow`. Line 7 calls `lookup_article` with the topic. Lines 8 through 14 return the state. Line 11 sets route to `answer` with no check. Line 12 builds `answered:` followed by the article, even when the article is `not found`. Line 13 records the path `lookup`, then `answer`.
+
+### Article lookup
+
+```python
+  1  """Offline help-desk articles. No provider is called."""
+  2  
+  3  ARTICLES = {
+  4      "printer": "The printer is offline until facilities replaces the toner.",
+  5      "guest": "The guest network is for visitors and does not reach internal systems.",
+  6  }
+  7  
+  8  
+  9  def lookup_article(topic: str) -> str:
+ 10      return ARTICLES.get(topic, "not found")
+```
+
+Lines 3 through 6 store the printer article and the guest article. Lines 9 and 10 define `lookup_article`. Line 10 returns the article, or `not found` when the topic is absent. The naive flow uses that result and then ignores it when it chooses the next step.
+
+### State, lookup, and the router
+
+```python
+  1  """LangGraph help-desk flow: lookup, then a conditional edge to answer or missing."""
+  2  
+  3  from typing import TypedDict
+  4  
+  5  from langgraph.graph import END, START, StateGraph
+  6  
+  7  from helpdesk_graph.knowledge import lookup_article
+  8  
+  9  
+ 10  class HelpDeskState(TypedDict):
+ 11      topic: str
+ 12      article: str
+ 13      route: str
+ 14      answer: str
+ 15      path: list[str]
+ 16  
+ 17  
+ 18  def lookup(state: HelpDeskState) -> dict:
+ 19      article = lookup_article(state["topic"])
+ 20      return {"article": article, "path": list(state.get("path", [])) + ["lookup"]}
+ 21  
+ 22  
+ 23  def route_after_lookup(state: HelpDeskState) -> str:
+ 24      if state["article"] == "not found":
+ 25          return "missing"
+ 26      return "answer"
+ 27  
+ 28  
+ 29  def answer(state: HelpDeskState) -> dict:
+ 30      return {
+ 31          "route": "answer",
+ 32          "answer": f"answered: {state['article']}",
+```
+
+Line 5 imports `END`, `START`, and `StateGraph` from `langgraph.graph`. Lines 10 through 15 define `HelpDeskState`, a `TypedDict` with topic, article, route, answer, and path. Lines 18 through 20 define `lookup`. Line 19 looks up the topic from the state. Line 20 returns the article and appends `lookup` to the path. Lines 23 through 26 define `route_after_lookup`. Line 24 checks whether the article is `not found`. Line 25 returns `missing`. Line 26 returns `answer`. The router returns a name. It does not run the next node itself. Lines 29 through 32 begin the answer node, which records route `answer`.
+
+### Nodes, conditional edges, and compile
+
+```python
+ 33          "path": list(state["path"]) + ["answer"],
+ 34      }
+ 35  
+ 36  
+ 37  def missing(state: HelpDeskState) -> dict:
+ 38      return {
+ 39          "route": "missing",
+ 40          "answer": f"no article for {state['topic']}",
+ 41          "path": list(state["path"]) + ["missing"],
+ 42      }
+ 43  
+ 44  
+ 45  def build_graph():
+ 46      builder = StateGraph(HelpDeskState)
+ 47      builder.add_node("lookup", lookup)
+ 48      builder.add_node("answer", answer)
+ 49      builder.add_node("missing", missing)
+ 50      builder.add_edge(START, "lookup")
+ 51      builder.add_conditional_edges(
+ 52          "lookup",
+ 53          route_after_lookup,
+ 54          {"answer": "answer", "missing": "missing"},
+ 55      )
+ 56      builder.add_edge("answer", END)
+ 57      builder.add_edge("missing", END)
+ 58      return builder.compile()
+ 59  
+ 60  
+ 61  graph = build_graph()
+ 62  
+ 63  
+ 64  def run_topic(topic: str) -> HelpDeskState:
+ 65      return graph.invoke({"topic": topic, "article": "", "route": "", "answer": "", "path": []})
+```
+
+Line 33 appends `answer` to the path. Lines 37 through 42 define `missing`. Line 39 sets route to `missing`. Line 40 returns `no article for` the topic. Line 41 appends `missing` to the path. Lines 45 through 58 build the graph. Line 46 creates `StateGraph` with `HelpDeskState`. Lines 47 through 49 add the lookup, answer, and missing nodes. Line 50 adds an edge from `START` to `lookup`. Lines 51 through 55 call `add_conditional_edges` from `lookup`, with `route_after_lookup` and a path map from `answer` to `answer` and from `missing` to `missing`. Lines 56 and 57 add edges from answer and missing to `END`. Line 58 returns `builder.compile()`. Compile checks the graph and prepares `invoke`. Line 61 stores the compiled graph. Lines 64 and 65 define `run_topic`, which calls `graph.invoke` with an empty article, route, answer, and path.
+
+### A known topic takes the answer node
+
+```bash
+uv run python -m helpdesk_graph.demo --case printer
+```
+
+```text
+GRAPH TOPIC: printer
+GRAPH ARTICLE: The printer is offline until facilities replaces the toner.
+GRAPH ROUTE: answer
+GRAPH ANSWER: answered: The printer is offline until facilities replaces the toner.
+GRAPH PATH: ['lookup', 'answer']
+GRAPH RESULT: printer took the answer step
+```
+
+The graph starts at `START` and enters lookup. Lookup finds the printer article. The router returns `answer`, so the conditional edge enters the answer node. The path is `lookup`, then `answer`.
+
+### Unknown topic, graph edges, and tests
+
+```bash
+uv run python -m helpdesk_graph.demo --case unknown
+uv run python -m helpdesk_graph.demo --case graph
+uv run pytest -q
+```
+
+```text
+GRAPH TOPIC: vpn
+GRAPH ARTICLE: not found
+GRAPH ROUTE: missing
+GRAPH ANSWER: no article for vpn
+GRAPH PATH: ['lookup', 'missing']
+GRAPH RESULT: unknown topic took the missing step
+```
+
+```text
+NODES: ['__end__', '__start__', 'answer', 'lookup', 'missing']
+EDGE: __start__ -> lookup (direct)
+EDGE: answer -> __end__ (direct)
+EDGE: lookup -> answer (conditional)
+EDGE: lookup -> missing (conditional)
+EDGE: missing -> __end__ (direct)
+```
+
+```text
+.....                                                                    [100%]
+5 passed in 0.77s
+```
+
+The unknown case looks up `vpn`, finds no article, and takes the missing node. The path is `lookup`, then `missing`. The compiled graph has nodes `__end__`, `__start__`, `answer`, `lookup`, and `missing`. `START` goes to lookup on a direct edge. Lookup goes to answer and to missing on conditional edges. Answer and missing go to `END` on direct edges. Five tests passed.
+
+### Production mapping
+
+This lab keeps state in memory for one invoke. A production workflow can pause, crash, or wait for a person, so the state must be saved by a checkpointer. That is the next lesson. Keep the router small and deterministic. If the router reads a field that a node did not write, the edge can choose the wrong track. Record the path, because the path shows which nodes actually ran. Do not treat a missing article as an answered ticket. A graph makes the branch visible. It does not make the article true.
