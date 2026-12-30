@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 and 24. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 and 25. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -38,6 +38,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 22: Tool Calling from First Principles: Building an Explicit, Bounded Python Agent Harness](#lesson-22-tool-calling-from-first-principles-building-an-explicit-bounded-python-agent-harness)
 - [Lesson 23: Designing Safe Tool Contracts: Strict Input Schemas, Idempotency, Read-Only vs. Write Tools](#lesson-23-designing-safe-tool-contracts-strict-input-schemas-idempotency-read-only-vs-write-tools)
 - [Lesson 24: Building a Python MCP (Model Context Protocol) Tool Server (Knowledge + Ticketing Tools)](#lesson-24-building-a-python-mcp-model-context-protocol-tool-server-knowledge--ticketing-tools)
+- [Lesson 25: Consuming MCP Tools & Resource Discovery from a Python Client](#lesson-25-consuming-mcp-tools--resource-discovery-from-a-python-client)
 
 ## Environment Setup
 
@@ -8847,3 +8848,369 @@ Ten tests pass, covering the naive duplicate submission, the unknown tool claim,
 ### Production mapping
 
 Keep drafts and idempotency keys in durable storage. Authenticate remote callers. Treat tool annotations as hints, not as the checks themselves. Keep drafts unsubmitted until a separate approval step, and log the tool name, the key, and the decision.
+
+## Lesson 25: Consuming MCP Tools & Resource Discovery from a Python Client
+
+Folder: `stages/stage-06/lesson-25/`
+
+This lesson continues Stage 6. Lesson 24 published a Python MCP tool server with `search_knowledge` and `draft_ticket`. Lesson 25 adds a Python client that discovers tools and resources before it calls or reads anything.
+
+A naive client guesses the tool `lookup_article` and the resource `helpdesk://articles`. Neither name was published. The discovering client lists tools, lists resources and resource templates, reads a published URI, and refuses a tool name that was not discovered.
+
+### Setup
+
+```bash
+cd stages/stage-06/lesson-25
+uv sync
+```
+
+### Failure first: guessed names
+
+```bash
+uv run python -m helpdesk_mcp.client --case naive_guess
+```
+
+```text
+case: naive_guess
+guessed tool: lookup_article
+tool error: unknown tool lookup_article
+guessed resource: helpdesk://articles
+resource error: unknown resource helpdesk://articles
+NAIVE RESULT: guessed names were not discovered from the server
+```
+
+The guessed tool is `lookup_article`, and the tool error says unknown tool `lookup_article`. The guessed resource is `helpdesk://articles`, and the resource error says unknown resource `helpdesk://articles`.
+
+### The naive client
+
+```python
+  1  """A client that guesses tool names and resource URIs instead of discovering them."""
+  2  
+  3  
+  4  def naive_guess() -> None:
+  5      guessed_tool = "lookup_article"
+  6      guessed_uri = "helpdesk://articles"
+  7      published_tools = {"search_knowledge", "draft_ticket"}
+  8      published_resources = {
+  9          "helpdesk://knowledge/catalog",
+ 10          "helpdesk://policy/drafts",
+ 11      }
+ 12      print("case: naive_guess")
+ 13      print(f"guessed tool: {guessed_tool}")
+ 14      if guessed_tool not in published_tools:
+ 15          print(f"tool error: unknown tool {guessed_tool}")
+ 16      print(f"guessed resource: {guessed_uri}")
+ 17      if guessed_uri not in published_resources:
+ 18          print(f"resource error: unknown resource {guessed_uri}")
+ 19      print("NAIVE RESULT: guessed names were not discovered from the server")
+```
+
+`naive_guess` compares invented names with sets written by hand. It never asks the live server for `list_tools` or `list_resources`.
+
+### Resources on the server
+
+```python
+ 45  @mcp.resource(
+ 46      "helpdesk://knowledge/catalog",
+ 47      name="knowledge_catalog",
+ 48      description="Titles of the published help-desk knowledge articles.",
+ 49      mime_type="text/plain",
+ 50  )
+ 51  def knowledge_catalog() -> str:
+ 52      return " | ".join(f"{article['id']} {article['title']}" for article in ARTICLES)
+ 53  
+ 54  
+ 55  @mcp.resource(
+ 56      "helpdesk://policy/drafts",
+ 57      name="draft_policy",
+ 58      description="Policy that a drafted ticket is not submitted.",
+ 59      mime_type="text/plain",
+ 60  )
+ 61  def draft_policy() -> str:
+ 62      return "A drafted ticket is stored and is not submitted."
+ 63  
+ 64  
+ 65  @mcp.resource(
+ 66      "helpdesk://knowledge/{article_id}",
+ 67      name="knowledge_article",
+ 68      description="One help-desk knowledge article, selected by article id.",
+ 69      mime_type="text/plain",
+ 70  )
+ 71  def knowledge_article(article_id: str) -> str:
+ 72      for article in ARTICLES:
+ 73          if article["id"].lower() == article_id.lower():
+ 74              return f"{article['id']} {article['title']}: {article['text']}"
+ 75      return f"No knowledge article matched id {article_id}."
+```
+
+`helpdesk://knowledge/catalog` returns the three article titles. `helpdesk://policy/drafts` says a drafted ticket is stored and is not submitted. `helpdesk://knowledge/{article_id}` is a template. A known template with a missing article id returns a message. A URI that matches neither a static resource nor the template is an unknown resource error.
+
+### The discovering client
+
+```python
+  1  """Discover MCP tools and resources, then call only what the server published."""
+  2  
+  3  import argparse
+  4  import asyncio
+  5  import json
+  6  import sys
+  7  
+  8  from mcp import Client, StdioServerParameters
+  9  
+ 10  from helpdesk_mcp.naive_client import naive_guess
+ 11  
+ 12  CASES = [
+ 13      "naive_guess",
+ 14      "discover_tools",
+ 15      "discover_resources",
+ 16      "read_catalog",
+ 17      "read_article",
+ 18      "read_missing",
+ 19      "read_unknown",
+ 20      "call_search",
+ 21      "refuse_unknown",
+ 22  ]
+ 23  
+ 24  
+ 25  def text_of(result) -> str:
+ 26      parts = []
+ 27      for block in result.content:
+ 28          text = getattr(block, "text", None)
+ 29          if text:
+ 30              parts.append(text)
+ 31      return " ".join(parts) if parts else str(result)
+ 32  
+ 33  
+ 34  def resource_text(result) -> str:
+ 35      parts = []
+ 36      for block in result.contents:
+ 37          text = getattr(block, "text", None)
+ 38          if text:
+ 39              parts.append(text)
+ 40      return " ".join(parts) if parts else str(result)
+ 41  
+ 42  
+ 43  async def session(case: str) -> None:
+ 44      params = StdioServerParameters(
+ 45          command=sys.executable,
+ 46          args=["-m", "helpdesk_mcp.server"],
+ 47      )
+ 48      async with Client(params) as client:
+ 49          print(f"case: {case}")
+ 50          if case == "discover_tools":
+ 51              listed = await client.list_tools()
+ 52              print(f"tools discovered: {len(listed.tools)}")
+ 53              for tool in listed.tools:
+ 54                  required = tool.input_schema.get("required", [])
+ 55                  ann = tool.annotations
+ 56                  read_only = None if ann is None else ann.read_only_hint
+ 57                  print(f"tool: {tool.name}")
+ 58                  print(f"  required: {', '.join(required)}")
+ 59                  print(f"  read_only_hint: {read_only}")
+ 60              return
+ 61  
+ 62          if case == "discover_resources":
+ 63              listed = await client.list_resources()
+ 64              templates = await client.list_resource_templates()
+ 65              print(f"resources discovered: {len(listed.resources)}")
+ 66              for resource in listed.resources:
+ 67                  print(f"resource: {resource.uri}")
+ 68                  print(f"  name: {resource.name}")
+ 69                  print(f"  mime_type: {resource.mime_type}")
+ 70              print(f"templates discovered: {len(templates.resource_templates)}")
+ 71              for template in templates.resource_templates:
+ 72                  print(f"template: {template.uri_template}")
+ 73                  print(f"  name: {template.name}")
+ 74              return
+ 75  
+ 76          if case in {"read_catalog", "read_article", "read_missing", "read_unknown"}:
+ 77              uri = {
+ 78                  "read_catalog": "helpdesk://knowledge/catalog",
+ 79                  "read_article": "helpdesk://knowledge/KB-01",
+ 80                  "read_missing": "helpdesk://knowledge/KB-99",
+ 81                  "read_unknown": "helpdesk://articles",
+ 82              }[case]
+ 83              listed = await client.list_resources()
+ 84              known = {str(resource.uri) for resource in listed.resources}
+ 85              templates = await client.list_resource_templates()
+ 86              print(f"requested resource: {uri}")
+ 87              try:
+ 88                  result = await client.read_resource(uri)
+ 89                  print("status: ok")
+ 90                  print(f"result: {resource_text(result)}")
+ 91              except Exception as exc:
+ 92                  print("status: error")
+ 93                  print(f"result: {exc}")
+ 94              print(f"static resources known: {len(known)}")
+ 95              print(f"templates known: {len(templates.resource_templates)}")
+ 96              return
+ 97  
+ 98          listed = await client.list_tools()
+ 99          names = [tool.name for tool in listed.tools]
+100          print(f"tools discovered: {', '.join(names)}")
+101          if case == "call_search":
+102              name = "search_knowledge"
+103              if name not in names:
+104                  print(f"refused: {name} was not discovered")
+105                  return
+106              result = await client.call_tool(name, {"query": "guest"})
+107              flag = "error" if result.is_error else "ok"
+108              print(f"call: {name} {json.dumps({'query': 'guest'})}")
+109              print(f"status: {flag}")
+110              print(f"result: {text_of(result)}")
+111              return
+112  
+113          name = "lookup_article"
+114          if name not in names:
+115              print(f"refused: {name} was not discovered")
+116              print("calls sent: 0")
+117              return
+118          result = await client.call_tool(name, {"query": "guest"})
+119          print(f"call: {name}")
+120          print(f"status: {'error' if result.is_error else 'ok'}")
+121          print(f"result: {text_of(result)}")
+122  
+123  
+124  def main() -> None:
+125      parser = argparse.ArgumentParser()
+126      parser.add_argument("--case", choices=CASES, required=True)
+127      args = parser.parse_args()
+128      if args.case == "naive_guess":
+129          naive_guess()
+130          return
+131      asyncio.run(session(args.case))
+132  
+133  
+134  if __name__ == "__main__":
+135      main()
+```
+
+`list_tools` returns the published tool names. `list_resources` returns static resources. `list_resource_templates` returns templates. `read_resource` reads one URI. Before `call_tool`, the client checks that the tool name is in the discovered list. If `lookup_article` is absent, it refuses and sends zero calls.
+
+### Discover tools and resources
+
+```bash
+uv run python -m helpdesk_mcp.client --case discover_tools
+uv run python -m helpdesk_mcp.client --case discover_resources
+```
+
+```text
+case: discover_tools
+tools discovered: 2
+tool: search_knowledge
+  required: query
+  read_only_hint: True
+tool: draft_ticket
+  required: summary, idempotency_key
+  read_only_hint: False
+```
+
+```text
+case: discover_resources
+resources discovered: 2
+resource: helpdesk://knowledge/catalog
+  name: knowledge_catalog
+  mime_type: text/plain
+resource: helpdesk://policy/drafts
+  name: draft_policy
+  mime_type: text/plain
+templates discovered: 1
+template: helpdesk://knowledge/{article_id}
+  name: knowledge_article
+```
+
+Two tools are discovered: `search_knowledge`, which requires `query` and is read-only, and `draft_ticket`, which requires `summary` and `idempotency_key`. Two static resources are discovered, plus one template.
+
+### Read resources and call a discovered tool
+
+```bash
+uv run python -m helpdesk_mcp.client --case read_catalog
+uv run python -m helpdesk_mcp.client --case read_article
+uv run python -m helpdesk_mcp.client --case read_missing
+uv run python -m helpdesk_mcp.client --case read_unknown
+uv run python -m helpdesk_mcp.client --case call_search
+uv run python -m helpdesk_mcp.client --case refuse_unknown
+uv run pytest -v
+```
+
+```text
+case: read_catalog
+requested resource: helpdesk://knowledge/catalog
+status: ok
+result: KB-01 Guest Wi-Fi | KB-02 Printer offline | KB-03 Loaner laptop
+static resources known: 2
+templates known: 1
+```
+
+```text
+case: read_article
+requested resource: helpdesk://knowledge/KB-01
+status: ok
+result: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+static resources known: 2
+templates known: 1
+```
+
+```text
+case: read_missing
+requested resource: helpdesk://knowledge/KB-99
+status: ok
+result: No knowledge article matched id KB-99.
+static resources known: 2
+templates known: 1
+```
+
+```text
+case: read_unknown
+requested resource: helpdesk://articles
+status: error
+result: Unknown resource: helpdesk://articles
+static resources known: 2
+templates known: 1
+Resource 'helpdesk://articles' failed: 'Unknown resource: helpdesk://articles'
+```
+
+```text
+case: call_search
+tools discovered: search_knowledge, draft_ticket
+call: search_knowledge {"query": "guest"}
+status: ok
+result: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+```
+
+```text
+case: refuse_unknown
+tools discovered: search_knowledge, draft_ticket
+refused: lookup_article was not discovered
+calls sent: 0
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-06/lesson-25/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-06/lesson-25
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.17.0
+collecting ... collected 10 items
+
+tests/test_mcp_client.py::test_discovers_two_tools PASSED                [ 10%]
+tests/test_mcp_client.py::test_discovers_resources_and_template PASSED   [ 20%]
+tests/test_mcp_client.py::test_reads_catalog PASSED                      [ 30%]
+tests/test_mcp_client.py::test_reads_article_template PASSED             [ 40%]
+tests/test_mcp_client.py::test_missing_article_is_reported PASSED        [ 50%]
+tests/test_mcp_client.py::test_unknown_resource_errors PASSED            [ 60%]
+tests/test_mcp_client.py::test_calls_discovered_search PASSED            [ 70%]
+tests/test_mcp_client.py::test_unknown_tool_is_not_discovered PASSED     [ 80%]
+tests/test_mcp_client.py::test_policy_resource PASSED                    [ 90%]
+tests/test_mcp_client.py::test_naive_guess_reports_failure PASSED        [100%]
+
+============================= 10 passed in 21.74s ==============================
+```
+
+The catalog lists KB-01, KB-02, and KB-03. `helpdesk://knowledge/KB-01` returns the guest Wi-Fi article. `KB-99` matches the template, so the status is ok and the result says no knowledge article matched id KB-99. `helpdesk://articles` is an error: unknown resource. Search runs only because `search_knowledge` was discovered. `lookup_article` is refused, and calls sent is 0. Ten tests pass.
+
+### Production mapping
+
+Authenticate a remote connection before trusting discovery. Refresh tool and resource lists, because they can change. Treat annotations as hints, not as authorization. A readable resource can still contain private text. Log discovered names, the URI that was read, and whether a call was refused.

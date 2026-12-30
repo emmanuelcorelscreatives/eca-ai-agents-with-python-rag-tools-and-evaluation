@@ -30,6 +30,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 6, Lesson 22: Tool Calling from First Principles: Building an Explicit, Bounded Python Agent Harness](stages/stage-06/lesson-22/README.md) — build an explicit, bounded Python agent harness without a framework, and [Lesson 22 cheat sheet](stages/stage-06/lesson-22/Lesson_22_Cheat_Sheet.pdf)
 - [Stage 6, Lesson 23: Designing Safe Tool Contracts: Strict Input Schemas, Idempotency, Read-Only vs. Write Tools](stages/stage-06/lesson-23/README.md) — design typed tool contracts with strict input schemas, idempotency keys, and read-only versus write tools, and [Lesson 23 cheat sheet](stages/stage-06/lesson-23/Lesson_23_Cheat_Sheet.pdf)
 - [Stage 6, Lesson 24: Building a Python MCP (Model Context Protocol) Tool Server (Knowledge + Ticketing Tools)](stages/stage-06/lesson-24/README.md) — build a Python MCP tool server that exposes search and ticket-draft tools, and [Lesson 24 cheat sheet](stages/stage-06/lesson-24/Lesson_24_Cheat_Sheet.pdf)
+- [Stage 6, Lesson 25: Consuming MCP Tools & Resource Discovery from a Python Client](stages/stage-06/lesson-25/README.md) — build an MCP client that discovers and calls tools and resources, and [Lesson 25 cheat sheet](stages/stage-06/lesson-25/Lesson_25_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy
