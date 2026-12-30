@@ -1,0 +1,90 @@
+{
+  "lesson": 15,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a contractor sees an admin VPN rule",
+      "visual": "terminal",
+      "text": "A contractor asks the help desk how to work from home. The hybrid search from Lesson 14 ranks the chunks, and the first result is vpn-breakglass. That chunk is an administrator rule. It says administrators can start a break-glass VPN session from home with the emergency remote gateway key. The contractor is not allowed to read it. The ranking did not check the role before it scored the corpus, so the forbidden chunk reached rank 1 with an rrf score of 0.0328. The allowed VPN remote access rule is only second. Relevance is not permission. A chunk can be the best match and still be the wrong thing to show."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "motion",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 15 of AI Agents with Python 2027. The lab lives in the course repository, in stages, stage 04, lesson 15. It builds on the Lesson 14 hybrid retriever: real BM25, the Lesson 13 concept embedding, and reciprocal rank fusion. Today we add two controls around that retriever. The first is pre-retrieval access control. Each chunk carries allowed roles, and we remove chunks the caller cannot read before BM25 and before the dense ranking. The second is a freshness boost. After fusion, a newer chunk can move ahead of an older chunk that matched the words more closely. The role filter and the freshness formula are real rules, not stand-ins. The dense side is still the hand-written concept embedding, and we will say exactly how that maps to a production encoder."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: filtering after ranking still exposes the chunk",
+      "visual": "terminal",
+      "text": "Start with the metadata. Lines 23 through 43 of chunks dot json show vpn-breakglass, whose allowed roles are only admin, and the two staff Wi-Fi guides. wifi-staff was updated on 2027-01-02. wifi-staff-2025 was updated on 2025-03-01. Now run the open view for a contractor and the home question. The filter line says none, every chunk is ranked. Rank 1 is vpn-breakglass, roles admin. The access result says forbidden chunk ranked: vpn-breakglass. A later filter does not undo that exposure. Run the post view. It ranks the whole corpus first, prints vpn-breakglass at rank 1, and only then drops it. The remaining list starts with vpn-remote. The post result says the forbidden chunk was scored and ranked before it was removed. The text was already on the candidate list, and it already affected the ranking."
+    },
+    {
+      "id": "s04",
+      "title": "Check the badge before the shelf",
+      "visual": "motion",
+      "text": "Think of a records room with a badge reader at the door. A careful clerk checks the badge before walking to the shelves, and only pulls folders that badge may open. A careless clerk pulls every matching folder onto the desk, including the sealed administrator folder, and then tries to hide that folder after the visitor has already seen the label. Checking afterward is too late. The sealed folder was handled, counted, and placed in the stack. The badge check has to happen before the search. There is a second habit in the same room. When two editions of the same guide are both allowed, the clerk prefers the newer edition if the older one only wins because it repeats the old wording. Freshness is a preference among allowed folders. It is never a reason to open a sealed one."
+    },
+    {
+      "id": "s05",
+      "title": "Design: filter, rank, fuse, then boost",
+      "visual": "motion",
+      "text": "The design has four steps. First, read the caller role and keep only chunks whose allowed roles include that role. Second, run BM25 and the dense ranking on that smaller set only. Because BM25 inverse document frequency depends on the chunks being scored, filtering first also keeps forbidden chunks from changing those statistics. Third, fuse the two ranked lists with reciprocal rank fusion, the same sum of one divided by 60 plus the rank. Fourth, apply the freshness boost to the fused scores. Freshness is one half raised to age in days divided by 180. The boosted score is the fusion score times one plus the freshness. A new chunk can nearly double. An old chunk keeps a smaller multiplier. The boost never adds a chunk that the role filter removed."
+    },
+    {
+      "id": "s06",
+      "title": "The role filter, line by line",
+      "visual": "terminal",
+      "text": "Open access dot py from the lesson folder. The docstring says a chunk is eligible only when the caller role is listed in allowed roles, and that the filter runs before BM25 and before the dense ranking. ROLES lists employee, contractor, and admin. allowed_for_role first rejects an unknown role, so a typo cannot silently mean allow everything. Then it returns only the chunks whose allowed roles contain the caller role. denied_for_role does the opposite. It returns the chunks that role cannot read, which the demo prints as removed before ranking. There is no scoring in this file. That is deliberate. Permission is a metadata check, not a relevance score. If we mixed permission into the score, a high score could outweigh a denial. Here a denied chunk is simply absent from the list that gets scored."
+    },
+    {
+      "id": "s07",
+      "title": "Filter before ranking, and keep admin access",
+      "visual": "terminal",
+      "text": "Run the pre view for the contractor and the home question. The corpus has 8 chunks. Eligible before ranking is 5. Removed before ranking is vpn-breakglass, wifi-staff, and wifi-staff-2025. The contractor cannot read the administrator rule, and cannot read the staff Wi-Fi guides. Rank 1 is vpn-remote, rrf 0.0164, from cosine rank 1. The access result says forbidden chunks were removed before ranking. vpn-breakglass never appears in the ranked lines. Now run the same pre view as admin. Eligible before ranking is 8, and removed before ranking is none. Rank 1 is vpn-breakglass again, because this role is allowed to read it. The filter is not a blanket ban on that chunk. It follows the role."
+    },
+    {
+      "id": "s08",
+      "title": "Freshness, line by line",
+      "visual": "terminal",
+      "text": "Open freshness dot py. The comment states the formula. Freshness equals one half raised to age days divided by the half life. Boosted equals rrf times one plus weight times freshness. AS_OF is 2027, January 15, a fixed date so the lab is repeatable. HALF_LIFE_DAYS is 180, so a chunk loses half of its freshness weight every 180 days. WEIGHT is 1.0. age_days parses the updated date and subtracts it from the as-of date. freshness computes the age, treats a future date as age zero, and returns the half-life decay. apply_freshness looks up each fused chunk, stores its updated date, age, and freshness, then multiplies the fusion score by one plus the weight times freshness. It sorts by the boosted score, then by chunk id. The comment at the top says access control is not part of this boost. A forbidden chunk is already gone before ranking."
+    },
+    {
+      "id": "s09",
+      "title": "The stale guide wins fusion",
+      "visual": "terminal",
+      "text": "Run the fused view for an employee and the query office Wi-Fi staff. The role filter removes vpn-breakglass, because an employee is not an admin. Eligible before ranking is 7. After fusion, rank 1 is wifi-staff-2025, rrf 0.0328, from bm25 rank 1 and cosine rank 1. Rank 2 is wifi-staff, rrf 0.0323, from bm25 rank 2 and cosine rank 2. The older guide repeats office, Wi-Fi, and staff, so both rankers put it first. The current guide tells staff to sign in with an account, and it says the shared password was retired. It is the guide we want, but fusion alone leaves the stale guide on top. The pre result says wifi-staff-2025 ranks first among chunks this role may read."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "visual": "terminal",
+      "text": "Pause and predict. The next run keeps the same employee role and the same Wi-Fi query, then applies the freshness boost. The stale guide is 685 days old. The current guide is 13 days old. Will the boost change which guide is first, and can that boost bring back the administrator chunk that the role filter already removed?"
+    },
+    {
+      "id": "s11",
+      "title": "Freshness lifts the current guide, then pytest",
+      "visual": "terminal",
+      "text": "Here is the fresh view. As of is 2027-01-15. Half life days is 180. Freshness weight is 1.0. Before the boost, wifi-staff-2025 is still first. After the boost, rank 1 is wifi-staff. Its age is 13 days, freshness 0.9512, boosted 0.0629. Rank 2 is wifi-staff-2025, age 685 days, freshness 0.0715, boosted 0.0351. The fresh result says wifi-staff ranks first after the freshness boost. The administrator chunk does not return, because it was removed before ranking. Now ask the Wi-Fi question as a contractor. Removed before ranking includes both staff guides. No eligible chunk matches, and the pre result says no eligible chunk matches this query. Then run pytest. Ten tests pass, including the check that freshness does not restore a filtered chunk."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "visual": "motion",
+      "text": "Production reality check. Put the role filter in the retrieval query itself, before scoring. In Qdrant that is a payload filter. In pgvector it is a WHERE clause on the metadata. In Elasticsearch or OpenSearch it is a filter on the role field, applied before the BM25 score is used. Do not retrieve first and hide later, and do not ask the language model to avoid restricted text. The role must come from the signed-in identity, not from a role the user types into the question. Freshness here is a real exponential half-life, and a production system may use a different decay or a recency feature, but it should still boost only the allowed candidates. Look at the dense file header. The dense side is still the Lesson 13 concept embedding, a simplified stand-in. In production, replace embed with a sentence transformers encoder or a local embedding model, and keep the same cosine ranking, the same pre-retrieval filter, and the same fusion."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "visual": "recap",
+      "text": "Recap. Without a role filter, the contractor home question ranked vpn-breakglass first, even though only admin may read it. Filtering after ranking still printed that chunk before dropping it. The pre-retrieval filter removed vpn-breakglass, wifi-staff, and wifi-staff-2025 before scoring, and vpn-remote ranked first for the contractor. An admin still received vpn-breakglass, because that role is allowed. For the employee Wi-Fi query, fusion ranked the 2025 guide first. The freshness boost used age 13 days and freshness 0.9512 for the current guide, and age 685 days and freshness 0.0715 for the stale guide, so wifi-staff moved to rank 1. A contractor asking about staff Wi-Fi received no eligible match."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "visual": "outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we rerank the fused candidates with a cross encoder."
+    }
+  ]
+}

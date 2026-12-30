@@ -1,0 +1,104 @@
+{
+  "master_duration": 690.705,
+  "short_duration": 25.773,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a contractor sees an admin VPN rule",
+      "start": 0.0,
+      "end": 41.58,
+      "duration": 41.58
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 41.58,
+      "end": 99.486,
+      "duration": 57.906
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: filtering after ranking still exposes the chunk",
+      "start": 99.486,
+      "end": 161.545,
+      "duration": 62.06
+    },
+    {
+      "id": "s04",
+      "title": "Check the badge before the shelf",
+      "start": 161.545,
+      "end": 208.585,
+      "duration": 47.039
+    },
+    {
+      "id": "s05",
+      "title": "Design: filter, rank, fuse, then boost",
+      "start": 208.585,
+      "end": 259.464,
+      "duration": 50.879
+    },
+    {
+      "id": "s06",
+      "title": "The role filter, line by line",
+      "start": 259.464,
+      "end": 313.216,
+      "duration": 53.753
+    },
+    {
+      "id": "s07",
+      "title": "Filter before ranking, and keep admin access",
+      "start": 313.216,
+      "end": 362.816,
+      "duration": 49.599
+    },
+    {
+      "id": "s08",
+      "title": "Freshness, line by line",
+      "start": 362.816,
+      "end": 427.435,
+      "duration": 64.62
+    },
+    {
+      "id": "s09",
+      "title": "The stale guide wins fusion",
+      "start": 427.435,
+      "end": 480.874,
+      "duration": 53.439
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "start": 480.874,
+      "end": 501.66,
+      "duration": 20.786
+    },
+    {
+      "id": "s11",
+      "title": "Freshness lifts the current guide, then pytest",
+      "start": 501.66,
+      "end": 566.28,
+      "duration": 64.62
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 566.28,
+      "end": 627.06,
+      "duration": 60.78
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 627.06,
+      "end": 683.686,
+      "duration": 56.626
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 683.686,
+      "end": 690.705,
+      "duration": 7.02
+    }
+  ]
+}

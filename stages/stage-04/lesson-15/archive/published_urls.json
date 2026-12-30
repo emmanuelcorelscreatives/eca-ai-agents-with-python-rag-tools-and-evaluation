@@ -1,0 +1,33 @@
+{
+  "lesson": 15,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 — Lesson 15: Access Control and Freshness",
+    "url": "https://youtu.be/Rk0agMkhdVk",
+    "visibility": "members",
+    "processing": "still processing"
+  },
+  "youtube_short": {
+    "title": "Access First? Filter the Role Before Rank (2027)",
+    "url": "https://youtube.com/shorts/tYJjGtHIUmU",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 4,
+    "section_title": "Stage 4: Hybrid RAG — Embeddings, Vector Search & Reranking (2027)",
+    "lecture": 15,
+    "placement": "end of Section 4",
+    "title": "Lesson 15: Pre-Retrieval Access Control & Freshness Boosts (2027)",
+    "resources": [
+      "Lesson_15_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "Keep lesson15 until processing is confirmed"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 15 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 15 Cheat Sheet: Access Control and Freshness</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 4, Lesson 15</div>
+<h2>What each control does</h2>
+<table>
+<tr><th>Piece</th><th>Why it is written that way</th></tr>
+<tr><td>Role filter</td><td>Keeps a chunk only when the caller role is in allowed_roles. It runs before BM25 and dense ranking.</td></tr>
+<tr><td>Post-ranking filter</td><td>The failure case. The forbidden chunk is scored and printed, then dropped.</td></tr>
+<tr><td>Freshness boost</td><td>freshness = 0.5 ** (age_days / 180). boosted = rrf * (1 + freshness). As of 2027-01-15.</td></tr>
+<tr><td>Dense ranking</td><td>Lesson 13 concept embedding, a stand-in. Replace embed() with a learned model and keep cosine ranking.</td></tr>
+</table>
+<h2>Commands</h2>
+<pre>cd stages/stage-04/lesson-15
+uv sync
+uv run python -m guard.demo --view open --role contractor --query home
+uv run python -m guard.demo --view post --role contractor --query home
+uv run python -m guard.demo --view pre --role contractor --query home
+uv run python -m guard.demo --view pre --role admin --query home
+uv run python -m guard.demo --view fused --role employee --query wifi
+uv run python -m guard.demo --view fresh --role employee --query wifi
+uv run python -m guard.demo --view pre --role contractor --query wifi
+uv run pytest -v</pre>
+<h2>What the demos print</h2>
+<table>
+<tr><th>Run</th><th>Result</th></tr>
+<tr><td>Open, contractor, home</td><td>vpn-breakglass ranks first, rrf 0.0328, roles admin. Forbidden chunk ranked.</td></tr>
+<tr><td>Post, contractor, home</td><td>vpn-breakglass is printed at rank 1, then dropped. vpn-remote remains first.</td></tr>
+<tr><td>Pre, contractor, home</td><td>Removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025. vpn-remote ranks first, rrf 0.0164.</td></tr>
+<tr><td>Pre, admin, home</td><td>Removed before ranking: none. vpn-breakglass ranks first, because admin may read it.</td></tr>
+<tr><td>Fused, employee, wifi</td><td>wifi-staff-2025 ranks first, rrf 0.0328. wifi-staff is second, rrf 0.0323.</td></tr>
+<tr><td>Fresh, employee, wifi</td><td>wifi-staff moves first: age 13, freshness 0.9512, boosted 0.0629. Stale guide: age 685, freshness 0.0715, boosted 0.0351.</td></tr>
+<tr><td>Pre, contractor, wifi</td><td>Both staff guides are removed. No eligible chunk matches this query.</td></tr>
+<tr><td>Tests</td><td>10 passed.</td></tr>
+</table>
+</body></html>

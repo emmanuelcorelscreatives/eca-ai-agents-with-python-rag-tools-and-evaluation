@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 54,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Filter, Rank, Fuse, Then Boost",
+      "accent": "Filter",
+      "accent_color": "cyan",
+      "subtitle": "Freshness never restores a chunk the role filter removed"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "role",
+      "icon": "lucide:shield",
+      "color": "orange",
+      "label": "1. Role Filter",
+      "sublabel": "Keep allowed_roles for this caller",
+      "t_in": -1,
+      "x": 280,
+      "y": 330,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "rank",
+      "icon": "lucide:search",
+      "color": "cyan",
+      "label": "2. BM25 and Dense",
+      "sublabel": "Score only the eligible chunks",
+      "t_in": 8,
+      "x": 1120,
+      "y": 330,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "fuse",
+      "icon": "lucide:git-merge",
+      "color": "green",
+      "label": "3. Rank Fusion",
+      "sublabel": "Add 1 / (60 + rank)",
+      "t_in": 18,
+      "x": 280,
+      "y": 760,
+      "w": 640,
+      "h": 190
+    },
+    {
+      "id": "fresh",
+      "icon": "lucide:clock",
+      "color": "orange",
+      "label": "4. Freshness Boost",
+      "sublabel": "rrf times 1 plus freshness",
+      "t_in": 30,
+      "x": 1120,
+      "y": 760,
+      "w": 720,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "role",
+      "to": "rank",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 8.2
+    },
+    {
+      "from": "rank",
+      "to": "fuse",
+      "type": "curve",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "fuse",
+      "to": "fresh",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 30.2
+    }
+  ]
+}

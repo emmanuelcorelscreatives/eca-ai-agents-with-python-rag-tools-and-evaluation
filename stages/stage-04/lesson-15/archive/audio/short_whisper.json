@@ -1,0 +1,518 @@
+{
+  "text": " A contractor asks how to walk from home and hybrid search ranks an administrator VPN rule first. The roll filter removes that chunk before ranking, so VPN-remote comes first. Later, the freshness boost moves the current Wi-Fi guide ahead of the stale 2025 guide. The boost uses each guide's age and it never restores a chunk the roll filter removed.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 6.46,
+      "text": "A contractor asks how to walk from home and hybrid search ranks an administrator VPN rule first.",
+      "tokens": [
+        50363,
+        317,
+        17195,
+        7893,
+        703,
+        284,
+        2513,
+        422,
+        1363,
+        290,
+        14554,
+        2989,
+        9803,
+        281,
+        18382,
+        21669,
+        3896,
+        717,
+        13,
+        50719
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.25013017065731097,
+      "compression_ratio": 1.5863636363636364,
+      "no_speech_prob": 0.007650787476450205,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.32,
+          "probability": 0.959168016910553
+        },
+        {
+          "word": " contractor",
+          "start": 0.32,
+          "end": 0.66,
+          "probability": 0.9872071146965027
+        },
+        {
+          "word": " asks",
+          "start": 0.66,
+          "end": 1.28,
+          "probability": 0.9881755113601685
+        },
+        {
+          "word": " how",
+          "start": 1.28,
+          "end": 1.66,
+          "probability": 0.9522907137870789
+        },
+        {
+          "word": " to",
+          "start": 1.66,
+          "end": 1.86,
+          "probability": 0.9984954595565796
+        },
+        {
+          "word": " walk",
+          "start": 1.86,
+          "end": 2.06,
+          "probability": 0.7084645628929138
+        },
+        {
+          "word": " from",
+          "start": 2.06,
+          "end": 2.26,
+          "probability": 0.9954741597175598
+        },
+        {
+          "word": " home",
+          "start": 2.26,
+          "end": 2.5,
+          "probability": 0.9986467957496643
+        },
+        {
+          "word": " and",
+          "start": 2.5,
+          "end": 3.32,
+          "probability": 0.534611701965332
+        },
+        {
+          "word": " hybrid",
+          "start": 3.32,
+          "end": 3.68,
+          "probability": 0.9151212573051453
+        },
+        {
+          "word": " search",
+          "start": 3.68,
+          "end": 3.98,
+          "probability": 0.9716324210166931
+        },
+        {
+          "word": " ranks",
+          "start": 3.98,
+          "end": 4.44,
+          "probability": 0.9916097521781921
+        },
+        {
+          "word": " an",
+          "start": 4.44,
+          "end": 4.66,
+          "probability": 0.9703868627548218
+        },
+        {
+          "word": " administrator",
+          "start": 4.66,
+          "end": 5.22,
+          "probability": 0.5241736173629761
+        },
+        {
+          "word": " VPN",
+          "start": 5.22,
+          "end": 5.62,
+          "probability": 0.8222283720970154
+        },
+        {
+          "word": " rule",
+          "start": 5.62,
+          "end": 6.1,
+          "probability": 0.9428665041923523
+        },
+        {
+          "word": " first.",
+          "start": 6.1,
+          "end": 6.46,
+          "probability": 0.984696626663208
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.3,
+      "end": 12.7,
+      "text": "The roll filter removes that chunk before ranking, so VPN-remote comes first.",
+      "tokens": [
+        50719,
+        383,
+        4836,
+        8106,
+        20694,
+        326,
+        16058,
+        878,
+        12759,
+        11,
+        523,
+        21669,
+        12,
+        47960,
+        2058,
+        717,
+        13,
+        51033
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.25013017065731097,
+      "compression_ratio": 1.5863636363636364,
+      "no_speech_prob": 0.007650787476450205,
+      "words": [
+        {
+          "word": " The",
+          "start": 7.3,
+          "end": 7.52,
+          "probability": 0.9886666536331177
+        },
+        {
+          "word": " roll",
+          "start": 7.52,
+          "end": 7.72,
+          "probability": 0.5918761491775513
+        },
+        {
+          "word": " filter",
+          "start": 7.72,
+          "end": 7.98,
+          "probability": 0.9691145420074463
+        },
+        {
+          "word": " removes",
+          "start": 7.98,
+          "end": 8.5,
+          "probability": 0.9955442547798157
+        },
+        {
+          "word": " that",
+          "start": 8.5,
+          "end": 8.76,
+          "probability": 0.9757218956947327
+        },
+        {
+          "word": " chunk",
+          "start": 8.76,
+          "end": 9.0,
+          "probability": 0.9892451763153076
+        },
+        {
+          "word": " before",
+          "start": 9.0,
+          "end": 9.32,
+          "probability": 0.99689120054245
+        },
+        {
+          "word": " ranking,",
+          "start": 9.32,
+          "end": 9.68,
+          "probability": 0.9779388904571533
+        },
+        {
+          "word": " so",
+          "start": 10.48,
+          "end": 10.64,
+          "probability": 0.9918516278266907
+        },
+        {
+          "word": " VPN",
+          "start": 10.64,
+          "end": 11.02,
+          "probability": 0.9690620303153992
+        },
+        {
+          "word": "-remote",
+          "start": 11.02,
+          "end": 11.86,
+          "probability": 0.6703371107578278
+        },
+        {
+          "word": " comes",
+          "start": 11.86,
+          "end": 12.3,
+          "probability": 0.9862571358680725
+        },
+        {
+          "word": " first.",
+          "start": 12.3,
+          "end": 12.7,
+          "probability": 0.9984943866729736
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 13.56,
+      "end": 19.36,
+      "text": "Later, the freshness boost moves the current Wi-Fi guide ahead of the stale 2025 guide.",
+      "tokens": [
+        51033,
+        11450,
+        11,
+        262,
+        4713,
+        1108,
+        5750,
+        6100,
+        262,
+        1459,
+        11759,
+        12,
+        10547,
+        5698,
+        4058,
+        286,
+        262,
+        39985,
+        32190,
+        5698,
+        13,
+        51367
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.25013017065731097,
+      "compression_ratio": 1.5863636363636364,
+      "no_speech_prob": 0.007650787476450205,
+      "words": [
+        {
+          "word": " Later,",
+          "start": 13.56,
+          "end": 13.88,
+          "probability": 0.9906833171844482
+        },
+        {
+          "word": " the",
+          "start": 14.5,
+          "end": 14.7,
+          "probability": 0.9888127446174622
+        },
+        {
+          "word": " freshness",
+          "start": 14.7,
+          "end": 15.18,
+          "probability": 0.9235177934169769
+        },
+        {
+          "word": " boost",
+          "start": 15.18,
+          "end": 15.44,
+          "probability": 0.9073382616043091
+        },
+        {
+          "word": " moves",
+          "start": 15.44,
+          "end": 15.86,
+          "probability": 0.991389811038971
+        },
+        {
+          "word": " the",
+          "start": 15.86,
+          "end": 16.06,
+          "probability": 0.9964587092399597
+        },
+        {
+          "word": " current",
+          "start": 16.06,
+          "end": 16.32,
+          "probability": 0.9776900410652161
+        },
+        {
+          "word": " Wi",
+          "start": 16.32,
+          "end": 16.58,
+          "probability": 0.6794705986976624
+        },
+        {
+          "word": "-Fi",
+          "start": 16.58,
+          "end": 16.84,
+          "probability": 0.9774740040302277
+        },
+        {
+          "word": " guide",
+          "start": 16.84,
+          "end": 17.12,
+          "probability": 0.9534450769424438
+        },
+        {
+          "word": " ahead",
+          "start": 17.12,
+          "end": 17.52,
+          "probability": 0.9937611222267151
+        },
+        {
+          "word": " of",
+          "start": 17.52,
+          "end": 17.72,
+          "probability": 0.9981714487075806
+        },
+        {
+          "word": " the",
+          "start": 17.72,
+          "end": 17.86,
+          "probability": 0.9917421340942383
+        },
+        {
+          "word": " stale",
+          "start": 17.86,
+          "end": 18.12,
+          "probability": 0.3783169686794281
+        },
+        {
+          "word": " 2025",
+          "start": 18.12,
+          "end": 18.62,
+          "probability": 0.990148663520813
+        },
+        {
+          "word": " guide.",
+          "start": 18.62,
+          "end": 19.36,
+          "probability": 0.9846488833427429
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 20.3,
+      "end": 25.06,
+      "text": "The boost uses each guide's age and it never restores a chunk the roll filter removed.",
+      "tokens": [
+        51367,
+        383,
+        5750,
+        3544,
+        1123,
+        5698,
+        338,
+        2479,
+        290,
+        340,
+        1239,
+        45815,
+        257,
+        16058,
+        262,
+        4836,
+        8106,
+        4615,
+        13,
+        51647
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.25013017065731097,
+      "compression_ratio": 1.5863636363636364,
+      "no_speech_prob": 0.007650787476450205,
+      "words": [
+        {
+          "word": " The",
+          "start": 20.3,
+          "end": 20.44,
+          "probability": 0.9949280023574829
+        },
+        {
+          "word": " boost",
+          "start": 20.44,
+          "end": 20.64,
+          "probability": 0.9861046671867371
+        },
+        {
+          "word": " uses",
+          "start": 20.64,
+          "end": 21.08,
+          "probability": 0.9986146688461304
+        },
+        {
+          "word": " each",
+          "start": 21.08,
+          "end": 21.36,
+          "probability": 0.9972649812698364
+        },
+        {
+          "word": " guide's",
+          "start": 21.36,
+          "end": 21.8,
+          "probability": 0.9847253262996674
+        },
+        {
+          "word": " age",
+          "start": 21.8,
+          "end": 22.02,
+          "probability": 0.8578614592552185
+        },
+        {
+          "word": " and",
+          "start": 22.02,
+          "end": 22.76,
+          "probability": 0.7624450922012329
+        },
+        {
+          "word": " it",
+          "start": 22.76,
+          "end": 22.86,
+          "probability": 0.9937006235122681
+        },
+        {
+          "word": " never",
+          "start": 22.86,
+          "end": 23.1,
+          "probability": 0.9992885589599609
+        },
+        {
+          "word": " restores",
+          "start": 23.1,
+          "end": 23.48,
+          "probability": 0.9965769648551941
+        },
+        {
+          "word": " a",
+          "start": 23.48,
+          "end": 23.72,
+          "probability": 0.5342922210693359
+        },
+        {
+          "word": " chunk",
+          "start": 23.72,
+          "end": 23.94,
+          "probability": 0.9995631575584412
+        },
+        {
+          "word": " the",
+          "start": 23.94,
+          "end": 24.16,
+          "probability": 0.9926723837852478
+        },
+        {
+          "word": " roll",
+          "start": 24.16,
+          "end": 24.3,
+          "probability": 0.9820663928985596
+        },
+        {
+          "word": " filter",
+          "start": 24.3,
+          "end": 24.64,
+          "probability": 0.9991974234580994
+        },
+        {
+          "word": " removed.",
+          "start": 24.64,
+          "end": 25.06,
+          "probability": 0.996831476688385
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

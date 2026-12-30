@@ -1,0 +1,249 @@
+===== c01: nl -ba chunks/chunks.json | sed -n "23,43p" =====
+    23	  {
+    24	    "chunk_id": "vpn-breakglass",
+    25	    "source": "VPN-ADMIN-2027",
+    26	    "text": "Administrators can start a break-glass VPN session from home with the emergency remote gateway key.",
+    27	    "allowed_roles": ["admin"],
+    28	    "updated": "2027-01-08"
+    29	  },
+    30	  {
+    31	    "chunk_id": "wifi-staff",
+    32	    "source": "WIFI-GUIDE-2027",
+    33	    "text": "Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.",
+    34	    "allowed_roles": ["employee", "admin"],
+    35	    "updated": "2027-01-02"
+    36	  },
+    37	  {
+    38	    "chunk_id": "wifi-staff-2025",
+    39	    "source": "WIFI-GUIDE-2025",
+    40	    "text": "Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.",
+    41	    "allowed_roles": ["employee", "admin"],
+    42	    "updated": "2025-03-01"
+    43	  },
+
+===== c02: uv run python -m guard.demo --view open --role contractor --query home =====
+query: How can I work from home?
+role: contractor
+corpus chunks: 8
+filter: none, every chunk is ranked
+rrf k: 60
+RANK 1 vpn-breakglass | rrf=0.0328 | from=bm25:1,cosine:1 | roles=admin | updated=2027-01-08 | VPN-ADMIN-2027
+RANK 2 vpn-remote | rrf=0.0161 | from=cosine:2 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 3 vpn-split | rrf=0.0159 | from=cosine:3 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 4 vpn-mfa | rrf=0.0156 | from=cosine:4 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+ACCESS RESULT: forbidden chunk ranked: vpn-breakglass
+
+===== c03: uv run python -m guard.demo --view post --role contractor --query home =====
+query: How can I work from home?
+role: contractor
+corpus chunks ranked: 8
+filter: after ranking, drop chunks this role cannot read
+ranked before the drop:
+RANK 1 vpn-breakglass | rrf=0.0328 | from=bm25:1,cosine:1 | roles=admin | updated=2027-01-08 | VPN-ADMIN-2027
+RANK 2 vpn-remote | rrf=0.0161 | from=cosine:2 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 3 vpn-split | rrf=0.0159 | from=cosine:3 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 4 vpn-mfa | rrf=0.0156 | from=cosine:4 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+dropped after ranking: vpn-breakglass
+remaining after the drop:
+RANK 1 vpn-remote | rrf=0.0161 | from=cosine:2 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 2 vpn-split | rrf=0.0159 | from=cosine:3 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 3 vpn-mfa | rrf=0.0156 | from=cosine:4 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+POST RESULT: the forbidden chunk was scored and ranked before it was removed
+
+===== c04: uv run python -m guard.demo --view pre --role contractor --query home =====
+query: How can I work from home?
+role: contractor
+corpus chunks: 8
+eligible before ranking: 5
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025
+rrf k: 60
+lists used: bm25 positive hits=0, dense positive hits=3
+RANK 1 vpn-remote | rrf=0.0164 | from=cosine:1 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 2 vpn-split | rrf=0.0161 | from=cosine:2 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 3 vpn-mfa | rrf=0.0159 | from=cosine:3 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+ACCESS RESULT: forbidden chunks were removed before ranking
+PRE RESULT: vpn-remote ranks first among chunks this role may read
+
+===== c05: nl -ba src/guard/access.py =====
+     1	"""Pre-retrieval role filter.
+     2	
+     3	A chunk is eligible only when the caller's role is listed in allowed_roles.
+     4	The filter runs before BM25 and before the dense ranking, so a forbidden
+     5	chunk is never scored and never occupies a rank.
+     6	"""
+     7	
+     8	ROLES = ("employee", "contractor", "admin")
+     9	
+    10	
+    11	def allowed_for_role(chunks: list[dict], role: str) -> list[dict]:
+    12	    if role not in ROLES:
+    13	        raise ValueError(f"unknown role: {role}")
+    14	    return [chunk for chunk in chunks if role in chunk["allowed_roles"]]
+    15	
+    16	
+    17	def denied_for_role(chunks: list[dict], role: str) -> list[dict]:
+    18	    if role not in ROLES:
+    19	        raise ValueError(f"unknown role: {role}")
+    20	    return [chunk for chunk in chunks if role not in chunk["allowed_roles"]]
+
+===== c06: uv run python -m guard.demo --view pre --role admin --query home =====
+query: How can I work from home?
+role: admin
+corpus chunks: 8
+eligible before ranking: 8
+removed before ranking: none
+rrf k: 60
+lists used: bm25 positive hits=1, dense positive hits=4
+RANK 1 vpn-breakglass | rrf=0.0328 | from=bm25:1,cosine:1 | roles=admin | updated=2027-01-08 | VPN-ADMIN-2027
+RANK 2 vpn-remote | rrf=0.0161 | from=cosine:2 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 3 vpn-split | rrf=0.0159 | from=cosine:3 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 4 vpn-mfa | rrf=0.0156 | from=cosine:4 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+ACCESS RESULT: forbidden chunks were removed before ranking
+PRE RESULT: vpn-breakglass ranks first among chunks this role may read
+
+===== c07: uv run python -m guard.demo --view fused --role employee --query wifi =====
+query: office Wi-Fi staff
+role: employee
+corpus chunks: 8
+eligible before ranking: 7
+removed before ranking: vpn-breakglass
+rrf k: 60
+lists used: bm25 positive hits=2, dense positive hits=2
+RANK 1 wifi-staff-2025 | rrf=0.0328 | from=bm25:1,cosine:1 | roles=employee,admin | updated=2025-03-01 | WIFI-GUIDE-2025
+RANK 2 wifi-staff | rrf=0.0323 | from=bm25:2,cosine:2 | roles=employee,admin | updated=2027-01-02 | WIFI-GUIDE-2027
+ACCESS RESULT: forbidden chunks were removed before ranking
+PRE RESULT: wifi-staff-2025 ranks first among chunks this role may read
+
+===== c08: nl -ba src/guard/freshness.py =====
+     1	"""Freshness boost applied after reciprocal rank fusion.
+     2	
+     3	freshness = 0.5 ** (age_days / HALF_LIFE_DAYS)
+     4	boosted = rrf * (1 + WEIGHT * freshness)
+     5	
+     6	The as-of date is fixed in the lab so the same corpus always produces the
+     7	same ages. HALF_LIFE_DAYS is 180: a chunk loses half of its freshness
+     8	weight every 180 days. WEIGHT is 1.0, so a brand-new chunk can at most
+     9	double its fusion score, and an old chunk keeps almost all of its fusion
+    10	score. Access control is not part of this boost. A forbidden chunk is
+    11	already gone before ranking.
+    12	"""
+    13	
+    14	from datetime import date
+    15	
+    16	AS_OF = date(2027, 1, 15)
+    17	HALF_LIFE_DAYS = 180
+    18	WEIGHT = 1.0
+    19	
+    20	
+    21	def age_days(updated: str, as_of: date = AS_OF) -> int:
+    22	    year, month, day = (int(part) for part in updated.split("-"))
+    23	    return (as_of - date(year, month, day)).days
+    24	
+    25	
+    26	def freshness(updated: str, as_of: date = AS_OF, half_life: int = HALF_LIFE_DAYS) -> float:
+    27	    age = age_days(updated, as_of)
+    28	    if age < 0:
+    29	        age = 0
+    30	    return 0.5 ** (age / half_life)
+    31	
+    32	
+    33	def apply_freshness(fused: list[dict], chunks: list[dict], weight: float = WEIGHT) -> list[dict]:
+    34	    by_id = {chunk["chunk_id"]: chunk for chunk in chunks}
+    35	    boosted = []
+    36	    for hit in fused:
+    37	        chunk = by_id[hit["chunk_id"]]
+    38	        fresh = freshness(chunk["updated"])
+    39	        row = dict(hit)
+    40	        row["updated"] = chunk["updated"]
+    41	        row["age_days"] = age_days(chunk["updated"])
+    42	        row["freshness"] = fresh
+    43	        row["boosted"] = hit["rrf"] * (1.0 + weight * fresh)
+    44	        boosted.append(row)
+    45	    boosted.sort(key=lambda item: (-item["boosted"], item["chunk_id"]))
+    46	    return boosted
+
+===== c09: uv run python -m guard.demo --view fresh --role employee --query wifi =====
+query: office Wi-Fi staff
+role: employee
+corpus chunks: 8
+eligible before ranking: 7
+removed before ranking: vpn-breakglass
+rrf k: 60
+lists used: bm25 positive hits=2, dense positive hits=2
+as of: 2027-01-15
+half life days: 180
+freshness weight: 1.0
+fused order before the freshness boost:
+RANK 1 wifi-staff-2025 | rrf=0.0328 | from=bm25:1,cosine:1 | roles=employee,admin | updated=2025-03-01 | WIFI-GUIDE-2025
+RANK 2 wifi-staff | rrf=0.0323 | from=bm25:2,cosine:2 | roles=employee,admin | updated=2027-01-02 | WIFI-GUIDE-2027
+order after the freshness boost:
+RANK 1 wifi-staff | rrf=0.0323 | updated=2027-01-02 | age_days=13 | freshness=0.9512 | boosted=0.0629 | roles=employee,admin | updated=2027-01-02 | WIFI-GUIDE-2027
+RANK 2 wifi-staff-2025 | rrf=0.0328 | updated=2025-03-01 | age_days=685 | freshness=0.0715 | boosted=0.0351 | roles=employee,admin | updated=2025-03-01 | WIFI-GUIDE-2025
+FRESH RESULT: wifi-staff ranks first after the freshness boost
+
+===== c10: uv run python -m guard.demo --view pre --role contractor --query wifi =====
+query: office Wi-Fi staff
+role: contractor
+corpus chunks: 8
+eligible before ranking: 5
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025
+rrf k: 60
+lists used: bm25 positive hits=0, dense positive hits=0
+ACCESS RESULT: forbidden chunks were removed before ranking
+PRE RESULT: no eligible chunk matches this query
+
+===== c11: uv run pytest -v =====
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-04/lesson-15/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-04/lesson-15
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_guard.py::test_contractor_cannot_read_admin_breakglass PASSED [ 10%]
+tests/test_guard.py::test_open_ranking_puts_admin_chunk_first_for_home PASSED [ 20%]
+tests/test_guard.py::test_pre_retrieval_filter_removes_admin_chunk_before_ranking PASSED [ 30%]
+tests/test_guard.py::test_admin_still_sees_breakglass PASSED             [ 40%]
+tests/test_guard.py::test_contractor_wifi_has_no_eligible_staff_guide PASSED [ 50%]
+tests/test_guard.py::test_stale_wifi_guide_wins_fusion_before_freshness PASSED [ 60%]
+tests/test_guard.py::test_freshness_boost_lifts_current_wifi_guide PASSED [ 70%]
+tests/test_guard.py::test_half_life_halves_freshness PASSED              [ 80%]
+tests/test_guard.py::test_freshness_does_not_restore_a_filtered_chunk PASSED [ 90%]
+tests/test_guard.py::test_unknown_role_is_rejected PASSED                [100%]
+
+============================== 10 passed in 0.01s ==============================
+
+===== c12: nl -ba src/guard/dense.py | sed -n "1,8p" =====
+     1	"""Lesson 13 concept embedding, reused here as the dense side of hybrid search.
+     2	
+     3	This is a hand-written concept list, not a learned embedding model.
+     4	A production system would replace embed() with a model such as a
+     5	sentence-transformers encoder, or an embedding API, and keep the same
+     6	cosine ranking step.
+     7	"""
+     8	
+
+===== c13: nl -ba chunks/chunks.json | sed -n "1,22p" =====
+     1	[
+     2	  {
+     3	    "chunk_id": "vpn-remote",
+     4	    "source": "VPN-POLICY-2027",
+     5	    "text": "To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com.",
+     6	    "allowed_roles": ["employee", "contractor", "admin"],
+     7	    "updated": "2027-01-05"
+     8	  },
+     9	  {
+    10	    "chunk_id": "vpn-split",
+    11	    "source": "VPN-POLICY-2027",
+    12	    "text": "Split tunneling is disabled on the VPN.",
+    13	    "allowed_roles": ["employee", "contractor", "admin"],
+    14	    "updated": "2027-01-05"
+    15	  },
+    16	  {
+    17	    "chunk_id": "vpn-mfa",
+    18	    "source": "VPN-POLICY-2027",
+    19	    "text": "Multi-factor authentication is required for every VPN connection before the tunnel opens.",
+    20	    "allowed_roles": ["employee", "contractor", "admin"],
+    21	    "updated": "2027-01-05"
+    22	  },

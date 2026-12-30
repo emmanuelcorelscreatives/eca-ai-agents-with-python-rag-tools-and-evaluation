@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 50,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Check the Badge Before the Shelf",
+      "accent": "Badge",
+      "accent_color": "cyan",
+      "subtitle": "Permission is checked before folders are pulled"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "badge",
+      "icon": "lucide:id-card",
+      "color": "cyan",
+      "label": "Badge at the Door",
+      "sublabel": "The role is known before the search",
+      "t_in": -1,
+      "x": 300,
+      "y": 340,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "ok",
+      "icon": "lucide:folder-open",
+      "color": "green",
+      "label": "Allowed Folders",
+      "sublabel": "Only these reach the desk",
+      "t_in": 8,
+      "x": 1120,
+      "y": 340,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "sealed",
+      "icon": "lucide:lock",
+      "color": "orange",
+      "label": "Sealed Admin Folder",
+      "sublabel": "Never pulled for a contractor",
+      "t_in": 16,
+      "x": 300,
+      "y": 760,
+      "w": 700,
+      "h": 190
+    },
+    {
+      "id": "new",
+      "icon": "lucide:clock",
+      "color": "green",
+      "label": "Newer Edition",
+      "sublabel": "Preferred among allowed guides",
+      "t_in": 28,
+      "x": 1140,
+      "y": 760,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "badge",
+      "to": "ok",
+      "type": "straight",
+      "color": "green",
+      "t_in": 8.2
+    },
+    {
+      "from": "badge",
+      "to": "sealed",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 16.2
+    },
+    {
+      "from": "ok",
+      "to": "new",
+      "type": "curve",
+      "color": "green",
+      "t_in": 28.2
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 26,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Check the Role Before the Rank",
+      "accent": "Role",
+      "accent_color": "cyan",
+      "subtitle": "Then let freshness lift the current guide"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "leak",
+      "icon": "lucide:lock",
+      "color": "orange",
+      "label": "Admin Rule First",
+      "sublabel": "Contractor should not see it",
+      "t_in": -1,
+      "x": 280,
+      "y": 540,
+      "w": 620,
+      "h": 200
+    },
+    {
+      "id": "pre",
+      "icon": "lucide:shield",
+      "color": "cyan",
+      "label": "Filter Before Rank",
+      "sublabel": "vpn-remote becomes first",
+      "t_in": 4,
+      "x": 980,
+      "y": 540,
+      "w": 640,
+      "h": 200
+    },
+    {
+      "id": "fresh",
+      "icon": "lucide:clock",
+      "color": "green",
+      "label": "Freshness Boost",
+      "sublabel": "Current Wi-Fi guide moves up",
+      "t_in": 9,
+      "x": 1680,
+      "y": 540,
+      "w": 620,
+      "h": 200
+    }
+  ],
+  "connectors": [
+    {
+      "from": "leak",
+      "to": "pre",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 4.2
+    },
+    {
+      "from": "pre",
+      "to": "fresh",
+      "type": "straight",
+      "color": "green",
+      "t_in": 9.2
+    }
+  ]
+}

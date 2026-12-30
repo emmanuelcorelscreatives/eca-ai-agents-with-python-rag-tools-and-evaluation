@@ -1,0 +1,378 @@
+{
+ "beats": [
+  {
+   "id": "b01a",
+   "start": 0,
+   "end": 22.96,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c13"
+    ],
+    [
+     "prime",
+     "c01"
+    ],
+    [
+     "run",
+     "c02",
+     4.2
+    ]
+   ]
+  },
+  {
+   "id": "b01b",
+   "start": 22.96,
+   "end": 41.58,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c13"
+    ],
+    [
+     "prime",
+     "c01"
+    ],
+    [
+     "prime",
+     "c02"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "start": 41.58,
+   "end": 99.49,
+   "kind": "motion",
+   "spec": "specs/s02.json"
+  },
+  {
+   "id": "b03a",
+   "start": 99.49,
+   "end": 121.74,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c13"
+    ],
+    [
+     "prime",
+     "c01"
+    ]
+   ]
+  },
+  {
+   "id": "b03b",
+   "start": 121.74,
+   "end": 141.46,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c13"
+    ],
+    [
+     "prime",
+     "c01"
+    ],
+    [
+     "run",
+     "c02",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "b03c",
+   "start": 141.46,
+   "end": 161.54,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c13"
+    ],
+    [
+     "prime",
+     "c01"
+    ],
+    [
+     "prime",
+     "c02"
+    ],
+    [
+     "run",
+     "c03",
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "start": 161.54,
+   "end": 208.59,
+   "kind": "motion",
+   "spec": "specs/s04.json"
+  },
+  {
+   "id": "b05",
+   "start": 208.59,
+   "end": 259.46,
+   "kind": "motion",
+   "spec": "specs/s05.json"
+  },
+  {
+   "id": "b06",
+   "start": 259.46,
+   "end": 313.42,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c13"
+    ],
+    [
+     "prime",
+     "c01"
+    ],
+    [
+     "run",
+     "c05",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "b07a",
+   "start": 313.42,
+   "end": 347.54,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c01"
+    ],
+    [
+     "prime",
+     "c05"
+    ],
+    [
+     "run",
+     "c04",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "b07b",
+   "start": 347.54,
+   "end": 363.12,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c05"
+    ],
+    [
+     "prime",
+     "c04"
+    ],
+    [
+     "run",
+     "c06",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "b08",
+   "start": 363.12,
+   "end": 427.44,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c13"
+    ],
+    [
+     "prime",
+     "c01"
+    ],
+    [
+     "prime",
+     "c05"
+    ],
+    [
+     "run",
+     "c08",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "b09",
+   "start": 427.44,
+   "end": 480.87,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c08"
+    ],
+    [
+     "prime",
+     "c01"
+    ],
+    [
+     "run",
+     "c07",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "b10",
+   "start": 480.87,
+   "end": 501.66,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c08"
+    ],
+    [
+     "prime",
+     "c01"
+    ],
+    [
+     "prime",
+     "c07"
+    ],
+    [
+     "banner",
+     1.2,
+     "PAUSE AND PREDICT"
+    ]
+   ]
+  },
+  {
+   "id": "b11a",
+   "start": 501.66,
+   "end": 548.06,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c08"
+    ],
+    [
+     "prime",
+     "c07"
+    ],
+    [
+     "run",
+     "c09",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "b11b",
+   "start": 548.06,
+   "end": 559.92,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c08"
+    ],
+    [
+     "prime",
+     "c09"
+    ],
+    [
+     "run",
+     "c10",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "b11c",
+   "start": 559.92,
+   "end": 566.28,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c09"
+    ],
+    [
+     "prime",
+     "c10"
+    ],
+    [
+     "run",
+     "c11",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "b12",
+   "start": 566.28,
+   "end": 627.06,
+   "kind": "motion",
+   "spec": "specs/s12.json"
+  },
+  {
+   "id": "b13",
+   "start": 627.06,
+   "end": 683.69,
+   "kind": "recap",
+   "segments": [
+    [
+     "b01a",
+     8
+    ],
+    [
+     "b03b",
+     6
+    ],
+    [
+     "b03c",
+     8
+    ],
+    [
+     "b04",
+     30
+    ],
+    [
+     "b06",
+     4
+    ],
+    [
+     "b07a",
+     6
+    ],
+    [
+     "b09",
+     6
+    ],
+    [
+     "b11a",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "b14",
+   "start": 683.69,
+   "end": 690.705,
+   "kind": "outro"
+  }
+ ]
+}

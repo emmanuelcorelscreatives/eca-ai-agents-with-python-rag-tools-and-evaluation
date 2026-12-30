@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 60,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 15: Access Before Ranking",
+      "accent": "Access",
+      "accent_color": "cyan",
+      "subtitle": "Role filters run before BM25 and dense ranking, then freshness reorders allowed hits"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hyb",
+      "icon": "lucide:git-merge",
+      "color": "cyan",
+      "label": "Lesson 14 Hybrid",
+      "sublabel": "BM25, dense ranks, and fusion",
+      "t_in": -1,
+      "x": 340,
+      "y": 340,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "acl",
+      "icon": "lucide:shield",
+      "color": "orange",
+      "label": "Role Filter First",
+      "sublabel": "Drop chunks this role cannot read",
+      "t_in": 8,
+      "x": 1240,
+      "y": 340,
+      "w": 740,
+      "h": 180
+    },
+    {
+      "id": "rank",
+      "icon": "lucide:search",
+      "color": "cyan",
+      "label": "Rank Allowed Chunks",
+      "sublabel": "Forbidden chunks are never scored",
+      "t_in": 20,
+      "x": 340,
+      "y": 760,
+      "w": 720,
+      "h": 190
+    },
+    {
+      "id": "fresh",
+      "icon": "lucide:clock",
+      "color": "green",
+      "label": "Freshness Boost",
+      "sublabel": "Newer allowed guides can move up",
+      "t_in": 34,
+      "x": 1240,
+      "y": 760,
+      "w": 720,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "hyb",
+      "to": "acl",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.2
+    },
+    {
+      "from": "acl",
+      "to": "rank",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 20.2
+    },
+    {
+      "from": "rank",
+      "to": "fresh",
+      "type": "straight",
+      "color": "green",
+      "t_in": 34.2
+    }
+  ]
+}

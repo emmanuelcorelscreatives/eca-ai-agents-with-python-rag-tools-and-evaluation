@@ -1,0 +1,1 @@
+A contractor asks how to work from home, and hybrid search ranks an administrator VPN rule first. The role filter removes that chunk before ranking, so vpn-remote comes first. Later, the freshness boost moves the current Wi-Fi guide ahead of the stale 2025 guide. The boost uses each guide's age, and it never restores a chunk the role filter removed.

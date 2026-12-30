@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 64,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "Filter in the query; the dense embedding is still the Lesson 13 stand-in"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "q",
+      "icon": "lucide:shield",
+      "color": "orange",
+      "label": "Filter in the Query",
+      "sublabel": "Qdrant, pgvector, or OpenSearch",
+      "t_in": -1,
+      "x": 300,
+      "y": 330,
+      "w": 720,
+      "h": 180
+    },
+    {
+      "id": "id",
+      "icon": "lucide:id-card",
+      "color": "cyan",
+      "label": "Signed-in Identity",
+      "sublabel": "Do not trust a role in the question",
+      "t_in": 6,
+      "x": 1160,
+      "y": 330,
+      "w": 740,
+      "h": 180
+    },
+    {
+      "id": "fresh",
+      "icon": "lucide:clock",
+      "color": "green",
+      "label": "Boost Allowed Hits",
+      "sublabel": "Half-life decay after fusion",
+      "t_in": 14,
+      "x": 300,
+      "y": 760,
+      "w": 700,
+      "h": 190
+    },
+    {
+      "id": "dense",
+      "icon": "lucide:binary",
+      "color": "cyan",
+      "label": "Dense Stand-In",
+      "sublabel": "Replace embed with a learned model",
+      "t_in": 24,
+      "x": 1160,
+      "y": 760,
+      "w": 740,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "q",
+      "to": "id",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    },
+    {
+      "from": "q",
+      "to": "fresh",
+      "type": "curve",
+      "color": "green",
+      "t_in": 14.2
+    },
+    {
+      "from": "fresh",
+      "to": "dense",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 24.2
+    }
+  ]
+}
