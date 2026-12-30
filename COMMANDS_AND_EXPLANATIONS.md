@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 and 29. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29 and 30. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -43,6 +43,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 27: Type-Safe Agents with PydanticAI 2.x: Typed Agents, Dependency Injection & Structured Results](#lesson-27-type-safe-agents-with-pydanticai-2x-typed-agents-dependency-injection--structured-results)
 - [Lesson 28: PydanticAI Deferred Tool Approvals: Holding Write Actions for Review](#lesson-28-pydanticai-deferred-tool-approvals-holding-write-actions-for-review)
 - [Lesson 29: Stateful Workflows with LangGraph 1.3.x: Directed State Graphs, Nodes & Conditional Edges](#lesson-29-stateful-workflows-with-langgraph-13x-directed-state-graphs-nodes--conditional-edges)
+- [Lesson 30: LangGraph SQLite/PostgreSQL Checkpointing & Crash Recovery](#lesson-30-langgraph-sqlitepostgresql-checkpointing--crash-recovery)
 
 ## Environment Setup
 
@@ -10347,3 +10348,227 @@ The unknown case looks up `vpn`, finds no article, and takes the missing node. T
 ### Production mapping
 
 This lab keeps state in memory for one invoke. A production workflow can pause, crash, or wait for a person, so the state must be saved by a checkpointer. That is the next lesson. Keep the router small and deterministic. If the router reads a field that a node did not write, the edge can choose the wrong track. Record the path, because the path shows which nodes actually ran. Do not treat a missing article as an answered ticket. A graph makes the branch visible. It does not make the article true.
+
+## Lesson 30: LangGraph SQLite/PostgreSQL Checkpointing & Crash Recovery
+
+Folder: `stages/stage-07/lesson-30/`
+
+This is the fourth lesson of Stage 7. Lesson 29 built a directed state graph for the help-desk flow and kept state in memory for one invoke. If the process stopped, the next invoke started over. Lesson 30 saves each step to SQLite and resumes the same thread after a simulated crash.
+
+Without a checkpointer, the memory crash says `simulated crash after lookup`, the memory checkpoint says `No checkpointer set`, and the memory result says `crash left no saved thread`.
+
+The lab keeps `langgraph==1.3.6` and installs `langgraph-checkpoint-sqlite==3.2.0`. It also installs `langgraph-checkpoint-postgres==3.3.1` so the production saver can be inspected. No PostgreSQL server is called.
+
+### Setup
+
+```bash
+cd stages/stage-07/lesson-30
+uv sync
+uv run python -m helpdesk_checkpoint.demo --case version
+```
+
+```text
+langgraph 1.3.6
+langgraph-checkpoint-sqlite 3.2.0
+langgraph-checkpoint-postgres 3.3.1
+```
+
+### Failure first: the in-memory crash
+
+```bash
+uv run python -m helpdesk_checkpoint.demo --case memory
+```
+
+```text
+MEMORY CRASH: simulated crash after lookup
+MEMORY CHECKPOINT: No checkpointer set
+MEMORY RESULT: crash left no saved thread
+```
+
+The graph is compiled with no checkpointer. `HELPDESK_CRASH=1` makes the answer node raise after lookup. Lookup did run, but nothing durable recorded it.
+
+### State, lookup, and the crash guard
+
+```python
+  1  """Help-desk state graph that can checkpoint to SQLite and resume after a crash."""
+  2  
+  3  import os
+  4  from typing import TypedDict
+  5  
+  6  from langgraph.graph import END, START, StateGraph
+  7  
+  8  from helpdesk_checkpoint.knowledge import lookup_article
+  9  
+ 10  
+ 11  class HelpDeskState(TypedDict):
+ 12      topic: str
+ 13      article: str
+ 14      route: str
+ 15      answer: str
+ 16      path: list[str]
+ 17  
+ 18  
+ 19  def lookup(state: HelpDeskState) -> dict:
+ 20      article = lookup_article(state["topic"])
+ 21      return {"article": article, "path": list(state.get("path", [])) + ["lookup"]}
+ 22  
+ 23  
+ 24  def route_after_lookup(state: HelpDeskState) -> str:
+ 25      if state["article"] == "not found":
+ 26          return "missing"
+ 27      return "answer"
+ 28  
+ 29  
+ 30  def crash_if_requested() -> None:
+ 31      if os.environ.get("HELPDESK_CRASH") == "1":
+ 32          raise RuntimeError("simulated crash after lookup")
+```
+
+Line 3 imports `os`, because the crash flag is an environment variable. Line 6 imports `END`, `START`, and `StateGraph`. Lines 11 through 16 define `HelpDeskState`. Lines 19 through 21 define `lookup`. Lines 24 through 27 define `route_after_lookup`. Lines 30 through 32 define `crash_if_requested`. Line 31 checks whether `HELPDESK_CRASH` equals `1`. Line 32 raises `RuntimeError`, `simulated crash after lookup`. The crash is a lab switch. It is not stored inside the state, so a later resume can turn it off.
+
+### Answer, missing, and compile with a checkpointer
+
+```python
+ 33  
+ 34  
+ 35  def answer(state: HelpDeskState) -> dict:
+ 36      crash_if_requested()
+ 37      return {
+ 38          "route": "answer",
+ 39          "answer": f"answered: {state['article']}",
+ 40          "path": list(state["path"]) + ["answer"],
+ 41      }
+ 42  
+ 43  
+ 44  def missing(state: HelpDeskState) -> dict:
+ 45      crash_if_requested()
+ 46      return {
+ 47          "route": "missing",
+ 48          "answer": f"no article for {state['topic']}",
+ 49          "path": list(state["path"]) + ["missing"],
+ 50      }
+ 51  
+ 52  
+ 53  def build_graph(checkpointer=None):
+ 54      builder = StateGraph(HelpDeskState)
+ 55      builder.add_node("lookup", lookup)
+ 56      builder.add_node("answer", answer)
+ 57      builder.add_node("missing", missing)
+ 58      builder.add_edge(START, "lookup")
+ 59      builder.add_conditional_edges(
+ 60          "lookup",
+ 61          route_after_lookup,
+ 62          {"answer": "answer", "missing": "missing"},
+ 63      )
+ 64      builder.add_edge("answer", END)
+ 65      builder.add_edge("missing", END)
+ 66      return builder.compile(checkpointer=checkpointer)
+ 67  
+ 68  
+ 69  START_STATE = {"topic": "printer", "article": "", "route": "", "answer": "", "path": []}
+ 70  THREAD = {"configurable": {"thread_id": "ticket-printer"}}
+```
+
+Line 36 calls `crash_if_requested` before the answer node writes its result. Line 45 does the same in the missing node. If the flag is on, the node stops before it records answer or missing. The lookup result is already checkpointed, because lookup finished in the previous step. Line 53 lets `build_graph` receive a checkpointer, and the default is `None`. That default is the in-memory failure. Line 66 returns `builder.compile(checkpointer=checkpointer)`. Lines 69 and 70 set the printer start state and the thread id `ticket-printer`.
+
+### SQLite crash keeps the lookup checkpoint
+
+```bash
+uv run python -m helpdesk_checkpoint.demo --case crash
+```
+
+```text
+SQLITE CRASH: simulated crash after lookup
+SQLITE THREAD: ticket-printer
+SQLITE NEXT: answer
+SQLITE PATH: ['lookup']
+SQLITE ARTICLE: The printer is offline until facilities replaces the toner.
+SQLITE FILE: out/checkpoints.sqlite
+SQLITE RESULT: lookup checkpoint survived the crash
+```
+
+The demo opens `out/checkpoints.sqlite` with `SqliteSaver.from_conn_string` and invokes the printer start state with thread `ticket-printer`. After the crash, next is `answer` and the path is `lookup`. The lookup checkpoint survived the crash.
+
+### Resume, history, and thread isolation
+
+```bash
+uv run python -m helpdesk_checkpoint.demo --case resume
+uv run python -m helpdesk_checkpoint.demo --case history
+```
+
+```text
+RESUME THREAD: ticket-printer
+RESUME NEXT: answer
+RESUME PATH BEFORE: ['lookup']
+RESUME ROUTE: answer
+RESUME ANSWER: answered: The printer is offline until facilities replaces the toner.
+RESUME PATH: ['lookup', 'answer']
+RESUME RESULT: resumed at answer without repeating lookup
+```
+
+```text
+HISTORY COUNT: 4
+HISTORY STEP: -1 NEXT: __start__ PATH: None
+HISTORY STEP: 0 NEXT: lookup PATH: []
+HISTORY STEP: 1 NEXT: answer PATH: ['lookup']
+HISTORY STEP: 2 NEXT: done PATH: ['lookup', 'answer']
+OTHER THREAD NEXT: ()
+OTHER THREAD VALUES: {}
+SQLITE TABLES: ['checkpoints', 'writes']
+SQLITE CHECKPOINTS: 4
+SQLITE THREADS: ['ticket-printer']
+```
+
+The resume opens the same SQLite file and thread `ticket-printer`. The crash flag is off. `invoke(None, THREAD)` continues at answer without repeating lookup. The resumed path is `lookup`, then `answer`. History count is 4. Another thread, `ticket-other`, has an empty next and empty values. The SQLite tables are `checkpoints` and `writes`.
+
+### Postgres swap, line by line
+
+```python
+  1  """Production swap from SqliteSaver to PostgresSaver.
+  2  
+  3  The lab does not open a PostgreSQL server. Both savers implement the same
+  4  checkpointer interface, so the graph compile call stays the same.
+  5  """
+  6  
+  7  # Local lab:
+  8  # from langgraph.checkpoint.sqlite import SqliteSaver
+  9  # with SqliteSaver.from_conn_string("out/checkpoints.sqlite") as saver:
+ 10  #     graph = build_graph(saver)
+ 11  
+ 12  # Production:
+ 13  # from langgraph.checkpoint.postgres import PostgresSaver
+ 14  # with PostgresSaver.from_conn_string(os.environ["POSTGRES_URI"]) as saver:
+ 15  #     saver.setup()
+ 16  #     graph = build_graph(saver)
+ 17  
+ 18  PRODUCTION_SWAP = (
+ 19      "Replace SqliteSaver.from_conn_string with PostgresSaver.from_conn_string, "
+ 20      "call saver.setup() once, and keep the same thread_id and compile(checkpointer=saver)."
+ 21  )
+```
+
+Lines 7 through 10 show the local lab: `SqliteSaver.from_conn_string` opens the SQLite file, and `build_graph` receives that saver. Lines 12 through 16 show production: `PostgresSaver.from_conn_string` opens the PostgreSQL URI, `saver.setup()` creates the checkpoint tables once, and `build_graph(saver)` stays the same. The graph, the thread id, and `invoke(None)` do not change. Only the saver changes.
+
+```bash
+uv run python -m helpdesk_checkpoint.demo --case postgres
+uv run pytest -q
+```
+
+```text
+POSTGRES SAVER: PostgresSaver
+POSTGRES FROM_CONN_STRING: from_conn_string
+POSTGRES SETUP: True
+POSTGRES SERVER CALLED: no
+POSTGRES SWAP: Replace SqliteSaver.from_conn_string with PostgresSaver.from_conn_string, call saver.setup() once, and keep the same thread_id and compile(checkpointer=saver).
+```
+
+```text
+.....                                                                    [100%]
+5 passed in 1.07s
+```
+
+The postgres case imports `PostgresSaver` and does not open a server. Five tests passed.
+
+### Production mapping
+
+SQLite is a local file, which is enough for one machine and for these offline tests. A production service can run more than one worker, so the checkpoint store should be shared. That is why `PostgresSaver` exists. Call `setup` once when the tables are first created. Keep the thread id stable for one ticket, and do not reuse it for a different ticket. Resume with `invoke(None)` only when the saved next node is the step you intend to continue. A checkpoint saves progress. It does not prove the saved article is still correct. Protect the database, because it holds the help-desk state.
