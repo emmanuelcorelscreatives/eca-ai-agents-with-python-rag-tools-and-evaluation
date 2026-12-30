@@ -1,0 +1,488 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.740
+Lesson 18 required an answer, a citation, and an exact span. That format can still
+let an
+
+2
+00:00:06.740 --> 00:00:12.900
+unsupported claim through. A candidate copies the help desk log and cites
+laptop-request-log
+
+3
+00:00:12.900 --> 00:00:20.520
+from character 0 to 69. The citation is present, the offsets match the quoted span,
+and the answer
+
+4
+00:00:20.520 --> 00:00:27.120
+equals that span. Lesson 18 calls it grounded. The contractor asked whether a
+contractor can
+
+5
+00:00:27.120 --> 00:00:32.880
+borrow a spare computer. The log only says contractor requests for a spare computer
+are logged by
+
+6
+00:00:32.880 --> 00:00:39.360
+the help desk. A well formed citation is not the same thing as support. Welcome
+back. I am Emmanuel
+
+7
+00:00:39.360 --> 00:00:47.220
+Corels, and this is Lesson 19 of AI Agents with Python 2027. This lesson continues
+Stage 5,
+
+8
+00:00:47.620 --> 00:00:54.160
+grounded generation, citations, and abstention. The lab lives in the course
+repository, in stages,
+
+9
+00:00:54.160 --> 00:01:02.120
+stage 05, lesson 19. It builds on the Lesson 18 span level citations. Today we build
+a
+
+10
+00:01:02.120 --> 00:01:07.200
+verifier that rejects citations that do not support the claim, before that answer
+reaches a user.
+
+11
+00:01:08.000 --> 00:01:13.620
+You will see a citation that Lesson 18 accepts, the support rule, the verifier line
+by line,
+
+12
+00:01:13.620 --> 00:01:19.140
+and the cases it accepts or rejects. Start with the Lesson 18 grounded answer.
+
+13
+00:01:19.860 --> 00:01:26.300
+The question is, can a contractor borrow a spare computer? The grounded answer is
+temporary workers
+
+14
+00:01:26.300 --> 00:01:34.620
+receive loaner laptops only after signing equipment forms. The citation is
+laptop-loaner, 0 to 76.
+
+15
+00:01:35.400 --> 00:01:41.680
+All five Lesson 18 checks pass, and the Lesson 18 result says grounded. Now check
+the log
+
+16
+00:01:41.680 --> 00:01:47.320
+candidate with those same Lesson 18 checks. The candidate answer and the candidate
+span are both
+
+17
+00:01:47.320 --> 00:01:53.060
+contractor requests for a spare computer are logged by the help desk. The citation
+is laptop-request-log,
+
+18
+00:01:53.060 --> 00:02:00.800
+0 to 69. Check 1 says the citation is present. Check 2 says start equals
+
+19
+00:02:00.800 --> 00:02:07.760
+0 and end equals 69. Check 3 says laptop-request-log is in the retrieved context.
+
+20
+00:02:08.560 --> 00:02:14.340
+Check 4 says the quoted span equals the chunk text at those offsets. Check 5 says
+the answer
+
+21
+00:02:14.340 --> 00:02:20.620
+equals the cited span. The Lesson 18 result says grounded, citation points at an
+exact span
+
+22
+00:02:20.620 --> 00:02:26.520
+in a retrieved chunk. That result is correct about the format, and wrong about
+support. The log does
+
+23
+00:02:26.520 --> 00:02:32.300
+not say whether a contractor can borrow a spare computer. Think of a receipt from a
+shop. The
+
+24
+00:02:32.300 --> 00:02:38.680
+receipt is genuine. The printed lines match the till record, and the total is exact.
+That proves
+
+25
+00:02:38.680 --> 00:02:43.880
+the receipt was issued. It does not prove that the customer bought the item named in
+a complaint.
+
+26
+00:02:44.460 --> 00:02:49.520
+If the complaint says a laptop was purchased, and the receipt lists only a printer
+cable,
+
+27
+00:02:50.020 --> 00:02:55.460
+the receipt is real and still does not support the complaint. Citation verification
+works the
+
+28
+00:02:55.460 --> 00:03:01.760
+same way. Lesson 18 checks that the citation is genuine: the chunk was retrieved,
+and the offsets
+
+29
+00:03:01.760 --> 00:03:07.720
+match the quoted span. The verifier then reads the span and asks whether those words
+support the claim.
+
+30
+00:03:08.360 --> 00:03:14.660
+The design has two stages. First, run the Lesson 18 checks. If the citation is
+missing,
+
+31
+00:03:15.440 --> 00:03:21.140
+the offsets are wrong, the chunk was not retrieved, or the answer is not the cited
+span, the verifier
+
+32
+00:03:21.140 --> 00:03:27.280
+keeps that rejection. Second, if those checks pass, ask whether the cited span
+supports the
+
+33
+00:03:27.280 --> 00:03:33.300
+contractor question. For this question, the span must include loaner laptops, and it
+must include
+
+34
+00:03:33.300 --> 00:03:39.460
+the condition, only after signing equipment forms. If either phrase is missing, the
+cited span does
+
+35
+00:03:39.460 --> 00:03:46.020
+not support the claim. A partial quote can be exact and still drop the condition.
+Characters 0 to 40
+
+36
+00:03:46.020 --> 00:03:52.580
+of laptop-loaner are temporary workers receive loaner laptops. That slice is exact,
+and it leaves
+
+37
+00:03:52.580 --> 00:04:00.120
+out only after signing equipment forms. Open the top of verify dot py, in the lesson
+19 lab. The
+
+38
+00:04:00.120 --> 00:04:06.360
+docstring says Lesson 18 checked that a citation names a retrieved chunk and an
+exact span,
+
+39
+00:04:07.000 --> 00:04:12.920
+and that the answer equals that span. A citation can pass those checks and still
+fail to support the
+
+40
+00:04:12.920 --> 00:04:19.880
+claim. The verifier runs the Lesson 18 checks first. If they pass, it asks whether
+the cited span
+
+41
+00:04:19.880 --> 00:04:25.820
+actually supports the contractor question. The contractor asks, can a contractor
+borrow a spare
+
+42
+00:04:25.820 --> 00:04:31.340
+computer? The loaner rule supports that question only when the span includes both
+the loaner laptop
+
+43
+00:04:31.340 --> 00:04:37.660
+and the condition, only after signing equipment forms. A span that only says
+requests are logged
+
+44
+00:04:37.660 --> 00:04:43.140
+does not support the claim. A partial span that quotes the loaner laptop but drops
+the
+
+45
+00:04:43.140 --> 00:04:48.880
+condition does not support the claim either. The verifier in this lab is
+deterministic. It does
+
+46
+00:04:48.880 --> 00:04:55.680
+not call a language model. Lesson 20 handles conflicting policies, ambiguous
+queries, and abstention.
+
+47
+00:04:56.240 --> 00:05:02.000
+Required support is a pair of phrases: loaner laptops, and only after signing
+equipment forms.
+
+48
+00:05:02.800 --> 00:05:07.580
+Those two phrases are the support rule for this question. Check the partial span
+with the Lesson
+
+49
+00:05:07.580 --> 00:05:13.540
+18 checks. The candidate answer and the candidate span are temporary workers receive
+loaner laptops.
+
+50
+00:05:14.260 --> 00:05:21.580
+The citation is laptop-loaner, 0 to 40. The five checks pass, because that slice
+really is the
+
+51
+00:05:21.580 --> 00:05:28.120
+first 40 characters, and the answer equals that slice. The Lesson 18 result says
+grounded. The
+
+52
+00:05:28.120 --> 00:05:33.840
+quote is exact, and the condition is gone. A reader who sees only this span could
+think the loaner
+
+53
+00:05:33.840 --> 00:05:38.640
+laptop is issued without the equipment form. Open support gaps and verify citation,
+
+54
+00:05:38.640 --> 00:05:46.860
+lines 62 through 102. Support gaps starts an empty list of missing phrases. It walks
+the required
+
+55
+00:05:46.860 --> 00:05:53.020
+support phrases. If a phrase is not in the span, it adds that phrase to the missing
+list, and then
+
+56
+00:05:53.020 --> 00:06:00.140
+returns the missing phrases. Verify citation calls check answer, the Lesson 18
+checker, and copies those
+
+57
+00:06:00.140 --> 00:06:06.080
+checks into the result. The status starts as rejected. If the Lesson 18 status is
+not grounded,
+
+58
+00:06:06.640 --> 00:06:11.740
+it records that the Lesson 18 checks rejected this citation, and it returns.
+Otherwise
+
+59
+00:06:12.020 --> 00:06:16.740
+it records that the Lesson 18 checks passed. It then asks support gaps for the
+missing phrases.
+
+60
+00:06:17.500 --> 00:06:21.680
+If any phrase is missing, it records that the cited span does not support the claim,
+
+61
+00:06:22.100 --> 00:06:26.500
+prints each missing phrase, and sets the reason to cited span does not support the
+claim.
+
+62
+00:06:27.160 --> 00:06:32.060
+Only when no required phrase is missing does it record that the cited span states
+the loaner rule
+
+63
+00:06:32.060 --> 00:06:37.240
+and the equipment form condition. The status becomes supported, and the reason is
+citation
+
+64
+00:06:37.240 --> 00:06:44.180
+supports the claim. Run the verify view for the supported case. The answer,
+citation, and span
+
+65
+00:06:44.180 --> 00:06:53.220
+are the full policy sentence, laptop-loaner, 0 to 76. The Lesson 18 checks pass
+again. Verify
+
+66
+00:06:53.220 --> 00:06:59.940
+structural says the Lesson 18 checks passed. Verify support says the cited span
+states the loaner rule
+
+67
+00:06:59.940 --> 00:07:04.060
+and the equipment form condition. The verify result says supported,
+
+68
+00:07:04.760 --> 00:07:08.960
+citation supports the claim. That is the answer this lesson is willing to show.
+
+69
+00:07:09.740 --> 00:07:16.260
+Pause and predict. The next candidate cites laptop-loaner, 0 to 40, and quotes
+temporary
+
+70
+00:07:16.260 --> 00:07:22.440
+workers receive loaner laptops. Lesson 18 already called that citation grounded.
+Will the
+
+71
+00:07:22.440 --> 00:07:27.600
+verifier accept the exact partial quote, or will it reject the citation because the
+equipment form
+
+72
+00:07:27.600 --> 00:07:35.580
+condition is missing? First, verify the log span. The Lesson 18 checks passed.
+Verify support says
+
+73
+00:07:35.580 --> 00:07:41.660
+the cited span does not support the claim. The missing phrases are loaner laptops,
+and only after
+
+74
+00:07:41.660 --> 00:07:47.820
+signing equipment forms. The verify result says rejected, cited span does not
+support the claim.
+
+75
+00:07:48.740 --> 00:07:55.680
+Now the prediction. The partial span cites laptop-loaner, 0 to 40. The Lesson 18
+checks passed.
+
+76
+00:07:56.400 --> 00:08:01.780
+Verify support says the cited span does not support the claim. The missing phrase is
+only after
+
+77
+00:08:01.780 --> 00:08:07.760
+signing equipment forms. The verify result says rejected, cited span does not
+support the claim.
+
+78
+00:08:08.540 --> 00:08:14.180
+The wifi candidate cites wifi-visitor, 0 to 94, and quotes the guest network
+sentence.
+
+79
+00:08:15.120 --> 00:08:20.880
+The Lesson 18 checks passed, and the verifier rejects it for the same reason. Both
+required phrases are
+
+80
+00:08:20.880 --> 00:08:27.600
+missing. Run pytest. Eight tests pass, including the supported policy span, the
+Lesson 18 acceptance
+
+81
+00:08:27.600 --> 00:08:34.080
+of the log span and the partial span, the verifier rejection of those spans, the
+wifi span, and a
+
+82
+00:08:34.080 --> 00:08:40.560
+bad offset case that Lesson 18 already rejects. Production reality check. A phrase
+check is a clear
+
+83
+00:08:40.560 --> 00:08:46.680
+rule for this lab, and a real claim can be supported by a paraphrase that does not
+repeat the policy
+
+84
+00:08:46.680 --> 00:08:53.360
+words. A production verifier often compares the claim with the cited span using a
+model or an
+
+85
+00:08:53.360 --> 00:08:58.320
+entailment check, and still keeps the Lesson 18 structural checks in front of that
+comparison.
+
+86
+00:08:59.320 --> 00:09:06.000
+Keep the question, the answer, the citation, and the span together, and reject the
+answer before a
+
+87
+00:09:06.000 --> 00:09:12.440
+user sees it when the span does not support the claim. Also watch partial quotes. A
+span can be
+
+88
+00:09:12.500 --> 00:09:19.760
+exact and still omit a condition, an exception, or a negation. Lesson 20 goes
+further, with conflicting
+
+89
+00:09:19.760 --> 00:09:25.180
+policies, ambiguous queries, and a clean abstention when there is no verified
+evidence.
+
+90
+00:09:25.920 --> 00:09:33.160
+Recap. The Lesson 18 grounded answer cites laptop-loaner, 0 to 76, and the policy
+sentence
+
+91
+00:09:33.160 --> 00:09:39.520
+includes the equipment form condition. The help desk log citation passed all five
+Lesson 18 checks,
+
+92
+00:09:40.080 --> 00:09:46.420
+even though the log only says requests are logged. The partial span, laptop-loaner,
+0 to 40,
+
+93
+00:09:46.420 --> 00:09:52.480
+also passed those checks, and it dropped only after signing equipment forms. The
+verifier runs the
+
+94
+00:09:52.480 --> 00:09:58.560
+Lesson 18 checks first, then looks for loaner laptops and the equipment form
+condition. The full policy
+
+95
+00:09:58.560 --> 00:10:04.560
+span is supported. The log span, the partial span, and the wifi span are rejected
+because the
+
+96
+00:10:04.560 --> 00:10:09.540
+cited span does not support the claim. The downloadable commands guide has the exact
+commands
+
+97
+00:10:09.540 --> 00:10:15.600
+and the line by line explanation. Thanks for learning with us at the Academy. In the
+next lesson,
+
+98
+00:10:15.960 --> 00:10:21.680
+we handle conflicting policies, ambiguous queries, and a clean abstention when there
+is no verified
+
+99
+00:10:21.680 --> 00:10:22.260
+evidence.

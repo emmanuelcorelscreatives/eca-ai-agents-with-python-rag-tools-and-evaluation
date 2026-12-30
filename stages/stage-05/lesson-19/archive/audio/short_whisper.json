@@ -1,0 +1,558 @@
+{
+  "text": " Lesson 18 can call a citation grounded even when the cited span does not support the claim. The help desk log says contractor requests are logged and that exact span passes the former checks. The verifier then asks whether the span states the loaner rule and the equipment form condition. It accepts the full policy sentence and rejects the log, a partial quote and an unrelated wireless span.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.74,
+      "text": "Lesson 18 can call a citation grounded even when the cited span does not support the claim.",
+      "tokens": [
+        50363,
+        12892,
+        261,
+        1248,
+        460,
+        869,
+        257,
+        27860,
+        22804,
+        772,
+        618,
+        262,
+        9181,
+        11506,
+        857,
+        407,
+        1104,
+        262,
+        1624,
+        13,
+        50683
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18369676926556755,
+      "compression_ratio": 1.6375,
+      "no_speech_prob": 0.009318792261183262,
+      "words": [
+        {
+          "word": " Lesson",
+          "start": 0.0,
+          "end": 0.62,
+          "probability": 0.9718709588050842
+        },
+        {
+          "word": " 18",
+          "start": 0.62,
+          "end": 0.88,
+          "probability": 0.9544025659561157
+        },
+        {
+          "word": " can",
+          "start": 0.88,
+          "end": 1.34,
+          "probability": 0.9811721444129944
+        },
+        {
+          "word": " call",
+          "start": 1.34,
+          "end": 1.64,
+          "probability": 0.9945163130760193
+        },
+        {
+          "word": " a",
+          "start": 1.64,
+          "end": 1.76,
+          "probability": 0.974917471408844
+        },
+        {
+          "word": " citation",
+          "start": 1.76,
+          "end": 2.24,
+          "probability": 0.9948261380195618
+        },
+        {
+          "word": " grounded",
+          "start": 2.24,
+          "end": 2.58,
+          "probability": 0.9899488687515259
+        },
+        {
+          "word": " even",
+          "start": 2.58,
+          "end": 3.28,
+          "probability": 0.7934581637382507
+        },
+        {
+          "word": " when",
+          "start": 3.28,
+          "end": 3.6,
+          "probability": 0.996631920337677
+        },
+        {
+          "word": " the",
+          "start": 3.6,
+          "end": 3.76,
+          "probability": 0.7652507424354553
+        },
+        {
+          "word": " cited",
+          "start": 3.76,
+          "end": 4.06,
+          "probability": 0.7972735166549683
+        },
+        {
+          "word": " span",
+          "start": 4.06,
+          "end": 4.46,
+          "probability": 0.9323464035987854
+        },
+        {
+          "word": " does",
+          "start": 4.46,
+          "end": 4.74,
+          "probability": 0.989915132522583
+        },
+        {
+          "word": " not",
+          "start": 4.74,
+          "end": 4.96,
+          "probability": 0.999369204044342
+        },
+        {
+          "word": " support",
+          "start": 4.96,
+          "end": 5.32,
+          "probability": 0.9966596364974976
+        },
+        {
+          "word": " the",
+          "start": 5.32,
+          "end": 5.46,
+          "probability": 0.9832708239555359
+        },
+        {
+          "word": " claim.",
+          "start": 5.46,
+          "end": 5.74,
+          "probability": 0.9985604882240295
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.78,
+      "end": 12.36,
+      "text": "The help desk log says contractor requests are logged and that exact span passes the former checks.",
+      "tokens": [
+        50683,
+        383,
+        1037,
+        6915,
+        2604,
+        1139,
+        17195,
+        7007,
+        389,
+        18832,
+        290,
+        326,
+        2748,
+        11506,
+        8318,
+        262,
+        1966,
+        8794,
+        13,
+        51013
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18369676926556755,
+      "compression_ratio": 1.6375,
+      "no_speech_prob": 0.009318792261183262,
+      "words": [
+        {
+          "word": " The",
+          "start": 6.78,
+          "end": 6.84,
+          "probability": 0.9852297902107239
+        },
+        {
+          "word": " help",
+          "start": 6.84,
+          "end": 7.04,
+          "probability": 0.813550591468811
+        },
+        {
+          "word": " desk",
+          "start": 7.04,
+          "end": 7.26,
+          "probability": 0.8580154776573181
+        },
+        {
+          "word": " log",
+          "start": 7.26,
+          "end": 7.56,
+          "probability": 0.8012925982475281
+        },
+        {
+          "word": " says",
+          "start": 7.56,
+          "end": 7.92,
+          "probability": 0.9900756478309631
+        },
+        {
+          "word": " contractor",
+          "start": 7.92,
+          "end": 8.58,
+          "probability": 0.21315698325634003
+        },
+        {
+          "word": " requests",
+          "start": 8.58,
+          "end": 9.14,
+          "probability": 0.9820418357849121
+        },
+        {
+          "word": " are",
+          "start": 9.14,
+          "end": 9.4,
+          "probability": 0.9942528605461121
+        },
+        {
+          "word": " logged",
+          "start": 9.4,
+          "end": 9.62,
+          "probability": 0.8563295602798462
+        },
+        {
+          "word": " and",
+          "start": 9.62,
+          "end": 10.28,
+          "probability": 0.7566648125648499
+        },
+        {
+          "word": " that",
+          "start": 10.28,
+          "end": 10.42,
+          "probability": 0.9937441945075989
+        },
+        {
+          "word": " exact",
+          "start": 10.42,
+          "end": 10.62,
+          "probability": 0.9830159544944763
+        },
+        {
+          "word": " span",
+          "start": 10.62,
+          "end": 11.1,
+          "probability": 0.995405912399292
+        },
+        {
+          "word": " passes",
+          "start": 11.1,
+          "end": 11.6,
+          "probability": 0.9988672733306885
+        },
+        {
+          "word": " the",
+          "start": 11.6,
+          "end": 11.8,
+          "probability": 0.995119571685791
+        },
+        {
+          "word": " former",
+          "start": 11.8,
+          "end": 12.04,
+          "probability": 0.6724260449409485
+        },
+        {
+          "word": " checks.",
+          "start": 12.04,
+          "end": 12.36,
+          "probability": 0.8694013953208923
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 13.42,
+      "end": 18.34,
+      "text": "The verifier then asks whether the span states the loaner rule and the equipment form condition.",
+      "tokens": [
+        51013,
+        383,
+        3326,
+        7483,
+        788,
+        7893,
+        1771,
+        262,
+        11506,
+        2585,
+        262,
+        8063,
+        263,
+        3896,
+        290,
+        262,
+        5112,
+        1296,
+        4006,
+        13,
+        51313
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18369676926556755,
+      "compression_ratio": 1.6375,
+      "no_speech_prob": 0.009318792261183262,
+      "words": [
+        {
+          "word": " The",
+          "start": 13.42,
+          "end": 13.48,
+          "probability": 0.9922594428062439
+        },
+        {
+          "word": " verifier",
+          "start": 13.48,
+          "end": 13.92,
+          "probability": 0.9246838688850403
+        },
+        {
+          "word": " then",
+          "start": 13.92,
+          "end": 14.28,
+          "probability": 0.9987996816635132
+        },
+        {
+          "word": " asks",
+          "start": 14.28,
+          "end": 14.62,
+          "probability": 0.9928009510040283
+        },
+        {
+          "word": " whether",
+          "start": 14.62,
+          "end": 15.04,
+          "probability": 0.9850468635559082
+        },
+        {
+          "word": " the",
+          "start": 15.04,
+          "end": 15.26,
+          "probability": 0.9911980032920837
+        },
+        {
+          "word": " span",
+          "start": 15.26,
+          "end": 15.52,
+          "probability": 0.988046407699585
+        },
+        {
+          "word": " states",
+          "start": 15.52,
+          "end": 15.82,
+          "probability": 0.9876366257667542
+        },
+        {
+          "word": " the",
+          "start": 15.82,
+          "end": 16.12,
+          "probability": 0.9941104054450989
+        },
+        {
+          "word": " loaner",
+          "start": 16.12,
+          "end": 16.46,
+          "probability": 0.8094541132450104
+        },
+        {
+          "word": " rule",
+          "start": 16.46,
+          "end": 16.68,
+          "probability": 0.9880209565162659
+        },
+        {
+          "word": " and",
+          "start": 16.68,
+          "end": 17.3,
+          "probability": 0.9866873025894165
+        },
+        {
+          "word": " the",
+          "start": 17.3,
+          "end": 17.4,
+          "probability": 0.8104143142700195
+        },
+        {
+          "word": " equipment",
+          "start": 17.4,
+          "end": 17.66,
+          "probability": 0.9990555644035339
+        },
+        {
+          "word": " form",
+          "start": 17.66,
+          "end": 18.02,
+          "probability": 0.9568628668785095
+        },
+        {
+          "word": " condition.",
+          "start": 18.02,
+          "end": 18.34,
+          "probability": 0.9946702122688293
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 19.32,
+      "end": 25.82,
+      "text": "It accepts the full policy sentence and rejects the log, a partial quote and an unrelated wireless span.",
+      "tokens": [
+        51313,
+        632,
+        18178,
+        262,
+        1336,
+        2450,
+        6827,
+        290,
+        28317,
+        262,
+        2604,
+        11,
+        257,
+        13027,
+        9577,
+        290,
+        281,
+        19938,
+        12521,
+        11506,
+        13,
+        51663
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18369676926556755,
+      "compression_ratio": 1.6375,
+      "no_speech_prob": 0.009318792261183262,
+      "words": [
+        {
+          "word": " It",
+          "start": 19.32,
+          "end": 19.54,
+          "probability": 0.9893609881401062
+        },
+        {
+          "word": " accepts",
+          "start": 19.54,
+          "end": 19.72,
+          "probability": 0.9974840879440308
+        },
+        {
+          "word": " the",
+          "start": 19.72,
+          "end": 20.08,
+          "probability": 0.9982950091362
+        },
+        {
+          "word": " full",
+          "start": 20.08,
+          "end": 20.3,
+          "probability": 0.9915928840637207
+        },
+        {
+          "word": " policy",
+          "start": 20.3,
+          "end": 20.58,
+          "probability": 0.9899510741233826
+        },
+        {
+          "word": " sentence",
+          "start": 20.58,
+          "end": 21.04,
+          "probability": 0.9921388030052185
+        },
+        {
+          "word": " and",
+          "start": 21.04,
+          "end": 21.56,
+          "probability": 0.9907073974609375
+        },
+        {
+          "word": " rejects",
+          "start": 21.56,
+          "end": 21.84,
+          "probability": 0.9967164397239685
+        },
+        {
+          "word": " the",
+          "start": 21.84,
+          "end": 22.12,
+          "probability": 0.9978806972503662
+        },
+        {
+          "word": " log,",
+          "start": 22.12,
+          "end": 22.34,
+          "probability": 0.977410614490509
+        },
+        {
+          "word": " a",
+          "start": 22.98,
+          "end": 23.1,
+          "probability": 0.9965085387229919
+        },
+        {
+          "word": " partial",
+          "start": 23.1,
+          "end": 23.38,
+          "probability": 0.9595056772232056
+        },
+        {
+          "word": " quote",
+          "start": 23.38,
+          "end": 23.7,
+          "probability": 0.873149573802948
+        },
+        {
+          "word": " and",
+          "start": 23.7,
+          "end": 24.4,
+          "probability": 0.8858873248100281
+        },
+        {
+          "word": " an",
+          "start": 24.4,
+          "end": 24.48,
+          "probability": 0.9779558777809143
+        },
+        {
+          "word": " unrelated",
+          "start": 24.48,
+          "end": 24.9,
+          "probability": 0.9976517558097839
+        },
+        {
+          "word": " wireless",
+          "start": 24.9,
+          "end": 25.4,
+          "probability": 0.9811145663261414
+        },
+        {
+          "word": " span.",
+          "start": 25.4,
+          "end": 25.82,
+          "probability": 0.9798566699028015
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 55,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Structural Checks, Then Support",
+   "accent": "Support",
+   "accent_color": "cyan",
+   "subtitle": "Lesson 18 first, then the cited span"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ans",
+   "icon": "lucide:message-square",
+   "color": "orange",
+   "label": "1. Lesson 18",
+   "sublabel": "Citation, offsets, retrieved chunk",
+   "t_in": -1,
+   "x": 340,
+   "y": 340,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "cit",
+   "icon": "lucide:quote",
+   "color": "cyan",
+   "label": "2. Exact Span",
+   "sublabel": "Answer equals the cited span",
+   "t_in": -1,
+   "x": 960,
+   "y": 340,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "sp",
+   "icon": "lucide:text",
+   "color": "green",
+   "label": "3. Support Rule",
+   "sublabel": "Loaner rule and the condition",
+   "t_in": 20,
+   "x": 1580,
+   "y": 340,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "ck",
+   "icon": "lucide:clipboard-check",
+   "color": "orange",
+   "label": "4. Verifier",
+   "sublabel": "Supported, or reject the claim",
+   "t_in": 34,
+   "x": 960,
+   "y": 760,
+   "w": 860,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "ans",
+   "to": "cit",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": -1
+  },
+  {
+   "from": "cit",
+   "to": "sp",
+   "type": "straight",
+   "color": "green",
+   "t_in": 20.2
+  },
+  {
+   "from": "sp",
+   "to": "ck",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 34.2
+  }
+ ]
+}

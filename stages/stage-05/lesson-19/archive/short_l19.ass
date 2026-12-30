@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.76,Default,,0,0,0,,Lesson 18 can call a
+Dialogue: 0,0:00:01.76,0:00:03.28,Default,,0,0,0,,citation grounded even
+Dialogue: 0,0:00:03.28,0:00:04.74,Default,,0,0,0,,when the cited span does
+Dialogue: 0,0:00:04.74,0:00:05.74,Default,,0,0,0,,not support the claim.
+Dialogue: 0,0:00:06.78,0:00:07.92,Default,,0,0,0,,The help desk log says
+Dialogue: 0,0:00:07.92,0:00:09.40,Default,,0,0,0,,contractor requests are
+Dialogue: 0,0:00:09.40,0:00:10.62,Default,,0,0,0,,logged, and that exact
+Dialogue: 0,0:00:10.62,0:00:12.04,Default,,0,0,0,,span passes the format
+Dialogue: 0,0:00:12.04,0:00:12.36,Default,,0,0,0,,checks.
+Dialogue: 0,0:00:13.42,0:00:14.62,Default,,0,0,0,,The verifier then asks
+Dialogue: 0,0:00:14.62,0:00:15.82,Default,,0,0,0,,whether the span states
+Dialogue: 0,0:00:15.82,0:00:17.40,Default,,0,0,0,,the loaner rule and the
+Dialogue: 0,0:00:17.40,0:00:18.02,Default,,0,0,0,,equipment form
+Dialogue: 0,0:00:18.02,0:00:18.34,Default,,0,0,0,,condition.
+Dialogue: 0,0:00:19.34,0:00:20.30,Default,,0,0,0,,It accepts the full
+Dialogue: 0,0:00:20.30,0:00:21.56,Default,,0,0,0,,policy sentence and
+Dialogue: 0,0:00:21.56,0:00:22.34,Default,,0,0,0,,rejects the log,
+Dialogue: 0,0:00:22.98,0:00:23.70,Default,,0,0,0,,a partial quote,
+Dialogue: 0,0:00:23.70,0:00:24.90,Default,,0,0,0,,and an unrelated
+Dialogue: 0,0:00:24.90,0:00:25.82,Default,,0,0,0,,wireless span.

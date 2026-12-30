@@ -1,0 +1,227 @@
+{
+  "schema": "eca_locked_timeline_v1",
+  "fps": 30,
+  "xfade_dur": 0.45,
+  "xfade_frames": 14,
+  "chunk_size": 16,
+  "audio_path": "/workspace/ai-agents-2027/lesson19/audio/lesson19_master.wav",
+  "audio_dur": 622.9177,
+  "transition_sfx_count": 3,
+  "output": "/workspace/ai-agents-2027/lesson19/lesson19_4k.mp4",
+  "master": null,
+  "total_frames": 18688,
+  "chunks": [
+    {
+      "chunk": 0,
+      "first_beat": 0,
+      "last_beat": 15,
+      "start": 0.0,
+      "end": 566.0,
+      "frames": 16980
+    },
+    {
+      "chunk": 1,
+      "first_beat": 16,
+      "last_beat": 17,
+      "start": 566.0,
+      "end": 622.9333,
+      "frames": 1708
+    }
+  ],
+  "beats": [
+    {
+      "idx": 0,
+      "start": 0.0,
+      "end": 37.426,
+      "frame_start": 0,
+      "frame_end": 1123,
+      "placed_start": 0.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b01.mp4",
+      "cue_phrase": "lesson 18 required"
+    },
+    {
+      "idx": 1,
+      "start": 37.426,
+      "end": 76.785,
+      "frame_start": 1123,
+      "frame_end": 2304,
+      "placed_start": 37.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b02.mp4",
+      "cue_phrase": "welcome back i"
+    },
+    {
+      "idx": 2,
+      "start": 76.785,
+      "end": 100.9,
+      "frame_start": 2304,
+      "frame_end": 3027,
+      "placed_start": 76.8,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b03a.mp4",
+      "cue_phrase": "start with the"
+    },
+    {
+      "idx": 3,
+      "start": 100.9,
+      "end": 150.051,
+      "frame_start": 3027,
+      "frame_end": 4502,
+      "placed_start": 100.9,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b03b.mp4",
+      "cue_phrase": "now check the"
+    },
+    {
+      "idx": 4,
+      "start": 150.051,
+      "end": 188.444,
+      "frame_start": 4502,
+      "frame_end": 5653,
+      "placed_start": 150.0667,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b04.mp4",
+      "cue_phrase": "think of a"
+    },
+    {
+      "idx": 5,
+      "start": 188.444,
+      "end": 235.483,
+      "frame_start": 5653,
+      "frame_end": 7064,
+      "placed_start": 188.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b05.mp4",
+      "cue_phrase": "design has two"
+    },
+    {
+      "idx": 6,
+      "start": 235.483,
+      "end": 305.876,
+      "frame_start": 7064,
+      "frame_end": 9176,
+      "placed_start": 235.4667,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b06.mp4",
+      "cue_phrase": "open the top"
+    },
+    {
+      "idx": 7,
+      "start": 305.876,
+      "end": 336.589,
+      "frame_start": 9176,
+      "frame_end": 10098,
+      "placed_start": 305.8667,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b07.mp4",
+      "cue_phrase": "check the partial"
+    },
+    {
+      "idx": 8,
+      "start": 336.589,
+      "end": 398.988,
+      "frame_start": 10098,
+      "frame_end": 11970,
+      "placed_start": 336.6,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b08.mp4",
+      "cue_phrase": "open support gaps"
+    },
+    {
+      "idx": 9,
+      "start": 398.988,
+      "end": 429.7,
+      "frame_start": 11970,
+      "frame_end": 12891,
+      "placed_start": 399.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b09.mp4",
+      "cue_phrase": "run the verify"
+    },
+    {
+      "idx": 10,
+      "start": 429.7,
+      "end": 449.207,
+      "frame_start": 12891,
+      "frame_end": 13476,
+      "placed_start": 429.7,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b10.mp4",
+      "cue_phrase": "pause and predict"
+    },
+    {
+      "idx": 11,
+      "start": 449.207,
+      "end": 468.74,
+      "frame_start": 13476,
+      "frame_end": 14062,
+      "placed_start": 449.2,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b11a.mp4",
+      "cue_phrase": "first verify the"
+    },
+    {
+      "idx": 12,
+      "start": 468.74,
+      "end": 488.54,
+      "frame_start": 14062,
+      "frame_end": 14656,
+      "placed_start": 468.7333,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b11b.mp4",
+      "cue_phrase": "now the prediction"
+    },
+    {
+      "idx": 13,
+      "start": 488.54,
+      "end": 501.84,
+      "frame_start": 14656,
+      "frame_end": 15055,
+      "placed_start": 488.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b11c.mp4",
+      "cue_phrase": "the wi fi"
+    },
+    {
+      "idx": 14,
+      "start": 501.84,
+      "end": 517.353,
+      "frame_start": 15055,
+      "frame_end": 15521,
+      "placed_start": 501.8333,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b11d.mp4",
+      "cue_phrase": "ron pi test"
+    },
+    {
+      "idx": 15,
+      "start": 517.353,
+      "end": 565.985,
+      "frame_start": 15521,
+      "frame_end": 16980,
+      "placed_start": 517.3667,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b12.mp4",
+      "cue_phrase": "production reality check"
+    },
+    {
+      "idx": 16,
+      "start": 565.985,
+      "end": 612.058,
+      "frame_start": 16980,
+      "frame_end": 18362,
+      "placed_start": 566.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b13.mp4",
+      "cue_phrase": "recap the lesson"
+    },
+    {
+      "idx": 17,
+      "start": 612.058,
+      "end": 622.918,
+      "frame_start": 18362,
+      "frame_end": 18688,
+      "placed_start": 612.0667,
+      "clip_path": "/workspace/ai-agents-2027/lesson19/scenes/b14.mp4",
+      "cue_phrase": "thanks for lending"
+    }
+  ],
+  "assembly_mode": "hard_cut_stream_copy",
+  "act_break_indices": [
+    2,
+    6,
+    14,
+    15
+  ],
+  "assembly_stats": {
+    "copied_beats": 14,
+    "losslessly_trimmed_beats": 0,
+    "normalized_beats": 0,
+    "encoded_frames": 56,
+    "copied_frames": 18632
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 19: Automated Citation Verification",
+  "description": "Lesson 19 of AI Agents with Python 2027: RAG, Tools & Evaluation continues Stage 5, Grounded Generation, Citations & Abstention. It builds on the Lesson 18 span-level citations. A contractor asks whether they can borrow a spare computer. Lesson 18 checked that a citation names a retrieved chunk and an exact span, and that the answer equals that span. The help desk log says contractor requests for a spare computer are logged by the help desk. That sentence can be cited exactly as [laptop-request-log:0-69], and Lesson 18 still calls it grounded. The log does not say whether a contractor can borrow a spare computer. A partial quote, Temporary workers receive loaner laptops, cited as [laptop-loaner:0-40], has the same problem: the quote is exact, and the equipment-form condition is gone.\n\nThe verifier runs the Lesson 18 checks first. If they reject the citation, it keeps that rejection. If they pass, the cited span must include both loaner laptops and only after signing equipment forms. The full policy sentence, cited as [laptop-loaner:0-76], is supported. The log span, the partial span, and an unrelated wireless span are rejected because the cited span does not support the claim.\n\nChapters:\n0:00 Cold open: a valid citation can fail to support the claim\n0:37 Welcome and what you will build\n1:16 Failure first: Lesson 18 accepts the help desk log\n2:30 A genuine receipt can prove the wrong purchase\n3:08 Design: structural checks, then support\n3:55 The verifier module, line by line\n5:05 A partial span also passes Lesson 18\n5:36 The support check, line by line\n6:38 Verify the supported policy span\n7:09 Pause and predict\n7:29 Rejected unsupported spans, then pytest\n8:37 Production reality check\n9:25 Recap\n10:12 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "citation verification",
+    "unsupported claims",
+    "rag",
+    "citations",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson19.srt",
+  "pinned_comment": "If a citation passes the format checks, do you trust it, or do you still ask whether the cited span supports the claim? Share the support check you would run before the answer reaches a user."
+}

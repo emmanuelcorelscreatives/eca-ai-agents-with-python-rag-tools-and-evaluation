@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 66,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 19: Verify the Citation",
+   "accent": "Verify",
+   "accent_color": "cyan",
+   "subtitle": "A well formed citation can still be unsupported"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ctx",
+   "icon": "lucide:files",
+   "color": "cyan",
+   "label": "Lesson 18 Checks",
+   "sublabel": "Format, offsets, and exact span",
+   "t_in": -1,
+   "x": 430,
+   "y": 340,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "prompt",
+   "icon": "lucide:scroll-text",
+   "color": "orange",
+   "label": "Support Rule",
+   "sublabel": "Loaner laptops and equipment forms",
+   "t_in": 10,
+   "x": 1470,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "cite",
+   "icon": "lucide:quote",
+   "color": "green",
+   "label": "Unsupported Span",
+   "sublabel": "The log only records a request",
+   "t_in": 24,
+   "x": 430,
+   "y": 760,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "check",
+   "icon": "lucide:clipboard-check",
+   "color": "cyan",
+   "label": "Verifier Result",
+   "sublabel": "Reject a span that does not support",
+   "t_in": 38,
+   "x": 1470,
+   "y": 760,
+   "w": 700,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "ctx",
+   "to": "prompt",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 10.2
+  },
+  {
+   "from": "prompt",
+   "to": "cite",
+   "type": "curve",
+   "color": "green",
+   "t_in": 24.2
+  },
+  {
+   "from": "cite",
+   "to": "check",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 38.2
+  }
+ ]
+}

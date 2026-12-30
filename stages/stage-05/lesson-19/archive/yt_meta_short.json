@@ -1,0 +1,15 @@
+{
+  "title": "A Valid Citation Can Still Fail to Support the Claim (2027)",
+  "description": "Lesson 18 can call a citation grounded even when the cited span does not support the claim. The help desk log passes the format checks. The verifier accepts the full policy sentence and rejects the log, a partial quote, and an unrelated wireless span.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "citations"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you accept a citation that passes the format checks, or reject it when the cited span does not support the claim? Tell us below."
+}

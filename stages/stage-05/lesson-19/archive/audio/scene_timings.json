@@ -1,0 +1,104 @@
+{
+  "master_duration": 622.918,
+  "short_duration": 26.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a valid citation can still fail to support the claim",
+      "start": 0.0,
+      "end": 37.426,
+      "duration": 37.426
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 37.426,
+      "end": 76.785,
+      "duration": 39.359
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: Lesson 18 accepts the help desk log",
+      "start": 76.785,
+      "end": 150.051,
+      "duration": 73.266
+    },
+    {
+      "id": "s04",
+      "title": "A genuine receipt can still prove the wrong purchase",
+      "start": 150.051,
+      "end": 188.444,
+      "duration": 38.393
+    },
+    {
+      "id": "s05",
+      "title": "Design: structural checks, then support",
+      "start": 188.444,
+      "end": 235.483,
+      "duration": 47.039
+    },
+    {
+      "id": "s06",
+      "title": "The verifier module, line by line",
+      "start": 235.483,
+      "end": 305.876,
+      "duration": 70.393
+    },
+    {
+      "id": "s07",
+      "title": "A partial span also passes Lesson 18",
+      "start": 305.876,
+      "end": 336.589,
+      "duration": 30.713
+    },
+    {
+      "id": "s08",
+      "title": "The support check, line by line",
+      "start": 336.589,
+      "end": 398.988,
+      "duration": 62.399
+    },
+    {
+      "id": "s09",
+      "title": "Verify the supported policy span",
+      "start": 398.988,
+      "end": 429.7,
+      "duration": 30.713
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "start": 429.7,
+      "end": 449.207,
+      "duration": 19.506
+    },
+    {
+      "id": "s11",
+      "title": "Rejected unsupported spans, then pytest",
+      "start": 449.207,
+      "end": 517.353,
+      "duration": 68.146
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 517.353,
+      "end": 565.985,
+      "duration": 48.633
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 565.985,
+      "end": 612.058,
+      "duration": 46.073
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 612.058,
+      "end": 622.918,
+      "duration": 10.86
+    }
+  ]
+}

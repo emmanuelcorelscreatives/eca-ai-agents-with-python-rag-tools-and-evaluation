@@ -1,0 +1,32 @@
+{
+  "lesson": 19,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 19: Automated Citation Verification",
+    "url": "https://youtu.be/7hBO7FnBAe8",
+    "visibility": "members",
+    "processing": "still processing"
+  },
+  "youtube_short": {
+    "title": "A Valid Citation Can Still Fail to Support the Claim (2027)",
+    "url": "https://youtube.com/shorts/Y3k_qRnJTYA",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 5,
+    "section_title": "Stage 5: Grounded Generation, Citations & Abstention (2027)",
+    "lecture": 19,
+    "title": "Lesson 19: Automated Citation Verification & Unsupported Claims (2027)",
+    "resources": [
+      "Lesson_19_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

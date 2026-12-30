@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:01,760
+Lesson 18 can call a
+
+2
+00:00:01,760 --> 00:00:03,280
+citation grounded even
+
+3
+00:00:03,280 --> 00:00:04,740
+when the cited span does
+
+4
+00:00:04,740 --> 00:00:05,740
+not support the claim.
+
+5
+00:00:06,780 --> 00:00:07,920
+The help desk log says
+
+6
+00:00:07,920 --> 00:00:09,400
+contractor requests are
+
+7
+00:00:09,400 --> 00:00:10,620
+logged, and that exact
+
+8
+00:00:10,620 --> 00:00:12,040
+span passes the format
+
+9
+00:00:12,040 --> 00:00:12,360
+checks.
+
+10
+00:00:13,420 --> 00:00:14,620
+The verifier then asks
+
+11
+00:00:14,620 --> 00:00:15,820
+whether the span states
+
+12
+00:00:15,820 --> 00:00:17,400
+the loaner rule and the
+
+13
+00:00:17,400 --> 00:00:18,020
+equipment form
+
+14
+00:00:18,020 --> 00:00:18,340
+condition.
+
+15
+00:00:19,340 --> 00:00:20,300
+It accepts the full
+
+16
+00:00:20,300 --> 00:00:21,560
+policy sentence and
+
+17
+00:00:21,560 --> 00:00:22,340
+rejects the log,
+
+18
+00:00:22,980 --> 00:00:23,700
+a partial quote,
+
+19
+00:00:23,700 --> 00:00:24,900
+and an unrelated
+
+20
+00:00:24,900 --> 00:00:25,820
+wireless span.

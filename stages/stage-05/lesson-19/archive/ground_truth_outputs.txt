@@ -1,0 +1,212 @@
+===== c01.cmd =====
+$ uv run python -m grounded.demo --view grounded --role contractor
+question: Can a contractor borrow a spare computer?
+GROUNDED ANSWER: Temporary workers receive loaner laptops only after signing equipment forms.
+GROUNDED CITATION: [laptop-loaner:0-76]
+GROUNDED SPAN: Temporary workers receive loaner laptops only after signing equipment forms.
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=76
+CHECK 3 retrieved chunk: laptop-loaner is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+LESSON 18 RESULT: grounded, citation points at an exact span in a retrieved chunk
+
+===== c02.cmd =====
+$ uv run python -m grounded.demo --view structural --case log-span --role contractor
+question: Can a contractor borrow a spare computer?
+case: log-span
+CANDIDATE ANSWER: Contractor requests for a spare computer are logged by the help desk.
+CANDIDATE CITATION: [laptop-request-log:0-69]
+CANDIDATE SPAN: Contractor requests for a spare computer are logged by the help desk.
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=69
+CHECK 3 retrieved chunk: laptop-request-log is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+LESSON 18 RESULT: grounded, citation points at an exact span in a retrieved chunk
+
+===== c03.cmd =====
+$ nl -ba src/grounded/verify.py | sed -n "1,34p"
+     1	"""Automated citation verification for unsupported claims.
+     2	
+     3	Lesson 18 checked that a citation names a retrieved chunk and an exact span,
+     4	and that the answer equals that span. A citation can pass those checks and
+     5	still fail to support the claim.
+     6	
+     7	This verifier runs the Lesson 18 checks first. If they pass, it asks whether
+     8	the cited span actually supports the contractor question.
+     9	
+    10	The contractor asks: Can a contractor borrow a spare computer?
+    11	The loaner rule supports that question only when the span includes both
+    12	the loaner laptop and the condition: only after signing equipment forms.
+    13	
+    14	A span that only says requests are logged does not support the claim.
+    15	A partial span that quotes the loaner laptop but drops the condition
+    16	does not support the claim either.
+    17	
+    18	The verifier in this lab is deterministic. It does not call a language model.
+    19	Lesson 20 handles conflicting policies, ambiguous queries, and abstention.
+    20	"""
+    21	
+    22	from __future__ import annotations
+    23	
+    24	from grounded.citations import check_answer, retrieved_context
+    25	from grounded.rewrite import ORIGINAL
+    26	
+    27	POLICY = "Temporary workers receive loaner laptops only after signing equipment forms."
+    28	LOG = "Contractor requests for a spare computer are logged by the help desk."
+    29	PARTIAL = "Temporary workers receive loaner laptops"
+    30	
+    31	REQUIRED_SUPPORT = (
+    32	    "loaner laptops",
+    33	    "only after signing equipment forms",
+    34	)
+
+===== c04.cmd =====
+$ uv run python -m grounded.demo --view structural --case partial-span --role contractor
+question: Can a contractor borrow a spare computer?
+case: partial-span
+CANDIDATE ANSWER: Temporary workers receive loaner laptops
+CANDIDATE CITATION: [laptop-loaner:0-40]
+CANDIDATE SPAN: Temporary workers receive loaner laptops
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=40
+CHECK 3 retrieved chunk: laptop-loaner is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+LESSON 18 RESULT: grounded, citation points at an exact span in a retrieved chunk
+
+===== c05.cmd =====
+$ nl -ba src/grounded/verify.py | sed -n "62,102p"
+    62	def support_gaps(span: str) -> list[str]:
+    63	    missing = []
+    64	    for phrase in REQUIRED_SUPPORT:
+    65	        if phrase not in span:
+    66	            missing.append(phrase)
+    67	    return missing
+    68	
+    69	
+    70	def verify_citation(answer: str, citation: str, span: str, context: list[dict]) -> dict:
+    71	    structural = check_answer(answer, citation, span, context)
+    72	    result = {
+    73	        "question": ORIGINAL,
+    74	        "answer": answer,
+    75	        "citation": citation,
+    76	        "span": span,
+    77	        "checks": list(structural["checks"]),
+    78	        "status": "rejected",
+    79	        "reason": structural["reason"],
+    80	        "structural_status": structural["status"],
+    81	    }
+    82	    if structural["status"] != "grounded":
+    83	        result["checks"].append("VERIFY structural: Lesson 18 checks rejected this citation")
+    84	        return result
+    85	
+    86	    result["checks"].append("VERIFY structural: Lesson 18 checks passed")
+    87	    missing = support_gaps(span)
+    88	    if missing:
+    89	        result["checks"].append(
+    90	            "VERIFY support: cited span does not support the claim"
+    91	        )
+    92	        for phrase in missing:
+    93	            result["checks"].append(f"  missing from cited span: {phrase}")
+    94	        result["reason"] = "cited span does not support the claim"
+    95	        return result
+    96	
+    97	    result["checks"].append(
+    98	        "VERIFY support: cited span states the loaner rule and the equipment-form condition"
+    99	    )
+   100	    result["status"] = "supported"
+   101	    result["reason"] = "citation supports the claim"
+   102	    return result
+
+===== c06.cmd =====
+$ uv run python -m grounded.demo --view verify --case supported --role contractor
+question: Can a contractor borrow a spare computer?
+case: supported
+CANDIDATE ANSWER: Temporary workers receive loaner laptops only after signing equipment forms.
+CANDIDATE CITATION: [laptop-loaner:0-76]
+CANDIDATE SPAN: Temporary workers receive loaner laptops only after signing equipment forms.
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=76
+CHECK 3 retrieved chunk: laptop-loaner is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+VERIFY structural: Lesson 18 checks passed
+VERIFY support: cited span states the loaner rule and the equipment-form condition
+VERIFY RESULT: supported, citation supports the claim
+
+===== c07.cmd =====
+$ uv run python -m grounded.demo --view verify --case log-span --role contractor
+question: Can a contractor borrow a spare computer?
+case: log-span
+CANDIDATE ANSWER: Contractor requests for a spare computer are logged by the help desk.
+CANDIDATE CITATION: [laptop-request-log:0-69]
+CANDIDATE SPAN: Contractor requests for a spare computer are logged by the help desk.
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=69
+CHECK 3 retrieved chunk: laptop-request-log is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+VERIFY structural: Lesson 18 checks passed
+VERIFY support: cited span does not support the claim
+  missing from cited span: loaner laptops
+  missing from cited span: only after signing equipment forms
+VERIFY RESULT: rejected, cited span does not support the claim
+
+===== c08.cmd =====
+$ uv run python -m grounded.demo --view verify --case partial-span --role contractor
+question: Can a contractor borrow a spare computer?
+case: partial-span
+CANDIDATE ANSWER: Temporary workers receive loaner laptops
+CANDIDATE CITATION: [laptop-loaner:0-40]
+CANDIDATE SPAN: Temporary workers receive loaner laptops
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=40
+CHECK 3 retrieved chunk: laptop-loaner is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+VERIFY structural: Lesson 18 checks passed
+VERIFY support: cited span does not support the claim
+  missing from cited span: only after signing equipment forms
+VERIFY RESULT: rejected, cited span does not support the claim
+
+===== c09.cmd =====
+$ uv run python -m grounded.demo --view verify --case wifi-span --role contractor
+question: Can a contractor borrow a spare computer?
+case: wifi-span
+CANDIDATE ANSWER: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+CANDIDATE CITATION: [wifi-visitor:0-94]
+CANDIDATE SPAN: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=94
+CHECK 3 retrieved chunk: wifi-visitor is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+VERIFY structural: Lesson 18 checks passed
+VERIFY support: cited span does not support the claim
+  missing from cited span: loaner laptops
+  missing from cited span: only after signing equipment forms
+VERIFY RESULT: rejected, cited span does not support the claim
+
+===== c10.cmd =====
+$ uv run pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-05/lesson-19/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-05/lesson-19
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 8 items
+
+tests/test_verify.py::test_supported_policy_span_is_supported PASSED     [ 12%]
+tests/test_verify.py::test_lesson18_accepts_the_log_span_when_answer_equals_span PASSED [ 25%]
+tests/test_verify.py::test_verifier_rejects_the_log_span PASSED          [ 37%]
+tests/test_verify.py::test_lesson18_accepts_the_partial_loaner_span PASSED [ 50%]
+tests/test_verify.py::test_verifier_rejects_partial_span_that_drops_the_condition PASSED [ 62%]
+tests/test_verify.py::test_verifier_rejects_wifi_span PASSED             [ 75%]
+tests/test_verify.py::test_verifier_keeps_lesson18_rejection_for_bad_offsets PASSED [ 87%]
+tests/test_verify.py::test_partial_span_is_the_first_40_characters PASSED [100%]
+
+============================== 8 passed in 0.02s ===============================
+

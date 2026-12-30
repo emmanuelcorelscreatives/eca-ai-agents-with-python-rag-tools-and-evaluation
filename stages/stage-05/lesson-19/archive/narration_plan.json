@@ -1,0 +1,76 @@
+{
+  "lesson": 19,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a valid citation can still fail to support the claim",
+      "text": "Lesson 18 required an answer, a citation, and an exact span. That format can still let an unsupported claim through. A candidate copies the help desk log and cites laptop-request-log from character 0 to 69. The citation is present, the offsets match the quoted span, and the answer equals that span. Lesson 18 calls it grounded. The contractor asked whether a contractor can borrow a spare computer. The log only says contractor requests for a spare computer are logged by the help desk. A well formed citation is not the same thing as support."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 19 of AI Agents with Python 2027. This lesson continues Stage 5, grounded generation, citations, and abstention. The lab lives in the course repository, in stages, stage 05, lesson 19. It builds on the Lesson 18 span level citations. Today we build a verifier that rejects citations that do not support the claim, before that answer reaches a user. You will see a citation that Lesson 18 accepts, the support rule, the verifier line by line, and the cases it accepts or rejects."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: Lesson 18 accepts the help desk log",
+      "text": "Start with the Lesson 18 grounded answer. The question is, can a contractor borrow a spare computer? The grounded answer is temporary workers receive loaner laptops only after signing equipment forms. The citation is laptop-loaner, 0 to 76. All five Lesson 18 checks pass, and the Lesson 18 result says grounded. Now check the log candidate with those same Lesson 18 checks. The candidate answer and the candidate span are both contractor requests for a spare computer are logged by the help desk. The citation is laptop-request-log, 0 to 69. Check 1 says the citation is present. Check 2 says start equals 0 and end equals 69. Check 3 says laptop-request-log is in the retrieved context. Check 4 says the quoted span equals the chunk text at those offsets. Check 5 says the answer equals the cited span. The Lesson 18 result says grounded, citation points at an exact span in a retrieved chunk. That result is correct about the format, and wrong about support. The log does not say whether a contractor can borrow a spare computer."
+    },
+    {
+      "id": "s04",
+      "title": "A genuine receipt can still prove the wrong purchase",
+      "text": "Think of a receipt from a shop. The receipt is genuine. The printed lines match the till record, and the total is exact. That proves the receipt was issued. It does not prove that the customer bought the item named in a complaint. If the complaint says a laptop was purchased, and the receipt lists only a printer cable, the receipt is real and still does not support the complaint. Citation verification works the same way. Lesson 18 checks that the citation is genuine: the chunk was retrieved, and the offsets match the quoted span. The verifier then reads the span and asks whether those words support the claim."
+    },
+    {
+      "id": "s05",
+      "title": "Design: structural checks, then support",
+      "text": "The design has two stages. First, run the Lesson 18 checks. If the citation is missing, the offsets are wrong, the chunk was not retrieved, or the answer is not the cited span, the verifier keeps that rejection. Second, if those checks pass, ask whether the cited span supports the contractor question. For this question, the span must include loaner laptops, and it must include the condition, only after signing equipment forms. If either phrase is missing, the cited span does not support the claim. A partial quote can be exact and still drop the condition. Characters 0 to 40 of laptop-loaner are temporary workers receive loaner laptops. That slice is exact, and it leaves out only after signing equipment forms."
+    },
+    {
+      "id": "s06",
+      "title": "The verifier module, line by line",
+      "text": "Open the top of verify dot py, in the lesson 19 lab. The docstring says Lesson 18 checked that a citation names a retrieved chunk and an exact span, and that the answer equals that span. A citation can pass those checks and still fail to support the claim. The verifier runs the Lesson 18 checks first. If they pass, it asks whether the cited span actually supports the contractor question. The contractor asks, can a contractor borrow a spare computer? The loaner rule supports that question only when the span includes both the loaner laptop and the condition, only after signing equipment forms. A span that only says requests are logged does not support the claim. A partial span that quotes the loaner laptop but drops the condition does not support the claim either. The verifier in this lab is deterministic. It does not call a language model. Lesson 20 handles conflicting policies, ambiguous queries, and abstention. Required support is a pair of phrases: loaner laptops, and only after signing equipment forms. Those two phrases are the support rule for this question."
+    },
+    {
+      "id": "s07",
+      "title": "A partial span also passes Lesson 18",
+      "text": "Check the partial span with the Lesson 18 checks. The candidate answer and the candidate span are temporary workers receive loaner laptops. The citation is laptop-loaner, 0 to 40. The five checks pass, because that slice really is the first 40 characters, and the answer equals that slice. The Lesson 18 result says grounded. The quote is exact, and the condition is gone. A reader who sees only this span could think the loaner laptop is issued without the equipment form."
+    },
+    {
+      "id": "s08",
+      "title": "The support check, line by line",
+      "text": "Open support gaps and verify citation, lines 62 through 102. Support gaps starts an empty list of missing phrases. It walks the required support phrases. If a phrase is not in the span, it adds that phrase to the missing list, and then returns the missing phrases. Verify citation calls check answer, the Lesson 18 checker, and copies those checks into the result. The status starts as rejected. If the Lesson 18 status is not grounded, it records that the Lesson 18 checks rejected this citation, and it returns. Otherwise it records that the Lesson 18 checks passed. It then asks support gaps for the missing phrases. If any phrase is missing, it records that the cited span does not support the claim, prints each missing phrase, and sets the reason to cited span does not support the claim. Only when no required phrase is missing does it record that the cited span states the loaner rule and the equipment form condition. The status becomes supported, and the reason is citation supports the claim."
+    },
+    {
+      "id": "s09",
+      "title": "Verify the supported policy span",
+      "text": "Run the verify view for the supported case. The answer, citation, and span are the full policy sentence, laptop-loaner, 0 to 76. The Lesson 18 checks pass again. Verify structural says the Lesson 18 checks passed. Verify support says the cited span states the loaner rule and the equipment form condition. The verify result says supported, citation supports the claim. That is the answer this lesson is willing to show."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "text": "Pause and predict. The next candidate cites laptop-loaner, 0 to 40, and quotes temporary workers receive loaner laptops. Lesson 18 already called that citation grounded. Will the verifier accept the exact partial quote, or will it reject the citation because the equipment form condition is missing?"
+    },
+    {
+      "id": "s11",
+      "title": "Rejected unsupported spans, then pytest",
+      "text": "First, verify the log span. The Lesson 18 checks passed. Verify support says the cited span does not support the claim. The missing phrases are loaner laptops, and only after signing equipment forms. The verify result says rejected, cited span does not support the claim. Now the prediction. The partial span cites laptop-loaner, 0 to 40. The Lesson 18 checks passed. Verify support says the cited span does not support the claim. The missing phrase is only after signing equipment forms. The verify result says rejected, cited span does not support the claim. The wifi candidate cites wifi-visitor, 0 to 94, and quotes the guest network sentence. The Lesson 18 checks passed, and the verifier rejects it for the same reason. Both required phrases are missing. Run pytest. Eight tests pass, including the supported policy span, the Lesson 18 acceptance of the log span and the partial span, the verifier rejection of those spans, the wifi span, and a bad offset case that Lesson 18 already rejects."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A phrase check is a clear rule for this lab, and a real claim can be supported by a paraphrase that does not repeat the policy words. A production verifier often compares the claim with the cited span using a model or an entailment check, and still keeps the Lesson 18 structural checks in front of that comparison. Keep the question, the answer, the citation, and the span together, and reject the answer before a user sees it when the span does not support the claim. Also watch partial quotes. A span can be exact and still omit a condition, an exception, or a negation. Lesson 20 goes further, with conflicting policies, ambiguous queries, and a clean abstention when there is no verified evidence."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap. The Lesson 18 grounded answer cites laptop-loaner, 0 to 76, and the policy sentence includes the equipment form condition. The help desk log citation passed all five Lesson 18 checks, even though the log only says requests are logged. The partial span, laptop-loaner, 0 to 40, also passed those checks, and it dropped only after signing equipment forms. The verifier runs the Lesson 18 checks first, then looks for loaner laptops and the equipment form condition. The full policy span is supported. The log span, the partial span, and the wifi span are rejected because the cited span does not support the claim. The downloadable commands guide has the exact commands and the line by line explanation."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we handle conflicting policies, ambiguous queries, and a clean abstention when there is no verified evidence."
+    }
+  ]
+}
