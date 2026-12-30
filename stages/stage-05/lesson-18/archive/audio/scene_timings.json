@@ -1,0 +1,104 @@
+{
+  "master_duration": 728.113,
+  "short_duration": 24.806,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the answer has no citation",
+      "start": 0.0,
+      "end": 41.58,
+      "duration": 41.58
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 41.58,
+      "end": 87.652,
+      "duration": 46.073
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: a fluent answer with no citation",
+      "start": 87.652,
+      "end": 154.832,
+      "duration": 67.18
+    },
+    {
+      "id": "s04",
+      "title": "A footnote that names the page and the line",
+      "start": 154.832,
+      "end": 193.538,
+      "duration": 38.706
+    },
+    {
+      "id": "s05",
+      "title": "Design: answer, citation, and exact span",
+      "start": 193.538,
+      "end": 241.518,
+      "duration": 47.98
+    },
+    {
+      "id": "s06",
+      "title": "The citation module and the grounded prompt, line by line",
+      "start": 241.518,
+      "end": 332.704,
+      "duration": 91.186
+    },
+    {
+      "id": "s07",
+      "title": "Build the grounded citation, then print it",
+      "start": 332.704,
+      "end": 389.016,
+      "duration": 56.313
+    },
+    {
+      "id": "s08",
+      "title": "The span checker, line by line",
+      "start": 389.016,
+      "end": 470.276,
+      "duration": 81.26
+    },
+    {
+      "id": "s09",
+      "title": "Validate the grounded answer",
+      "start": 470.276,
+      "end": 513.136,
+      "duration": 42.86
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "start": 513.136,
+      "end": 530.082,
+      "duration": 16.946
+    },
+    {
+      "id": "s11",
+      "title": "Rejected citations, then pytest",
+      "start": 530.082,
+      "end": 619.021,
+      "duration": 88.94
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 619.021,
+      "end": 665.094,
+      "duration": 46.073
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 665.094,
+      "end": 719.16,
+      "duration": 54.066
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 719.16,
+      "end": 728.113,
+      "duration": 8.953
+    }
+  ]
+}

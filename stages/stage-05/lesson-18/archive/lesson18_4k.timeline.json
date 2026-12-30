@@ -1,0 +1,267 @@
+{
+  "schema": "eca_locked_timeline_v1",
+  "fps": 30,
+  "xfade_dur": 0.45,
+  "xfade_frames": 14,
+  "chunk_size": 16,
+  "audio_path": "/workspace/ai-agents-2027/lesson18/audio/lesson18_master.wav",
+  "audio_dur": 728.1128,
+  "transition_sfx_count": 3,
+  "output": "/workspace/ai-agents-2027/lesson18/lesson18_4k.mp4",
+  "master": null,
+  "total_frames": 21843,
+  "chunks": [
+    {
+      "chunk": 0,
+      "first_beat": 0,
+      "last_beat": 15,
+      "start": 0.0,
+      "end": 553.7667,
+      "frames": 16613
+    },
+    {
+      "chunk": 1,
+      "first_beat": 16,
+      "last_beat": 21,
+      "start": 553.7667,
+      "end": 728.1,
+      "frames": 5230
+    }
+  ],
+  "beats": [
+    {
+      "idx": 0,
+      "start": 0.0,
+      "end": 19.66,
+      "frame_start": 0,
+      "frame_end": 590,
+      "placed_start": 0.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b01a.mp4",
+      "cue_phrase": "a contractor asks"
+    },
+    {
+      "idx": 1,
+      "start": 19.66,
+      "end": 41.58,
+      "frame_start": 590,
+      "frame_end": 1247,
+      "placed_start": 19.6667,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b01b.mp4",
+      "cue_phrase": "now a fluent"
+    },
+    {
+      "idx": 2,
+      "start": 41.58,
+      "end": 87.652,
+      "frame_start": 1247,
+      "frame_end": 2630,
+      "placed_start": 41.5667,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b02.mp4",
+      "cue_phrase": "welcome back i"
+    },
+    {
+      "idx": 3,
+      "start": 87.652,
+      "end": 130.94,
+      "frame_start": 2630,
+      "frame_end": 3928,
+      "placed_start": 87.6667,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b03a.mp4",
+      "cue_phrase": "start with the"
+    },
+    {
+      "idx": 4,
+      "start": 130.94,
+      "end": 154.832,
+      "frame_start": 3928,
+      "frame_end": 4645,
+      "placed_start": 130.9333,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b03b.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 5,
+      "start": 154.832,
+      "end": 193.538,
+      "frame_start": 4645,
+      "frame_end": 5806,
+      "placed_start": 154.8333,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b04.mp4",
+      "cue_phrase": "think of a"
+    },
+    {
+      "idx": 6,
+      "start": 193.538,
+      "end": 241.518,
+      "frame_start": 5806,
+      "frame_end": 7246,
+      "placed_start": 193.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b05.mp4",
+      "cue_phrase": "design has three"
+    },
+    {
+      "idx": 7,
+      "start": 241.518,
+      "end": 289.14,
+      "frame_start": 7246,
+      "frame_end": 8674,
+      "placed_start": 241.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b06a.mp4",
+      "cue_phrase": "open the top"
+    },
+    {
+      "idx": 8,
+      "start": 289.14,
+      "end": 333.04,
+      "frame_start": 8674,
+      "frame_end": 9991,
+      "placed_start": 289.1333,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b06b.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 9,
+      "start": 333.04,
+      "end": 369.4,
+      "frame_start": 9991,
+      "frame_end": 11082,
+      "placed_start": 333.0333,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b07a.mp4",
+      "cue_phrase": "open grounded answer"
+    },
+    {
+      "idx": 10,
+      "start": 369.4,
+      "end": 389.016,
+      "frame_start": 11082,
+      "frame_end": 11670,
+      "placed_start": 369.4,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b07b.mp4",
+      "cue_phrase": "round the grounded"
+    },
+    {
+      "idx": 11,
+      "start": 389.016,
+      "end": 430.64,
+      "frame_start": 11670,
+      "frame_end": 12919,
+      "placed_start": 389.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b08a.mp4",
+      "cue_phrase": "open check answer"
+    },
+    {
+      "idx": 12,
+      "start": 430.64,
+      "end": 470.276,
+      "frame_start": 12919,
+      "frame_end": 14108,
+      "placed_start": 430.6333,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b08b.mp4",
+      "cue_phrase": "continue at line"
+    },
+    {
+      "idx": 13,
+      "start": 470.276,
+      "end": 513.136,
+      "frame_start": 14108,
+      "frame_end": 15394,
+      "placed_start": 470.2667,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b09.mp4",
+      "cue_phrase": "run the validated"
+    },
+    {
+      "idx": 14,
+      "start": 513.136,
+      "end": 529.78,
+      "frame_start": 15394,
+      "frame_end": 15893,
+      "placed_start": 513.1333,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b10.mp4",
+      "cue_phrase": "pause and predict"
+    },
+    {
+      "idx": 15,
+      "start": 529.78,
+      "end": 553.76,
+      "frame_start": 15893,
+      "frame_end": 16613,
+      "placed_start": 529.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b11a.mp4",
+      "cue_phrase": "here is the"
+    },
+    {
+      "idx": 16,
+      "start": 553.76,
+      "end": 580.48,
+      "frame_start": 16613,
+      "frame_end": 17414,
+      "placed_start": 553.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b11b.mp4",
+      "cue_phrase": "next is the"
+    },
+    {
+      "idx": 17,
+      "start": 580.48,
+      "end": 601.78,
+      "frame_start": 17414,
+      "frame_end": 18053,
+      "placed_start": 580.4667,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b11c.mp4",
+      "cue_phrase": "now the prediction"
+    },
+    {
+      "idx": 18,
+      "start": 601.78,
+      "end": 619.021,
+      "frame_start": 18053,
+      "frame_end": 18571,
+      "placed_start": 601.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b11d.mp4",
+      "cue_phrase": "run pi test"
+    },
+    {
+      "idx": 19,
+      "start": 619.021,
+      "end": 665.094,
+      "frame_start": 18571,
+      "frame_end": 19953,
+      "placed_start": 619.0333,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b12.mp4",
+      "cue_phrase": "production reality check"
+    },
+    {
+      "idx": 20,
+      "start": 665.094,
+      "end": 719.16,
+      "frame_start": 19953,
+      "frame_end": 21575,
+      "placed_start": 665.1,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b13.mp4",
+      "cue_phrase": "recap the contractor"
+    },
+    {
+      "idx": 21,
+      "start": 719.16,
+      "end": 728.113,
+      "frame_start": 21575,
+      "frame_end": 21843,
+      "placed_start": 719.1667,
+      "clip_path": "/workspace/ai-agents-2027/lesson18/scenes/b14.mp4",
+      "cue_phrase": "thanks for lending"
+    }
+  ],
+  "assembly_mode": "hard_cut_stream_copy",
+  "act_break_indices": [
+    2,
+    6,
+    14,
+    15
+  ],
+  "assembly_stats": {
+    "copied_beats": 17,
+    "losslessly_trimmed_beats": 1,
+    "normalized_beats": 0,
+    "encoded_frames": 56,
+    "copied_frames": 21787
+  }
+}

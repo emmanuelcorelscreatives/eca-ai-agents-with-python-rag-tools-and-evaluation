@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 48,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Footnote Names the Page and the Line",
+   "accent": "Line",
+   "accent_color": "cyan",
+   "subtitle": "The reader can put a finger on the supporting words"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sent",
+   "icon": "lucide:file-text",
+   "color": "orange",
+   "label": "Report Sentence",
+   "sublabel": "Issued after the form is signed",
+   "t_in": -1,
+   "x": 390,
+   "y": 500,
+   "w": 600,
+   "h": 200
+  },
+  {
+   "id": "book",
+   "icon": "lucide:book-open",
+   "color": "orange",
+   "label": "Handbook Name Only",
+   "sublabel": "The reader still searches",
+   "t_in": 8,
+   "x": 1010,
+   "y": 320,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "line",
+   "icon": "lucide:bookmark",
+   "color": "cyan",
+   "label": "Page and Line",
+   "sublabel": "The footnote marks the words",
+   "t_in": 18,
+   "x": 1010,
+   "y": 720,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "span",
+   "icon": "lucide:quote",
+   "color": "green",
+   "label": "Cited Span",
+   "sublabel": "Chunk ID plus offsets",
+   "t_in": 32,
+   "x": 1580,
+   "y": 510,
+   "w": 500,
+   "h": 200
+  }
+ ],
+ "connectors": [
+  {
+   "from": "sent",
+   "to": "book",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 8.2
+  },
+  {
+   "from": "sent",
+   "to": "line",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 18.2
+  },
+  {
+   "from": "line",
+   "to": "span",
+   "type": "straight",
+   "color": "green",
+   "t_in": 32.2
+  }
+ ]
+}

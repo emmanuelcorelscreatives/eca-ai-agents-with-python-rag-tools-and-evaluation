@@ -1,0 +1,852 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.980
+A contractor asks, can a contractor borrow a spare computer?
+
+2
+00:00:05.120 --> 00:00:11.380
+Lesson 17 rewrote that question and fused several wordings, and laptop-loaner came
+back first.
+
+3
+00:00:12.240 --> 00:00:13.820
+The policy sentence is there:
+
+4
+00:00:14.940 --> 00:00:18.740
+temporary workers receive loaner laptops only after signing equipment forms.
+
+5
+00:00:19.660 --> 00:00:22.520
+Now a fluent answer appears with no citation at all.
+
+6
+00:00:23.100 --> 00:00:27.840
+It says, yes, a contractor can borrow a spare computer from the help desk.
+
+7
+00:00:28.560 --> 00:00:31.300
+Nothing on the screen ties that sentence to a retrieved chunk,
+
+8
+00:00:31.940 --> 00:00:34.620
+and nothing marks the exact characters that would support it.
+
+9
+00:00:35.400 --> 00:00:38.260
+A reader cannot tell whether the answer came from the loaner rule,
+
+10
+00:00:38.660 --> 00:00:40.860
+from the help desk log, or from nowhere.
+
+11
+00:00:41.560 --> 00:00:42.160
+Welcome back.
+
+12
+00:00:42.960 --> 00:00:48.700
+I am Emmanuel Corels, and this is Lesson 18 of AI Agents with Python 2027.
+
+13
+00:00:49.500 --> 00:00:55.040
+This lesson opens Stage 5, grounded generation, citations, and abstention.
+
+14
+00:00:55.920 --> 00:01:01.460
+The lab lives in the course repository, in stages, stage 05, lesson 18.
+
+15
+00:01:02.260 --> 00:01:08.420
+It builds on the Lesson 17 retrieval result, where multi query fusion put
+laptop-loaner first for
+
+16
+00:01:08.420 --> 00:01:08.860
+the contractor.
+
+17
+00:01:09.600 --> 00:01:14.740
+Today we enforce an answer format with span level citations tied to retrieved chunk
+IDs.
+
+18
+00:01:15.660 --> 00:01:20.540
+You will see the retrieved context, a naive answer with no citation, the grounded
+prompt,
+
+19
+00:01:20.540 --> 00:01:26.360
+the citation format, and the checks that accept an exact span or reject a citation
+that does not
+
+20
+00:01:26.360 --> 00:01:27.080
+point at one.
+
+21
+00:01:27.660 --> 00:01:29.800
+Start with the retrieved context for the contractor.
+
+22
+00:01:30.880 --> 00:01:36.120
+The context view prints the question, then the chunks that Lesson 17 multi query
+fusion returned.
+
+23
+00:01:37.240 --> 00:01:44.160
+Context 1 is laptop-loaner, 76 characters, reciprocal rank fusion 0.0328.
+
+24
+00:01:44.920 --> 00:01:49.640
+Its text is temporary workers receive loaner laptops only after signing equipment
+forms.
+
+25
+00:01:50.360 --> 00:01:53.080
+Offsets 0 to 76 cover that whole sentence.
+
+26
+00:01:54.100 --> 00:01:57.340
+Context 2 is laptop-request-log, 69 characters.
+
+27
+00:01:58.240 --> 00:02:01.820
+It says contractor requests for a spare computer are logged by the help desk.
+
+28
+00:02:02.520 --> 00:02:06.520
+Context 3 is wifi-visitor, and context 4 is printer-queue.
+
+29
+00:02:07.180 --> 00:02:10.320
+The context result says laptop-loaner is the first retrieved chunk.
+
+30
+00:02:10.940 --> 00:02:12.360
+Now run the ungrounded view.
+
+31
+00:02:12.980 --> 00:02:15.760
+The same context is printed, and then a naive answer.
+
+32
+00:02:15.760 --> 00:02:21.200
+The ungrounded answer says yes, a contractor can borrow a spare computer from the
+help desk.
+
+33
+00:02:21.820 --> 00:02:24.160
+The citation is none, and the span is none.
+
+34
+00:02:24.740 --> 00:02:28.140
+The ungrounded result says the answer has no chunk id and no span.
+
+35
+00:02:28.800 --> 00:02:33.640
+That answer sounds confident, but it is not the policy, and it does not point at any
+retrieved
+
+36
+00:02:33.640 --> 00:02:34.120
+text.
+
+37
+00:02:34.720 --> 00:02:36.760
+Think of a footnote in a printed report.
+
+38
+00:02:37.540 --> 00:02:42.100
+A sentence says the loaner laptop is issued only after the equipment form is signed.
+
+39
+00:02:42.960 --> 00:02:45.060
+The footnote does not merely name the handbook.
+
+40
+00:02:45.060 --> 00:02:50.280
+It names the page and the exact line, so a reader can put a finger on the words that
+
+41
+00:02:50.280 --> 00:02:51.080
+support the sentence.
+
+42
+00:02:51.940 --> 00:02:57.020
+A citation that names only the handbook is weaker, because the reader still has to
+search the page.
+
+43
+00:02:57.580 --> 00:03:02.260
+A citation that names the wrong page is worse, because it looks official and still
+leads to
+
+44
+00:03:02.260 --> 00:03:03.040
+a different sentence.
+
+45
+00:03:04.060 --> 00:03:05.800
+Span level citation works the same way.
+
+46
+00:03:06.440 --> 00:03:07.520
+The chunk ID is the page.
+
+47
+00:03:08.220 --> 00:03:09.800
+The start and end offsets are the line.
+
+48
+00:03:10.460 --> 00:03:12.740
+The quoted span is the sentence the reader should see.
+
+49
+00:03:13.460 --> 00:03:15.180
+The design has three written lines.
+
+50
+00:03:16.000 --> 00:03:18.760
+The answer is one sentence copied from a retrieved chunk.
+
+51
+00:03:19.660 --> 00:03:22.600
+The citation names the chunk ID and the character offsets,
+
+52
+00:03:23.460 --> 00:03:27.640
+in the form chunk ID, start, and end, inside square brackets.
+
+53
+00:03:28.780 --> 00:03:31.940
+The span is the exact characters from that chunk between those offsets.
+
+54
+00:03:32.760 --> 00:03:35.120
+Start is inclusive, and end is exclusive.
+
+55
+00:03:36.240 --> 00:03:42.640
+For laptop-loaner, the citation is laptop-loaner, from 0 to 76, and the span is the
+whole
+
+56
+00:03:42.640 --> 00:03:43.360
+policy sentence.
+
+57
+00:03:44.320 --> 00:03:45.940
+The checker then asks five questions.
+
+58
+00:03:46.880 --> 00:03:47.760
+Is a citation present?
+
+59
+00:03:48.580 --> 00:03:49.680
+Does it include span offsets?
+
+60
+00:03:50.520 --> 00:03:52.220
+Is the chunk ID in the retrieved context?
+
+61
+00:03:52.960 --> 00:03:55.580
+Does the quoted span equal the chunk text at those offsets?
+
+62
+00:03:56.340 --> 00:03:57.980
+Does the answer equal the cited span?
+
+63
+00:03:58.660 --> 00:04:00.800
+If any check fails, the answer is rejected.
+
+64
+00:04:01.520 --> 00:04:03.560
+Open the top of citations dot py.
+
+65
+00:04:04.640 --> 00:04:10.640
+The docstring says Lesson 17 retrieved laptop-loaner, and this lesson formats the
+answer
+
+66
+00:04:10.640 --> 00:04:14.920
+so every claim points at an exact span inside a retrieved chunk.
+
+67
+00:04:15.860 --> 00:04:19.640
+A citation looks like chunk ID, start, and end.
+
+68
+00:04:20.320 --> 00:04:25.400
+Start is inclusive and end is exclusive, counted in characters of that chunk text.
+
+69
+00:04:26.320 --> 00:04:29.680
+The quoted span must equal the text from start up to end.
+
+70
+00:04:30.520 --> 00:04:32.420
+The generator in this lab is deterministic.
+
+71
+00:04:33.260 --> 00:04:34.800
+It does not call a language model.
+
+72
+00:04:35.600 --> 00:04:38.640
+A production system would send the grounded prompt to a model,
+
+73
+00:04:39.200 --> 00:04:42.520
+then still parse and check the citation before showing the answer.
+
+74
+00:04:43.420 --> 00:04:48.300
+Lesson 19 adds a verifier that rejects a citation whose span does not support the
+claim.
+
+75
+00:04:49.140 --> 00:04:50.200
+Now run the prompt view.
+
+76
+00:04:50.880 --> 00:04:54.020
+The prompt says answer the question using only the retrieved chunks.
+
+77
+00:04:54.780 --> 00:04:55.740
+It then writes the format.
+
+78
+00:04:56.380 --> 00:04:56.740
+Answer,
+
+79
+00:04:57.420 --> 00:04:59.260
+one sentence copied from a retrieved chunk.
+
+80
+00:04:59.740 --> 00:05:00.220
+Citation,
+
+81
+00:05:00.860 --> 00:05:01.360
+chunk ID,
+
+82
+00:05:02.140 --> 00:05:02.780
+start, and end.
+
+83
+00:05:04.360 --> 00:05:06.320
+Span, the exact characters between start and end.
+
+84
+00:05:06.960 --> 00:05:10.680
+Rule 1 says the chunk ID must be one of the retrieved chunk IDs.
+
+85
+00:05:11.380 --> 00:05:15.440
+Rule 2 says start and end are character offsets, and end is exclusive.
+
+86
+00:05:16.200 --> 00:05:21.400
+Rule 3 says the span must equal the chunk text from start up to, but not including,
+end.
+
+87
+00:05:22.160 --> 00:05:27.100
+Rule 4 says the answer must equal the span, and must not add a claim the span does
+not state.
+
+88
+00:05:27.840 --> 00:05:32.060
+Rule 5 says if no retrieved span supports an answer, do not invent one.
+
+89
+00:05:33.040 --> 00:05:33.880
+Open grounded answer,
+
+90
+00:05:33.880 --> 00:05:36.180
+lines 56 through 72.
+
+91
+00:05:37.000 --> 00:05:42.440
+Format citation joins the chunk ID, the start, and the end into the bracket form.
+
+92
+00:05:43.340 --> 00:05:49.200
+Grounded answer loads the retrieved context, finds the row whose chunk ID is
+laptop-loaner,
+
+93
+00:05:49.800 --> 00:05:53.180
+and sets start to 0 and end to the length of that text.
+
+94
+00:05:54.100 --> 00:05:56.400
+The span is the chunk text from start to end.
+
+95
+00:05:57.260 --> 00:06:03.300
+The returned record stores the answer, the citation, the span, the chunk ID, and
+both offsets.
+
+96
+00:06:03.880 --> 00:06:08.420
+Because the answer is the span, the sentence cannot drift away from the cited
+characters.
+
+97
+00:06:09.400 --> 00:06:10.440
+Run the grounded view.
+
+98
+00:06:11.000 --> 00:06:15.660
+The grounded answer is temporary workers receive loaner laptops only after signing
+equipment
+
+99
+00:06:15.660 --> 00:06:16.140
+forms.
+
+100
+00:06:17.000 --> 00:06:20.280
+The grounded citation is laptop-loaner, 0 to 76.
+
+101
+00:06:21.140 --> 00:06:23.260
+The grounded span is the same policy sentence.
+
+102
+00:06:24.120 --> 00:06:28.240
+The grounded result says that citation quotes laptop-loaner characters 0 to 76.
+
+103
+00:06:28.920 --> 00:06:30.020
+Open check answer,
+
+104
+00:06:30.560 --> 00:06:31.880
+lines 90 through 118.
+
+105
+00:06:32.920 --> 00:06:37.320
+It collects the retrieved chunk IDs, and it starts the result as rejected.
+
+106
+00:06:38.440 --> 00:06:40.860
+Check 1 asks whether the citation is missing.
+
+107
+00:06:41.800 --> 00:06:48.000
+If the citation is empty or none, the reason is ungrounded answer, no citation, and
+the check stops.
+
+108
+00:06:48.780 --> 00:06:51.120
+Otherwise it records that the citation is present.
+
+109
+00:06:52.100 --> 00:06:56.160
+Check 2 asks whether the citation names a chunk only, with no offsets.
+
+110
+00:06:56.980 --> 00:07:00.740
+If it does, the reason is chunk level citation has no span offsets.
+
+111
+00:07:01.280 --> 00:07:06.540
+If the citation is not the bracket form with a start and an end, the reason is
+citation format
+
+112
+00:07:06.540 --> 00:07:07.040
+is invalid.
+
+113
+00:07:07.920 --> 00:07:09.960
+Otherwise it records the start and the end.
+
+114
+00:07:10.640 --> 00:07:11.860
+Continue at line 120.
+
+115
+00:07:13.120 --> 00:07:16.320
+Check 3 asks whether that chunk ID is in the retrieved context.
+
+116
+00:07:17.160 --> 00:07:20.600
+If it is not, the citation points at a chunk that was not retrieved.
+
+117
+00:07:21.560 --> 00:07:25.060
+Check 4 reads the chunk text and rejects offsets outside that text.
+
+118
+00:07:25.740 --> 00:07:28.120
+It then compares the quoted span with the exact slice.
+
+119
+00:07:28.760 --> 00:07:31.760
+If they differ, it prints the chunk text at those offsets,
+
+120
+00:07:32.420 --> 00:07:35.120
+and the reason is quoted span does not match the cited offsets.
+
+121
+00:07:35.920 --> 00:07:38.320
+Check 5 compares the answer with the cited span.
+
+122
+00:07:38.880 --> 00:07:42.040
+If they differ, the answer is not supported by the cited span.
+
+123
+00:07:42.680 --> 00:07:45.820
+Only when all five checks pass does the status become grounded,
+
+124
+00:07:46.340 --> 00:07:49.520
+because the citation points at an exact span in a retrieved chunk.
+
+125
+00:07:50.200 --> 00:07:51.420
+Run the validate view.
+
+126
+00:07:52.360 --> 00:07:55.820
+The grounded answer, citation, and span are printed again.
+
+127
+00:07:56.700 --> 00:07:58.720
+Check 1 says the citation is present.
+
+128
+00:07:59.660 --> 00:08:03.380
+Check 2 says start equals 0 and end equals 76.
+
+129
+00:08:04.300 --> 00:08:07.380
+Check 3 says laptop-loaner is in the retrieved context.
+
+130
+00:08:08.220 --> 00:08:12.400
+Check 4 says the quoted span equals the chunk text at those offsets.
+
+131
+00:08:13.120 --> 00:08:15.940
+Check 5 says the answer equals the cited span.
+
+132
+00:08:16.680 --> 00:08:21.880
+The validate result says grounded, citation points at an exact span in a retrieved
+chunk.
+
+133
+00:08:22.620 --> 00:08:24.420
+That is the format this lesson enforces.
+
+134
+00:08:25.140 --> 00:08:30.160
+The answer is the policy sentence, and the citation tells the reader exactly which
+retrieved chunk,
+
+135
+00:08:30.640 --> 00:08:32.360
+and which characters, support it.
+
+136
+00:08:33.080 --> 00:08:34.060
+Pause and predict.
+
+137
+00:08:34.800 --> 00:08:39.060
+The next candidate names laptop-loaner, but the offsets are 0 to 20,
+
+138
+00:08:39.480 --> 00:08:42.060
+while the quoted span is still the whole policy sentence.
+
+139
+00:08:42.940 --> 00:08:46.400
+Will the checker accept the chunk ID, or will it reject the citation
+
+140
+00:08:46.780 --> 00:08:49.160
+because those offsets do not match the quoted span?
+
+141
+00:08:49.780 --> 00:08:51.600
+Here is the chunk only case.
+
+142
+00:08:52.320 --> 00:08:54.560
+The answer and the span are the policy sentence,
+
+143
+00:08:55.340 --> 00:08:58.740
+but the citation is laptop-loaner with no offsets.
+
+144
+00:08:59.700 --> 00:09:01.760
+Check 1 says the citation is present.
+
+145
+00:09:02.580 --> 00:09:04.780
+Check 2 says the span offsets are missing,
+
+146
+00:09:05.400 --> 00:09:07.460
+because the citation names a chunk only.
+
+147
+00:09:08.320 --> 00:09:09.880
+The reject result says rejected,
+
+148
+00:09:10.800 --> 00:09:12.820
+chunk level citation has no span offsets.
+
+149
+00:09:13.760 --> 00:09:15.220
+Next is the wrong chunk case.
+
+150
+00:09:15.960 --> 00:09:17.520
+The answer is still the policy sentence.
+
+151
+00:09:18.160 --> 00:09:22.420
+The citation is laptop-request-log, 0 to 69,
+
+152
+00:09:22.920 --> 00:09:25.940
+and the span is contractor requests for a spare computer
+
+153
+00:09:25.940 --> 00:09:27.200
+are logged by the help desk.
+
+154
+00:09:27.920 --> 00:09:31.700
+Checks 1 through 4 pass, because that span really is the log text.
+
+155
+00:09:32.340 --> 00:09:34.880
+Check 5 says the answer is not the cited span.
+
+156
+00:09:35.600 --> 00:09:37.080
+The reject result says rejected,
+
+157
+00:09:37.780 --> 00:09:39.840
+answer is not supported by the cited span.
+
+158
+00:09:40.480 --> 00:09:41.100
+Now the prediction.
+
+159
+00:09:42.080 --> 00:09:45.960
+The bad offsets case cites laptop-loaner, 0 to 20,
+
+160
+00:09:45.960 --> 00:09:47.980
+and quotes the whole policy sentence.
+
+161
+00:09:48.940 --> 00:09:52.700
+Check 4 says the quoted span does not equal the chunk text at those offsets.
+
+162
+00:09:53.400 --> 00:09:56.200
+The slice from 0 to 20 is temporary workers re.
+
+163
+00:09:56.540 --> 00:09:58.260
+The reject result says rejected,
+
+164
+00:09:58.980 --> 00:10:01.080
+quoted span does not match the cited offsets.
+
+165
+00:10:01.780 --> 00:10:02.460
+Run pytest. Eight
+
+166
+00:10:03.220 --> 00:10:05.580
+tests pass, including the retrieved context,
+
+167
+00:10:06.380 --> 00:10:07.160
+the ungrounded answer,
+
+168
+00:10:07.860 --> 00:10:08.480
+the grounded citation,
+
+169
+00:10:09.340 --> 00:10:10.160
+the chunk only citation,
+
+170
+00:10:10.980 --> 00:10:11.500
+the wrong chunk,
+
+171
+00:10:12.140 --> 00:10:12.640
+the bad offsets,
+
+172
+00:10:12.640 --> 00:10:15.640
+and a citation to laptop-admin-stock,
+
+173
+00:10:16.020 --> 00:10:18.240
+which the contractor context did not retrieve.
+
+174
+00:10:18.960 --> 00:10:20.340
+Production reality check.
+
+175
+00:10:21.100 --> 00:10:24.660
+A real model can follow the prompt and still invent a citation,
+
+176
+00:10:25.300 --> 00:10:26.940
+shift an offset by a few characters,
+
+177
+00:10:27.860 --> 00:10:31.320
+or quote a span that is close to the answer but not the same sentence.
+
+178
+00:10:32.200 --> 00:10:35.060
+The format is necessary, and it is not the whole defense.
+
+179
+00:10:36.120 --> 00:10:38.300
+Keep the retrieved chunk IDs beside the answer,
+
+180
+00:10:39.060 --> 00:10:40.180
+store the start and end offsets,
+
+181
+00:10:40.180 --> 00:10:42.960
+and check the slice before a user sees it.
+
+182
+00:10:43.720 --> 00:10:47.740
+Lesson 19 goes further and rejects a citation that does not support the claim,
+
+183
+00:10:48.320 --> 00:10:50.020
+even when the offsets are well formed.
+
+184
+00:10:50.800 --> 00:10:54.280
+Also remember that character offsets depend on the exact stored text.
+
+185
+00:10:54.980 --> 00:10:57.840
+If a later step trims spaces or changes punctuation,
+
+186
+00:10:58.660 --> 00:11:00.720
+the same offsets can point at a different span.
+
+187
+00:11:01.440 --> 00:11:04.420
+Check the citation against the chunk text that was actually retrieved.
+
+188
+00:11:05.040 --> 00:11:05.400
+Recap.
+
+189
+00:11:06.320 --> 00:11:08.840
+The contractor question retrieved laptop-loaner first,
+
+190
+00:11:09.480 --> 00:11:12.740
+with the policy sentence covering characters 0 to 76.
+
+191
+00:11:13.520 --> 00:11:15.080
+The naive answer said yes,
+
+192
+00:11:15.720 --> 00:11:18.540
+a contractor can borrow a spare computer from the help desk,
+
+193
+00:11:19.180 --> 00:11:21.220
+and it had no citation and no span.
+
+194
+00:11:22.020 --> 00:11:24.000
+The grounded prompt requires an answer,
+
+195
+00:11:24.520 --> 00:11:26.360
+a citation in the form chunk ID,
+
+196
+00:11:26.980 --> 00:11:29.360
+start, and end, and the exact span.
+
+197
+00:11:30.100 --> 00:11:34.000
+The grounded answer copies the policy sentence and cites laptop-loaner,
+
+198
+00:11:34.640 --> 00:11:35.600
+0 to 76.
+
+199
+00:11:36.180 --> 00:11:38.060
+Validation passed all five checks.
+
+200
+00:11:38.620 --> 00:11:42.000
+A chunk only citation was rejected because it had no offsets.
+
+201
+00:11:42.840 --> 00:11:47.220
+A citation to the help desk log was rejected because the answer was not the cited
+span.
+
+202
+00:11:47.820 --> 00:11:52.040
+Offsets 0 to 20 were rejected because the slice was temporary workers re,
+
+203
+00:11:52.280 --> 00:11:53.520
+not the quoted sentence.
+
+204
+00:11:54.260 --> 00:11:58.180
+The downloadable commands guide has the exact commands and the line by line
+explanation.
+
+205
+00:11:59.160 --> 00:12:00.800
+Thanks for learning with us at the Academy.
+
+206
+00:12:01.920 --> 00:12:07.220
+In the next lesson, we verify citations and catch unsupported claims before they
+reach users.

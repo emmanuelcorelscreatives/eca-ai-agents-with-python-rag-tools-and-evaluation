@@ -1,0 +1,76 @@
+{
+  "lesson": 18,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the answer has no citation",
+      "text": "A contractor asks, can a contractor borrow a spare computer? Lesson 17 rewrote that question and fused several wordings, and laptop-loaner came back first. The policy sentence is there: temporary workers receive loaner laptops only after signing equipment forms. Now a fluent answer appears with no citation at all. It says, yes, a contractor can borrow a spare computer from the help desk. Nothing on the screen ties that sentence to a retrieved chunk, and nothing marks the exact characters that would support it. A reader cannot tell whether the answer came from the loaner rule, from the help desk log, or from nowhere."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 18 of AI Agents with Python 2027. This lesson opens Stage 5, grounded generation, citations, and abstention. The lab lives in the course repository, in stages, stage 05, lesson 18. It builds on the Lesson 17 retrieval result, where multi query fusion put laptop-loaner first for the contractor. Today we enforce an answer format with span level citations tied to retrieved chunk IDs. You will see the retrieved context, a naive answer with no citation, the grounded prompt, the citation format, and the checks that accept an exact span or reject a citation that does not point at one."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: a fluent answer with no citation",
+      "text": "Start with the retrieved context for the contractor. The context view prints the question, then the chunks that Lesson 17 multi query fusion returned. Context 1 is laptop-loaner, 76 characters, reciprocal rank fusion 0.0328. Its text is temporary workers receive loaner laptops only after signing equipment forms. Offsets 0 to 76 cover that whole sentence. Context 2 is laptop-request-log, 69 characters. It says contractor requests for a spare computer are logged by the help desk. Context 3 is wifi-visitor, and context 4 is printer-queue. The context result says laptop-loaner is the first retrieved chunk. Now run the ungrounded view. The same context is printed, and then a naive answer. The ungrounded answer says yes, a contractor can borrow a spare computer from the help desk. The citation is none, and the span is none. The ungrounded result says the answer has no chunk id and no span. That answer sounds confident, but it is not the policy, and it does not point at any retrieved text."
+    },
+    {
+      "id": "s04",
+      "title": "A footnote that names the page and the line",
+      "text": "Think of a footnote in a printed report. A sentence says the loaner laptop is issued only after the equipment form is signed. The footnote does not merely name the handbook. It names the page and the exact line, so a reader can put a finger on the words that support the sentence. A citation that names only the handbook is weaker, because the reader still has to search the page. A citation that names the wrong page is worse, because it looks official and still leads to a different sentence. Span level citation works the same way. The chunk ID is the page. The start and end offsets are the line. The quoted span is the sentence the reader should see."
+    },
+    {
+      "id": "s05",
+      "title": "Design: answer, citation, and exact span",
+      "text": "The design has three written lines. The answer is one sentence copied from a retrieved chunk. The citation names the chunk ID and the character offsets, in the form chunk ID, start, and end, inside square brackets. The span is the exact characters from that chunk between those offsets. Start is inclusive, and end is exclusive. For laptop-loaner, the citation is laptop-loaner, from 0 to 76, and the span is the whole policy sentence. The checker then asks five questions. Is a citation present? Does it include span offsets? Is the chunk ID in the retrieved context? Does the quoted span equal the chunk text at those offsets? Does the answer equal the cited span? If any check fails, the answer is rejected."
+    },
+    {
+      "id": "s06",
+      "title": "The citation module and the grounded prompt, line by line",
+      "text": "Open the top of citations dot py. The docstring says Lesson 17 retrieved laptop-loaner, and this lesson formats the answer so every claim points at an exact span inside a retrieved chunk. A citation looks like chunk ID, start, and end. Start is inclusive and end is exclusive, counted in characters of that chunk text. The quoted span must equal the text from start up to end. The generator in this lab is deterministic. It does not call a language model. A production system would send the grounded prompt to a model, then still parse and check the citation before showing the answer. Lesson 19 adds a verifier that rejects a citation whose span does not support the claim. Now run the prompt view. The prompt says answer the question using only the retrieved chunks. It then writes the format. Answer, one sentence copied from a retrieved chunk. Citation, chunk ID, start, and end. Span, the exact characters between start and end. Rule 1 says the chunk ID must be one of the retrieved chunk IDs. Rule 2 says start and end are character offsets, and end is exclusive. Rule 3 says the span must equal the chunk text from start up to, but not including, end. Rule 4 says the answer must equal the span, and must not add a claim the span does not state. Rule 5 says if no retrieved span supports an answer, do not invent one."
+    },
+    {
+      "id": "s07",
+      "title": "Build the grounded citation, then print it",
+      "text": "Open grounded answer, lines 56 through 72. Format citation joins the chunk ID, the start, and the end into the bracket form. Grounded answer loads the retrieved context, finds the row whose chunk ID is laptop-loaner, and sets start to 0 and end to the length of that text. The span is the chunk text from start to end. The returned record stores the answer, the citation, the span, the chunk ID, and both offsets. Because the answer is the span, the sentence cannot drift away from the cited characters. Run the grounded view. The grounded answer is temporary workers receive loaner laptops only after signing equipment forms. The grounded citation is laptop-loaner, 0 to 76. The grounded span is the same policy sentence. The grounded result says that citation quotes laptop-loaner characters 0 to 76."
+    },
+    {
+      "id": "s08",
+      "title": "The span checker, line by line",
+      "text": "Open check answer, lines 90 through 118. It collects the retrieved chunk IDs, and it starts the result as rejected. Check 1 asks whether the citation is missing. If the citation is empty or none, the reason is ungrounded answer, no citation, and the check stops. Otherwise it records that the citation is present. Check 2 asks whether the citation names a chunk only, with no offsets. If it does, the reason is chunk level citation has no span offsets. If the citation is not the bracket form with a start and an end, the reason is citation format is invalid. Otherwise it records the start and the end. Continue at line 120. Check 3 asks whether that chunk ID is in the retrieved context. If it is not, the citation points at a chunk that was not retrieved. Check 4 reads the chunk text and rejects offsets outside that text. It then compares the quoted span with the exact slice. If they differ, it prints the chunk text at those offsets, and the reason is quoted span does not match the cited offsets. Check 5 compares the answer with the cited span. If they differ, the answer is not supported by the cited span. Only when all five checks pass does the status become grounded, because the citation points at an exact span in a retrieved chunk."
+    },
+    {
+      "id": "s09",
+      "title": "Validate the grounded answer",
+      "text": "Run the validate view. The grounded answer, citation, and span are printed again. Check 1 says the citation is present. Check 2 says start equals 0 and end equals 76. Check 3 says laptop-loaner is in the retrieved context. Check 4 says the quoted span equals the chunk text at those offsets. Check 5 says the answer equals the cited span. The validate result says grounded, citation points at an exact span in a retrieved chunk. That is the format this lesson enforces. The answer is the policy sentence, and the citation tells the reader exactly which retrieved chunk, and which characters, support it."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "text": "Pause and predict. The next candidate names laptop-loaner, but the offsets are 0 to 20, while the quoted span is still the whole policy sentence. Will the checker accept the chunk ID, or will it reject the citation because those offsets do not match the quoted span?"
+    },
+    {
+      "id": "s11",
+      "title": "Rejected citations, then pytest",
+      "text": "Here is the chunk only case. The answer and the span are the policy sentence, but the citation is laptop-loaner with no offsets. Check 1 says the citation is present. Check 2 says the span offsets are missing, because the citation names a chunk only. The reject result says rejected, chunk level citation has no span offsets. Next is the wrong chunk case. The answer is still the policy sentence. The citation is laptop-request-log, 0 to 69, and the span is contractor requests for a spare computer are logged by the help desk. Checks 1 through 4 pass, because that span really is the log text. Check 5 says the answer is not the cited span. The reject result says rejected, answer is not supported by the cited span. Now the prediction. The bad offsets case cites laptop-loaner, 0 to 20, and quotes the whole policy sentence. Check 4 says the quoted span does not equal the chunk text at those offsets. The slice from 0 to 20 is temporary workers re. The reject result says rejected, quoted span does not match the cited offsets. Run pytest. Eight tests pass, including the retrieved context, the ungrounded answer, the grounded citation, the chunk only citation, the wrong chunk, the bad offsets, and a citation to laptop-admin-stock, which the contractor context did not retrieve."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A real model can follow the prompt and still invent a citation, shift an offset by a few characters, or quote a span that is close to the answer but not the same sentence. The format is necessary, and it is not the whole defense. Keep the retrieved chunk IDs beside the answer, store the start and end offsets, and check the slice before a user sees it. Lesson 19 goes further and rejects a citation that does not support the claim, even when the offsets are well formed. Also remember that character offsets depend on the exact stored text. If a later step trims spaces or changes punctuation, the same offsets can point at a different span. Check the citation against the chunk text that was actually retrieved."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap. The contractor question retrieved laptop-loaner first, with the policy sentence covering characters 0 to 76. The naive answer said yes, a contractor can borrow a spare computer from the help desk, and it had no citation and no span. The grounded prompt requires an answer, a citation in the form chunk ID, start, and end, and the exact span. The grounded answer copies the policy sentence and cites laptop-loaner, 0 to 76. Validation passed all five checks. A chunk only citation was rejected because it had no offsets. A citation to the help desk log was rejected because the answer was not the cited span. Offsets 0 to 20 were rejected because the slice was temporary workers re, not the quoted sentence. The downloadable commands guide has the exact commands and the line by line explanation."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we verify citations and catch unsupported claims before they reach users."
+    }
+  ]
+}

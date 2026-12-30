@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:01,620
+A fluent answer says a
+
+2
+00:00:01,620 --> 00:00:02,880
+contractor can borrow a
+
+3
+00:00:02,880 --> 00:00:03,480
+spare computer,
+
+4
+00:00:04,340 --> 00:00:05,280
+but it has no citation.
+
+5
+00:00:06,460 --> 00:00:07,220
+The retrieved policy
+
+6
+00:00:07,220 --> 00:00:08,620
+says temporary workers
+
+7
+00:00:08,620 --> 00:00:09,900
+receive loaner laptops
+
+8
+00:00:09,900 --> 00:00:11,060
+only after signing
+
+9
+00:00:11,060 --> 00:00:11,880
+equipment forms.
+
+10
+00:00:13,080 --> 00:00:14,280
+A grounded answer copies
+
+11
+00:00:14,280 --> 00:00:15,460
+that sentence and cites
+
+12
+00:00:15,460 --> 00:00:15,880
+laptop-loaner
+
+13
+00:00:16,460 --> 00:00:18,380
+from character 0 to 76.
+
+14
+00:00:19,460 --> 00:00:20,500
+The checker accepts that
+
+15
+00:00:20,500 --> 00:00:22,060
+exact span and rejects a
+
+16
+00:00:22,060 --> 00:00:23,180
+citation whose offsets
+
+17
+00:00:23,180 --> 00:00:24,000
+do not match.

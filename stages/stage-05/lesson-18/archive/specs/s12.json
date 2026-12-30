@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 62,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Reality",
+   "accent_color": "cyan",
+   "subtitle": "A well formed citation can still be wrong"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "model",
+   "icon": "lucide:cpu",
+   "color": "cyan",
+   "label": "Model Draft",
+   "sublabel": "May invent or shift a citation",
+   "t_in": -1,
+   "x": 360,
+   "y": 340,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "slice",
+   "icon": "lucide:scissors",
+   "color": "orange",
+   "label": "Check the Slice",
+   "sublabel": "Compare offsets with stored text",
+   "t_in": 12,
+   "x": 960,
+   "y": 340,
+   "w": 580,
+   "h": 180
+  },
+  {
+   "id": "store",
+   "icon": "lucide:database",
+   "color": "green",
+   "label": "Store the Offsets",
+   "sublabel": "Keep chunk ID, start, and end",
+   "t_in": 26,
+   "x": 1570,
+   "y": 340,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "next",
+   "icon": "lucide:shield-check",
+   "color": "cyan",
+   "label": "Lesson 19 Verifier",
+   "sublabel": "Reject a span that does not support",
+   "t_in": 40,
+   "x": 960,
+   "y": 760,
+   "w": 760,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "model",
+   "to": "slice",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 12.2
+  },
+  {
+   "from": "slice",
+   "to": "store",
+   "type": "straight",
+   "color": "green",
+   "t_in": 26.2
+  },
+  {
+   "from": "store",
+   "to": "next",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 40.2
+  }
+ ]
+}

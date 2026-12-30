@@ -22,6 +22,7 @@
 | Lesson 15 | Lesson 15: Pre-Retrieval Access Control & Freshness Boosts (2027) | https://youtu.be/Rk0agMkhdVk (Members-only, still processing) | https://youtube.com/shorts/tYJjGtHIUmU (Public) | Section 4 / Lecture 15 (processing; with Lesson_15_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 16 | Lesson 16: Cross-Encoder Reranking for Precision (2027) | https://youtu.be/Yjue9yq-jvw (Members-only, still processing) | https://youtube.com/shorts/vf9swf4B85c (Public) | Section 4 / Lecture 16 (processing; with Lesson_16_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 17 | Lesson 17: Query Rewriting & Missed-Chunk Diagnosis (2027) | https://youtu.be/vyQ-V2q3Ey8 (Members-only, still processing) | https://youtube.com/shorts/yHsGdRubCoI (Public) | Section 4 / Lecture 17, end of Section 4 (processing; with Lesson_17_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 18 | Lesson 18: Grounded Prompting & Span-Level Citations (2027) | https://youtu.be/_2-dLV5ho3A (Members-only, still processing) | https://youtube.com/shorts/tSQbtgUgdwM (Public) | Section 5 / Lecture 18 (processing; with Lesson_18_Cheat_Sheet.pdf + GitHub external resource + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
@@ -39,3 +40,4 @@
 - **Lesson 15 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson15 until processing is confirmed.
 - **Lesson 16 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson16 until processing is confirmed.
 - **Lesson 17 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson17 until processing is confirmed.
+- **Lesson 18 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson18 until processing is confirmed.

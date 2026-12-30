@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 18 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 18 Cheat Sheet: Grounded Prompting and Span-Level Citations</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 5, Lesson 18</div>
+<h2>What each step does</h2>
+<table>
+<tr><th>Piece</th><th>Why it is written that way</th></tr>
+<tr><td>Retrieved context</td><td>Lesson 17 multi-query fusion puts laptop-loaner first for the contractor. The policy sentence covers characters 0 to 76.</td></tr>
+<tr><td>Ungrounded answer</td><td>Yes, a contractor can borrow a spare computer from the help desk. Citation none, span none.</td></tr>
+<tr><td>Citation format</td><td>[chunk_id:start-end]. Start is inclusive and end is exclusive. The quoted span must equal text[start:end].</td></tr>
+<tr><td>Grounded answer</td><td>The answer copies the policy sentence and cites [laptop-loaner:0-76].</td></tr>
+<tr><td>Five checks</td><td>Citation present, span offsets present, chunk ID retrieved, quoted span matches the slice, answer equals the cited span.</td></tr>
+</table>
+<h2>Commands</h2>
+<pre>cd stages/stage-05/lesson-18
+uv sync
+uv run python -m grounded.demo --view context --role contractor
+uv run python -m grounded.demo --view ungrounded --role contractor
+uv run python -m grounded.demo --view prompt --role contractor
+uv run python -m grounded.demo --view grounded --role contractor
+uv run python -m grounded.demo --view validate --role contractor
+uv run python -m grounded.demo --view reject --case chunk-only --role contractor
+uv run python -m grounded.demo --view reject --case wrong-chunk --role contractor
+uv run python -m grounded.demo --view reject --case bad-offsets --role contractor
+uv run pytest -v</pre>
+<h2>What the demos print</h2>
+<table>
+<tr><th>Run</th><th>Result</th></tr>
+<tr><td>Context, contractor</td><td>laptop-loaner is first, chars=76, rrf 0.0328. laptop-request-log is second, rrf 0.0325.</td></tr>
+<tr><td>Ungrounded</td><td>The answer has no chunk id and no span.</td></tr>
+<tr><td>Grounded</td><td>[laptop-loaner:0-76] quotes laptop-loaner characters 0 to 76.</td></tr>
+<tr><td>Validate</td><td>All five checks pass. Grounded, citation points at an exact span in a retrieved chunk.</td></tr>
+<tr><td>Chunk only</td><td>Rejected, chunk-level citation has no span offsets.</td></tr>
+<tr><td>Wrong chunk</td><td>Checks 1 to 4 pass. Rejected, answer is not supported by the cited span.</td></tr>
+<tr><td>Bad offsets</td><td>chunk text[0:20] is Temporary workers re. Rejected, quoted span does not match the cited offsets.</td></tr>
+<tr><td>pytest</td><td>8 passed.</td></tr>
+</table>
+<h2>Production note</h2>
+<p>A model can invent a citation or shift an offset. Store the chunk ID and the offsets, and check the slice against the chunk text that was actually retrieved. Lesson 19 rejects a citation whose span does not support the claim.</p>
+</body></html>

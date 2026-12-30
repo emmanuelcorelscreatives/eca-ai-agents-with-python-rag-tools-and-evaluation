@@ -1,0 +1,19 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 18: Grounded Prompting and Span Citations",
+  "description": "Lesson 18 of AI Agents with Python 2027: RAG, Tools & Evaluation opens Stage 5, Grounded Generation, Citations & Abstention. A contractor asks whether they can borrow a spare computer. Lesson 17 multi-query fusion already put laptop-loaner first, and the policy sentence covers characters 0 to 76. A fluent answer still says yes, a contractor can borrow a spare computer from the help desk, with no citation and no span. The grounded prompt requires an answer copied from a retrieved chunk, a citation in the form [chunk_id:start-end], and the exact span. Start is inclusive and end is exclusive. The grounded answer copies the loaner policy and cites [laptop-loaner:0-76]. Five checks accept that exact span. A chunk-only citation is rejected because it has no offsets. A citation to the help desk log is rejected because the answer is not the cited span. Offsets 0 to 20 are rejected because the slice is Temporary workers re, not the quoted sentence.\n\nChapters:\n0:00 Cold open: the answer has no citation\n0:42 Welcome and what you will build\n1:28 Failure first: a fluent answer with no citation\n2:35 A footnote that names the page and the line\n3:14 Design: answer, citation, and exact span\n4:02 The citation module and the grounded prompt, line by line\n5:33 Build the grounded citation, then print it\n6:29 The span checker, line by line\n7:50 Validate the grounded answer\n8:33 Pause and predict\n8:50 Rejected citations, then pytest\n10:19 Production reality check\n11:05 Recap\n11:59 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "grounded prompting",
+    "span-level citations",
+    "rag",
+    "citations",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson18.srt",
+  "pinned_comment": "When an answer sounds right, do you trust the sentence, or do you check that its citation names a retrieved chunk and the exact characters that support it? Share the check you run first."
+}

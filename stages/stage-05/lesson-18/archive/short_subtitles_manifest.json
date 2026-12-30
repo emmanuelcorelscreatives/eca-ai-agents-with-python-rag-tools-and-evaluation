@@ -1,0 +1,864 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "A fluent answer says a contractor can borrow a spare computer, but it has no citation. The retrieved policy says temporary workers receive loaner laptops only after signing equipment forms. A grounded answer copies that sentence and cites laptop-loaner from character 0 to 76. The checker accepts that exact span and rejects a citation whose offsets do not match.",
+  "audio_path": "/workspace/ai-agents-2027/lesson18/audio/lesson18_short.wav",
+  "audio_duration": 24.806,
+  "ass_path": "/workspace/ai-agents-2027/lesson18/short_l18.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson18/short_l18.srt",
+  "alignment_stats": {
+    "total_auth_words": 59,
+    "exact_matches": 58,
+    "bracketed_matches": 1,
+    "interpolated": 0,
+    "exact_ratio": 0.9831,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "A",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "fluent",
+      "start": 0.32,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 0.56,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "says",
+      "start": 0.9,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.34,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "contractor",
+      "start": 1.62,
+      "end": 1.9,
+      "match": "exact"
+    },
+    {
+      "word": "can",
+      "start": 1.9,
+      "end": 2.42,
+      "match": "exact"
+    },
+    {
+      "word": "borrow",
+      "start": 2.42,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 2.7,
+      "end": 2.88,
+      "match": "exact"
+    },
+    {
+      "word": "spare",
+      "start": 2.88,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "computer,",
+      "start": 3.08,
+      "end": 3.48,
+      "match": "exact"
+    },
+    {
+      "word": "but",
+      "start": 4.34,
+      "end": 4.42,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 4.42,
+      "end": 4.54,
+      "match": "exact"
+    },
+    {
+      "word": "has",
+      "start": 4.54,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 4.7,
+      "end": 4.9,
+      "match": "exact"
+    },
+    {
+      "word": "citation.",
+      "start": 4.9,
+      "end": 5.28,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 6.46,
+      "end": 6.56,
+      "match": "exact"
+    },
+    {
+      "word": "retrieved",
+      "start": 6.56,
+      "end": 6.82,
+      "match": "exact"
+    },
+    {
+      "word": "policy",
+      "start": 6.82,
+      "end": 7.22,
+      "match": "exact"
+    },
+    {
+      "word": "says",
+      "start": 7.22,
+      "end": 7.74,
+      "match": "exact"
+    },
+    {
+      "word": "temporary",
+      "start": 7.74,
+      "end": 8.16,
+      "match": "exact"
+    },
+    {
+      "word": "workers",
+      "start": 8.16,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "receive",
+      "start": 8.62,
+      "end": 9.16,
+      "match": "exact"
+    },
+    {
+      "word": "loaner",
+      "start": 9.16,
+      "end": 9.54,
+      "match": "bracketed"
+    },
+    {
+      "word": "laptops",
+      "start": 9.54,
+      "end": 9.9,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 9.9,
+      "end": 10.4,
+      "match": "exact"
+    },
+    {
+      "word": "after",
+      "start": 10.4,
+      "end": 10.64,
+      "match": "exact"
+    },
+    {
+      "word": "signing",
+      "start": 10.64,
+      "end": 11.06,
+      "match": "exact"
+    },
+    {
+      "word": "equipment",
+      "start": 11.06,
+      "end": 11.42,
+      "match": "exact"
+    },
+    {
+      "word": "forms.",
+      "start": 11.42,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 13.08,
+      "end": 13.14,
+      "match": "exact"
+    },
+    {
+      "word": "grounded",
+      "start": 13.14,
+      "end": 13.36,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 13.36,
+      "end": 13.88,
+      "match": "exact"
+    },
+    {
+      "word": "copies",
+      "start": 13.88,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 14.28,
+      "end": 14.5,
+      "match": "exact"
+    },
+    {
+      "word": "sentence",
+      "start": 14.5,
+      "end": 14.94,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.94,
+      "end": 15.22,
+      "match": "exact"
+    },
+    {
+      "word": "cites",
+      "start": 15.22,
+      "end": 15.46,
+      "match": "exact"
+    },
+    {
+      "word": "laptop-loaner",
+      "start": 15.46,
+      "end": 15.88,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 16.46,
+      "end": 16.74,
+      "match": "exact"
+    },
+    {
+      "word": "character",
+      "start": 16.74,
+      "end": 17.0,
+      "match": "exact"
+    },
+    {
+      "word": "0",
+      "start": 17.0,
+      "end": 17.44,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 17.44,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "76.",
+      "start": 17.72,
+      "end": 18.38,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 19.46,
+      "end": 19.54,
+      "match": "exact"
+    },
+    {
+      "word": "checker",
+      "start": 19.54,
+      "end": 19.9,
+      "match": "exact"
+    },
+    {
+      "word": "accepts",
+      "start": 19.9,
+      "end": 20.14,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 20.14,
+      "end": 20.5,
+      "match": "exact"
+    },
+    {
+      "word": "exact",
+      "start": 20.5,
+      "end": 20.68,
+      "match": "exact"
+    },
+    {
+      "word": "span",
+      "start": 20.68,
+      "end": 21.18,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.18,
+      "end": 21.54,
+      "match": "exact"
+    },
+    {
+      "word": "rejects",
+      "start": 21.54,
+      "end": 21.82,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 21.82,
+      "end": 22.06,
+      "match": "exact"
+    },
+    {
+      "word": "citation",
+      "start": 22.06,
+      "end": 22.4,
+      "match": "exact"
+    },
+    {
+      "word": "whose",
+      "start": 22.4,
+      "end": 22.86,
+      "match": "exact"
+    },
+    {
+      "word": "offsets",
+      "start": 22.86,
+      "end": 23.18,
+      "match": "exact"
+    },
+    {
+      "word": "do",
+      "start": 23.18,
+      "end": 23.6,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 23.6,
+      "end": 23.74,
+      "match": "exact"
+    },
+    {
+      "word": "match.",
+      "start": 23.74,
+      "end": 24.0,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.62,
+      "text": "A fluent answer says a",
+      "words": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.32,
+          "match": "exact"
+        },
+        {
+          "word": "fluent",
+          "start": 0.32,
+          "end": 0.56,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 0.56,
+          "end": 0.9,
+          "match": "exact"
+        },
+        {
+          "word": "says",
+          "start": 0.9,
+          "end": 1.34,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 1.34,
+          "end": 1.62,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.62,
+      "end": 2.88,
+      "text": "contractor can borrow a",
+      "words": [
+        {
+          "word": "contractor",
+          "start": 1.62,
+          "end": 1.9,
+          "match": "exact"
+        },
+        {
+          "word": "can",
+          "start": 1.9,
+          "end": 2.42,
+          "match": "exact"
+        },
+        {
+          "word": "borrow",
+          "start": 2.42,
+          "end": 2.7,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 2.7,
+          "end": 2.88,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.88,
+      "end": 3.48,
+      "text": "spare computer,",
+      "words": [
+        {
+          "word": "spare",
+          "start": 2.88,
+          "end": 3.08,
+          "match": "exact"
+        },
+        {
+          "word": "computer,",
+          "start": 3.08,
+          "end": 3.48,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 4.34,
+      "end": 5.28,
+      "text": "but it has no citation.",
+      "words": [
+        {
+          "word": "but",
+          "start": 4.34,
+          "end": 4.42,
+          "match": "exact"
+        },
+        {
+          "word": "it",
+          "start": 4.42,
+          "end": 4.54,
+          "match": "exact"
+        },
+        {
+          "word": "has",
+          "start": 4.54,
+          "end": 4.7,
+          "match": "exact"
+        },
+        {
+          "word": "no",
+          "start": 4.7,
+          "end": 4.9,
+          "match": "exact"
+        },
+        {
+          "word": "citation.",
+          "start": 4.9,
+          "end": 5.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 6.46,
+      "end": 7.22,
+      "text": "The retrieved policy",
+      "words": [
+        {
+          "word": "The",
+          "start": 6.46,
+          "end": 6.56,
+          "match": "exact"
+        },
+        {
+          "word": "retrieved",
+          "start": 6.56,
+          "end": 6.82,
+          "match": "exact"
+        },
+        {
+          "word": "policy",
+          "start": 6.82,
+          "end": 7.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 7.22,
+      "end": 8.62,
+      "text": "says temporary workers",
+      "words": [
+        {
+          "word": "says",
+          "start": 7.22,
+          "end": 7.74,
+          "match": "exact"
+        },
+        {
+          "word": "temporary",
+          "start": 7.74,
+          "end": 8.16,
+          "match": "exact"
+        },
+        {
+          "word": "workers",
+          "start": 8.16,
+          "end": 8.62,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 8.62,
+      "end": 9.9,
+      "text": "receive loaner laptops",
+      "words": [
+        {
+          "word": "receive",
+          "start": 8.62,
+          "end": 9.16,
+          "match": "exact"
+        },
+        {
+          "word": "loaner",
+          "start": 9.16,
+          "end": 9.54,
+          "match": "bracketed"
+        },
+        {
+          "word": "laptops",
+          "start": 9.54,
+          "end": 9.9,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 9.9,
+      "end": 11.06,
+      "text": "only after signing",
+      "words": [
+        {
+          "word": "only",
+          "start": 9.9,
+          "end": 10.4,
+          "match": "exact"
+        },
+        {
+          "word": "after",
+          "start": 10.4,
+          "end": 10.64,
+          "match": "exact"
+        },
+        {
+          "word": "signing",
+          "start": 10.64,
+          "end": 11.06,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 11.06,
+      "end": 11.88,
+      "text": "equipment forms.",
+      "words": [
+        {
+          "word": "equipment",
+          "start": 11.06,
+          "end": 11.42,
+          "match": "exact"
+        },
+        {
+          "word": "forms.",
+          "start": 11.42,
+          "end": 11.88,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 13.08,
+      "end": 14.28,
+      "text": "A grounded answer copies",
+      "words": [
+        {
+          "word": "A",
+          "start": 13.08,
+          "end": 13.14,
+          "match": "exact"
+        },
+        {
+          "word": "grounded",
+          "start": 13.14,
+          "end": 13.36,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 13.36,
+          "end": 13.88,
+          "match": "exact"
+        },
+        {
+          "word": "copies",
+          "start": 13.88,
+          "end": 14.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 14.28,
+      "end": 15.46,
+      "text": "that sentence and cites",
+      "words": [
+        {
+          "word": "that",
+          "start": 14.28,
+          "end": 14.5,
+          "match": "exact"
+        },
+        {
+          "word": "sentence",
+          "start": 14.5,
+          "end": 14.94,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 14.94,
+          "end": 15.22,
+          "match": "exact"
+        },
+        {
+          "word": "cites",
+          "start": 15.22,
+          "end": 15.46,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 15.46,
+      "end": 15.88,
+      "text": "laptop-loaner",
+      "words": [
+        {
+          "word": "laptop-loaner",
+          "start": 15.46,
+          "end": 15.88,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 16.46,
+      "end": 18.38,
+      "text": "from character 0 to 76.",
+      "words": [
+        {
+          "word": "from",
+          "start": 16.46,
+          "end": 16.74,
+          "match": "exact"
+        },
+        {
+          "word": "character",
+          "start": 16.74,
+          "end": 17.0,
+          "match": "exact"
+        },
+        {
+          "word": "0",
+          "start": 17.0,
+          "end": 17.44,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 17.44,
+          "end": 17.72,
+          "match": "exact"
+        },
+        {
+          "word": "76.",
+          "start": 17.72,
+          "end": 18.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 19.46,
+      "end": 20.5,
+      "text": "The checker accepts that",
+      "words": [
+        {
+          "word": "The",
+          "start": 19.46,
+          "end": 19.54,
+          "match": "exact"
+        },
+        {
+          "word": "checker",
+          "start": 19.54,
+          "end": 19.9,
+          "match": "exact"
+        },
+        {
+          "word": "accepts",
+          "start": 19.9,
+          "end": 20.14,
+          "match": "exact"
+        },
+        {
+          "word": "that",
+          "start": 20.14,
+          "end": 20.5,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 20.5,
+      "end": 22.06,
+      "text": "exact span and rejects a",
+      "words": [
+        {
+          "word": "exact",
+          "start": 20.5,
+          "end": 20.68,
+          "match": "exact"
+        },
+        {
+          "word": "span",
+          "start": 20.68,
+          "end": 21.18,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 21.18,
+          "end": 21.54,
+          "match": "exact"
+        },
+        {
+          "word": "rejects",
+          "start": 21.54,
+          "end": 21.82,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 21.82,
+          "end": 22.06,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 22.06,
+      "end": 23.18,
+      "text": "citation whose offsets",
+      "words": [
+        {
+          "word": "citation",
+          "start": 22.06,
+          "end": 22.4,
+          "match": "exact"
+        },
+        {
+          "word": "whose",
+          "start": 22.4,
+          "end": 22.86,
+          "match": "exact"
+        },
+        {
+          "word": "offsets",
+          "start": 22.86,
+          "end": 23.18,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 23.18,
+      "end": 24.0,
+      "text": "do not match.",
+      "words": [
+        {
+          "word": "do",
+          "start": 23.18,
+          "end": 23.6,
+          "match": "exact"
+        },
+        {
+          "word": "not",
+          "start": 23.6,
+          "end": 23.74,
+          "match": "exact"
+        },
+        {
+          "word": "match.",
+          "start": 23.74,
+          "end": 24.0,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

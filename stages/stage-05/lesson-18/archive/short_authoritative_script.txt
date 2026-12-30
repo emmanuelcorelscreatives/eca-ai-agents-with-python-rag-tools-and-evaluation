@@ -1,0 +1,1 @@
+A fluent answer says a contractor can borrow a spare computer, but it has no citation. The retrieved policy says temporary workers receive loaner laptops only after signing equipment forms. A grounded answer copies that sentence and cites laptop-loaner from character 0 to 76. The checker accepts that exact span and rejects a citation whose offsets do not match.

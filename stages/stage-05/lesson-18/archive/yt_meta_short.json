@@ -1,0 +1,15 @@
+{
+  "title": "Cite the Exact Span? The Fluent Answer Had No Citation (2027)",
+  "description": "A fluent answer says a contractor can borrow a spare computer, but it has no citation. The grounded answer copies the loaner policy and cites laptop-loaner from character 0 to 76. The checker accepts that exact span and rejects offsets that do not match.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "citations"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you accept a fluent answer with no citation, or require the chunk ID and the exact character span? Tell us below."
+}

@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 55,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Answer, Citation, and Exact Span",
+   "accent": "Span",
+   "accent_color": "cyan",
+   "subtitle": "Five checks decide grounded or rejected"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ans",
+   "icon": "lucide:message-square",
+   "color": "orange",
+   "label": "1. Answer",
+   "sublabel": "One sentence from a chunk",
+   "t_in": -1,
+   "x": 340,
+   "y": 340,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "cit",
+   "icon": "lucide:quote",
+   "color": "cyan",
+   "label": "2. Citation",
+   "sublabel": "Chunk ID, start, and end",
+   "t_in": 8,
+   "x": 960,
+   "y": 340,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "sp",
+   "icon": "lucide:text",
+   "color": "green",
+   "label": "3. Exact Span",
+   "sublabel": "Characters from start to end",
+   "t_in": 20,
+   "x": 1580,
+   "y": 340,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "ck",
+   "icon": "lucide:clipboard-check",
+   "color": "orange",
+   "label": "4. Five Checks",
+   "sublabel": "Present, offsets, retrieved, match, support",
+   "t_in": 34,
+   "x": 960,
+   "y": 760,
+   "w": 860,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "ans",
+   "to": "cit",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 8.2
+  },
+  {
+   "from": "cit",
+   "to": "sp",
+   "type": "straight",
+   "color": "green",
+   "t_in": 20.2
+  },
+  {
+   "from": "sp",
+   "to": "ck",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 34.2
+  }
+ ]
+}

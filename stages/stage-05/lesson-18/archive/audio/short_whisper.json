@@ -1,0 +1,519 @@
+{
+  "text": " A fluent answer says a contractor can borrow a spare computer, but it has no citation. The retrieved policy says temporary workers receive loner laptops only after signing equipment forms. A grounded answer copies that sentence and cites laptop loner from character 0 to 76. The checker accepts that exact span and rejects a citation whose offsets do not match.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.28,
+      "text": "A fluent answer says a contractor can borrow a spare computer, but it has no citation.",
+      "tokens": [
+        50363,
+        317,
+        43472,
+        3280,
+        1139,
+        257,
+        17195,
+        460,
+        8804,
+        257,
+        13952,
+        3644,
+        11,
+        475,
+        340,
+        468,
+        645,
+        27860,
+        13,
+        50687
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23022166384926326,
+      "compression_ratio": 1.5764192139737991,
+      "no_speech_prob": 0.0038695663679391146,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.32,
+          "probability": 0.891551673412323
+        },
+        {
+          "word": " fluent",
+          "start": 0.32,
+          "end": 0.56,
+          "probability": 0.9609049558639526
+        },
+        {
+          "word": " answer",
+          "start": 0.56,
+          "end": 0.9,
+          "probability": 0.7429272532463074
+        },
+        {
+          "word": " says",
+          "start": 0.9,
+          "end": 1.34,
+          "probability": 0.9574047327041626
+        },
+        {
+          "word": " a",
+          "start": 1.34,
+          "end": 1.62,
+          "probability": 0.9017320871353149
+        },
+        {
+          "word": " contractor",
+          "start": 1.62,
+          "end": 1.9,
+          "probability": 0.940936803817749
+        },
+        {
+          "word": " can",
+          "start": 1.9,
+          "end": 2.42,
+          "probability": 0.9951989054679871
+        },
+        {
+          "word": " borrow",
+          "start": 2.42,
+          "end": 2.7,
+          "probability": 0.9960558414459229
+        },
+        {
+          "word": " a",
+          "start": 2.7,
+          "end": 2.88,
+          "probability": 0.9769713282585144
+        },
+        {
+          "word": " spare",
+          "start": 2.88,
+          "end": 3.08,
+          "probability": 0.9992109537124634
+        },
+        {
+          "word": " computer,",
+          "start": 3.08,
+          "end": 3.48,
+          "probability": 0.9989460110664368
+        },
+        {
+          "word": " but",
+          "start": 4.34,
+          "end": 4.42,
+          "probability": 0.9976025223731995
+        },
+        {
+          "word": " it",
+          "start": 4.42,
+          "end": 4.54,
+          "probability": 0.995940089225769
+        },
+        {
+          "word": " has",
+          "start": 4.54,
+          "end": 4.7,
+          "probability": 0.9975526928901672
+        },
+        {
+          "word": " no",
+          "start": 4.7,
+          "end": 4.9,
+          "probability": 0.9981374740600586
+        },
+        {
+          "word": " citation.",
+          "start": 4.9,
+          "end": 5.28,
+          "probability": 0.9930751323699951
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.46,
+      "end": 11.42,
+      "text": "The retrieved policy says temporary workers receive loner laptops only after signing equipment",
+      "tokens": [
+        50687,
+        383,
+        29517,
+        2450,
+        1139,
+        8584,
+        3259,
+        3328,
+        300,
+        14491,
+        26635,
+        691,
+        706,
+        8415,
+        5112,
+        50953
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23022166384926326,
+      "compression_ratio": 1.5764192139737991,
+      "no_speech_prob": 0.0038695663679391146,
+      "words": [
+        {
+          "word": " The",
+          "start": 6.46,
+          "end": 6.56,
+          "probability": 0.9719387292861938
+        },
+        {
+          "word": " retrieved",
+          "start": 6.56,
+          "end": 6.82,
+          "probability": 0.9299999475479126
+        },
+        {
+          "word": " policy",
+          "start": 6.82,
+          "end": 7.22,
+          "probability": 0.9839950799942017
+        },
+        {
+          "word": " says",
+          "start": 7.22,
+          "end": 7.74,
+          "probability": 0.9873422384262085
+        },
+        {
+          "word": " temporary",
+          "start": 7.74,
+          "end": 8.16,
+          "probability": 0.925078272819519
+        },
+        {
+          "word": " workers",
+          "start": 8.16,
+          "end": 8.62,
+          "probability": 0.978371262550354
+        },
+        {
+          "word": " receive",
+          "start": 8.62,
+          "end": 9.16,
+          "probability": 0.8567590117454529
+        },
+        {
+          "word": " loner",
+          "start": 9.16,
+          "end": 9.54,
+          "probability": 0.689820185303688
+        },
+        {
+          "word": " laptops",
+          "start": 9.54,
+          "end": 9.9,
+          "probability": 0.9931274652481079
+        },
+        {
+          "word": " only",
+          "start": 9.9,
+          "end": 10.4,
+          "probability": 0.9094241261482239
+        },
+        {
+          "word": " after",
+          "start": 10.4,
+          "end": 10.64,
+          "probability": 0.9993864297866821
+        },
+        {
+          "word": " signing",
+          "start": 10.64,
+          "end": 11.06,
+          "probability": 0.9382213354110718
+        },
+        {
+          "word": " equipment",
+          "start": 11.06,
+          "end": 11.42,
+          "probability": 0.9980778694152832
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.42,
+      "end": 11.88,
+      "text": "forms.",
+      "tokens": [
+        50953,
+        5107,
+        13,
+        51003
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23022166384926326,
+      "compression_ratio": 1.5764192139737991,
+      "no_speech_prob": 0.0038695663679391146,
+      "words": [
+        {
+          "word": " forms.",
+          "start": 11.42,
+          "end": 11.88,
+          "probability": 0.9199347496032715
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 13.08,
+      "end": 18.38,
+      "text": "A grounded answer copies that sentence and cites laptop loner from character 0 to 76.",
+      "tokens": [
+        51003,
+        317,
+        22804,
+        3280,
+        9088,
+        326,
+        6827,
+        290,
+        23474,
+        13224,
+        300,
+        14491,
+        422,
+        2095,
+        657,
+        284,
+        8684,
+        13,
+        51339
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23022166384926326,
+      "compression_ratio": 1.5764192139737991,
+      "no_speech_prob": 0.0038695663679391146,
+      "words": [
+        {
+          "word": " A",
+          "start": 13.08,
+          "end": 13.14,
+          "probability": 0.9931734204292297
+        },
+        {
+          "word": " grounded",
+          "start": 13.14,
+          "end": 13.36,
+          "probability": 0.9950063228607178
+        },
+        {
+          "word": " answer",
+          "start": 13.36,
+          "end": 13.88,
+          "probability": 0.9926148653030396
+        },
+        {
+          "word": " copies",
+          "start": 13.88,
+          "end": 14.28,
+          "probability": 0.9271442294120789
+        },
+        {
+          "word": " that",
+          "start": 14.28,
+          "end": 14.5,
+          "probability": 0.8994946479797363
+        },
+        {
+          "word": " sentence",
+          "start": 14.5,
+          "end": 14.94,
+          "probability": 0.9974363446235657
+        },
+        {
+          "word": " and",
+          "start": 14.94,
+          "end": 15.22,
+          "probability": 0.9843548536300659
+        },
+        {
+          "word": " cites",
+          "start": 15.22,
+          "end": 15.46,
+          "probability": 0.9557633996009827
+        },
+        {
+          "word": " laptop",
+          "start": 15.46,
+          "end": 15.88,
+          "probability": 0.7885423302650452
+        },
+        {
+          "word": " loner",
+          "start": 15.88,
+          "end": 16.46,
+          "probability": 0.934342622756958
+        },
+        {
+          "word": " from",
+          "start": 16.46,
+          "end": 16.74,
+          "probability": 0.9896075129508972
+        },
+        {
+          "word": " character",
+          "start": 16.74,
+          "end": 17.0,
+          "probability": 0.6835644841194153
+        },
+        {
+          "word": " 0",
+          "start": 17.0,
+          "end": 17.44,
+          "probability": 0.8579428791999817
+        },
+        {
+          "word": " to",
+          "start": 17.44,
+          "end": 17.72,
+          "probability": 0.8138587474822998
+        },
+        {
+          "word": " 76.",
+          "start": 17.72,
+          "end": 18.38,
+          "probability": 0.9920477271080017
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 19.46,
+      "end": 24.0,
+      "text": "The checker accepts that exact span and rejects a citation whose offsets do not match.",
+      "tokens": [
+        51339,
+        383,
+        2198,
+        263,
+        18178,
+        326,
+        2748,
+        11506,
+        290,
+        28317,
+        257,
+        27860,
+        3025,
+        49005,
+        466,
+        407,
+        2872,
+        13,
+        51585
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23022166384926326,
+      "compression_ratio": 1.5764192139737991,
+      "no_speech_prob": 0.0038695663679391146,
+      "words": [
+        {
+          "word": " The",
+          "start": 19.46,
+          "end": 19.54,
+          "probability": 0.9876570701599121
+        },
+        {
+          "word": " checker",
+          "start": 19.54,
+          "end": 19.9,
+          "probability": 0.8482270836830139
+        },
+        {
+          "word": " accepts",
+          "start": 19.9,
+          "end": 20.14,
+          "probability": 0.9975593090057373
+        },
+        {
+          "word": " that",
+          "start": 20.14,
+          "end": 20.5,
+          "probability": 0.9776458144187927
+        },
+        {
+          "word": " exact",
+          "start": 20.5,
+          "end": 20.68,
+          "probability": 0.9619592428207397
+        },
+        {
+          "word": " span",
+          "start": 20.68,
+          "end": 21.18,
+          "probability": 0.9473422765731812
+        },
+        {
+          "word": " and",
+          "start": 21.18,
+          "end": 21.54,
+          "probability": 0.9826675057411194
+        },
+        {
+          "word": " rejects",
+          "start": 21.54,
+          "end": 21.82,
+          "probability": 0.9923290610313416
+        },
+        {
+          "word": " a",
+          "start": 21.82,
+          "end": 22.06,
+          "probability": 0.6759037971496582
+        },
+        {
+          "word": " citation",
+          "start": 22.06,
+          "end": 22.4,
+          "probability": 0.9994264841079712
+        },
+        {
+          "word": " whose",
+          "start": 22.4,
+          "end": 22.86,
+          "probability": 0.9917416572570801
+        },
+        {
+          "word": " offsets",
+          "start": 22.86,
+          "end": 23.18,
+          "probability": 0.9887816309928894
+        },
+        {
+          "word": " do",
+          "start": 23.18,
+          "end": 23.6,
+          "probability": 0.9923585057258606
+        },
+        {
+          "word": " not",
+          "start": 23.6,
+          "end": 23.74,
+          "probability": 0.9993672966957092
+        },
+        {
+          "word": " match.",
+          "start": 23.74,
+          "end": 24.0,
+          "probability": 0.9952841401100159
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}
