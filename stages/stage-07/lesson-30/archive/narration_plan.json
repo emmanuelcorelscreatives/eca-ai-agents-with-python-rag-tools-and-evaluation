@@ -1,0 +1,76 @@
+{
+  "lesson": 30,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the crash left no saved thread",
+      "text": "A help-desk graph finishes the lookup, and then the process crashes. Without a checkpointer, the next run cannot find that lookup. The memory crash says simulated crash after lookup. The memory checkpoint says no checkpointer set. The memory result says the crash left no saved thread. Work that lived only in memory is gone."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 30. LangGraph SQLite and PostgreSQL checkpointing, and crash recovery. This is the fourth lesson of stage 7, production agent frameworks, durable state, and human in the loop. Lesson 29 built a directed state graph for the help-desk flow. That graph kept state in memory for one invoke. If the process stopped, the next invoke started over. This lesson saves each step to SQLite, then resumes the same thread after a simulated crash. The lab lives in stages, stage 07, lesson 30. It keeps LangGraph version 1.3.6, and it installs langgraph checkpoint sqlite version 3.2.0. The files are graph.py, demo.py, postgres.py, and knowledge.py."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the in-memory crash",
+      "text": "Start with the failure. The command is uv run python dash m helpdesk checkpoint demo, with case memory. The graph is compiled with no checkpointer. The environment flag helpdesk crash is set to 1, so the answer node raises a runtime error after lookup. The memory crash is simulated crash after lookup. Then the demo asks for the saved state of thread ticket printer. The memory checkpoint says no checkpointer set. The memory result says the crash left no saved thread. Lookup did run, but nothing durable recorded it. A restart has no thread to resume."
+    },
+    {
+      "id": "s04",
+      "title": "The saved game slot",
+      "text": "Think of a saved game slot. You finish one room, and the game writes that room to a save file. If the power goes out, you do not replay the room you already finished. You load the slot and continue from the next room. The save file is the SQLite checkpoint database. The slot name is the thread id, ticket printer. The finished room is the lookup node. The next room is the answer node. Loading the slot is invoke with no new input, on the same thread id. A different slot name, ticket other, does not contain this game."
+    },
+    {
+      "id": "s05",
+      "title": "Design of durable checkpoints",
+      "text": "The design has five decisions. First, keep the Lesson 29 graph: lookup, then a conditional edge to answer or missing. Second, compile the graph with a checkpointer, so each step is written down. Third, pass a thread id in the config, so one conversation can be found again. Fourth, simulate the crash after lookup, and leave the SQLite file on disk. Fifth, open that file in a new run, read the same thread id, and call invoke with none, so the graph continues at the saved next node. PostgreSQL uses the same contract in production. The lab stays offline and does not open a PostgreSQL server."
+    },
+    {
+      "id": "s06",
+      "title": "State, lookup, and the crash guard, line by line",
+      "text": "Open graph.py, lines 1 through 32. Line 3 imports os, because the crash flag is an environment variable. Line 6 imports end, start, and state graph. Lines 11 through 16 define help desk state, with topic, article, route, answer, and path. Lines 19 through 21 define lookup. Line 20 looks up the topic. Line 21 returns the article and appends lookup to the path. Lines 24 through 27 define route after lookup. It returns missing when the article is not found, and answer otherwise. Lines 30 through 32 define crash if requested. Line 31 checks whether helpdesk crash equals 1. Line 32 raises runtime error, simulated crash after lookup. The crash is a lab switch. It is not stored inside the state, so a later resume can turn it off."
+    },
+    {
+      "id": "s07",
+      "title": "Answer, missing, and compile with a checkpointer, line by line",
+      "text": "Now lines 33 through 68. Line 36 calls crash if requested before the answer node writes its result. Line 45 does the same in the missing node. If the flag is on, the node stops before it records answer or missing. The lookup result is already checkpointed, because lookup finished in the previous step. Lines 53 through 66 build the graph. Line 53 lets build graph receive a checkpointer, and the default is none. That default is the in-memory failure. Line 66 returns builder dot compile with checkpointer equal to checkpointer. Passing a SQLite saver is what makes the steps durable. Lines 69 and 70 set the start state for printer, and the thread id ticket printer."
+    },
+    {
+      "id": "s08",
+      "title": "SQLite crash keeps the lookup checkpoint",
+      "text": "Run the crash case. The command is uv run python dash m helpdesk checkpoint demo, with case crash. The demo deletes any old database, then opens out slash checkpoints dot sqlite with SQLite saver from conn string. It compiles the graph with that saver, and invokes the printer start state with thread ticket printer. The SQLite crash is simulated crash after lookup. The SQLite thread is ticket printer. The SQLite next is answer. The SQLite path is lookup. The SQLite article is the printer sentence. The SQLite file is out slash checkpoints dot sqlite. The SQLite result says the lookup checkpoint survived the crash. The process stopped, but the next node is still answer, and lookup is not lost."
+    },
+    {
+      "id": "s09",
+      "title": "Pause and predict the resume",
+      "text": "Pause and predict. The next run opens the same SQLite file and the same thread id, ticket printer. The crash flag is off. Pause the video and predict which node runs next, and whether lookup runs again. Then we will resume, and then print the checkpoint history."
+    },
+    {
+      "id": "s10",
+      "title": "Resume, history, and thread isolation",
+      "text": "Run the resume case. The command is uv run python dash m helpdesk checkpoint demo, with case resume. The resume thread is ticket printer. The resume next is answer. The resume path before is lookup. Invoke is called with none, so no new start state is sent. The resume route is answer. The resume answer is answered, followed by the printer sentence. The resume path is lookup, then answer. The resume result says resumed at answer without repeating lookup. Next, print the history. The history count is 4. Step minus 1 is start. Step 0 is next lookup, with an empty path. Step 1 is next answer, with path lookup. Step 2 is done, with path lookup, then answer. Another thread, ticket other, has an empty next and empty values. The SQLite tables are checkpoints and writes. SQLite checkpoints is 4. SQLite threads holds ticket printer."
+    },
+    {
+      "id": "s11",
+      "title": "Postgres swap, line by line, and tests",
+      "text": "Open postgres.py. Lines 7 through 10 show the local lab. SQLite saver from conn string opens out slash checkpoints dot sqlite, and build graph receives that saver. Lines 12 through 16 show production. Postgres saver from conn string opens the postgres URI. Line 15 calls saver dot setup once, so the checkpoint tables exist. Line 16 still calls build graph with saver. The graph, the thread id, and invoke none stay the same. Only the saver changes. Run the postgres case. The postgres saver is PostgresSaver. From conn string is present. Setup is true. Postgres server called is no. The swap text says replace SQLite saver from conn string with Postgres saver from conn string, call saver setup once, and keep the same thread id and compile with checkpointer. Finally, run pytest. Five tests passed."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. SQLite is a local file, which is enough for one machine and for these offline tests. A production service can run more than one worker, so the checkpoint store should be shared. That is why Postgres saver exists. Call setup once when the tables are first created. Keep the thread id stable for one ticket, and do not reuse it for a different ticket. Resume with invoke none only when the saved next node is the step you intend to continue. A checkpoint saves progress. It does not prove the saved article is still correct. Protect the database, because it holds the help-desk state."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The in-memory crash said simulated crash after lookup, and no checkpointer set. The crash left no saved thread. The saved game slot is the picture: the file is SQLite, and the slot name is the thread id. The crash guard raises only when helpdesk crash equals 1, and it is not stored in the state. The SQLite crash kept next answer, and path lookup. The resume opened thread ticket printer, called invoke with none, and finished with path lookup, then answer. Lookup did not run again. History count is 4. Ticket other was empty. Postgres saver uses the same checkpointer contract, and the lab did not call a PostgreSQL server. Five tests passed. The next lesson pauses for a human approval with interrupt."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we continue Stage 7 with a human in the loop interrupt, so a ticket approval queue can pause before a support ticket is submitted."
+    }
+  ]
+}

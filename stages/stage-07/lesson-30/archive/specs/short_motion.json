@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 24,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Crash Left No Saved Thread",
+      "accent": "Crash",
+      "accent_color": "cyan",
+      "subtitle": "SQLite keeps lookup and resumes at answer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:unplug",
+      "color": "orange",
+      "label": "Memory Crash",
+      "sublabel": "no saved thread",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:database",
+      "color": "cyan",
+      "label": "SQLite Resume",
+      "sublabel": "path lookup, then answer",
+      "t_in": 6,
+      "x": 1400,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}

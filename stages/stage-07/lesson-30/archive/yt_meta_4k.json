@@ -1,0 +1,76 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 30: LangGraph Crash Recovery",
+  "description": "Lesson 30 of AI Agents with Python 2027: RAG, Tools & Evaluation is the fourth lesson of Stage 7, Production Agent Frameworks, Durable State & Human-in-the-Loop. It saves LangGraph progress to SQLite and resumes the same thread after a simulated crash.\n\nWithout a checkpointer, the memory crash says simulated crash after lookup, the memory checkpoint says No checkpointer set, and the memory result says crash left no saved thread. The lab keeps langgraph 1.3.6 and installs langgraph-checkpoint-sqlite 3.2.0. SqliteSaver.from_conn_string opens out/checkpoints.sqlite. The graph is compiled with that saver, and the thread id is ticket-printer.\n\nHELPDESK_CRASH=1 makes the answer node raise after lookup. The crash flag is an environment variable, not stored in state, so a later resume can turn it off. After the SQLite crash, next is answer and the path is lookup. The lookup checkpoint survived the crash. Resume opens the same file and thread, calls invoke(None), and continues at answer without repeating lookup. The resumed path is lookup, then answer. History has 4 checkpoints. Another thread, ticket-other, stays empty.\n\nProduction can swap SqliteSaver for PostgresSaver. Replace SqliteSaver.from_conn_string with PostgresSaver.from_conn_string, call saver.setup() once, and keep the same thread_id and compile(checkpointer=saver). The postgres case imports PostgresSaver and does not call a server. Five tests passed.\n\nChapters:\n0:00 Cold open: the crash left no saved thread\n0:21 Welcome and where this lesson sits\n1:17 Failure first: the in-memory crash\n1:56 The saved game slot\n2:28 Design of durable checkpoints\n3:11 State, lookup, and the crash guard, line by line\n4:06 Answer, missing, and compile with a checkpointer, line by line\n4:52 SQLite crash keeps the lookup checkpoint\n5:42 Pause and predict the resume\n6:02 Resume, history, and thread isolation\n7:04 Postgres swap, line by line, and tests\n8:06 Production reality check\n8:48 Recap\n9:33 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "langgraph",
+    "sqlite checkpoint",
+    "crash recovery",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson30.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the crash left no saved thread"
+    },
+    {
+      "start": "0:21",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:17",
+      "title": "Failure first: the in-memory crash"
+    },
+    {
+      "start": "1:56",
+      "title": "The saved game slot"
+    },
+    {
+      "start": "2:28",
+      "title": "Design of durable checkpoints"
+    },
+    {
+      "start": "3:11",
+      "title": "State, lookup, and the crash guard, line by line"
+    },
+    {
+      "start": "4:06",
+      "title": "Answer, missing, and compile with a checkpointer, line by line"
+    },
+    {
+      "start": "4:52",
+      "title": "SQLite crash keeps the lookup checkpoint"
+    },
+    {
+      "start": "5:42",
+      "title": "Pause and predict the resume"
+    },
+    {
+      "start": "6:02",
+      "title": "Resume, history, and thread isolation"
+    },
+    {
+      "start": "7:04",
+      "title": "Postgres swap, line by line, and tests"
+    },
+    {
+      "start": "8:06",
+      "title": "Production reality check"
+    },
+    {
+      "start": "8:48",
+      "title": "Recap"
+    },
+    {
+      "start": "9:33",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "If a help-desk graph crashes after lookup, should the next run start over, or resume the saved thread at the next node? Share how you would store the checkpoint."
+}

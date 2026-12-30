@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 30 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 22px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 30 Cheat Sheet: SQLite Checkpoints and Crash Recovery</h1>
+<p>AI Agents with Python 2027. Stage 7 continues with LangGraph 1.3.6: durable SQLite checkpoints and resume after a crash.</p>
+<h2>The failure</h2>
+<p>Without a checkpointer, the memory crash says <code>simulated crash after lookup</code>, the memory checkpoint says <code>No checkpointer set</code>, and the memory result says <code>crash left no saved thread</code>.</p>
+<h2>Durable checkpoint</h2>
+<table>
+<tr><th>Piece</th><th>Role</th></tr>
+<tr><td><code>SqliteSaver.from_conn_string</code></td><td>Opens the local file <code>out/checkpoints.sqlite</code> as a context manager.</td></tr>
+<tr><td><code>compile(checkpointer=saver)</code></td><td>Saves each step of the graph under a thread id.</td></tr>
+<tr><td><code>thread_id</code></td><td><code>ticket-printer</code> finds the saved progress again.</td></tr>
+<tr><td><code>HELPDESK_CRASH=1</code></td><td>Makes answer and missing raise after lookup. The flag is not stored in state.</td></tr>
+<tr><td><code>invoke(None, config)</code></td><td>Resumes the saved thread at the next node without repeating lookup.</td></tr>
+<tr><td><code>PostgresSaver</code></td><td>Production swap. Call <code>setup()</code> once. Keep the same thread id and compile call.</td></tr>
+</table>
+<h2>Results</h2>
+<table>
+<tr><th>Case</th><th>What happens</th></tr>
+<tr><td>memory</td><td>Crash after lookup. No checkpointer set. Crash left no saved thread.</td></tr>
+<tr><td>crash</td><td>SQLite crash after lookup. Next is answer. Path is lookup. Lookup checkpoint survived.</td></tr>
+<tr><td>resume</td><td>Thread ticket-printer continues at answer. Path is lookup, then answer.</td></tr>
+<tr><td>history</td><td>4 checkpoints. Other thread ticket-other is empty. Tables are checkpoints and writes.</td></tr>
+<tr><td>postgres</td><td>PostgresSaver API is present. No server is called.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-07/lesson-30</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m helpdesk_checkpoint.demo --case memory</code><br>
+<code>uv run python -m helpdesk_checkpoint.demo --case crash</code><br>
+<code>uv run python -m helpdesk_checkpoint.demo --case resume</code><br>
+<code>uv run python -m helpdesk_checkpoint.demo --case history</code><br>
+<code>uv run python -m helpdesk_checkpoint.demo --case postgres</code><br>
+<code>uv run pytest -q</code></p>
+<p>Five tests pass. The lab is offline and does not need a live PostgreSQL server. A checkpoint saves progress. It does not prove the saved article is still correct. The next lesson is a human-in-the-loop interrupt ticket approval queue.</p>
+</body></html>

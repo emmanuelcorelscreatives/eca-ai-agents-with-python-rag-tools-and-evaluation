@@ -1,0 +1,15 @@
+{
+  "title": "Crash Lost the Thread? Resume from the SQLite Checkpoint (2027)",
+  "description": "Without a checkpointer, the crash left no saved thread. The SQLite crash kept the lookup checkpoint, and the next node was answer. The resume opened thread ticket printer and continued at answer without repeating lookup. The resumed path was lookup, then answer. A checkpoint saves progress, and the thread id finds it again.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #langgraph #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "langgraph",
+    "crash recovery"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you restart a crashed help-desk graph, or resume the saved SQLite thread?"
+}

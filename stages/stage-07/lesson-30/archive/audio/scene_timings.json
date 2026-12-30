@@ -1,0 +1,104 @@
+{
+  "master_duration": 586.398,
+  "short_duration": 22.56,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the crash left no saved thread",
+      "start": 0.0,
+      "end": 21.753,
+      "duration": 21.753
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 21.753,
+      "end": 77.412,
+      "duration": 55.66
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the in-memory crash",
+      "start": 77.412,
+      "end": 116.118,
+      "duration": 38.706
+    },
+    {
+      "id": "s04",
+      "title": "The saved game slot",
+      "start": 116.118,
+      "end": 148.738,
+      "duration": 32.62
+    },
+    {
+      "id": "s05",
+      "title": "Design of durable checkpoints",
+      "start": 148.738,
+      "end": 191.598,
+      "duration": 42.86
+    },
+    {
+      "id": "s06",
+      "title": "State, lookup, and the crash guard, line by line",
+      "start": 191.598,
+      "end": 246.317,
+      "duration": 54.719
+    },
+    {
+      "id": "s07",
+      "title": "Answer, missing, and compile with a checkpointer, line by line",
+      "start": 246.317,
+      "end": 292.703,
+      "duration": 46.386
+    },
+    {
+      "id": "s08",
+      "title": "SQLite crash keeps the lookup checkpoint",
+      "start": 292.703,
+      "end": 342.616,
+      "duration": 49.913
+    },
+    {
+      "id": "s09",
+      "title": "Pause and predict the resume",
+      "start": 342.616,
+      "end": 362.122,
+      "duration": 19.506
+    },
+    {
+      "id": "s10",
+      "title": "Resume, history, and thread isolation",
+      "start": 362.122,
+      "end": 424.181,
+      "duration": 62.06
+    },
+    {
+      "id": "s11",
+      "title": "Postgres swap, line by line, and tests",
+      "start": 424.181,
+      "end": 486.894,
+      "duration": 62.713
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 486.894,
+      "end": 528.16,
+      "duration": 41.266
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 528.16,
+      "end": 573.919,
+      "duration": 45.759
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 573.919,
+      "end": 586.398,
+      "duration": 12.479
+    }
+  ]
+}

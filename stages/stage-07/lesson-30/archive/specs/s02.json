@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 57,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 30: Durable Checkpoints",
+      "accent": "Checkpoints",
+      "accent_color": "cyan",
+      "subtitle": "SQLite checkpoints and resume after a crash"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:database",
+      "color": "cyan",
+      "label": "Lesson 30",
+      "sublabel": "Checkpointing and crash recovery",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:layers",
+      "color": "orange",
+      "label": "Stage 7",
+      "sublabel": "Durable state after Lesson 29",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:hard-drive",
+      "color": "green",
+      "label": "SQLite Saver",
+      "sublabel": "Each step is written to disk",
+      "t_in": 29.6,
+      "x": 1540,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:key-round",
+      "color": "cyan",
+      "label": "Thread Id",
+      "sublabel": "ticket-printer finds the saved slot",
+      "t_in": 32.6,
+      "x": 600,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:folder-code",
+      "color": "orange",
+      "label": "Lesson 30 Lab",
+      "sublabel": "LangGraph 1.3.6, offline",
+      "t_in": 36.1,
+      "x": 1340,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 11.0
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 29.8
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 32.8
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 36.3
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 44,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Durable Checkpoint Design",
+      "accent": "Durable",
+      "accent_color": "cyan",
+      "subtitle": "Save each step, then resume the same thread"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:git-branch",
+      "color": "cyan",
+      "label": "1. Keep the Graph",
+      "sublabel": "lookup, then answer or missing",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:database",
+      "color": "orange",
+      "label": "2. Add a Checkpointer",
+      "sublabel": "Each step is written down",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:key-round",
+      "color": "green",
+      "label": "3. Pass a Thread Id",
+      "sublabel": "ticket-printer finds the run",
+      "t_in": 14.3,
+      "x": 1540,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:unplug",
+      "color": "cyan",
+      "label": "4. Crash After Lookup",
+      "sublabel": "SQLite file stays on disk",
+      "t_in": 20.2,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:rotate-ccw",
+      "color": "orange",
+      "label": "5. Resume with None",
+      "sublabel": "Continue at the saved next node",
+      "t_in": 25.9,
+      "x": 1320,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 9.1
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 14.5
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 20.4
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 26.1
+    }
+  ]
+}
