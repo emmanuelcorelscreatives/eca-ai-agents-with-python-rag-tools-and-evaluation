@@ -23,6 +23,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 4, Lesson 15: Pre-Retrieval Access Control (RBAC Metadata Filtering) & Freshness Boosts](stages/stage-04/lesson-15/README.md) — role filters before ranking, plus freshness boosts, and [Lesson 15 cheat sheet](stages/stage-04/lesson-15/Lesson_15_Cheat_Sheet.pdf)
 - [Stage 4, Lesson 16: Cross-Encoder Reranking: Reordering Candidates for Precision](stages/stage-04/lesson-16/README.md) — rerank the fused candidate list with a pair score, and [Lesson 16 cheat sheet](stages/stage-04/lesson-16/Lesson_16_Cheat_Sheet.pdf)
 - [Stage 4, Lesson 17: Query Rewriting, Multi-Query Expansion & Diagnosing Why Retrieval Missed the Right Chunk](stages/stage-04/lesson-17/README.md) — rewrite the query, fuse several wordings, and diagnose a missed chunk, and [Lesson 17 cheat sheet](stages/stage-04/lesson-17/Lesson_17_Cheat_Sheet.pdf)
+- [Stage 5, Lesson 18: Grounded Prompting: Enforcing Span-Level Citations Tied to Retrieved Chunk IDs](stages/stage-05/lesson-18/README.md) — enforce an answer format with span-level citations tied to retrieved chunk IDs, and [Lesson 18 cheat sheet](stages/stage-05/lesson-18/Lesson_18_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy
