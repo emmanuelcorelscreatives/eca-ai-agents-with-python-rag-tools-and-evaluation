@@ -1,0 +1,15 @@
+{
+  "title": "Agent Drafted a Ticket Before Review? Hold the Write for Approval (2027)",
+  "description": "The naive agent drafted the printer ticket before any review, and writes was 1. The deferred flow held draft ticket for review, and writes stayed 0. Approval then executed the held write, and writes became 1. Denial left the write unexecuted, and writes stayed 0.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #pydanticai #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "pydanticai",
+    "deferred approvals"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you let an agent draft a ticket immediately, or hold that write until a reviewer approves it?"
+}

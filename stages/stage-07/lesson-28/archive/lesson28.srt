@@ -1,0 +1,708 @@
+1
+00:00:00,000 --> 00:00:05,080
+The model asks to draft a ticket titled Printer offline, and the write happens
+immediately.
+
+2
+00:00:06,180 --> 00:00:12,320
+The naive output says Ticket drafted without review. Writes is 1, and the write log
+holds
+
+3
+00:00:12,320 --> 00:00:13,140
+Printer offline.
+
+4
+00:00:14,220 --> 00:00:17,260
+The naive result says the write executed before any review.
+
+5
+00:00:18,100 --> 00:00:22,260
+A write that runs as soon as the model asks cannot be stopped by a person who has
+not
+
+6
+00:00:22,260 --> 00:00:22,800
+seen it yet.
+
+7
+00:00:23,420 --> 00:00:23,940
+Welcome back.
+
+8
+00:00:24,520 --> 00:00:27,460
+I am Emmanuel Corels, and this is Lesson 28,
+
+9
+00:00:28,260 --> 00:00:32,740
+PydanticAI deferred tool approvals, holding write actions for review.
+
+10
+00:00:33,760 --> 00:00:40,060
+This is the second lesson of Stage 7, production agent frameworks, durable state,
+and human in
+
+11
+00:00:40,060 --> 00:00:40,360
+the loop.
+
+12
+00:00:41,180 --> 00:00:47,620
+Lesson 27 built a typed PydanticAI agent with injected dependencies and structured
+results.
+
+13
+00:00:48,660 --> 00:00:50,760
+A typed result checks the shape of an answer.
+
+14
+00:00:51,380 --> 00:00:53,160
+It does not stop a write tool from running.
+
+15
+00:00:54,160 --> 00:00:57,940
+This lesson holds a write action until a reviewer approves or denies it.
+
+16
+00:00:58,560 --> 00:01:01,920
+Deferred means the tool call is recorded and not executed yet.
+
+17
+00:01:02,720 --> 00:01:06,460
+The lab lives in stages, stage 07, lesson 28.
+
+18
+00:01:07,020 --> 00:01:11,840
+It keeps pydantic-ai version 2.85.0 from Lesson 27.
+
+19
+00:01:12,620 --> 00:01:18,660
+The files are naive dot py, agent dot py, store dot py, and demo dot py.
+
+20
+00:01:19,280 --> 00:01:20,240
+Start with the failure.
+
+21
+00:01:21,120 --> 00:01:26,600
+The command is uv run python dash m helpdesk agent demo, with case naive.
+
+22
+00:01:27,500 --> 00:01:30,760
+The naive agent registers draft ticket without requires approval.
+
+23
+00:01:31,760 --> 00:01:37,260
+The scripted model proposes draft ticket with title Printer offline, and the tool
+runs.
+
+24
+00:01:38,200 --> 00:01:40,920
+The naive output is Ticket drafted without review.
+
+25
+00:01:41,740 --> 00:01:42,580
+Writes is 1.
+
+26
+00:01:43,500 --> 00:01:45,200
+The write log is Printer offline.
+
+27
+00:01:46,040 --> 00:01:49,100
+The naive result says the write executed before any review.
+
+28
+00:01:49,100 --> 00:01:53,600
+The model proposed a write, and the program treated that proposal as permission.
+
+29
+00:01:54,580 --> 00:01:57,380
+Nothing paused between the proposal and the recorded draft.
+
+30
+00:01:58,000 --> 00:02:00,000
+Think of a purchase order in an office.
+
+31
+00:02:00,860 --> 00:02:04,180
+A clerk can look up a supplier in the catalog without asking anyone.
+
+32
+00:02:05,120 --> 00:02:06,260
+That lookup is a read.
+
+33
+00:02:07,500 --> 00:02:08,860
+Writing the purchase order is different.
+
+34
+00:02:09,800 --> 00:02:12,600
+The clerk fills in the order and leaves it on the manager's desk.
+
+35
+00:02:13,480 --> 00:02:15,360
+The order is not sent while it waits there.
+
+36
+00:02:15,360 --> 00:02:18,400
+If the manager signs it, the order is sent.
+
+37
+00:02:19,160 --> 00:02:23,720
+If the manager writes denied, the order stays unsent, and the clerk is told why.
+
+38
+00:02:24,640 --> 00:02:26,140
+PydanticAI is the clerk.
+
+39
+00:02:27,000 --> 00:02:28,520
+The purchase order is the held write.
+
+40
+00:02:29,200 --> 00:02:30,820
+The manager's signature is ToolApproved.
+
+41
+00:02:31,660 --> 00:02:33,200
+The denial note is ToolDenied.
+
+42
+00:02:34,100 --> 00:02:36,380
+The tray of waiting orders is DeferredToolRequests.
+
+43
+00:02:37,400 --> 00:02:38,780
+The design has five decisions.
+
+44
+00:02:40,240 --> 00:02:44,020
+First, lookup article is a read, and it does not require approval.
+
+45
+00:02:44,680 --> 00:02:50,220
+Second, draft ticket is a write, and its decorator sets requires approval to true.
+
+46
+00:02:51,220 --> 00:02:55,600
+Third, the agent output type is a list of str and DeferredToolRequests.
+
+47
+00:02:56,300 --> 00:03:01,940
+If the model asks for a write that needs approval, the run ends by returning the
+held requests instead of a string.
+
+48
+00:03:03,060 --> 00:03:05,280
+Fourth, the held call has a tool call id.
+
+49
+00:03:06,100 --> 00:03:09,680
+The reviewer answers that same id with ToolApproved or ToolDenied,
+
+50
+00:03:10,660 --> 00:03:11,600
+inside DeferredToolResults.
+
+51
+00:03:11,600 --> 00:03:17,060
+Fifth, the second run receives the earlier message history and those deferred tool
+results.
+
+52
+00:03:17,740 --> 00:03:19,080
+Approval lets the tool run.
+
+53
+00:03:19,660 --> 00:03:23,400
+Denial returns the denial message to the model and does not run the tool.
+
+54
+00:03:24,060 --> 00:03:27,960
+The lab uses FunctionModel, so the proposals are deterministic and offline.
+
+55
+00:03:28,740 --> 00:03:33,800
+The provider name openai colon gpt 4.1 is recorded and is not called.
+
+56
+00:03:34,420 --> 00:03:35,640
+Open naive dot py.
+
+57
+00:03:36,400 --> 00:03:40,140
+Line 5 creates naive agent with output type str.
+
+58
+00:03:40,960 --> 00:03:46,400
+Line 8 defers the model check, so the agent can be built before a model is attached.
+
+59
+00:03:47,380 --> 00:03:49,740
+Lines 12 through 15 define draft ticket.
+
+60
+00:03:50,580 --> 00:03:54,500
+Line 12 uses tool plain, with no requires approval flag.
+
+61
+00:03:55,320 --> 00:03:57,840
+Line 15 returns record draft of the title.
+
+62
+00:03:58,860 --> 00:04:00,120
+Now open store dot py.
+
+63
+00:04:01,320 --> 00:04:02,700
+Line 3 creates the writes list.
+
+64
+00:04:03,720 --> 00:04:06,280
+Lines 6 and 7 clear that list before each case.
+
+65
+00:04:06,280 --> 00:04:11,900
+Lines 10 through 12 append the title and return drafted, followed by the title.
+
+66
+00:04:12,680 --> 00:04:13,920
+The write log is the evidence.
+
+67
+00:04:14,660 --> 00:04:17,460
+If the list is empty, the write tool did not run.
+
+68
+00:04:18,200 --> 00:04:21,200
+If it contains Printer offline, the write tool ran.
+
+69
+00:04:21,940 --> 00:04:23,200
+Open agent dot py.
+
+70
+00:04:23,980 --> 00:04:27,060
+Line 1 imports Agent and DeferredToolRequests.
+
+71
+00:04:28,100 --> 00:04:33,340
+Line 7 stores the provider model name, openai colon gpt 4.1.
+
+72
+00:04:33,340 --> 00:04:36,460
+The comment says the lab never calls a provider.
+
+73
+00:04:37,540 --> 00:04:38,920
+Line 9 creates the agent.
+
+74
+00:04:39,840 --> 00:04:44,200
+Line 10 sets output type to a list of str and DeferredToolRequests.
+
+75
+00:04:45,140 --> 00:04:46,380
+A normal finish is a string.
+
+76
+00:04:47,260 --> 00:04:49,380
+A held write is a DeferredToolRequests object.
+
+77
+00:04:50,180 --> 00:04:55,580
+Lines 11 through 14 tell the model that a draft is a write action and must wait for
+review.
+
+78
+00:04:56,600 --> 00:04:58,280
+Line 15 defers the model check.
+
+79
+00:04:58,980 --> 00:05:01,720
+Lines 19 through 26 define lookup article.
+
+80
+00:05:01,720 --> 00:05:05,100
+It is a plain tool, so a read runs immediately.
+
+81
+00:05:05,940 --> 00:05:09,300
+It returns the printer article, the guest article, or not found.
+
+82
+00:05:10,100 --> 00:05:12,800
+Lines 29 through 32 define draft ticket.
+
+83
+00:05:13,560 --> 00:05:16,040
+Line 29 sets requires approval to true.
+
+84
+00:05:16,840 --> 00:05:18,300
+That is the flag that holds the write.
+
+85
+00:05:19,020 --> 00:05:22,720
+Line 32 calls record draft only if the tool is actually executed.
+
+86
+00:05:23,520 --> 00:05:26,220
+Holding the call means line 32 has not run yet.
+
+87
+00:05:26,880 --> 00:05:28,160
+Open demo dot py,
+
+88
+00:05:28,920 --> 00:05:30,540
+lines 19 through 39.
+
+89
+00:05:30,540 --> 00:05:33,300
+Line 19 defines review script.
+
+90
+00:05:34,060 --> 00:05:36,980
+Line 21 collects tool returns from the last message.
+
+91
+00:05:37,680 --> 00:05:40,000
+Lines 22 and 23 are the first turn.
+
+92
+00:05:40,800 --> 00:05:44,980
+If there is no tool return, the script calls lookup article with topic printer.
+
+93
+00:05:45,900 --> 00:05:48,240
+Lines 24 and 25 are the next turn.
+
+94
+00:05:48,980 --> 00:05:53,400
+After the lookup returns, the script calls draft ticket with title Printer offline.
+
+95
+00:05:54,580 --> 00:05:57,240
+Line 26 runs after the draft is approved or denied.
+
+96
+00:05:57,240 --> 00:06:00,960
+It returns finished, followed by the tool return content.
+
+97
+00:06:01,740 --> 00:06:08,480
+Lines 29 through 34 define the naive script, which calls draft ticket and then says
+Ticket drafted without review.
+
+98
+00:06:09,300 --> 00:06:13,000
+Lines 37 through 39 run the review agent with FunctionModel.
+
+99
+00:06:13,940 --> 00:06:15,480
+Now lines 65 through 97.
+
+100
+00:06:16,440 --> 00:06:19,340
+Line 68 reads the tool call id from the held approval.
+
+101
+00:06:20,480 --> 00:06:23,820
+Line 70 builds DeferredToolResults with ToolApproved for that id.
+
+102
+00:06:23,820 --> 00:06:29,840
+Lines 72 through 75 resume with the earlier message history and those deferred tool
+results.
+
+103
+00:06:30,700 --> 00:06:34,460
+Line 88 uses ToolDenied with the message Reviewer denied the printer ticket.
+
+104
+00:06:35,100 --> 00:06:37,220
+The id ties the decision to the held call.
+
+105
+00:06:37,960 --> 00:06:38,920
+Run the hold case.
+
+106
+00:06:39,760 --> 00:06:45,400
+The command is uv run python dash m helpdesk agent demo, with case hold.
+
+107
+00:06:46,280 --> 00:06:49,960
+The scripted model looks up printer, then proposes draft ticket.
+
+108
+00:06:50,500 --> 00:06:53,240
+The hold output type is DeferredToolRequests.
+
+109
+00:06:53,980 --> 00:06:55,460
+The pending tool is draft ticket.
+
+110
+00:06:56,200 --> 00:06:58,400
+The pending args are title Printer offline.
+
+111
+00:06:59,360 --> 00:07:00,540
+Approval requests is 1.
+
+112
+00:07:01,160 --> 00:07:01,880
+Writes is 0.
+
+113
+00:07:02,680 --> 00:07:04,680
+The hold result says the write held for review.
+
+114
+00:07:05,660 --> 00:07:08,300
+The lookup ran, because a read does not need approval.
+
+115
+00:07:09,220 --> 00:07:10,140
+The draft did not run.
+
+116
+00:07:10,760 --> 00:07:13,640
+The proposal is waiting, and the write log is still empty.
+
+117
+00:07:14,420 --> 00:07:15,180
+Pause and predict.
+
+118
+00:07:16,080 --> 00:07:18,100
+The next decision denies the held draft.
+
+119
+00:07:18,100 --> 00:07:23,200
+The reviewer returns ToolDenied with the message Reviewer denied the printer ticket.
+
+120
+00:07:23,940 --> 00:07:28,980
+Pause the video and predict whether writes becomes 1, and what the denial output
+says.
+
+121
+00:07:29,800 --> 00:07:32,800
+Then we will run the approval first, and then the denial.
+
+122
+00:07:33,540 --> 00:07:34,660
+Run the approve case.
+
+123
+00:07:35,680 --> 00:07:42,780
+The command is uv run python dash m helpdesk agent demo, with case approve.
+
+124
+00:07:43,480 --> 00:07:45,360
+Writes before approval is 0.
+
+125
+00:07:46,140 --> 00:07:51,780
+The held call is approved with ToolApproved, and the run continues from the saved
+message history.
+
+126
+00:07:52,660 --> 00:07:53,940
+The approve output is finished:
+
+127
+00:07:54,780 --> 00:07:55,100
+drafted:
+
+128
+00:07:55,580 --> 00:07:56,100
+Printer offline.
+
+129
+00:07:57,320 --> 00:07:57,760
+Writes is 1.
+
+130
+00:07:58,560 --> 00:07:59,940
+The write log is Printer offline.
+
+131
+00:08:00,960 --> 00:08:03,280
+The approve result says the approved write executed.
+
+132
+00:08:04,420 --> 00:08:06,120
+The write happened only after the approval.
+
+133
+00:08:07,140 --> 00:08:08,580
+Next, run the deny case.
+
+134
+00:08:09,380 --> 00:08:10,760
+Writes before denial is 0.
+
+135
+00:08:10,760 --> 00:08:12,500
+The held call is denied.
+
+136
+00:08:13,280 --> 00:08:14,600
+The deny output is finished:
+
+137
+00:08:15,240 --> 00:08:16,900
+Reviewer denied the printer ticket.
+
+138
+00:08:17,540 --> 00:08:18,300
+Writes is 0.
+
+139
+00:08:18,940 --> 00:08:21,560
+The deny result says the denied write was not executed.
+
+140
+00:08:22,540 --> 00:08:26,460
+The denial message went back to the model, and record draft was not called.
+
+141
+00:08:27,260 --> 00:08:28,820
+Next, run the provider case.
+
+142
+00:08:29,500 --> 00:08:33,000
+The provider model is openai colon gpt 4.1.
+
+143
+00:08:33,580 --> 00:08:35,040
+The lab model is FunctionModel.
+
+144
+00:08:35,740 --> 00:08:36,820
+Provider called is no.
+
+145
+00:08:37,520 --> 00:08:39,940
+A live run would need the OpenAI API key.
+
+146
+00:08:39,940 --> 00:08:42,020
+Finally, run pytest.
+
+147
+00:08:42,560 --> 00:08:43,540
+Five tests passed.
+
+148
+00:08:44,340 --> 00:08:45,640
+Production reality check.
+
+149
+00:08:46,300 --> 00:08:50,460
+This lab keeps the held run in memory and answers it in the same process.
+
+150
+00:08:51,380 --> 00:09:00,420
+A production review can happen minutes or hours later, so the message history and
+the tool call id must be stored durably before the reviewer answers.
+
+151
+00:09:01,420 --> 00:09:03,520
+Approve only the exact call that was shown.
+
+152
+00:09:04,240 --> 00:09:08,620
+If the arguments can change after review, the approval no longer matches the write.
+
+153
+00:09:08,620 --> 00:09:13,460
+A denial should say why, because that message is what the model sees next.
+
+154
+00:09:14,240 --> 00:09:16,660
+Do not treat a held request as a completed ticket.
+
+155
+00:09:17,400 --> 00:09:21,440
+Writes stayed 0 until approval, and a denial left writes at 0.
+
+156
+00:09:22,060 --> 00:09:23,900
+Log who approved or denied the call.
+
+157
+00:09:24,680 --> 00:09:30,260
+A live provider still needs credentials, and a human approval does not make the
+model's proposed title correct.
+
+158
+00:09:30,960 --> 00:09:31,880
+Recap the lesson.
+
+159
+00:09:32,800 --> 00:09:37,400
+The naive write drafted Printer offline before any review, and writes was 1.
+
+160
+00:09:38,400 --> 00:09:39,920
+The purchase order is the picture:
+
+161
+00:09:40,800 --> 00:09:47,240
+a read can run, a write waits on the manager's desk, a signature sends it, and a
+denial leaves it unsent.
+
+162
+00:09:48,040 --> 00:09:50,580
+Draft ticket sets requires approval to true.
+
+163
+00:09:51,440 --> 00:09:56,420
+The hold case returned DeferredToolRequests, with pending tool draft ticket and
+writes 0.
+
+164
+00:09:57,180 --> 00:10:00,520
+Approval resumed with ToolApproved, and the output was finished:
+
+165
+00:10:01,440 --> 00:10:04,040
+drafted: Printer offline, with writes 1.
+
+166
+00:10:05,040 --> 00:10:07,940
+Denial resumed with ToolDenied, and the output was finished:
+
+167
+00:10:08,460 --> 00:10:11,260
+Reviewer denied the printer ticket, with writes 0.
+
+168
+00:10:11,840 --> 00:10:17,160
+The provider name openai colon gpt 4.1 was recorded and not called.
+
+169
+00:10:17,880 --> 00:10:18,720
+Five tests passed.
+
+170
+00:10:19,460 --> 00:10:22,200
+The next lesson starts stateful workflows with LangGraph.
+
+171
+00:10:22,820 --> 00:10:24,520
+Thanks for learning with us at the academy.
+
+172
+00:10:25,420 --> 00:10:30,220
+In the next lesson, we continue Stage 7 with stateful workflows in LangGraph,
+
+173
+00:10:30,220 --> 00:10:34,560
+using directed state graphs, nodes, and conditional edges.

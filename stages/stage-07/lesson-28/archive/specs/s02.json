@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 56,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 28: Deferred Approvals",
+      "accent": "Deferred",
+      "accent_color": "cyan",
+      "subtitle": "Hold a write action until a reviewer decides"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "Lesson 28",
+      "sublabel": "Deferred tool approvals",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:user-check",
+      "color": "orange",
+      "label": "Stage 7",
+      "sublabel": "Human in the loop",
+      "t_in": 10.5,
+      "x": 960,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:form",
+      "color": "green",
+      "label": "Typed Result",
+      "sublabel": "Shape is checked, write is not",
+      "t_in": 25.4,
+      "x": 1540,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:pause",
+      "color": "cyan",
+      "label": "Deferred Write",
+      "sublabel": "Recorded, not executed yet",
+      "t_in": 35.3,
+      "x": 600,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:folder-code",
+      "color": "orange",
+      "label": "Lesson 28 Lab",
+      "sublabel": "naive, agent, store, demo",
+      "t_in": 49.4,
+      "x": 1340,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 10.7
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 25.6
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 35.5
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 49.6
+    }
+  ]
+}

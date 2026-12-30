@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:01,580
+The naive agent drafted
+
+2
+00:00:01,580 --> 00:00:02,620
+the printer ticket
+
+3
+00:00:02,620 --> 00:00:03,720
+before any review,
+
+4
+00:00:04,500 --> 00:00:05,420
+and writes was 1.
+
+5
+00:00:06,380 --> 00:00:07,380
+The deferred flow held
+
+6
+00:00:07,380 --> 00:00:08,480
+draft ticket for review,
+
+7
+00:00:09,300 --> 00:00:10,340
+and writes stayed 0.
+
+8
+00:00:11,220 --> 00:00:12,240
+Approval then executed
+
+9
+00:00:12,240 --> 00:00:13,140
+the held write,
+
+10
+00:00:13,740 --> 00:00:14,800
+and writes became 1.
+
+11
+00:00:15,780 --> 00:00:16,740
+Denial left the write
+
+12
+00:00:16,740 --> 00:00:17,580
+unexecuted,
+
+13
+00:00:18,140 --> 00:00:19,280
+and writes stayed 0.
+
+14
+00:00:20,140 --> 00:00:21,100
+A held write is not
+
+15
+00:00:21,100 --> 00:00:21,980
+a completed ticket.

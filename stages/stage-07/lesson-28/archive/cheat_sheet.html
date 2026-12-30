@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 28 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 22px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 28 Cheat Sheet: Deferred Tool Approvals</h1>
+<p>AI Agents with Python 2027. Stage 7 continues with PydanticAI 2.85.0 deferred tool approvals: holding write actions for review.</p>
+<h2>The failure</h2>
+<p>The naive agent drafts a ticket as soon as the model asks. The naive output is <code>Ticket drafted without review.</code> Writes is 1, and the write log holds <code>Printer offline</code>.</p>
+<h2>Deferred approval flow</h2>
+<table>
+<tr><th>Piece</th><th>Role</th></tr>
+<tr><td><code>lookup_article</code></td><td>A read. It runs immediately and does not require approval.</td></tr>
+<tr><td><code>requires_approval=True</code></td><td>Holds <code>draft_ticket</code> until a reviewer decides.</td></tr>
+<tr><td><code>DeferredToolRequests</code></td><td>Returned when the model called a tool that needs approval. It lists the pending approvals.</td></tr>
+<tr><td><code>DeferredToolResults</code></td><td>Carries the reviewer decision for the held tool call id.</td></tr>
+<tr><td><code>ToolApproved</code></td><td>Lets the held write run on the resumed call.</td></tr>
+<tr><td><code>ToolDenied</code></td><td>Returns the denial message to the model and does not run the write.</td></tr>
+</table>
+<h2>Results</h2>
+<table>
+<tr><th>Case</th><th>What happens</th></tr>
+<tr><td>naive</td><td>Ticket drafted without review. Writes 1. Write log Printer offline.</td></tr>
+<tr><td>hold</td><td>DeferredToolRequests. Pending tool draft_ticket. Writes 0.</td></tr>
+<tr><td>approve</td><td>finished: drafted: Printer offline. Writes 1.</td></tr>
+<tr><td>deny</td><td>finished: Reviewer denied the printer ticket. Writes 0.</td></tr>
+<tr><td>provider</td><td>openai:gpt-4.1 recorded. Provider called: no.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-07/lesson-28</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m helpdesk_agent.demo --case naive</code><br>
+<code>uv run python -m helpdesk_agent.demo --case hold</code><br>
+<code>uv run python -m helpdesk_agent.demo --case approve</code><br>
+<code>uv run python -m helpdesk_agent.demo --case deny</code><br>
+<code>uv run pytest -q</code></p>
+<p>Five tests pass. FunctionModel scripts the offline run. TestModel also holds <code>draft_ticket</code>, with the placeholder title <code>a</code>. A live provider needs <code>OPENAI_API_KEY</code>.</p>
+</body></html>

@@ -1,0 +1,104 @@
+{
+  "master_duration": 635.352,
+  "short_duration": 22.899,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the ticket is drafted before review",
+      "start": 0.0,
+      "end": 23.346,
+      "duration": 23.346
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 23.346,
+      "end": 79.345,
+      "duration": 55.999
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive write",
+      "start": 79.345,
+      "end": 118.051,
+      "duration": 38.706
+    },
+    {
+      "id": "s04",
+      "title": "The purchase order on a manager's desk",
+      "start": 118.051,
+      "end": 157.411,
+      "duration": 39.359
+    },
+    {
+      "id": "s05",
+      "title": "Design of the deferred approval flow",
+      "start": 157.411,
+      "end": 214.35,
+      "duration": 56.94
+    },
+    {
+      "id": "s06",
+      "title": "The naive agent and the write log, line by line",
+      "start": 214.35,
+      "end": 262.016,
+      "duration": 47.666
+    },
+    {
+      "id": "s07",
+      "title": "The approval agent, line by line",
+      "start": 262.016,
+      "end": 326.976,
+      "duration": 64.959
+    },
+    {
+      "id": "s08",
+      "title": "The scripted model and the review decisions, line by line",
+      "start": 326.976,
+      "end": 397.995,
+      "duration": 71.02
+    },
+    {
+      "id": "s09",
+      "title": "The write is held for review",
+      "start": 397.995,
+      "end": 434.455,
+      "duration": 36.46
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the denial",
+      "start": 434.455,
+      "end": 453.647,
+      "duration": 19.193
+    },
+    {
+      "id": "s11",
+      "title": "Approval, denial, provider, and tests",
+      "start": 453.647,
+      "end": 524.354,
+      "duration": 70.706
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 524.354,
+      "end": 571.053,
+      "duration": 46.7
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 571.053,
+      "end": 622.873,
+      "duration": 51.82
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 622.873,
+      "end": 635.352,
+      "duration": 12.479
+    }
+  ]
+}

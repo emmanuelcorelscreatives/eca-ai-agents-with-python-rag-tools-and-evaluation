@@ -1,0 +1,151 @@
+===== c01.cmd uv run python -m helpdesk_agent.demo --case naive =====
+NAIVE OUTPUT: Ticket drafted without review.
+writes: 1
+write log: ['Printer offline']
+NAIVE RESULT: write executed before any review
+===== c02.cmd uv run python -m helpdesk_agent.demo --case version =====
+pydantic-ai 2.85.0
+===== c03.cmd nl -ba src/helpdesk_agent/naive.py =====
+     1	from pydantic_ai import Agent
+     2	
+     3	from helpdesk_agent.store import record_draft
+     4	
+     5	naive_agent = Agent(
+     6	    output_type=str,
+     7	    instructions="Draft the requested ticket.",
+     8	    defer_model_check=True,
+     9	)
+    10	
+    11	
+    12	@naive_agent.tool_plain
+    13	def draft_ticket(title: str) -> str:
+    14	    """Write a ticket draft immediately, with no review step."""
+    15	    return record_draft(title)
+===== c04.cmd nl -ba src/helpdesk_agent/agent.py =====
+     1	from pydantic_ai import Agent, DeferredToolRequests
+     2	
+     3	from helpdesk_agent.store import record_draft
+     4	
+     5	# Real provider configuration. This lab never calls a provider.
+     6	# A live run would pass PROVIDER_MODEL to Agent and set OPENAI_API_KEY.
+     7	PROVIDER_MODEL = "openai:gpt-4.1"
+     8	
+     9	agent = Agent(
+    10	    output_type=[str, DeferredToolRequests],
+    11	    instructions=(
+    12	        "Look up the topic, then draft a ticket only when a write is needed. "
+    13	        "A draft is a write action and must wait for review."
+    14	    ),
+    15	    defer_model_check=True,
+    16	)
+    17	
+    18	
+    19	@agent.tool_plain
+    20	def lookup_article(topic: str) -> str:
+    21	    """Read one knowledge-base article. Reads do not need approval."""
+    22	    articles = {
+    23	        "printer": "The printer is offline until facilities replaces the toner.",
+    24	        "guest": "The guest network is for visitors and does not reach internal systems.",
+    25	    }
+    26	    return articles.get(topic, "not found")
+    27	
+    28	
+    29	@agent.tool_plain(requires_approval=True)
+    30	def draft_ticket(title: str) -> str:
+    31	    """Write a ticket draft. The call is held until a reviewer approves it."""
+    32	    return record_draft(title)
+===== c05.cmd nl -ba src/helpdesk_agent/demo.py | sed -n '19,39p' =====
+    19	def review_script(messages, info):
+    20	    last = messages[-1]
+    21	    returns = [p for p in last.parts if getattr(p, "part_kind", "") == "tool-return"]
+    22	    if not returns:
+    23	        return ModelResponse(parts=[ToolCallPart("lookup_article", {"topic": "printer"})])
+    24	    if returns[0].tool_name == "lookup_article":
+    25	        return ModelResponse(parts=[ToolCallPart("draft_ticket", {"title": "Printer offline"})])
+    26	    return ModelResponse(parts=[TextPart(f"finished: {returns[0].content}")])
+    27	
+    28	
+    29	def naive_script(messages, info):
+    30	    last = messages[-1]
+    31	    returns = [p for p in last.parts if getattr(p, "part_kind", "") == "tool-return"]
+    32	    if returns:
+    33	        return ModelResponse(parts=[TextPart("Ticket drafted without review.")])
+    34	    return ModelResponse(parts=[ToolCallPart("draft_ticket", {"title": "Printer offline"})])
+    35	
+    36	
+    37	def hold_write():
+    38	    with agent.override(model=FunctionModel(review_script)):
+    39	        return agent.run_sync("Check the printer and draft a ticket")
+===== c06.cmd nl -ba src/helpdesk_agent/demo.py | sed -n '65,97p' =====
+    65	def case_approve() -> None:
+    66	    reset_writes()
+    67	    held = hold_write()
+    68	    call_id = held.output.approvals[0].tool_call_id
+    69	    print("writes before approval:", len(WRITES))
+    70	    decisions = DeferredToolResults(approvals={call_id: ToolApproved()})
+    71	    with agent.override(model=FunctionModel(review_script)):
+    72	        result = agent.run_sync(
+    73	            message_history=held.all_messages(),
+    74	            deferred_tool_results=decisions,
+    75	        )
+    76	    print("APPROVE OUTPUT:", result.output)
+    77	    print("writes:", len(WRITES))
+    78	    print("write log:", WRITES)
+    79	    print("APPROVE RESULT: approved write executed")
+    80	
+    81	
+    82	def case_deny() -> None:
+    83	    reset_writes()
+    84	    held = hold_write()
+    85	    call_id = held.output.approvals[0].tool_call_id
+    86	    print("writes before denial:", len(WRITES))
+    87	    decisions = DeferredToolResults(
+    88	        approvals={call_id: ToolDenied("Reviewer denied the printer ticket.")}
+    89	    )
+    90	    with agent.override(model=FunctionModel(review_script)):
+    91	        result = agent.run_sync(
+    92	            message_history=held.all_messages(),
+    93	            deferred_tool_results=decisions,
+    94	        )
+    95	    print("DENY OUTPUT:", result.output)
+    96	    print("writes:", len(WRITES))
+    97	    print("DENY RESULT: denied write was not executed")
+===== c07.cmd uv run python -m helpdesk_agent.demo --case hold =====
+HOLD OUTPUT TYPE: DeferredToolRequests
+pending tool: draft_ticket
+pending args: {'title': 'Printer offline'}
+approval requests: 1
+writes: 0
+HOLD RESULT: write held for review
+===== c08.cmd uv run python -m helpdesk_agent.demo --case approve =====
+writes before approval: 0
+APPROVE OUTPUT: finished: drafted: Printer offline
+writes: 1
+write log: ['Printer offline']
+APPROVE RESULT: approved write executed
+===== c09.cmd uv run python -m helpdesk_agent.demo --case deny =====
+writes before denial: 0
+DENY OUTPUT: finished: Reviewer denied the printer ticket.
+writes: 0
+DENY RESULT: denied write was not executed
+===== c10.cmd uv run python -m helpdesk_agent.demo --case provider =====
+provider model: openai:gpt-4.1
+lab model: FunctionModel
+provider called: no
+OPENAI_API_KEY required for a live run: yes
+===== c11.cmd uv run pytest -q =====
+.....                                                                    [100%]
+5 passed in 1.01s
+===== c12.cmd nl -ba src/helpdesk_agent/store.py =====
+     1	"""In-memory write log. A draft is recorded only when the write tool runs."""
+     2	
+     3	WRITES: list[str] = []
+     4	
+     5	
+     6	def reset_writes() -> None:
+     7	    WRITES.clear()
+     8	
+     9	
+    10	def record_draft(title: str) -> str:
+    11	    WRITES.append(title)
+    12	    return f"drafted: {title}"

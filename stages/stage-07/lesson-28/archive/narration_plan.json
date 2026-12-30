@@ -1,0 +1,76 @@
+{
+  "lesson": 28,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the ticket is drafted before review",
+      "text": "The model asks to draft a ticket titled Printer offline, and the write happens immediately. The naive output says Ticket drafted without review. Writes is 1, and the write log holds Printer offline. The naive result says the write executed before any review. A write that runs as soon as the model asks cannot be stopped by a person who has not seen it yet."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 28, PydanticAI deferred tool approvals, holding write actions for review. This is the second lesson of Stage 7, production agent frameworks, durable state, and human in the loop. Lesson 27 built a typed PydanticAI agent with injected dependencies and structured results. A typed result checks the shape of an answer. It does not stop a write tool from running. This lesson holds a write action until a reviewer approves or denies it. Deferred means the tool call is recorded and not executed yet. The lab lives in stages, stage 07, lesson 28. It keeps pydantic-ai version 2.85.0 from Lesson 27. The files are naive dot py, agent dot py, store dot py, and demo dot py."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive write",
+      "text": "Start with the failure. The command is uv run python dash m helpdesk agent demo, with case naive. The naive agent registers draft ticket without requires approval. The scripted model proposes draft ticket with title Printer offline, and the tool runs. The naive output is Ticket drafted without review. Writes is 1. The write log is Printer offline. The naive result says the write executed before any review. The model proposed a write, and the program treated that proposal as permission. Nothing paused between the proposal and the recorded draft."
+    },
+    {
+      "id": "s04",
+      "title": "The purchase order on a manager's desk",
+      "text": "Think of a purchase order in an office. A clerk can look up a supplier in the catalog without asking anyone. That lookup is a read. Writing the purchase order is different. The clerk fills in the order and leaves it on the manager's desk. The order is not sent while it waits there. If the manager signs it, the order is sent. If the manager writes denied, the order stays unsent, and the clerk is told why. PydanticAI is the clerk. The purchase order is the held write. The manager's signature is ToolApproved. The denial note is ToolDenied. The tray of waiting orders is DeferredToolRequests."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the deferred approval flow",
+      "text": "The design has five decisions. First, lookup article is a read, and it does not require approval. Second, draft ticket is a write, and its decorator sets requires approval to true. Third, the agent output type is a list of str and DeferredToolRequests. If the model asks for a write that needs approval, the run ends by returning the held requests instead of a string. Fourth, the held call has a tool call id. The reviewer answers that same id with ToolApproved or ToolDenied, inside DeferredToolResults. Fifth, the second run receives the earlier message history and those deferred tool results. Approval lets the tool run. Denial returns the denial message to the model and does not run the tool. The lab uses FunctionModel, so the proposals are deterministic and offline. The provider name openai colon gpt 4.1 is recorded and is not called."
+    },
+    {
+      "id": "s06",
+      "title": "The naive agent and the write log, line by line",
+      "text": "Open naive dot py. Line 5 creates naive agent with output type str. Line 8 defers the model check, so the agent can be built before a model is attached. Lines 12 through 15 define draft ticket. Line 12 uses tool plain, with no requires approval flag. Line 15 returns record draft of the title. Now open store dot py. Line 3 creates the writes list. Lines 6 and 7 clear that list before each case. Lines 10 through 12 append the title and return drafted, followed by the title. The write log is the evidence. If the list is empty, the write tool did not run. If it contains Printer offline, the write tool ran."
+    },
+    {
+      "id": "s07",
+      "title": "The approval agent, line by line",
+      "text": "Open agent dot py. Line 1 imports Agent and DeferredToolRequests. Line 7 stores the provider model name, openai colon gpt 4.1. The comment says the lab never calls a provider. Line 9 creates the agent. Line 10 sets output type to a list of str and DeferredToolRequests. A normal finish is a string. A held write is a DeferredToolRequests object. Lines 11 through 14 tell the model that a draft is a write action and must wait for review. Line 15 defers the model check. Lines 19 through 26 define lookup article. It is a plain tool, so a read runs immediately. It returns the printer article, the guest article, or not found. Lines 29 through 32 define draft ticket. Line 29 sets requires approval to true. That is the flag that holds the write. Line 32 calls record draft only if the tool is actually executed. Holding the call means line 32 has not run yet."
+    },
+    {
+      "id": "s08",
+      "title": "The scripted model and the review decisions, line by line",
+      "text": "Open demo dot py, lines 19 through 39. Line 19 defines review script. Line 21 collects tool returns from the last message. Lines 22 and 23 are the first turn. If there is no tool return, the script calls lookup article with topic printer. Lines 24 and 25 are the next turn. After the lookup returns, the script calls draft ticket with title Printer offline. Line 26 runs after the draft is approved or denied. It returns finished, followed by the tool return content. Lines 29 through 34 define the naive script, which calls draft ticket and then says Ticket drafted without review. Lines 37 through 39 run the review agent with FunctionModel. Now lines 65 through 97. Line 68 reads the tool call id from the held approval. Line 70 builds DeferredToolResults with ToolApproved for that id. Lines 72 through 75 resume with the earlier message history and those deferred tool results. Line 88 uses ToolDenied with the message Reviewer denied the printer ticket. The id ties the decision to the held call."
+    },
+    {
+      "id": "s09",
+      "title": "The write is held for review",
+      "text": "Run the hold case. The command is uv run python dash m helpdesk agent demo, with case hold. The scripted model looks up printer, then proposes draft ticket. The hold output type is DeferredToolRequests. The pending tool is draft ticket. The pending args are title Printer offline. Approval requests is 1. Writes is 0. The hold result says the write held for review. The lookup ran, because a read does not need approval. The draft did not run. The proposal is waiting, and the write log is still empty."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the denial",
+      "text": "Pause and predict. The next decision denies the held draft. The reviewer returns ToolDenied with the message Reviewer denied the printer ticket. Pause the video and predict whether writes becomes 1, and what the denial output says. Then we will run the approval first, and then the denial."
+    },
+    {
+      "id": "s11",
+      "title": "Approval, denial, provider, and tests",
+      "text": "Run the approve case. The command is uv run python dash m helpdesk agent demo, with case approve. Writes before approval is 0. The held call is approved with ToolApproved, and the run continues from the saved message history. The approve output is finished: drafted: Printer offline. Writes is 1. The write log is Printer offline. The approve result says the approved write executed. The write happened only after the approval. Next, run the deny case. Writes before denial is 0. The held call is denied. The deny output is finished: Reviewer denied the printer ticket. Writes is 0. The deny result says the denied write was not executed. The denial message went back to the model, and record draft was not called. Next, run the provider case. The provider model is openai colon gpt 4.1. The lab model is FunctionModel. Provider called is no. A live run would need the OpenAI API key. Finally, run pytest. Five tests passed."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. This lab keeps the held run in memory and answers it in the same process. A production review can happen minutes or hours later, so the message history and the tool call id must be stored durably before the reviewer answers. Approve only the exact call that was shown. If the arguments can change after review, the approval no longer matches the write. A denial should say why, because that message is what the model sees next. Do not treat a held request as a completed ticket. Writes stayed 0 until approval, and a denial left writes at 0. Log who approved or denied the call. A live provider still needs credentials, and a human approval does not make the model's proposed title correct."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The naive write drafted Printer offline before any review, and writes was 1. The purchase order is the picture: a read can run, a write waits on the manager's desk, a signature sends it, and a denial leaves it unsent. Draft ticket sets requires approval to true. The hold case returned DeferredToolRequests, with pending tool draft ticket and writes 0. Approval resumed with ToolApproved, and the output was finished: drafted: Printer offline, with writes 1. Denial resumed with ToolDenied, and the output was finished: Reviewer denied the printer ticket, with writes 0. The provider name openai colon gpt 4.1 was recorded and not called. Five tests passed. The next lesson starts stateful workflows with LangGraph."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we continue Stage 7 with stateful workflows in LangGraph, using directed state graphs, nodes, and conditional edges."
+    }
+  ]
+}

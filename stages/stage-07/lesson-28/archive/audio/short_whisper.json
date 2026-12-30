@@ -1,0 +1,475 @@
+{
+  "text": " The naive agent drafted the printer ticket before any review, and writes was one. The deferred flow held draft ticket for review, and writes state zero. Approved and executed the held write, and writes became one. Denial left the write unexecuted, and writes state zero. A held write is not a completed ticket.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.42,
+      "text": "The naive agent drafted the printer ticket before any review, and writes was one.",
+      "tokens": [
+        50363,
+        383,
+        24354,
+        5797,
+        15937,
+        262,
+        20632,
+        7846,
+        878,
+        597,
+        2423,
+        11,
+        290,
+        6797,
+        373,
+        530,
+        13,
+        50663
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1867397605598747,
+      "compression_ratio": 1.834319526627219,
+      "no_speech_prob": 0.01122282538563013,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.842999279499054
+        },
+        {
+          "word": " naive",
+          "start": 0.36,
+          "end": 0.6,
+          "probability": 0.6542661190032959
+        },
+        {
+          "word": " agent",
+          "start": 0.6,
+          "end": 1.22,
+          "probability": 0.9842979907989502
+        },
+        {
+          "word": " drafted",
+          "start": 1.22,
+          "end": 1.58,
+          "probability": 0.9419319033622742
+        },
+        {
+          "word": " the",
+          "start": 1.58,
+          "end": 2.02,
+          "probability": 0.9413498640060425
+        },
+        {
+          "word": " printer",
+          "start": 2.02,
+          "end": 2.2,
+          "probability": 0.8259332776069641
+        },
+        {
+          "word": " ticket",
+          "start": 2.2,
+          "end": 2.62,
+          "probability": 0.9957167506217957
+        },
+        {
+          "word": " before",
+          "start": 2.62,
+          "end": 3.12,
+          "probability": 0.9951735138893127
+        },
+        {
+          "word": " any",
+          "start": 3.12,
+          "end": 3.34,
+          "probability": 0.9960744380950928
+        },
+        {
+          "word": " review,",
+          "start": 3.34,
+          "end": 3.74,
+          "probability": 0.9914016127586365
+        },
+        {
+          "word": " and",
+          "start": 4.5,
+          "end": 4.56,
+          "probability": 0.9746674299240112
+        },
+        {
+          "word": " writes",
+          "start": 4.56,
+          "end": 4.82,
+          "probability": 0.6271716952323914
+        },
+        {
+          "word": " was",
+          "start": 4.82,
+          "end": 5.12,
+          "probability": 0.9926080703735352
+        },
+        {
+          "word": " one.",
+          "start": 5.12,
+          "end": 5.42,
+          "probability": 0.4236001670360565
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.38,
+      "end": 10.34,
+      "text": "The deferred flow held draft ticket for review, and writes state zero.",
+      "tokens": [
+        50663,
+        383,
+        28651,
+        5202,
+        2714,
+        4538,
+        7846,
+        329,
+        2423,
+        11,
+        290,
+        6797,
+        1181,
+        6632,
+        13,
+        50913
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1867397605598747,
+      "compression_ratio": 1.834319526627219,
+      "no_speech_prob": 0.01122282538563013,
+      "words": [
+        {
+          "word": " The",
+          "start": 6.38,
+          "end": 6.4,
+          "probability": 0.9725459814071655
+        },
+        {
+          "word": " deferred",
+          "start": 6.4,
+          "end": 6.66,
+          "probability": 0.4857712686061859
+        },
+        {
+          "word": " flow",
+          "start": 6.66,
+          "end": 7.06,
+          "probability": 0.7599856853485107
+        },
+        {
+          "word": " held",
+          "start": 7.06,
+          "end": 7.38,
+          "probability": 0.8919556140899658
+        },
+        {
+          "word": " draft",
+          "start": 7.38,
+          "end": 7.58,
+          "probability": 0.9921282529830933
+        },
+        {
+          "word": " ticket",
+          "start": 7.58,
+          "end": 7.92,
+          "probability": 0.9959483742713928
+        },
+        {
+          "word": " for",
+          "start": 7.92,
+          "end": 8.22,
+          "probability": 0.9976436495780945
+        },
+        {
+          "word": " review,",
+          "start": 8.22,
+          "end": 8.48,
+          "probability": 0.9875242710113525
+        },
+        {
+          "word": " and",
+          "start": 9.28,
+          "end": 9.34,
+          "probability": 0.9845453500747681
+        },
+        {
+          "word": " writes",
+          "start": 9.34,
+          "end": 9.6,
+          "probability": 0.6740266680717468
+        },
+        {
+          "word": " state",
+          "start": 9.6,
+          "end": 9.92,
+          "probability": 0.6187562942504883
+        },
+        {
+          "word": " zero.",
+          "start": 9.92,
+          "end": 10.34,
+          "probability": 0.8119394183158875
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.18,
+      "end": 14.82,
+      "text": "Approved and executed the held write, and writes became one.",
+      "tokens": [
+        50913,
+        20010,
+        1079,
+        290,
+        10945,
+        262,
+        2714,
+        3551,
+        11,
+        290,
+        6797,
+        2627,
+        530,
+        13,
+        51113
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1867397605598747,
+      "compression_ratio": 1.834319526627219,
+      "no_speech_prob": 0.01122282538563013,
+      "words": [
+        {
+          "word": " Approved",
+          "start": 11.18,
+          "end": 11.54,
+          "probability": 0.8095303177833557
+        },
+        {
+          "word": " and",
+          "start": 11.54,
+          "end": 11.82,
+          "probability": 0.7636655569076538
+        },
+        {
+          "word": " executed",
+          "start": 11.82,
+          "end": 12.24,
+          "probability": 0.9760438799858093
+        },
+        {
+          "word": " the",
+          "start": 12.24,
+          "end": 12.66,
+          "probability": 0.8216776251792908
+        },
+        {
+          "word": " held",
+          "start": 12.66,
+          "end": 12.86,
+          "probability": 0.9877738356590271
+        },
+        {
+          "word": " write,",
+          "start": 12.86,
+          "end": 13.12,
+          "probability": 0.801110565662384
+        },
+        {
+          "word": " and",
+          "start": 13.72,
+          "end": 13.9,
+          "probability": 0.9925073981285095
+        },
+        {
+          "word": " writes",
+          "start": 13.9,
+          "end": 14.14,
+          "probability": 0.9782946109771729
+        },
+        {
+          "word": " became",
+          "start": 14.14,
+          "end": 14.44,
+          "probability": 0.9715607166290283
+        },
+        {
+          "word": " one.",
+          "start": 14.44,
+          "end": 14.82,
+          "probability": 0.9949284791946411
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 15.78,
+      "end": 19.26,
+      "text": "Denial left the write unexecuted, and writes state zero.",
+      "tokens": [
+        51113,
+        5601,
+        498,
+        1364,
+        262,
+        3551,
+        555,
+        18558,
+        7241,
+        11,
+        290,
+        6797,
+        1181,
+        6632,
+        13,
+        51363
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1867397605598747,
+      "compression_ratio": 1.834319526627219,
+      "no_speech_prob": 0.01122282538563013,
+      "words": [
+        {
+          "word": " Denial",
+          "start": 15.78,
+          "end": 16.02,
+          "probability": 0.83611860871315
+        },
+        {
+          "word": " left",
+          "start": 16.02,
+          "end": 16.4,
+          "probability": 0.9175524711608887
+        },
+        {
+          "word": " the",
+          "start": 16.4,
+          "end": 16.52,
+          "probability": 0.9807855486869812
+        },
+        {
+          "word": " write",
+          "start": 16.52,
+          "end": 16.74,
+          "probability": 0.9200301766395569
+        },
+        {
+          "word": " unexecuted,",
+          "start": 16.74,
+          "end": 17.58,
+          "probability": 0.8353043794631958
+        },
+        {
+          "word": " and",
+          "start": 18.16,
+          "end": 18.32,
+          "probability": 0.9932233095169067
+        },
+        {
+          "word": " writes",
+          "start": 18.32,
+          "end": 18.56,
+          "probability": 0.8765056729316711
+        },
+        {
+          "word": " state",
+          "start": 18.56,
+          "end": 18.88,
+          "probability": 0.989176332950592
+        },
+        {
+          "word": " zero.",
+          "start": 18.88,
+          "end": 19.26,
+          "probability": 0.9921737909317017
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 20.14,
+      "end": 21.98,
+      "text": "A held write is not a completed ticket.",
+      "tokens": [
+        51363,
+        317,
+        2714,
+        3551,
+        318,
+        407,
+        257,
+        5668,
+        7846,
+        13,
+        51513
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1867397605598747,
+      "compression_ratio": 1.834319526627219,
+      "no_speech_prob": 0.01122282538563013,
+      "words": [
+        {
+          "word": " A",
+          "start": 20.14,
+          "end": 20.18,
+          "probability": 0.9804393649101257
+        },
+        {
+          "word": " held",
+          "start": 20.18,
+          "end": 20.4,
+          "probability": 0.9966980218887329
+        },
+        {
+          "word": " write",
+          "start": 20.4,
+          "end": 20.68,
+          "probability": 0.9931459426879883
+        },
+        {
+          "word": " is",
+          "start": 20.68,
+          "end": 20.9,
+          "probability": 0.9975033402442932
+        },
+        {
+          "word": " not",
+          "start": 20.9,
+          "end": 21.1,
+          "probability": 0.9987842440605164
+        },
+        {
+          "word": " a",
+          "start": 21.1,
+          "end": 21.26,
+          "probability": 0.9953656196594238
+        },
+        {
+          "word": " completed",
+          "start": 21.26,
+          "end": 21.56,
+          "probability": 0.9547385573387146
+        },
+        {
+          "word": " ticket.",
+          "start": 21.56,
+          "end": 21.98,
+          "probability": 0.9967390894889832
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 57,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Deferred Approval Design",
+      "accent": "Deferred",
+      "accent_color": "cyan",
+      "subtitle": "Reads run, writes wait, and the same call id is answered"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:search",
+      "color": "cyan",
+      "label": "1. Lookup Article",
+      "sublabel": "A read, no approval",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:file-pen",
+      "color": "orange",
+      "label": "2. Draft Ticket",
+      "sublabel": "requires_approval=True",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:inbox",
+      "color": "green",
+      "label": "3. Held Requests",
+      "sublabel": "DeferredToolRequests",
+      "t_in": 14.0,
+      "x": 1540,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:fingerprint",
+      "color": "cyan",
+      "label": "4. Same Call Id",
+      "sublabel": "ToolApproved or ToolDenied",
+      "t_in": 25.9,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:play",
+      "color": "orange",
+      "label": "5. Resume the Run",
+      "sublabel": "History plus deferred results",
+      "t_in": 34.4,
+      "x": 1320,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 7.7
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 14.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 26.1
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 34.6
+    }
+  ]
+}

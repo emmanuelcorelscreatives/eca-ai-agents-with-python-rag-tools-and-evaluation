@@ -1,0 +1,221 @@
+{
+  "beats": [
+    {
+      "id": "b01a",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b01a.mp4",
+      "start": 0.0,
+      "end": 14.22,
+      "transition": "smoothleft",
+      "cue_phrase": "the model asks",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b01b",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b01b.mp4",
+      "start": 14.22,
+      "end": 23.42,
+      "transition": "wipeleft",
+      "cue_phrase": "the naive result",
+      "cue_time": 14.22
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b02.mp4",
+      "start": 23.42,
+      "end": 79.28,
+      "transition": "slideleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 23.42
+    },
+    {
+      "id": "b03a",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b03a.mp4",
+      "start": 79.28,
+      "end": 98.2,
+      "transition": "smoothright",
+      "cue_phrase": "start with the",
+      "cue_time": 79.28
+    },
+    {
+      "id": "b03b",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b03b.mp4",
+      "start": 98.2,
+      "end": 118.0,
+      "transition": "wiperight",
+      "cue_phrase": "the naive output",
+      "cue_time": 98.2
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b04.mp4",
+      "start": 118.0,
+      "end": 157.4,
+      "transition": "circleopen",
+      "cue_phrase": "think of a",
+      "cue_time": 118.0
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b05.mp4",
+      "start": 157.4,
+      "end": 214.42,
+      "transition": "slideup",
+      "cue_phrase": "the design has",
+      "cue_time": 157.4
+    },
+    {
+      "id": "b06a",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b06a.mp4",
+      "start": 214.42,
+      "end": 238.86,
+      "transition": "wipetl",
+      "cue_phrase": "open naive py",
+      "cue_time": 214.42
+    },
+    {
+      "id": "b06b",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b06b.mp4",
+      "start": 238.86,
+      "end": 261.94,
+      "transition": "radial",
+      "cue_phrase": "now open store",
+      "cue_time": 238.86
+    },
+    {
+      "id": "b07a",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b07a.mp4",
+      "start": 261.94,
+      "end": 290.18,
+      "transition": "smoothleft",
+      "cue_phrase": "open agent py",
+      "cue_time": 261.94
+    },
+    {
+      "id": "b07b",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b07b.mp4",
+      "start": 290.18,
+      "end": 310.1,
+      "transition": "wipeleft",
+      "cue_phrase": "lines 11 through",
+      "cue_time": 290.18
+    },
+    {
+      "id": "b07c",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b07c.mp4",
+      "start": 310.1,
+      "end": 326.88,
+      "transition": "slideleft",
+      "cue_phrase": "lines 29 through",
+      "cue_time": 310.1
+    },
+    {
+      "id": "b08a",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b08a.mp4",
+      "start": 326.88,
+      "end": 361.74,
+      "transition": "smoothright",
+      "cue_phrase": "open demo py",
+      "cue_time": 326.88
+    },
+    {
+      "id": "b08b",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b08b.mp4",
+      "start": 361.74,
+      "end": 373.94,
+      "transition": "wiperight",
+      "cue_phrase": "lines 29 through",
+      "cue_time": 361.74
+    },
+    {
+      "id": "b08c",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b08c.mp4",
+      "start": 373.94,
+      "end": 397.96,
+      "transition": "circleopen",
+      "cue_phrase": "now lines 65",
+      "cue_time": 373.94
+    },
+    {
+      "id": "b09",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b09.mp4",
+      "start": 397.96,
+      "end": 434.42,
+      "transition": "slideup",
+      "cue_phrase": "run the hold",
+      "cue_time": 397.96
+    },
+    {
+      "id": "b10",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b10.mp4",
+      "start": 434.42,
+      "end": 453.54,
+      "transition": "wipetl",
+      "cue_phrase": "pause and predict",
+      "cue_time": 434.42
+    },
+    {
+      "id": "b11a",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b11a.mp4",
+      "start": 453.54,
+      "end": 487.14,
+      "transition": "radial",
+      "cue_phrase": "run the approved",
+      "cue_time": 453.54
+    },
+    {
+      "id": "b11b",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b11b.mp4",
+      "start": 487.14,
+      "end": 507.26,
+      "transition": "smoothleft",
+      "cue_phrase": "next run the",
+      "cue_time": 487.14
+    },
+    {
+      "id": "b11c",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b11c.mp4",
+      "start": 507.26,
+      "end": 519.94,
+      "transition": "wipeleft",
+      "cue_phrase": "next run the",
+      "cue_time": 507.26
+    },
+    {
+      "id": "b11d",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b11d.mp4",
+      "start": 519.94,
+      "end": 524.34,
+      "transition": "slideleft",
+      "cue_phrase": "finally run pytest",
+      "cue_time": 519.94
+    },
+    {
+      "id": "b12",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b12.mp4",
+      "start": 524.34,
+      "end": 570.96,
+      "transition": "smoothright",
+      "cue_phrase": "production reality check",
+      "cue_time": 524.34
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b13.mp4",
+      "start": 570.96,
+      "end": 622.82,
+      "transition": "wiperight",
+      "cue_phrase": "recap the lesson",
+      "cue_time": 570.96
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson28/scenes/b14.mp4",
+      "start": 622.82,
+      "end": 635.352,
+      "transition": "circleopen",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 622.82
+    }
+  ],
+  "audio_duration": 635.352
+}

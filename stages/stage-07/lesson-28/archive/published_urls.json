@@ -1,0 +1,36 @@
+{
+  "lesson": 28,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 28: PydanticAI Deferred Tool Approvals",
+    "url": "https://youtu.be/uyti9swUhCw",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "pending backfill after YouTube 24h custom thumbnail quota resets"
+  },
+  "youtube_short": {
+    "title": "Agent Drafted a Ticket Before Review? Hold the Write for Approval (2027)",
+    "url": "https://youtube.com/shorts/GqrYcO4N1q0",
+    "visibility": "public",
+    "custom_thumbnail": "pending backfill after YouTube 24h custom thumbnail quota resets"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 7,
+    "section_title": "Stage 7: Production Agent Frameworks, Durable State & Human-in-the-Loop (2027)",
+    "lecture": 28,
+    "title": "Lesson 28: Deferred Tool Approvals, Holding Write Actions for Review (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_28_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Lecture 28 added in Section 7. Lecture 1 commands PDF refreshed."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

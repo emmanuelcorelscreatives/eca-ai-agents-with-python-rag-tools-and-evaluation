@@ -1,0 +1,1 @@
+The naive agent drafted the printer ticket before any review, and writes was 1. The deferred flow held draft ticket for review, and writes stayed 0. Approval then executed the held write, and writes became 1. Denial left the write unexecuted, and writes stayed 0. A held write is not a completed ticket.

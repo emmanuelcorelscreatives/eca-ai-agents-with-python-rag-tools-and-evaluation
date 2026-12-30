@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 40,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Purchase Order on a Desk",
+      "accent": "Purchase",
+      "accent_color": "cyan",
+      "subtitle": "A read can run, and a write waits for a signature"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:search",
+      "color": "cyan",
+      "label": "Catalog Lookup",
+      "sublabel": "A read needs no signature",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:clipboard-list",
+      "color": "orange",
+      "label": "Order on the Desk",
+      "sublabel": "The write waits unsent",
+      "t_in": 9.7,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:pen-line",
+      "color": "green",
+      "label": "Manager Signs",
+      "sublabel": "ToolApproved sends the order",
+      "t_in": 17.6,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:file-x",
+      "color": "orange",
+      "label": "Manager Denies",
+      "sublabel": "ToolDenied leaves it unsent",
+      "t_in": 21.4,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 9.9
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 17.8
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 21.6
+    }
+  ]
+}

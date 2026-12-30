@@ -1,0 +1,34 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 28: PydanticAI Deferred Tool Approvals",
+  "description": "Lesson 28 of AI Agents with Python 2027: RAG, Tools & Evaluation is the second lesson of Stage 7, Production Agent Frameworks, Durable State & Human-in-the-Loop. It holds a PydanticAI write tool until a reviewer approves or denies it.\n\nA naive agent drafts a ticket titled Printer offline as soon as the model asks. The naive output is Ticket drafted without review. Writes is 1, and the write log holds Printer offline. The deferred flow lets lookup article run, because a read does not need approval, and marks draft ticket with requires approval set to true. The hold case returns DeferredToolRequests, with pending tool draft ticket and writes 0. Approval resumes with ToolApproved, and the output is finished: drafted: Printer offline, with writes 1. Denial resumes with ToolDenied, and the output is finished: Reviewer denied the printer ticket, with writes 0. FunctionModel and TestModel keep the lab offline. The provider name openai:gpt-4.1 is recorded and is not called.\n\nChapters:\n0:00 Cold open: the ticket is drafted before review\n0:23 Welcome and where this lesson sits\n1:19 Failure first: the naive write\n1:58 The purchase order on a manager's desk\n2:37 Design of the deferred approval flow\n3:34 The naive agent and the write log, line by line\n4:22 The approval agent, line by line\n5:27 The scripted model and the review decisions, line by line\n6:38 The write is held for review\n7:14 Pause and predict the denial\n7:34 Approval, denial, provider, and tests\n8:44 Production reality check\n9:31 Recap and next step\n10:23 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "pydanticai",
+    "deferred tool approvals",
+    "human in the loop",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson28.srt",
+  "chapters": [
+    {"start": "0:00", "title": "Cold open: the ticket is drafted before review"},
+    {"start": "0:23", "title": "Welcome and where this lesson sits"},
+    {"start": "1:19", "title": "Failure first: the naive write"},
+    {"start": "1:58", "title": "The purchase order on a manager's desk"},
+    {"start": "2:37", "title": "Design of the deferred approval flow"},
+    {"start": "3:34", "title": "The naive agent and the write log, line by line"},
+    {"start": "4:22", "title": "The approval agent, line by line"},
+    {"start": "5:27", "title": "The scripted model and the review decisions, line by line"},
+    {"start": "6:38", "title": "The write is held for review"},
+    {"start": "7:14", "title": "Pause and predict the denial"},
+    {"start": "7:34", "title": "Approval, denial, provider, and tests"},
+    {"start": "8:44", "title": "Production reality check"},
+    {"start": "9:31", "title": "Recap and next step"},
+    {"start": "10:23", "title": "Outro"}
+  ],
+  "pinned_comment": "If an agent proposes a write, would you let it run immediately, or hold it until a person approves or denies that exact call? Share which write actions you would hold for review."
+}
