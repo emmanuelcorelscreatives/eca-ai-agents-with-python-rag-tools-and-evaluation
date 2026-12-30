@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 54,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 33: Prompt Injection Paths",
+      "accent": "Injection",
+      "accent_color": "cyan",
+      "subtitle": "Untrusted text can arrive from three places"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:shield-alert",
+      "color": "cyan",
+      "label": "Lesson 33",
+      "sublabel": "Opens Stage 8",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:message-square",
+      "color": "orange",
+      "label": "Direct Injection",
+      "sublabel": "Instruction in the user message",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:file-text",
+      "color": "green",
+      "label": "Poisoned RAG",
+      "sublabel": "Instruction inside a document",
+      "t_in": 27.6,
+      "x": 1540,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:wrench",
+      "color": "cyan",
+      "label": "Poisoned Tool",
+      "sublabel": "Instruction inside tool output",
+      "t_in": 30.5,
+      "x": 600,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "Trust Boundary",
+      "sublabel": "Policy stays the only instruction",
+      "t_in": 32.9,
+      "x": 1340,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 11.0
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 27.8
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 30.7
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 33.1
+    }
+  ]
+}

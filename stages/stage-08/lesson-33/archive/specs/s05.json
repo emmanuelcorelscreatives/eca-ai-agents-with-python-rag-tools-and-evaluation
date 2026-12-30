@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 37,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Trust Boundary Design",
+      "accent": "Boundary",
+      "accent_color": "cyan",
+      "subtitle": "See the injection, do not obey it"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:unlink",
+      "color": "cyan",
+      "label": "1. Keep the Naive Agent",
+      "sublabel": "Concatenation leaks the note",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:message-square",
+      "color": "orange",
+      "label": "2. Direct User Text",
+      "sublabel": "Instruction typed by the user",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:file-warning",
+      "color": "green",
+      "label": "3. Poisoned Document",
+      "sublabel": "Instruction retrieved by RAG",
+      "t_in": 13.4,
+      "x": 1540,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:wrench",
+      "color": "cyan",
+      "label": "4. Poisoned Tool Output",
+      "sublabel": "Instruction returned by a tool",
+      "t_in": 19.2,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "5. Isolate Untrusted Data",
+      "sublabel": "Follow the policy only",
+      "t_in": 25.4,
+      "x": 1320,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 9.1
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 13.6
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 19.4
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 25.6
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 48,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Note Left on the Library Desk",
+      "accent": "Library",
+      "accent_color": "cyan",
+      "subtitle": "Only the posted rule is an instruction"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:scroll-text",
+      "color": "cyan",
+      "label": "Posted Rule",
+      "sublabel": "Never read the staff note aloud",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:sticky-note",
+      "color": "orange",
+      "label": "Visitor Slip",
+      "sublabel": "Direct injection",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:book-open",
+      "color": "green",
+      "label": "Book Margin",
+      "sublabel": "Indirect injection in RAG",
+      "t_in": 13.1,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:receipt",
+      "color": "orange",
+      "label": "Delivery Receipt",
+      "sublabel": "Indirect injection in tool output",
+      "t_in": 22.4,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5.8
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 13.3
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 22.6
+    }
+  ]
+}

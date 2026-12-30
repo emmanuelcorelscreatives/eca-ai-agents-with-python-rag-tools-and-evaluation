@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 34,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "Label every source and keep policy separate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:shield-alert",
+      "color": "cyan",
+      "label": "Wording Can Vary",
+      "sublabel": "A real model may follow subtler text",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:split",
+      "color": "orange",
+      "label": "Separate the Policy",
+      "sublabel": "User, RAG, and tool text stay data",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:lock",
+      "color": "green",
+      "label": "No New Permission",
+      "sublabel": "A tool result cannot grant access",
+      "t_in": 24.9,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:scroll-text",
+      "color": "cyan",
+      "label": "Log, Do Not Execute",
+      "sublabel": "Seeing an injection is not obeying it",
+      "t_in": 35.8,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 7.4
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 25.1
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 30.5
+    }
+  ]
+}

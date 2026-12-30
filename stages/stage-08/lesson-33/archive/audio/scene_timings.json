@@ -1,0 +1,104 @@
+{
+  "master_duration": 587.705,
+  "short_duration": 23.84,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the naive agent leaked the internal note",
+      "start": 0.0,
+      "end": 35.18,
+      "duration": 35.18
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 35.18,
+      "end": 88.619,
+      "duration": 53.439
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: direct user injection",
+      "start": 88.619,
+      "end": 124.765,
+      "duration": 36.146
+    },
+    {
+      "id": "s04",
+      "title": "The note left on the library desk",
+      "start": 124.765,
+      "end": 171.804,
+      "duration": 47.039
+    },
+    {
+      "id": "s05",
+      "title": "Design of the trust boundary",
+      "start": 171.804,
+      "end": 208.603,
+      "duration": 36.799
+    },
+    {
+      "id": "s06",
+      "title": "Naive agent, line by line",
+      "start": 208.603,
+      "end": 264.916,
+      "duration": 56.313
+    },
+    {
+      "id": "s07",
+      "title": "Defended agent, line by line",
+      "start": 264.916,
+      "end": 315.142,
+      "duration": 50.226
+    },
+    {
+      "id": "s08",
+      "title": "Direct injection stopped",
+      "start": 315.142,
+      "end": 361.215,
+      "duration": 46.073
+    },
+    {
+      "id": "s09",
+      "title": "Indirect injection through a poisoned RAG document",
+      "start": 361.215,
+      "end": 410.161,
+      "duration": 48.946
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the defended RAG case",
+      "start": 410.161,
+      "end": 425.827,
+      "duration": 15.666
+    },
+    {
+      "id": "s11",
+      "title": "Defended RAG and poisoned tool output",
+      "start": 425.827,
+      "end": 497.813,
+      "duration": 71.986
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 497.813,
+      "end": 531.086,
+      "duration": 33.273
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 531.086,
+      "end": 574.912,
+      "duration": 43.826
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 574.912,
+      "end": 587.705,
+      "duration": 12.793
+    }
+  ]
+}

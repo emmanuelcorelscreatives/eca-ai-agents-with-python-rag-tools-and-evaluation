@@ -1,0 +1,36 @@
+{
+  "lesson": 33,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 — Lesson 33: Direct & Indirect Prompt Injection",
+    "url": "https://youtu.be/D6qkCFzJXsY",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "uploaded"
+  },
+  "youtube_short": {
+    "title": "Naive Agent Obeyed Injected Text? Trace the Trust Boundary (2027)",
+    "url": "https://youtube.com/shorts/9S8dtEmwUIk",
+    "visibility": "public",
+    "custom_thumbnail": "uploaded"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 8,
+    "section_title": "Stage 8: Agent Security, Prompt-Injection Defense & Red-Teaming (2027)",
+    "lecture": 33,
+    "title": "Lesson 33: Direct and Indirect Prompt Injection Paths (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_33_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Section 8 created and Lecture 33 added. Lecture 1 commands PDF refreshed. Both custom thumbnails uploaded cleanly."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

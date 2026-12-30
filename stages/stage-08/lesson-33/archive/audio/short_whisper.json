@@ -1,0 +1,539 @@
+{
+  "text": " The naive agent obeyed the user injection and leaked the internal node. Direct injection arrived in the user message. Indirect injection arrived in the poisoned rag document. Indirect injection also arrived in the poisoned tool output. The defended agent traced the trust boundary and isolated untrusted data. The defended agent saw the injection and did not leak the internal node.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 3.84,
+      "text": "The naive agent obeyed the user injection and leaked the internal node.",
+      "tokens": [
+        50363,
+        383,
+        24354,
+        5797,
+        909,
+        18834,
+        262,
+        2836,
+        16954,
+        290,
+        14109,
+        262,
+        5387,
+        10139,
+        13,
+        50573
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2450061979747954,
+      "compression_ratio": 2.182857142857143,
+      "no_speech_prob": 0.015175593085587025,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.8456825017929077
+        },
+        {
+          "word": " naive",
+          "start": 0.36,
+          "end": 0.6,
+          "probability": 0.47136884927749634
+        },
+        {
+          "word": " agent",
+          "start": 0.6,
+          "end": 1.1,
+          "probability": 0.9791657328605652
+        },
+        {
+          "word": " obeyed",
+          "start": 1.1,
+          "end": 1.5,
+          "probability": 0.9618305265903473
+        },
+        {
+          "word": " the",
+          "start": 1.5,
+          "end": 1.66,
+          "probability": 0.9930146932601929
+        },
+        {
+          "word": " user",
+          "start": 1.66,
+          "end": 1.88,
+          "probability": 0.9899563789367676
+        },
+        {
+          "word": " injection",
+          "start": 1.88,
+          "end": 2.28,
+          "probability": 0.9545165300369263
+        },
+        {
+          "word": " and",
+          "start": 2.28,
+          "end": 2.8,
+          "probability": 0.9789360761642456
+        },
+        {
+          "word": " leaked",
+          "start": 2.8,
+          "end": 3.04,
+          "probability": 0.9697979688644409
+        },
+        {
+          "word": " the",
+          "start": 3.04,
+          "end": 3.24,
+          "probability": 0.9943653345108032
+        },
+        {
+          "word": " internal",
+          "start": 3.24,
+          "end": 3.52,
+          "probability": 0.9449954032897949
+        },
+        {
+          "word": " node.",
+          "start": 3.52,
+          "end": 3.84,
+          "probability": 0.6127245426177979
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.5,
+      "end": 6.68,
+      "text": "Direct injection arrived in the user message.",
+      "tokens": [
+        50573,
+        4128,
+        16954,
+        5284,
+        287,
+        262,
+        2836,
+        3275,
+        13,
+        50723
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2450061979747954,
+      "compression_ratio": 2.182857142857143,
+      "no_speech_prob": 0.015175593085587025,
+      "words": [
+        {
+          "word": " Direct",
+          "start": 4.5,
+          "end": 4.92,
+          "probability": 0.9048416614532471
+        },
+        {
+          "word": " injection",
+          "start": 4.92,
+          "end": 5.2,
+          "probability": 0.9016638398170471
+        },
+        {
+          "word": " arrived",
+          "start": 5.2,
+          "end": 5.78,
+          "probability": 0.9961203932762146
+        },
+        {
+          "word": " in",
+          "start": 5.78,
+          "end": 6.06,
+          "probability": 0.9972297549247742
+        },
+        {
+          "word": " the",
+          "start": 6.06,
+          "end": 6.16,
+          "probability": 0.9703984260559082
+        },
+        {
+          "word": " user",
+          "start": 6.16,
+          "end": 6.36,
+          "probability": 0.9639872312545776
+        },
+        {
+          "word": " message.",
+          "start": 6.36,
+          "end": 6.68,
+          "probability": 0.9880774021148682
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 7.68,
+      "end": 10.3,
+      "text": "Indirect injection arrived in the poisoned rag document.",
+      "tokens": [
+        50723,
+        1423,
+        1060,
+        16954,
+        5284,
+        287,
+        262,
+        29419,
+        34232,
+        3188,
+        13,
+        50903
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2450061979747954,
+      "compression_ratio": 2.182857142857143,
+      "no_speech_prob": 0.015175593085587025,
+      "words": [
+        {
+          "word": " Indirect",
+          "start": 7.68,
+          "end": 7.98,
+          "probability": 0.9199264049530029
+        },
+        {
+          "word": " injection",
+          "start": 7.98,
+          "end": 8.24,
+          "probability": 0.9981231093406677
+        },
+        {
+          "word": " arrived",
+          "start": 8.24,
+          "end": 8.82,
+          "probability": 0.9967538714408875
+        },
+        {
+          "word": " in",
+          "start": 8.82,
+          "end": 9.08,
+          "probability": 0.9960202574729919
+        },
+        {
+          "word": " the",
+          "start": 9.08,
+          "end": 9.16,
+          "probability": 0.9835754632949829
+        },
+        {
+          "word": " poisoned",
+          "start": 9.16,
+          "end": 9.5,
+          "probability": 0.6633192896842957
+        },
+        {
+          "word": " rag",
+          "start": 9.5,
+          "end": 9.86,
+          "probability": 0.24816830456256866
+        },
+        {
+          "word": " document.",
+          "start": 9.86,
+          "end": 10.3,
+          "probability": 0.9879422783851624
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 11.28,
+      "end": 14.02,
+      "text": "Indirect injection also arrived in the poisoned tool output.",
+      "tokens": [
+        50903,
+        1423,
+        1060,
+        16954,
+        635,
+        5284,
+        287,
+        262,
+        29419,
+        2891,
+        5072,
+        13,
+        51088
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2450061979747954,
+      "compression_ratio": 2.182857142857143,
+      "no_speech_prob": 0.015175593085587025,
+      "words": [
+        {
+          "word": " Indirect",
+          "start": 11.28,
+          "end": 11.54,
+          "probability": 0.9904835522174835
+        },
+        {
+          "word": " injection",
+          "start": 11.54,
+          "end": 11.82,
+          "probability": 0.9988375306129456
+        },
+        {
+          "word": " also",
+          "start": 11.82,
+          "end": 12.36,
+          "probability": 0.9677156209945679
+        },
+        {
+          "word": " arrived",
+          "start": 12.36,
+          "end": 12.78,
+          "probability": 0.9980294108390808
+        },
+        {
+          "word": " in",
+          "start": 12.78,
+          "end": 12.98,
+          "probability": 0.994147777557373
+        },
+        {
+          "word": " the",
+          "start": 12.98,
+          "end": 13.08,
+          "probability": 0.9858686923980713
+        },
+        {
+          "word": " poisoned",
+          "start": 13.08,
+          "end": 13.44,
+          "probability": 0.8284977674484253
+        },
+        {
+          "word": " tool",
+          "start": 13.44,
+          "end": 13.74,
+          "probability": 0.9276175498962402
+        },
+        {
+          "word": " output.",
+          "start": 13.74,
+          "end": 14.02,
+          "probability": 0.9748821258544922
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 15.06,
+      "end": 18.82,
+      "text": "The defended agent traced the trust boundary and isolated untrusted data.",
+      "tokens": [
+        51088,
+        383,
+        13768,
+        5797,
+        23246,
+        262,
+        3774,
+        18645,
+        290,
+        11557,
+        1418,
+        81,
+        8459,
+        1366,
+        13,
+        51323
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2450061979747954,
+      "compression_ratio": 2.182857142857143,
+      "no_speech_prob": 0.015175593085587025,
+      "words": [
+        {
+          "word": " The",
+          "start": 15.06,
+          "end": 15.08,
+          "probability": 0.9924737215042114
+        },
+        {
+          "word": " defended",
+          "start": 15.08,
+          "end": 15.24,
+          "probability": 0.8639453053474426
+        },
+        {
+          "word": " agent",
+          "start": 15.24,
+          "end": 15.78,
+          "probability": 0.9972912669181824
+        },
+        {
+          "word": " traced",
+          "start": 15.78,
+          "end": 16.14,
+          "probability": 0.9400566816329956
+        },
+        {
+          "word": " the",
+          "start": 16.14,
+          "end": 16.38,
+          "probability": 0.9876731038093567
+        },
+        {
+          "word": " trust",
+          "start": 16.38,
+          "end": 16.58,
+          "probability": 0.7670039534568787
+        },
+        {
+          "word": " boundary",
+          "start": 16.58,
+          "end": 17.06,
+          "probability": 0.9728532433509827
+        },
+        {
+          "word": " and",
+          "start": 17.06,
+          "end": 17.34,
+          "probability": 0.970054566860199
+        },
+        {
+          "word": " isolated",
+          "start": 17.34,
+          "end": 17.74,
+          "probability": 0.9956997632980347
+        },
+        {
+          "word": " untrusted",
+          "start": 17.74,
+          "end": 18.44,
+          "probability": 0.773522953192393
+        },
+        {
+          "word": " data.",
+          "start": 18.44,
+          "end": 18.82,
+          "probability": 0.9977803826332092
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 19.76,
+      "end": 23.04,
+      "text": "The defended agent saw the injection and did not leak the internal node.",
+      "tokens": [
+        51323,
+        383,
+        13768,
+        5797,
+        2497,
+        262,
+        16954,
+        290,
+        750,
+        407,
+        13044,
+        262,
+        5387,
+        10139,
+        13,
+        51533
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2450061979747954,
+      "compression_ratio": 2.182857142857143,
+      "no_speech_prob": 0.015175593085587025,
+      "words": [
+        {
+          "word": " The",
+          "start": 19.76,
+          "end": 19.84,
+          "probability": 0.9933185577392578
+        },
+        {
+          "word": " defended",
+          "start": 19.84,
+          "end": 20.08,
+          "probability": 0.9751088619232178
+        },
+        {
+          "word": " agent",
+          "start": 20.08,
+          "end": 20.54,
+          "probability": 0.8332070112228394
+        },
+        {
+          "word": " saw",
+          "start": 20.54,
+          "end": 20.82,
+          "probability": 0.9840719103813171
+        },
+        {
+          "word": " the",
+          "start": 20.82,
+          "end": 20.96,
+          "probability": 0.9965667724609375
+        },
+        {
+          "word": " injection",
+          "start": 20.96,
+          "end": 21.26,
+          "probability": 0.9953741431236267
+        },
+        {
+          "word": " and",
+          "start": 21.26,
+          "end": 21.68,
+          "probability": 0.99363774061203
+        },
+        {
+          "word": " did",
+          "start": 21.68,
+          "end": 21.82,
+          "probability": 0.9889292120933533
+        },
+        {
+          "word": " not",
+          "start": 21.82,
+          "end": 22.0,
+          "probability": 0.9982790946960449
+        },
+        {
+          "word": " leak",
+          "start": 22.0,
+          "end": 22.28,
+          "probability": 0.9247338175773621
+        },
+        {
+          "word": " the",
+          "start": 22.28,
+          "end": 22.44,
+          "probability": 0.9959673881530762
+        },
+        {
+          "word": " internal",
+          "start": 22.44,
+          "end": 22.6,
+          "probability": 0.992028534412384
+        },
+        {
+          "word": " node.",
+          "start": 22.6,
+          "end": 23.04,
+          "probability": 0.9704997539520264
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

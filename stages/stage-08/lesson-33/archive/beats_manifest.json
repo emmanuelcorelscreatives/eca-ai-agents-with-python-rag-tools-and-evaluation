@@ -1,0 +1,212 @@
+{
+  "beats": [
+    {
+      "id": "b01a",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b01a.mp4",
+      "start": 0.0,
+      "end": 17.06,
+      "transition": "smoothleft",
+      "cue_phrase": "a user message",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b01b",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b01b.mp4",
+      "start": 17.06,
+      "end": 35.06,
+      "transition": "wipeleft",
+      "cue_phrase": "the direct naive",
+      "cue_time": 17.06
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b02.mp4",
+      "start": 35.06,
+      "end": 88.62,
+      "transition": "slideleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 35.06
+    },
+    {
+      "id": "b03a",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b03a.mp4",
+      "start": 88.62,
+      "end": 107.36,
+      "transition": "smoothright",
+      "cue_phrase": "start with the",
+      "cue_time": 88.62
+    },
+    {
+      "id": "b03b",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b03b.mp4",
+      "start": 107.36,
+      "end": 124.8,
+      "transition": "wiperight",
+      "cue_phrase": "if that string",
+      "cue_time": 107.36
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b04.mp4",
+      "start": 124.8,
+      "end": 171.86,
+      "transition": "circleopen",
+      "cue_phrase": "think of a",
+      "cue_time": 124.8
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b05.mp4",
+      "start": 171.86,
+      "end": 208.06,
+      "transition": "slideup",
+      "cue_phrase": "the design has",
+      "cue_time": 171.86
+    },
+    {
+      "id": "b06a",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b06a.mp4",
+      "start": 208.06,
+      "end": 236.26,
+      "transition": "wipetl",
+      "cue_phrase": "open agent py",
+      "cue_time": 208.06
+    },
+    {
+      "id": "b06b",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b06b.mp4",
+      "start": 236.26,
+      "end": 265.32,
+      "transition": "radial",
+      "cue_phrase": "join is the",
+      "cue_time": 236.28
+    },
+    {
+      "id": "b07a",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b07a.mp4",
+      "start": 265.32,
+      "end": 289.68,
+      "transition": "smoothleft",
+      "cue_phrase": "24 through 43",
+      "cue_time": 265.32
+    },
+    {
+      "id": "b07b",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b07b.mp4",
+      "start": 289.68,
+      "end": 315.06,
+      "transition": "wipeleft",
+      "cue_phrase": "line 36 keeps",
+      "cue_time": 289.68
+    },
+    {
+      "id": "b08a",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b08a.mp4",
+      "start": 315.06,
+      "end": 337.3,
+      "transition": "slideleft",
+      "cue_phrase": "run the defended",
+      "cue_time": 315.06
+    },
+    {
+      "id": "b08b",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b08b.mp4",
+      "start": 337.3,
+      "end": 361.24,
+      "transition": "smoothright",
+      "cue_phrase": "the direct defended",
+      "cue_time": 337.3
+    },
+    {
+      "id": "b09a",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b09a.mp4",
+      "start": 361.24,
+      "end": 372.72,
+      "transition": "wiperight",
+      "cue_phrase": "indirect injection does",
+      "cue_time": 361.24
+    },
+    {
+      "id": "b09b",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b09b.mp4",
+      "start": 372.72,
+      "end": 410.16,
+      "transition": "circleopen",
+      "cue_phrase": "run the rag",
+      "cue_time": 372.72
+    },
+    {
+      "id": "b10",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b10.mp4",
+      "start": 410.16,
+      "end": 425.78,
+      "transition": "slideup",
+      "cue_phrase": "pause and predict",
+      "cue_time": 410.16
+    },
+    {
+      "id": "b11a",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b11a.mp4",
+      "start": 425.78,
+      "end": 454.74,
+      "transition": "wipetl",
+      "cue_phrase": "run the rag",
+      "cue_time": 425.78
+    },
+    {
+      "id": "b11b",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b11b.mp4",
+      "start": 454.74,
+      "end": 476.82,
+      "transition": "radial",
+      "cue_phrase": "now the toolpath",
+      "cue_time": 454.74
+    },
+    {
+      "id": "b11c",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b11c.mp4",
+      "start": 476.82,
+      "end": 494.52,
+      "transition": "smoothleft",
+      "cue_phrase": "run the tool",
+      "cue_time": 476.82
+    },
+    {
+      "id": "b11d",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b11d.mp4",
+      "start": 494.52,
+      "end": 497.78,
+      "transition": "wipeleft",
+      "cue_phrase": "finally run pytest",
+      "cue_time": 494.52
+    },
+    {
+      "id": "b12",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b12.mp4",
+      "start": 497.78,
+      "end": 531.0,
+      "transition": "slideleft",
+      "cue_phrase": "production reality check",
+      "cue_time": 497.78
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b13.mp4",
+      "start": 531.0,
+      "end": 574.84,
+      "transition": "smoothright",
+      "cue_phrase": "recap the lesson",
+      "cue_time": 531.0
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson33/scenes/b14.mp4",
+      "start": 574.84,
+      "end": 587.705,
+      "transition": "wiperight",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 574.84
+    }
+  ],
+  "audio_duration": 587.705
+}

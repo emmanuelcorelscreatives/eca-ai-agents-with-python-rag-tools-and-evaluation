@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:01,500
+The naive agent obeyed
+
+2
+00:00:01,500 --> 00:00:02,800
+the user injection and
+
+3
+00:00:02,800 --> 00:00:03,480
+leaked the internal
+
+4
+00:00:03,480 --> 00:00:03,840
+note.
+
+5
+00:00:04,520 --> 00:00:05,780
+Direct injection arrived
+
+6
+00:00:05,780 --> 00:00:06,680
+in the user message.
+
+7
+00:00:07,640 --> 00:00:08,240
+Indirect injection
+
+8
+00:00:08,240 --> 00:00:09,500
+arrived in the poisoned
+
+9
+00:00:09,500 --> 00:00:10,300
+RAG document.
+
+10
+00:00:11,260 --> 00:00:12,360
+Indirect injection also
+
+11
+00:00:12,360 --> 00:00:13,440
+arrived in the poisoned
+
+12
+00:00:13,440 --> 00:00:14,020
+tool output.
+
+13
+00:00:15,060 --> 00:00:15,760
+The defended agent
+
+14
+00:00:15,760 --> 00:00:16,580
+traced the trust
+
+15
+00:00:16,580 --> 00:00:17,740
+boundary and isolated
+
+16
+00:00:17,740 --> 00:00:18,820
+untrusted data.
+
+17
+00:00:19,760 --> 00:00:20,820
+The defended agent saw
+
+18
+00:00:20,820 --> 00:00:21,820
+the injection and did
+
+19
+00:00:21,820 --> 00:00:22,600
+not leak the internal
+
+20
+00:00:22,600 --> 00:00:23,040
+note.

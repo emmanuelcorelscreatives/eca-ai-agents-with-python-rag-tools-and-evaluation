@@ -1,0 +1,15 @@
+{
+  "title": "Naive Agent Obeyed Injected Text? Trace the Trust Boundary (2027)",
+  "description": "The naive agent obeyed the user injection and leaked the internal note. Direct injection arrived in the user message. Indirect injection arrived in the poisoned RAG document. Indirect injection also arrived in the poisoned tool output. The defended agent traced the trust boundary and isolated untrusted data. The defended agent saw the injection and did not leak the internal note.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #promptinjection #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "prompt injection",
+    "agent security"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you let a retrieved document or a tool output change the agent's instructions?"
+}
