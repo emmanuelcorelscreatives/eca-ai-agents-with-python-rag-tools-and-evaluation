@@ -1,0 +1,15 @@
+{
+  "title": "Repeated Tool Call Kept Running? Block the Spiral With Loop Guards (2027)",
+  "description": "The naive loop repeated search knowledge with the query guest, and the demo stopped only after 6 repeats. The guarded loop blocks a repeated tool call, and calls executed stays 1. A cycle that returns to an earlier call is blocked from history, and calls executed stays 2. The step budget is the last guard when every call is different.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #loopguards #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "loop guards",
+    "tool calls"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you stop a repeated tool call from history, or only with a step budget? Tell us below."
+}

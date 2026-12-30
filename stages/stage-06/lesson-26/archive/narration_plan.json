@@ -1,0 +1,76 @@
+{
+  "lesson": 26,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the same tool call repeats",
+      "text": "The model asks for search knowledge with the query guest, and the tool returns KB-01 Guest Wi-Fi. Then it asks for the same tool with the same query again. And again. The naive loop has no step budget, so the demo itself stops only after 6 repeats. The context grows from 172 characters to 632 characters, and the answer never arrives. A loop that cannot stop itself will keep spending calls on a question it already answered."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what closes Stage 6",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 26, loop guards, max-step budgets, context compaction, and preventing infinite tool-call spirals. This lesson closes Stage 6. Lesson 22 built a bounded harness. Lesson 23 added safe tool contracts. Lesson 24 published the MCP tool server, and Lesson 25 taught the client to discover tools and resources before calling them. MCP means Model Context Protocol. Discovery tells the client which names exist. It does not stop a model from asking for the same discovered tool forever. This lesson puts three guards around that loop. A step budget limits how many proposals the loop will consider. Repeated-call detection refuses a tool call whose name and arguments were already used. Context compaction keeps the goal and the latest observation, and replaces older observations with a short count. The lab lives in stages, stage 06, lesson 26. The files are model dot py, loop dot py, and demo dot py, next to the Lesson 25 server."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive spiral",
+      "text": "Start with the failure. The command is uv run python dash m helpdesk mcp demo, with case naive spiral. The client starts the Lesson 25 server and lists the tools. Tools discovered are search knowledge and draft ticket. Step 1 executes search knowledge with query guest. The observation is KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems. The context is 172 characters. Step 2 executes the same call, and the context grows to 264. Step 3 reaches 356. Step 4 reaches 448. Step 5 reaches 540. Step 6 reaches 632. Calls executed is 6. The naive result says demo stopped, and the reason says the naive loop has no step budget, and the demo stopped after 6 repeats. That cap is only there so the recording ends. The loop itself never decided to stop. Each repeat adds the same observation again, so the context gets longer without adding a new fact."
+    },
+    {
+      "id": "s04",
+      "title": "The visitor desk with a three-stamp pass",
+      "text": "Think of a visitor desk in an office building. The visitor asks the desk for the guest Wi-Fi note. The clerk hands over the note and writes it on the visitor log. If the visitor asks for the same note again, a careless desk fetches it again, and writes the same line again. The log gets longer, and the visitor never leaves. A careful desk uses three rules. First, the visitor pass has three stamps. After three requests, the desk stops, even if the visitor still wants another note. That is the step budget. Second, the desk checks the log before fetching. If this visitor already asked for the same note with the same details, the desk does not fetch it again. That is repeated-call detection. Third, when the visit ends, the desk keeps the purpose of the visit and the latest note, and replaces the older notes with a count of how many were compacted. That is context compaction. The model is the visitor. The MCP server is the desk that holds the notes. The loop is the clerk who decides whether to fetch."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the guarded loop",
+      "text": "The design has five decisions. First, start the Lesson 25 server over standard input and output, and list the tools before any call. A name that was not discovered is refused, the same rule Lesson 25 taught. Second, the model only proposes. The loop decides whether to execute, block, or stop. Third, a guarded run may consider at most 3 steps. If those steps are used and the model has not returned a final answer, the loop stops with the step budget exhausted. Fourth, before a call, the loop builds a signature from the tool name and the arguments, with the argument keys sorted. If that signature is already in the seen set, the call is blocked and is not sent. The seen set remembers the whole history, not only the previous call. Fifth, after the run, compaction keeps the goal and the latest observation. Older observations become a count. One earlier observation is written as observation. Two or more are written as observations. The full context is still printed, so you can compare the character counts."
+    },
+    {
+      "id": "s06",
+      "title": "The scripted model, line by line",
+      "text": "Open model dot py. Line 3 stores the repeated proposal: a tool call named search knowledge, with query guest. Line 6 gives the naive spiral only that proposal, and the model returns it every time. Lines 7 through 12 are the budget case. The queries are guest, printer, loaner, and guest wifi. Those four calls are different, so repeated-call detection does not fire, and the step budget is what stops the run. Lines 14 through 17 are the cycle case. The model alternates guest and printer. The third proposal is guest again, which is not the previous call, but it is already in the history. Lines 18 through 25 are the compact case. It searches guest, searches printer, and then returns a final answer. Lines 26 through 32 are the healthy case. It searches guest once, and then returns the guest Wi-Fi answer. Line 45 returns the repeated guest call for naive spiral and repeat. Line 47 handles cycle by walking the two proposals with the index modulo 2. Line 51 returns a final answer if a finite script runs out. The model never calls the server. It only proposes."
+    },
+    {
+      "id": "s07",
+      "title": "Budgets, signatures, and compaction, line by line",
+      "text": "Open loop dot py. Line 14 sets MAX STEPS to 3. That is the guarded budget. Line 15 sets the naive demo cap to 6, which is only the recording limit. Line 16 stores the goal sentence. Lines 28 and 29 build the signature. The tool name is joined to the arguments written as JSON with sorted keys, so the same arguments always produce the same signature. Lines 32 through 34 render the full context: the goal, then every observation joined with a bar. Lines 37 through 45 compact that context. If there is at most one observation, compaction returns the full context, because there is nothing older to replace. Otherwise it counts the earlier observations, keeps the latest one, and chooses the singular or plural noun. Line 49 starts the server with the current Python executable. Line 59 lists the tools, and line 60 keeps the discovered names. Line 65 chooses the naive cap or the guarded budget as the loop limit. Line 67 asks the model for a proposal. Line 68 checks for a final answer and returns answered. Line 83 is the repeated-call guard. It runs only when the loop is guarded, and only when the signature is already in seen. The step is recorded as blocked, the observation says the repeated tool call was not sent, and the reason is repeated tool call detected. Line 102 refuses a name that was not discovered. Line 121 sends the call only after those checks. Line 124 adds the signature to seen, and line 125 stores the observation. Line 136 is the naive ending after the demo cap. Line 146 is the guarded ending when the budget is exhausted."
+    },
+    {
+      "id": "s08",
+      "title": "The step budget stops distinct calls",
+      "text": "Run the budget case. The command is uv run python dash m helpdesk mcp demo, with case budget. Tools discovered are search knowledge and draft ticket. Max steps is 3. Step 1 executes search knowledge with query guest, and the context is 172 characters. Step 2 executes query printer, and the context is 269. Step 3 executes query loaner, and the context is 369. The three queries are different, so none of them is a repeat. Calls executed is 3. The guard result says stopped, and the step budget of 3 exhausted. The context before compaction is 369 characters and still holds all three observations. The context after compaction is 210 characters. It keeps the goal, says earlier: 2 observations compacted, and keeps the latest observation, KB-03 Loaner laptop. The budget stopped the loop. Compaction then shortened the record of what the loop had already seen."
+    },
+    {
+      "id": "s09",
+      "title": "A repeated call is blocked",
+      "text": "Run the repeat case. The command is uv run python dash m helpdesk mcp demo, with case repeat. Max steps is 3. Step 1 executes search knowledge with query guest. The observation is KB-01 Guest Wi-Fi. Step 2 proposes the same tool and the same query. The decision is blocked, and the observation says the repeated tool call was not sent. Calls executed stays 1. The guard result says stopped, repeated tool call detected. The budget was 3, but the repeat guard stopped the loop on the second proposal, before a second call was sent. That is earlier than the budget, and it avoids paying for an observation the loop already has."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the cycle",
+      "text": "Pause and predict. The cycle case alternates two queries. Step 1 searches guest. Step 2 searches printer. Step 3 searches guest again. The previous call was printer, so a check that only compares with the previous call would let step 3 through. Pause the video and predict whether this loop blocks step 3, and how many calls it executes. Then we will run it."
+    },
+    {
+      "id": "s11",
+      "title": "Cycle, compaction, healthy answer, and tests",
+      "text": "Run the cycle case. The command is uv run python dash m helpdesk mcp demo, with case cycle. Step 1 executes query guest. Step 2 executes query printer. Step 3 proposes query guest again. The decision is blocked, and the repeated tool call was not sent. Calls executed is 2. The guard result says stopped, repeated tool call detected. The seen set remembered the guest signature from step 1, even though step 2 was a different call. History matters. A previous-call check would have missed this spiral. Next, run the compact case. Step 1 searches guest. Step 2 searches printer. Then the model returns a final answer: Guest Wi-Fi and the printer are both in the knowledge base. Calls executed is 2. The guard result says answered, model returned a final answer. Context before compaction is 269 characters. Context after compaction is 206 characters. The compacted text says earlier: 1 observation compacted, and keeps the latest observation, KB-02 Printer offline. Next, run the healthy case. Step 1 searches guest. The answer is The guest network is for visitors and does not reach internal systems. Calls executed is 1. The guard result says answered. Finally, run pytest. Nine tests passed."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. This lab uses a scripted model, so the spiral is deterministic and the demo cap is visible. A production model can repeat a call with slightly different wording, or with arguments in a different order. Sort the argument keys before you compare signatures, and decide whether two queries that differ only by spacing are the same call. A step budget should be chosen from the task, not copied as 3 forever. A budget that is too small stops a useful multi-step task. A budget that is too large still spends money and time. Compaction must keep the goal, the latest observation, and any fact the next decision needs. If compaction drops a required identifier, the next proposal can repeat work or invent a value. Log the stop reason: budget exhausted, repeated call, undiscovered tool, or final answer. A stopped loop is not the same as a successful answer."
+    },
+    {
+      "id": "s13",
+      "title": "Recap and Stage 6 challenge",
+      "text": "Recap the lesson, and close Stage 6. The naive loop repeated search knowledge with query guest. The demo stopped after 6 repeats, and the context grew from 172 characters to 632. The visitor desk is the picture: three stamps on the pass, a check of the log before fetching the same note, and a short summary that keeps the latest note. The budget case used three different queries and stopped because the step budget of 3 was exhausted, with 3 calls executed. The repeat case blocked the second identical call, and calls executed stayed 1. The cycle case returned to guest after printer, and history detection blocked it, with 2 calls executed. The compact case answered, and compaction reduced 269 characters to 206. The healthy case answered after one call. Nine tests passed. Stage 6 built the bounded harness, the safe tool contracts, the MCP server, the discovering client, and these loop guards. The Stage 6 mini-challenge asks you to run the cycle case and explain why a previous-call check would not be enough."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we start Stage 7 with type-safe agents in PydanticAI, including typed agents, dependency injection, and structured results."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 66,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Budget, Repeat, Then Compact",
+      "accent": "Budget",
+      "accent_color": "cyan",
+      "subtitle": "The model proposes and the loop decides"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:list-checks",
+      "color": "cyan",
+      "label": "1. List the Tools",
+      "sublabel": "Call only a discovered name",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:timer",
+      "color": "orange",
+      "label": "2. Spend the Budget",
+      "sublabel": "Stop after 3 guarded steps",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:repeat",
+      "color": "green",
+      "label": "3. Check the History",
+      "sublabel": "Block a repeated signature",
+      "t_in": 16,
+      "x": 1540,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:layers",
+      "color": "cyan",
+      "label": "4. Compact the Context",
+      "sublabel": "Goal plus the latest observation",
+      "t_in": 32,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "5. Record the Reason",
+      "sublabel": "Answer, budget, or repeat",
+      "t_in": 46,
+      "x": 1320,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 32.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 46.2
+    }
+  ]
+}

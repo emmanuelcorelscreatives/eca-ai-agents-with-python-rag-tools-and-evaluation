@@ -1,0 +1,876 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The naive loop repeated search knowledge with the query guest, and the demo stopped only after 6 repeats. The guarded loop blocks a repeated tool call, and calls executed stays 1. A cycle that returns to an earlier call is blocked from history, and calls executed stays 2. The step budget is the last guard when every call is different.",
+  "audio_path": "/workspace/ai-agents-2027/lesson26/audio/lesson26_short.wav",
+  "audio_duration": 22.899,
+  "ass_path": "/workspace/ai-agents-2027/lesson26/short_l26.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson26/short_l26.srt",
+  "alignment_stats": {
+    "total_auth_words": 60,
+    "exact_matches": 56,
+    "bracketed_matches": 4,
+    "interpolated": 0,
+    "exact_ratio": 0.9333,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 0.36,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "loop",
+      "start": 0.64,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "repeated",
+      "start": 0.96,
+      "end": 1.34,
+      "match": "exact"
+    },
+    {
+      "word": "search",
+      "start": 1.34,
+      "end": 1.74,
+      "match": "exact"
+    },
+    {
+      "word": "knowledge",
+      "start": 1.74,
+      "end": 2.14,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 2.14,
+      "end": 2.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.54,
+      "end": 2.64,
+      "match": "exact"
+    },
+    {
+      "word": "query",
+      "start": 2.64,
+      "end": 2.86,
+      "match": "exact"
+    },
+    {
+      "word": "guest,",
+      "start": 2.86,
+      "end": 3.24,
+      "match": "bracketed"
+    },
+    {
+      "word": "and",
+      "start": 3.24,
+      "end": 4.18,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.18,
+      "end": 4.28,
+      "match": "exact"
+    },
+    {
+      "word": "demo",
+      "start": 4.28,
+      "end": 4.56,
+      "match": "bracketed"
+    },
+    {
+      "word": "stopped",
+      "start": 4.56,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "only",
+      "start": 4.84,
+      "end": 5.24,
+      "match": "exact"
+    },
+    {
+      "word": "after",
+      "start": 5.24,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "6",
+      "start": 5.46,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "repeats.",
+      "start": 5.82,
+      "end": 6.16,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 7.28,
+      "end": 7.32,
+      "match": "exact"
+    },
+    {
+      "word": "guarded",
+      "start": 7.32,
+      "end": 7.54,
+      "match": "exact"
+    },
+    {
+      "word": "loop",
+      "start": 7.54,
+      "end": 7.92,
+      "match": "exact"
+    },
+    {
+      "word": "blocks",
+      "start": 7.92,
+      "end": 8.18,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 8.18,
+      "end": 8.46,
+      "match": "exact"
+    },
+    {
+      "word": "repeated",
+      "start": 8.46,
+      "end": 8.72,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 8.72,
+      "end": 9.14,
+      "match": "exact"
+    },
+    {
+      "word": "call,",
+      "start": 9.14,
+      "end": 9.44,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.44,
+      "end": 10.12,
+      "match": "exact"
+    },
+    {
+      "word": "calls",
+      "start": 10.12,
+      "end": 10.36,
+      "match": "exact"
+    },
+    {
+      "word": "executed",
+      "start": 10.36,
+      "end": 10.78,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 10.78,
+      "end": 11.26,
+      "match": "bracketed"
+    },
+    {
+      "word": "1.",
+      "start": 11.26,
+      "end": 11.68,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 12.5,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "cycle",
+      "start": 12.72,
+      "end": 13.08,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 13.08,
+      "end": 13.3,
+      "match": "exact"
+    },
+    {
+      "word": "returns",
+      "start": 13.3,
+      "end": 13.6,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 13.6,
+      "end": 13.9,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 13.9,
+      "end": 14.02,
+      "match": "exact"
+    },
+    {
+      "word": "earlier",
+      "start": 14.02,
+      "end": 14.3,
+      "match": "exact"
+    },
+    {
+      "word": "call",
+      "start": 14.3,
+      "end": 14.64,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 14.64,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "blocked",
+      "start": 14.88,
+      "end": 15.12,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 15.12,
+      "end": 15.4,
+      "match": "exact"
+    },
+    {
+      "word": "history,",
+      "start": 15.4,
+      "end": 15.6,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.6,
+      "end": 16.5,
+      "match": "exact"
+    },
+    {
+      "word": "calls",
+      "start": 16.5,
+      "end": 16.78,
+      "match": "exact"
+    },
+    {
+      "word": "executed",
+      "start": 16.78,
+      "end": 17.14,
+      "match": "exact"
+    },
+    {
+      "word": "stays",
+      "start": 17.14,
+      "end": 17.66,
+      "match": "bracketed"
+    },
+    {
+      "word": "2.",
+      "start": 17.66,
+      "end": 18.08,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 19.12,
+      "end": 19.16,
+      "match": "exact"
+    },
+    {
+      "word": "step",
+      "start": 19.14,
+      "end": 19.32,
+      "match": "exact"
+    },
+    {
+      "word": "budget",
+      "start": 19.32,
+      "end": 19.72,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 19.72,
+      "end": 20.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.12,
+      "end": 20.26,
+      "match": "exact"
+    },
+    {
+      "word": "last",
+      "start": 20.26,
+      "end": 20.46,
+      "match": "exact"
+    },
+    {
+      "word": "guard",
+      "start": 20.46,
+      "end": 20.76,
+      "match": "exact"
+    },
+    {
+      "word": "when",
+      "start": 20.76,
+      "end": 21.04,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 21.04,
+      "end": 21.38,
+      "match": "exact"
+    },
+    {
+      "word": "call",
+      "start": 21.38,
+      "end": 21.68,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 21.68,
+      "end": 21.86,
+      "match": "exact"
+    },
+    {
+      "word": "different.",
+      "start": 21.86,
+      "end": 22.14,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.34,
+      "text": "The naive loop repeated",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.36,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 0.36,
+          "end": 0.64,
+          "match": "exact"
+        },
+        {
+          "word": "loop",
+          "start": 0.64,
+          "end": 0.96,
+          "match": "exact"
+        },
+        {
+          "word": "repeated",
+          "start": 0.96,
+          "end": 1.34,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.34,
+      "end": 2.54,
+      "text": "search knowledge with",
+      "words": [
+        {
+          "word": "search",
+          "start": 1.34,
+          "end": 1.74,
+          "match": "exact"
+        },
+        {
+          "word": "knowledge",
+          "start": 1.74,
+          "end": 2.14,
+          "match": "exact"
+        },
+        {
+          "word": "with",
+          "start": 2.14,
+          "end": 2.54,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.54,
+      "end": 3.24,
+      "text": "the query guest,",
+      "words": [
+        {
+          "word": "the",
+          "start": 2.54,
+          "end": 2.64,
+          "match": "exact"
+        },
+        {
+          "word": "query",
+          "start": 2.64,
+          "end": 2.86,
+          "match": "exact"
+        },
+        {
+          "word": "guest,",
+          "start": 2.86,
+          "end": 3.24,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.24,
+      "end": 4.84,
+      "text": "and the demo stopped",
+      "words": [
+        {
+          "word": "and",
+          "start": 3.24,
+          "end": 4.18,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 4.18,
+          "end": 4.28,
+          "match": "exact"
+        },
+        {
+          "word": "demo",
+          "start": 4.28,
+          "end": 4.56,
+          "match": "bracketed"
+        },
+        {
+          "word": "stopped",
+          "start": 4.56,
+          "end": 4.84,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 4.84,
+      "end": 6.16,
+      "text": "only after 6 repeats.",
+      "words": [
+        {
+          "word": "only",
+          "start": 4.84,
+          "end": 5.24,
+          "match": "exact"
+        },
+        {
+          "word": "after",
+          "start": 5.24,
+          "end": 5.46,
+          "match": "exact"
+        },
+        {
+          "word": "6",
+          "start": 5.46,
+          "end": 5.82,
+          "match": "exact"
+        },
+        {
+          "word": "repeats.",
+          "start": 5.82,
+          "end": 6.16,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 7.28,
+      "end": 8.18,
+      "text": "The guarded loop blocks",
+      "words": [
+        {
+          "word": "The",
+          "start": 7.28,
+          "end": 7.32,
+          "match": "exact"
+        },
+        {
+          "word": "guarded",
+          "start": 7.32,
+          "end": 7.54,
+          "match": "exact"
+        },
+        {
+          "word": "loop",
+          "start": 7.54,
+          "end": 7.92,
+          "match": "exact"
+        },
+        {
+          "word": "blocks",
+          "start": 7.92,
+          "end": 8.18,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 8.18,
+      "end": 9.44,
+      "text": "a repeated tool call,",
+      "words": [
+        {
+          "word": "a",
+          "start": 8.18,
+          "end": 8.46,
+          "match": "exact"
+        },
+        {
+          "word": "repeated",
+          "start": 8.46,
+          "end": 8.72,
+          "match": "exact"
+        },
+        {
+          "word": "tool",
+          "start": 8.72,
+          "end": 9.14,
+          "match": "exact"
+        },
+        {
+          "word": "call,",
+          "start": 9.14,
+          "end": 9.44,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 9.44,
+      "end": 11.26,
+      "text": "and calls executed stays",
+      "words": [
+        {
+          "word": "and",
+          "start": 9.44,
+          "end": 10.12,
+          "match": "exact"
+        },
+        {
+          "word": "calls",
+          "start": 10.12,
+          "end": 10.36,
+          "match": "exact"
+        },
+        {
+          "word": "executed",
+          "start": 10.36,
+          "end": 10.78,
+          "match": "exact"
+        },
+        {
+          "word": "stays",
+          "start": 10.78,
+          "end": 11.26,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 11.26,
+      "end": 11.68,
+      "text": "1.",
+      "words": [
+        {
+          "word": "1.",
+          "start": 11.26,
+          "end": 11.68,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 12.5,
+      "end": 13.9,
+      "text": "A cycle that returns to",
+      "words": [
+        {
+          "word": "A",
+          "start": 12.5,
+          "end": 12.72,
+          "match": "exact"
+        },
+        {
+          "word": "cycle",
+          "start": 12.72,
+          "end": 13.08,
+          "match": "exact"
+        },
+        {
+          "word": "that",
+          "start": 13.08,
+          "end": 13.3,
+          "match": "exact"
+        },
+        {
+          "word": "returns",
+          "start": 13.3,
+          "end": 13.6,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 13.6,
+          "end": 13.9,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 13.9,
+      "end": 14.88,
+      "text": "an earlier call is",
+      "words": [
+        {
+          "word": "an",
+          "start": 13.9,
+          "end": 14.02,
+          "match": "exact"
+        },
+        {
+          "word": "earlier",
+          "start": 14.02,
+          "end": 14.3,
+          "match": "exact"
+        },
+        {
+          "word": "call",
+          "start": 14.3,
+          "end": 14.64,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 14.64,
+          "end": 14.88,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 14.88,
+      "end": 15.6,
+      "text": "blocked from history,",
+      "words": [
+        {
+          "word": "blocked",
+          "start": 14.88,
+          "end": 15.12,
+          "match": "exact"
+        },
+        {
+          "word": "from",
+          "start": 15.12,
+          "end": 15.4,
+          "match": "exact"
+        },
+        {
+          "word": "history,",
+          "start": 15.4,
+          "end": 15.6,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 15.6,
+      "end": 17.66,
+      "text": "and calls executed stays",
+      "words": [
+        {
+          "word": "and",
+          "start": 15.6,
+          "end": 16.5,
+          "match": "exact"
+        },
+        {
+          "word": "calls",
+          "start": 16.5,
+          "end": 16.78,
+          "match": "exact"
+        },
+        {
+          "word": "executed",
+          "start": 16.78,
+          "end": 17.14,
+          "match": "exact"
+        },
+        {
+          "word": "stays",
+          "start": 17.14,
+          "end": 17.66,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 17.66,
+      "end": 18.08,
+      "text": "2.",
+      "words": [
+        {
+          "word": "2.",
+          "start": 17.66,
+          "end": 18.08,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 19.12,
+      "end": 20.26,
+      "text": "The step budget is the",
+      "words": [
+        {
+          "word": "The",
+          "start": 19.12,
+          "end": 19.16,
+          "match": "exact"
+        },
+        {
+          "word": "step",
+          "start": 19.14,
+          "end": 19.32,
+          "match": "exact"
+        },
+        {
+          "word": "budget",
+          "start": 19.32,
+          "end": 19.72,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 19.72,
+          "end": 20.12,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 20.12,
+          "end": 20.26,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 20.26,
+      "end": 21.38,
+      "text": "last guard when every",
+      "words": [
+        {
+          "word": "last",
+          "start": 20.26,
+          "end": 20.46,
+          "match": "exact"
+        },
+        {
+          "word": "guard",
+          "start": 20.46,
+          "end": 20.76,
+          "match": "exact"
+        },
+        {
+          "word": "when",
+          "start": 20.76,
+          "end": 21.04,
+          "match": "exact"
+        },
+        {
+          "word": "every",
+          "start": 21.04,
+          "end": 21.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 21.38,
+      "end": 22.14,
+      "text": "call is different.",
+      "words": [
+        {
+          "word": "call",
+          "start": 21.38,
+          "end": 21.68,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 21.68,
+          "end": 21.86,
+          "match": "exact"
+        },
+        {
+          "word": "different.",
+          "start": 21.86,
+          "end": 22.14,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

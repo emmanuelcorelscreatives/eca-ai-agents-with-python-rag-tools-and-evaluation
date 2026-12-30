@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 26 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 16mm; }
+body { font-family: "DejaVu Sans", sans-serif; color: #102033; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+h2 { font-size: 16px; margin: 16px 0 6px; color: #0b4f6c; }
+p, li { font-size: 12.5px; line-height: 1.4; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 6px 8px; text-align: left; font-size: 12px; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 26 Cheat Sheet: Loop Guards</h1>
+<p>AI Agents with Python 2027. Stage 6 finale. A guarded loop uses a step budget, repeated-call detection, and context compaction.</p>
+<h2>The failure</h2>
+<p>The naive loop repeats <code>search_knowledge</code> with query <code>guest</code>. The demo stops after 6 repeats. Context grows from 172 characters to 632 characters.</p>
+<h2>Guards</h2>
+<table>
+<tr><th>Guard</th><th>Rule</th></tr>
+<tr><td>Step budget</td><td><code>MAX_STEPS</code> is 3. Distinct calls stop when the budget is exhausted.</td></tr>
+<tr><td>Repeated call</td><td>A signature already in the seen set is blocked and is not sent.</td></tr>
+<tr><td>History</td><td>The cycle returns to guest after printer. History still detects the repeat.</td></tr>
+<tr><td>Compaction</td><td>Keep the goal and the latest observation. Replace earlier observations with a count.</td></tr>
+</table>
+<h2>Results</h2>
+<table>
+<tr><th>Case</th><th>What happens</th></tr>
+<tr><td>naive_spiral</td><td>6 calls. Demo stopped. No step budget.</td></tr>
+<tr><td>budget</td><td>3 calls. Step budget of 3 exhausted. Context 369 to 210 characters.</td></tr>
+<tr><td>repeat</td><td>1 call. Repeated tool call detected.</td></tr>
+<tr><td>cycle</td><td>2 calls. Repeated tool call detected from history.</td></tr>
+<tr><td>compact</td><td>2 calls. Answered. Context 269 to 206 characters.</td></tr>
+<tr><td>healthy</td><td>1 call. Answered with the guest Wi-Fi text.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>uv run python -m helpdesk_mcp.demo --case naive_spiral</code><br>
+<code>uv run python -m helpdesk_mcp.demo --case budget</code><br>
+<code>uv run python -m helpdesk_mcp.demo --case repeat</code><br>
+<code>uv run python -m helpdesk_mcp.demo --case cycle</code><br>
+<code>uv run python -m helpdesk_mcp.demo --case compact</code><br>
+<code>uv run pytest -v</code></p>
+</body></html>

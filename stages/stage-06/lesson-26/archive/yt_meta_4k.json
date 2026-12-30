@@ -1,0 +1,75 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 26: Loop Guards and Step Budgets",
+  "description": "Lesson 26 of AI Agents with Python 2027: RAG, Tools & Evaluation closes Stage 6, Tool Calling, MCP Servers & Custom Agent Loops. It adds a step budget, repeated-call detection, and context compaction so a model cannot keep calling the same tool forever.\n\nA naive loop repeats search_knowledge with the query guest. It has no step budget, so the demo stops only after 6 repeats, and the context grows from 172 characters to 632 characters. The guarded loop stops after 3 steps, blocks a tool call whose name and arguments were already used, and remembers the whole history so a cycle that returns to an earlier call is blocked too. Compaction keeps the goal and the latest observation, and replaces earlier observations with a count.\n\nChapters:\n0:00 Cold open: the same tool call repeats\n0:30 Welcome and what closes Stage 6\n1:39 Failure first: the naive spiral\n2:54 The visitor desk with a three-stamp pass\n3:57 Design of the guarded loop\n5:02 The scripted model, line by line\n6:17 Budgets, signatures, and compaction, line by line\n8:03 The step budget stops distinct calls\n9:09 A repeated call is blocked\n9:54 Pause and predict the cycle\n10:18 Cycle, compaction, healthy answer, and tests\n11:46 Production reality check\n12:44 Recap and Stage 6 challenge\n13:52 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "loop guards",
+    "agent loops",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson26.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the same tool call repeats"
+    },
+    {
+      "start": "0:30",
+      "title": "Welcome and what closes Stage 6"
+    },
+    {
+      "start": "1:39",
+      "title": "Failure first: the naive spiral"
+    },
+    {
+      "start": "2:54",
+      "title": "The visitor desk with a three-stamp pass"
+    },
+    {
+      "start": "3:57",
+      "title": "Design of the guarded loop"
+    },
+    {
+      "start": "5:02",
+      "title": "The scripted model, line by line"
+    },
+    {
+      "start": "6:17",
+      "title": "Budgets, signatures, and compaction, line by line"
+    },
+    {
+      "start": "8:03",
+      "title": "The step budget stops distinct calls"
+    },
+    {
+      "start": "9:09",
+      "title": "A repeated call is blocked"
+    },
+    {
+      "start": "9:54",
+      "title": "Pause and predict the cycle"
+    },
+    {
+      "start": "10:18",
+      "title": "Cycle, compaction, healthy answer, and tests"
+    },
+    {
+      "start": "11:46",
+      "title": "Production reality check"
+    },
+    {
+      "start": "12:44",
+      "title": "Recap and Stage 6 challenge"
+    },
+    {
+      "start": "13:52",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "If an agent repeats the same tool call, would you stop it with a step budget alone, or would you also remember every earlier call so a cycle cannot slip through? Share the loop guard you would refuse to skip."
+}

@@ -1,0 +1,128 @@
+===== uv run python -m helpdesk_mcp.demo --case naive_spiral =====
+case: naive_spiral
+tools discovered: search_knowledge, draft_ticket
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+step 2: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 264
+step 3: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 356
+step 4: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 448
+step 5: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 540
+step 6: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 632
+context chars: 632
+calls executed: 6
+NAIVE RESULT: demo_stopped, naive loop has no step budget; the demo stopped after 6 repeats
+===== uv run python -m helpdesk_mcp.demo --case budget =====
+case: budget
+tools discovered: search_knowledge, draft_ticket
+max steps: 3
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+step 2: executed search_knowledge {"query": "printer"}
+  observation: KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+  context chars: 269
+step 3: executed search_knowledge {"query": "loaner"}
+  observation: KB-03 Loaner laptop: Temporary workers receive loaner laptops only after signing equipment forms.
+  context chars: 369
+context before compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems. | KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue. | KB-03 Loaner laptop: Temporary workers receive loaner laptops only after signing equipment forms.
+context chars before compaction: 369
+context after compaction: goal: Answer the help-desk question without repeating a tool call. | earlier: 2 observations compacted | latest: KB-03 Loaner laptop: Temporary workers receive loaner laptops only after signing equipment forms.
+context chars after compaction: 210
+calls executed: 3
+GUARD RESULT: stopped, step budget of 3 exhausted
+===== uv run python -m helpdesk_mcp.demo --case repeat =====
+case: repeat
+tools discovered: search_knowledge, draft_ticket
+max steps: 3
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+step 2: blocked search_knowledge {"query": "guest"}
+  observation: repeated tool call was not sent
+context before compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+context chars before compaction: 172
+context after compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+context chars after compaction: 172
+calls executed: 1
+GUARD RESULT: stopped, repeated tool call detected
+===== uv run python -m helpdesk_mcp.demo --case cycle =====
+case: cycle
+tools discovered: search_knowledge, draft_ticket
+max steps: 3
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+step 2: executed search_knowledge {"query": "printer"}
+  observation: KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+  context chars: 269
+step 3: blocked search_knowledge {"query": "guest"}
+  observation: repeated tool call was not sent
+context before compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems. | KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+context chars before compaction: 269
+context after compaction: goal: Answer the help-desk question without repeating a tool call. | earlier: 1 observation compacted | latest: KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+context chars after compaction: 206
+calls executed: 2
+GUARD RESULT: stopped, repeated tool call detected
+===== uv run python -m helpdesk_mcp.demo --case compact =====
+case: compact
+tools discovered: search_knowledge, draft_ticket
+max steps: 3
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+step 2: executed search_knowledge {"query": "printer"}
+  observation: KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+  context chars: 269
+answer: Guest Wi-Fi and the printer are both in the knowledge base.
+context before compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems. | KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+context chars before compaction: 269
+context after compaction: goal: Answer the help-desk question without repeating a tool call. | earlier: 1 observation compacted | latest: KB-02 Printer offline: If the printer is offline, check the cable and restart the print queue.
+context chars after compaction: 206
+calls executed: 2
+GUARD RESULT: answered, model returned a final answer
+===== uv run python -m helpdesk_mcp.demo --case healthy =====
+case: healthy
+tools discovered: search_knowledge, draft_ticket
+max steps: 3
+step 1: executed search_knowledge {"query": "guest"}
+  observation: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+  context chars: 172
+answer: The guest network is for visitors and does not reach internal systems.
+context before compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+context chars before compaction: 172
+context after compaction: goal: Answer the help-desk question without repeating a tool call. | observations: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+context chars after compaction: 172
+calls executed: 1
+GUARD RESULT: answered, model returned a final answer
+===== uv run pytest -v =====
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-06/lesson-26/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-06/lesson-26
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.17.0
+collecting ... collected 9 items
+
+tests/test_loop_guards.py::test_naive_spiral_repeats_until_demo_cap PASSED [ 11%]
+tests/test_loop_guards.py::test_naive_context_grows_with_each_repeat PASSED [ 22%]
+tests/test_loop_guards.py::test_budget_stops_after_three_distinct_calls PASSED [ 33%]
+tests/test_loop_guards.py::test_repeat_is_blocked_before_a_second_call PASSED [ 44%]
+tests/test_loop_guards.py::test_cycle_repeat_is_detected_from_history PASSED [ 55%]
+tests/test_loop_guards.py::test_compact_answers_and_shrinks_context PASSED [ 66%]
+tests/test_loop_guards.py::test_healthy_returns_final_answer PASSED      [ 77%]
+tests/test_loop_guards.py::test_compaction_keeps_goal_when_there_is_one_observation PASSED [ 88%]
+tests/test_loop_guards.py::test_budget_compaction_keeps_latest_observation PASSED [100%]
+
+============================== 9 passed in 6.76s ===============================

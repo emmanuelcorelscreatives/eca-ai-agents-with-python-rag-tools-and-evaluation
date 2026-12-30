@@ -1,0 +1,498 @@
+{
+  "text": " The naive loop repeated search knowledge with the query guests and the demos stopped only after six repeats. The guarded loop blocks a repeated tool call and calls executed stage one. A cycle that returns to an earlier call is blocked from history and calls executed stage two. The step budget is the last guard when every call is different.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 6.16,
+      "text": "The naive loop repeated search knowledge with the query guests and the demos stopped only after six repeats.",
+      "tokens": [
+        50363,
+        383,
+        24354,
+        9052,
+        5100,
+        2989,
+        3725,
+        351,
+        262,
+        12405,
+        10650,
+        290,
+        262,
+        35551,
+        5025,
+        691,
+        706,
+        2237,
+        29819,
+        13,
+        50713
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18367598807975039,
+      "compression_ratio": 1.6798029556650247,
+      "no_speech_prob": 0.008549586869776249,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.9017720222473145
+        },
+        {
+          "word": " naive",
+          "start": 0.36,
+          "end": 0.64,
+          "probability": 0.5387442111968994
+        },
+        {
+          "word": " loop",
+          "start": 0.64,
+          "end": 0.94,
+          "probability": 0.9802035093307495
+        },
+        {
+          "word": " repeated",
+          "start": 0.94,
+          "end": 1.34,
+          "probability": 0.9800351858139038
+        },
+        {
+          "word": " search",
+          "start": 1.34,
+          "end": 1.74,
+          "probability": 0.8884902000427246
+        },
+        {
+          "word": " knowledge",
+          "start": 1.74,
+          "end": 2.14,
+          "probability": 0.9901437759399414
+        },
+        {
+          "word": " with",
+          "start": 2.14,
+          "end": 2.54,
+          "probability": 0.9911596179008484
+        },
+        {
+          "word": " the",
+          "start": 2.54,
+          "end": 2.64,
+          "probability": 0.9291086792945862
+        },
+        {
+          "word": " query",
+          "start": 2.64,
+          "end": 2.86,
+          "probability": 0.9682590365409851
+        },
+        {
+          "word": " guests",
+          "start": 2.86,
+          "end": 3.24,
+          "probability": 0.46299484372138977
+        },
+        {
+          "word": " and",
+          "start": 3.24,
+          "end": 4.18,
+          "probability": 0.5789040327072144
+        },
+        {
+          "word": " the",
+          "start": 4.18,
+          "end": 4.28,
+          "probability": 0.9657343626022339
+        },
+        {
+          "word": " demos",
+          "start": 4.28,
+          "end": 4.56,
+          "probability": 0.6857532858848572
+        },
+        {
+          "word": " stopped",
+          "start": 4.56,
+          "end": 4.86,
+          "probability": 0.9106919765472412
+        },
+        {
+          "word": " only",
+          "start": 4.86,
+          "end": 5.24,
+          "probability": 0.9961471557617188
+        },
+        {
+          "word": " after",
+          "start": 5.24,
+          "end": 5.46,
+          "probability": 0.9988858103752136
+        },
+        {
+          "word": " six",
+          "start": 5.46,
+          "end": 5.82,
+          "probability": 0.7225461602210999
+        },
+        {
+          "word": " repeats.",
+          "start": 5.82,
+          "end": 6.16,
+          "probability": 0.9951462149620056
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.28,
+      "end": 11.68,
+      "text": "The guarded loop blocks a repeated tool call and calls executed stage one.",
+      "tokens": [
+        50713,
+        383,
+        28178,
+        9052,
+        7021,
+        257,
+        5100,
+        2891,
+        869,
+        290,
+        3848,
+        10945,
+        3800,
+        530,
+        13,
+        50963
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18367598807975039,
+      "compression_ratio": 1.6798029556650247,
+      "no_speech_prob": 0.008549586869776249,
+      "words": [
+        {
+          "word": " The",
+          "start": 7.28,
+          "end": 7.32,
+          "probability": 0.9865363240242004
+        },
+        {
+          "word": " guarded",
+          "start": 7.32,
+          "end": 7.54,
+          "probability": 0.6567561030387878
+        },
+        {
+          "word": " loop",
+          "start": 7.54,
+          "end": 7.92,
+          "probability": 0.9954688549041748
+        },
+        {
+          "word": " blocks",
+          "start": 7.92,
+          "end": 8.18,
+          "probability": 0.9614962935447693
+        },
+        {
+          "word": " a",
+          "start": 8.18,
+          "end": 8.46,
+          "probability": 0.9901893734931946
+        },
+        {
+          "word": " repeated",
+          "start": 8.46,
+          "end": 8.72,
+          "probability": 0.9946509003639221
+        },
+        {
+          "word": " tool",
+          "start": 8.72,
+          "end": 9.14,
+          "probability": 0.9611272215843201
+        },
+        {
+          "word": " call",
+          "start": 9.14,
+          "end": 9.44,
+          "probability": 0.9708230495452881
+        },
+        {
+          "word": " and",
+          "start": 9.44,
+          "end": 10.12,
+          "probability": 0.9509246945381165
+        },
+        {
+          "word": " calls",
+          "start": 10.12,
+          "end": 10.36,
+          "probability": 0.9862998127937317
+        },
+        {
+          "word": " executed",
+          "start": 10.36,
+          "end": 10.78,
+          "probability": 0.9783444404602051
+        },
+        {
+          "word": " stage",
+          "start": 10.78,
+          "end": 11.26,
+          "probability": 0.428433358669281
+        },
+        {
+          "word": " one.",
+          "start": 11.26,
+          "end": 11.68,
+          "probability": 0.5866531133651733
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 12.5,
+      "end": 18.08,
+      "text": "A cycle that returns to an earlier call is blocked from history and calls executed stage two.",
+      "tokens": [
+        50963,
+        317,
+        6772,
+        326,
+        5860,
+        284,
+        281,
+        2961,
+        869,
+        318,
+        10226,
+        422,
+        2106,
+        290,
+        3848,
+        10945,
+        3800,
+        734,
+        13,
+        51313
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18367598807975039,
+      "compression_ratio": 1.6798029556650247,
+      "no_speech_prob": 0.008549586869776249,
+      "words": [
+        {
+          "word": " A",
+          "start": 12.5,
+          "end": 12.72,
+          "probability": 0.9864850044250488
+        },
+        {
+          "word": " cycle",
+          "start": 12.72,
+          "end": 13.1,
+          "probability": 0.8945401310920715
+        },
+        {
+          "word": " that",
+          "start": 13.1,
+          "end": 13.3,
+          "probability": 0.9991298317909241
+        },
+        {
+          "word": " returns",
+          "start": 13.3,
+          "end": 13.6,
+          "probability": 0.9952366352081299
+        },
+        {
+          "word": " to",
+          "start": 13.6,
+          "end": 13.9,
+          "probability": 0.9961155652999878
+        },
+        {
+          "word": " an",
+          "start": 13.9,
+          "end": 14.02,
+          "probability": 0.9911989569664001
+        },
+        {
+          "word": " earlier",
+          "start": 14.02,
+          "end": 14.3,
+          "probability": 0.9432905912399292
+        },
+        {
+          "word": " call",
+          "start": 14.3,
+          "end": 14.64,
+          "probability": 0.9965445399284363
+        },
+        {
+          "word": " is",
+          "start": 14.64,
+          "end": 14.88,
+          "probability": 0.9966926574707031
+        },
+        {
+          "word": " blocked",
+          "start": 14.88,
+          "end": 15.12,
+          "probability": 0.9971848130226135
+        },
+        {
+          "word": " from",
+          "start": 15.12,
+          "end": 15.4,
+          "probability": 0.997088611125946
+        },
+        {
+          "word": " history",
+          "start": 15.4,
+          "end": 15.6,
+          "probability": 0.9939080476760864
+        },
+        {
+          "word": " and",
+          "start": 15.6,
+          "end": 16.5,
+          "probability": 0.9618833661079407
+        },
+        {
+          "word": " calls",
+          "start": 16.5,
+          "end": 16.78,
+          "probability": 0.9965446591377258
+        },
+        {
+          "word": " executed",
+          "start": 16.78,
+          "end": 17.14,
+          "probability": 0.9935990571975708
+        },
+        {
+          "word": " stage",
+          "start": 17.14,
+          "end": 17.66,
+          "probability": 0.9679369330406189
+        },
+        {
+          "word": " two.",
+          "start": 17.66,
+          "end": 18.08,
+          "probability": 0.961494505405426
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 19.12,
+      "end": 22.14,
+      "text": "The step budget is the last guard when every call is different.",
+      "tokens": [
+        51313,
+        383,
+        2239,
+        4466,
+        318,
+        262,
+        938,
+        4860,
+        618,
+        790,
+        869,
+        318,
+        1180,
+        13,
+        51513
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18367598807975039,
+      "compression_ratio": 1.6798029556650247,
+      "no_speech_prob": 0.008549586869776249,
+      "words": [
+        {
+          "word": " The",
+          "start": 19.12,
+          "end": 19.14,
+          "probability": 0.9827768802642822
+        },
+        {
+          "word": " step",
+          "start": 19.14,
+          "end": 19.32,
+          "probability": 0.8147321939468384
+        },
+        {
+          "word": " budget",
+          "start": 19.32,
+          "end": 19.7,
+          "probability": 0.5304775834083557
+        },
+        {
+          "word": " is",
+          "start": 19.7,
+          "end": 20.12,
+          "probability": 0.9983254075050354
+        },
+        {
+          "word": " the",
+          "start": 20.12,
+          "end": 20.26,
+          "probability": 0.9983848333358765
+        },
+        {
+          "word": " last",
+          "start": 20.26,
+          "end": 20.46,
+          "probability": 0.9980408549308777
+        },
+        {
+          "word": " guard",
+          "start": 20.46,
+          "end": 20.76,
+          "probability": 0.8900603652000427
+        },
+        {
+          "word": " when",
+          "start": 20.76,
+          "end": 21.04,
+          "probability": 0.9612317681312561
+        },
+        {
+          "word": " every",
+          "start": 21.04,
+          "end": 21.38,
+          "probability": 0.9968546628952026
+        },
+        {
+          "word": " call",
+          "start": 21.38,
+          "end": 21.68,
+          "probability": 0.9970386028289795
+        },
+        {
+          "word": " is",
+          "start": 21.68,
+          "end": 21.86,
+          "probability": 0.9993114471435547
+        },
+        {
+          "word": " different.",
+          "start": 21.86,
+          "end": 22.14,
+          "probability": 0.9987401366233826
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:01,340
+The naive loop repeated
+
+2
+00:00:01,340 --> 00:00:02,540
+search knowledge with
+
+3
+00:00:02,540 --> 00:00:03,240
+the query guest,
+
+4
+00:00:03,240 --> 00:00:04,840
+and the demo stopped
+
+5
+00:00:04,840 --> 00:00:06,160
+only after 6 repeats.
+
+6
+00:00:07,280 --> 00:00:08,180
+The guarded loop blocks
+
+7
+00:00:08,180 --> 00:00:09,440
+a repeated tool call,
+
+8
+00:00:09,440 --> 00:00:11,260
+and calls executed stays
+
+9
+00:00:11,260 --> 00:00:11,680
+1.
+
+10
+00:00:12,500 --> 00:00:13,900
+A cycle that returns to
+
+11
+00:00:13,900 --> 00:00:14,880
+an earlier call is
+
+12
+00:00:14,880 --> 00:00:15,600
+blocked from history,
+
+13
+00:00:15,600 --> 00:00:17,660
+and calls executed stays
+
+14
+00:00:17,660 --> 00:00:18,080
+2.
+
+15
+00:00:19,120 --> 00:00:20,260
+The step budget is the
+
+16
+00:00:20,260 --> 00:00:21,380
+last guard when every
+
+17
+00:00:21,380 --> 00:00:22,140
+call is different.

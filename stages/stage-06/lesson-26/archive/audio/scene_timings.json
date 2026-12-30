@@ -1,0 +1,104 @@
+{
+  "master_duration": 844.645,
+  "short_duration": 22.899,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the same tool call repeats",
+      "start": 0.0,
+      "end": 30.06,
+      "duration": 30.06
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what closes Stage 6",
+      "start": 30.06,
+      "end": 99.486,
+      "duration": 69.426
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive spiral",
+      "start": 99.486,
+      "end": 173.718,
+      "duration": 74.233
+    },
+    {
+      "id": "s04",
+      "title": "The visitor desk with a three-stamp pass",
+      "start": 173.718,
+      "end": 237.398,
+      "duration": 63.679
+    },
+    {
+      "id": "s05",
+      "title": "Design of the guarded loop",
+      "start": 237.398,
+      "end": 302.357,
+      "duration": 64.959
+    },
+    {
+      "id": "s06",
+      "title": "The scripted model, line by line",
+      "start": 302.357,
+      "end": 376.589,
+      "duration": 74.233
+    },
+    {
+      "id": "s07",
+      "title": "Budgets, signatures, and compaction, line by line",
+      "start": 376.589,
+      "end": 483.449,
+      "duration": 106.86
+    },
+    {
+      "id": "s08",
+      "title": "The step budget stops distinct calls",
+      "start": 483.449,
+      "end": 548.722,
+      "duration": 65.273
+    },
+    {
+      "id": "s09",
+      "title": "A repeated call is blocked",
+      "start": 548.722,
+      "end": 594.141,
+      "duration": 45.42
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the cycle",
+      "start": 594.141,
+      "end": 618.454,
+      "duration": 24.313
+    },
+    {
+      "id": "s11",
+      "title": "Cycle, compaction, healthy answer, and tests",
+      "start": 618.454,
+      "end": 706.114,
+      "duration": 87.66
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 706.114,
+      "end": 764.02,
+      "duration": 57.906
+    },
+    {
+      "id": "s13",
+      "title": "Recap and Stage 6 challenge",
+      "start": 764.02,
+      "end": 831.852,
+      "duration": 67.833
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 831.852,
+      "end": 844.645,
+      "duration": 12.793
+    }
+  ]
+}

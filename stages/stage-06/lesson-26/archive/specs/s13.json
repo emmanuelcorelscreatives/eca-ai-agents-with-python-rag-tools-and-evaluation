@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 58,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "A stopped loop is not a successful answer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:list-checks",
+      "color": "cyan",
+      "label": "Normalize Signatures",
+      "sublabel": "Sort keys before comparing",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:timer",
+      "color": "orange",
+      "label": "Choose the Budget",
+      "sublabel": "Match the budget to the task",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:layers",
+      "color": "green",
+      "label": "Keep Needed Facts",
+      "sublabel": "Compaction must keep the goal",
+      "t_in": 18,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:file-text",
+      "color": "cyan",
+      "label": "Log the Stop Reason",
+      "sublabel": "Budget, repeat, or final answer",
+      "t_in": 34,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 34.2
+    }
+  ]
+}

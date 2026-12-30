@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 64,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Visitor Desk",
+      "accent": "Visitor",
+      "accent_color": "cyan",
+      "subtitle": "Three stamps, a checked log, and a short summary"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:clipboard-list",
+      "color": "cyan",
+      "label": "Visitor Desk",
+      "sublabel": "The clerk decides each request",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:ticket",
+      "color": "orange",
+      "label": "Three-Stamp Pass",
+      "sublabel": "The step budget",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:book-open",
+      "color": "green",
+      "label": "Checked Visitor Log",
+      "sublabel": "Same note is not fetched again",
+      "t_in": 18,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:file-text",
+      "color": "cyan",
+      "label": "Latest Note Kept",
+      "sublabel": "Older notes become a count",
+      "t_in": 34,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 34.2
+    }
+  ]
+}
