@@ -1,0 +1,491 @@
+{
+  "text": " A cited answer can still quote a retired Wi-Fi password when another retrieved policy says the shared password was retired. The conflict decision withholds that answer instead of picking one policy. An ambiguous Wi-Fi question gets a clarifying question. A used staff or a visitor. A packing question has no verified evidence, so the system abstains.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 6.02,
+      "text": "A cited answer can still quote a retired Wi-Fi password when another retrieved policy says",
+      "tokens": [
+        50363,
+        317,
+        9181,
+        3280,
+        460,
+        991,
+        9577,
+        257,
+        9880,
+        11759,
+        12,
+        10547,
+        9206,
+        618,
+        1194,
+        29517,
+        2450,
+        1139,
+        50667
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1529986185905261,
+      "compression_ratio": 1.627906976744186,
+      "no_speech_prob": 0.006182961165904999,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.32,
+          "probability": 0.9679972529411316
+        },
+        {
+          "word": " cited",
+          "start": 0.32,
+          "end": 0.6,
+          "probability": 0.6366017460823059
+        },
+        {
+          "word": " answer",
+          "start": 0.6,
+          "end": 0.96,
+          "probability": 0.9877150058746338
+        },
+        {
+          "word": " can",
+          "start": 0.96,
+          "end": 1.34,
+          "probability": 0.9921807050704956
+        },
+        {
+          "word": " still",
+          "start": 1.34,
+          "end": 1.62,
+          "probability": 0.9988040924072266
+        },
+        {
+          "word": " quote",
+          "start": 1.62,
+          "end": 1.92,
+          "probability": 0.9873111248016357
+        },
+        {
+          "word": " a",
+          "start": 1.92,
+          "end": 2.18,
+          "probability": 0.9628627896308899
+        },
+        {
+          "word": " retired",
+          "start": 2.18,
+          "end": 2.58,
+          "probability": 0.9403254985809326
+        },
+        {
+          "word": " Wi",
+          "start": 2.58,
+          "end": 2.86,
+          "probability": 0.7368603944778442
+        },
+        {
+          "word": "-Fi",
+          "start": 2.86,
+          "end": 3.12,
+          "probability": 0.9873580932617188
+        },
+        {
+          "word": " password",
+          "start": 3.12,
+          "end": 3.54,
+          "probability": 0.996010422706604
+        },
+        {
+          "word": " when",
+          "start": 3.54,
+          "end": 4.3,
+          "probability": 0.7103711366653442
+        },
+        {
+          "word": " another",
+          "start": 4.3,
+          "end": 4.62,
+          "probability": 0.9953174591064453
+        },
+        {
+          "word": " retrieved",
+          "start": 4.62,
+          "end": 5.08,
+          "probability": 0.9505351781845093
+        },
+        {
+          "word": " policy",
+          "start": 5.08,
+          "end": 5.5,
+          "probability": 0.9875685572624207
+        },
+        {
+          "word": " says",
+          "start": 5.5,
+          "end": 6.02,
+          "probability": 0.9863970875740051
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.02,
+      "end": 11.6,
+      "text": "the shared password was retired. The conflict decision withholds that answer instead of picking",
+      "tokens": [
+        50667,
+        262,
+        4888,
+        9206,
+        373,
+        9880,
+        13,
+        383,
+        5358,
+        2551,
+        34224,
+        82,
+        326,
+        3280,
+        2427,
+        286,
+        10868,
+        50947
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1529986185905261,
+      "compression_ratio": 1.627906976744186,
+      "no_speech_prob": 0.006182961165904999,
+      "words": [
+        {
+          "word": " the",
+          "start": 6.02,
+          "end": 6.28,
+          "probability": 0.9579216241836548
+        },
+        {
+          "word": " shared",
+          "start": 6.28,
+          "end": 6.48,
+          "probability": 0.9706808924674988
+        },
+        {
+          "word": " password",
+          "start": 6.48,
+          "end": 6.96,
+          "probability": 0.9984778761863708
+        },
+        {
+          "word": " was",
+          "start": 6.96,
+          "end": 7.26,
+          "probability": 0.9986328482627869
+        },
+        {
+          "word": " retired.",
+          "start": 7.26,
+          "end": 7.6,
+          "probability": 0.9885632991790771
+        },
+        {
+          "word": " The",
+          "start": 8.7,
+          "end": 8.74,
+          "probability": 0.9782950282096863
+        },
+        {
+          "word": " conflict",
+          "start": 8.74,
+          "end": 9.04,
+          "probability": 0.9865886569023132
+        },
+        {
+          "word": " decision",
+          "start": 9.04,
+          "end": 9.56,
+          "probability": 0.996585488319397
+        },
+        {
+          "word": " withholds",
+          "start": 9.56,
+          "end": 10.36,
+          "probability": 0.9441151022911072
+        },
+        {
+          "word": " that",
+          "start": 10.36,
+          "end": 10.44,
+          "probability": 0.9959425330162048
+        },
+        {
+          "word": " answer",
+          "start": 10.44,
+          "end": 10.82,
+          "probability": 0.995408833026886
+        },
+        {
+          "word": " instead",
+          "start": 10.82,
+          "end": 11.12,
+          "probability": 0.98384028673172
+        },
+        {
+          "word": " of",
+          "start": 11.12,
+          "end": 11.36,
+          "probability": 0.9987718462944031
+        },
+        {
+          "word": " picking",
+          "start": 11.36,
+          "end": 11.6,
+          "probability": 0.9834291338920593
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.6,
+      "end": 18.6,
+      "text": "one policy. An ambiguous Wi-Fi question gets a clarifying question. A used staff or a visitor.",
+      "tokens": [
+        50947,
+        530,
+        2450,
+        13,
+        1052,
+        27102,
+        11759,
+        12,
+        10547,
+        1808,
+        3011,
+        257,
+        10212,
+        4035,
+        1808,
+        13,
+        317,
+        973,
+        3085,
+        393,
+        257,
+        21493,
+        13,
+        51327
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1529986185905261,
+      "compression_ratio": 1.627906976744186,
+      "no_speech_prob": 0.006182961165904999,
+      "words": [
+        {
+          "word": " one",
+          "start": 11.6,
+          "end": 11.9,
+          "probability": 0.9871503114700317
+        },
+        {
+          "word": " policy.",
+          "start": 11.9,
+          "end": 12.3,
+          "probability": 0.9973674416542053
+        },
+        {
+          "word": " An",
+          "start": 13.46,
+          "end": 13.48,
+          "probability": 0.9733363389968872
+        },
+        {
+          "word": " ambiguous",
+          "start": 13.48,
+          "end": 13.8,
+          "probability": 0.9968852400779724
+        },
+        {
+          "word": " Wi",
+          "start": 13.8,
+          "end": 14.26,
+          "probability": 0.9774760007858276
+        },
+        {
+          "word": "-Fi",
+          "start": 14.26,
+          "end": 14.52,
+          "probability": 0.9964449405670166
+        },
+        {
+          "word": " question",
+          "start": 14.52,
+          "end": 15.04,
+          "probability": 0.9939205646514893
+        },
+        {
+          "word": " gets",
+          "start": 15.04,
+          "end": 15.26,
+          "probability": 0.9927985668182373
+        },
+        {
+          "word": " a",
+          "start": 15.26,
+          "end": 15.46,
+          "probability": 0.9968247413635254
+        },
+        {
+          "word": " clarifying",
+          "start": 15.46,
+          "end": 15.9,
+          "probability": 0.9959527552127838
+        },
+        {
+          "word": " question.",
+          "start": 15.9,
+          "end": 16.32,
+          "probability": 0.9989018440246582
+        },
+        {
+          "word": " A",
+          "start": 17.28,
+          "end": 17.32,
+          "probability": 0.2555431127548218
+        },
+        {
+          "word": " used",
+          "start": 17.32,
+          "end": 17.5,
+          "probability": 0.7913228869438171
+        },
+        {
+          "word": " staff",
+          "start": 17.5,
+          "end": 17.82,
+          "probability": 0.9337448477745056
+        },
+        {
+          "word": " or",
+          "start": 17.82,
+          "end": 18.28,
+          "probability": 0.8016875982284546
+        },
+        {
+          "word": " a",
+          "start": 18.28,
+          "end": 18.38,
+          "probability": 0.9249549508094788
+        },
+        {
+          "word": " visitor.",
+          "start": 18.38,
+          "end": 18.6,
+          "probability": 0.9944782257080078
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 19.56,
+      "end": 23.44,
+      "text": "A packing question has no verified evidence, so the system abstains.",
+      "tokens": [
+        51327,
+        317,
+        24157,
+        1808,
+        468,
+        645,
+        19000,
+        2370,
+        11,
+        523,
+        262,
+        1080,
+        16552,
+        1299,
+        13,
+        51855
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1529986185905261,
+      "compression_ratio": 1.627906976744186,
+      "no_speech_prob": 0.006182961165904999,
+      "words": [
+        {
+          "word": " A",
+          "start": 19.56,
+          "end": 19.56,
+          "probability": 0.9807130098342896
+        },
+        {
+          "word": " packing",
+          "start": 19.56,
+          "end": 19.82,
+          "probability": 0.843601405620575
+        },
+        {
+          "word": " question",
+          "start": 19.82,
+          "end": 20.14,
+          "probability": 0.9954590797424316
+        },
+        {
+          "word": " has",
+          "start": 20.14,
+          "end": 20.56,
+          "probability": 0.9971805810928345
+        },
+        {
+          "word": " no",
+          "start": 20.56,
+          "end": 20.82,
+          "probability": 0.9944804906845093
+        },
+        {
+          "word": " verified",
+          "start": 20.82,
+          "end": 21.04,
+          "probability": 0.9986220598220825
+        },
+        {
+          "word": " evidence,",
+          "start": 21.04,
+          "end": 21.72,
+          "probability": 0.9983258843421936
+        },
+        {
+          "word": " so",
+          "start": 22.38,
+          "end": 22.48,
+          "probability": 0.9968370199203491
+        },
+        {
+          "word": " the",
+          "start": 22.48,
+          "end": 22.62,
+          "probability": 0.9969202280044556
+        },
+        {
+          "word": " system",
+          "start": 22.62,
+          "end": 22.96,
+          "probability": 0.9985877275466919
+        },
+        {
+          "word": " abstains.",
+          "start": 22.96,
+          "end": 23.44,
+          "probability": 0.9406225979328156
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

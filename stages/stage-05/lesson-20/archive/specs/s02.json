@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 43,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 20: Conflict and Abstention",
+   "accent": "Abstention",
+   "accent_color": "cyan",
+   "subtitle": "A cited sentence can still be the wrong policy"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:files",
+   "color": "cyan",
+   "label": "Exact Citation",
+   "sublabel": "Lessons 18 and 19",
+   "t_in": -1,
+   "x": 430,
+   "y": 340,
+   "w": 640,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:split",
+   "color": "orange",
+   "label": "Conflicting Policies",
+   "sublabel": "Two staff Wi-Fi rules",
+   "t_in": -1,
+   "x": 1470,
+   "y": 340,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:circle-help",
+   "color": "green",
+   "label": "Clarifying Question",
+   "sublabel": "Are you staff, or a visitor?",
+   "t_in": 16,
+   "x": 430,
+   "y": 760,
+   "w": 640,
+   "h": 180
+  },
+  {
+   "id": "d",
+   "icon": "lucide:shield",
+   "color": "cyan",
+   "label": "Clean Abstention",
+   "sublabel": "I don't have verified evidence",
+   "t_in": 28,
+   "x": 1470,
+   "y": 760,
+   "w": 680,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 4
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "curve",
+   "color": "green",
+   "t_in": 16.2
+  },
+  {
+   "from": "c",
+   "to": "d",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 28.2
+  }
+ ]
+}

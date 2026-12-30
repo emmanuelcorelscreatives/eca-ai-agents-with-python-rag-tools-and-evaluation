@@ -1,0 +1,111 @@
+{
+  "master_duration": 731.057,
+  "short_duration": 24.179,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a cited password can come from a retired policy",
+      "start": 0.0,
+      "end": 32.306,
+      "duration": 32.306
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 32.306,
+      "end": 74.539,
+      "duration": 42.233
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive answer quotes the stale password",
+      "start": 74.539,
+      "end": 131.165,
+      "duration": 56.626
+    },
+    {
+      "id": "s04",
+      "title": "Two signs on the same door",
+      "start": 131.165,
+      "end": 169.558,
+      "duration": 38.393
+    },
+    {
+      "id": "s05",
+      "title": "Design: clarify, then conflict, then evidence, else abstain",
+      "start": 169.558,
+      "end": 222.997,
+      "duration": 53.439
+    },
+    {
+      "id": "s06",
+      "title": "The queries and the decision texts, line by line",
+      "start": 222.997,
+      "end": 290.176,
+      "duration": 67.18
+    },
+    {
+      "id": "s07",
+      "title": "The retrieved evidence shows both policies",
+      "start": 290.176,
+      "end": 352.889,
+      "duration": 62.713
+    },
+    {
+      "id": "s08",
+      "title": "The three helpers, line by line",
+      "start": 352.889,
+      "end": 411.448,
+      "duration": 58.559
+    },
+    {
+      "id": "s09",
+      "title": "The decide function, line by line",
+      "start": 411.448,
+      "end": 485.028,
+      "duration": 73.58
+    },
+    {
+      "id": "s10",
+      "title": "The conflict decision withholds the answer",
+      "start": 485.028,
+      "end": 532.381,
+      "duration": 47.353
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "start": 532.381,
+      "end": 550.92,
+      "duration": 18.54
+    },
+    {
+      "id": "s12",
+      "title": "Clarify, abstain, answer, then pytest",
+      "start": 550.92,
+      "end": 623.559,
+      "duration": 72.639
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "start": 623.559,
+      "end": 670.259,
+      "duration": 46.7
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "start": 670.259,
+      "end": 722.418,
+      "duration": 52.159
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "start": 722.418,
+      "end": 731.057,
+      "duration": 8.639
+    }
+  ]
+}

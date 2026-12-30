@@ -24,6 +24,7 @@
 | Lesson 17 | Lesson 17: Query Rewriting & Missed-Chunk Diagnosis (2027) | https://youtu.be/vyQ-V2q3Ey8 (Members-only, still processing) | https://youtube.com/shorts/yHsGdRubCoI (Public) | Section 4 / Lecture 17, end of Section 4 (processing; with Lesson_17_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 18 | Lesson 18: Grounded Prompting & Span-Level Citations (2027) | https://youtu.be/_2-dLV5ho3A (Members-only, still processing) | https://youtube.com/shorts/tSQbtgUgdwM (Public) | Section 5 / Lecture 18 (processing; with Lesson_18_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 19 | Lesson 19: Automated Citation Verification & Unsupported Claims (2027) | https://youtu.be/7hBO7FnBAe8 (Members-only, still processing) | https://youtube.com/shorts/Y3k_qRnJTYA (Public) | Section 5 / Lecture 19 (processing; with Lesson_19_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 20 | Lesson 20: Conflicting Policies, Ambiguous Queries & Abstention (2027) | https://youtu.be/V_Lb2_PNw00 (Members-only, still processing) | https://youtube.com/shorts/O70Y4Z8Ziw0 (Public) | Section 5 / Lecture 20 (processing; with Lesson_20_Cheat_Sheet.pdf + GitHub external resource + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
@@ -43,3 +44,4 @@
 - **Lesson 17 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson17 until processing is confirmed.
 - **Lesson 18 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson18 until processing is confirmed.
 - **Lesson 19 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson19 until processing is confirmed.
+- **Lesson 20 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson20 until processing is confirmed.

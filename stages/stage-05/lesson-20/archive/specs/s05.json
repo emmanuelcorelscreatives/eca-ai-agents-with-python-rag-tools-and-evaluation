@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 54,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Clarify, Conflict, Evidence, Abstain",
+   "accent": "Abstain",
+   "accent_color": "cyan",
+   "subtitle": "Check the question before choosing a policy"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:circle-help",
+   "color": "orange",
+   "label": "1. Clarify",
+   "sublabel": "Question omits staff or visitor",
+   "t_in": -1,
+   "x": 340,
+   "y": 340,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:split",
+   "color": "cyan",
+   "label": "2. Conflict",
+   "sublabel": "Both staff policies retrieved",
+   "t_in": -1,
+   "x": 960,
+   "y": 340,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:check",
+   "color": "green",
+   "label": "3. Evidence",
+   "sublabel": "Guest network span supports",
+   "t_in": 18,
+   "x": 1580,
+   "y": 340,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "d",
+   "icon": "lucide:shield",
+   "color": "orange",
+   "label": "4. Abstain",
+   "sublabel": "I don't have verified evidence",
+   "t_in": 34,
+   "x": 960,
+   "y": 760,
+   "w": 860,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": -1
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "straight",
+   "color": "green",
+   "t_in": 18.2
+  },
+  {
+   "from": "c",
+   "to": "d",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 34.2
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.62,Default,,0,0,0,,A cited answer can still
+Dialogue: 0,0:00:01.62,0:00:03.12,Default,,0,0,0,,quote a retired Wi-Fi
+Dialogue: 0,0:00:03.12,0:00:04.62,Default,,0,0,0,,password when another
+Dialogue: 0,0:00:04.62,0:00:06.02,Default,,0,0,0,,retrieved policy says
+Dialogue: 0,0:00:06.02,0:00:07.26,Default,,0,0,0,,the shared password was
+Dialogue: 0,0:00:07.26,0:00:07.60,Default,,0,0,0,,retired.
+Dialogue: 0,0:00:08.70,0:00:09.56,Default,,0,0,0,,The conflict decision
+Dialogue: 0,0:00:09.56,0:00:10.82,Default,,0,0,0,,withholds that answer
+Dialogue: 0,0:00:10.82,0:00:11.90,Default,,0,0,0,,instead of picking one
+Dialogue: 0,0:00:11.90,0:00:12.30,Default,,0,0,0,,policy.
+Dialogue: 0,0:00:13.46,0:00:14.52,Default,,0,0,0,,An ambiguous Wi-Fi
+Dialogue: 0,0:00:14.52,0:00:15.46,Default,,0,0,0,,question gets a
+Dialogue: 0,0:00:15.46,0:00:16.32,Default,,0,0,0,,clarifying question,
+Dialogue: 0,0:00:17.28,0:00:17.82,Default,,0,0,0,,are you staff,
+Dialogue: 0,0:00:17.82,0:00:18.60,Default,,0,0,0,,or a visitor?
+Dialogue: 0,0:00:18.60,0:00:20.58,Default,,0,0,0,,A parking question has
+Dialogue: 0,0:00:20.58,0:00:21.76,Default,,0,0,0,,no verified evidence,
+Dialogue: 0,0:00:22.42,0:00:23.48,Default,,0,0,0,,so the system abstains.

@@ -1,0 +1,1 @@
+A cited answer can still quote a retired Wi-Fi password when another retrieved policy says the shared password was retired. The conflict decision withholds that answer instead of picking one policy. An ambiguous Wi-Fi question gets a clarifying question, are you staff, or a visitor? A parking question has no verified evidence, so the system abstains.

@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 47,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Reality",
+   "accent_color": "cyan",
+   "subtitle": "Do not pick a side in silence"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:calendar",
+   "color": "cyan",
+   "label": "Dates Are a Signal",
+   "sublabel": "Newer is not always approved",
+   "t_in": -1,
+   "x": 360,
+   "y": 340,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:split",
+   "color": "orange",
+   "label": "Show the Conflict",
+   "sublabel": "Keep both policies visible",
+   "t_in": 12,
+   "x": 960,
+   "y": 340,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:shield",
+   "color": "green",
+   "label": "Abstain Cleanly",
+   "sublabel": "No fluent guess",
+   "t_in": 24,
+   "x": 1560,
+   "y": 340,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "d",
+   "icon": "lucide:package",
+   "color": "cyan",
+   "label": "Lesson 21 Engine",
+   "sublabel": "Tested citation-verified RAG",
+   "t_in": 34,
+   "x": 960,
+   "y": 760,
+   "w": 760,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 12.2
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "straight",
+   "color": "green",
+   "t_in": 24.2
+  },
+  {
+   "from": "c",
+   "to": "d",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 34.2
+  }
+ ]
+}

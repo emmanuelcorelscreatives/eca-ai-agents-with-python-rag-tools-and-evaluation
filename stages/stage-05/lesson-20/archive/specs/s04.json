@@ -1,0 +1,69 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 39,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Two Signs on the Same Door",
+   "accent": "Signs",
+   "accent_color": "cyan",
+   "subtitle": "One clear sign can still be the wrong instruction"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:door-open",
+   "color": "orange",
+   "label": "Shared Password",
+   "sublabel": "The 2025 sign on the door",
+   "t_in": -1,
+   "x": 390,
+   "y": 520,
+   "w": 600,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:ban",
+   "color": "cyan",
+   "label": "Password Retired",
+   "sublabel": "Sign in with an account",
+   "t_in": 10,
+   "x": 960,
+   "y": 300,
+   "w": 560,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:eye",
+   "color": "green",
+   "label": "Notice the Conflict",
+   "sublabel": "Do not pick one sign",
+   "t_in": 22,
+   "x": 1530,
+   "y": 620,
+   "w": 560,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 10.2
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "curve",
+   "color": "green",
+   "t_in": 22.2
+  }
+ ]
+}

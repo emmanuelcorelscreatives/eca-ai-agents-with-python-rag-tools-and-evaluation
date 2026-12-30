@@ -1,0 +1,167 @@
+{
+  "beats": [
+    {
+      "id": "b01",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b01.mp4",
+      "start": 0.0,
+      "end": 32.306,
+      "transition": "smoothleft",
+      "cue_phrase": "an employee asks",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b02.mp4",
+      "start": 32.306,
+      "end": 74.539,
+      "transition": "wipeleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 32.26
+    },
+    {
+      "id": "b03",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b03.mp4",
+      "start": 74.539,
+      "end": 131.165,
+      "transition": "slideleft",
+      "cue_phrase": "start with the",
+      "cue_time": 74.46
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b04.mp4",
+      "start": 131.165,
+      "end": 169.558,
+      "transition": "smoothright",
+      "cue_phrase": "think of two",
+      "cue_time": 131.14
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b05.mp4",
+      "start": 169.558,
+      "end": 222.997,
+      "transition": "wiperight",
+      "cue_phrase": "the design has",
+      "cue_time": 169.58
+    },
+    {
+      "id": "b06",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b06.mp4",
+      "start": 222.997,
+      "end": 290.176,
+      "transition": "circleopen",
+      "cue_phrase": "open the top",
+      "cue_time": 223.04
+    },
+    {
+      "id": "b07",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b07.mp4",
+      "start": 290.176,
+      "end": 353.2,
+      "transition": "slideup",
+      "cue_phrase": "now look at",
+      "cue_time": 290.2
+    },
+    {
+      "id": "b08",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b08.mp4",
+      "start": 353.2,
+      "end": 411.448,
+      "transition": "wipetl",
+      "cue_phrase": "open decide py",
+      "cue_time": 353.2
+    },
+    {
+      "id": "b09",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b09.mp4",
+      "start": 411.448,
+      "end": 485.028,
+      "transition": "radial",
+      "cue_phrase": "open decide py",
+      "cue_time": 411.5
+    },
+    {
+      "id": "b10",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b10.mp4",
+      "start": 485.028,
+      "end": 532.381,
+      "transition": "smoothleft",
+      "cue_phrase": "run the decide",
+      "cue_time": 485.0
+    },
+    {
+      "id": "b11",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b11.mp4",
+      "start": 532.381,
+      "end": 550.92,
+      "transition": "wipeleft",
+      "cue_phrase": "pause and predict",
+      "cue_time": 532.42
+    },
+    {
+      "id": "b12a",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b12a.mp4",
+      "start": 550.92,
+      "end": 576.18,
+      "transition": "slideleft",
+      "cue_phrase": "run the desired",
+      "cue_time": 550.84
+    },
+    {
+      "id": "b12b",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b12b.mp4",
+      "start": 576.18,
+      "end": 592.7,
+      "transition": "smoothright",
+      "cue_phrase": "next the question",
+      "cue_time": 576.18
+    },
+    {
+      "id": "b12c",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b12c.mp4",
+      "start": 592.7,
+      "end": 609.06,
+      "transition": "wiperight",
+      "cue_phrase": "next what is",
+      "cue_time": 592.7
+    },
+    {
+      "id": "b12d",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b12d.mp4",
+      "start": 609.06,
+      "end": 623.559,
+      "transition": "circleopen",
+      "cue_phrase": "run pytest eight",
+      "cue_time": 609.06
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b13.mp4",
+      "start": 623.559,
+      "end": 670.259,
+      "transition": "slideup",
+      "cue_phrase": "production reality check",
+      "cue_time": 623.54
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b14.mp4",
+      "start": 670.259,
+      "end": 722.418,
+      "transition": "wipetl",
+      "cue_phrase": "recap the lesson",
+      "cue_time": 670.22
+    },
+    {
+      "id": "b15",
+      "clip_path": "/workspace/ai-agents-2027/lesson20/scenes/b15.mp4",
+      "start": 722.418,
+      "end": 731.057,
+      "transition": "radial",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 722.4
+    }
+  ],
+  "audio_duration": 731.057
+}

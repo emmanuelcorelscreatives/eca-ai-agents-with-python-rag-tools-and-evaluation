@@ -1,0 +1,15 @@
+{
+  "title": "Cited Password, Retired Policy? Withhold the Answer (2027)",
+  "description": "A cited answer can still quote a retired Wi-Fi password when another retrieved policy says the shared password was retired. The conflict decision withholds that answer. An ambiguous Wi-Fi question gets a clarifying question, and a parking question abstains because there is no verified evidence.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "abstention"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you answer with a cited policy that another retrieved policy contradicts, or withhold the answer? Tell us below."
+}

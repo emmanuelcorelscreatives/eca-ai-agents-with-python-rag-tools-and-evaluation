@@ -1,0 +1,32 @@
+{
+  "lesson": 20,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 20: Conflicting Policies and Abstention",
+    "url": "https://youtu.be/V_Lb2_PNw00",
+    "visibility": "members",
+    "processing": "still processing"
+  },
+  "youtube_short": {
+    "title": "Cited Password, Retired Policy? Withhold the Answer (2027)",
+    "url": "https://youtube.com/shorts/O70Y4Z8Ziw0",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 5,
+    "section_title": "Stage 5: Grounded Generation, Citations & Abstention (2027)",
+    "lecture": 20,
+    "title": "Lesson 20: Conflicting Policies, Ambiguous Queries & Abstention (2027)",
+    "resources": [
+      "Lesson_20_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

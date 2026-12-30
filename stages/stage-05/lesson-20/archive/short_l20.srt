@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:01,620
+A cited answer can still
+
+2
+00:00:01,620 --> 00:00:03,120
+quote a retired Wi-Fi
+
+3
+00:00:03,120 --> 00:00:04,620
+password when another
+
+4
+00:00:04,620 --> 00:00:06,020
+retrieved policy says
+
+5
+00:00:06,020 --> 00:00:07,260
+the shared password was
+
+6
+00:00:07,260 --> 00:00:07,600
+retired.
+
+7
+00:00:08,700 --> 00:00:09,560
+The conflict decision
+
+8
+00:00:09,560 --> 00:00:10,820
+withholds that answer
+
+9
+00:00:10,820 --> 00:00:11,900
+instead of picking one
+
+10
+00:00:11,900 --> 00:00:12,300
+policy.
+
+11
+00:00:13,460 --> 00:00:14,520
+An ambiguous Wi-Fi
+
+12
+00:00:14,520 --> 00:00:15,460
+question gets a
+
+13
+00:00:15,460 --> 00:00:16,320
+clarifying question,
+
+14
+00:00:17,280 --> 00:00:17,820
+are you staff,
+
+15
+00:00:17,820 --> 00:00:18,600
+or a visitor?
+
+16
+00:00:18,600 --> 00:00:20,580
+A parking question has
+
+17
+00:00:20,580 --> 00:00:21,760
+no verified evidence,
+
+18
+00:00:22,420 --> 00:00:23,480
+so the system abstains.

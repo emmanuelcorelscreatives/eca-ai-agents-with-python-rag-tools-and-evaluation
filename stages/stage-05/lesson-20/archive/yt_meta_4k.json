@@ -1,0 +1,19 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 20: Conflicting Policies and Abstention",
+  "description": "Lesson 20 of AI Agents with Python 2027: RAG, Tools & Evaluation continues Stage 5, Grounded Generation, Citations & Abstention. It builds on Lessons 18 and 19. An employee asks how staff join the office Wi-Fi. A naive answer copies the 2025 policy and cites wifi-staff-2025 from character 0 to 93: join with the shared 2025 password. The 2027 policy says staff sign in with an account and the shared password was retired. The decision checks ambiguity first, then conflict, then a supported guest span, and otherwise abstains. The staff question is a conflict, and the answer is withheld. The question how do I join the Wi-Fi gets the clarifying question, are you staff, or a visitor? The parking question abstains with I don't have verified evidence. The guest network question is answered and cited.\n\nChapters:\n0:00 Cold open: a cited password can come from a retired policy\n0:32 Welcome and what you will build\n1:14 Failure first: the naive answer quotes the stale password\n2:11 Two signs on the same door\n2:49 Design: clarify, then conflict, then evidence, else abstain\n3:42 The queries and the decision texts, line by line\n4:50 The retrieved evidence shows both policies\n5:53 The three helpers, line by line\n6:51 The decide function, line by line\n8:05 The conflict decision withholds the answer\n8:52 Pause and predict\n9:10 Clarify, abstain, answer, then pytest\n10:23 Production reality check\n11:10 Recap\n12:02 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "conflicting policies",
+    "abstention",
+    "rag",
+    "citations",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson20.srt",
+  "pinned_comment": "When two retrieved policies disagree, do you pick the newer one, or do you withhold the answer until the conflict is resolved? Share the rule you would use before the answer reaches a user."
+}

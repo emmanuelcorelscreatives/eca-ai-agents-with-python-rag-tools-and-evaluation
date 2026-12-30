@@ -1,0 +1,81 @@
+{
+  "lesson": 20,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a cited password can come from a retired policy",
+      "text": "An employee asks how staff join the office Wi-Fi. One retrieved policy says to use the shared 2025 password. Another retrieved policy says the shared password was retired, and staff sign in with an account. A naive answer copies the 2025 sentence and cites wifi-staff-2025 from character 0 to 93. The citation is exact. The sentence is still the wrong policy to hand to a user, because the retrieved evidence disagrees with itself."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 20 of AI Agents with Python 2027. This lesson continues Stage 5, grounded generation, citations, and abstention. The lab lives in the course repository, in stages, stage 05, lesson 20. It builds on Lessons 18 and 19. Today we handle conflicting policies, ambiguous queries, and a clean abstention when there is no verified evidence. You will see the stale password answer, the two policies side by side, the decision code line by line, and the cases that clarify, withhold, abstain, or answer."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive answer quotes the stale password",
+      "text": "Start with the failure. The command runs the naive view for the conflict case, as an employee. The question is how do staff join the office Wi-Fi. The naive answer is office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password. The citation is wifi-staff-2025, characters 0 to 93. The span is that same sentence. The naive result says answered from the stale shared-password policy. Why does this happen? The stale sentence uses the words office, Wi-Fi, staff, and join, so it looks like a direct match. Lesson 18 can accept the citation because the offsets match the quoted span. Lesson 19 can accept it if the span supports a password claim. Neither check asks whether another retrieved policy contradicts it. The user would be told to use a password that the 2027 guide says was retired."
+    },
+    {
+      "id": "s04",
+      "title": "Two signs on the same door",
+      "text": "Think of two signs on the same office door. One sign says use the shared password. The other sign says the shared password was retired, sign in with an account. If a visitor reads only the first sign, the instruction is clear and still wrong. A careful person does not pick the sign that sounds more specific. They notice the disagreement, and they do not send someone through the door on one sign alone. If the visitor only asks how to get in, without saying whether they are staff or a guest, the careful person asks which door they mean. If there is no sign at all, the careful person says there is no verified instruction."
+    },
+    {
+      "id": "s05",
+      "title": "Design: clarify, then conflict, then evidence, else abstain",
+      "text": "The design has four outcomes, checked in order. First, if the question asks how to join the Wi-Fi and does not say staff, visitor, or guest, the system asks a clarifying question: are you staff, or a visitor? Second, if the question is about staff, and both wifi-staff and wifi-staff-2025 are in the retrieved evidence, the policies disagree. The answer is withheld, and the result is conflict. Third, if the question asks what the guest network is for, and wifi-guest is retrieved, the system answers with that span and cites it. Otherwise it abstains with the sentence: I don't have verified evidence. The order matters. The ambiguous question also retrieves both staff policies. If conflict ran first, that ambiguous question would be treated as a staff conflict, and the user would never be asked to clarify."
+    },
+    {
+      "id": "s06",
+      "title": "The queries and the decision texts, line by line",
+      "text": "Open the top of decide.py, lines 1 to 34. The docstring says Lessons 18 and 19 checked that a citation names an exact span and that the cited span supports the claim. That is not enough when two retrieved policies disagree, when the question does not say which policy applies, or when no retrieved chunk has verified evidence. The lab is deterministic and does not call a language model. Line 17 stores the conflict question, how do staff join the office Wi-Fi. Line 18 stores the ambiguous question, how do I join the Wi-Fi. Line 19 stores the question with no evidence, where can I park at the office. Line 20 stores the clear question, what is the guest network for. Lines 22 to 24 name the current staff policy wifi-staff, the stale staff policy wifi-staff-2025, and the guest policy wifi-guest. Line 26 is the abstention sentence, I don't have verified evidence. Line 27 is the clarifying question, are you staff, or a visitor."
+    },
+    {
+      "id": "s07",
+      "title": "The retrieved evidence shows both policies",
+      "text": "Now look at the evidence for the conflict question, still as an employee. Rank 1 is wifi-visitor-log, updated 2027-01-04. It says staff Wi-Fi join requests from visitors are logged by the help desk. That is a log, not the join rule. Rank 2 is wifi-staff, updated 2027-01-02. It says staff sign in with an account, visitors use the guest network instead, and the shared password was retired. Rank 3 is wifi-visitor. Rank 4 is wifi-staff-2025, updated 2025-03-01. It says join the office Wi-Fi staff network with the shared 2025 password. Both staff policies are retrieved. One says use the shared password. The other says the shared password was retired. The employee role can see both, because both chunks allow employee. A contractor cannot see these staff chunks, so the same question has no verified staff policy for that role."
+    },
+    {
+      "id": "s08",
+      "title": "The three helpers, line by line",
+      "text": "Open decide.py lines 75 to 96. query_is_ambiguous lowercases the query. It asks whether the query mentions Wi-Fi, and whether it names staff, visitor, or guest. It returns true only when the query asks about Wi-Fi, contains join, and does not name the audience. That is why how do I join the Wi-Fi is ambiguous, and how do staff join the office Wi-Fi is not. conflicting_staff_policies keeps the retrieved rows whose chunk id is wifi-staff or wifi-staff-2025. It returns those rows only when both ids are present. One policy alone is not a conflict. supporting_guest_row returns nothing unless the question contains guest network. Then it looks for wifi-guest in the retrieved rows. A guest answer is allowed only when the question actually asks about the guest network."
+    },
+    {
+      "id": "s09",
+      "title": "The decide function, line by line",
+      "text": "Open decide.py lines 99 to 140. decide retrieves the rows for the query and the role. It starts with a default result: status abstain, answer I don't have verified evidence, citation none, reason no verified evidence. Starting from abstention matters. If no later rule finds a safe answer, the default stays, and the system does not invent a sentence. Line 110 asks whether the query is ambiguous. If it is, the status becomes clarify, the answer becomes are you staff, or a visitor, and the function returns before any conflict check. Line 116 looks for the two staff policies. Line 117 also requires the word staff in the query. If both are true, the status becomes conflict, the answer is withheld, the citation is none, and the reason is retrieved policies disagree. The conflicting texts and dates are attached so a person can see the disagreement. Line 132 looks for the guest span. If it is found, the status becomes answer, and the citation points at wifi-guest. Line 140 returns the default abstention when none of those rules matched."
+    },
+    {
+      "id": "s10",
+      "title": "The conflict decision withholds the answer",
+      "text": "Run the decide view for the conflict case, as an employee. The retrieved list includes wifi-staff and wifi-staff-2025. The output prints both conflicts. wifi-staff, updated 2027-01-02, says the shared password was retired. wifi-staff-2025, updated 2025-03-01, says to use the shared 2025 password. The decision answer is withheld. The decision citation is none. The decision result is conflict, retrieved policies disagree. The system does not silently prefer the newer date. A newer date is a useful signal, and it is not permission to hide the older sentence. The safe response is to show the disagreement and withhold the answer."
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict",
+      "text": "Pause and predict. The next question is how do I join the Wi-Fi. It does not say staff, visitor, or guest. Will the decision call this a conflict, because both staff policies are retrieved, or will it ask a clarifying question? Keep your prediction, and watch the status."
+    },
+    {
+      "id": "s12",
+      "title": "Clarify, abstain, answer, then pytest",
+      "text": "Run the decide view for the ambiguous case. The retrieved list still includes both staff policies. The decision answer is are you staff, or a visitor? The citation is none. The decision result is clarify, the question does not say staff or visitor. The clarifying question comes first, so the conflict is not decided for a user who has not said which network they mean. Next, the question where can I park at the office. The retrieved chunks are VPN and Wi-Fi policies. None of them is parking evidence. The decision answer is I don't have verified evidence. The result is abstain, no verified evidence. Next, what is the guest network for. The decision answer is the guest network is for visitors and does not reach internal systems. The citation is wifi-guest, characters 0 to 70. The result is answer, one retrieved span supports the question. Run pytest. Eight tests pass, including the naive stale answer, the conflict, the clarifying question, the parking abstention, the guest answer, and the contractor role, which cannot see the staff policies and therefore abstains."
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "text": "Production reality check. This lab uses fixed questions and fixed chunk ids, so the conflict is easy to name. A real corpus can disagree in wording that does not share a chunk id, and a newer date can be wrong if the older document is still the approved one. A production system can compare claims, dates, and sources, and it should still refuse to pick a side in silence when the retrieved policies disagree. A clarifying question should be short and should name the missing distinction. An abstention should say that there is no verified evidence, and it should not fill the gap with a fluent guess. Keep the question, the retrieved chunk ids, the dates, and the decision together, so a reviewer can see why the answer was withheld."
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "text": "Recap the lesson. The naive answer quoted the shared 2025 password and cited wifi-staff-2025, even though wifi-staff says the shared password was retired. The evidence view showed both policies in the employee results. The decision checks ambiguity first, then conflict, then a supported guest span, and otherwise abstains. The staff question is a conflict, and the answer is withheld. The question how do I join the Wi-Fi gets the clarifying question, are you staff, or a visitor. The parking question abstains with I don't have verified evidence. The guest network question is answered and cited. Lessons 18 and 19 made a citation exact and supportive. This lesson refuses to answer when the evidence conflicts, when the question is ambiguous, or when there is no verified evidence."
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we ship the tested, citation-verified hybrid RAG engine."
+    }
+  ]
+}
