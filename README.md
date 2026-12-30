@@ -27,6 +27,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 5, Lesson 19: Automated Citation Verification & Catching Unsupported Claims Before They Reach Users](stages/stage-05/lesson-19/README.md) — reject citations that do not support the claim, and [Lesson 19 cheat sheet](stages/stage-05/lesson-19/Lesson_19_Cheat_Sheet.pdf)
 - [Stage 5, Lesson 20: Handling Conflicting Policies, Ambiguous Queries & Clean Abstention](stages/stage-05/lesson-20/README.md) — handle conflicting policies, ask a clarifying question, and abstain when there is no verified evidence, and [Lesson 20 cheat sheet](stages/stage-05/lesson-20/Lesson_20_Cheat_Sheet.pdf)
 - [Stage 5, Lesson 21: Milestone 2 — Shipping a Tested, Citation-Verified Hybrid RAG Engine](stages/stage-05/lesson-21/README.md) — ship a tested citation-verified hybrid RAG engine, and [Lesson 21 cheat sheet](stages/stage-05/lesson-21/Lesson_21_Cheat_Sheet.pdf)
+- [Stage 6, Lesson 22: Tool Calling from First Principles: Building an Explicit, Bounded Python Agent Harness](stages/stage-06/lesson-22/README.md) — build an explicit, bounded Python agent harness without a framework, and [Lesson 22 cheat sheet](stages/stage-06/lesson-22/Lesson_22_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy
