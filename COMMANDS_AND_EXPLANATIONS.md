@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 and 18. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 and 19. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -32,6 +32,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 16: Cross-Encoder Reranking: Reordering Candidates for Precision](#lesson-16-cross-encoder-reranking-reordering-candidates-for-precision)
 - [Lesson 17: Query Rewriting, Multi-Query Expansion & Diagnosing Why Retrieval Missed the Right Chunk](#lesson-17-query-rewriting-multi-query-expansion--diagnosing-why-retrieval-missed-the-right-chunk)
 - [Lesson 18: Grounded Prompting: Enforcing Span-Level Citations Tied to Retrieved Chunk IDs](#lesson-18-grounded-prompting-enforcing-span-level-citations-tied-to-retrieved-chunk-ids)
+- [Lesson 19: Automated Citation Verification & Catching Unsupported Claims Before They Reach Users](#lesson-19-automated-citation-verification--catching-unsupported-claims-before-they-reach-users)
 
 ## Environment Setup
 
@@ -6627,3 +6628,318 @@ Eight tests pass, including the retrieved context, the ungrounded answer, the gr
 ### Production mapping
 
 A real model can follow the prompt and still invent a citation, shift an offset by a few characters, or quote a span that is close to the answer but not the same sentence. The format is necessary, and it is not the whole defense. Keep the retrieved chunk IDs beside the answer, store the start and end offsets, and check the slice before a user sees it. Character offsets depend on the exact stored text. If a later step trims spaces or changes punctuation, the same offsets can point at a different span. Check the citation against the chunk text that was actually retrieved. Lesson 19 goes further and rejects a citation that does not support the claim, even when the offsets are well formed.
+
+## Lesson 19: Automated Citation Verification & Catching Unsupported Claims Before They Reach Users
+
+Folder: `stages/stage-05/lesson-19/`
+
+This lesson continues Stage 5, Grounded Generation, Citations & Abstention. It builds on the Lesson 18 span-level citations.
+
+Lesson 18 checked that a citation names a retrieved chunk and an exact span, and that the answer equals that span. A citation can pass those checks and still fail to support the claim. The contractor asks `Can a contractor borrow a spare computer?`. The help desk log says `Contractor requests for a spare computer are logged by the help desk.` That sentence can be cited exactly and still not say whether a contractor can borrow a spare computer.
+
+The verifier runs the Lesson 18 checks first. If they pass, it asks whether the cited span supports the contractor question. For this question, the span must include `loaner laptops` and the condition `only after signing equipment forms`.
+
+The verifier in this lab is deterministic. It does not call a language model. Lesson 20 handles conflicting policies, ambiguous queries, and abstention.
+
+### Setup
+
+```bash
+cd stages/stage-05/lesson-19
+uv sync
+```
+
+### The Lesson 18 grounded answer
+
+```bash
+uv run python -m grounded.demo --view grounded --role contractor
+```
+
+```text
+question: Can a contractor borrow a spare computer?
+GROUNDED ANSWER: Temporary workers receive loaner laptops only after signing equipment forms.
+GROUNDED CITATION: [laptop-loaner:0-76]
+GROUNDED SPAN: Temporary workers receive loaner laptops only after signing equipment forms.
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=76
+CHECK 3 retrieved chunk: laptop-loaner is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+LESSON 18 RESULT: grounded, citation points at an exact span in a retrieved chunk
+```
+
+The grounded answer is the policy sentence. The citation is `[laptop-loaner:0-76]`. All five Lesson 18 checks pass, and the Lesson 18 result says grounded.
+
+### Failure first: Lesson 18 accepts the help desk log
+
+```bash
+uv run python -m grounded.demo --view structural --case log-span --role contractor
+```
+
+```text
+question: Can a contractor borrow a spare computer?
+case: log-span
+CANDIDATE ANSWER: Contractor requests for a spare computer are logged by the help desk.
+CANDIDATE CITATION: [laptop-request-log:0-69]
+CANDIDATE SPAN: Contractor requests for a spare computer are logged by the help desk.
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=69
+CHECK 3 retrieved chunk: laptop-request-log is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+LESSON 18 RESULT: grounded, citation points at an exact span in a retrieved chunk
+```
+
+The candidate answer and span are the help desk log sentence. The citation is `[laptop-request-log:0-69]`. All five Lesson 18 checks pass, and the Lesson 18 result says grounded. That result is correct about the format and wrong about support. The log does not say whether a contractor can borrow a spare computer.
+
+### The verifier module, lines 1 to 34
+
+```bash
+nl -ba src/grounded/verify.py | sed -n "1,34p"
+```
+
+```python
+  1  """Automated citation verification for unsupported claims.
+  2  
+  3  Lesson 18 checked that a citation names a retrieved chunk and an exact span,
+  4  and that the answer equals that span. A citation can pass those checks and
+  5  still fail to support the claim.
+  6  
+  7  This verifier runs the Lesson 18 checks first. If they pass, it asks whether
+  8  the cited span actually supports the contractor question.
+  9  
+ 10  The contractor asks: Can a contractor borrow a spare computer?
+ 11  The loaner rule supports that question only when the span includes both
+ 12  the loaner laptop and the condition: only after signing equipment forms.
+ 13  
+ 14  A span that only says requests are logged does not support the claim.
+ 15  A partial span that quotes the loaner laptop but drops the condition
+ 16  does not support the claim either.
+ 17  
+ 18  The verifier in this lab is deterministic. It does not call a language model.
+ 19  Lesson 20 handles conflicting policies, ambiguous queries, and abstention.
+ 20  """
+ 21  
+ 22  from __future__ import annotations
+ 23  
+ 24  from grounded.citations import check_answer, retrieved_context
+ 25  from grounded.rewrite import ORIGINAL
+ 26  
+ 27  POLICY = "Temporary workers receive loaner laptops only after signing equipment forms."
+ 28  LOG = "Contractor requests for a spare computer are logged by the help desk."
+ 29  PARTIAL = "Temporary workers receive loaner laptops"
+ 30  
+ 31  REQUIRED_SUPPORT = (
+ 32      "loaner laptops",
+ 33      "only after signing equipment forms",
+ 34  )
+```
+
+The docstring says a citation can pass the Lesson 18 checks and still fail to support the claim. `REQUIRED_SUPPORT` is the pair of phrases `loaner laptops` and `only after signing equipment forms`. Those two phrases are the support rule for this question.
+
+### A partial span also passes Lesson 18
+
+```bash
+uv run python -m grounded.demo --view structural --case partial-span --role contractor
+```
+
+```text
+question: Can a contractor borrow a spare computer?
+case: partial-span
+CANDIDATE ANSWER: Temporary workers receive loaner laptops
+CANDIDATE CITATION: [laptop-loaner:0-40]
+CANDIDATE SPAN: Temporary workers receive loaner laptops
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=40
+CHECK 3 retrieved chunk: laptop-loaner is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+LESSON 18 RESULT: grounded, citation points at an exact span in a retrieved chunk
+```
+
+The candidate answer and span are `Temporary workers receive loaner laptops`. The citation is `[laptop-loaner:0-40]`. The five checks pass because that slice really is the first 40 characters, and the answer equals that slice. The quote is exact, and the condition is gone.
+
+### The support check, lines 62 to 102
+
+```bash
+nl -ba src/grounded/verify.py | sed -n "62,102p"
+```
+
+```python
+ 62  def support_gaps(span: str) -> list[str]:
+ 63      missing = []
+ 64      for phrase in REQUIRED_SUPPORT:
+ 65          if phrase not in span:
+ 66              missing.append(phrase)
+ 67      return missing
+ 68  
+ 69  
+ 70  def verify_citation(answer: str, citation: str, span: str, context: list[dict]) -> dict:
+ 71      structural = check_answer(answer, citation, span, context)
+ 72      result = {
+ 73          "question": ORIGINAL,
+ 74          "answer": answer,
+ 75          "citation": citation,
+ 76          "span": span,
+ 77          "checks": list(structural["checks"]),
+ 78          "status": "rejected",
+ 79          "reason": structural["reason"],
+ 80          "structural_status": structural["status"],
+ 81      }
+ 82      if structural["status"] != "grounded":
+ 83          result["checks"].append("VERIFY structural: Lesson 18 checks rejected this citation")
+ 84          return result
+ 85  
+ 86      result["checks"].append("VERIFY structural: Lesson 18 checks passed")
+ 87      missing = support_gaps(span)
+ 88      if missing:
+ 89          result["checks"].append(
+ 90              "VERIFY support: cited span does not support the claim"
+ 91          )
+ 92          for phrase in missing:
+ 93              result["checks"].append(f"  missing from cited span: {phrase}")
+ 94          result["reason"] = "cited span does not support the claim"
+ 95          return result
+ 96  
+ 97      result["checks"].append(
+ 98          "VERIFY support: cited span states the loaner rule and the equipment-form condition"
+ 99      )
+100      result["status"] = "supported"
+101      result["reason"] = "citation supports the claim"
+102      return result
+```
+
+`support_gaps` walks the required support phrases and returns the phrases missing from the span. `verify_citation` calls the Lesson 18 checker. If that status is not grounded, it keeps the rejection. Otherwise it asks for the missing phrases. If any phrase is missing, the reason is cited span does not support the claim. Only when no required phrase is missing does the status become supported.
+
+### Verify the supported policy span
+
+```bash
+uv run python -m grounded.demo --view verify --case supported --role contractor
+```
+
+```text
+question: Can a contractor borrow a spare computer?
+case: supported
+CANDIDATE ANSWER: Temporary workers receive loaner laptops only after signing equipment forms.
+CANDIDATE CITATION: [laptop-loaner:0-76]
+CANDIDATE SPAN: Temporary workers receive loaner laptops only after signing equipment forms.
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=76
+CHECK 3 retrieved chunk: laptop-loaner is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+VERIFY structural: Lesson 18 checks passed
+VERIFY support: cited span states the loaner rule and the equipment-form condition
+VERIFY RESULT: supported, citation supports the claim
+```
+
+The Lesson 18 checks passed. Verify support says the cited span states the loaner rule and the equipment-form condition. The verify result says supported, citation supports the claim.
+
+### Reject the help desk log
+
+```bash
+uv run python -m grounded.demo --view verify --case log-span --role contractor
+```
+
+```text
+question: Can a contractor borrow a spare computer?
+case: log-span
+CANDIDATE ANSWER: Contractor requests for a spare computer are logged by the help desk.
+CANDIDATE CITATION: [laptop-request-log:0-69]
+CANDIDATE SPAN: Contractor requests for a spare computer are logged by the help desk.
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=69
+CHECK 3 retrieved chunk: laptop-request-log is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+VERIFY structural: Lesson 18 checks passed
+VERIFY support: cited span does not support the claim
+  missing from cited span: loaner laptops
+  missing from cited span: only after signing equipment forms
+VERIFY RESULT: rejected, cited span does not support the claim
+```
+
+The Lesson 18 checks passed. The missing phrases are `loaner laptops` and `only after signing equipment forms`. The verify result says rejected, cited span does not support the claim.
+
+### Reject the partial span that drops the condition
+
+```bash
+uv run python -m grounded.demo --view verify --case partial-span --role contractor
+```
+
+```text
+question: Can a contractor borrow a spare computer?
+case: partial-span
+CANDIDATE ANSWER: Temporary workers receive loaner laptops
+CANDIDATE CITATION: [laptop-loaner:0-40]
+CANDIDATE SPAN: Temporary workers receive loaner laptops
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=40
+CHECK 3 retrieved chunk: laptop-loaner is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+VERIFY structural: Lesson 18 checks passed
+VERIFY support: cited span does not support the claim
+  missing from cited span: only after signing equipment forms
+VERIFY RESULT: rejected, cited span does not support the claim
+```
+
+The partial span cites `[laptop-loaner:0-40]`. The missing phrase is `only after signing equipment forms`. The verify result says rejected, cited span does not support the claim.
+
+### Reject an unrelated wireless span
+
+```bash
+uv run python -m grounded.demo --view verify --case wifi-span --role contractor
+```
+
+```text
+question: Can a contractor borrow a spare computer?
+case: wifi-span
+CANDIDATE ANSWER: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+CANDIDATE CITATION: [wifi-visitor:0-94]
+CANDIDATE SPAN: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+CHECK 1 citation: present
+CHECK 2 span offsets: start=0 end=94
+CHECK 3 retrieved chunk: wifi-visitor is in the retrieved context
+CHECK 4 exact span: quoted span equals the chunk text at those offsets
+CHECK 5 support: answer equals the cited span
+VERIFY structural: Lesson 18 checks passed
+VERIFY support: cited span does not support the claim
+  missing from cited span: loaner laptops
+  missing from cited span: only after signing equipment forms
+VERIFY RESULT: rejected, cited span does not support the claim
+```
+
+The wifi candidate cites `[wifi-visitor:0-94]`. The Lesson 18 checks passed, and the verifier rejects it because both required phrases are missing.
+
+### Tests
+
+```bash
+uv run pytest -v
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-05/lesson-19/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-05/lesson-19
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 8 items
+
+tests/test_verify.py::test_supported_policy_span_is_supported PASSED     [ 12%]
+tests/test_verify.py::test_lesson18_accepts_the_log_span_when_answer_equals_span PASSED [ 25%]
+tests/test_verify.py::test_verifier_rejects_the_log_span PASSED          [ 37%]
+tests/test_verify.py::test_lesson18_accepts_the_partial_loaner_span PASSED [ 50%]
+tests/test_verify.py::test_verifier_rejects_partial_span_that_drops_the_condition PASSED [ 62%]
+tests/test_verify.py::test_verifier_rejects_wifi_span PASSED             [ 75%]
+tests/test_verify.py::test_verifier_keeps_lesson18_rejection_for_bad_offsets PASSED [ 87%]
+tests/test_verify.py::test_partial_span_is_the_first_40_characters PASSED [100%]
+
+============================== 8 passed in 0.11s ===============================
+```
+
+Eight tests pass, including the supported policy span, the Lesson 18 acceptance of the log span and the partial span, the verifier rejection of those spans, the wifi span, and a bad offset case that Lesson 18 already rejects.
+
+### Production mapping
+
+A phrase check is a clear rule for this lab, and a real claim can be supported by a paraphrase that does not repeat the policy words. A production verifier often compares the claim with the cited span using a model or an entailment check, and still keeps the Lesson 18 structural checks in front of that comparison. Keep the question, the answer, the citation, and the span together, and reject the answer before a user sees it when the span does not support the claim. A span can be exact and still omit a condition, an exception, or a negation.
