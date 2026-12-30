@@ -16,6 +16,7 @@
 | Lesson 9 | Lesson 9: Corpus Governance, Stale Policies & Access Labels (2027) | https://youtu.be/ZWhInuuVY9k (Members-only) | https://youtube.com/shorts/4FwTfs3aZm8 (Public) | Section 3 / Lecture 9 (with Lesson_09_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 10 | Lesson 10: Clean Extraction from PDF, Markdown, HTML & Tables (2027) | https://youtu.be/YVBOYLgWni4 (Members-only) | https://youtube.com/shorts/Sz_P_K92YNU (Public) | Section 3 / Lecture 10 (with Lesson_10_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 11 | Lesson 11: Structure-Aware & Contextual Chunking (2027) | https://youtu.be/czaW3HOIXCA (Members-only) | https://youtube.com/shorts/tmPFDEB8yLg (Public) | Section 3 / Lecture 11 (with Lesson_11_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 12 | Lesson 12: Milestone 1 — Verified Corpus Manifest (2027) | https://youtu.be/7N8dFdZEOuE (Members-only) | https://youtube.com/shorts/Oq6M2g8UsMQ (Public) | Section 3 / Lecture 12 (with Lesson_12_Cheat_Sheet.pdf + GitHub external resource + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
@@ -27,3 +28,4 @@
 - **Lesson 9 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson09 until processing is confirmed.
 - **Lesson 10 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson10 until processing is confirmed.
 - **Lesson 11 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson11 until processing is confirmed.
+- **Lesson 12 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson12 until processing is confirmed.

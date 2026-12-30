@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 44,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Reality",
+   "accent_color": "cyan",
+   "subtitle": "A matching hash does not prove the labels are correct"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hash",
+   "icon": "lucide:fingerprint",
+   "color": "cyan",
+   "label": "Hash Match",
+   "sublabel": "Bytes are unchanged",
+   "t_in": -1,
+   "x": 400,
+   "y": 400,
+   "w": 600,
+   "h": 190
+  },
+  {
+   "id": "label",
+   "icon": "lucide:tag",
+   "color": "orange",
+   "label": "Wrong Label",
+   "sublabel": "A superseded file marked current",
+   "t_in": 10,
+   "x": 1280,
+   "y": 400,
+   "w": 680,
+   "h": 190
+  },
+  {
+   "id": "time",
+   "icon": "lucide:clock",
+   "color": "red",
+   "label": "No Timestamp",
+   "sublabel": "Keep run time out of the hash",
+   "t_in": 22,
+   "x": 400,
+   "y": 820,
+   "w": 640,
+   "h": 190
+  },
+  {
+   "id": "chk",
+   "icon": "lucide:file-check",
+   "color": "green",
+   "label": "Check a Sample",
+   "sublabel": "Compare rows to the headers",
+   "t_in": 32,
+   "x": 1280,
+   "y": 820,
+   "w": 660,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "hash",
+   "to": "label",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 10.2
+  },
+  {
+   "from": "hash",
+   "to": "time",
+   "type": "straight",
+   "color": "red",
+   "t_in": 22.2
+  },
+  {
+   "from": "label",
+   "to": "chk",
+   "type": "curve",
+   "color": "green",
+   "t_in": 32.2
+  }
+ ]
+}

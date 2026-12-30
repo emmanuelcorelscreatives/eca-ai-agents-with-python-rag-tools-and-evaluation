@@ -1,0 +1,758 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.340
+Six help desk files are listed, and the listing is treated as the corpus record.
+
+2
+00:00:05.260 --> 00:00:09.420
+Each line says listed, no hash, no version, no access.
+
+3
+00:00:10.300 --> 00:00:15.440
+The listing can say that VPN-POLICY-2027.md is present.
+
+4
+00:00:16.320 --> 00:00:21.140
+It cannot prove which bytes were ingested, which version that file claimed, or
+whether
+
+5
+00:00:21.140 --> 00:00:22.300
+an employee may read it.
+
+6
+00:00:22.940 --> 00:00:28.300
+If the 2024 VPN guide is swapped in later, the file name can stay the same and the
+listing
+
+7
+00:00:28.300 --> 00:00:29.220
+will not notice.
+
+8
+00:00:29.880 --> 00:00:34.740
+If the restricted HR note is copied into the employee set, the listing still looks
+complete.
+
+9
+00:00:35.500 --> 00:00:40.880
+This milestone builds a verified corpus manifest and a reproducible ingestion
+pipeline, with
+
+10
+00:00:40.880 --> 00:00:43.500
+hashes, versions, and access metadata.
+
+11
+00:00:44.360 --> 00:00:49.800
+Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation.
+
+12
+00:00:51.020 --> 00:00:55.160
+I'm Emmanuel Corels, and this is lesson 12, Milestone 1.
+
+13
+00:00:55.160 --> 00:01:00.040
+Building a verified corpus manifest and a reproducible ingestion pipeline.
+
+14
+00:01:01.100 --> 00:01:07.940
+Lesson 9 inventoried the corpus and held back stale, conflicting, restricted, and
+unlabeled documents.
+
+15
+00:01:08.820 --> 00:01:11.540
+Lesson 10 kept headings and source locations.
+
+16
+00:01:12.500 --> 00:01:16.180
+Lesson 11 kept each rule whole and prepended that context.
+
+17
+00:01:17.160 --> 00:01:21.840
+This lesson records what was ingested, and it records enough metadata to prove it
+later.
+
+18
+00:01:21.840 --> 00:01:25.160
+You will build the pipeline in the lesson 12 folder,
+
+19
+00:01:25.720 --> 00:01:28.140
+stages stage 03 lesson 12,
+
+20
+00:01:28.580 --> 00:01:29.740
+package corpus manifest.
+
+21
+00:01:30.640 --> 00:01:33.160
+The corpus folder holds the six Lesson 9 documents:
+
+22
+00:01:33.980 --> 00:01:44.600
+HR-NOTE-RESTRICTED, MFA-NOTE-2025, PRINTER-NOTE-DRAFT, VPN-GUIDE-2024,
+VPN-POLICY-2027, and
+
+23
+00:01:44.600 --> 00:01:46.200
+WIFI-GUIDE-2027.
+
+24
+00:01:46.960 --> 00:01:52.680
+By the end, the manifest stores a hash, a version, a status, and an access label for
+every document,
+
+25
+00:01:53.480 --> 00:01:55.780
+and a second run produces the same manifest hash.
+
+26
+00:01:56.380 --> 00:01:57.360
+Start with the failure.
+
+27
+00:01:58.200 --> 00:02:05.360
+The file naive/naive_manifest.py is the failure first example in the lesson 12
+
+28
+00:02:05.360 --> 00:02:06.480
+folder of the course repository.
+
+29
+00:02:07.640 --> 00:02:08.360
+Open it.
+
+30
+00:02:09.120 --> 00:02:13.020
+The script lists every markdown file in corpus and sorts the names.
+
+31
+00:02:13.680 --> 00:02:18.040
+Sorting makes the printed order stable, but a stable order is not a verification.
+
+32
+00:02:19.160 --> 00:02:26.140
+For each name it prints NAIVE ENTRY, then the file name, then listed, no hash, no
+version, no
+
+33
+00:02:26.140 --> 00:02:26.420
+access.
+
+34
+00:02:27.140 --> 00:02:31.220
+It never opens the file, so it never reads the header and never hashes the bytes.
+
+35
+00:02:32.220 --> 00:02:32.980
+Run the naive manifest.
+
+36
+00:02:33.760 --> 00:02:35.220
+It prints files: 6.
+
+37
+00:02:35.880 --> 00:02:42.440
+All six files are listed, including the superseded 2024 guide, the conflicting MFA
+note, the
+
+38
+00:02:42.440 --> 00:02:45.400
+restricted HR note, and the unlabeled printer draft.
+
+39
+00:02:46.080 --> 00:02:51.760
+The last line says naive result: a file listing cannot prove which version was
+ingested or
+
+40
+00:02:51.760 --> 00:02:52.540
+who may read it.
+
+41
+00:02:53.120 --> 00:02:54.820
+The failure is not that the files are missing.
+
+42
+00:02:55.500 --> 00:03:00.100
+The failure is that the record cannot tell a later reader what those files
+contained, or
+
+43
+00:03:00.100 --> 00:03:02.060
+whether they were allowed into employee retrieval.
+
+44
+00:03:02.960 --> 00:03:04.700
+Think of a warehouse receiving log.
+
+45
+00:03:05.560 --> 00:03:07.520
+A clerk can write that six boxes arrived.
+
+46
+00:03:08.520 --> 00:03:13.600
+That note does not say what was inside each box, which shipment version it was, or
+whether
+
+47
+00:03:13.600 --> 00:03:15.260
+the box was cleared for the shop floor.
+
+48
+00:03:16.080 --> 00:03:21.320
+If a box is opened later and the contents changed, the arrival note still says six
+boxes
+
+49
+00:03:21.320 --> 00:03:21.660
+arrived.
+
+50
+00:03:22.520 --> 00:03:27.660
+A useful receiving log records a seal number, the shipment version, and the
+clearance label.
+
+51
+00:03:28.600 --> 00:03:29.660
+The seal number is the hash.
+
+52
+00:03:30.400 --> 00:03:32.980
+If the contents change, the seal no longer matches.
+
+53
+00:03:33.860 --> 00:03:35.680
+The shipment version is the version in the header.
+
+54
+00:03:36.440 --> 00:03:39.580
+The clearance label is the access label, together with the status.
+
+55
+00:03:40.380 --> 00:03:42.460
+A manifest is that receiving log for the corpus.
+
+56
+00:03:43.220 --> 00:03:44.000
+Here is the design.
+
+57
+00:03:44.940 --> 00:03:47.680
+Every markdown file becomes one manifest row.
+
+58
+00:03:48.500 --> 00:03:54.960
+The row stores the file name, the document id, the title, the version, the effective
+date,
+
+59
+00:03:55.440 --> 00:03:57.460
+the status, and the access label.
+
+60
+00:03:58.400 --> 00:03:59.600
+It also stores two hashes.
+
+61
+00:04:00.600 --> 00:04:05.420
+The file hash covers the whole file, header included, so a changed header is
+detected.
+
+62
+00:04:06.060 --> 00:04:11.500
+The body hash covers the text after the header, so a later step can compare the
+content separately
+
+63
+00:04:11.500 --> 00:04:12.340
+from the labels.
+
+64
+00:04:13.280 --> 00:04:18.140
+The row stores whether the document is eligible for employee retrieval, and it
+stores the reasons
+
+65
+00:04:18.140 --> 00:04:19.220
+when it is held back.
+
+66
+00:04:19.960 --> 00:04:24.820
+The documents are sorted by file name, and the JSON keys are sorted, so the same
+corpus
+
+67
+00:04:24.820 --> 00:04:26.640
+produces the same manifest hash.
+
+68
+00:04:27.360 --> 00:04:32.000
+Without the sort, two runs could write the same facts in a different order and look
+like
+
+69
+00:04:32.000 --> 00:04:32.660
+different manifests.
+
+70
+00:04:33.360 --> 00:04:40.380
+Open src/corpus_manifest/manifest.py, lines 11 to 44.
+
+71
+00:04:41.080 --> 00:04:44.040
+parse header checks whether the text starts with three dashes.
+
+72
+00:04:44.620 --> 00:04:48.600
+If it does not, there is no header, and the whole text is the body.
+
+73
+00:04:49.200 --> 00:04:53.540
+Without that check, a file with no header would be split on dashes that belong to
+the
+
+74
+00:04:53.540 --> 00:04:53.840
+content.
+
+75
+00:04:54.600 --> 00:04:59.880
+The text is split on the dash lines at most twice, so a dash line inside the body is
+not
+
+76
+00:04:59.880 --> 00:05:01.180
+treated as the end of the header.
+
+77
+00:05:01.180 --> 00:05:03.820
+Each header line is split on the first colon.
+
+78
+00:05:04.580 --> 00:05:05.960
+The key and the value are stripped.
+
+79
+00:05:06.660 --> 00:05:07.900
+An empty value stays empty.
+
+80
+00:05:08.640 --> 00:05:12.760
+If the parser guessed a status, an unlabeled draft could be recorded as current.
+
+81
+00:05:13.560 --> 00:05:18.780
+sha256 text encodes the text as UTF-8 and returns the SHA-256 hex digest.
+
+82
+00:05:19.400 --> 00:05:25.200
+UTF-8 is named explicitly, because the default encoding can differ between machines,
+and a
+
+83
+00:05:25.200 --> 00:05:27.580
+different encoding would change the hash of the same file.
+
+84
+00:05:28.580 --> 00:05:30.360
+classify starts with an empty reason list.
+
+85
+00:05:30.920 --> 00:05:33.340
+It collects each required field whose value is empty.
+
+86
+00:05:33.900 --> 00:05:39.160
+Required lists doc id, title, version, effective date, status, and access.
+
+87
+00:05:39.800 --> 00:05:42.200
+If status is empty, status becomes missing.
+
+88
+00:05:42.960 --> 00:05:45.240
+If access is empty, access becomes missing.
+
+89
+00:05:46.020 --> 00:05:49.720
+A superseded status adds superseded by and the replacement id.
+
+90
+00:05:50.460 --> 00:05:53.040
+A conflicting status adds conflicts with a current policy.
+
+91
+00:05:53.940 --> 00:05:56.380
+An hr access label adds restricted to hr.
+
+92
+00:05:57.260 --> 00:05:59.220
+Line 43 is the eligibility rule:
+
+93
+00:05:59.720 --> 00:06:04.660
+eligible is true only when reasons is empty, status is current, and access is
+employee.
+
+94
+00:06:05.380 --> 00:06:08.380
+Without the access check, a current HR note would be included.
+
+95
+00:06:09.180 --> 00:06:12.620
+Without the reasons check, a document with a missing date could still look current.
+
+96
+00:06:13.280 --> 00:06:18.240
+Open src/corpus_manifest/manifest.py,
+
+97
+00:06:19.060 --> 00:06:20.660
+lines 47 to 80.
+
+98
+00:06:22.100 --> 00:06:24.300
+build manifest starts with an empty document list.
+
+99
+00:06:25.140 --> 00:06:26.700
+It walks the folder in sorted order.
+
+100
+00:06:27.580 --> 00:06:32.560
+The sort is why the row order does not depend on the order the operating system
+happens to list the files.
+
+101
+00:06:33.260 --> 00:06:38.080
+A file that is not markdown is skipped, so a stray file cannot become a document
+row.
+
+102
+00:06:38.720 --> 00:06:42.620
+The whole file is read, then parse header separates the labels from the body.
+
+103
+00:06:43.460 --> 00:06:46.580
+The file hash is taken from the raw text, not from the body alone.
+
+104
+00:06:47.340 --> 00:06:52.360
+If only the body were hashed, someone could change the access label and the hash
+would stay the same.
+
+105
+00:06:53.000 --> 00:06:56.940
+The body hash is stored as well, so the content can be compared on its own.
+
+106
+00:06:57.680 --> 00:07:03.100
+The row keeps the version, the effective date, the status, the access label, both
+hashes,
+
+107
+00:07:03.800 --> 00:07:05.540
+the eligibility flag, and the reasons.
+
+108
+00:07:06.120 --> 00:07:07.780
+included counts the eligible rows.
+
+109
+00:07:08.560 --> 00:07:09.320
+held counts the rest.
+
+110
+00:07:10.040 --> 00:07:13.900
+The manifest records the pipeline name, the pipeline version, and those counts.
+
+111
+00:07:14.660 --> 00:07:17.520
+The canonical JSON sorts the keys and removes extra spaces.
+
+112
+00:07:17.520 --> 00:07:23.500
+Without sorted keys, the same dictionary could serialize in a different key order
+and produce a different hash.
+
+113
+00:07:24.240 --> 00:07:30.380
+The manifest hash is the SHA-256 of that canonical text, and it is added after the
+canonical text is built.
+
+114
+00:07:30.980 --> 00:07:34.600
+If the hash were included in the text being hashed, the hash would depend on itself.
+
+115
+00:07:35.280 --> 00:07:41.920
+Run the verified manifest with uv run python -m corpus_manifest.demo --view all.
+
+116
+00:07:42.720 --> 00:07:47.260
+It prints documents: 6, included: 2, and held back: 4.
+
+117
+00:07:47.840 --> 00:07:58.160
+HR-NOTE-RESTRICTED is held back, version 2027.1, status current, access hr, because
+it is restricted to hr.
+
+118
+00:07:58.840 --> 00:08:08.260
+MFA-NOTE-2025 is held back, version 2025.2, status conflicting, because it conflicts
+with a current policy.
+
+119
+00:08:09.060 --> 00:08:15.000
+PRINTER-NOTE-DRAFT is held back, version draft, and its status and access are
+missing.
+
+120
+00:08:15.680 --> 00:08:25.080
+The reason is missing effective date, status, access. VPN-GUIDE-2024 is held back,
+version 2024.1,
+
+121
+00:08:25.080 --> 00:08:36.040
+status superseded, superseded by VPN-POLICY-2027. VPN-POLICY-2027 is included,
+version 2027.1,
+
+122
+00:08:36.040 --> 00:08:46.340
+status current, access employee. WIFI-GUIDE-2027 is included, version 2027.1, status
+current, access
+
+123
+00:08:46.340 --> 00:08:52.200
+employee. Each row prints the first 12 characters of its file hash. The last line
+prints the manifest
+
+124
+00:08:52.200 --> 00:09:01.880
+hash, 5e20152aca08, and the rest of that digest. Run the included view, --view
+included. The counts still say documents:
+
+125
+00:09:02.520 --> 00:09:10.620
+6, included: 2, held back: 4, because the counts describe the whole manifest. The
+rows shown are
+
+126
+00:09:10.620 --> 00:09:20.820
+only the included documents: VPN-POLICY-2027 and WIFI-GUIDE-2027. Both are version
+2027.1,
+
+127
+00:09:20.820 --> 00:09:27.580
+current, and employee. Run the held-back view, --view held. It shows the four
+held-back documents
+
+128
+00:09:27.580 --> 00:09:32.560
+and the reason for each one. The held-back rows stay in the manifest. They are not
+deleted.
+
+129
+00:09:33.100 --> 00:09:38.660
+A later audit can see that the superseded guide was present and was held back,
+instead of wondering
+
+130
+00:09:38.660 --> 00:09:44.520
+whether the file was never found. Here is a pause and predict. The next command
+writes the manifest
+
+131
+00:09:44.520 --> 00:09:50.460
+and verifies it. Pause the video and predict whether a second run, with the corpus
+unchanged,
+
+132
+00:09:51.180 --> 00:09:56.660
+prints the same manifest hash, and whether verification says every file hash matches
+the manifest.
+
+133
+00:09:57.580 --> 00:10:05.360
+Run --view verify. It writes out/manifest.json. It prints manifest:
+out/manifest.json,
+
+134
+00:10:05.360 --> 00:10:15.060
+then the manifest hash 5e20152aca08, and the rest of the digest. The next line says
+VERIFY
+
+135
+00:10:15.060 --> 00:10:23.120
+OK: every file hash matches the manifest. Open src/corpus_manifest/manifest.py,
+
+136
+00:10:23.120 --> 00:10:31.420
+lines 83 to 106. write manifest creates the output folder if it is missing, and it
+writes
+
+137
+00:10:31.420 --> 00:10:37.320
+indented JSON with sorted keys and a final newline. Sorted keys keep the written
+file stable.
+
+138
+00:10:38.080 --> 00:10:41.540
+verify manifest copies the manifest without the stored manifest hash,
+
+139
+00:10:42.240 --> 00:10:47.200
+rebuilds the canonical JSON, and hashes it. If that hash differs from the stored
+hash,
+
+140
+00:10:47.200 --> 00:10:54.060
+the manifest contents changed after it was written. Then it hashes each markdown
+file again. If a file
+
+141
+00:10:54.060 --> 00:10:59.000
+is missing from the manifest, it records that. If the current hash differs from the
+stored file
+
+142
+00:10:59.000 --> 00:11:04.500
+hash, it records that the file hash changed. Show the start of out/manifest.json.
+
+143
+00:11:05.120 --> 00:11:11.580
+The keys are sorted. The first document is HR-NOTE-RESTRICTED, access hr, eligible
+
+144
+00:11:11.580 --> 00:11:17.840
+false, and the reason is restricted to hr. Run the tests with pytest in verbose
+mode.
+
+145
+00:11:18.700 --> 00:11:25.560
+Ten checks pass. The count test expects six documents. The inclusion test expects
+two included and
+
+146
+00:11:25.560 --> 00:11:35.180
+four held back. The VPN policy test expects VPN-POLICY-2027 to be eligible, version
+2027.1,
+
+147
+00:11:35.180 --> 00:11:43.200
+access employee, and a 64-character hash. The Wi-Fi test expects WIFI-GUIDE-2027 to
+be eligible.
+
+148
+00:11:43.820 --> 00:11:51.600
+The superseded test expects VPN-GUIDE-2024 to be held back, superseded by
+VPN-POLICY-2027.
+
+149
+00:11:52.220 --> 00:11:58.200
+The conflict test expects MFA-NOTE-2025 to be held back because it conflicts with a
+current
+
+150
+00:11:58.200 --> 00:12:04.840
+policy. The restricted test expects HR-NOTE-RESTRICTED to be held back because it is
+restricted to
+
+151
+00:12:04.840 --> 00:12:11.160
+hr. The draft test expects PRINTER-NOTE-DRAFT to be held back for a missing field.
+The reproducibility
+
+152
+00:12:11.160 --> 00:12:17.440
+test builds the manifest twice and expects the same 64-character manifest hash. The
+verify test
+
+153
+00:12:17.440 --> 00:12:23.080
+expects no problems for the unchanged corpus. These checks lock the hashes, the
+versions, and
+
+154
+00:12:23.080 --> 00:12:28.100
+the access decisions, so a later change cannot quietly turn the manifest back into a
+file listing.
+
+155
+00:12:28.920 --> 00:12:32.920
+Production reality check. A hash proves that the bytes are the same.
+
+156
+00:12:33.480 --> 00:12:38.240
+It does not prove that the labels are correct. If a superseded policy is labeled
+current,
+
+157
+00:12:38.840 --> 00:12:44.240
+the hash will faithfully record the wrong label. Review the status and access labels
+when a document
+
+158
+00:12:44.240 --> 00:12:50.240
+changes, and keep the reason for every held-back document. A manifest written on one
+machine is
+
+159
+00:12:50.240 --> 00:12:55.400
+only reproducible if the file order, the key order, and the text encoding are fixed.
+
+160
+00:12:55.960 --> 00:13:01.080
+Do not put a timestamp in the hashed manifest if two runs of the same corpus must
+match.
+
+161
+00:13:01.080 --> 00:13:07.420
+Store the run time beside the manifest if you need it, not inside the hashed
+content. Check a sample
+
+162
+00:13:07.420 --> 00:13:12.920
+of manifest rows against the original headers before the corpus is indexed. Let us
+recap.
+
+163
+00:13:13.720 --> 00:13:20.520
+We opened with a naive manifest that listed six files and recorded no hash, no
+version, and no access.
+
+164
+00:13:21.400 --> 00:13:26.800
+The warehouse receiving log separated an arrival note from a seal number, a shipment
+version,
+
+165
+00:13:26.800 --> 00:13:32.080
+and a clearance label. The parser reads the header and leaves an empty label empty.
+
+166
+00:13:32.960 --> 00:13:37.640
+The file hash covers the whole file, so a changed access label changes the hash.
+
+167
+00:13:38.480 --> 00:13:44.780
+Sorted files and sorted keys make the manifest hash reproducible. The manifest
+records six documents,
+
+168
+00:13:44.780 --> 00:13:51.460
+includes two, and holds back four, and it keeps the held-back rows with their
+reasons. Verification
+
+169
+00:13:51.460 --> 00:13:58.240
+confirms that every file hash matches the manifest. Ten tests lock those outcomes.
+Thanks for learning
+
+170
+00:13:58.240 --> 00:14:04.780
+with us at the Academy. In the next lesson, we start hybrid retrieval with
+embeddings and vector search.

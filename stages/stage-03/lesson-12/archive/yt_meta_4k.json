@@ -1,0 +1,18 @@
+{
+  "title": "AI Agents with Python 2027 \u2014 Lesson 12: Verified Corpus Manifest",
+  "description": "Lesson 12 of AI Agents with Python 2027: RAG, Tools & Evaluation is Milestone 1 of Stage 3, Document Governance, Ingestion and Chunking. It builds a verified corpus manifest and a reproducible ingestion pipeline. A naive manifest lists six file names and stores no hash, no version, and no access label. The verified manifest stores a whole-file hash, a body hash, the version, the status, and the access label for every document. It includes two current employee documents, holds back four with their reasons, and a second run produces the same manifest hash.\n\nChapters:\n0:00 Cold open: a file listing is not a verified corpus\n0:44 Welcome and what you will build\n1:56 Failure first: the naive manifest\n3:03 A warehouse receiving log\n3:43 Design: hash, version, and access on every row\n4:33 Reading the header and hashing, line by line\n6:13 Building the manifest, line by line\n7:35 The verified manifest\n8:58 Included and held-back views\n9:40 Pause and predict\n9:58 Write, verify, and inspect the manifest\n11:14 pytest: 10 offline checks\n12:29 Production reality check\n13:11 Recap\n13:57 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "corpus manifest",
+    "rag",
+    "python",
+    "pytest",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson12.srt",
+  "pinned_comment": "Have you ever treated a file listing as proof of what was ingested? Share how you record the hash, the version, and the access label for each document."
+}

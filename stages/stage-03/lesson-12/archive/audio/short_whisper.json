@@ -1,0 +1,466 @@
+{
+  "text": " A file listing cannot prove which version was ingested or who may read it. The verified manifest stores a hash, a version, and an access label for every document. It includes two current employee documents, holds back four, and a second run produces the same manifest hash so the ingestion record can be checked later.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 4.34,
+      "text": "A file listing cannot prove which version was ingested or who may read it.",
+      "tokens": [
+        50363,
+        317,
+        2393,
+        13487,
+        2314,
+        5879,
+        543,
+        2196,
+        373,
+        44694,
+        393,
+        508,
+        743,
+        1100,
+        340,
+        13,
+        50621
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18552029300743425,
+      "compression_ratio": 1.5665024630541873,
+      "no_speech_prob": 0.011602219194173813,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.34,
+          "probability": 0.8362447619438171
+        },
+        {
+          "word": " file",
+          "start": 0.34,
+          "end": 0.54,
+          "probability": 0.9736958742141724
+        },
+        {
+          "word": " listing",
+          "start": 0.54,
+          "end": 0.88,
+          "probability": 0.9960691928863525
+        },
+        {
+          "word": " cannot",
+          "start": 0.88,
+          "end": 1.28,
+          "probability": 0.9572747349739075
+        },
+        {
+          "word": " prove",
+          "start": 1.28,
+          "end": 1.72,
+          "probability": 0.9903372526168823
+        },
+        {
+          "word": " which",
+          "start": 1.72,
+          "end": 1.96,
+          "probability": 0.9981493949890137
+        },
+        {
+          "word": " version",
+          "start": 1.96,
+          "end": 2.26,
+          "probability": 0.9974203109741211
+        },
+        {
+          "word": " was",
+          "start": 2.26,
+          "end": 2.56,
+          "probability": 0.9970665574073792
+        },
+        {
+          "word": " ingested",
+          "start": 2.56,
+          "end": 2.9,
+          "probability": 0.9888107776641846
+        },
+        {
+          "word": " or",
+          "start": 2.9,
+          "end": 3.54,
+          "probability": 0.7349859476089478
+        },
+        {
+          "word": " who",
+          "start": 3.54,
+          "end": 3.7,
+          "probability": 0.9222156405448914
+        },
+        {
+          "word": " may",
+          "start": 3.7,
+          "end": 3.86,
+          "probability": 0.9898555278778076
+        },
+        {
+          "word": " read",
+          "start": 3.86,
+          "end": 4.14,
+          "probability": 0.9977425336837769
+        },
+        {
+          "word": " it.",
+          "start": 4.14,
+          "end": 4.34,
+          "probability": 0.9960571527481079
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 5.18,
+      "end": 10.12,
+      "text": "The verified manifest stores a hash, a version, and an access label for every document.",
+      "tokens": [
+        50621,
+        383,
+        19000,
+        10561,
+        7000,
+        257,
+        12234,
+        11,
+        257,
+        2196,
+        11,
+        290,
+        281,
+        1895,
+        6167,
+        329,
+        790,
+        3188,
+        13,
+        50923
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18552029300743425,
+      "compression_ratio": 1.5665024630541873,
+      "no_speech_prob": 0.011602219194173813,
+      "words": [
+        {
+          "word": " The",
+          "start": 5.18,
+          "end": 5.2,
+          "probability": 0.9821752905845642
+        },
+        {
+          "word": " verified",
+          "start": 5.2,
+          "end": 5.5,
+          "probability": 0.9642542600631714
+        },
+        {
+          "word": " manifest",
+          "start": 5.5,
+          "end": 5.96,
+          "probability": 0.961042582988739
+        },
+        {
+          "word": " stores",
+          "start": 5.96,
+          "end": 6.46,
+          "probability": 0.7566272020339966
+        },
+        {
+          "word": " a",
+          "start": 6.46,
+          "end": 6.66,
+          "probability": 0.9901838898658752
+        },
+        {
+          "word": " hash,",
+          "start": 6.66,
+          "end": 6.86,
+          "probability": 0.9140316843986511
+        },
+        {
+          "word": " a",
+          "start": 7.46,
+          "end": 7.48,
+          "probability": 0.9642675518989563
+        },
+        {
+          "word": " version,",
+          "start": 7.48,
+          "end": 7.78,
+          "probability": 0.9940656423568726
+        },
+        {
+          "word": " and",
+          "start": 8.4,
+          "end": 8.52,
+          "probability": 0.9427587389945984
+        },
+        {
+          "word": " an",
+          "start": 8.52,
+          "end": 8.6,
+          "probability": 0.9870221018791199
+        },
+        {
+          "word": " access",
+          "start": 8.6,
+          "end": 8.86,
+          "probability": 0.9541265368461609
+        },
+        {
+          "word": " label",
+          "start": 8.86,
+          "end": 9.2,
+          "probability": 0.9976153373718262
+        },
+        {
+          "word": " for",
+          "start": 9.2,
+          "end": 9.6,
+          "probability": 0.9976224303245544
+        },
+        {
+          "word": " every",
+          "start": 9.6,
+          "end": 9.84,
+          "probability": 0.9952763319015503
+        },
+        {
+          "word": " document.",
+          "start": 9.84,
+          "end": 10.12,
+          "probability": 0.9938449859619141
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.14,
+      "end": 16.46,
+      "text": "It includes two current employee documents, holds back four, and a second run produces",
+      "tokens": [
+        50923,
+        632,
+        3407,
+        734,
+        1459,
+        6538,
+        4963,
+        11,
+        6622,
+        736,
+        1440,
+        11,
+        290,
+        257,
+        1218,
+        1057,
+        11073,
+        51194
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18552029300743425,
+      "compression_ratio": 1.5665024630541873,
+      "no_speech_prob": 0.011602219194173813,
+      "words": [
+        {
+          "word": " It",
+          "start": 11.14,
+          "end": 11.24,
+          "probability": 0.9927369952201843
+        },
+        {
+          "word": " includes",
+          "start": 11.24,
+          "end": 11.4,
+          "probability": 0.9989063739776611
+        },
+        {
+          "word": " two",
+          "start": 11.4,
+          "end": 11.88,
+          "probability": 0.921095073223114
+        },
+        {
+          "word": " current",
+          "start": 11.88,
+          "end": 12.16,
+          "probability": 0.9525899291038513
+        },
+        {
+          "word": " employee",
+          "start": 12.16,
+          "end": 12.6,
+          "probability": 0.972093403339386
+        },
+        {
+          "word": " documents,",
+          "start": 12.6,
+          "end": 13.18,
+          "probability": 0.9944802522659302
+        },
+        {
+          "word": " holds",
+          "start": 13.9,
+          "end": 13.96,
+          "probability": 0.9768440127372742
+        },
+        {
+          "word": " back",
+          "start": 13.96,
+          "end": 14.3,
+          "probability": 0.9702877402305603
+        },
+        {
+          "word": " four,",
+          "start": 14.3,
+          "end": 14.66,
+          "probability": 0.7920114398002625
+        },
+        {
+          "word": " and",
+          "start": 15.3,
+          "end": 15.34,
+          "probability": 0.9953911304473877
+        },
+        {
+          "word": " a",
+          "start": 15.34,
+          "end": 15.46,
+          "probability": 0.9067882895469666
+        },
+        {
+          "word": " second",
+          "start": 15.46,
+          "end": 15.76,
+          "probability": 0.9967795014381409
+        },
+        {
+          "word": " run",
+          "start": 15.76,
+          "end": 16.04,
+          "probability": 0.9653407335281372
+        },
+        {
+          "word": " produces",
+          "start": 16.04,
+          "end": 16.46,
+          "probability": 0.9966062307357788
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 16.46,
+      "end": 20.12,
+      "text": "the same manifest hash so the ingestion record can be checked later.",
+      "tokens": [
+        51194,
+        262,
+        976,
+        10561,
+        12234,
+        523,
+        262,
+        38382,
+        1700,
+        460,
+        307,
+        10667,
+        1568,
+        13,
+        51381
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18552029300743425,
+      "compression_ratio": 1.5665024630541873,
+      "no_speech_prob": 0.011602219194173813,
+      "words": [
+        {
+          "word": " the",
+          "start": 16.46,
+          "end": 16.78,
+          "probability": 0.9899617433547974
+        },
+        {
+          "word": " same",
+          "start": 16.78,
+          "end": 16.98,
+          "probability": 0.9993306398391724
+        },
+        {
+          "word": " manifest",
+          "start": 16.98,
+          "end": 17.26,
+          "probability": 0.9961279034614563
+        },
+        {
+          "word": " hash",
+          "start": 17.26,
+          "end": 17.68,
+          "probability": 0.9958166480064392
+        },
+        {
+          "word": " so",
+          "start": 17.68,
+          "end": 18.32,
+          "probability": 0.5233286023139954
+        },
+        {
+          "word": " the",
+          "start": 18.32,
+          "end": 18.44,
+          "probability": 0.9925959706306458
+        },
+        {
+          "word": " ingestion",
+          "start": 18.44,
+          "end": 18.7,
+          "probability": 0.9589681029319763
+        },
+        {
+          "word": " record",
+          "start": 18.7,
+          "end": 19.1,
+          "probability": 0.9933607578277588
+        },
+        {
+          "word": " can",
+          "start": 19.1,
+          "end": 19.48,
+          "probability": 0.9981123208999634
+        },
+        {
+          "word": " be",
+          "start": 19.48,
+          "end": 19.64,
+          "probability": 0.998816728591919
+        },
+        {
+          "word": " checked",
+          "start": 19.64,
+          "end": 19.8,
+          "probability": 0.9889968633651733
+        },
+        {
+          "word": " later.",
+          "start": 19.8,
+          "end": 20.12,
+          "probability": 0.9987816214561462
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

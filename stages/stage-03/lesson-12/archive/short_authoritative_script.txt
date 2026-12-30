@@ -1,0 +1,1 @@
+A file listing cannot prove which version was ingested or who may read it. The verified manifest stores a hash, a version, and an access label for every document. It includes two current employee documents, holds back four, and a second run produces the same manifest hash, so the ingestion record can be checked later.

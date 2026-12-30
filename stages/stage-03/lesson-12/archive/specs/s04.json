@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 42,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Warehouse Receiving Log",
+   "accent": "Receiving",
+   "accent_color": "cyan",
+   "subtitle": "An arrival note is not a seal, a version, or a clearance"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "log",
+   "icon": "lucide:clipboard-list",
+   "color": "cyan",
+   "label": "Receiving Log",
+   "sublabel": "Six boxes arrived",
+   "t_in": -1,
+   "x": 960,
+   "y": 320,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "seal",
+   "icon": "lucide:fingerprint",
+   "color": "orange",
+   "label": "Seal Number",
+   "sublabel": "The hash of the contents",
+   "t_in": 8,
+   "x": 340,
+   "y": 740,
+   "w": 540,
+   "h": 190
+  },
+  {
+   "id": "ship",
+   "icon": "lucide:tag",
+   "color": "cyan",
+   "label": "Shipment Version",
+   "sublabel": "Version in the header",
+   "t_in": 18,
+   "x": 980,
+   "y": 740,
+   "w": 540,
+   "h": 190
+  },
+  {
+   "id": "clear",
+   "icon": "lucide:lock",
+   "color": "red",
+   "label": "Clearance Label",
+   "sublabel": "Status and access",
+   "t_in": 30,
+   "x": 1600,
+   "y": 740,
+   "w": 540,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "log",
+   "to": "seal",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 8.2
+  },
+  {
+   "from": "log",
+   "to": "ship",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 18.2
+  },
+  {
+   "from": "log",
+   "to": "clear",
+   "type": "curve",
+   "color": "red",
+   "t_in": 30.2
+  }
+ ]
+}

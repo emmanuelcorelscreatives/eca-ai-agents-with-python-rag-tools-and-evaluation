@@ -1,0 +1,111 @@
+{
+  "master_duration": 845.604,
+  "short_duration": 20.966,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a file listing is not a verified corpus",
+      "start": 0.0,
+      "end": 44.479,
+      "duration": 44.479
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 44.479,
+      "end": 116.465,
+      "duration": 71.986
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive manifest",
+      "start": 116.465,
+      "end": 183.018,
+      "duration": 66.553
+    },
+    {
+      "id": "s04",
+      "title": "A warehouse receiving log",
+      "start": 183.018,
+      "end": 223.318,
+      "duration": 40.3
+    },
+    {
+      "id": "s05",
+      "title": "Design: hash, version, and access on every row",
+      "start": 223.318,
+      "end": 273.544,
+      "duration": 50.226
+    },
+    {
+      "id": "s06",
+      "title": "Reading the header and hashing, line by line",
+      "start": 273.544,
+      "end": 373.376,
+      "duration": 99.833
+    },
+    {
+      "id": "s07",
+      "title": "Building the manifest, line by line",
+      "start": 373.376,
+      "end": 455.289,
+      "duration": 81.913
+    },
+    {
+      "id": "s08",
+      "title": "The verified manifest",
+      "start": 455.289,
+      "end": 538.482,
+      "duration": 83.193
+    },
+    {
+      "id": "s09",
+      "title": "Included and held-back views",
+      "start": 538.482,
+      "end": 581.028,
+      "duration": 42.546
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "start": 581.028,
+      "end": 597.661,
+      "duration": 16.633
+    },
+    {
+      "id": "s11",
+      "title": "Write, verify, and inspect the manifest",
+      "start": 597.661,
+      "end": 675.08,
+      "duration": 77.42
+    },
+    {
+      "id": "s12",
+      "title": "pytest: 10 offline checks",
+      "start": 675.08,
+      "end": 748.999,
+      "duration": 73.919
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "start": 748.999,
+      "end": 792.198,
+      "duration": 43.199
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "start": 792.198,
+      "end": 837.618,
+      "duration": 45.42
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "start": 837.618,
+      "end": 845.604,
+      "duration": 7.986
+    }
+  ]
+}

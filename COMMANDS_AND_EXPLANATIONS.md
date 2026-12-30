@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 and 12. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 and 13. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -26,6 +26,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 10: Clean Extraction from PDF, Markdown, HTML & Tables While Preserving Headings & Provenance](#lesson-10-clean-extraction-from-pdf-markdown-html--tables-while-preserving-headings--provenance)
 - [Lesson 11: Structure-Aware & Contextual Chunking: Preventing Split-Policy & Lost-Header Failures](#lesson-11-structure-aware--contextual-chunking-preventing-split-policy--lost-header-failures)
 - [Lesson 12: Milestone 1 — Building a Verified Corpus Manifest & Reproducible Ingestion Pipeline](#lesson-12-milestone-1--building-a-verified-corpus-manifest--reproducible-ingestion-pipeline)
+- [Lesson 13: Embeddings, Similarity Metrics & Local Vector Indexing (SQLite/DuckDB + Qdrant/pgvector)](#lesson-13-embeddings-similarity-metrics--local-vector-indexing-sqliteduckdb--qdrantpgvector)
 
 ## Environment Setup
 
@@ -4782,3 +4783,252 @@ Ten checks pass. They lock the document count, the two included documents, the f
 | Second run | Order is stable, contents are unproven | Same manifest hash |
 
 A hash proves that the bytes are the same. It does not prove that the labels are correct. If a superseded policy is labeled current, the hash will faithfully record the wrong label. Do not put a timestamp in the hashed manifest if two runs of the same corpus must match.
+
+## Lesson 13: Embeddings, Similarity Metrics & Local Vector Indexing (SQLite/DuckDB + Qdrant/pgvector)
+
+Folder: `stages/stage-04/lesson-13/`
+
+Lesson 12 recorded what was ingested. This lesson starts Stage 4. A keyword search counts shared words, so the question `How can I work from home?` misses the VPN remote-access chunk, which says VPN and not home. The local embedding puts synonyms on the same concept dimension, scales the vector to length 1, and compares directions with cosine similarity. The vectors are stored in SQLite and searched by cosine.
+
+### Setup
+
+```bash
+cd stages/stage-04/lesson-13
+uv sync
+```
+
+### Failure first: the naive keyword search
+
+```python
+  1  """Failure-first search: rank chunks by exact shared words and ignore meaning."""
+  2  
+  3  import json
+  4  import re
+  5  from pathlib import Path
+  6  
+  7  CHUNKS = Path("chunks/chunks.json")
+  8  QUERY = "How can I work from home?"
+  9  
+ 10  
+ 11  def tokens(text: str) -> set[str]:
+ 12      return set(re.findall(r"[a-z0-9]+", text.lower()))
+ 13  
+ 14  
+ 15  def main() -> None:
+ 16      chunks = json.loads(CHUNKS.read_text(encoding="utf-8"))
+ 17      query_words = tokens(QUERY)
+ 18      print(f"query: {QUERY}")
+ 19      scored = []
+ 20      for chunk in chunks:
+ 21          shared = sorted(query_words & tokens(chunk["text"]))
+ 22          scored.append((len(shared), chunk["chunk_id"], shared))
+ 23      scored.sort(key=lambda row: (-row[0], row[1]))
+ 24      for score, chunk_id, shared in scored:
+ 25          shown = ", ".join(shared) if shared else "none"
+ 26          print(f"NAIVE {chunk_id} | shared words={score} | {shown}")
+ 27      best = scored[0]
+ 28      if best[0] == 0:
+ 29          print("NAIVE RESULT: no chunk shares a word with the query, so keyword search misses the VPN remote-access rule")
+ 30      else:
+ 31          print(f"NAIVE RESULT: top chunk is {best[1]}")
+ 32  
+ 33  
+ 34  if __name__ == "__main__":
+ 35      main()
+```
+
+The query is fixed as `How can I work from home?`, so every run asks the same question. `tokens` lowercases the text and keeps letters and digits. It returns a set, so a repeated word counts once. That is fine for exact overlap, and it is also why a synonym cannot help: `home` and `VPN` are different strings. `main` loads the six chunks and takes the intersection of the query words and the chunk words. The rows are sorted by shared-word count, then by chunk id. A stable order is not a match.
+
+```bash
+uv run python naive/naive_search.py
+```
+
+```text
+query: How can I work from home?
+NAIVE printer-queue | shared words=0 | none
+NAIVE vpn-mfa | shared words=0 | none
+NAIVE vpn-remote | shared words=0 | none
+NAIVE vpn-split | shared words=0 | none
+NAIVE wifi-guest | shared words=0 | none
+NAIVE wifi-staff | shared words=0 | none
+NAIVE RESULT: no chunk shares a word with the query, so keyword search misses the VPN remote-access rule
+```
+
+Every chunk has `shared words=0`. The last line says keyword search misses the VPN remote-access rule.
+
+### Embeddings and cosine, line by line
+
+```python
+  8  CONCEPTS = (
+  9      ("vpn", ("vpn", "remote", "home", "gateway")),
+ 10      ("split", ("split", "tunneling")),
+ 11      ("mfa", ("mfa", "multi", "factor", "authentication")),
+ 12      ("wifi", ("wifi", "wireless", "staff")),
+ 13      ("guest", ("guest", "visitor", "visitors")),
+ 14      ("printer", ("printer", "print", "queue", "spooler")),
+ 15  )
+ 16  
+ 17  
+ 18  def tokens(text: str) -> list[str]:
+ 19      return re.findall(r"[a-z0-9]+", text.lower().replace("wi-fi", "wifi"))
+ 20  
+ 21  
+ 22  def embed(text: str) -> list[float]:
+ 23      words = tokens(text)
+ 24      vector = []
+ 25      for _name, synonyms in CONCEPTS:
+ 26          vector.append(float(sum(words.count(word) for word in synonyms)))
+ 27      return l2_normalize(vector)
+ 28  
+ 29  
+ 30  def l2_normalize(vector: list[float]) -> list[float]:
+ 31      length = math.sqrt(sum(value * value for value in vector))
+ 32      if length == 0:
+ 33          return vector
+ 34      return [value / length for value in vector]
+ 35  
+ 36  
+ 37  def cosine(left: list[float], right: list[float]) -> float:
+ 38      if len(left) != len(right):
+ 39          raise ValueError("vectors must have the same number of dimensions")
+ 40      return sum(a * b for a, b in zip(left, right))
+ 41  
+ 42  
+ 43  def concept_names() -> list[str]:
+ 44      return [name for name, _synonyms in CONCEPTS]
+```
+
+`CONCEPTS` is a tuple, not a list, so the dimension order cannot be changed by accident while the program runs. If the order changed between indexing and search, the same position would mean a different concept, and cosine would compare the wrong dimensions. `home` is listed under `vpn`, which is why the work-from-home question lands on the vpn dimension.
+
+`tokens` lowercases the text and replaces `wi-fi` with `wifi` before splitting. Without that replacement, the hyphen would split `wi-fi` into `wi` and `fi`, and the wifi dimension would miss the office network chunk.
+
+`embed` walks `CONCEPTS` in order and counts every synonym, including repeats. It then normalizes the vector. `l2_normalize` returns the zero vector unchanged when the length is zero. Without that check, dividing by zero would crash on a text that matches no concept. Otherwise each value is divided by the length, so the vector has length 1.
+
+`cosine` checks that both vectors have the same number of dimensions. Without that check, `zip` would silently drop the extra dimensions and return a score for vectors that are not comparable. Because both vectors are already length 1, the dot product is the cosine. If they were not normalized, a long chunk could score higher only because its counts were larger.
+
+### The SQLite index and search, line by line
+
+```python
+ 17  def build_index(db_path: Path = DB, chunks_path: Path = CHUNKS) -> int:
+ 18      db_path.parent.mkdir(parents=True, exist_ok=True)
+ 19      if db_path.exists():
+ 20          db_path.unlink()
+ 21      conn = sqlite3.connect(db_path)
+ 22      conn.execute(
+ 23          """CREATE TABLE vectors (
+ 24              chunk_id TEXT PRIMARY KEY,
+ 25              source TEXT NOT NULL,
+ 26              text TEXT NOT NULL,
+ 27              embedding TEXT NOT NULL
+ 28          )"""
+ 29      )
+ 30      rows = []
+ 31      for chunk in sorted(load_chunks(chunks_path), key=lambda item: item["chunk_id"]):
+ 32          vector = embed(chunk["text"])
+ 33          rows.append((chunk["chunk_id"], chunk["source"], chunk["text"], json.dumps(vector)))
+ 34      conn.executemany("INSERT INTO vectors VALUES (?, ?, ?, ?)", rows)
+ 35      conn.commit()
+ 36      count = conn.execute("SELECT COUNT(*) FROM vectors").fetchone()[0]
+ 37      conn.close()
+ 38      return count
+ 39  
+ 40  
+ 41  def search(query: str, db_path: Path = DB, limit: int = 3) -> list[dict]:
+ 42      query_vector = embed(query)
+ 43      conn = sqlite3.connect(db_path)
+ 44      rows = conn.execute("SELECT chunk_id, source, text, embedding FROM vectors ORDER BY chunk_id").fetchall()
+ 45      conn.close()
+ 46      scored = []
+ 47      for chunk_id, source, text, embedding in rows:
+ 48          score = cosine(query_vector, json.loads(embedding))
+ 49          scored.append({
+ 50              "chunk_id": chunk_id,
+ 51              "source": source,
+ 52              "text": text,
+ 53              "cosine": score,
+ 54          })
+ 55      scored.sort(key=lambda item: (-item["cosine"], item["chunk_id"]))
+ 56      return scored[:limit]
+```
+
+`build_index` creates the output folder if it is missing. If the database file already exists, it deletes it before creating the table. Without that delete, a second run could fail because the table already exists, or it could keep old rows beside new ones. `chunk_id` is the primary key, so the same chunk cannot be inserted twice. The chunks are sorted by chunk id before insert. Each embedding is saved as JSON text, because SQLite has no vector type in this lab.
+
+`search` embeds the query with the same `embed` function used for the chunks. If the query used a different concept list, the dimensions would not line up. It reads every stored row, ordered by chunk id, scores it with cosine, and sorts by cosine from high to low. Ties are broken by chunk id, so two runs return the same order. The limit keeps the top three.
+
+### Embedding, index, and search views
+
+```bash
+uv run python -m vector_index.demo --view embed
+uv run python -m vector_index.demo --view index
+uv run python -m vector_index.demo --view search
+uv run pytest -v
+```
+
+```text
+concepts: vpn, split, mfa, wifi, guest, printer
+query: How can I work from home?
+query vector: [1.000, 0.000, 0.000, 0.000, 0.000, 0.000]
+EMBED vpn-remote | cosine=1.000 | [1.000, 0.000, 0.000, 0.000, 0.000, 0.000]
+EMBED vpn-split | cosine=0.447 | [0.447, 0.894, 0.000, 0.000, 0.000, 0.000]
+EMBED vpn-mfa | cosine=0.316 | [0.316, 0.000, 0.949, 0.000, 0.000, 0.000]
+EMBED wifi-staff | cosine=0.000 | [0.000, 0.000, 0.000, 1.000, 0.000, 0.000]
+EMBED wifi-guest | cosine=0.000 | [0.000, 0.000, 0.000, 0.000, 1.000, 0.000]
+EMBED printer-queue | cosine=0.000 | [0.000, 0.000, 0.000, 0.000, 0.000, 1.000]
+```
+
+The query vector is `[1.000, 0.000, 0.000, 0.000, 0.000, 0.000]`. `vpn-remote` has the same vector, and its cosine is `1.000`. `vpn-split` has cosine `0.447`. `vpn-mfa` has cosine `0.316`. The Wi-Fi and printer chunks have cosine `0.000`.
+
+```text
+index: out/vectors.sqlite
+vectors stored: 6
+dimensions: 6
+INDEX RESULT: each chunk is stored once, sorted by chunk id, with its embedding
+```
+
+Six vectors are stored, with six dimensions.
+
+```text
+query: How can I work from home?
+RANK 1 vpn-remote | cosine=1.000 | VPN-POLICY-2027
+RANK 2 vpn-split | cosine=0.447 | VPN-POLICY-2027
+RANK 3 vpn-mfa | cosine=0.316 | VPN-POLICY-2027
+SEARCH RESULT: vpn-remote is the nearest vector for a work-from-home question
+```
+
+Rank 1 is `vpn-remote` at cosine `1.000`. Rank 2 is `vpn-split` at `0.447`. Rank 3 is `vpn-mfa` at `0.316`.
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-04/lesson-13/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-04/lesson-13
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_vector_index.py::test_home_query_matches_vpn_remote PASSED    [ 10%]
+tests/test_vector_index.py::test_unrelated_chunk_scores_zero PASSED      [ 20%]
+tests/test_vector_index.py::test_embedding_is_unit_length PASSED         [ 30%]
+tests/test_vector_index.py::test_empty_text_stays_zero PASSED            [ 40%]
+tests/test_vector_index.py::test_index_stores_six_vectors PASSED         [ 50%]
+tests/test_vector_index.py::test_search_ranks_vpn_remote_first PASSED    [ 60%]
+tests/test_vector_index.py::test_search_second_is_split_tunneling PASSED [ 70%]
+tests/test_vector_index.py::test_search_is_reproducible PASSED           [ 80%]
+tests/test_vector_index.py::test_stored_embedding_round_trips PASSED     [ 90%]
+tests/test_vector_index.py::test_limit_returns_three PASSED              [100%]
+
+============================== 10 passed in 0.08s ==============================
+```
+
+Ten checks pass.
+
+### Keyword search vs. vector search
+
+| Case | Keyword search | Vector search |
+|---|---|---|
+| Query says home, chunk says VPN | Shared words 0 | Cosine 1.000 for vpn-remote |
+| Split tunneling chunk also says VPN | Not matched by home | Cosine 0.447, ranked second |
+| Printer chunk | Shared words 0 | Cosine 0.000 |
+| Second run | Stable order, no meaning match | Same ranking |
+
+This lab embedding is a small concept list written by hand. It can match home to VPN only because home was listed as a vpn synonym. Keep the same embedding model for the chunks and for the query. SQLite is enough for a small local index. A larger corpus usually stores vectors in Qdrant, pgvector, or DuckDB.

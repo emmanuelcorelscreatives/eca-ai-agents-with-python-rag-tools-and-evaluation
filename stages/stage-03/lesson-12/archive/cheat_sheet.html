@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 12 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 12 Cheat Sheet: Verified Corpus Manifest</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 3, Lesson 12, Milestone 1</div>
+<h2>What a manifest row keeps</h2>
+<table>
+<tr><th>Field</th><th>Why it is stored</th></tr>
+<tr><td>sha256</td><td>Hash of the whole file, header included, so a changed access label changes the hash.</td></tr>
+<tr><td>body_sha256</td><td>Hash of the text after the header, so content can be compared separately from the labels.</td></tr>
+<tr><td>version, status, access</td><td>Copied from the header. An empty label stays empty and is not guessed.</td></tr>
+<tr><td>eligible, reasons</td><td>Included only when reasons are empty, status is current, and access is employee. Held-back rows stay, with the reason.</td></tr>
+<tr><td>manifest_sha256</td><td>Hash of canonical JSON with sorted keys, added after that text is built.</td></tr>
+</table>
+<h2>Commands</h2>
+<pre>cd stages/stage-03/lesson-12
+uv sync
+uv run python naive/naive_manifest.py
+uv run python -m corpus_manifest.demo --view all
+uv run python -m corpus_manifest.demo --view included
+uv run python -m corpus_manifest.demo --view held
+uv run python -m corpus_manifest.demo --view verify
+uv run pytest -v</pre>
+<h2>What the demos print</h2>
+<table>
+<tr><th>View</th><th>Result</th></tr>
+<tr><td>Naive listing</td><td><code>files: 6</code>. Each entry says listed, no hash, no version, no access.</td></tr>
+<tr><td>All</td><td><code>documents: 6</code>, <code>included: 2</code>, <code>held back: 4</code>.</td></tr>
+<tr><td>Included</td><td>VPN-POLICY-2027 and WIFI-GUIDE-2027, version 2027.1, current, employee.</td></tr>
+<tr><td>Held back</td><td>HR note restricted to hr; MFA note conflicts with a current policy; printer draft missing fields; 2024 VPN guide superseded by VPN-POLICY-2027.</td></tr>
+<tr><td>Verify</td><td><code>VERIFY OK: every file hash matches the manifest</code>. Manifest hash <code>5e20152aca08032e6a8abf56848fafc92c3a08f757048f11d8e44e969246aea0</code>.</td></tr>
+<tr><td>Tests</td><td>10 passed.</td></tr>
+</table>
+</body></html>

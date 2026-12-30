@@ -1,0 +1,32 @@
+[
+  {
+    "chunk_id": "vpn-remote",
+    "source": "VPN-POLICY-2027",
+    "text": "To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com."
+  },
+  {
+    "chunk_id": "vpn-split",
+    "source": "VPN-POLICY-2027",
+    "text": "Split tunneling is disabled on the VPN."
+  },
+  {
+    "chunk_id": "vpn-mfa",
+    "source": "VPN-POLICY-2027",
+    "text": "Multi-factor authentication is required for every VPN connection before the tunnel opens."
+  },
+  {
+    "chunk_id": "wifi-staff",
+    "source": "WIFI-GUIDE-2027",
+    "text": "To join the office Wi-Fi, select the ExampleCorp-Staff network and sign in with your staff account."
+  },
+  {
+    "chunk_id": "wifi-guest",
+    "source": "WIFI-GUIDE-2027",
+    "text": "The guest network is for visitors and does not reach internal systems."
+  },
+  {
+    "chunk_id": "printer-queue",
+    "source": "PRINTER-QUEUE",
+    "text": "If a print job stays in the queue, cancel that job or restart the print spooler."
+  }
+]

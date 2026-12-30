@@ -1,0 +1,15 @@
+{
+  "title": "File Listing Only? Store Hash and Access (2027)",
+  "description": "A file listing cannot prove which version was ingested or who may read it. The verified manifest stores a hash, a version, and an access label for every document, and a second run produces the same manifest hash.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "corpus manifest"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Does your ingestion record store the hash, the version, and the access label? Tell us below."
+}

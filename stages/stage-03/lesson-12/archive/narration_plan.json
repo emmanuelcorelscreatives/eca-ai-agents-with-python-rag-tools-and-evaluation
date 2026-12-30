@@ -1,0 +1,96 @@
+{
+ "lesson": 12,
+ "voice_id": "yw448gjhxhdz",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Cold open: a file listing is not a verified corpus",
+   "visual": "live terminal naive manifest",
+   "text": "Six help desk files are listed, and the listing is treated as the corpus record. Each line says listed, no hash, no version, no access. The listing can say that VPN-POLICY-2027.md is present. It cannot prove which bytes were ingested, which version that file claimed, or whether an employee may read it. If the 2024 VPN guide is swapped in later, the file name can stay the same and the listing will not notice. If the restricted HR note is copied into the employee set, the listing still looks complete. This milestone builds a verified corpus manifest and a reproducible ingestion pipeline, with hashes, versions, and access metadata."
+  },
+  {
+   "id": "s02",
+   "title": "Welcome and what you will build",
+   "visual": "motion lesson map",
+   "text": "Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation. I'm Emmanuel Corels, and this is lesson 12, Milestone 1. Building a verified corpus manifest and a reproducible ingestion pipeline. Lesson 9 inventoried the corpus and held back stale, conflicting, restricted, and unlabeled documents. Lesson 10 kept headings and source locations. Lesson 11 kept each rule whole and prepended that context. This lesson records what was ingested, and it records enough metadata to prove it later. You will build the pipeline in the lesson 12 folder, stages stage 03 lesson 12, package corpus manifest. The corpus folder holds the six Lesson 9 documents: HR-NOTE-RESTRICTED, MFA-NOTE-2025, PRINTER-NOTE-DRAFT, VPN-GUIDE-2024, VPN-POLICY-2027, and WIFI-GUIDE-2027. By the end, the manifest stores a hash, a version, a status, and an access label for every document, and a second run produces the same manifest hash."
+  },
+  {
+   "id": "s03",
+   "title": "Failure first: the naive manifest",
+   "visual": "live terminal naive source and run",
+   "text": "Start with the failure. The file naive/naive_manifest.py is the failure first example in the lesson 12 folder of the course repository. Open it. The script lists every markdown file in corpus and sorts the names. Sorting makes the printed order stable, but a stable order is not a verification. For each name it prints NAIVE ENTRY, then the file name, then listed, no hash, no version, no access. It never opens the file, so it never reads the header and never hashes the bytes. Run the naive manifest. It prints files: 6. All six files are listed, including the superseded 2024 guide, the conflicting MFA note, the restricted HR note, and the unlabeled printer draft. The last line says naive result: a file listing cannot prove which version was ingested or who may read it. The failure is not that the files are missing. The failure is that the record cannot tell a later reader what those files contained, or whether they were allowed into employee retrieval."
+  },
+  {
+   "id": "s04",
+   "title": "A warehouse receiving log",
+   "visual": "motion analogy",
+   "text": "Think of a warehouse receiving log. A clerk can write that six boxes arrived. That note does not say what was inside each box, which shipment version it was, or whether the box was cleared for the shop floor. If a box is opened later and the contents changed, the arrival note still says six boxes arrived. A useful receiving log records a seal number, the shipment version, and the clearance label. The seal number is the hash. If the contents change, the seal no longer matches. The shipment version is the version in the header. The clearance label is the access label, together with the status. A manifest is that receiving log for the corpus."
+  },
+  {
+   "id": "s05",
+   "title": "Design: hash, version, and access on every row",
+   "visual": "motion design",
+   "text": "Here is the design. Every markdown file becomes one manifest row. The row stores the file name, the document id, the title, the version, the effective date, the status, and the access label. It also stores two hashes. The file hash covers the whole file, header included, so a changed header is detected. The body hash covers the text after the header, so a later step can compare the content separately from the labels. The row stores whether the document is eligible for employee retrieval, and it stores the reasons when it is held back. The documents are sorted by file name, and the JSON keys are sorted, so the same corpus produces the same manifest hash. Without the sort, two runs could write the same facts in a different order and look like different manifests."
+  },
+  {
+   "id": "s06",
+   "title": "Reading the header and hashing, line by line",
+   "visual": "live terminal parser listing",
+   "text": "Open src/corpus_manifest/manifest.py, lines 11 to 44. parse header checks whether the text starts with three dashes. If it does not, there is no header, and the whole text is the body. Without that check, a file with no header would be split on dashes that belong to the content. The text is split on the dash lines at most twice, so a dash line inside the body is not treated as the end of the header. Each header line is split on the first colon. The key and the value are stripped. An empty value stays empty. If the parser guessed a status, an unlabeled draft could be recorded as current. sha256 text encodes the text as UTF-8 and returns the SHA-256 hex digest. UTF-8 is named explicitly, because the default encoding can differ between machines, and a different encoding would change the hash of the same file. classify starts with an empty reason list. It collects each required field whose value is empty. Required lists doc id, title, version, effective date, status, and access. If status is empty, status becomes missing. If access is empty, access becomes missing. A superseded status adds superseded by and the replacement id. A conflicting status adds conflicts with a current policy. An hr access label adds restricted to hr. Line 43 is the eligibility rule: eligible is true only when reasons is empty, status is current, and access is employee. Without the access check, a current HR note would be included. Without the reasons check, a document with a missing date could still look current."
+  },
+  {
+   "id": "s07",
+   "title": "Building the manifest, line by line",
+   "visual": "live terminal builder listing",
+   "text": "Open src/corpus_manifest/manifest.py, lines 47 to 80. build manifest starts with an empty document list. It walks the folder in sorted order. The sort is why the row order does not depend on the order the operating system happens to list the files. A file that is not markdown is skipped, so a stray file cannot become a document row. The whole file is read, then parse header separates the labels from the body. The file hash is taken from the raw text, not from the body alone. If only the body were hashed, someone could change the access label and the hash would stay the same. The body hash is stored as well, so the content can be compared on its own. The row keeps the version, the effective date, the status, the access label, both hashes, the eligibility flag, and the reasons. included counts the eligible rows. held counts the rest. The manifest records the pipeline name, the pipeline version, and those counts. The canonical JSON sorts the keys and removes extra spaces. Without sorted keys, the same dictionary could serialize in a different key order and produce a different hash. The manifest hash is the SHA-256 of that canonical text, and it is added after the canonical text is built. If the hash were included in the text being hashed, the hash would depend on itself."
+  },
+  {
+   "id": "s08",
+   "title": "The verified manifest",
+   "visual": "live terminal all view",
+   "text": "Run the verified manifest with uv run python -m corpus_manifest.demo --view all. It prints documents: 6, included: 2, and held back: 4. HR-NOTE-RESTRICTED is held back, version 2027.1, status current, access hr, because it is restricted to hr. MFA-NOTE-2025 is held back, version 2025.2, status conflicting, because it conflicts with a current policy. PRINTER-NOTE-DRAFT is held back, version draft, and its status and access are missing. The reason is missing effective date, status, access. VPN-GUIDE-2024 is held back, version 2024.1, status superseded, superseded by VPN-POLICY-2027. VPN-POLICY-2027 is included, version 2027.1, status current, access employee. WIFI-GUIDE-2027 is included, version 2027.1, status current, access employee. Each row prints the first 12 characters of its file hash. The last line prints the manifest hash, 5e20152aca08, and the rest of that digest."
+  },
+  {
+   "id": "s09",
+   "title": "Included and held-back views",
+   "visual": "live terminal included and held",
+   "text": "Run the included view, --view included. The counts still say documents: 6, included: 2, held back: 4, because the counts describe the whole manifest. The rows shown are only the included documents: VPN-POLICY-2027 and WIFI-GUIDE-2027. Both are version 2027.1, current, and employee. Run the held-back view, --view held. It shows the four held-back documents and the reason for each one. The held-back rows stay in the manifest. They are not deleted. A later audit can see that the superseded guide was present and was held back, instead of wondering whether the file was never found."
+  },
+  {
+   "id": "s10",
+   "title": "Pause and predict",
+   "visual": "live terminal pause banner",
+   "text": "Here is a pause and predict. The next command writes the manifest and verifies it. Pause the video and predict whether a second run, with the corpus unchanged, prints the same manifest hash, and whether verification says every file hash matches the manifest."
+  },
+  {
+   "id": "s11",
+   "title": "Write, verify, and inspect the manifest",
+   "visual": "live terminal verify and json",
+   "text": "Run --view verify. It writes out/manifest.json. It prints manifest: out/manifest.json, then the manifest hash 5e20152aca08, and the rest of the digest. The next line says VERIFY OK: every file hash matches the manifest. Open src/corpus_manifest/manifest.py, lines 83 to 106. write manifest creates the output folder if it is missing, and it writes indented JSON with sorted keys and a final newline. Sorted keys keep the written file stable. verify manifest copies the manifest without the stored manifest hash, rebuilds the canonical JSON, and hashes it. If that hash differs from the stored hash, the manifest contents changed after it was written. Then it hashes each markdown file again. If a file is missing from the manifest, it records that. If the current hash differs from the stored file hash, it records that the file hash changed. Show the start of out/manifest.json. The keys are sorted. The first document is HR-NOTE-RESTRICTED, access hr, eligible false, and the reason is restricted to hr."
+  },
+  {
+   "id": "s12",
+   "title": "pytest: 10 offline checks",
+   "visual": "live terminal pytest",
+   "text": "Run the tests with pytest in verbose mode. Ten checks pass. The count test expects six documents. The inclusion test expects two included and four held back. The VPN policy test expects VPN-POLICY-2027 to be eligible, version 2027.1, access employee, and a 64-character hash. The Wi-Fi test expects WIFI-GUIDE-2027 to be eligible. The superseded test expects VPN-GUIDE-2024 to be held back, superseded by VPN-POLICY-2027. The conflict test expects MFA-NOTE-2025 to be held back because it conflicts with a current policy. The restricted test expects HR-NOTE-RESTRICTED to be held back because it is restricted to hr. The draft test expects PRINTER-NOTE-DRAFT to be held back for a missing field. The reproducibility test builds the manifest twice and expects the same 64-character manifest hash. The verify test expects no problems for the unchanged corpus. These checks lock the hashes, the versions, and the access decisions, so a later change cannot quietly turn the manifest back into a file listing."
+  },
+  {
+   "id": "s13",
+   "title": "Production reality check",
+   "visual": "motion production",
+   "text": "Production reality check. A hash proves that the bytes are the same. It does not prove that the labels are correct. If a superseded policy is labeled current, the hash will faithfully record the wrong label. Review the status and access labels when a document changes, and keep the reason for every held-back document. A manifest written on one machine is only reproducible if the file order, the key order, and the text encoding are fixed. Do not put a timestamp in the hashed manifest if two runs of the same corpus must match. Store the run time beside the manifest if you need it, not inside the hashed content. Check a sample of manifest rows against the original headers before the corpus is indexed."
+  },
+  {
+   "id": "s14",
+   "title": "Recap",
+   "visual": "recap montage",
+   "text": "Let us recap. We opened with a naive manifest that listed six files and recorded no hash, no version, and no access. The warehouse receiving log separated an arrival note from a seal number, a shipment version, and a clearance label. The parser reads the header and leaves an empty label empty. The file hash covers the whole file, so a changed access label changes the hash. Sorted files and sorted keys make the manifest hash reproducible. The manifest records six documents, includes two, and holds back four, and it keeps the held-back rows with their reasons. Verification confirms that every file hash matches the manifest. Ten tests lock those outcomes."
+  },
+  {
+   "id": "s15",
+   "title": "Outro",
+   "visual": "official outro",
+   "text": "Thanks for learning with us at the Academy. In the next lesson, we start hybrid retrieval with embeddings and vector search."
+  }
+ ]
+}

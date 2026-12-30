@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 74,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 12: Verified Corpus Manifest",
+   "accent": "Manifest",
+   "accent_color": "cyan",
+   "subtitle": "Hashes, versions, and access metadata"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l11",
+   "icon": "lucide:file-check",
+   "color": "cyan",
+   "label": "Lesson 11 Chunks",
+   "sublabel": "Whole rules with context",
+   "t_in": -1,
+   "x": 420,
+   "y": 340,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "l12",
+   "icon": "lucide:clipboard-check",
+   "color": "orange",
+   "label": "Lesson 12 Manifest",
+   "sublabel": "Prove what was ingested",
+   "t_in": 10,
+   "x": 1400,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "hash",
+   "icon": "lucide:fingerprint",
+   "color": "cyan",
+   "label": "File Hash",
+   "sublabel": "Detect a changed document",
+   "t_in": 24,
+   "x": 340,
+   "y": 760,
+   "w": 520,
+   "h": 190
+  },
+  {
+   "id": "ver",
+   "icon": "lucide:tag",
+   "color": "orange",
+   "label": "Version",
+   "sublabel": "Record the header version",
+   "t_in": 38,
+   "x": 980,
+   "y": 760,
+   "w": 500,
+   "h": 190
+  },
+  {
+   "id": "acc",
+   "icon": "lucide:lock",
+   "color": "red",
+   "label": "Access Label",
+   "sublabel": "Who may read the document",
+   "t_in": 52,
+   "x": 1580,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "l11",
+   "to": "l12",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 10.2
+  },
+  {
+   "from": "l12",
+   "to": "hash",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 24.2
+  },
+  {
+   "from": "l12",
+   "to": "ver",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 38.2
+  },
+  {
+   "from": "l12",
+   "to": "acc",
+   "type": "curve",
+   "color": "red",
+   "t_in": 52.2
+  }
+ ]
+}

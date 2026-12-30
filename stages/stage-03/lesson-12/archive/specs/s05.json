@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 52,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "One Manifest Row: Hash, Version, and Access",
+   "accent": "Hash",
+   "accent_color": "cyan",
+   "subtitle": "Sorted files and sorted keys keep the manifest reproducible"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "row",
+   "icon": "lucide:file-text",
+   "color": "cyan",
+   "label": "Manifest Row",
+   "sublabel": "One markdown document",
+   "t_in": -1,
+   "x": 960,
+   "y": 300,
+   "w": 680,
+   "h": 170
+  },
+  {
+   "id": "file",
+   "icon": "lucide:fingerprint",
+   "color": "orange",
+   "label": "Whole-File Hash",
+   "sublabel": "Header changes are detected",
+   "t_in": 10,
+   "x": 340,
+   "y": 640,
+   "w": 560,
+   "h": 180
+  },
+  {
+   "id": "body",
+   "icon": "lucide:file",
+   "color": "cyan",
+   "label": "Body Hash",
+   "sublabel": "Content compared on its own",
+   "t_in": 22,
+   "x": 980,
+   "y": 640,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "sort",
+   "icon": "lucide:list",
+   "color": "green",
+   "label": "Sorted Keys",
+   "sublabel": "Same corpus, same manifest hash",
+   "t_in": 34,
+   "x": 1600,
+   "y": 640,
+   "w": 580,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "row",
+   "to": "file",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 10.2
+  },
+  {
+   "from": "row",
+   "to": "body",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 22.2
+  },
+  {
+   "from": "row",
+   "to": "sort",
+   "type": "curve",
+   "color": "green",
+   "t_in": 34.2
+  }
+ ]
+}
