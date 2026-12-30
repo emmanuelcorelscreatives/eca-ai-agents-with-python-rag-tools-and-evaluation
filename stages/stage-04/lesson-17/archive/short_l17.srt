@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:01,380
+A contractor asks to
+
+2
+00:00:01,380 --> 00:00:02,280
+borrow a spare computer,
+
+3
+00:00:03,300 --> 00:00:03,980
+and the loaner laptop
+
+4
+00:00:03,980 --> 00:00:05,240
+rule is missing from the
+
+5
+00:00:05,240 --> 00:00:05,520
+results.
+
+6
+00:00:06,540 --> 00:00:07,280
+The help desk log
+
+7
+00:00:07,280 --> 00:00:08,380
+repeats spare computer,
+
+8
+00:00:09,160 --> 00:00:10,040
+but the policy says
+
+9
+00:00:10,040 --> 00:00:10,840
+temporary workers
+
+10
+00:00:10,840 --> 00:00:12,040
+receive loaner laptops.
+
+11
+00:00:13,060 --> 00:00:13,860
+Rewriting the question
+
+12
+00:00:13,860 --> 00:00:15,200
+into those policy words
+
+13
+00:00:15,200 --> 00:00:17,020
+brings laptop-loaner to
+
+14
+00:00:17,020 --> 00:00:17,520
+rank 1.
+
+15
+00:00:18,520 --> 00:00:19,460
+The diagnosis checklist
+
+16
+00:00:19,460 --> 00:00:20,540
+calls the miss a
+
+17
+00:00:20,540 --> 00:00:21,400
+vocabulary mismatch.

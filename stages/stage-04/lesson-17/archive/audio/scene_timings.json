@@ -1,0 +1,104 @@
+{
+  "master_duration": 834.718,
+  "short_duration": 22.246,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the right chunk is missing",
+      "start": 0.0,
+      "end": 48.633,
+      "duration": 48.633
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 48.633,
+      "end": 114.532,
+      "duration": 65.9
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the original wording misses the policy",
+      "start": 114.532,
+      "end": 194.512,
+      "duration": 79.98
+    },
+    {
+      "id": "s04",
+      "title": "Ask the catalog in the words it uses",
+      "start": 194.512,
+      "end": 242.178,
+      "duration": 47.666
+    },
+    {
+      "id": "s05",
+      "title": "Design: rewrite, expand, then diagnose",
+      "start": 242.178,
+      "end": 297.524,
+      "duration": 55.346
+    },
+    {
+      "id": "s06",
+      "title": "The rewrite table, line by line",
+      "start": 297.524,
+      "end": 378.157,
+      "duration": 80.633
+    },
+    {
+      "id": "s07",
+      "title": "Reranking cannot recover a missing chunk, then the rewrite finds it",
+      "start": 378.157,
+      "end": 437.343,
+      "duration": 59.186
+    },
+    {
+      "id": "s08",
+      "title": "Multi-query expansion fuses the wordings",
+      "start": 437.343,
+      "end": 508.049,
+      "duration": 70.706
+    },
+    {
+      "id": "s09",
+      "title": "The diagnosis checklist, line by line",
+      "start": 508.049,
+      "end": 595.709,
+      "duration": 87.66
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "start": 595.709,
+      "end": 614.588,
+      "duration": 18.879
+    },
+    {
+      "id": "s11",
+      "title": "An admin stock list can tie the answer, then pytest",
+      "start": 614.588,
+      "end": 688.507,
+      "duration": 73.919
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 688.507,
+      "end": 749.287,
+      "duration": 60.78
+    },
+    {
+      "id": "s13",
+      "title": "Recap and the Stage 4 challenge",
+      "start": 749.287,
+      "end": 826.079,
+      "duration": 76.793
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 826.079,
+      "end": 834.718,
+      "duration": 8.639
+    }
+  ]
+}

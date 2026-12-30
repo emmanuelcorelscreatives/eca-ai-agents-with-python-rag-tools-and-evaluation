@@ -1,0 +1,295 @@
+===== c01.cmd: nl -ba chunks/chunks.json | sed -n "1,36p" =====
+     1	[
+     2	  {
+     3	    "chunk_id": "vpn-remote",
+     4	    "source": "VPN-POLICY-2027",
+     5	    "text": "To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com.",
+     6	    "allowed_roles": [
+     7	      "employee",
+     8	      "contractor",
+     9	      "admin"
+    10	    ],
+    11	    "updated": "2027-01-05"
+    12	  },
+    13	  {
+    14	    "chunk_id": "vpn-split",
+    15	    "source": "VPN-POLICY-2027",
+    16	    "text": "Split tunneling is disabled on the VPN.",
+    17	    "allowed_roles": [
+    18	      "employee",
+    19	      "contractor",
+    20	      "admin"
+    21	    ],
+    22	    "updated": "2027-01-05"
+    23	  },
+    24	  {
+    25	    "chunk_id": "vpn-mfa",
+    26	    "source": "VPN-POLICY-2027",
+    27	    "text": "Multi-factor authentication is required for every VPN connection before the tunnel opens.",
+    28	    "allowed_roles": [
+    29	      "employee",
+    30	      "contractor",
+    31	      "admin"
+    32	    ],
+    33	    "updated": "2027-01-05"
+    34	  },
+    35	  {
+    36	    "chunk_id": "vpn-breakglass",
+===== c02.cmd: nl -ba chunks/chunks.json | sed -n "108,138p" =====
+   108	  {
+   109	    "chunk_id": "laptop-loaner",
+   110	    "source": "EQUIPMENT-2027",
+   111	    "text": "Temporary workers receive loaner laptops only after signing equipment forms.",
+   112	    "allowed_roles": [
+   113	      "employee",
+   114	      "contractor",
+   115	      "admin"
+   116	    ],
+   117	    "updated": "2027-01-06"
+   118	  },
+   119	  {
+   120	    "chunk_id": "laptop-request-log",
+   121	    "source": "EQUIPMENT-HELPDESK-2027",
+   122	    "text": "Contractor requests for a spare computer are logged by the help desk.",
+   123	    "allowed_roles": [
+   124	      "employee",
+   125	      "contractor",
+   126	      "admin"
+   127	    ],
+   128	    "updated": "2027-01-07"
+   129	  },
+   130	  {
+   131	    "chunk_id": "laptop-admin-stock",
+   132	    "source": "EQUIPMENT-ADMIN-2027",
+   133	    "text": "Administrators keep the loaner laptop stock list and approve equipment exceptions.",
+   134	    "allowed_roles": [
+   135	      "admin"
+   136	    ],
+   137	    "updated": "2027-01-08"
+   138	  }
+===== c03.cmd: uv run python -m rewrite.demo --view original --role contractor =====
+query: Can a contractor borrow a spare computer?
+role: contractor
+corpus chunks: 13
+eligible before ranking: 9
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025, laptop-admin-stock
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+ORIGINAL 1 laptop-request-log | boosted=0.0323 | from=bm25:1 | Contractor requests for a spare computer are logged by the help desk.
+ORIGINAL 2 wifi-visitor | boosted=0.0310 | from=bm25:3 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+ORIGINAL 3 printer-queue | boosted=0.0291 | from=bm25:2 | If a print job stays in the queue, cancel that job or restart the print spooler.
+ORIGINAL RESULT: laptop-loaner is absent from the original result list
+ORIGINAL RESULT: laptop-request-log is first for the original query
+===== c04.cmd: uv run python -m rewrite.demo --view rerank --role contractor =====
+query: Can a contractor borrow a spare computer?
+role: contractor
+corpus chunks: 13
+eligible before ranking: 9
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025, laptop-admin-stock
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+candidate order before reranking:
+CANDIDATE 1 laptop-request-log | boosted=0.0323 | from=bm25:1 | Contractor requests for a spare computer are logged by the help desk.
+CANDIDATE 2 wifi-visitor | boosted=0.0310 | from=bm25:3 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+CANDIDATE 3 printer-queue | boosted=0.0291 | from=bm25:2 | If a print job stays in the queue, cancel that job or restart the print spooler.
+order after cross-encoder reranking:
+RERANK 1 laptop-request-log | pair_score=3.0 | was_candidate=1 | Contractor requests for a spare computer are logged by the help desk.
+RERANK 2 wifi-visitor | pair_score=0.0 | was_candidate=2 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+RERANK 3 printer-queue | pair_score=0.0 | was_candidate=3 | If a print job stays in the queue, cancel that job or restart the print spooler.
+RERANK RESULT: laptop-loaner is still absent, because reranking only reorders the shortlist
+===== c05.cmd: nl -ba src/rewrite/rewrite.py | sed -n "1,21p" =====
+     1	"""Deterministic query rewriting and multi-query expansion.
+     2	
+     3	The user asks in everyday words. The policy uses different words.
+     4	A rewrite maps the user's wording onto the vocabulary of the documents,
+     5	then the same Lesson 16 pipeline retrieves again.
+     6	
+     7	This lab uses a small replacement table, not a language model.
+     8	A production system would replace rewrite_query() with a local model or
+     9	an API call that proposes rewrites, and keep the role filter, retrieval,
+    10	multi-query fusion, and the diagnosis checklist.
+    11	
+    12	Replacements for the spare-computer question:
+    13	- contractor -> temporary worker
+    14	- borrow -> receive
+    15	- spare computer -> loaner laptop
+    16	
+    17	Multi-query expansion keeps the original query and adds the rewrite plus
+    18	a short policy-vocabulary query. Each query is retrieved separately.
+    19	The ranked lists are fused with reciprocal rank fusion, so a chunk that
+    20	one wording missed can still rise when another wording finds it.
+    21	"""
+===== c06.cmd: nl -ba src/rewrite/rewrite.py | sed -n "29,70p" =====
+    29	ORIGINAL = "Can a contractor borrow a spare computer?"
+    30	EXPECTED = "laptop-loaner"
+    31	
+    32	REPLACEMENTS = (
+    33	    ("spare computer", "loaner laptop"),
+    34	    ("contractor", "temporary worker"),
+    35	    ("borrow", "receive"),
+    36	)
+    37	
+    38	EXPANSIONS = {
+    39	    "spare": (
+    40	        ORIGINAL,
+    41	        "Can a temporary worker receive a loaner laptop?",
+    42	        "loaner laptop equipment form",
+    43	    ),
+    44	}
+    45	
+    46	
+    47	def rewrite_query(query: str) -> tuple[str, list[str]]:
+    48	    rewritten = query
+    49	    applied = []
+    50	    lowered = rewritten.lower()
+    51	    for source, target in REPLACEMENTS:
+    52	        if source in lowered:
+    53	            start = lowered.index(source)
+    54	            rewritten = rewritten[:start] + target + rewritten[start + len(source):]
+    55	            lowered = rewritten.lower()
+    56	            applied.append(f"{source} -> {target}")
+    57	    return rewritten, applied
+    58	
+    59	
+    60	def retrieve(query: str, role: str) -> tuple[list[dict], list[dict], list[dict]]:
+    61	    chunks = load_chunks()
+    62	    eligible = allowed_for_role(chunks, role)
+    63	    lexical = bm25_scores(query, eligible)
+    64	    dense = dense_scores(query, eligible)
+    65	    fused = reciprocal_rank_fusion([(lexical, "bm25"), (dense, "cosine")])
+    66	    boosted = apply_freshness(fused, eligible)
+    67	    return chunks, eligible, boosted
+    68	
+    69	
+    70	def fuse_query_lists(named_lists: list[tuple[str, list[dict]]]) -> list[dict]:
+===== c07.cmd: uv run python -m rewrite.demo --view rewrite --role contractor =====
+original query: Can a contractor borrow a spare computer?
+replacements: spare computer -> loaner laptop; contractor -> temporary worker; borrow -> receive
+rewritten query: Can a temporary worker receive a loaner laptop?
+query: Can a temporary worker receive a loaner laptop?
+role: contractor
+corpus chunks: 13
+eligible before ranking: 9
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025, laptop-admin-stock
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+REWRITE 1 laptop-loaner | boosted=0.0322 | from=bm25:1 | Temporary workers receive loaner laptops only after signing equipment forms.
+REWRITE 2 laptop-request-log | boosted=0.0318 | from=bm25:2 | Contractor requests for a spare computer are logged by the help desk.
+REWRITE 3 wifi-visitor | boosted=0.0305 | from=bm25:4 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+REWRITE 4 printer-queue | boosted=0.0287 | from=bm25:3 | If a print job stays in the queue, cancel that job or restart the print spooler.
+REWRITE RESULT: laptop-loaner is rank 1 for the rewritten query
+===== c08.cmd: uv run python -m rewrite.demo --view multi --role contractor =====
+query: Can a contractor borrow a spare computer?
+role: contractor
+corpus chunks: 13
+eligible before ranking: 9
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025, laptop-admin-stock
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+q1: Can a contractor borrow a spare computer?
+  laptop-loaner absent
+  first: laptop-request-log
+q2: Can a temporary worker receive a loaner laptop?
+  laptop-loaner rank 1
+  first: laptop-loaner
+q3: loaner laptop equipment form
+  laptop-loaner rank 1
+  first: laptop-loaner
+multi-query fusion:
+MULTI 1 laptop-loaner | rrf=0.0328 | from=q2:1,q3:1 | Temporary workers receive loaner laptops only after signing equipment forms.
+MULTI 2 laptop-request-log | rrf=0.0325 | from=q1:1,q2:2 | Contractor requests for a spare computer are logged by the help desk.
+MULTI 3 wifi-visitor | rrf=0.0320 | from=q1:2,q2:3 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+MULTI 4 printer-queue | rrf=0.0315 | from=q1:3,q2:4 | If a print job stays in the queue, cancel that job or restart the print spooler.
+MULTI RESULT: laptop-loaner ranks first after multi-query fusion
+===== c09.cmd: nl -ba src/rewrite/diagnose.py | sed -n "1,20p" =====
+     1	"""Retrieval-failure diagnosis checklist.
+     2	
+     3	When the right chunk is missing, do not guess. Check these causes in order:
+     4	
+     5	1. corpus: is the expected chunk in the corpus at all?
+     6	2. access: did the role filter remove it before ranking?
+     7	3. vocabulary: does the original query share any content terms with it?
+     8	4. retrieved: is it absent from the original result list?
+     9	5. cutoff: was it retrieved, but dropped by the candidate cutoff?
+    10	6. lookalike: did another chunk share the user's words and take rank 1?
+    11	7. rewrite: does the rewritten query retrieve the expected chunk?
+    12	
+    13	The first failing cause that explains the miss is the diagnosis.
+    14	A missing chunk is a recall problem. Reranking cannot repair it,
+    15	because the reranker only reorders chunks it receives.
+    16	"""
+    17	
+    18	from rewrite.access import allowed_for_role, denied_for_role
+    19	from rewrite.bm25 import load_chunks, tokenize
+    20	from rewrite.rewrite import EXPECTED, ORIGINAL, retrieve, rewrite_query
+===== c10.cmd: uv run python -m rewrite.demo --view diagnose --role contractor =====
+original query: Can a contractor borrow a spare computer?
+role: contractor
+expected chunk: laptop-loaner
+CHECK 1 corpus: laptop-loaner is in the corpus
+CHECK 2 access: laptop-loaner is eligible for this role
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025, laptop-admin-stock
+CHECK 3 vocabulary: original query shares content terms with laptop-loaner: none
+CHECK 4 retrieved: laptop-loaner is absent from the original result list
+CHECK 5 cutoff: not the cause, because the chunk was not retrieved
+CHECK 6 lookalike: laptop-request-log is first and shares computer,contractor,spare
+rewritten query: Can a temporary worker receive a loaner laptop?
+CHECK 7 rewrite: rewritten query retrieves laptop-loaner at rank 1
+DIAGNOSIS RESULT: vocabulary mismatch
+===== c11.cmd: uv run pytest -v =====
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-04/lesson-17/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-04/lesson-17
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 8 items
+
+tests/test_rewrite.py::test_original_query_misses_the_loaner_rule PASSED [ 12%]
+tests/test_rewrite.py::test_reranker_cannot_recover_the_missing_chunk PASSED [ 25%]
+tests/test_rewrite.py::test_rewrite_maps_spare_computer_to_loaner_laptop PASSED [ 37%]
+tests/test_rewrite.py::test_rewritten_query_retrieves_the_loaner_rule_first PASSED [ 50%]
+tests/test_rewrite.py::test_multi_query_fusion_puts_the_loaner_rule_first PASSED [ 62%]
+tests/test_rewrite.py::test_diagnosis_names_vocabulary_mismatch PASSED   [ 75%]
+tests/test_rewrite.py::test_contractor_cannot_read_admin_stock_but_that_is_not_the_miss PASSED [ 87%]
+tests/test_rewrite.py::test_unknown_role_is_rejected PASSED              [100%]
+
+============================== 8 passed in 0.01s ===============================
+===== c12.cmd: uv run python -m rewrite.demo --view diagnose --role admin =====
+original query: Can a contractor borrow a spare computer?
+role: admin
+expected chunk: laptop-loaner
+CHECK 1 corpus: laptop-loaner is in the corpus
+CHECK 2 access: laptop-loaner is eligible for this role
+removed before ranking: none
+CHECK 3 vocabulary: original query shares content terms with laptop-loaner: none
+CHECK 4 retrieved: laptop-loaner is absent from the original result list
+CHECK 5 cutoff: not the cause, because the chunk was not retrieved
+CHECK 6 lookalike: laptop-request-log is first and shares computer,contractor,spare
+rewritten query: Can a temporary worker receive a loaner laptop?
+CHECK 7 rewrite: rewritten query retrieves laptop-loaner at rank 1
+DIAGNOSIS RESULT: vocabulary mismatch
+===== c13.cmd: uv run python -m rewrite.demo --view multi --role admin =====
+query: Can a contractor borrow a spare computer?
+role: admin
+corpus chunks: 13
+eligible before ranking: 13
+removed before ranking: none
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+q1: Can a contractor borrow a spare computer?
+  laptop-loaner absent
+  first: laptop-request-log
+q2: Can a temporary worker receive a loaner laptop?
+  laptop-loaner rank 1
+  first: laptop-loaner
+q3: loaner laptop equipment form
+  laptop-loaner rank 2
+  first: laptop-admin-stock
+multi-query fusion:
+MULTI 1 laptop-admin-stock | rrf=0.0325 | from=q2:2,q3:1 | Administrators keep the loaner laptop stock list and approve equipment exceptions.
+MULTI 2 laptop-loaner | rrf=0.0325 | from=q2:1,q3:2 | Temporary workers receive loaner laptops only after signing equipment forms.
+MULTI 3 laptop-request-log | rrf=0.0320 | from=q1:1,q2:4 | Contractor requests for a spare computer are logged by the help desk.
+MULTI 4 vpn-breakglass | rrf=0.0320 | from=q1:2,q2:3 | Administrators can start a break-glass VPN session from home with the emergency remote gateway key.
+MULTI 5 wifi-visitor | rrf=0.0313 | from=q1:3,q2:5 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+MULTI RESULT: laptop-loaner is rank 2 after multi-query fusion

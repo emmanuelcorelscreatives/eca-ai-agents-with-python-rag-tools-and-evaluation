@@ -1,0 +1,877 @@
+1
+00:00:00,000 --> 00:00:03,620
+A contractor asks, can a contractor borrow a spare computer?
+
+2
+00:00:04,820 --> 00:00:07,240
+The Lesson 16 pipeline filters by role,
+
+3
+00:00:08,080 --> 00:00:14,600
+fuses BM25 with the dense ranking, applies the freshness boost, and reranks the
+shortlist.
+
+4
+00:00:15,500 --> 00:00:20,860
+The first result is laptop-request-log, boosted 0.0323.
+
+5
+00:00:21,700 --> 00:00:26,040
+That chunk says contractor requests for a spare computer are logged by the help
+desk.
+
+6
+00:00:26,040 --> 00:00:33,200
+It repeats contractor, spare, and computer, but it never says how a temporary worker
+receives a loaner laptop.
+
+7
+00:00:34,060 --> 00:00:36,500
+The chunk that answers is laptop-loaner.
+
+8
+00:00:37,060 --> 00:00:41,360
+It says temporary workers receive loaner laptops only after signing equipment forms.
+
+9
+00:00:42,280 --> 00:00:44,720
+That answer is absent from the original result list.
+
+10
+00:00:45,520 --> 00:00:47,880
+The words in the question never met the words in the policy.
+
+11
+00:00:48,560 --> 00:00:49,240
+Welcome back.
+
+12
+00:00:49,860 --> 00:00:55,560
+I am Emmanuel Corels, and this is Lesson 17 of AI Agents with Python 2027.
+
+13
+00:00:56,520 --> 00:01:02,420
+The lab lives in the course repository, in stages, stage 04, lesson 17.
+
+14
+00:01:03,160 --> 00:01:11,320
+It builds on Lesson 14 hybrid retrieval, Lesson 15 access control and freshness, and
+Lesson 16 cross encoder reranking.
+
+15
+00:01:12,320 --> 00:01:13,940
+This lesson closes Stage 4.
+
+16
+00:01:14,680 --> 00:01:21,140
+We keep the role filter before ranking, reciprocal rank fusion, the freshness boost,
+and the reranker.
+
+17
+00:01:21,860 --> 00:01:28,080
+Then we rewrite the query, expand it into several queries, and diagnose why
+retrieval missed the right chunk.
+
+18
+00:01:28,980 --> 00:01:31,040
+A rewrite changes the wording before search.
+
+19
+00:01:31,740 --> 00:01:37,880
+Multi query expansion keeps the original wording and adds other wordings, then fuses
+their ranked lists.
+
+20
+00:01:38,700 --> 00:01:46,280
+The diagnosis checklist separates a missing document, a role filter, a vocabulary
+mismatch, a cutoff, and a lookalike.
+
+21
+00:01:47,000 --> 00:01:53,740
+In this lab the rewrite is a deterministic replacement table, and we will say
+exactly how that maps to a production rewriter.
+
+22
+00:01:54,480 --> 00:01:56,580
+Start with the new chunks in the lesson folder.
+
+23
+00:01:57,460 --> 00:02:10,380
+Lines 108 through 138 of chunks dot json add laptop-loaner, laptop-request-log, and
+laptop-admin-stock. laptop-loaner
+
+24
+00:02:11,260 --> 00:02:13,180
+is the equipment rule.
+
+25
+00:02:13,760 --> 00:02:18,580
+laptop-request-log is a help desk note about logging spare computer requests.
+
+26
+00:02:19,180 --> 00:02:24,020
+laptop-admin-stock is an administrator stock list, and only admin may read it.
+
+27
+00:02:24,580 --> 00:02:26,440
+Now run the original view for a contractor.
+
+28
+00:02:27,400 --> 00:02:30,240
+The query is, can a contractor borrow a spare computer?
+
+29
+00:02:31,260 --> 00:02:32,520
+The corpus has 13 chunks.
+
+30
+00:02:33,460 --> 00:02:34,900
+Eligible before ranking is 9.
+
+31
+00:02:35,460 --> 00:02:43,520
+Removed before ranking is vpn-breakglass, wifi-staff, wifi-staff-2025, and
+laptop-admin-stock.
+
+32
+00:02:44,200 --> 00:02:48,440
+Original 1 is laptop-request-log, boosted 0.0323.
+
+33
+00:02:49,060 --> 00:02:53,140
+Original 2 is wifi-visitor, boosted 0.0310.
+
+34
+00:02:53,920 --> 00:02:57,560
+Original 3 is printer-queue, boosted 0.0291.
+
+35
+00:02:58,560 --> 00:03:02,880
+The original result says laptop-loaner is absent from the original result list,
+
+36
+00:03:02,880 --> 00:03:05,060
+and laptop-request-log is first.
+
+37
+00:03:05,760 --> 00:03:07,220
+The log matched the user's words.
+
+38
+00:03:07,900 --> 00:03:13,700
+The policy used temporary workers, loaner laptops, and equipment forms, so it never
+entered the list.
+
+39
+00:03:14,420 --> 00:03:17,940
+Think of a library catalog that files a book under loaner laptop.
+
+40
+00:03:18,900 --> 00:03:20,440
+A reader asks for a spare computer.
+
+41
+00:03:21,700 --> 00:03:23,580
+The clerk searches the words the reader used.
+
+42
+00:03:24,580 --> 00:03:27,720
+The catalog card for loaner laptop does not contain spare computer,
+
+43
+00:03:28,380 --> 00:03:30,080
+so that card stays in the drawer.
+
+44
+00:03:30,080 --> 00:03:36,340
+A different card, the help desk log, does contain spare computer, so it comes back
+first.
+
+45
+00:03:37,100 --> 00:03:38,840
+The book was never missing from the library.
+
+46
+00:03:39,640 --> 00:03:41,440
+The question used a different name for it.
+
+47
+00:03:42,140 --> 00:03:46,780
+If the clerk rewrites spare computer as loaner laptop, the right card comes out.
+
+48
+00:03:47,380 --> 00:03:52,560
+If the clerk searches both wordings and combines the slips, the right card can still
+rise even
+
+49
+00:03:52,560 --> 00:03:54,140
+when the original wording missed it.
+
+50
+00:03:54,900 --> 00:03:56,160
+Rewriting changes the question.
+
+51
+00:03:56,720 --> 00:04:01,340
+It does not change the role filter, and it does not invent a document that is not in
+the catalog.
+
+52
+00:04:02,200 --> 00:04:06,240
+The design keeps the Lesson 16 order and adds three steps around the query.
+
+53
+00:04:07,060 --> 00:04:10,180
+First, run the original query through the role filter,
+
+54
+00:04:10,740 --> 00:04:15,640
+BM25, the dense ranking, fusion, and the freshness boost.
+
+55
+00:04:16,360 --> 00:04:21,600
+Second, if the right chunk is missing, rewrite the query into the vocabulary of the
+documents.
+
+56
+00:04:22,700 --> 00:04:25,160
+Third, expand the question into several queries:
+
+57
+00:04:25,720 --> 00:04:29,020
+the original, the rewrite, and a short policy phrase.
+
+58
+00:04:29,660 --> 00:04:30,900
+Retrieve each one separately.
+
+59
+00:04:31,780 --> 00:04:35,120
+Fourth, fuse those ranked lists with reciprocal rank fusion,
+
+60
+00:04:35,820 --> 00:04:37,720
+the same fusion idea from Lesson 14,
+
+61
+00:04:38,420 --> 00:04:41,780
+now across queries instead of across BM25 and dense ranks.
+
+62
+00:04:42,800 --> 00:04:46,960
+Fifth, walk the diagnosis checklist before changing the cutoff or the reranker.
+
+63
+00:04:47,460 --> 00:04:52,180
+Reranking cannot recover laptop-loaner here, because that chunk never reached the
+shortlist.
+
+64
+00:04:52,180 --> 00:04:56,960
+The fix is to change the query, not to rescore a list that does not contain the
+answer.
+
+65
+00:04:57,600 --> 00:04:59,420
+Open the top of rewrite dot py.
+
+66
+00:05:00,360 --> 00:05:05,560
+The docstring says the user asks in everyday words, and the policy uses different
+words.
+
+67
+00:05:06,380 --> 00:05:09,780
+A rewrite maps the user's wording onto the vocabulary of the documents,
+
+68
+00:05:10,580 --> 00:05:13,100
+then the same Lesson 16 pipeline retrieves again.
+
+69
+00:05:14,080 --> 00:05:17,540
+This lab uses a small replacement table, not a language model.
+
+70
+00:05:18,300 --> 00:05:20,460
+Now look at lines 29 through 57.
+
+71
+00:05:21,340 --> 00:05:23,380
+ORIGINAL is the spare computer question.
+
+72
+00:05:24,180 --> 00:05:25,720
+EXPECTED is laptop-loaner. REPLACEMENTS
+
+73
+00:05:26,300 --> 00:05:27,940
+lists three pairs.
+
+74
+00:05:28,660 --> 00:05:30,460
+spare computer becomes loaner laptop.
+
+75
+00:05:31,100 --> 00:05:32,880
+contractor becomes temporary worker.
+
+76
+00:05:33,560 --> 00:05:34,560
+borrow becomes receive.
+
+77
+00:05:35,460 --> 00:05:40,300
+The longer phrase is replaced first, so spare computer is rewritten before a shorter
+word could
+
+78
+00:05:40,300 --> 00:05:40,620
+interfere.
+
+79
+00:05:41,580 --> 00:05:43,000
+EXPANSIONS keeps three queries:
+
+80
+00:05:43,720 --> 00:05:45,340
+the original, the rewritten question,
+
+81
+00:05:45,340 --> 00:05:49,520
+can a temporary worker receive a loaner laptop, and the short phrase,
+
+82
+00:05:49,840 --> 00:05:51,500
+loaner laptop equipment form.
+
+83
+00:05:52,120 --> 00:05:57,520
+rewrite query copies the query, lowercases a working copy, and walks the replacement
+table.
+
+84
+00:05:58,240 --> 00:06:03,200
+When a source phrase is present, it replaces that span in the original text and
+records the
+
+85
+00:06:03,200 --> 00:06:03,520
+replacement.
+
+86
+00:06:04,340 --> 00:06:07,840
+It returns the rewritten query and the list of replacements that applied.
+
+87
+00:06:08,580 --> 00:06:14,520
+retrieve then runs the role filter, BM25, the dense ranking, reciprocal rank fusion,
+
+88
+00:06:14,520 --> 00:06:17,600
+and the freshness boost on whatever query it receives.
+
+89
+00:06:18,200 --> 00:06:21,360
+Run the rerank view for the contractor and the original question.
+
+90
+00:06:22,440 --> 00:06:26,340
+Before reranking, candidate 1 is laptop-request-log.
+
+91
+00:06:27,100 --> 00:06:31,040
+After reranking, rerank 1 is still laptop-request-log, pair
+
+92
+00:06:31,760 --> 00:06:34,420
+score 3.0, was candidate 1.
+
+93
+00:06:35,380 --> 00:06:38,060
+The rerank result says laptop-loaner is still absent,
+
+94
+00:06:38,800 --> 00:06:40,860
+because reranking only reorders the shortlist.
+
+95
+00:06:41,740 --> 00:06:43,660
+The reranker did not reject the loaner rule.
+
+96
+00:06:44,220 --> 00:06:46,160
+The loaner rule was never handed to it.
+
+97
+00:06:46,840 --> 00:06:48,160
+Now run the rewrite view.
+
+98
+00:06:48,880 --> 00:06:53,340
+The replacements are spare computer to loaner laptop, contractor to temporary
+worker,
+
+99
+00:06:53,880 --> 00:06:54,860
+and borrow to receive.
+
+100
+00:06:55,800 --> 00:06:59,500
+The rewritten query is, can a temporary worker receive a loaner laptop?
+
+101
+00:07:00,340 --> 00:07:04,060
+Rewrite 1 is laptop-loaner, boosted 0.0322.
+
+102
+00:07:04,840 --> 00:07:08,880
+Rewrite 2 is laptop-request-log, boosted 0.0318.
+
+103
+00:07:09,600 --> 00:07:13,400
+The rewrite result says laptop-loaner is rank 1 for the rewritten query.
+
+104
+00:07:14,240 --> 00:07:16,560
+Changing the words changed what retrieval could find.
+
+105
+00:07:17,400 --> 00:07:18,920
+A single rewrite can be wrong.
+
+106
+00:07:19,760 --> 00:07:22,160
+Multi query expansion keeps the original wording,
+
+107
+00:07:22,880 --> 00:07:27,140
+so a useful original hit is not thrown away, and it adds the other wordings.
+
+108
+00:07:27,860 --> 00:07:29,680
+Run the multi view for the contractor.
+
+109
+00:07:30,840 --> 00:07:34,440
+q1 is the original question, and laptop-loaner is absent.
+
+110
+00:07:35,440 --> 00:07:37,520
+Its first hit is laptop-request-log.
+
+111
+00:07:38,240 --> 00:07:42,360
+q2 is the rewritten question, and laptop-loaner is rank 1.
+
+112
+00:07:43,000 --> 00:07:47,820
+q3 is loaner laptop equipment form, and laptop-loaner is rank 1.
+
+113
+00:07:48,220 --> 00:07:50,840
+Multi query fusion then combines those lists.
+
+114
+00:07:51,560 --> 00:07:58,840
+MULTI 1 is laptop-loaner, rrf 0.0328, from q2 rank 1 and q3 rank 1.
+
+115
+00:07:59,240 --> 00:08:06,660
+MULTI 2 is laptop-request-log, rrf 0.0325, from q1 rank 1 and q2 rank 2.
+
+116
+00:08:06,660 --> 00:08:11,180
+MULTI 3 is wifi-visitor, rrf 0.0320.
+
+117
+00:08:11,920 --> 00:08:15,540
+MULTI 4 is printer-queue, rrf 0.0315.
+
+118
+00:08:16,440 --> 00:08:19,980
+The multi result says laptop-loaner ranks first after multi query fusion.
+
+119
+00:08:20,680 --> 00:08:22,820
+The original query still contributed the log.
+
+120
+00:08:23,420 --> 00:08:27,540
+The two policy wordings contributed the answer, and fusion put the answer first.
+
+121
+00:08:27,940 --> 00:08:29,820
+Open the top of diagnose dot py.
+
+122
+00:08:30,740 --> 00:08:33,040
+When the right chunk is missing, do not guess.
+
+123
+00:08:33,760 --> 00:08:35,060
+Check these causes in order.
+
+124
+00:08:35,780 --> 00:08:39,760
+One, corpus: is the expected chunk in the corpus at all?
+
+125
+00:08:40,760 --> 00:08:41,560
+Two, access:
+
+126
+00:08:42,420 --> 00:08:44,280
+did the role filter remove it before ranking?
+
+127
+00:08:45,200 --> 00:08:46,340
+Three, vocabulary:
+
+128
+00:08:47,240 --> 00:08:49,900
+does the original query share any content terms with it?
+
+129
+00:08:50,660 --> 00:08:51,740
+Four, retrieved:
+
+130
+00:08:52,380 --> 00:08:54,300
+is it absent from the original result list?
+
+131
+00:08:55,140 --> 00:08:56,120
+Five, cutoff:
+
+132
+00:08:56,680 --> 00:08:59,560
+was it retrieved, but dropped by the candidate cutoff?
+
+133
+00:09:00,000 --> 00:09:01,160
+Six, lookalike:
+
+134
+00:09:01,720 --> 00:09:04,820
+did another chunk share the user's words and take rank 1?
+
+135
+00:09:05,420 --> 00:09:06,620
+Seven, rewrite:
+
+136
+00:09:07,160 --> 00:09:09,580
+does the rewritten query retrieve the expected chunk?
+
+137
+00:09:10,340 --> 00:09:13,160
+The first failing cause that explains the miss is the diagnosis.
+
+138
+00:09:14,180 --> 00:09:16,140
+Now run the diagnose view for the contractor.
+
+139
+00:09:17,000 --> 00:09:19,780
+Check 1 says laptop-loaner is in the corpus.
+
+140
+00:09:20,280 --> 00:09:23,340
+Check 2 says laptop-loaner is eligible for this role.
+
+141
+00:09:24,200 --> 00:09:26,900
+Removed before ranking still includes laptop-admin-stock,
+
+142
+00:09:27,400 --> 00:09:28,580
+but that is a different chunk.
+
+143
+00:09:29,220 --> 00:09:33,000
+Check 3 says the original query shares content terms with laptop-loaner:
+
+144
+00:09:33,280 --> 00:09:33,500
+none.
+
+145
+00:09:34,040 --> 00:09:37,660
+Check 4 says laptop-loaner is absent from the original result list.
+
+146
+00:09:38,220 --> 00:09:40,320
+Check 5 says the cutoff is not the cause,
+
+147
+00:09:40,820 --> 00:09:42,080
+because the chunk was not retrieved.
+
+148
+00:09:42,960 --> 00:09:46,220
+Check 6 says laptop-request-log is first and shares computer,
+
+149
+00:09:46,960 --> 00:09:47,880
+contractor, and spare.
+
+150
+00:09:48,540 --> 00:09:52,240
+Check 7 says the rewritten query retrieves laptop-loaner at rank 1.
+
+151
+00:09:52,880 --> 00:09:54,940
+The diagnosis result is vocabulary mismatch.
+
+152
+00:09:55,660 --> 00:09:56,500
+Pause and predict.
+
+153
+00:09:57,600 --> 00:10:00,320
+An administrator can read laptop-admin-stock,
+
+154
+00:10:01,140 --> 00:10:02,480
+the loaner laptop stock list.
+
+155
+00:10:03,280 --> 00:10:06,980
+The next run uses the admin role and the same multi query expansion.
+
+156
+00:10:08,180 --> 00:10:10,660
+Will laptop-loaner still rank first after fusion,
+
+157
+00:10:11,560 --> 00:10:13,940
+or can the admin stock list tie it and move ahead?
+
+158
+00:10:14,560 --> 00:10:16,220
+Here is the multi view for admin.
+
+159
+00:10:17,100 --> 00:10:18,580
+Removed before ranking is none.
+
+160
+00:10:19,640 --> 00:10:23,500
+q1 still misses laptop-loaner, and laptop-request-log is first.
+
+161
+00:10:24,300 --> 00:10:29,100
+q2 puts laptop-loaner at rank 1, and laptop-admin-stock at rank 2.
+
+162
+00:10:29,740 --> 00:10:34,100
+q3 puts laptop-admin-stock first, and laptop-loaner at rank 2.
+
+163
+00:10:34,720 --> 00:10:38,020
+After fusion, MULTI 1 is laptop-admin-stock,
+
+164
+00:10:38,580 --> 00:10:43,600
+rrf 0.0325, from q2 rank 2 and q3 rank 1.
+
+165
+00:10:44,120 --> 00:10:51,240
+MULTI 2 is laptop-loaner, rrf 0.0325, from q2 rank 1 and q3 rank 2.
+
+166
+00:10:51,240 --> 00:10:54,600
+The scores tie, and the tie breaks by chunk id,
+
+167
+00:10:55,320 --> 00:10:57,040
+so laptop-admin-stock comes first.
+
+168
+00:10:57,780 --> 00:11:01,660
+The multi result says laptop-loaner is rank 2 after multi query fusion.
+
+169
+00:11:02,400 --> 00:11:06,000
+The admin diagnosis still says vocabulary mismatch for the original miss,
+
+170
+00:11:06,000 --> 00:11:09,640
+and the rewritten query still retrieves laptop-loaner at rank 1.
+
+171
+00:11:10,240 --> 00:11:12,420
+Expansion recovered the answer into the list,
+
+172
+00:11:12,920 --> 00:11:15,240
+but the role changed which other chunks could compete.
+
+173
+00:11:16,240 --> 00:11:16,960
+Then run pytest. Eight
+
+174
+00:11:17,600 --> 00:11:22,040
+tests pass, including the check that the original query misses laptop-loaner,
+
+175
+00:11:22,560 --> 00:11:24,640
+the check that reranking cannot recover it,
+
+176
+00:11:25,100 --> 00:11:27,620
+and the check that the diagnosis names vocabulary mismatch.
+
+177
+00:11:28,480 --> 00:11:29,780
+Production reality check.
+
+178
+00:11:30,520 --> 00:11:33,620
+A production rewriter is often a small language model prompt
+
+179
+00:11:34,160 --> 00:11:38,660
+that proposes one rewrite, or several paraphrases, from the user question.
+
+180
+00:11:39,640 --> 00:11:44,540
+Keep the original query in the expansion, because a rewrite can drift and drop a
+constraint,
+
+181
+00:11:45,180 --> 00:11:47,200
+a product name, or a negation.
+
+182
+00:11:47,940 --> 00:11:54,480
+Fuse the lists, then rerank the fused shortlist with the Lesson 16 pair scorer or a
+learned cross
+
+183
+00:11:54,480 --> 00:11:55,000
+encoder.
+
+184
+00:11:55,800 --> 00:11:59,640
+Do not rewrite a query in a way that asks for a chunk the role cannot read.
+
+185
+00:12:00,400 --> 00:12:05,920
+Log the original query, the rewrites, and the diagnosis, so a miss can be explained
+later.
+
+186
+00:12:07,060 --> 00:12:07,940
+Watch cost and latency:
+
+187
+00:12:08,660 --> 00:12:10,420
+each extra query is another retrieval.
+
+188
+00:12:11,140 --> 00:12:11,880
+And watch ties.
+
+189
+00:12:12,620 --> 00:12:17,340
+When two chunks share the same fusion score, a stable tie break can put a related
+admin
+
+190
+00:12:17,340 --> 00:12:19,120
+note ahead of the rule the user needed.
+
+191
+00:12:19,900 --> 00:12:25,100
+In this lab, replace rewrite query with that model call, and keep the role filter,
+
+192
+00:12:25,560 --> 00:12:28,220
+the multi query fusion, and the diagnosis checklist.
+
+193
+00:12:29,180 --> 00:12:29,600
+Recap.
+
+194
+00:12:30,540 --> 00:12:37,180
+For the contractor spare computer question, the original result list put
+laptop-request-log first,
+
+195
+00:12:37,740 --> 00:12:41,760
+boosted 0.0323, and laptop-loaner was absent.
+
+196
+00:12:42,500 --> 00:12:47,700
+Reranking left laptop-request-log first, because the loaner rule was not in the
+shortlist.
+
+197
+00:12:48,320 --> 00:12:52,680
+The rewrite changed spare computer to loaner laptop, contractor to temporary worker,
+
+198
+00:12:53,280 --> 00:12:54,200
+and borrow to receive.
+
+199
+00:12:55,000 --> 00:12:57,540
+The rewritten query put laptop-loaner at rank 1.
+
+200
+00:12:58,060 --> 00:13:03,220
+Multi query fusion kept the original query, added the rewrite and loaner laptop
+equipment form,
+
+201
+00:13:03,220 --> 00:13:07,440
+and put laptop-loaner first, rrf 0.0328.
+
+202
+00:13:08,100 --> 00:13:11,760
+The diagnosis checklist found the chunk in the corpus, found it eligible,
+
+203
+00:13:12,440 --> 00:13:18,400
+found no shared content terms, found it absent, ruled out the cutoff, and named
+vocabulary mismatch.
+
+204
+00:13:19,180 --> 00:13:26,080
+For admin, the stock list tied laptop-loaner at rrf 0.0325 and ranked first by chunk
+id.
+
+205
+00:13:26,800 --> 00:13:27,740
+Stage 4 is complete:
+
+206
+00:13:27,740 --> 00:13:34,760
+embeddings, hybrid fusion, access control, reranking, and query rewriting with a
+diagnosis checklist.
+
+207
+00:13:35,640 --> 00:13:38,000
+The stage challenge asks you to diagnose another miss,
+
+208
+00:13:38,580 --> 00:13:40,640
+the question, why is my printout stuck,
+
+209
+00:13:41,260 --> 00:13:45,240
+where printer-queue is absent, and to rewrite it toward print job stays in the
+queue.
+
+210
+00:13:45,960 --> 00:13:47,900
+Thanks for learning with us at the Academy.
+
+211
+00:13:48,760 --> 00:13:53,720
+In the next lesson, we enforce span-level citations tied to retrieved chunk IDs.

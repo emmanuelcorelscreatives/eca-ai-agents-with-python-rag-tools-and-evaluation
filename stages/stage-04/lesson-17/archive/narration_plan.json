@@ -1,0 +1,90 @@
+{
+  "lesson": 17,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the right chunk is missing",
+      "visual": "terminal original contractor",
+      "text": "A contractor asks, can a contractor borrow a spare computer? The Lesson 16 pipeline filters by role, fuses BM25 with the dense ranking, applies the freshness boost, and reranks the shortlist. The first result is laptop-request-log, boosted 0.0323. That chunk says contractor requests for a spare computer are logged by the help desk. It repeats contractor, spare, and computer, but it never says how a temporary worker receives a loaner laptop. The chunk that answers is laptop-loaner. It says temporary workers receive loaner laptops only after signing equipment forms. That answer is absent from the original result list. The words in the question never met the words in the policy."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "motion title",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 17 of AI Agents with Python 2027. The lab lives in the course repository, in stages, stage 04, lesson 17. It builds on Lesson 14 hybrid retrieval, Lesson 15 access control and freshness, and Lesson 16 cross encoder reranking. This lesson closes Stage 4. We keep the role filter before ranking, reciprocal rank fusion, the freshness boost, and the reranker. Then we rewrite the query, expand it into several queries, and diagnose why retrieval missed the right chunk. A rewrite changes the wording before search. Multi query expansion keeps the original wording and adds other wordings, then fuses their ranked lists. The diagnosis checklist separates a missing document, a role filter, a vocabulary mismatch, a cutoff, and a lookalike. In this lab the rewrite is a deterministic replacement table, and we will say exactly how that maps to a production rewriter."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the original wording misses the policy",
+      "visual": "terminal chunks and original",
+      "text": "Start with the new chunks in the lesson folder. Lines 108 through 138 of chunks dot json add laptop-loaner, laptop-request-log, and laptop-admin-stock. laptop-loaner is the equipment rule. laptop-request-log is a help desk note about logging spare computer requests. laptop-admin-stock is an administrator stock list, and only admin may read it. Now run the original view for a contractor. The query is, can a contractor borrow a spare computer? The corpus has 13 chunks. Eligible before ranking is 9. Removed before ranking is vpn-breakglass, wifi-staff, wifi-staff-2025, and laptop-admin-stock. Original 1 is laptop-request-log, boosted 0.0323. Original 2 is wifi-visitor, boosted 0.0310. Original 3 is printer-queue, boosted 0.0291. The original result says laptop-loaner is absent from the original result list, and laptop-request-log is first. The log matched the user's words. The policy used temporary workers, loaner laptops, and equipment forms, so it never entered the list."
+    },
+    {
+      "id": "s04",
+      "title": "Ask the catalog in the words it uses",
+      "visual": "motion analogy",
+      "text": "Think of a library catalog that files a book under loaner laptop. A reader asks for a spare computer. The clerk searches the words the reader used. The catalog card for loaner laptop does not contain spare computer, so that card stays in the drawer. A different card, the help desk log, does contain spare computer, so it comes back first. The book was never missing from the library. The question used a different name for it. If the clerk rewrites spare computer as loaner laptop, the right card comes out. If the clerk searches both wordings and combines the slips, the right card can still rise even when the original wording missed it. Rewriting changes the question. It does not change the role filter, and it does not invent a document that is not in the catalog."
+    },
+    {
+      "id": "s05",
+      "title": "Design: rewrite, expand, then diagnose",
+      "visual": "motion design",
+      "text": "The design keeps the Lesson 16 order and adds three steps around the query. First, run the original query through the role filter, BM25, the dense ranking, fusion, and the freshness boost. Second, if the right chunk is missing, rewrite the query into the vocabulary of the documents. Third, expand the question into several queries: the original, the rewrite, and a short policy phrase. Retrieve each one separately. Fourth, fuse those ranked lists with reciprocal rank fusion, the same fusion idea from Lesson 14, now across queries instead of across BM25 and dense ranks. Fifth, walk the diagnosis checklist before changing the cutoff or the reranker. Reranking cannot recover laptop-loaner here, because that chunk never reached the shortlist. The fix is to change the query, not to rescore a list that does not contain the answer."
+    },
+    {
+      "id": "s06",
+      "title": "The rewrite table, line by line",
+      "visual": "terminal rewrite source",
+      "text": "Open the top of rewrite dot py. The docstring says the user asks in everyday words, and the policy uses different words. A rewrite maps the user's wording onto the vocabulary of the documents, then the same Lesson 16 pipeline retrieves again. This lab uses a small replacement table, not a language model. Now look at lines 29 through 57. ORIGINAL is the spare computer question. EXPECTED is laptop-loaner. REPLACEMENTS lists three pairs. spare computer becomes loaner laptop. contractor becomes temporary worker. borrow becomes receive. The longer phrase is replaced first, so spare computer is rewritten before a shorter word could interfere. EXPANSIONS keeps three queries: the original, the rewritten question, can a temporary worker receive a loaner laptop, and the short phrase, loaner laptop equipment form. rewrite query copies the query, lowercases a working copy, and walks the replacement table. When a source phrase is present, it replaces that span in the original text and records the replacement. It returns the rewritten query and the list of replacements that applied. retrieve then runs the role filter, BM25, the dense ranking, reciprocal rank fusion, and the freshness boost on whatever query it receives."
+    },
+    {
+      "id": "s07",
+      "title": "Reranking cannot recover a missing chunk, then the rewrite finds it",
+      "visual": "terminal rerank and rewrite",
+      "text": "Run the rerank view for the contractor and the original question. Before reranking, candidate 1 is laptop-request-log. After reranking, rerank 1 is still laptop-request-log, pair score 3.0, was candidate 1. The rerank result says laptop-loaner is still absent, because reranking only reorders the shortlist. The reranker did not reject the loaner rule. The loaner rule was never handed to it. Now run the rewrite view. The replacements are spare computer to loaner laptop, contractor to temporary worker, and borrow to receive. The rewritten query is, can a temporary worker receive a loaner laptop? Rewrite 1 is laptop-loaner, boosted 0.0322. Rewrite 2 is laptop-request-log, boosted 0.0318. The rewrite result says laptop-loaner is rank 1 for the rewritten query. Changing the words changed what retrieval could find."
+    },
+    {
+      "id": "s08",
+      "title": "Multi-query expansion fuses the wordings",
+      "visual": "terminal multi",
+      "text": "A single rewrite can be wrong. Multi query expansion keeps the original wording, so a useful original hit is not thrown away, and it adds the other wordings. Run the multi view for the contractor. q1 is the original question, and laptop-loaner is absent. Its first hit is laptop-request-log. q2 is the rewritten question, and laptop-loaner is rank 1. q3 is loaner laptop equipment form, and laptop-loaner is rank 1. Multi query fusion then combines those lists. MULTI 1 is laptop-loaner, rrf 0.0328, from q2 rank 1 and q3 rank 1. MULTI 2 is laptop-request-log, rrf 0.0325, from q1 rank 1 and q2 rank 2. MULTI 3 is wifi-visitor, rrf 0.0320. MULTI 4 is printer-queue, rrf 0.0315. The multi result says laptop-loaner ranks first after multi query fusion. The original query still contributed the log. The two policy wordings contributed the answer, and fusion put the answer first."
+    },
+    {
+      "id": "s09",
+      "title": "The diagnosis checklist, line by line",
+      "visual": "terminal diagnose source and run",
+      "text": "Open the top of diagnose dot py. When the right chunk is missing, do not guess. Check these causes in order. One, corpus: is the expected chunk in the corpus at all? Two, access: did the role filter remove it before ranking? Three, vocabulary: does the original query share any content terms with it? Four, retrieved: is it absent from the original result list? Five, cutoff: was it retrieved, but dropped by the candidate cutoff? Six, lookalike: did another chunk share the user's words and take rank 1? Seven, rewrite: does the rewritten query retrieve the expected chunk? The first failing cause that explains the miss is the diagnosis. Now run the diagnose view for the contractor. Check 1 says laptop-loaner is in the corpus. Check 2 says laptop-loaner is eligible for this role. Removed before ranking still includes laptop-admin-stock, but that is a different chunk. Check 3 says the original query shares content terms with laptop-loaner: none. Check 4 says laptop-loaner is absent from the original result list. Check 5 says the cutoff is not the cause, because the chunk was not retrieved. Check 6 says laptop-request-log is first and shares computer, contractor, and spare. Check 7 says the rewritten query retrieves laptop-loaner at rank 1. The diagnosis result is vocabulary mismatch."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "visual": "terminal pause",
+      "text": "Pause and predict. An administrator can read laptop-admin-stock, the loaner laptop stock list. The next run uses the admin role and the same multi query expansion. Will laptop-loaner still rank first after fusion, or can the admin stock list tie it and move ahead?"
+    },
+    {
+      "id": "s11",
+      "title": "An admin stock list can tie the answer, then pytest",
+      "visual": "terminal admin and pytest",
+      "text": "Here is the multi view for admin. Removed before ranking is none. q1 still misses laptop-loaner, and laptop-request-log is first. q2 puts laptop-loaner at rank 1, and laptop-admin-stock at rank 2. q3 puts laptop-admin-stock first, and laptop-loaner at rank 2. After fusion, MULTI 1 is laptop-admin-stock, rrf 0.0325, from q2 rank 2 and q3 rank 1. MULTI 2 is laptop-loaner, rrf 0.0325, from q2 rank 1 and q3 rank 2. The scores tie, and the tie breaks by chunk id, so laptop-admin-stock comes first. The multi result says laptop-loaner is rank 2 after multi query fusion. The admin diagnosis still says vocabulary mismatch for the original miss, and the rewritten query still retrieves laptop-loaner at rank 1. Expansion recovered the answer into the list, but the role changed which other chunks could compete. Then run pytest. Eight tests pass, including the check that the original query misses laptop-loaner, the check that reranking cannot recover it, and the check that the diagnosis names vocabulary mismatch."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "visual": "motion production",
+      "text": "Production reality check. A production rewriter is often a small language model prompt that proposes one rewrite, or several paraphrases, from the user question. Keep the original query in the expansion, because a rewrite can drift and drop a constraint, a product name, or a negation. Fuse the lists, then rerank the fused shortlist with the Lesson 16 pair scorer or a learned cross encoder. Do not rewrite a query in a way that asks for a chunk the role cannot read. Log the original query, the rewrites, and the diagnosis, so a miss can be explained later. Watch cost and latency: each extra query is another retrieval. And watch ties. When two chunks share the same fusion score, a stable tie break can put a related admin note ahead of the rule the user needed. In this lab, replace rewrite query with that model call, and keep the role filter, the multi query fusion, and the diagnosis checklist."
+    },
+    {
+      "id": "s13",
+      "title": "Recap and the Stage 4 challenge",
+      "visual": "recap montage",
+      "text": "Recap. For the contractor spare computer question, the original result list put laptop-request-log first, boosted 0.0323, and laptop-loaner was absent. Reranking left laptop-request-log first, because the loaner rule was not in the shortlist. The rewrite changed spare computer to loaner laptop, contractor to temporary worker, and borrow to receive. The rewritten query put laptop-loaner at rank 1. Multi query fusion kept the original query, added the rewrite and loaner laptop equipment form, and put laptop-loaner first, rrf 0.0328. The diagnosis checklist found the chunk in the corpus, found it eligible, found no shared content terms, found it absent, ruled out the cutoff, and named vocabulary mismatch. For admin, the stock list tied laptop-loaner at rrf 0.0325 and ranked first by chunk id. Stage 4 is complete: embeddings, hybrid fusion, access control, reranking, and query rewriting with a diagnosis checklist. The stage challenge asks you to diagnose another miss, the question, why is my printout stuck, where printer-queue is absent, and to rewrite it toward print job stays in the queue."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "visual": "outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we enforce span-level citations tied to retrieved chunk IDs."
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "schema": "eca_locked_timeline_v1",
+  "fps": 30,
+  "xfade_dur": 0.45,
+  "xfade_frames": 14,
+  "chunk_size": 16,
+  "audio_path": "/workspace/ai-agents-2027/lesson17/audio/lesson17_master.wav",
+  "audio_dur": 834.7185,
+  "transition_sfx_count": 3,
+  "output": "/workspace/ai-agents-2027/lesson17/lesson17_4k.mp4",
+  "master": null,
+  "total_frames": 25042,
+  "chunks": [
+    {
+      "chunk": 0,
+      "first_beat": 0,
+      "last_beat": 15,
+      "start": 0.0,
+      "end": 662.4,
+      "frames": 19872
+    },
+    {
+      "chunk": 1,
+      "first_beat": 16,
+      "last_beat": 20,
+      "start": 662.4,
+      "end": 834.7333,
+      "frames": 5170
+    }
+  ],
+  "beats": [
+    {
+      "idx": 0,
+      "start": 0.0,
+      "end": 19.66,
+      "frame_start": 0,
+      "frame_end": 590,
+      "placed_start": 0.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b01a.mp4",
+      "cue_phrase": "a contractor asks"
+    },
+    {
+      "idx": 1,
+      "start": 19.66,
+      "end": 48.633,
+      "frame_start": 590,
+      "frame_end": 1459,
+      "placed_start": 19.6667,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b01b.mp4",
+      "cue_phrase": "0323 that chunk"
+    },
+    {
+      "idx": 2,
+      "start": 48.633,
+      "end": 114.532,
+      "frame_start": 1459,
+      "frame_end": 3436,
+      "placed_start": 48.6333,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b02.mp4",
+      "cue_phrase": "welcome back i"
+    },
+    {
+      "idx": 3,
+      "start": 114.532,
+      "end": 144.58,
+      "frame_start": 3436,
+      "frame_end": 4337,
+      "placed_start": 114.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b03a.mp4",
+      "cue_phrase": "start with the"
+    },
+    {
+      "idx": 4,
+      "start": 144.58,
+      "end": 194.512,
+      "frame_start": 4337,
+      "frame_end": 5835,
+      "placed_start": 144.5667,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b03b.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 5,
+      "start": 194.512,
+      "end": 242.178,
+      "frame_start": 5835,
+      "frame_end": 7265,
+      "placed_start": 194.5,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b04.mp4",
+      "cue_phrase": "think of a"
+    },
+    {
+      "idx": 6,
+      "start": 242.178,
+      "end": 297.524,
+      "frame_start": 7265,
+      "frame_end": 8926,
+      "placed_start": 242.1667,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b05.mp4",
+      "cue_phrase": "the design keeps"
+    },
+    {
+      "idx": 7,
+      "start": 297.524,
+      "end": 318.3,
+      "frame_start": 8926,
+      "frame_end": 9549,
+      "placed_start": 297.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b06a.mp4",
+      "cue_phrase": "open the top"
+    },
+    {
+      "idx": 8,
+      "start": 318.3,
+      "end": 378.157,
+      "frame_start": 9549,
+      "frame_end": 11345,
+      "placed_start": 318.3,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b06b.mp4",
+      "cue_phrase": "now look at"
+    },
+    {
+      "idx": 9,
+      "start": 378.157,
+      "end": 406.84,
+      "frame_start": 11345,
+      "frame_end": 12205,
+      "placed_start": 378.1667,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b07a.mp4",
+      "cue_phrase": "run the re"
+    },
+    {
+      "idx": 10,
+      "start": 406.84,
+      "end": 437.343,
+      "frame_start": 12205,
+      "frame_end": 13120,
+      "placed_start": 406.8333,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b07b.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 11,
+      "start": 437.343,
+      "end": 508.049,
+      "frame_start": 13120,
+      "frame_end": 15241,
+      "placed_start": 437.3333,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b08.mp4",
+      "cue_phrase": "a single rewrite"
+    },
+    {
+      "idx": 12,
+      "start": 508.049,
+      "end": 554.18,
+      "frame_start": 15241,
+      "frame_end": 16625,
+      "placed_start": 508.0333,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b09a.mp4",
+      "cue_phrase": "open the top"
+    },
+    {
+      "idx": 13,
+      "start": 554.18,
+      "end": 595.709,
+      "frame_start": 16625,
+      "frame_end": 17871,
+      "placed_start": 554.1667,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b09b.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 14,
+      "start": 595.709,
+      "end": 614.588,
+      "frame_start": 17871,
+      "frame_end": 18438,
+      "placed_start": 595.7,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b10.mp4",
+      "cue_phrase": "pause and predict"
+    },
+    {
+      "idx": 15,
+      "start": 614.588,
+      "end": 662.4,
+      "frame_start": 18438,
+      "frame_end": 19872,
+      "placed_start": 614.6,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b11a.mp4",
+      "cue_phrase": "here is the"
+    },
+    {
+      "idx": 16,
+      "start": 662.4,
+      "end": 676.24,
+      "frame_start": 19872,
+      "frame_end": 20287,
+      "placed_start": 662.4,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b11b.mp4",
+      "cue_phrase": "the admin diagnosis"
+    },
+    {
+      "idx": 17,
+      "start": 676.24,
+      "end": 688.507,
+      "frame_start": 20287,
+      "frame_end": 20655,
+      "placed_start": 676.2333,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b11c.mp4",
+      "cue_phrase": "then run pi"
+    },
+    {
+      "idx": 18,
+      "start": 688.507,
+      "end": 749.287,
+      "frame_start": 20655,
+      "frame_end": 22479,
+      "placed_start": 688.5,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b12.mp4",
+      "cue_phrase": "production reality check"
+    },
+    {
+      "idx": 19,
+      "start": 749.287,
+      "end": 826.079,
+      "frame_start": 22479,
+      "frame_end": 24782,
+      "placed_start": 749.3,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b13.mp4",
+      "cue_phrase": "recap for the"
+    },
+    {
+      "idx": 20,
+      "start": 826.079,
+      "end": 834.718,
+      "frame_start": 24782,
+      "frame_end": 25042,
+      "placed_start": 826.0667,
+      "clip_path": "/workspace/ai-agents-2027/lesson17/scenes/b14.mp4",
+      "cue_phrase": "thanks for learning"
+    }
+  ],
+  "assembly_mode": "hard_cut_stream_copy",
+  "act_break_indices": [
+    2,
+    6,
+    14,
+    15
+  ],
+  "assembly_stats": {
+    "copied_beats": 17,
+    "losslessly_trimmed_beats": 0,
+    "normalized_beats": 0,
+    "encoded_frames": 56,
+    "copied_frames": 24986
+  }
+}

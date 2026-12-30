@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 54,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Rewrite, Expand, Then Diagnose",
+   "accent": "Diagnose",
+   "accent_color": "cyan",
+   "subtitle": "Reranking cannot recover a chunk that never arrived"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "orig",
+   "icon": "lucide:search",
+   "color": "orange",
+   "label": "1. Original Query",
+   "sublabel": "laptop-loaner is absent",
+   "t_in": -1,
+   "x": 330,
+   "y": 320,
+   "w": 520,
+   "h": 170
+  },
+  {
+   "id": "rw",
+   "icon": "lucide:pencil",
+   "color": "cyan",
+   "label": "2. Rewrite",
+   "sublabel": "Use the policy vocabulary",
+   "t_in": 8,
+   "x": 960,
+   "y": 320,
+   "w": 520,
+   "h": 170
+  },
+  {
+   "id": "mq",
+   "icon": "lucide:git-merge",
+   "color": "green",
+   "label": "3. Multi-Query Fusion",
+   "sublabel": "Original plus two rewrites",
+   "t_in": 20,
+   "x": 1590,
+   "y": 320,
+   "w": 520,
+   "h": 170
+  },
+  {
+   "id": "dx",
+   "icon": "lucide:clipboard-check",
+   "color": "orange",
+   "label": "4. Diagnosis Checklist",
+   "sublabel": "Corpus, access, vocabulary, cutoff",
+   "t_in": 34,
+   "x": 980,
+   "y": 760,
+   "w": 860,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "orig",
+   "to": "rw",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 8.2
+  },
+  {
+   "from": "rw",
+   "to": "mq",
+   "type": "straight",
+   "color": "green",
+   "t_in": 20.2
+  },
+  {
+   "from": "mq",
+   "to": "dx",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 34.2
+  }
+ ]
+}

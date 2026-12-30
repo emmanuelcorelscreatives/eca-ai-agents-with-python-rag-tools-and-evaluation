@@ -1,0 +1,1 @@
+A contractor asks to borrow a spare computer, and the loaner laptop rule is missing from the results. The help desk log repeats spare computer, but the policy says temporary workers receive loaner laptops. Rewriting the question into those policy words brings laptop-loaner to rank 1. The diagnosis checklist calls the miss a vocabulary mismatch.

@@ -1,0 +1,816 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "A contractor asks to borrow a spare computer, and the loaner laptop rule is missing from the results. The help desk log repeats spare computer, but the policy says temporary workers receive loaner laptops. Rewriting the question into those policy words brings laptop-loaner to rank 1. The diagnosis checklist calls the miss a vocabulary mismatch.",
+  "audio_path": "/workspace/ai-agents-2027/lesson17/audio/lesson17_short.wav",
+  "audio_duration": 22.246,
+  "ass_path": "/workspace/ai-agents-2027/lesson17/short_l17.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson17/short_l17.srt",
+  "alignment_stats": {
+    "total_auth_words": 55,
+    "exact_matches": 55,
+    "bracketed_matches": 0,
+    "interpolated": 0,
+    "exact_ratio": 1.0,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "A",
+      "start": 0.0,
+      "end": 0.32,
+      "match": "exact"
+    },
+    {
+      "word": "contractor",
+      "start": 0.32,
+      "end": 0.62,
+      "match": "exact"
+    },
+    {
+      "word": "asks",
+      "start": 0.62,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 1.16,
+      "end": 1.38,
+      "match": "exact"
+    },
+    {
+      "word": "borrow",
+      "start": 1.38,
+      "end": 1.62,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 1.62,
+      "end": 1.82,
+      "match": "exact"
+    },
+    {
+      "word": "spare",
+      "start": 1.82,
+      "end": 2.0,
+      "match": "exact"
+    },
+    {
+      "word": "computer,",
+      "start": 2.0,
+      "end": 2.28,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.3,
+      "end": 3.34,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.34,
+      "end": 3.44,
+      "match": "exact"
+    },
+    {
+      "word": "loaner",
+      "start": 3.44,
+      "end": 3.76,
+      "match": "exact"
+    },
+    {
+      "word": "laptop",
+      "start": 3.76,
+      "end": 3.98,
+      "match": "exact"
+    },
+    {
+      "word": "rule",
+      "start": 3.98,
+      "end": 4.38,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 4.38,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 4.58,
+      "end": 4.76,
+      "match": "exact"
+    },
+    {
+      "word": "from",
+      "start": 4.76,
+      "end": 5.12,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 5.12,
+      "end": 5.24,
+      "match": "exact"
+    },
+    {
+      "word": "results.",
+      "start": 5.24,
+      "end": 5.52,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 6.54,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "help",
+      "start": 6.58,
+      "end": 6.72,
+      "match": "exact"
+    },
+    {
+      "word": "desk",
+      "start": 6.72,
+      "end": 6.94,
+      "match": "exact"
+    },
+    {
+      "word": "log",
+      "start": 6.94,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "repeats",
+      "start": 7.28,
+      "end": 7.56,
+      "match": "exact"
+    },
+    {
+      "word": "spare",
+      "start": 7.56,
+      "end": 8.02,
+      "match": "exact"
+    },
+    {
+      "word": "computer,",
+      "start": 8.02,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "but",
+      "start": 9.16,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.3,
+      "end": 9.4,
+      "match": "exact"
+    },
+    {
+      "word": "policy",
+      "start": 9.4,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "says",
+      "start": 9.68,
+      "end": 10.04,
+      "match": "exact"
+    },
+    {
+      "word": "temporary",
+      "start": 10.04,
+      "end": 10.48,
+      "match": "exact"
+    },
+    {
+      "word": "workers",
+      "start": 10.48,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "receive",
+      "start": 10.84,
+      "end": 11.4,
+      "match": "exact"
+    },
+    {
+      "word": "loaner",
+      "start": 11.4,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "laptops.",
+      "start": 11.78,
+      "end": 12.04,
+      "match": "exact"
+    },
+    {
+      "word": "Rewriting",
+      "start": 13.06,
+      "end": 13.54,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.54,
+      "end": 13.62,
+      "match": "exact"
+    },
+    {
+      "word": "question",
+      "start": 13.62,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "into",
+      "start": 13.86,
+      "end": 14.2,
+      "match": "exact"
+    },
+    {
+      "word": "those",
+      "start": 14.2,
+      "end": 14.5,
+      "match": "exact"
+    },
+    {
+      "word": "policy",
+      "start": 14.5,
+      "end": 14.82,
+      "match": "exact"
+    },
+    {
+      "word": "words",
+      "start": 14.82,
+      "end": 15.2,
+      "match": "exact"
+    },
+    {
+      "word": "brings",
+      "start": 15.2,
+      "end": 15.92,
+      "match": "exact"
+    },
+    {
+      "word": "laptop-loaner",
+      "start": 15.92,
+      "end": 16.86,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 16.86,
+      "end": 17.02,
+      "match": "exact"
+    },
+    {
+      "word": "rank",
+      "start": 17.02,
+      "end": 17.18,
+      "match": "exact"
+    },
+    {
+      "word": "1.",
+      "start": 17.18,
+      "end": 17.52,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 18.52,
+      "end": 18.58,
+      "match": "exact"
+    },
+    {
+      "word": "diagnosis",
+      "start": 18.58,
+      "end": 18.92,
+      "match": "exact"
+    },
+    {
+      "word": "checklist",
+      "start": 18.92,
+      "end": 19.46,
+      "match": "exact"
+    },
+    {
+      "word": "calls",
+      "start": 19.46,
+      "end": 19.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 19.98,
+      "end": 20.2,
+      "match": "exact"
+    },
+    {
+      "word": "miss",
+      "start": 20.2,
+      "end": 20.38,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 20.38,
+      "end": 20.54,
+      "match": "exact"
+    },
+    {
+      "word": "vocabulary",
+      "start": 20.54,
+      "end": 20.96,
+      "match": "exact"
+    },
+    {
+      "word": "mismatch.",
+      "start": 20.96,
+      "end": 21.4,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.38,
+      "text": "A contractor asks to",
+      "words": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.32,
+          "match": "exact"
+        },
+        {
+          "word": "contractor",
+          "start": 0.32,
+          "end": 0.62,
+          "match": "exact"
+        },
+        {
+          "word": "asks",
+          "start": 0.62,
+          "end": 1.16,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 1.16,
+          "end": 1.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.38,
+      "end": 2.28,
+      "text": "borrow a spare computer,",
+      "words": [
+        {
+          "word": "borrow",
+          "start": 1.38,
+          "end": 1.62,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 1.62,
+          "end": 1.82,
+          "match": "exact"
+        },
+        {
+          "word": "spare",
+          "start": 1.82,
+          "end": 2.0,
+          "match": "exact"
+        },
+        {
+          "word": "computer,",
+          "start": 2.0,
+          "end": 2.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 3.3,
+      "end": 3.98,
+      "text": "and the loaner laptop",
+      "words": [
+        {
+          "word": "and",
+          "start": 3.3,
+          "end": 3.34,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 3.34,
+          "end": 3.44,
+          "match": "exact"
+        },
+        {
+          "word": "loaner",
+          "start": 3.44,
+          "end": 3.76,
+          "match": "exact"
+        },
+        {
+          "word": "laptop",
+          "start": 3.76,
+          "end": 3.98,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.98,
+      "end": 5.24,
+      "text": "rule is missing from the",
+      "words": [
+        {
+          "word": "rule",
+          "start": 3.98,
+          "end": 4.38,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 4.38,
+          "end": 4.58,
+          "match": "exact"
+        },
+        {
+          "word": "missing",
+          "start": 4.58,
+          "end": 4.76,
+          "match": "exact"
+        },
+        {
+          "word": "from",
+          "start": 4.76,
+          "end": 5.12,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 5.12,
+          "end": 5.24,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.24,
+      "end": 5.52,
+      "text": "results.",
+      "words": [
+        {
+          "word": "results.",
+          "start": 5.24,
+          "end": 5.52,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.54,
+      "end": 7.28,
+      "text": "The help desk log",
+      "words": [
+        {
+          "word": "The",
+          "start": 6.54,
+          "end": 6.58,
+          "match": "exact"
+        },
+        {
+          "word": "help",
+          "start": 6.58,
+          "end": 6.72,
+          "match": "exact"
+        },
+        {
+          "word": "desk",
+          "start": 6.72,
+          "end": 6.94,
+          "match": "exact"
+        },
+        {
+          "word": "log",
+          "start": 6.94,
+          "end": 7.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.28,
+      "end": 8.38,
+      "text": "repeats spare computer,",
+      "words": [
+        {
+          "word": "repeats",
+          "start": 7.28,
+          "end": 7.56,
+          "match": "exact"
+        },
+        {
+          "word": "spare",
+          "start": 7.56,
+          "end": 8.02,
+          "match": "exact"
+        },
+        {
+          "word": "computer,",
+          "start": 8.02,
+          "end": 8.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 9.16,
+      "end": 10.04,
+      "text": "but the policy says",
+      "words": [
+        {
+          "word": "but",
+          "start": 9.16,
+          "end": 9.3,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 9.3,
+          "end": 9.4,
+          "match": "exact"
+        },
+        {
+          "word": "policy",
+          "start": 9.4,
+          "end": 9.68,
+          "match": "exact"
+        },
+        {
+          "word": "says",
+          "start": 9.68,
+          "end": 10.04,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 10.04,
+      "end": 10.84,
+      "text": "temporary workers",
+      "words": [
+        {
+          "word": "temporary",
+          "start": 10.04,
+          "end": 10.48,
+          "match": "exact"
+        },
+        {
+          "word": "workers",
+          "start": 10.48,
+          "end": 10.84,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 10.84,
+      "end": 12.04,
+      "text": "receive loaner laptops.",
+      "words": [
+        {
+          "word": "receive",
+          "start": 10.84,
+          "end": 11.4,
+          "match": "exact"
+        },
+        {
+          "word": "loaner",
+          "start": 11.4,
+          "end": 11.78,
+          "match": "exact"
+        },
+        {
+          "word": "laptops.",
+          "start": 11.78,
+          "end": 12.04,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 13.06,
+      "end": 13.86,
+      "text": "Rewriting the question",
+      "words": [
+        {
+          "word": "Rewriting",
+          "start": 13.06,
+          "end": 13.54,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 13.54,
+          "end": 13.62,
+          "match": "exact"
+        },
+        {
+          "word": "question",
+          "start": 13.62,
+          "end": 13.86,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 13.86,
+      "end": 15.2,
+      "text": "into those policy words",
+      "words": [
+        {
+          "word": "into",
+          "start": 13.86,
+          "end": 14.2,
+          "match": "exact"
+        },
+        {
+          "word": "those",
+          "start": 14.2,
+          "end": 14.5,
+          "match": "exact"
+        },
+        {
+          "word": "policy",
+          "start": 14.5,
+          "end": 14.82,
+          "match": "exact"
+        },
+        {
+          "word": "words",
+          "start": 14.82,
+          "end": 15.2,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 15.2,
+      "end": 17.02,
+      "text": "brings laptop-loaner to",
+      "words": [
+        {
+          "word": "brings",
+          "start": 15.2,
+          "end": 15.92,
+          "match": "exact"
+        },
+        {
+          "word": "laptop-loaner",
+          "start": 15.92,
+          "end": 16.86,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 16.86,
+          "end": 17.02,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 17.02,
+      "end": 17.52,
+      "text": "rank 1.",
+      "words": [
+        {
+          "word": "rank",
+          "start": 17.02,
+          "end": 17.18,
+          "match": "exact"
+        },
+        {
+          "word": "1.",
+          "start": 17.18,
+          "end": 17.52,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 18.52,
+      "end": 19.46,
+      "text": "The diagnosis checklist",
+      "words": [
+        {
+          "word": "The",
+          "start": 18.52,
+          "end": 18.58,
+          "match": "exact"
+        },
+        {
+          "word": "diagnosis",
+          "start": 18.58,
+          "end": 18.92,
+          "match": "exact"
+        },
+        {
+          "word": "checklist",
+          "start": 18.92,
+          "end": 19.46,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 19.46,
+      "end": 20.54,
+      "text": "calls the miss a",
+      "words": [
+        {
+          "word": "calls",
+          "start": 19.46,
+          "end": 19.98,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 19.98,
+          "end": 20.2,
+          "match": "exact"
+        },
+        {
+          "word": "miss",
+          "start": 20.2,
+          "end": 20.38,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 20.38,
+          "end": 20.54,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 20.54,
+      "end": 21.4,
+      "text": "vocabulary mismatch.",
+      "words": [
+        {
+          "word": "vocabulary",
+          "start": 20.54,
+          "end": 20.96,
+          "match": "exact"
+        },
+        {
+          "word": "mismatch.",
+          "start": 20.96,
+          "end": 21.4,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

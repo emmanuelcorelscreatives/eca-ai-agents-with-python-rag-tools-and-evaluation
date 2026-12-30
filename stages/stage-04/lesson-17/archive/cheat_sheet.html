@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 17 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 17 Cheat Sheet: Query Rewriting and Missed-Chunk Diagnosis</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 4, Lesson 17</div>
+<h2>What each step does</h2>
+<table>
+<tr><th>Piece</th><th>Why it is written that way</th></tr>
+<tr><td>Original query</td><td>Can a contractor borrow a spare computer? The policy says temporary workers receive loaner laptops.</td></tr>
+<tr><td>Rewrite</td><td>spare computer to loaner laptop, contractor to temporary worker, borrow to receive.</td></tr>
+<tr><td>Multi-query expansion</td><td>Keep the original query, add the rewrite and loaner laptop equipment form, then fuse the ranked lists.</td></tr>
+<tr><td>Diagnosis checklist</td><td>Corpus, access, vocabulary, retrieved, cutoff, lookalike, rewrite. This miss is a vocabulary mismatch.</td></tr>
+<tr><td>Reranker limit</td><td>Reranking only reorders the shortlist. It cannot recover laptop-loaner when that chunk is absent.</td></tr>
+</table>
+<h2>Commands</h2>
+<pre>cd stages/stage-04/lesson-17
+uv sync
+uv run python -m rewrite.demo --view original --role contractor
+uv run python -m rewrite.demo --view rerank --role contractor
+uv run python -m rewrite.demo --view rewrite --role contractor
+uv run python -m rewrite.demo --view multi --role contractor
+uv run python -m rewrite.demo --view diagnose --role contractor
+uv run python -m rewrite.demo --view multi --role admin
+uv run pytest -v</pre>
+<h2>What the demos print</h2>
+<table>
+<tr><th>Run</th><th>Result</th></tr>
+<tr><td>Original, contractor</td><td>laptop-request-log is first, boosted 0.0323. laptop-loaner is absent.</td></tr>
+<tr><td>Rerank, contractor</td><td>laptop-request-log stays first, pair score 3.0. laptop-loaner is still absent.</td></tr>
+<tr><td>Rewrite, contractor</td><td>Rewritten query: Can a temporary worker receive a loaner laptop? laptop-loaner is rank 1, boosted 0.0322.</td></tr>
+<tr><td>Multi, contractor</td><td>laptop-loaner ranks first after fusion, rrf 0.0328. The log is second, rrf 0.0325.</td></tr>
+<tr><td>Diagnose, contractor</td><td>In corpus, eligible, shared content terms none, absent, cutoff not the cause. Diagnosis: vocabulary mismatch.</td></tr>
+<tr><td>Multi, admin</td><td>laptop-admin-stock and laptop-loaner tie at rrf 0.0325. The stock list ranks first by chunk id.</td></tr>
+</table>
+<h2>Stage 4 challenge</h2>
+<p>Why is my printout stuck? misses printer-queue. Rewrite it toward print job stays in the queue. See challenge/ and solution/.</p>
+</body></html>

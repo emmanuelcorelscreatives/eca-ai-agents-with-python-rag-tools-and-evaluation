@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 52,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Ask in the Words the Catalog Uses",
+   "accent": "Catalog",
+   "accent_color": "cyan",
+   "subtitle": "The book is filed under loaner laptop, not spare computer"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ask",
+   "icon": "lucide:search",
+   "color": "orange",
+   "label": "Reader Asks",
+   "sublabel": "Spare computer",
+   "t_in": -1,
+   "x": 360,
+   "y": 420,
+   "w": 560,
+   "h": 200
+  },
+  {
+   "id": "log",
+   "icon": "lucide:clipboard-list",
+   "color": "orange",
+   "label": "Help Desk Log",
+   "sublabel": "Shares spare computer",
+   "t_in": 8,
+   "x": 980,
+   "y": 300,
+   "w": 600,
+   "h": 190
+  },
+  {
+   "id": "card",
+   "icon": "lucide:laptop",
+   "color": "cyan",
+   "label": "Loaner Laptop Card",
+   "sublabel": "Temporary workers, equipment forms",
+   "t_in": 18,
+   "x": 980,
+   "y": 700,
+   "w": 600,
+   "h": 190
+  },
+  {
+   "id": "rw",
+   "icon": "lucide:pencil",
+   "color": "green",
+   "label": "Rewrite the Ask",
+   "sublabel": "Search loaner laptop",
+   "t_in": 32,
+   "x": 1570,
+   "y": 500,
+   "w": 560,
+   "h": 200
+  }
+ ],
+ "connectors": [
+  {
+   "from": "ask",
+   "to": "log",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 8.2
+  },
+  {
+   "from": "ask",
+   "to": "card",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 18.2
+  },
+  {
+   "from": "card",
+   "to": "rw",
+   "type": "straight",
+   "color": "green",
+   "t_in": 32.2
+  }
+ ]
+}

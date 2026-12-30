@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 62,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Reality",
+   "accent_color": "cyan",
+   "subtitle": "Keep the original query, log the rewrites, watch ties"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "model",
+   "icon": "lucide:cpu",
+   "color": "cyan",
+   "label": "Model Rewriter",
+   "sublabel": "Proposes paraphrases of the question",
+   "t_in": -1,
+   "x": 350,
+   "y": 340,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "keep",
+   "icon": "lucide:list",
+   "color": "orange",
+   "label": "Keep the Original",
+   "sublabel": "A rewrite can drop a constraint",
+   "t_in": 12,
+   "x": 960,
+   "y": 340,
+   "w": 580,
+   "h": 180
+  },
+  {
+   "id": "fuse",
+   "icon": "lucide:git-merge",
+   "color": "green",
+   "label": "Fuse, Then Rerank",
+   "sublabel": "Each extra query costs a retrieval",
+   "t_in": 26,
+   "x": 1580,
+   "y": 340,
+   "w": 540,
+   "h": 180
+  },
+  {
+   "id": "log",
+   "icon": "lucide:clipboard-check",
+   "color": "cyan",
+   "label": "Log the Diagnosis",
+   "sublabel": "Original, rewrites, and the cause",
+   "t_in": 40,
+   "x": 1040,
+   "y": 760,
+   "w": 760,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "model",
+   "to": "keep",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 12.2
+  },
+  {
+   "from": "keep",
+   "to": "fuse",
+   "type": "straight",
+   "color": "green",
+   "t_in": 26.2
+  },
+  {
+   "from": "fuse",
+   "to": "log",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 40.2
+  }
+ ]
+}

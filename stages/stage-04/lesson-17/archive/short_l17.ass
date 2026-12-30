@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.38,Default,,0,0,0,,A contractor asks to
+Dialogue: 0,0:00:01.38,0:00:02.28,Default,,0,0,0,,borrow a spare computer,
+Dialogue: 0,0:00:03.30,0:00:03.98,Default,,0,0,0,,and the loaner laptop
+Dialogue: 0,0:00:03.98,0:00:05.24,Default,,0,0,0,,rule is missing from the
+Dialogue: 0,0:00:05.24,0:00:05.52,Default,,0,0,0,,results.
+Dialogue: 0,0:00:06.54,0:00:07.28,Default,,0,0,0,,The help desk log
+Dialogue: 0,0:00:07.28,0:00:08.38,Default,,0,0,0,,repeats spare computer,
+Dialogue: 0,0:00:09.16,0:00:10.04,Default,,0,0,0,,but the policy says
+Dialogue: 0,0:00:10.04,0:00:10.84,Default,,0,0,0,,temporary workers
+Dialogue: 0,0:00:10.84,0:00:12.04,Default,,0,0,0,,receive loaner laptops.
+Dialogue: 0,0:00:13.06,0:00:13.86,Default,,0,0,0,,Rewriting the question
+Dialogue: 0,0:00:13.86,0:00:15.20,Default,,0,0,0,,into those policy words
+Dialogue: 0,0:00:15.20,0:00:17.02,Default,,0,0,0,,brings laptop-loaner to
+Dialogue: 0,0:00:17.02,0:00:17.52,Default,,0,0,0,,rank 1.
+Dialogue: 0,0:00:18.52,0:00:19.46,Default,,0,0,0,,The diagnosis checklist
+Dialogue: 0,0:00:19.46,0:00:20.54,Default,,0,0,0,,calls the miss a
+Dialogue: 0,0:00:20.54,0:00:21.40,Default,,0,0,0,,vocabulary mismatch.

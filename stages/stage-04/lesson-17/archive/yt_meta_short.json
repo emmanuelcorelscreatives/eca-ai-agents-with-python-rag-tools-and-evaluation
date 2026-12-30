@@ -1,0 +1,15 @@
+{
+  "title": "Rewrite the Query? Spare Computer Missed the Loaner Rule (2027)",
+  "description": "A contractor asks to borrow a spare computer, and the loaner laptop rule is missing from the results. Rewriting the question into the policy words brings laptop-loaner to rank 1. The diagnosis checklist calls the miss a vocabulary mismatch.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "query rewriting"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you search the user's words again, or rewrite the question into the words the documents use? Tell us below."
+}

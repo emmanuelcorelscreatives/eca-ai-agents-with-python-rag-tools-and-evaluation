@@ -1,0 +1,19 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 17: Query Rewriting and Missed Chunks",
+  "description": "Lesson 17 of AI Agents with Python 2027: RAG, Tools & Evaluation closes Stage 4, Hybrid RAG: Embeddings, Vector Search and Reranking. A contractor asks whether they can borrow a spare computer. The original retrieval puts laptop-request-log first, and the answering chunk, laptop-loaner, is absent because the policy says temporary workers receive loaner laptops. Reranking cannot recover a chunk that never reached the shortlist. The rewrite maps spare computer to loaner laptop, contractor to temporary worker, and borrow to receive, and laptop-loaner becomes rank 1. Multi-query expansion keeps the original query, adds the rewrite and loaner laptop equipment form, and fuses the ranked lists. The diagnosis checklist finds the chunk in the corpus and eligible for the contractor, finds no shared content terms, and names the miss a vocabulary mismatch. For an admin, the loaner stock list ties laptop-loaner after fusion and ranks first by chunk id.\n\nChapters:\n0:00 Cold open: the right chunk is missing\n0:48 Welcome and what you will build\n1:54 Failure first: the original wording misses the policy\n3:14 Ask in the words the catalog uses\n4:02 Design: rewrite, expand, then diagnose\n4:57 The rewrite table, line by line\n6:18 Reranking cannot recover a missing chunk, then the rewrite finds it\n7:17 Multi-query expansion fuses the wordings\n8:28 The diagnosis checklist, line by line\n9:55 Pause and predict\n10:14 An admin stock list can tie the answer, then pytest\n11:28 Production reality check\n12:29 Recap and the Stage 4 challenge\n13:46 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "query rewriting",
+    "multi-query expansion",
+    "rag",
+    "retrieval",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson17.srt",
+  "pinned_comment": "When retrieval misses the right chunk, do you rewrite the query, search several wordings, or first check whether the role filter or the cutoff removed it? Share the check you run first."
+}

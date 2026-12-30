@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 58,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 17: Rewrite the Query",
+   "accent": "Rewrite",
+   "accent_color": "cyan",
+   "subtitle": "Stage 4 closes by diagnosing a missed chunk"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l16",
+   "icon": "lucide:scan-search",
+   "color": "cyan",
+   "label": "Lesson 16 Reranker",
+   "sublabel": "Reorders only the shortlist",
+   "t_in": -1,
+   "x": 420,
+   "y": 340,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "rw",
+   "icon": "lucide:pencil",
+   "color": "orange",
+   "label": "Query Rewrite",
+   "sublabel": "Map spare computer to loaner laptop",
+   "t_in": 10,
+   "x": 1460,
+   "y": 340,
+   "w": 740,
+   "h": 180
+  },
+  {
+   "id": "mq",
+   "icon": "lucide:git-merge",
+   "color": "green",
+   "label": "Multi-Query Fusion",
+   "sublabel": "Keep the original and add rewrites",
+   "t_in": 24,
+   "x": 420,
+   "y": 760,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "dx",
+   "icon": "lucide:clipboard-check",
+   "color": "cyan",
+   "label": "Diagnosis Checklist",
+   "sublabel": "Find why the right chunk is missing",
+   "t_in": 38,
+   "x": 1460,
+   "y": 760,
+   "w": 740,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "l16",
+   "to": "rw",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 10.2
+  },
+  {
+   "from": "rw",
+   "to": "mq",
+   "type": "curve",
+   "color": "green",
+   "t_in": 24.2
+  },
+  {
+   "from": "mq",
+   "to": "dx",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 38.2
+  }
+ ]
+}
