@@ -1,0 +1,221 @@
+{
+  "beats": [
+    {
+      "id": "b01",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b01.mp4",
+      "start": 0,
+      "end": 37.113,
+      "transition": "smoothleft",
+      "cue_phrase": "a contractor asks",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b02.mp4",
+      "start": 37.113,
+      "end": 85.092,
+      "transition": "wipeleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 37.1
+    },
+    {
+      "id": "b03",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b03.mp4",
+      "start": 85.092,
+      "end": 154.26,
+      "transition": "slideleft",
+      "cue_phrase": "start with the",
+      "cue_time": 85.04
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b04.mp4",
+      "start": 154.26,
+      "end": 206.338,
+      "transition": "smoothright",
+      "cue_phrase": "think of a",
+      "cue_time": 154.26
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b05.mp4",
+      "start": 206.338,
+      "end": 268.86,
+      "transition": "wiperight",
+      "cue_phrase": "the design has",
+      "cue_time": 206.34
+    },
+    {
+      "id": "b06a",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b06a.mp4",
+      "start": 268.86,
+      "end": 323.48,
+      "transition": "circleopen",
+      "cue_phrase": "open the top",
+      "cue_time": 268.86
+    },
+    {
+      "id": "b06b",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b06b.mp4",
+      "start": 323.48,
+      "end": 346.47,
+      "transition": "slideup",
+      "cue_phrase": "support phrases begin",
+      "cue_time": 323.48
+    },
+    {
+      "id": "b07",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b07.mp4",
+      "start": 346.47,
+      "end": 425.509,
+      "transition": "wipetl",
+      "cue_phrase": "open the pipeline",
+      "cue_time": 346.48
+    },
+    {
+      "id": "b08",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b08.mp4",
+      "start": 425.509,
+      "end": 494.936,
+      "transition": "radial",
+      "cue_phrase": "the naive engine",
+      "cue_time": 425.38
+    },
+    {
+      "id": "b09",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b09.mp4",
+      "start": 494.936,
+      "end": 561.802,
+      "transition": "smoothleft",
+      "cue_phrase": "verify underscore answer",
+      "cue_time": 494.96
+    },
+    {
+      "id": "b10a",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b10a.mp4",
+      "start": 561.802,
+      "end": 626.22,
+      "transition": "wipeleft",
+      "cue_phrase": "decide underscore from",
+      "cue_time": 561.9
+    },
+    {
+      "id": "b10b",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b10b.mp4",
+      "start": 626.22,
+      "end": 667.721,
+      "transition": "slideleft",
+      "cue_phrase": "line 191 starts",
+      "cue_time": 626.22
+    },
+    {
+      "id": "b11a",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b11a.mp4",
+      "start": 667.721,
+      "end": 709.94,
+      "transition": "smoothright",
+      "cue_phrase": "run the engine",
+      "cue_time": 667.62
+    },
+    {
+      "id": "b11b",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b11b.mp4",
+      "start": 709.94,
+      "end": 730.747,
+      "transition": "wiperight",
+      "cue_phrase": "now run the",
+      "cue_time": 709.94
+    },
+    {
+      "id": "b12",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b12.mp4",
+      "start": 730.747,
+      "end": 750.567,
+      "transition": "circleopen",
+      "cue_phrase": "pause and predict",
+      "cue_time": 730.66
+    },
+    {
+      "id": "b13a",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b13a.mp4",
+      "start": 750.567,
+      "end": 760.1,
+      "transition": "slideup",
+      "cue_phrase": "run the ambiguous",
+      "cue_time": 750.44
+    },
+    {
+      "id": "b13b",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b13b.mp4",
+      "start": 760.1,
+      "end": 771.28,
+      "transition": "wipetl",
+      "cue_phrase": "next the packing",
+      "cue_time": 760.1
+    },
+    {
+      "id": "b13c",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b13c.mp4",
+      "start": 771.28,
+      "end": 785.36,
+      "transition": "radial",
+      "cue_phrase": "next what is",
+      "cue_time": 771.28
+    },
+    {
+      "id": "b13d",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b13d.mp4",
+      "start": 785.36,
+      "end": 794.66,
+      "transition": "smoothleft",
+      "cue_phrase": "now the prediction",
+      "cue_time": 785.36
+    },
+    {
+      "id": "b13e",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b13e.mp4",
+      "start": 794.66,
+      "end": 814.06,
+      "transition": "wipeleft",
+      "cue_phrase": "as an admin",
+      "cue_time": 794.66
+    },
+    {
+      "id": "b13f",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b13f.mp4",
+      "start": 814.06,
+      "end": 827.986,
+      "transition": "slideleft",
+      "cue_phrase": "run pi test",
+      "cue_time": 814.06
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b14.mp4",
+      "start": 827.986,
+      "end": 879.179,
+      "transition": "smoothright",
+      "cue_phrase": "production reality check",
+      "cue_time": 828.0
+    },
+    {
+      "id": "b15",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b15.mp4",
+      "start": 879.179,
+      "end": 929.092,
+      "transition": "wiperight",
+      "cue_phrase": "recap the lesson",
+      "cue_time": 879.1
+    },
+    {
+      "id": "b16",
+      "clip_path": "/workspace/ai-agents-2027/lesson21/scenes/b16.mp4",
+      "start": 929.092,
+      "end": 937.391,
+      "transition": "circleopen",
+      "cue_phrase": "for learning with",
+      "cue_time": 929.24
+    }
+  ],
+  "audio_duration": 937.391
+}

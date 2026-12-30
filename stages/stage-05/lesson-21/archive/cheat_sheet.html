@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 21 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 21 Cheat Sheet: Milestone 2, Tested Citation-Verified Hybrid RAG Engine</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 5, Lesson 21</div>
+<h2>Engine order</h2>
+<table>
+<tr><th>Step</th><th>Why it is there</th></tr>
+<tr><td>Rewrite</td><td>The contractor asks about a spare computer. The policy says loaner laptop. The rewrite maps the question onto the policy words.</td></tr>
+<tr><td>Access filter</td><td>The role filter runs before ranking, so a forbidden chunk is never scored. An employee cannot see laptop-admin-stock.</td></tr>
+<tr><td>Hybrid retrieval and freshness</td><td>BM25 and dense scores are fused with reciprocal rank fusion, then newer chunks get a freshness boost.</td></tr>
+<tr><td>Rerank</td><td>The top five candidates are rescored together with the search query. Rank is not permission to answer.</td></tr>
+<tr><td>Decide</td><td>Start from abstention. Clarify an ambiguous Wi-Fi question, withhold conflicting staff policies, answer a supported span, or abstain.</td></tr>
+<tr><td>Verify</td><td>An answer must be an exact retrieved span, and the span must contain the support phrases for that claim.</td></tr>
+</table>
+<h2>Commands</h2>
+<pre>cd stages/stage-05/lesson-21
+uv sync
+uv run python -m grounded.demo --view naive --case loaner --role contractor
+uv run python -m grounded.demo --view pipeline --case loaner --role contractor
+uv run python -m grounded.demo --view engine --case loaner --role contractor
+uv run python -m grounded.demo --view engine --case conflict --role employee
+uv run python -m grounded.demo --view engine --case ambiguous --role employee
+uv run python -m grounded.demo --view engine --case no-evidence --role employee
+uv run python -m grounded.demo --view engine --case clear --role employee
+uv run python -m grounded.demo --view engine --case stock --role employee
+uv run python -m grounded.demo --view engine --case stock --role admin
+uv run pytest -v</pre>
+<h2>What the demos print</h2>
+<table>
+<tr><th>Run</th><th>Result</th></tr>
+<tr><td>Naive loaner</td><td>Copies the help-desk log and cites [laptop-request-log:0-69].</td></tr>
+<tr><td>Pipeline loaner</td><td>Rewrite applies. Rank 1 is laptop-loaner. Access: 9 of 13 chunks eligible.</td></tr>
+<tr><td>Engine loaner</td><td>Answers the loaner rule, cites [laptop-loaner:0-76], verification supported.</td></tr>
+<tr><td>Engine conflict</td><td>conflict, retrieved policies disagree. Answer withheld.</td></tr>
+<tr><td>Ambiguous</td><td>clarify. Are you staff, or a visitor?</td></tr>
+<tr><td>Parking</td><td>abstain. I don't have verified evidence.</td></tr>
+<tr><td>Guest network</td><td>answer, cited as [wifi-guest:0-70], verification supported.</td></tr>
+<tr><td>Stock list, employee</td><td>abstain. laptop-admin-stock is not eligible.</td></tr>
+<tr><td>Stock list, admin</td><td>answer, cited as [laptop-admin-stock:0-82], verification supported.</td></tr>
+<tr><td>pytest</td><td>10 passed.</td></tr>
+</table>
+<h2>Stage 5 mini-challenge</h2>
+<p>Ask <code>Who keeps the loaner laptop stock list?</code> as an employee and as an admin. Do not change allowed_roles. The employee should abstain. The admin should receive the verified stock-list answer.</p>
+</body></html>

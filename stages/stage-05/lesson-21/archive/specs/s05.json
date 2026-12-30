@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 63,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Rewrite, Filter, Decide, Verify",
+      "accent": "Verify",
+      "accent_color": "cyan",
+      "subtitle": "The top score is not permission to answer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:replace",
+      "color": "cyan",
+      "label": "1. Rewrite",
+      "sublabel": "Policy vocabulary",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 500,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:filter",
+      "color": "orange",
+      "label": "2. Filter and Retrieve",
+      "sublabel": "Role, hybrid, freshness",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:arrow-up-down",
+      "color": "green",
+      "label": "3. Rerank",
+      "sublabel": "Top five candidates",
+      "t_in": 14,
+      "x": 1560,
+      "y": 380,
+      "w": 500,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:git-branch",
+      "color": "cyan",
+      "label": "4. Decide",
+      "sublabel": "Clarify, conflict, answer, abstain",
+      "t_in": 28,
+      "x": 620,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:badge-check",
+      "color": "orange",
+      "label": "5. Verify",
+      "sublabel": "Exact span and support",
+      "t_in": 42,
+      "x": 1320,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 4
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 14.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 28.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 42.2
+    }
+  ]
+}

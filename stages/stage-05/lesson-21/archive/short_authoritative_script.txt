@@ -1,0 +1,1 @@
+The top reranked chunk can still be the wrong answer. A contractor asks about a spare computer, and the naive engine cites a help-desk log instead of the loaner rule. The full engine rewrites the question, retrieves the loaner rule, and verifies the citation. Conflicting Wi-Fi policies withhold the answer, and a parking question abstains.

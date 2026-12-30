@@ -1,0 +1,15 @@
+{
+  "title": "Top Reranked Chunk, Wrong Answer? Verify the Citation (2027)",
+  "description": "The top reranked chunk can still be the wrong answer. A contractor asks about a spare computer, and the naive engine cites a help-desk log instead of the loaner rule. The full engine rewrites the question, retrieves the loaner rule, and verifies the citation.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "citations"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you trust the top reranked chunk just because its citation is exact? Tell us below."
+}

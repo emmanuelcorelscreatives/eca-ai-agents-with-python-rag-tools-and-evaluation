@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.38,Default,,0,0,0,,The top reranked chunk
+Dialogue: 0,0:00:01.38,0:00:02.72,Default,,0,0,0,,can still be the wrong
+Dialogue: 0,0:00:02.72,0:00:03.14,Default,,0,0,0,,answer.
+Dialogue: 0,0:00:04.08,0:00:05.42,Default,,0,0,0,,A contractor asks about
+Dialogue: 0,0:00:05.42,0:00:06.08,Default,,0,0,0,,a spare computer,
+Dialogue: 0,0:00:06.08,0:00:07.98,Default,,0,0,0,,and the naive engine
+Dialogue: 0,0:00:07.98,0:00:09.42,Default,,0,0,0,,cites a help-desk log
+Dialogue: 0,0:00:09.42,0:00:10.48,Default,,0,0,0,,instead of the loaner
+Dialogue: 0,0:00:10.48,0:00:10.78,Default,,0,0,0,,rule.
+Dialogue: 0,0:00:11.76,0:00:13.06,Default,,0,0,0,,The full engine rewrites
+Dialogue: 0,0:00:13.06,0:00:13.40,Default,,0,0,0,,the question,
+Dialogue: 0,0:00:14.38,0:00:14.96,Default,,0,0,0,,retrieves the loaner
+Dialogue: 0,0:00:14.96,0:00:15.32,Default,,0,0,0,,rule,
+Dialogue: 0,0:00:15.96,0:00:16.66,Default,,0,0,0,,and verifies the
+Dialogue: 0,0:00:16.66,0:00:17.08,Default,,0,0,0,,citation.
+Dialogue: 0,0:00:18.22,0:00:19.14,Default,,0,0,0,,Conflicting Wi-Fi
+Dialogue: 0,0:00:19.14,0:00:20.34,Default,,0,0,0,,policies withhold the
+Dialogue: 0,0:00:20.34,0:00:21.82,Default,,0,0,0,,answer, and a parking
+Dialogue: 0,0:00:21.82,0:00:22.80,Default,,0,0,0,,question abstains.

@@ -1,0 +1,32 @@
+{
+  "lesson": 21,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 21: Tested Citation-Verified RAG Engine",
+    "url": "https://youtu.be/_b1LtOffuxk",
+    "visibility": "members",
+    "processing": "still processing"
+  },
+  "youtube_short": {
+    "title": "Top Reranked Chunk, Wrong Answer? Verify the Citation (2027)",
+    "url": "https://youtube.com/shorts/oIkApjRo5gQ",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 5,
+    "section_title": "Stage 5: Grounded Generation, Citations & Abstention (2027)",
+    "lecture": 21,
+    "title": "Lesson 21: Milestone 2 \u2014 Tested Citation-Verified Hybrid RAG Engine (2027)",
+    "resources": [
+      "Lesson_21_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

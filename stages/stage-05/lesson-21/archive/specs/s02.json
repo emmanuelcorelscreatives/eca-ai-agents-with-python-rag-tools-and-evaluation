@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 48,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 21: Milestone 2 Engine",
+      "accent": "Engine",
+      "accent_color": "cyan",
+      "subtitle": "Stages 4 and 5, one tested decision"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:search",
+      "color": "cyan",
+      "label": "Hybrid Retrieval",
+      "sublabel": "BM25, dense, and fusion",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "Access and Freshness",
+      "sublabel": "Filter first, then boost",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:list-ordered",
+      "color": "green",
+      "label": "Rerank and Rewrite",
+      "sublabel": "Policy words, then order",
+      "t_in": 12,
+      "x": 1540,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:quote",
+      "color": "cyan",
+      "label": "Citations and Checks",
+      "sublabel": "Span, support, abstain",
+      "t_in": 24,
+      "x": 690,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:package-check",
+      "color": "orange",
+      "label": "One Engine Decision",
+      "sublabel": "Answer, clarify, or withhold",
+      "t_in": 34,
+      "x": 1280,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 4
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 12.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 24.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 34.2
+    }
+  ]
+}

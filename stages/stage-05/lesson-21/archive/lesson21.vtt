@@ -1,0 +1,955 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.620
+A contractor asks, can a contractor borrow a spare computer?
+
+2
+00:00:04.860 --> 00:00:10.300
+The naive engine skips the rewrite, reranks the original wording, and copies the top
+chunk.
+
+3
+00:00:11.260 --> 00:00:15.840
+That chunk says contractor requests for a spare computer are logged by the help
+desk.
+
+4
+00:00:16.740 --> 00:00:17.720
+The citation is exact:
+
+5
+00:00:18.660 --> 00:00:22.740
+laptop-request-log from character 0 to 69.
+
+6
+00:00:23.800 --> 00:00:25.620
+The sentence is still not the loaner rule.
+
+7
+00:00:25.620 --> 00:00:31.500
+The rule says temporary workers receive loaner laptops only after signing equipment
+forms.
+
+8
+00:00:32.400 --> 00:00:36.300
+A citation can be exact, and the engine can still ship the wrong evidence.
+
+9
+00:00:37.100 --> 00:00:37.720
+Welcome back.
+
+10
+00:00:38.560 --> 00:00:43.240
+I am Emmanuel Corels, and this is Lesson 21, Milestone 2,
+
+11
+00:00:43.820 --> 00:00:47.560
+shipping a tested, citation-verified hybrid RAG engine.
+
+12
+00:00:48.640 --> 00:00:50.360
+This lesson closes Stage 5.
+
+13
+00:00:50.360 --> 00:00:54.040
+Stages 4 and 5 built the pieces one at a time:
+
+14
+00:00:54.640 --> 00:01:01.680
+hybrid retrieval, access control and freshness, reranking, query rewriting,
+span-level citations,
+
+15
+00:01:02.560 --> 00:01:05.940
+automated verification, and conflict and abstention handling.
+
+16
+00:01:06.840 --> 00:01:10.120
+Today those pieces run in one order and return one decision.
+
+17
+00:01:11.140 --> 00:01:13.180
+The lab is the course resource folder stages,
+
+18
+00:01:14.240 --> 00:01:16.060
+stage 05, lesson 21.
+
+19
+00:01:16.060 --> 00:01:22.560
+We will read engine.py line by line, run the naive engine first, then run the full
+engine,
+
+20
+00:01:23.120 --> 00:01:24.280
+and finish with ten tests.
+
+21
+00:01:25.040 --> 00:01:26.040
+Start with the failure.
+
+22
+00:01:27.140 --> 00:01:31.680
+The naive engine retrieves with the original question, reranks that candidate list,
+
+23
+00:01:32.320 --> 00:01:34.160
+and copies whatever sits at rank 1.
+
+24
+00:01:34.880 --> 00:01:39.000
+For the contractor question, rank 1 is laptop-request-log.
+
+25
+00:01:39.480 --> 00:01:41.620
+The answer says the request was logged.
+
+26
+00:01:41.620 --> 00:01:47.100
+It does not say whether a loaner laptop is allowed, and it drops the equipment-form
+condition.
+
+27
+00:01:48.160 --> 00:01:51.300
+Now ask how staff join the office Wi-Fi, as an employee.
+
+28
+00:01:52.260 --> 00:01:59.440
+After reranking, rank 1 is wifi-staff-2025, because the stale sentence repeats the
+words office,
+
+29
+00:02:00.040 --> 00:02:01.320
+Wi-Fi, and staff.
+
+30
+00:02:02.140 --> 00:02:09.720
+The naive answer quotes the shared 2025 password and cites wifi-staff-2025 from
+character 0 to 93.
+
+31
+00:02:09.720 --> 00:02:15.540
+The 2027 policy is still in the same list, and it says the shared password was
+retired.
+
+32
+00:02:16.540 --> 00:02:18.160
+A third failure is the parking question.
+
+33
+00:02:18.980 --> 00:02:23.420
+The top chunk is vpn-remote, which explains how to connect to the company VPN.
+
+34
+00:02:24.300 --> 00:02:30.060
+Nothing retrieved is about parking, yet the naive engine still copies that VPN
+sentence and cites it.
+
+35
+00:02:30.660 --> 00:02:32.760
+Copying the top chunk treats rank as proof.
+
+36
+00:02:33.400 --> 00:02:34.260
+Rank is not proof.
+
+37
+00:02:34.260 --> 00:02:40.340
+Think of a shipping desk. A parcel does not leave just because one clerk liked the
+label on top of the pile.
+
+38
+00:02:41.280 --> 00:02:45.520
+The desk first rewrites the customer's words into the words printed on the shelf
+labels.
+
+39
+00:02:46.580 --> 00:02:49.340
+It then removes shelves this customer is not allowed to open.
+
+40
+00:02:50.340 --> 00:02:56.360
+It compares two ways of finding the parcel, blends those lists, and gives a small
+preference to the newer label.
+
+41
+00:02:57.380 --> 00:03:00.120
+A second clerk rereads the short list beside the request.
+
+42
+00:03:00.700 --> 00:03:02.580
+Only then does the desk decide.
+
+43
+00:03:03.280 --> 00:03:06.220
+If the request is unclear, it asks a clarifying question.
+
+44
+00:03:07.120 --> 00:03:09.480
+If two labels disagree, it holds the parcel.
+
+45
+00:03:10.440 --> 00:03:14.020
+If no label supports the request, it says there is no verified evidence.
+
+46
+00:03:14.900 --> 00:03:20.660
+If one label does support the request, a final clerk checks that the quoted label
+really says what the answer claims.
+
+47
+00:03:21.360 --> 00:03:22.260
+The engine is that desk.
+
+48
+00:03:22.980 --> 00:03:25.720
+Each earlier lesson is one signature on the same release form.
+
+49
+00:03:26.340 --> 00:03:27.820
+The design has a fixed order.
+
+50
+00:03:28.820 --> 00:03:33.300
+First, rewrite the question when the replacement table knows the policy words.
+
+51
+00:03:34.340 --> 00:03:38.820
+The contractor question becomes, can a temporary worker receive a loaner laptop?
+
+52
+00:03:39.640 --> 00:03:45.180
+Second, retrieve only after the role filter, so a forbidden chunk is never scored.
+
+53
+00:03:46.080 --> 00:03:49.580
+Hybrid retrieval scores BM25 and dense similarity,
+
+54
+00:03:50.760 --> 00:03:54.660
+fuses them with reciprocal rank fusion, and applies the freshness boost.
+
+55
+00:03:55.660 --> 00:04:01.800
+Third, rerank the top five candidates with the pair scorer, using the search query
+that was actually retrieved.
+
+56
+00:04:02.740 --> 00:04:03.880
+Fourth, decide.
+
+57
+00:04:04.660 --> 00:04:10.020
+Ambiguity comes first, then conflict, then a supported span, and otherwise
+abstention.
+
+58
+00:04:10.800 --> 00:04:14.560
+Fifth, when the decision is an answer, verify the citation.
+
+59
+00:04:15.480 --> 00:04:18.420
+The Lesson 18 checks confirm the span is exact and retrieved.
+
+60
+00:04:19.320 --> 00:04:22.440
+The support check confirms the span contains the phrases the claim needs.
+
+61
+00:04:22.440 --> 00:04:25.520
+If verification fails, the answer is withheld.
+
+62
+00:04:26.280 --> 00:04:28.140
+The engine never falls back to the top chunk.
+
+63
+00:04:28.860 --> 00:04:30.780
+Open the top of engine.py.
+
+64
+00:04:31.720 --> 00:04:37.740
+The module docstring lists the pieces from Stages 4 and 5, and it says the engine
+runs them in one order.
+
+65
+00:04:38.580 --> 00:04:41.060
+It is deterministic and does not call a language model.
+
+66
+00:04:41.980 --> 00:04:50.100
+The imports bring in chunk loading, the Lesson 18 citation check, the reranker, the
+Lesson 20 decision texts and helpers,
+
+67
+00:04:50.100 --> 00:04:52.460
+and the rewrite and retrieve functions.
+
+68
+00:04:53.400 --> 00:04:55.180
+Line 32 stores the loaner question.
+
+69
+00:04:55.940 --> 00:04:58.280
+Line 33 stores the staff Wi-Fi question.
+
+70
+00:04:58.940 --> 00:05:01.560
+Line 34 stores the ambiguous Wi-Fi question.
+
+71
+00:05:02.160 --> 00:05:04.140
+Line 35 stores the parking question.
+
+72
+00:05:04.840 --> 00:05:07.120
+Line 36 stores the guest network question.
+
+73
+00:05:07.780 --> 00:05:11.180
+Line 37 stores the stock-list question used by the stage challenge.
+
+74
+00:05:11.940 --> 00:05:16.420
+Line 39 names laptop-loaner, and line 40 names laptop-admin-stock.
+
+75
+00:05:16.420 --> 00:05:22.980
+The cases dictionary maps short names onto those questions, so the demo can choose a
+case without retyping it.
+
+76
+00:05:23.480 --> 00:05:25.300
+Support phrases begin at line 51.
+
+77
+00:05:26.240 --> 00:05:31.960
+For laptop-loaner, the span must contain loaner laptops, and it must contain only
+after signing equipment forms.
+
+78
+00:05:32.620 --> 00:05:35.920
+For wifi-guest, the span must say the guest network is for visitors.
+
+79
+00:05:36.760 --> 00:05:40.560
+For laptop-admin-stock, the span must mention the loaner laptop stock list.
+
+80
+00:05:41.280 --> 00:05:42.580
+These phrases are the support test.
+
+81
+00:05:42.580 --> 00:05:45.820
+A cited log line can be exact and still miss them.
+
+82
+00:05:46.480 --> 00:05:48.580
+Open the pipeline function at line 67.
+
+83
+00:05:49.720 --> 00:05:54.840
+Line 69 calls rewrite_query and receives the rewritten text plus the replacements
+that applied.
+
+84
+00:05:55.780 --> 00:05:57.820
+Line 70 chooses the search query.
+
+85
+00:05:58.720 --> 00:06:04.380
+If rewrite is enabled and at least one replacement applied, the search query is the
+rewritten question.
+
+86
+00:06:05.180 --> 00:06:07.880
+Otherwise the search query stays as the original question.
+
+87
+00:06:08.860 --> 00:06:11.320
+That flag is how the naive engine skips rewriting.
+
+88
+00:06:12.320 --> 00:06:14.060
+Line 71 calls retrieve.
+
+89
+00:06:14.920 --> 00:06:19.920
+Inside retrieve, the role filter runs before BM25 and before dense scoring,
+
+90
+00:06:20.760 --> 00:06:25.420
+then reciprocal rank fusion combines the two lists, and freshness boosts newer
+chunks.
+
+91
+00:06:26.260 --> 00:06:28.780
+Line 72 keeps the top five boosted candidates.
+
+92
+00:06:29.940 --> 00:06:36.920
+Line 73 reranks those candidates with the same search query, so the pair scorer
+reads the policy wording when a rewrite happened.
+
+93
+00:06:36.920 --> 00:06:46.520
+Lines 75 through 86 build rows with rank, chunk id, text, updated date, source, pair
+score, and boosted score.
+
+94
+00:06:47.120 --> 00:07:00.700
+The returned trace keeps the original question, the role, the rewritten text, the
+applied replacements, the search query, the corpus size, the eligible count, the
+eligible ids, the fused ids, and the reranked rows.
+
+95
+00:07:01.660 --> 00:07:02.940
+Later decisions read those rows.
+
+96
+00:07:03.640 --> 00:07:04.640
+They do not retrieve again.
+
+97
+00:07:05.640 --> 00:07:07.600
+The naive engine starts at line 101.
+
+98
+00:07:08.980 --> 00:07:14.580
+Line 103 calls pipeline with rewrite set to false, so the original wording is
+searched.
+
+99
+00:07:15.760 --> 00:07:18.120
+Line 104 takes the first reranked row.
+
+100
+00:07:19.020 --> 00:07:27.280
+The returned record copies that row's text as the answer, builds a citation from
+character 0 to the end of that text, and keeps the rows for display.
+
+101
+00:07:28.180 --> 00:07:31.540
+There is no conflict check, no abstention, and no verification.
+
+102
+00:07:32.380 --> 00:07:37.540
+That is why the log line, the stale password, and the VPN sentence can all be
+shipped.
+
+103
+00:07:38.380 --> 00:07:40.840
+The helpers below decide which question is being asked.
+
+104
+00:07:41.540 --> 00:07:43.380
+asks_loaner lowercases the query.
+
+105
+00:07:44.280 --> 00:07:50.680
+If the query mentions a stock list, it returns false, because the stock-list
+question also contains the words loaner laptop.
+
+106
+00:07:51.380 --> 00:07:55.560
+Otherwise it returns true when the query says spare computer or loaner laptop.
+
+107
+00:07:56.200 --> 00:07:59.460
+asks_stock returns true when the query contains stock list.
+
+108
+00:08:00.460 --> 00:08:06.980
+row_by_id walks the reranked rows and returns the row with the requested chunk id,
+or none if that chunk is not there.
+
+109
+00:08:07.680 --> 00:08:08.800
+A missing chunk is important.
+
+110
+00:08:09.700 --> 00:08:14.420
+If the role filter removed laptop-admin-stock, row_by_id cannot invent it.
+
+111
+00:08:14.960 --> 00:08:18.020
+verify_answer starts at line 136.
+
+112
+00:08:19.200 --> 00:08:22.240
+Line 137 runs check_answer,
+
+113
+00:08:22.940 --> 00:08:24.680
+the Lesson 18 structural check.
+
+114
+00:08:25.680 --> 00:08:32.440
+That check requires a citation, requires span offsets, requires the cited chunk to
+be in the retrieved rows,
+
+115
+00:08:33.020 --> 00:08:39.240
+requires the quoted span to equal the chunk text at those offsets, and requires the
+answer to equal the span.
+
+116
+00:08:40.180 --> 00:08:41.400
+The result starts as rejected.
+
+117
+00:08:42.380 --> 00:08:48.280
+If the structural status is not grounded, the function records that Lesson 18
+rejected the citation and returns.
+
+118
+00:08:48.840 --> 00:08:54.440
+If the structural checks passed, line 147 looks up the required phrases for this
+chunk id.
+
+119
+00:08:55.260 --> 00:08:58.820
+Line 148 collects any required phrase that is missing from the span.
+
+120
+00:08:59.420 --> 00:09:06.820
+If there is no support rule, or a required phrase is missing, the function says the
+cited span does not support the claim and returns rejected.
+
+121
+00:09:07.700 --> 00:09:13.380
+Only when the structural checks passed and every required phrase is present does the
+status become supported.
+
+122
+00:09:13.380 --> 00:09:15.640
+So verification is two questions.
+
+123
+00:09:16.560 --> 00:09:21.160
+Is the citation an exact retrieved span? And does that span actually support this
+claim?
+
+124
+00:09:21.900 --> 00:09:26.180
+decide_from_rows starts at line 161.
+
+125
+00:09:28.060 --> 00:09:29.660
+It begins from abstention.
+
+126
+00:09:30.780 --> 00:09:32.000
+The status is abstain,
+
+127
+00:09:32.660 --> 00:09:34.780
+the answer is I don't have verified evidence,
+
+128
+00:09:35.640 --> 00:09:36.600
+the citation is none,
+
+129
+00:09:37.440 --> 00:09:39.180
+and the reason is no verified evidence.
+
+130
+00:09:40.100 --> 00:09:41.640
+Starting from abstention matters.
+
+131
+00:09:41.640 --> 00:09:46.380
+If no later rule matches, the engine does not copy rank 1.
+
+132
+00:09:47.180 --> 00:09:50.600
+Line 169 asks whether the query is ambiguous.
+
+133
+00:09:51.700 --> 00:09:59.260
+The Lesson 20 helper returns true when the question asks how to join the Wi-Fi and
+does not say staff, visitor, or guest.
+
+134
+00:09:59.920 --> 00:10:02.080
+In that case the status becomes clarify,
+
+135
+00:10:03.040 --> 00:10:05.820
+the answer becomes, are you staff, or a visitor,
+
+136
+00:10:06.620 --> 00:10:07.360
+and the function returns.
+
+137
+00:10:08.000 --> 00:10:12.140
+Line 175 looks for both staff policies in the rows.
+
+138
+00:10:12.940 --> 00:10:20.160
+If both wifi-staff and wifi-staff-2025 are present, and the question says staff, the
+status becomes conflict,
+
+139
+00:10:20.860 --> 00:10:25.460
+the answer is withheld, and both policies are attached so the disagreement stays
+visible.
+
+140
+00:10:26.220 --> 00:10:29.520
+Line 191 starts the supported-answer paths.
+
+141
+00:10:30.240 --> 00:10:33.880
+If the question mentions the guest network, it looks for wifi-guest.
+
+142
+00:10:33.880 --> 00:10:38.340
+Else if the question asks about the loaner, it looks for laptop-loaner.
+
+143
+00:10:38.840 --> 00:10:43.120
+Else if the question asks about the stock list, it looks for laptop-admin-stock.
+
+144
+00:10:43.700 --> 00:10:48.180
+If none of those rows is present, the function returns the abstention it started
+with.
+
+145
+00:10:48.780 --> 00:10:55.380
+If a row is present, line 202 builds the full-span citation, and line 203 verifies
+it.
+
+146
+00:10:55.900 --> 00:11:00.820
+If verification is not supported, the status becomes rejected and the answer is
+withheld.
+
+147
+00:11:00.820 --> 00:11:07.020
+If verification is supported, the status becomes answer, and the answer is the
+chosen chunk text.
+
+148
+00:11:07.620 --> 00:11:10.020
+Run the engine for the contractor loaner case.
+
+149
+00:11:11.020 --> 00:11:12.780
+The rewrite line shows three replacements:
+
+150
+00:11:13.860 --> 00:11:19.380
+spare computer to loaner laptop, contractor to temporary worker, and borrow to
+receive.
+
+151
+00:11:20.380 --> 00:11:24.080
+The search query is, can a temporary worker receive a loaner laptop?
+
+152
+00:11:25.200 --> 00:11:27.280
+Access reports 9 of 13 chunks eligible,
+
+153
+00:11:27.280 --> 00:11:32.160
+because the contractor cannot see the staff Wi-Fi chunks or the admin chunks.
+
+154
+00:11:33.060 --> 00:11:35.620
+The retrieved order starts with laptop-loaner.
+
+155
+00:11:36.300 --> 00:11:41.840
+The engine answer is, temporary workers receive loaner laptops only after signing
+equipment forms.
+
+156
+00:11:42.700 --> 00:11:47.080
+The citation is laptop-loaner from character 0 to 76.
+
+157
+00:11:47.720 --> 00:11:48.840
+Verification is supported.
+
+158
+00:11:49.940 --> 00:11:52.100
+Now run the staff Wi-Fi question as an employee.
+
+159
+00:11:53.120 --> 00:11:53.860
+No rewrite applies.
+
+160
+00:11:54.860 --> 00:11:56.880
+Access reports 11 of 13 chunks eligible.
+
+161
+00:11:57.780 --> 00:11:59.140
+Both staff policies are retrieved.
+
+162
+00:11:59.960 --> 00:12:04.740
+The engine prints both conflicts, withholds the answer, and sets the citation to
+none.
+
+163
+00:12:05.460 --> 00:12:07.700
+The reranker had placed the stale password first.
+
+164
+00:12:08.340 --> 00:12:09.940
+The decision does not follow that rank.
+
+165
+00:12:10.660 --> 00:12:11.560
+Pause and predict.
+
+166
+00:12:12.380 --> 00:12:15.780
+An employee asks, who keeps the loaner laptop stock list?
+
+167
+00:12:16.420 --> 00:12:20.680
+The answering chunk, laptop-admin-stock, is allowed only for admin.
+
+168
+00:12:21.680 --> 00:12:24.680
+Will the employee receive that sentence, or will the engine abstain?
+
+169
+00:12:25.160 --> 00:12:27.240
+Write your prediction before the next run.
+
+170
+00:12:27.800 --> 00:12:29.760
+Then we will run the same question as an admin.
+
+171
+00:12:30.440 --> 00:12:31.740
+Run the ambiguous question,
+
+172
+00:12:32.460 --> 00:12:33.540
+how do I join the Wi-Fi?
+
+173
+00:12:34.420 --> 00:12:37.200
+The engine asks, are you staff, or a visitor?
+
+174
+00:12:38.220 --> 00:12:39.200
+The citation is none.
+
+175
+00:12:40.100 --> 00:12:41.380
+Next, the parking question.
+
+176
+00:12:42.440 --> 00:12:44.500
+The naive engine copied the VPN sentence.
+
+177
+00:12:45.400 --> 00:12:48.760
+The full engine abstains with, I don't have verified evidence,
+
+178
+00:12:48.760 --> 00:12:50.540
+and the citation is none.
+
+179
+00:12:51.280 --> 00:12:53.540
+Next, what is the guest network for?
+
+180
+00:12:54.280 --> 00:12:55.020
+The engine answers,
+
+181
+00:12:55.760 --> 00:12:58.980
+the guest network is for visitors and does not reach internal systems,
+
+182
+00:12:59.620 --> 00:13:04.340
+cites wifi-guest from character 0 to 70, and verification is supported.
+
+183
+00:13:05.360 --> 00:13:05.920
+Now the prediction.
+
+184
+00:13:06.840 --> 00:13:09.620
+As an employee, 11 of 13 chunks are eligible,
+
+185
+00:13:10.440 --> 00:13:13.940
+laptop-admin-stock is not retrieved, and the engine abstains.
+
+186
+00:13:14.660 --> 00:13:17.360
+As an admin, 13 of 13 chunks are eligible,
+
+187
+00:13:17.360 --> 00:13:21.500
+the engine answers that administrators keep the loaner laptop stock list
+
+188
+00:13:21.500 --> 00:13:23.240
+and approve equipment exceptions,
+
+189
+00:13:24.000 --> 00:13:29.020
+cites laptop-admin-stock from character 0 to 82, and verification is supported.
+
+190
+00:13:29.940 --> 00:13:33.260
+The employee abstention is access control, not a missing document.
+
+191
+00:13:34.060 --> 00:13:34.780
+Run pytest.
+
+192
+00:13:35.620 --> 00:13:41.400
+Ten tests pass, covering the naive failures, the rewrite, the conflict, the
+contractor access filter,
+
+193
+00:13:41.980 --> 00:13:45.520
+the clarifying question, the parking abstention, the guest answer,
+
+194
+00:13:45.520 --> 00:13:47.320
+and both stock-list roles.
+
+195
+00:13:48.000 --> 00:13:49.220
+Production reality check.
+
+196
+00:13:49.940 --> 00:13:54.360
+This lab is deterministic, so the same question and role always produce the same
+decision.
+
+197
+00:13:55.420 --> 00:13:58.740
+A production engine would call a model for rewriting and for drafting,
+
+198
+00:13:59.620 --> 00:14:02.080
+and it would use a learned cross-encoder for reranking.
+
+199
+00:14:03.100 --> 00:14:04.360
+The order should stay the same.
+
+200
+00:14:05.040 --> 00:14:06.600
+Filter by role before ranking.
+
+201
+00:14:07.420 --> 00:14:09.880
+Do not treat the top score as permission to answer.
+
+202
+00:14:10.720 --> 00:14:14.400
+Verify the citation after the draft, and keep conflict, clarification,
+
+203
+00:14:14.400 --> 00:14:16.960
+and abstention as explicit outcomes.
+
+204
+00:14:17.860 --> 00:14:22.600
+Log the rewrite, the eligible count, the retrieved ids, the decision,
+
+205
+00:14:23.240 --> 00:14:27.680
+and the verification result, so a wrong answer can be traced to the stage that
+allowed it.
+
+206
+00:14:28.420 --> 00:14:32.240
+A newer date is a signal, not a ruling, when two policies disagree.
+
+207
+00:14:33.120 --> 00:14:35.160
+And an access filter is a security boundary.
+
+208
+00:14:35.780 --> 00:14:38.380
+Do not widen allowed roles just to make a test pass.
+
+209
+00:14:39.100 --> 00:14:39.980
+Recap the lesson.
+
+210
+00:14:40.980 --> 00:14:45.420
+The naive engine copied the top reranked chunk, so the contractor received a log
+line,
+
+211
+00:14:46.080 --> 00:14:47.980
+the staff question received the retired password,
+
+212
+00:14:48.820 --> 00:14:50.960
+and the parking question received VPN instructions.
+
+213
+00:14:52.040 --> 00:14:54.340
+The shipping desk signs every check before release.
+
+214
+00:14:55.180 --> 00:14:58.380
+The engine rewrites the loaner question, filters by role,
+
+215
+00:14:59.100 --> 00:15:03.200
+runs hybrid retrieval and freshness, reranks the candidates, then decides.
+
+216
+00:15:04.180 --> 00:15:07.700
+The loaner answer is cited to laptop-loaner and verified as supported.
+
+217
+00:15:08.700 --> 00:15:10.560
+Conflicting staff policies withhold the answer.
+
+218
+00:15:11.140 --> 00:15:13.900
+An ambiguous Wi-Fi question gets a clarifying question.
+
+219
+00:15:14.540 --> 00:15:15.800
+A parking question abstains.
+
+220
+00:15:16.560 --> 00:15:18.520
+The guest network question is answered and verified.
+
+221
+00:15:19.440 --> 00:15:23.000
+The employee stock-list question abstains because the admin chunk is not eligible,
+
+222
+00:15:23.840 --> 00:15:26.120
+and the admin receives the verified stock-list answer.
+
+223
+00:15:26.820 --> 00:15:28.180
+Ten tests lock those outcomes.
+
+224
+00:15:28.940 --> 00:15:30.780
+Thanks for learning with us at the Academy.
+
+225
+00:15:31.760 --> 00:15:36.760
+In the next lesson, we build an explicit, bounded Python agent harness for tool
+calling.

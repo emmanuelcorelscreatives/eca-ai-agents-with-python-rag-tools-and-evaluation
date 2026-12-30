@@ -1,0 +1,86 @@
+{
+  "lesson": 21,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the top reranked chunk can still be the wrong answer",
+      "text": "A contractor asks, can a contractor borrow a spare computer? The naive engine skips the rewrite, reranks the original wording, and copies the top chunk. That chunk says contractor requests for a spare computer are logged by the help desk. The citation is exact: laptop-request-log from character 0 to 69. The sentence is still not the loaner rule. The rule says temporary workers receive loaner laptops only after signing equipment forms. A citation can be exact, and the engine can still ship the wrong evidence."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what Milestone 2 ships",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 21, Milestone 2, shipping a tested, citation-verified hybrid RAG engine. This lesson closes Stage 5. Stages 4 and 5 built the pieces one at a time: hybrid retrieval, access control and freshness, reranking, query rewriting, span-level citations, automated verification, and conflict and abstention handling. Today those pieces run in one order and return one decision. The lab is the course resource folder stages, stage 05, lesson 21. We will read engine.py line by line, run the naive engine first, then run the full engine, and finish with ten tests."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: copying the top reranked chunk",
+      "text": "Start with the failure. The naive engine retrieves with the original question, reranks that candidate list, and copies whatever sits at rank 1. For the contractor question, rank 1 is laptop-request-log. The answer says the request was logged. It does not say whether a loaner laptop is allowed, and it drops the equipment-form condition. Now ask how staff join the office Wi-Fi, as an employee. After reranking, rank 1 is wifi-staff-2025, because the stale sentence repeats the words office, Wi-Fi, and staff. The naive answer quotes the shared 2025 password and cites wifi-staff-2025 from character 0 to 93. The 2027 policy is still in the same list, and it says the shared password was retired. A third failure is the parking question. The top chunk is vpn-remote, which explains how to connect to the company VPN. Nothing retrieved is about parking, yet the naive engine still copies that VPN sentence and cites it. Copying the top chunk treats rank as proof. Rank is not proof."
+    },
+    {
+      "id": "s04",
+      "title": "A shipping desk that signs every check",
+      "text": "Think of a shipping desk. A parcel does not leave just because one clerk liked the label on top of the pile. The desk first rewrites the customer's words into the words printed on the shelf labels. It then removes shelves this customer is not allowed to open. It compares two ways of finding the parcel, blends those lists, and gives a small preference to the newer label. A second clerk rereads the short list beside the request. Only then does the desk decide. If the request is unclear, it asks a clarifying question. If two labels disagree, it holds the parcel. If no label supports the request, it says there is no verified evidence. If one label does support the request, a final clerk checks that the quoted label really says what the answer claims. The engine is that desk. Each earlier lesson is one signature on the same release form."
+    },
+    {
+      "id": "s05",
+      "title": "Design: rewrite, filter, retrieve, rerank, decide, verify",
+      "text": "The design has a fixed order. First, rewrite the question when the replacement table knows the policy words. The contractor question becomes, can a temporary worker receive a loaner laptop? Second, retrieve only after the role filter, so a forbidden chunk is never scored. Hybrid retrieval scores BM25 and dense similarity, fuses them with reciprocal rank fusion, and applies the freshness boost. Third, rerank the top five candidates with the pair scorer, using the search query that was actually retrieved. Fourth, decide. Ambiguity comes first, then conflict, then a supported span, and otherwise abstention. Fifth, when the decision is an answer, verify the citation. The Lesson 18 checks confirm the span is exact and retrieved. The support check confirms the span contains the phrases the claim needs. If verification fails, the answer is withheld. The engine never falls back to the top chunk."
+    },
+    {
+      "id": "s06",
+      "title": "The queries, cases, and support phrases, line by line",
+      "text": "Open the top of engine.py. The module docstring lists the pieces from Stages 4 and 5, and it says the engine runs them in one order. It is deterministic and does not call a language model. The imports bring in chunk loading, the Lesson 18 citation check, the reranker, the Lesson 20 decision texts and helpers, and the rewrite and retrieve functions. Line 32 stores the loaner question. Line 33 stores the staff Wi-Fi question. Line 34 stores the ambiguous Wi-Fi question. Line 35 stores the parking question. Line 36 stores the guest network question. Line 37 stores the stock-list question used by the stage challenge. Line 39 names laptop-loaner, and line 40 names laptop-admin-stock. The cases dictionary maps short names onto those questions, so the demo can choose a case without retyping it. Support phrases begin at line 51. For laptop-loaner, the span must contain loaner laptops, and it must contain only after signing equipment forms. For wifi-guest, the span must say the guest network is for visitors. For laptop-admin-stock, the span must mention the loaner laptop stock list. These phrases are the support test. A cited log line can be exact and still miss them."
+    },
+    {
+      "id": "s07",
+      "title": "The pipeline function, line by line",
+      "text": "Open the pipeline function at line 67. Line 69 calls rewrite_query and receives the rewritten text plus the replacements that applied. Line 70 chooses the search query. If rewrite is enabled and at least one replacement applied, the search query is the rewritten question. Otherwise the search query stays as the original question. That flag is how the naive engine skips rewriting. Line 71 calls retrieve. Inside retrieve, the role filter runs before BM25 and before dense scoring, then reciprocal rank fusion combines the two lists, and freshness boosts newer chunks. Line 72 keeps the top five boosted candidates. Line 73 reranks those candidates with the same search query, so the pair scorer reads the policy wording when a rewrite happened. Lines 75 through 86 build rows with rank, chunk id, text, updated date, source, pair score, and boosted score. The returned trace keeps the original question, the role, the rewritten text, the applied replacements, the search query, the corpus size, the eligible count, the eligible ids, the fused ids, and the reranked rows. Later decisions read those rows. They do not retrieve again."
+    },
+    {
+      "id": "s08",
+      "title": "The naive engine and the question helpers, line by line",
+      "text": "The naive engine starts at line 101. Line 103 calls pipeline with rewrite set to false, so the original wording is searched. Line 104 takes the first reranked row. The returned record copies that row's text as the answer, builds a citation from character 0 to the end of that text, and keeps the rows for display. There is no conflict check, no abstention, and no verification. That is why the log line, the stale password, and the VPN sentence can all be shipped. The helpers below decide which question is being asked. asks_loaner lowercases the query. If the query mentions a stock list, it returns false, because the stock-list question also contains the words loaner laptop. Otherwise it returns true when the query says spare computer or loaner laptop. asks_stock returns true when the query contains stock list. row_by_id walks the reranked rows and returns the row with the requested chunk id, or none if that chunk is not there. A missing chunk is important. If the role filter removed laptop-admin-stock, row_by_id cannot invent it."
+    },
+    {
+      "id": "s09",
+      "title": "verify_answer, line by line",
+      "text": "verify_answer starts at line 136. Line 137 runs check_answer, the Lesson 18 structural check. That check requires a citation, requires span offsets, requires the cited chunk to be in the retrieved rows, requires the quoted span to equal the chunk text at those offsets, and requires the answer to equal the span. The result starts as rejected. If the structural status is not grounded, the function records that Lesson 18 rejected the citation and returns. If the structural checks passed, line 147 looks up the required phrases for this chunk id. Line 148 collects any required phrase that is missing from the span. If there is no support rule, or a required phrase is missing, the function says the cited span does not support the claim and returns rejected. Only when the structural checks passed and every required phrase is present does the status become supported. So verification is two questions. Is the citation an exact retrieved span? And does that span actually support this claim?"
+    },
+    {
+      "id": "s10",
+      "title": "decide_from_rows, line by line",
+      "text": "decide_from_rows starts at line 161. It begins from abstention. The status is abstain, the answer is I don't have verified evidence, the citation is none, and the reason is no verified evidence. Starting from abstention matters. If no later rule matches, the engine does not copy rank 1. Line 169 asks whether the query is ambiguous. The Lesson 20 helper returns true when the question asks how to join the Wi-Fi and does not say staff, visitor, or guest. In that case the status becomes clarify, the answer becomes, are you staff, or a visitor, and the function returns. Line 175 looks for both staff policies in the rows. If both wifi-staff and wifi-staff-2025 are present, and the question says staff, the status becomes conflict, the answer is withheld, and both policies are attached so the disagreement stays visible. Line 191 starts the supported-answer paths. If the question mentions the guest network, it looks for wifi-guest. Else if the question asks about the loaner, it looks for laptop-loaner. Else if the question asks about the stock list, it looks for laptop-admin-stock. If none of those rows is present, the function returns the abstention it started with. If a row is present, line 202 builds the full-span citation, and line 203 verifies it. If verification is not supported, the status becomes rejected and the answer is withheld. If verification is supported, the status becomes answer, and the answer is the chosen chunk text."
+    },
+    {
+      "id": "s11",
+      "title": "The loaner answer and the conflict decision",
+      "text": "Run the engine for the contractor loaner case. The rewrite line shows three replacements: spare computer to loaner laptop, contractor to temporary worker, and borrow to receive. The search query is, can a temporary worker receive a loaner laptop? Access reports 9 of 13 chunks eligible, because the contractor cannot see the staff Wi-Fi chunks or the admin chunks. The retrieved order starts with laptop-loaner. The engine answer is, temporary workers receive loaner laptops only after signing equipment forms. The citation is laptop-loaner from character 0 to 76. Verification is supported. Now run the staff Wi-Fi question as an employee. No rewrite applies. Access reports 11 of 13 chunks eligible. Both staff policies are retrieved. The engine prints both conflicts, withholds the answer, and sets the citation to none. The reranker had placed the stale password first. The decision does not follow that rank."
+    },
+    {
+      "id": "s12",
+      "title": "Pause and predict the stock-list challenge",
+      "text": "Pause and predict. An employee asks, who keeps the loaner laptop stock list? The answering chunk, laptop-admin-stock, is allowed only for admin. Will the employee receive that sentence, or will the engine abstain? Write your prediction before the next run. Then we will run the same question as an admin."
+    },
+    {
+      "id": "s13",
+      "title": "Clarify, abstain, guest answer, stock challenge, and pytest",
+      "text": "Run the ambiguous question, how do I join the Wi-Fi? The engine asks, are you staff, or a visitor? The citation is none. Next, the parking question. The naive engine copied the VPN sentence. The full engine abstains with, I don't have verified evidence, and the citation is none. Next, what is the guest network for? The engine answers, the guest network is for visitors and does not reach internal systems, cites wifi-guest from character 0 to 70, and verification is supported. Now the prediction. As an employee, 11 of 13 chunks are eligible, laptop-admin-stock is not retrieved, and the engine abstains. As an admin, 13 of 13 chunks are eligible, the engine answers that administrators keep the loaner laptop stock list and approve equipment exceptions, cites laptop-admin-stock from character 0 to 82, and verification is supported. The employee abstention is access control, not a missing document. Run pytest. Ten tests pass, covering the naive failures, the rewrite, the conflict, the contractor access filter, the clarifying question, the parking abstention, the guest answer, and both stock-list roles."
+    },
+    {
+      "id": "s14",
+      "title": "Production reality check",
+      "text": "Production reality check. This lab is deterministic, so the same question and role always produce the same decision. A production engine would call a model for rewriting and for drafting, and it would use a learned cross-encoder for reranking. The order should stay the same. Filter by role before ranking. Do not treat the top score as permission to answer. Verify the citation after the draft, and keep conflict, clarification, and abstention as explicit outcomes. Log the rewrite, the eligible count, the retrieved ids, the decision, and the verification result, so a wrong answer can be traced to the stage that allowed it. A newer date is a signal, not a ruling, when two policies disagree. And an access filter is a security boundary. Do not widen allowed roles just to make a test pass."
+    },
+    {
+      "id": "s15",
+      "title": "Recap",
+      "text": "Recap the lesson. The naive engine copied the top reranked chunk, so the contractor received a log line, the staff question received the retired password, and the parking question received VPN instructions. The shipping desk signs every check before release. The engine rewrites the loaner question, filters by role, runs hybrid retrieval and freshness, reranks the candidates, then decides. The loaner answer is cited to laptop-loaner and verified as supported. Conflicting staff policies withhold the answer. An ambiguous Wi-Fi question gets a clarifying question. A parking question abstains. The guest network question is answered and verified. The employee stock-list question abstains because the admin chunk is not eligible, and the admin receives the verified stock-list answer. Ten tests lock those outcomes."
+    },
+    {
+      "id": "s16",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we build an explicit, bounded Python agent harness for tool calling."
+    }
+  ]
+}

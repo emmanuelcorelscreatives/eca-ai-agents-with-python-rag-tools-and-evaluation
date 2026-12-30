@@ -1,0 +1,118 @@
+{
+  "master_duration": 937.391,
+  "short_duration": 23.526,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the top reranked chunk can still be the wrong answer",
+      "start": 0.0,
+      "end": 37.113,
+      "duration": 37.113
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what Milestone 2 ships",
+      "start": 37.113,
+      "end": 85.092,
+      "duration": 47.98
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: copying the top reranked chunk",
+      "start": 85.092,
+      "end": 154.832,
+      "duration": 69.74
+    },
+    {
+      "id": "s04",
+      "title": "A shipping desk that signs every check",
+      "start": 154.832,
+      "end": 206.338,
+      "duration": 51.506
+    },
+    {
+      "id": "s05",
+      "title": "Design: rewrite, filter, retrieve, rerank, decide, verify",
+      "start": 206.338,
+      "end": 269.051,
+      "duration": 62.713
+    },
+    {
+      "id": "s06",
+      "title": "The queries, cases, and support phrases, line by line",
+      "start": 269.051,
+      "end": 346.47,
+      "duration": 77.42
+    },
+    {
+      "id": "s07",
+      "title": "The pipeline function, line by line",
+      "start": 346.47,
+      "end": 425.509,
+      "duration": 79.039
+    },
+    {
+      "id": "s08",
+      "title": "The naive engine and the question helpers, line by line",
+      "start": 425.509,
+      "end": 494.936,
+      "duration": 69.426
+    },
+    {
+      "id": "s09",
+      "title": "verify_answer, line by line",
+      "start": 494.936,
+      "end": 561.802,
+      "duration": 66.866
+    },
+    {
+      "id": "s10",
+      "title": "decide_from_rows, line by line",
+      "start": 561.802,
+      "end": 667.721,
+      "duration": 105.919
+    },
+    {
+      "id": "s11",
+      "title": "The loaner answer and the conflict decision",
+      "start": 667.721,
+      "end": 730.747,
+      "duration": 63.026
+    },
+    {
+      "id": "s12",
+      "title": "Pause and predict the stock-list challenge",
+      "start": 730.747,
+      "end": 750.567,
+      "duration": 19.82
+    },
+    {
+      "id": "s13",
+      "title": "Clarify, abstain, guest answer, stock challenge, and pytest",
+      "start": 750.567,
+      "end": 827.986,
+      "duration": 77.42
+    },
+    {
+      "id": "s14",
+      "title": "Production reality check",
+      "start": 827.986,
+      "end": 879.179,
+      "duration": 51.193
+    },
+    {
+      "id": "s15",
+      "title": "Recap",
+      "start": 879.179,
+      "end": 929.092,
+      "duration": 49.913
+    },
+    {
+      "id": "s16",
+      "title": "Outro",
+      "start": 929.092,
+      "end": 937.391,
+      "duration": 8.3
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 53,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Shipping Desk",
+      "accent": "Desk",
+      "accent_color": "cyan",
+      "subtitle": "No parcel leaves on the top label alone"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:pencil",
+      "color": "cyan",
+      "label": "Rewrite the Request",
+      "sublabel": "Customer words to shelf words",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:lock",
+      "color": "orange",
+      "label": "Allowed Shelves",
+      "sublabel": "Remove what this role cannot open",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:clipboard-check",
+      "color": "green",
+      "label": "Second Clerk",
+      "sublabel": "Reread the short list",
+      "t_in": 16,
+      "x": 430,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:stamp",
+      "color": "cyan",
+      "label": "Final Signature",
+      "sublabel": "Release, ask, hold, or refuse",
+      "t_in": 30,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 30.2
+    }
+  ]
+}

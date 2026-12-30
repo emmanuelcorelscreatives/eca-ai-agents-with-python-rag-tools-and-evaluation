@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:01,380
+The top reranked chunk
+
+2
+00:00:01,380 --> 00:00:02,720
+can still be the wrong
+
+3
+00:00:02,720 --> 00:00:03,140
+answer.
+
+4
+00:00:04,080 --> 00:00:05,420
+A contractor asks about
+
+5
+00:00:05,420 --> 00:00:06,080
+a spare computer,
+
+6
+00:00:06,080 --> 00:00:07,980
+and the naive engine
+
+7
+00:00:07,980 --> 00:00:09,420
+cites a help-desk log
+
+8
+00:00:09,420 --> 00:00:10,480
+instead of the loaner
+
+9
+00:00:10,480 --> 00:00:10,780
+rule.
+
+10
+00:00:11,760 --> 00:00:13,060
+The full engine rewrites
+
+11
+00:00:13,060 --> 00:00:13,400
+the question,
+
+12
+00:00:14,380 --> 00:00:14,960
+retrieves the loaner
+
+13
+00:00:14,960 --> 00:00:15,320
+rule,
+
+14
+00:00:15,960 --> 00:00:16,660
+and verifies the
+
+15
+00:00:16,660 --> 00:00:17,080
+citation.
+
+16
+00:00:18,220 --> 00:00:19,140
+Conflicting Wi-Fi
+
+17
+00:00:19,140 --> 00:00:20,340
+policies withhold the
+
+18
+00:00:20,340 --> 00:00:21,820
+answer, and a parking
+
+19
+00:00:21,820 --> 00:00:22,800
+question abstains.

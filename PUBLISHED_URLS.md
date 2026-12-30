@@ -25,6 +25,7 @@
 | Lesson 18 | Lesson 18: Grounded Prompting & Span-Level Citations (2027) | https://youtu.be/_2-dLV5ho3A (Members-only, still processing) | https://youtube.com/shorts/tSQbtgUgdwM (Public) | Section 5 / Lecture 18 (processing; with Lesson_18_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 19 | Lesson 19: Automated Citation Verification & Unsupported Claims (2027) | https://youtu.be/7hBO7FnBAe8 (Members-only, still processing) | https://youtube.com/shorts/Y3k_qRnJTYA (Public) | Section 5 / Lecture 19 (processing; with Lesson_19_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 20 | Lesson 20: Conflicting Policies, Ambiguous Queries & Abstention (2027) | https://youtu.be/V_Lb2_PNw00 (Members-only, still processing) | https://youtube.com/shorts/O70Y4Z8Ziw0 (Public) | Section 5 / Lecture 20 (processing; with Lesson_20_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 21 | Lesson 21: Milestone 2 — Tested Citation-Verified Hybrid RAG Engine (2027) | https://youtu.be/_b1LtOffuxk (Members-only, still processing) | https://youtube.com/shorts/oIkApjRo5gQ (Public) | Section 5 / Lecture 21 (processing; with Lesson_21_Cheat_Sheet.pdf + GitHub external resource + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
@@ -45,3 +46,4 @@
 - **Lesson 18 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson18 until processing is confirmed.
 - **Lesson 19 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson19 until processing is confirmed.
 - **Lesson 20 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson20 until processing is confirmed.
+- **Lesson 21 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson21 until processing is confirmed.

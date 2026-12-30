@@ -1,0 +1,411 @@
+===== c01: uv run python -m grounded.demo --view naive --case loaner --role contractor =====
+question: Can a contractor borrow a spare computer?
+role: contractor
+eligible: 9 of 13
+rank 1: laptop-request-log updated=2027-01-07 source=EQUIPMENT-HELPDESK-2027 pair=3.0
+  text: Contractor requests for a spare computer are logged by the help desk.
+rank 2: wifi-visitor updated=2027-01-02 source=WIFI-GUIDE-2027 pair=0.0
+  text: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+rank 3: printer-queue updated=2026-11-20 source=PRINTER-QUEUE pair=0.0
+  text: If a print job stays in the queue, cancel that job or restart the print spooler.
+NAIVE ANSWER: Contractor requests for a spare computer are logged by the help desk.
+NAIVE CITATION: [laptop-request-log:0-69]
+NAIVE RESULT: copied the top reranked chunk
+
+===== c02: uv run python -m grounded.demo --view naive --case conflict --role employee =====
+question: How do staff join the office Wi-Fi?
+role: employee
+eligible: 11 of 13
+rank 1: wifi-staff-2025 updated=2025-03-01 source=WIFI-GUIDE-2025 pair=4.0
+  text: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+rank 2: wifi-visitor-log updated=2027-01-04 source=WIFI-HELPDESK-2027 pair=3.0
+  text: Staff Wi-Fi join requests from visitors are logged by the help desk.
+rank 3: wifi-staff updated=2027-01-02 source=WIFI-GUIDE-2027 pair=1.0
+  text: Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.
+rank 4: wifi-visitor updated=2027-01-02 source=WIFI-GUIDE-2027 pair=0.0
+  text: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+rank 5: vpn-remote updated=2027-01-05 source=VPN-POLICY-2027 pair=0.0
+  text: To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com.
+NAIVE ANSWER: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+NAIVE CITATION: [wifi-staff-2025:0-93]
+NAIVE RESULT: copied the top reranked chunk
+
+===== c03: uv run python -m grounded.demo --view pipeline --case loaner --role contractor =====
+question: Can a contractor borrow a spare computer?
+role: contractor
+case: loaner
+rewrite: spare computer -> loaner laptop; contractor -> temporary worker; borrow -> receive
+search query: Can a temporary worker receive a loaner laptop?
+access: 9 of 13 chunks eligible
+retrieved: laptop-loaner, laptop-request-log, wifi-visitor, printer-queue
+rank 1: laptop-loaner updated=2027-01-06 source=EQUIPMENT-2027 pair=3.0
+  text: Temporary workers receive loaner laptops only after signing equipment forms.
+rank 2: laptop-request-log updated=2027-01-07 source=EQUIPMENT-HELPDESK-2027 pair=0.0
+  text: Contractor requests for a spare computer are logged by the help desk.
+rank 3: wifi-visitor updated=2027-01-02 source=WIFI-GUIDE-2027 pair=0.0
+  text: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+rank 4: printer-queue updated=2026-11-20 source=PRINTER-QUEUE pair=0.0
+  text: If a print job stays in the queue, cancel that job or restart the print spooler.
+
+===== c04: nl -ba src/grounded/engine.py | sed -n "1,55p" =====
+     1	"""Milestone 2: a tested, citation-verified hybrid RAG engine.
+     2	
+     3	Stages 4 and 5 built the pieces separately:
+     4	- hybrid retrieval: BM25 plus dense scores, fused with reciprocal rank fusion
+     5	- access control before ranking, then a freshness boost
+     6	- cross-encoder style reranking of the candidate list
+     7	- query rewriting when the question and the policy use different words
+     8	- span-level citations tied to a retrieved chunk
+     9	- automated verification that the cited span supports the claim
+    10	- conflict handling, clarifying questions, and clean abstention
+    11	
+    12	This engine runs those pieces in one order and returns one decision.
+    13	It is deterministic. It does not call a language model.
+    14	"""
+    15	
+    16	from __future__ import annotations
+    17	
+    18	from grounded.bm25 import load_chunks
+    19	from grounded.citations import check_answer
+    20	from grounded.cross_encoder import rerank
+    21	from grounded.decide import (
+    22	    ABSTAIN_TEXT,
+    23	    CLARIFY_TEXT,
+    24	    GUEST_ID,
+    25	    conflicting_staff_policies,
+    26	    query_is_ambiguous,
+    27	)
+    28	from grounded.rewrite import retrieve, rewrite_query
+    29	
+    30	LOANER_QUERY = "Can a contractor borrow a spare computer?"
+    31	CONFLICT_QUERY = "How do staff join the office Wi-Fi?"
+    32	AMBIGUOUS_QUERY = "How do I join the Wi-Fi?"
+    33	NO_EVIDENCE_QUERY = "Where can I park at the office?"
+    34	CLEAR_QUERY = "What is the guest network for?"
+    35	STOCK_QUERY = "Who keeps the loaner laptop stock list?"
+    36	
+    37	LOANER_ID = "laptop-loaner"
+    38	STOCK_ID = "laptop-admin-stock"
+    39	
+    40	CASES = {
+    41	    "loaner": LOANER_QUERY,
+    42	    "conflict": CONFLICT_QUERY,
+    43	    "ambiguous": AMBIGUOUS_QUERY,
+    44	    "no-evidence": NO_EVIDENCE_QUERY,
+    45	    "clear": CLEAR_QUERY,
+    46	    "stock": STOCK_QUERY,
+    47	}
+    48	
+    49	SUPPORT_PHRASES = {
+    50	    LOANER_ID: ("loaner laptops", "only after signing equipment forms"),
+    51	    GUEST_ID: ("guest network is for visitors",),
+    52	    STOCK_ID: ("loaner laptop stock list",),
+    53	}
+    54	
+    55	
+
+===== c05: nl -ba src/grounded/engine.py | sed -n "67,98p" =====
+    67	    rewritten, applied = rewrite_query(query)
+    68	    search_query = rewritten if rewrite and applied else query
+    69	    chunks, eligible, boosted = retrieve(search_query, role)
+    70	    candidates = boosted[:5]
+    71	    ranked = rerank(search_query, candidates, chunks)
+    72	    lookup = {chunk["chunk_id"]: chunk for chunk in chunks}
+    73	    rows = []
+    74	    for rank, hit in enumerate(ranked, 1):
+    75	        chunk = lookup[hit["chunk_id"]]
+    76	        rows.append({
+    77	            "rank": rank,
+    78	            "chunk_id": chunk["chunk_id"],
+    79	            "text": chunk["text"],
+    80	            "updated": chunk["updated"],
+    81	            "source": chunk["source"],
+    82	            "pair_score": hit["pair_score"],
+    83	            "boosted": hit.get("boosted", 0.0),
+    84	        })
+    85	    return {
+    86	        "question": query,
+    87	        "role": role,
+    88	        "rewritten": rewritten,
+    89	        "applied": applied if rewrite else [],
+    90	        "search_query": search_query,
+    91	        "corpus": len(chunks),
+    92	        "eligible": len(eligible),
+    93	        "eligible_ids": [chunk["chunk_id"] for chunk in eligible],
+    94	        "fused_ids": [hit["chunk_id"] for hit in boosted],
+    95	        "rows": rows,
+    96	    }
+    97	
+    98	
+
+===== c06: nl -ba src/grounded/engine.py | sed -n "101,133p" =====
+   101	    trace = pipeline(query, role, rewrite=False)
+   102	    top = trace["rows"][0]
+   103	    return {
+   104	        "question": query,
+   105	        "role": role,
+   106	        "chunk_id": top["chunk_id"],
+   107	        "answer": top["text"],
+   108	        "citation": citation_for(top["chunk_id"]),
+   109	        "span": top["text"],
+   110	        "rows": trace["rows"],
+   111	        "eligible": trace["eligible"],
+   112	        "corpus": trace["corpus"],
+   113	    }
+   114	
+   115	
+   116	def asks_loaner(query: str) -> bool:
+   117	    lowered = query.lower()
+   118	    if "stock list" in lowered:
+   119	        return False
+   120	    return "spare computer" in lowered or "loaner laptop" in lowered
+   121	
+   122	
+   123	def asks_stock(query: str) -> bool:
+   124	    return "stock list" in query.lower()
+   125	
+   126	
+   127	def row_by_id(rows: list[dict], chunk_id: str) -> dict | None:
+   128	    for row in rows:
+   129	        if row["chunk_id"] == chunk_id:
+   130	            return row
+   131	    return None
+   132	
+   133	
+
+===== c07: nl -ba src/grounded/engine.py | sed -n "136,158p" =====
+   136	    result = {
+   137	        "checks": list(structural["checks"]),
+   138	        "status": "rejected",
+   139	        "reason": structural["reason"],
+   140	    }
+   141	    if structural["status"] != "grounded":
+   142	        result["checks"].append("VERIFY structural: Lesson 18 checks rejected this citation")
+   143	        return result
+   144	    result["checks"].append("VERIFY structural: Lesson 18 checks passed")
+   145	    required = SUPPORT_PHRASES.get(chunk_id, ())
+   146	    missing = [phrase for phrase in required if phrase not in span]
+   147	    if not required or missing:
+   148	        result["checks"].append("VERIFY support: cited span does not support the claim")
+   149	        for phrase in missing:
+   150	            result["checks"].append(f"  missing from cited span: {phrase}")
+   151	        result["reason"] = "cited span does not support the claim"
+   152	        return result
+   153	    result["checks"].append("VERIFY support: cited span supports the claim")
+   154	    result["status"] = "supported"
+   155	    result["reason"] = "citation supports the claim"
+   156	    return result
+   157	
+   158	
+
+===== c08: nl -ba src/grounded/engine.py | sed -n "161,198p" =====
+   161	        "status": "abstain",
+   162	        "answer": ABSTAIN_TEXT,
+   163	        "citation": "none",
+   164	        "reason": "no verified evidence",
+   165	        "chunk_id": None,
+   166	    }
+   167	    if query_is_ambiguous(query):
+   168	        result["status"] = "clarify"
+   169	        result["answer"] = CLARIFY_TEXT
+   170	        result["reason"] = "the question does not say staff or visitor"
+   171	        return result
+   172	
+   173	    conflicts = conflicting_staff_policies(rows)
+   174	    if conflicts and "staff" in query.lower():
+   175	        result["status"] = "conflict"
+   176	        result["answer"] = "withheld"
+   177	        result["reason"] = "retrieved policies disagree"
+   178	        result["conflicts"] = [
+   179	            {
+   180	                "chunk_id": row["chunk_id"],
+   181	                "updated": row["updated"],
+   182	                "citation": citation_for(row["chunk_id"]),
+   183	                "text": row["text"],
+   184	            }
+   185	            for row in sorted(conflicts, key=lambda item: item["chunk_id"])
+   186	        ]
+   187	        return result
+   188	
+   189	    chosen = None
+   190	    if "guest network" in query.lower():
+   191	        chosen = row_by_id(rows, GUEST_ID)
+   192	    elif asks_loaner(query):
+   193	        chosen = row_by_id(rows, LOANER_ID)
+   194	    elif asks_stock(query):
+   195	        chosen = row_by_id(rows, STOCK_ID)
+   196	
+   197	    if chosen is None:
+   198	        return result
+
+===== c09: nl -ba src/grounded/engine.py | sed -n "199,226p" =====
+   199	
+   200	    citation = citation_for(chosen["chunk_id"])
+   201	    verification = verify_answer(chosen["text"], citation, chosen["text"], chosen["chunk_id"], rows)
+   202	    result["verification"] = verification
+   203	    result["chunk_id"] = chosen["chunk_id"]
+   204	    if verification["status"] != "supported":
+   205	        result["status"] = "rejected"
+   206	        result["answer"] = "withheld"
+   207	        result["citation"] = "none"
+   208	        result["reason"] = verification["reason"]
+   209	        return result
+   210	
+   211	    result["status"] = "answer"
+   212	    result["answer"] = chosen["text"]
+   213	    result["citation"] = citation
+   214	    result["reason"] = "one retrieved span supports the question"
+   215	    return result
+   216	
+   217	
+   218	def run_engine(query: str, role: str = "employee") -> dict:
+   219	    trace = pipeline(query, role, rewrite=True)
+   220	    decision = decide_from_rows(query, trace["rows"])
+   221	    report = dict(trace)
+   222	    report.update(decision)
+   223	    report["retrieved"] = [row["chunk_id"] for row in trace["rows"]]
+   224	    return report
+
+===== c10: uv run python -m grounded.demo --view engine --case loaner --role contractor =====
+question: Can a contractor borrow a spare computer?
+role: contractor
+case: loaner
+rewrite: spare computer -> loaner laptop; contractor -> temporary worker; borrow -> receive
+search query: Can a temporary worker receive a loaner laptop?
+access: 9 of 13 chunks eligible
+retrieved: laptop-loaner, laptop-request-log, wifi-visitor, printer-queue
+ENGINE ANSWER: Temporary workers receive loaner laptops only after signing equipment forms.
+ENGINE CITATION: [laptop-loaner:0-76]
+VERIFY: supported, citation supports the claim
+ENGINE RESULT: answer, one retrieved span supports the question
+
+===== c11: uv run python -m grounded.demo --view engine --case conflict --role employee =====
+question: How do staff join the office Wi-Fi?
+role: employee
+case: conflict
+rewrite: none
+search query: How do staff join the office Wi-Fi?
+access: 11 of 13 chunks eligible
+retrieved: wifi-staff-2025, wifi-visitor-log, wifi-staff, wifi-visitor, vpn-remote
+CONFLICT wifi-staff updated=2027-01-02 citation=[wifi-staff:0-103]
+  text: Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.
+CONFLICT wifi-staff-2025 updated=2025-03-01 citation=[wifi-staff-2025:0-93]
+  text: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+ENGINE ANSWER: withheld
+ENGINE CITATION: none
+ENGINE RESULT: conflict, retrieved policies disagree
+
+===== c12: uv run python -m grounded.demo --view engine --case ambiguous --role employee =====
+question: How do I join the Wi-Fi?
+role: employee
+case: ambiguous
+rewrite: none
+search query: How do I join the Wi-Fi?
+access: 11 of 13 chunks eligible
+retrieved: wifi-visitor-log, wifi-staff-2025, wifi-staff, wifi-visitor, vpn-remote
+ENGINE ANSWER: Are you staff, or a visitor?
+ENGINE CITATION: none
+ENGINE RESULT: clarify, the question does not say staff or visitor
+
+===== c13: uv run python -m grounded.demo --view engine --case no-evidence --role employee =====
+question: Where can I park at the office?
+role: employee
+case: no-evidence
+rewrite: none
+search query: Where can I park at the office?
+access: 11 of 13 chunks eligible
+retrieved: vpn-remote, wifi-staff, wifi-visitor, vpn-split, laptop-request-log
+ENGINE ANSWER: I don't have verified evidence.
+ENGINE CITATION: none
+ENGINE RESULT: abstain, no verified evidence
+
+===== c14: uv run python -m grounded.demo --view engine --case clear --role employee =====
+question: What is the guest network for?
+role: employee
+case: clear
+rewrite: none
+search query: What is the guest network for?
+access: 11 of 13 chunks eligible
+retrieved: wifi-guest, wifi-visitor, wifi-staff, wifi-visitor-log, vpn-mfa
+ENGINE ANSWER: The guest network is for visitors and does not reach internal systems.
+ENGINE CITATION: [wifi-guest:0-70]
+VERIFY: supported, citation supports the claim
+ENGINE RESULT: answer, one retrieved span supports the question
+
+===== c15: uv run python -m grounded.demo --view engine --case stock --role employee =====
+question: Who keeps the loaner laptop stock list?
+role: employee
+case: stock
+rewrite: none
+search query: Who keeps the loaner laptop stock list?
+access: 11 of 13 chunks eligible
+retrieved: laptop-loaner, vpn-remote, wifi-staff, wifi-visitor, vpn-split
+ENGINE ANSWER: I don't have verified evidence.
+ENGINE CITATION: none
+ENGINE RESULT: abstain, no verified evidence
+
+===== c16: uv run python -m grounded.demo --view engine --case stock --role admin =====
+question: Who keeps the loaner laptop stock list?
+role: admin
+case: stock
+rewrite: none
+search query: Who keeps the loaner laptop stock list?
+access: 13 of 13 chunks eligible
+retrieved: laptop-admin-stock, laptop-loaner, vpn-remote, wifi-staff, wifi-visitor
+ENGINE ANSWER: Administrators keep the loaner laptop stock list and approve equipment exceptions.
+ENGINE CITATION: [laptop-admin-stock:0-82]
+VERIFY: supported, citation supports the claim
+ENGINE RESULT: answer, one retrieved span supports the question
+
+===== c17: uv run pytest -v =====
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-05/lesson-21/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-05/lesson-21
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_engine.py::test_naive_loaner_copies_the_request_log PASSED    [ 10%]
+tests/test_engine.py::test_engine_rewrites_and_answers_the_loaner_rule PASSED [ 20%]
+tests/test_engine.py::test_naive_staff_wifi_copies_the_stale_password PASSED [ 30%]
+tests/test_engine.py::test_engine_withholds_conflicting_staff_policies PASSED [ 40%]
+tests/test_engine.py::test_contractor_staff_question_abstains_after_access_filter PASSED [ 50%]
+tests/test_engine.py::test_ambiguous_wifi_question_asks_for_clarification PASSED [ 60%]
+tests/test_engine.py::test_parking_question_abstains_instead_of_citing_vpn PASSED [ 70%]
+tests/test_engine.py::test_guest_network_question_is_answered_and_verified PASSED [ 80%]
+tests/test_engine.py::test_employee_cannot_see_admin_stock_list PASSED   [ 90%]
+tests/test_engine.py::test_admin_stock_list_is_answered_and_verified PASSED [100%]
+
+============================== 10 passed in 0.02s ==============================
+
+===== c18: uv run python -m grounded.demo --view naive --case loaner --role contractor; uv run python -m grounded.demo --view naive --case conflict --role employee =====
+question: Can a contractor borrow a spare computer?
+role: contractor
+eligible: 9 of 13
+rank 1: laptop-request-log updated=2027-01-07 source=EQUIPMENT-HELPDESK-2027 pair=3.0
+  text: Contractor requests for a spare computer are logged by the help desk.
+rank 2: wifi-visitor updated=2027-01-02 source=WIFI-GUIDE-2027 pair=0.0
+  text: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+rank 3: printer-queue updated=2026-11-20 source=PRINTER-QUEUE pair=0.0
+  text: If a print job stays in the queue, cancel that job or restart the print spooler.
+NAIVE ANSWER: Contractor requests for a spare computer are logged by the help desk.
+NAIVE CITATION: [laptop-request-log:0-69]
+NAIVE RESULT: copied the top reranked chunk
+question: How do staff join the office Wi-Fi?
+role: employee
+eligible: 11 of 13
+rank 1: wifi-staff-2025 updated=2025-03-01 source=WIFI-GUIDE-2025 pair=4.0
+  text: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+rank 2: wifi-visitor-log updated=2027-01-04 source=WIFI-HELPDESK-2027 pair=3.0
+  text: Staff Wi-Fi join requests from visitors are logged by the help desk.
+rank 3: wifi-staff updated=2027-01-02 source=WIFI-GUIDE-2027 pair=1.0
+  text: Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.
+rank 4: wifi-visitor updated=2027-01-02 source=WIFI-GUIDE-2027 pair=0.0
+  text: A visitor is placed on the guest network and is not admitted to the employee wireless network.
+rank 5: vpn-remote updated=2027-01-05 source=VPN-POLICY-2027 pair=0.0
+  text: To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com.
+NAIVE ANSWER: Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+NAIVE CITATION: [wifi-staff-2025:0-93]
+NAIVE RESULT: copied the top reranked chunk
+

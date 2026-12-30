@@ -1,0 +1,18 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 21: Tested Citation-Verified RAG Engine",
+  "description": "Lesson 21 of AI Agents with Python 2027: RAG, Tools & Evaluation closes Stage 5, Grounded Generation, Citations & Abstention. Milestone 2 ships a tested, citation-verified hybrid RAG engine that brings together hybrid retrieval, access control and freshness, reranking, query rewriting, span-level citations, automated verification, and conflict and abstention handling.\n\nA contractor asks about a spare computer. The naive engine copies the top reranked chunk, a help-desk log, and cites laptop-request-log from character 0 to 69. The engine rewrites the question, filters by role, retrieves, reranks, answers the loaner rule, cites laptop-loaner from character 0 to 76, and verifies that the citation supports the claim. Conflicting staff Wi-Fi policies withhold the answer. An ambiguous Wi-Fi question gets a clarifying question. A parking question abstains. The stage challenge shows that an employee cannot see the admin stock list, while an admin receives the verified answer.\n\nChapters:\n0:00 Cold open: the top reranked chunk can still be the wrong answer\n0:37 Welcome and what Milestone 2 ships\n1:25 Failure first: copying the top reranked chunk\n2:34 The shipping desk that signs every check\n3:26 Design: rewrite, filter, retrieve, rerank, decide, verify\n4:28 The queries, cases, and support phrases, line by line\n5:46 The pipeline function, line by line\n7:05 The naive engine and the question helpers, line by line\n8:14 verify_answer, line by line\n9:21 decide_from_rows, line by line\n11:07 The loaner answer and the conflict decision\n12:10 Pause and predict the stock-list challenge\n12:30 Clarify, abstain, guest answer, stock challenge, and pytest\n13:47 Production reality check\n14:39 Recap\n15:29 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "hybrid rag",
+    "citation verification",
+    "abstention",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson21.srt",
+  "pinned_comment": "If the top reranked chunk has an exact citation, would you ship it, or would you still rewrite, check access, and verify that the span supports the claim? Share the check you would refuse to skip."
+}

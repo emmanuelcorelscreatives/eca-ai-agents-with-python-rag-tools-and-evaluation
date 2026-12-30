@@ -1,0 +1,497 @@
+{
+  "text": " The top re-ranked chunk can still be the wrong answer. A contractor asks about a spare computer and a naive engine cites a help desk log instead of the loner rule. The full engine rewrites the question, retrieves the loner rule, and verifies the citation. Conflicting Wi-Fi policies withhold the answer and a packing question abstains.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 3.14,
+      "text": "The top re-ranked chunk can still be the wrong answer.",
+      "tokens": [
+        50363,
+        383,
+        1353,
+        302,
+        12,
+        28282,
+        16058,
+        460,
+        991,
+        307,
+        262,
+        2642,
+        3280,
+        13,
+        50543
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.27548795757871686,
+      "compression_ratio": 1.526946107784431,
+      "no_speech_prob": 0.004157296381890774,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.34,
+          "probability": 0.928747296333313
+        },
+        {
+          "word": " top",
+          "start": 0.34,
+          "end": 0.58,
+          "probability": 0.9657087922096252
+        },
+        {
+          "word": " re",
+          "start": 0.58,
+          "end": 0.84,
+          "probability": 0.7569554448127747
+        },
+        {
+          "word": "-ranked",
+          "start": 0.84,
+          "end": 1.08,
+          "probability": 0.5307875722646713
+        },
+        {
+          "word": " chunk",
+          "start": 1.08,
+          "end": 1.38,
+          "probability": 0.8995110392570496
+        },
+        {
+          "word": " can",
+          "start": 1.38,
+          "end": 1.92,
+          "probability": 0.9929017424583435
+        },
+        {
+          "word": " still",
+          "start": 1.92,
+          "end": 2.24,
+          "probability": 0.9959099292755127
+        },
+        {
+          "word": " be",
+          "start": 2.24,
+          "end": 2.42,
+          "probability": 0.9991982579231262
+        },
+        {
+          "word": " the",
+          "start": 2.42,
+          "end": 2.54,
+          "probability": 0.995830237865448
+        },
+        {
+          "word": " wrong",
+          "start": 2.54,
+          "end": 2.72,
+          "probability": 0.9982293248176575
+        },
+        {
+          "word": " answer.",
+          "start": 2.72,
+          "end": 3.14,
+          "probability": 0.999271810054779
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.08,
+      "end": 10.78,
+      "text": "A contractor asks about a spare computer and a naive engine cites a help desk log instead of the loner rule.",
+      "tokens": [
+        50543,
+        317,
+        17195,
+        7893,
+        546,
+        257,
+        13952,
+        3644,
+        290,
+        257,
+        24354,
+        3113,
+        23474,
+        257,
+        1037,
+        6915,
+        2604,
+        2427,
+        286,
+        262,
+        300,
+        14491,
+        3896,
+        13,
+        50933
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.27548795757871686,
+      "compression_ratio": 1.526946107784431,
+      "no_speech_prob": 0.004157296381890774,
+      "words": [
+        {
+          "word": " A",
+          "start": 4.08,
+          "end": 4.16,
+          "probability": 0.9902778267860413
+        },
+        {
+          "word": " contractor",
+          "start": 4.16,
+          "end": 4.5,
+          "probability": 0.9823058247566223
+        },
+        {
+          "word": " asks",
+          "start": 4.5,
+          "end": 5.06,
+          "probability": 0.9879220128059387
+        },
+        {
+          "word": " about",
+          "start": 5.06,
+          "end": 5.42,
+          "probability": 0.9960011839866638
+        },
+        {
+          "word": " a",
+          "start": 5.42,
+          "end": 5.56,
+          "probability": 0.9910085797309875
+        },
+        {
+          "word": " spare",
+          "start": 5.56,
+          "end": 5.78,
+          "probability": 0.9907208681106567
+        },
+        {
+          "word": " computer",
+          "start": 5.78,
+          "end": 6.08,
+          "probability": 0.9984612464904785
+        },
+        {
+          "word": " and",
+          "start": 6.08,
+          "end": 7.16,
+          "probability": 0.6650316715240479
+        },
+        {
+          "word": " a",
+          "start": 7.16,
+          "end": 7.28,
+          "probability": 0.7419005036354065
+        },
+        {
+          "word": " naive",
+          "start": 7.28,
+          "end": 7.52,
+          "probability": 0.7773125767707825
+        },
+        {
+          "word": " engine",
+          "start": 7.52,
+          "end": 7.98,
+          "probability": 0.9936196208000183
+        },
+        {
+          "word": " cites",
+          "start": 7.98,
+          "end": 8.3,
+          "probability": 0.789379894733429
+        },
+        {
+          "word": " a",
+          "start": 8.3,
+          "end": 8.6,
+          "probability": 0.9950830936431885
+        },
+        {
+          "word": " help",
+          "start": 8.6,
+          "end": 8.78,
+          "probability": 0.8444604873657227
+        },
+        {
+          "word": " desk",
+          "start": 8.78,
+          "end": 9.0,
+          "probability": 0.8885034322738647
+        },
+        {
+          "word": " log",
+          "start": 9.0,
+          "end": 9.42,
+          "probability": 0.8471353650093079
+        },
+        {
+          "word": " instead",
+          "start": 9.42,
+          "end": 9.8,
+          "probability": 0.9628134965896606
+        },
+        {
+          "word": " of",
+          "start": 9.8,
+          "end": 10.06,
+          "probability": 0.9972930550575256
+        },
+        {
+          "word": " the",
+          "start": 10.06,
+          "end": 10.18,
+          "probability": 0.9806488156318665
+        },
+        {
+          "word": " loner",
+          "start": 10.18,
+          "end": 10.48,
+          "probability": 0.6297025233507156
+        },
+        {
+          "word": " rule.",
+          "start": 10.48,
+          "end": 10.78,
+          "probability": 0.9888696670532227
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.76,
+      "end": 17.08,
+      "text": "The full engine rewrites the question, retrieves the loner rule, and verifies the citation.",
+      "tokens": [
+        50933,
+        383,
+        1336,
+        3113,
+        302,
+        8933,
+        274,
+        262,
+        1808,
+        11,
+        13236,
+        1158,
+        262,
+        300,
+        14491,
+        3896,
+        11,
+        290,
+        3326,
+        6945,
+        262,
+        27860,
+        13,
+        51263
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.27548795757871686,
+      "compression_ratio": 1.526946107784431,
+      "no_speech_prob": 0.004157296381890774,
+      "words": [
+        {
+          "word": " The",
+          "start": 11.76,
+          "end": 11.88,
+          "probability": 0.9924567937850952
+        },
+        {
+          "word": " full",
+          "start": 11.88,
+          "end": 12.06,
+          "probability": 0.9839891791343689
+        },
+        {
+          "word": " engine",
+          "start": 12.06,
+          "end": 12.4,
+          "probability": 0.990374743938446
+        },
+        {
+          "word": " rewrites",
+          "start": 12.4,
+          "end": 13.06,
+          "probability": 0.9628758827845255
+        },
+        {
+          "word": " the",
+          "start": 13.06,
+          "end": 13.14,
+          "probability": 0.9982954859733582
+        },
+        {
+          "word": " question,",
+          "start": 13.14,
+          "end": 13.4,
+          "probability": 0.9928499460220337
+        },
+        {
+          "word": " retrieves",
+          "start": 14.38,
+          "end": 14.64,
+          "probability": 0.9963923096656799
+        },
+        {
+          "word": " the",
+          "start": 14.64,
+          "end": 14.74,
+          "probability": 0.9960862398147583
+        },
+        {
+          "word": " loner",
+          "start": 14.74,
+          "end": 14.96,
+          "probability": 0.9914441108703613
+        },
+        {
+          "word": " rule,",
+          "start": 14.96,
+          "end": 15.32,
+          "probability": 0.9968050718307495
+        },
+        {
+          "word": " and",
+          "start": 15.96,
+          "end": 15.98,
+          "probability": 0.9947578310966492
+        },
+        {
+          "word": " verifies",
+          "start": 15.98,
+          "end": 16.44,
+          "probability": 0.9872952997684479
+        },
+        {
+          "word": " the",
+          "start": 16.44,
+          "end": 16.66,
+          "probability": 0.998428225517273
+        },
+        {
+          "word": " citation.",
+          "start": 16.66,
+          "end": 17.08,
+          "probability": 0.9991273283958435
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 1708,
+      "start": 17.08,
+      "end": 22.82,
+      "text": "Conflicting Wi-Fi policies withhold the answer and a packing question abstains.",
+      "tokens": [
+        50413,
+        7326,
+        677,
+        889,
+        11759,
+        12,
+        10547,
+        4788,
+        34224,
+        262,
+        3280,
+        290,
+        257,
+        24157,
+        1808,
+        16552,
+        1299,
+        13,
+        50663
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2727403402328491,
+      "compression_ratio": 1.0,
+      "no_speech_prob": 0.7174728512763977,
+      "words": [
+        {
+          "word": " Conflicting",
+          "start": 17.08,
+          "end": 18.74,
+          "probability": 0.5349647402763367
+        },
+        {
+          "word": " Wi",
+          "start": 18.74,
+          "end": 18.92,
+          "probability": 0.7680220603942871
+        },
+        {
+          "word": "-Fi",
+          "start": 18.92,
+          "end": 19.14,
+          "probability": 0.9913918077945709
+        },
+        {
+          "word": " policies",
+          "start": 19.14,
+          "end": 19.58,
+          "probability": 0.9743682146072388
+        },
+        {
+          "word": " withhold",
+          "start": 19.58,
+          "end": 20.0,
+          "probability": 0.3292779326438904
+        },
+        {
+          "word": " the",
+          "start": 20.0,
+          "end": 20.34,
+          "probability": 0.9899929165840149
+        },
+        {
+          "word": " answer",
+          "start": 20.34,
+          "end": 20.66,
+          "probability": 0.9871451258659363
+        },
+        {
+          "word": " and",
+          "start": 20.66,
+          "end": 21.48,
+          "probability": 0.6845478415489197
+        },
+        {
+          "word": " a",
+          "start": 21.48,
+          "end": 21.56,
+          "probability": 0.898713231086731
+        },
+        {
+          "word": " packing",
+          "start": 21.56,
+          "end": 21.86,
+          "probability": 0.6160674095153809
+        },
+        {
+          "word": " question",
+          "start": 21.86,
+          "end": 22.32,
+          "probability": 0.9893826246261597
+        },
+        {
+          "word": " abstains.",
+          "start": 22.32,
+          "end": 22.82,
+          "probability": 0.9076195955276489
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

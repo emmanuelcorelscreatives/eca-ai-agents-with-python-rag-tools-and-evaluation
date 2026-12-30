@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 8,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Top Chunk, Wrong Answer",
+      "accent": "Wrong",
+      "accent_color": "cyan",
+      "subtitle": "Verify before the answer ships"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:file-warning",
+      "color": "orange",
+      "label": "Top Reranked Chunk",
+      "sublabel": "A log line, not the rule",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:badge-check",
+      "color": "cyan",
+      "label": "Verified Engine",
+      "sublabel": "Rewrite, decide, check",
+      "t_in": 2.2,
+      "x": 1400,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 2.4
+    }
+  ]
+}
