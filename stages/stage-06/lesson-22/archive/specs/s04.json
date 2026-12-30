@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 50,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Kitchen Checks the Slip",
+      "accent": "Kitchen",
+      "accent_color": "cyan",
+      "subtitle": "An order slip is not the meal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:pencil",
+      "color": "cyan",
+      "label": "Waiter Writes a Slip",
+      "sublabel": "The proposal",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:book-open",
+      "color": "orange",
+      "label": "Menu Is the Registry",
+      "sublabel": "Unknown dish is sent back",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:clipboard-check",
+      "color": "green",
+      "label": "Kitchen Checks Details",
+      "sublabel": "Missing or unusable table number",
+      "t_in": 16,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:timer",
+      "color": "cyan",
+      "label": "Manager Ends the Round",
+      "sublabel": "A fixed number of trips",
+      "t_in": 30,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 30.2
+    }
+  ]
+}

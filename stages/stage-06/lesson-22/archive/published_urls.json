@@ -1,0 +1,34 @@
+{
+  "lesson": 22,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 22: Bounded Python Agent Harness",
+    "url": "https://youtu.be/HTGowIjBLFE",
+    "visibility": "members",
+    "processing": "4K complete"
+  },
+  "youtube_short": {
+    "title": "Unknown Tool, Claimed Success? Check the Registry (2027)",
+    "url": "https://youtube.com/shorts/4Y_vAKDjz3Y",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 6,
+    "section_title": "Stage 6: Tool Calling, MCP Servers & Custom Agent Loops (2027)",
+    "lecture": 22,
+    "title": "Lesson 22: Tool Calling from First Principles \u2014 Bounded Agent Harness (2027)",
+    "duration": "14:37",
+    "free_preview": false,
+    "resources": [
+      "Lesson_22_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processed"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

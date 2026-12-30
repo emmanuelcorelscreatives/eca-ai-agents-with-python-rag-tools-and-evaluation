@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:01,340
+The model can ask for
+
+2
+00:00:01,340 --> 00:00:02,180
+a tool that does not
+
+3
+00:00:02,180 --> 00:00:02,520
+exist.
+
+4
+00:00:03,540 --> 00:00:04,200
+A scripted model
+
+5
+00:00:04,200 --> 00:00:05,480
+proposes reset password,
+
+6
+00:00:05,480 --> 00:00:07,197
+and the naive harness
+
+7
+00:00:07,197 --> 00:00:07,940
+claims success,
+
+8
+00:00:08,880 --> 00:00:09,720
+then says the password
+
+9
+00:00:09,720 --> 00:00:10,940
+reset for ada is
+
+10
+00:00:10,940 --> 00:00:11,240
+complete.
+
+11
+00:00:12,300 --> 00:00:13,080
+The bounded harness
+
+12
+00:00:13,080 --> 00:00:13,760
+checks the registry,
+
+13
+00:00:14,840 --> 00:00:15,240
+rejects the unknown
+
+14
+00:00:15,240 --> 00:00:16,420
+tool, and stops.
+
+15
+00:00:17,460 --> 00:00:18,520
+A repeated lookup stops
+
+16
+00:00:18,520 --> 00:00:19,740
+when the step budget of
+
+17
+00:00:19,740 --> 00:00:20,500
+3 is exhausted.

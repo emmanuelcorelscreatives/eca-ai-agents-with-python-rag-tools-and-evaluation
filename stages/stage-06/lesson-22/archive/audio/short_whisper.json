@@ -1,0 +1,478 @@
+{
+  "text": " The model can ask for a tool that does not exist. A scripted model proposes reset password and a naive HANES claim success, then says the password reset for ADA is complete. The bounded HANES checks the registry, rejects the unknown tool and stops. A repeated lookup stops when the step-budget of 3 is exhausted.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 2.52,
+      "text": "The model can ask for a tool that does not exist.",
+      "tokens": [
+        50363,
+        383,
+        2746,
+        460,
+        1265,
+        329,
+        257,
+        2891,
+        326,
+        857,
+        407,
+        2152,
+        13,
+        50521
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3078186976445186,
+      "compression_ratio": 1.5,
+      "no_speech_prob": 0.006670477334409952,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.9349361658096313
+        },
+        {
+          "word": " model",
+          "start": 0.36,
+          "end": 0.54,
+          "probability": 0.9765244722366333
+        },
+        {
+          "word": " can",
+          "start": 0.54,
+          "end": 0.84,
+          "probability": 0.9975002408027649
+        },
+        {
+          "word": " ask",
+          "start": 0.84,
+          "end": 1.12,
+          "probability": 0.994806706905365
+        },
+        {
+          "word": " for",
+          "start": 1.12,
+          "end": 1.34,
+          "probability": 0.9973986148834229
+        },
+        {
+          "word": " a",
+          "start": 1.34,
+          "end": 1.42,
+          "probability": 0.9943904280662537
+        },
+        {
+          "word": " tool",
+          "start": 1.42,
+          "end": 1.64,
+          "probability": 0.996834933757782
+        },
+        {
+          "word": " that",
+          "start": 1.64,
+          "end": 1.86,
+          "probability": 0.9974008798599243
+        },
+        {
+          "word": " does",
+          "start": 1.86,
+          "end": 2.02,
+          "probability": 0.9958645105361938
+        },
+        {
+          "word": " not",
+          "start": 2.02,
+          "end": 2.18,
+          "probability": 0.9987314343452454
+        },
+        {
+          "word": " exist.",
+          "start": 2.18,
+          "end": 2.52,
+          "probability": 0.9941784143447876
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 3.54,
+      "end": 11.24,
+      "text": "A scripted model proposes reset password and a naive HANES claim success, then says the password reset for ADA is complete.",
+      "tokens": [
+        50521,
+        317,
+        37341,
+        2746,
+        26017,
+        13259,
+        9206,
+        290,
+        257,
+        24354,
+        367,
+        1565,
+        1546,
+        1624,
+        1943,
+        11,
+        788,
+        1139,
+        262,
+        9206,
+        13259,
+        329,
+        5984,
+        32,
+        318,
+        1844,
+        13,
+        50963
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3078186976445186,
+      "compression_ratio": 1.5,
+      "no_speech_prob": 0.006670477334409952,
+      "words": [
+        {
+          "word": " A",
+          "start": 3.54,
+          "end": 3.58,
+          "probability": 0.9373787641525269
+        },
+        {
+          "word": " scripted",
+          "start": 3.58,
+          "end": 3.82,
+          "probability": 0.9774397611618042
+        },
+        {
+          "word": " model",
+          "start": 3.82,
+          "end": 4.2,
+          "probability": 0.9959398508071899
+        },
+        {
+          "word": " proposes",
+          "start": 4.2,
+          "end": 4.7,
+          "probability": 0.9973107576370239
+        },
+        {
+          "word": " reset",
+          "start": 4.7,
+          "end": 5.06,
+          "probability": 0.9444324970245361
+        },
+        {
+          "word": " password",
+          "start": 5.06,
+          "end": 5.48,
+          "probability": 0.9690098762512207
+        },
+        {
+          "word": " and",
+          "start": 5.48,
+          "end": 6.44,
+          "probability": 0.6275121569633484
+        },
+        {
+          "word": " a",
+          "start": 6.44,
+          "end": 6.56,
+          "probability": 0.49599120020866394
+        },
+        {
+          "word": " naive",
+          "start": 6.56,
+          "end": 6.82,
+          "probability": 0.7821359038352966
+        },
+        {
+          "word": " HANES",
+          "start": 6.82,
+          "end": 7.26,
+          "probability": 0.504767378171285
+        },
+        {
+          "word": " claim",
+          "start": 7.26,
+          "end": 7.54,
+          "probability": 0.568235456943512
+        },
+        {
+          "word": " success,",
+          "start": 7.54,
+          "end": 7.94,
+          "probability": 0.8061121702194214
+        },
+        {
+          "word": " then",
+          "start": 8.88,
+          "end": 9.02,
+          "probability": 0.9927686452865601
+        },
+        {
+          "word": " says",
+          "start": 9.02,
+          "end": 9.22,
+          "probability": 0.9842547178268433
+        },
+        {
+          "word": " the",
+          "start": 9.22,
+          "end": 9.4,
+          "probability": 0.9698317050933838
+        },
+        {
+          "word": " password",
+          "start": 9.4,
+          "end": 9.72,
+          "probability": 0.9933242201805115
+        },
+        {
+          "word": " reset",
+          "start": 9.72,
+          "end": 10.08,
+          "probability": 0.9705008864402771
+        },
+        {
+          "word": " for",
+          "start": 10.08,
+          "end": 10.4,
+          "probability": 0.9898368716239929
+        },
+        {
+          "word": " ADA",
+          "start": 10.4,
+          "end": 10.76,
+          "probability": 0.28034838289022446
+        },
+        {
+          "word": " is",
+          "start": 10.76,
+          "end": 10.94,
+          "probability": 0.9951168298721313
+        },
+        {
+          "word": " complete.",
+          "start": 10.94,
+          "end": 11.24,
+          "probability": 0.9878833889961243
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 12.3,
+      "end": 16.42,
+      "text": "The bounded HANES checks the registry, rejects the unknown tool and stops.",
+      "tokens": [
+        50963,
+        383,
+        49948,
+        367,
+        1565,
+        1546,
+        8794,
+        262,
+        20478,
+        11,
+        28317,
+        262,
+        6439,
+        2891,
+        290,
+        9911,
+        13,
+        51223
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3078186976445186,
+      "compression_ratio": 1.5,
+      "no_speech_prob": 0.006670477334409952,
+      "words": [
+        {
+          "word": " The",
+          "start": 12.3,
+          "end": 12.32,
+          "probability": 0.9926773309707642
+        },
+        {
+          "word": " bounded",
+          "start": 12.32,
+          "end": 12.54,
+          "probability": 0.9597872495651245
+        },
+        {
+          "word": " HANES",
+          "start": 12.54,
+          "end": 13.06,
+          "probability": 0.9930428862571716
+        },
+        {
+          "word": " checks",
+          "start": 13.06,
+          "end": 13.3,
+          "probability": 0.9799590110778809
+        },
+        {
+          "word": " the",
+          "start": 13.3,
+          "end": 13.52,
+          "probability": 0.9897711277008057
+        },
+        {
+          "word": " registry,",
+          "start": 13.52,
+          "end": 13.76,
+          "probability": 0.9782916307449341
+        },
+        {
+          "word": " rejects",
+          "start": 14.84,
+          "end": 14.84,
+          "probability": 0.9893382787704468
+        },
+        {
+          "word": " the",
+          "start": 14.84,
+          "end": 15.08,
+          "probability": 0.9994726777076721
+        },
+        {
+          "word": " unknown",
+          "start": 15.08,
+          "end": 15.24,
+          "probability": 0.8607239723205566
+        },
+        {
+          "word": " tool",
+          "start": 15.24,
+          "end": 15.7,
+          "probability": 0.9922758936882019
+        },
+        {
+          "word": " and",
+          "start": 15.7,
+          "end": 16.18,
+          "probability": 0.6512864232063293
+        },
+        {
+          "word": " stops.",
+          "start": 16.18,
+          "end": 16.42,
+          "probability": 0.9854030609130859
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 17.46,
+      "end": 20.5,
+      "text": "A repeated lookup stops when the step-budget of 3 is exhausted.",
+      "tokens": [
+        51223,
+        317,
+        5100,
+        35847,
+        9911,
+        618,
+        262,
+        2239,
+        12,
+        37315,
+        286,
+        513,
+        318,
+        19064,
+        13,
+        51423
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3078186976445186,
+      "compression_ratio": 1.5,
+      "no_speech_prob": 0.006670477334409952,
+      "words": [
+        {
+          "word": " A",
+          "start": 17.46,
+          "end": 17.48,
+          "probability": 0.9946466088294983
+        },
+        {
+          "word": " repeated",
+          "start": 17.48,
+          "end": 17.76,
+          "probability": 0.9977995753288269
+        },
+        {
+          "word": " lookup",
+          "start": 17.76,
+          "end": 18.14,
+          "probability": 0.5820003151893616
+        },
+        {
+          "word": " stops",
+          "start": 18.14,
+          "end": 18.52,
+          "probability": 0.9988137483596802
+        },
+        {
+          "word": " when",
+          "start": 18.52,
+          "end": 18.86,
+          "probability": 0.9944825172424316
+        },
+        {
+          "word": " the",
+          "start": 18.86,
+          "end": 19.0,
+          "probability": 0.9407867789268494
+        },
+        {
+          "word": " step",
+          "start": 19.0,
+          "end": 19.18,
+          "probability": 0.8777631521224976
+        },
+        {
+          "word": "-budget",
+          "start": 19.18,
+          "end": 19.48,
+          "probability": 0.6350808292627335
+        },
+        {
+          "word": " of",
+          "start": 19.48,
+          "end": 19.74,
+          "probability": 0.9915322661399841
+        },
+        {
+          "word": " 3",
+          "start": 19.74,
+          "end": 20.0,
+          "probability": 0.5754193663597107
+        },
+        {
+          "word": " is",
+          "start": 20.0,
+          "end": 20.2,
+          "probability": 0.9970857501029968
+        },
+        {
+          "word": " exhausted.",
+          "start": 20.2,
+          "end": 20.5,
+          "probability": 0.9977120161056519
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

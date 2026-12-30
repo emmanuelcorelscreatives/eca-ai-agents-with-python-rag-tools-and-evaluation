@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 8,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Unknown Tool, Claimed Success",
+      "accent": "Claimed",
+      "accent_color": "cyan",
+      "subtitle": "Check the registry before it runs"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:file-warning",
+      "color": "orange",
+      "label": "Naive Harness",
+      "sublabel": "Claims reset password worked",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "Bounded Harness",
+      "sublabel": "Rejects the unknown tool",
+      "t_in": 2.2,
+      "x": 1400,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 2.4
+    }
+  ]
+}

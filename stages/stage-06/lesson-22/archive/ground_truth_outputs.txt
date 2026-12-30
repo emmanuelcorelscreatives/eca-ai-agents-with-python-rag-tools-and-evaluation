@@ -1,0 +1,396 @@
+===== c01 =====
+$ uv run python -m harness.demo --view naive --case unknown_tool
+case: unknown_tool
+view: naive
+step 1: executed without validation reset_password {"user": "ada"}
+  observation: claimed success for unregistered tool reset_password
+NAIVE ANSWER: Password reset for ada is complete.
+NAIVE RESULT: answered, model returned a final answer
+
+===== c02 =====
+$ uv run python -m harness.demo --view naive --case runaway
+case: runaway
+view: naive
+step 1: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 2: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 3: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 4: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 5: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 6: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+NAIVE RESULT: demo_stopped, naive loop has no step budget; the demo stopped after 6 repeats
+
+===== c03 =====
+$ nl -ba src/harness/tools.py | sed -n "1,34p"
+     1	"""Read-only help-desk tools the harness is allowed to call."""
+     2	
+     3	POLICIES = {
+     4	    "guest_wifi": "The guest network is for visitors and does not reach internal systems.",
+     5	    "loaner_laptop": "Temporary workers receive loaner laptops only after signing equipment forms.",
+     6	}
+     7	
+     8	TICKETS = {
+     9	    "T-1042": "Ticket T-1042 is open and waiting for the network team.",
+    10	}
+    11	
+    12	
+    13	def lookup_policy(topic: str) -> str:
+    14	    if topic not in POLICIES:
+    15	        return f"No policy is stored for topic {topic}."
+    16	    return POLICIES[topic]
+    17	
+    18	
+    19	def ticket_status(ticket_id: str) -> str:
+    20	    if ticket_id not in TICKETS:
+    21	        return f"No ticket is stored for id {ticket_id}."
+    22	    return TICKETS[ticket_id]
+    23	
+    24	
+    25	TOOLS = {
+    26	    "lookup_policy": {
+    27	        "fn": lookup_policy,
+    28	        "required": {"topic": str},
+    29	    },
+    30	    "ticket_status": {
+    31	        "fn": ticket_status,
+    32	        "required": {"ticket_id": str},
+    33	    },
+    34	}
+
+===== c04 =====
+$ nl -ba src/harness/model.py | sed -n "1,28p"
+     1	"""Deterministic scripted model. It proposes tool calls; it never runs them."""
+     2	
+     3	SCRIPTS = {
+     4	    "guest_wifi": [
+     5	        {"type": "tool_call", "name": "lookup_policy", "arguments": {"topic": "guest_wifi"}},
+     6	        {
+     7	            "type": "final",
+     8	            "text": "The guest network is for visitors and does not reach internal systems.",
+     9	        },
+    10	    ],
+    11	    "unknown_tool": [
+    12	        {"type": "tool_call", "name": "reset_password", "arguments": {"user": "ada"}},
+    13	        {"type": "final", "text": "Password reset for ada is complete."},
+    14	    ],
+    15	    "missing_argument": [
+    16	        {"type": "tool_call", "name": "lookup_policy", "arguments": {}},
+    17	        {
+    18	            "type": "final",
+    19	            "text": "The policy lookup was rejected because the topic argument was missing.",
+    20	        },
+    21	    ],
+    22	    "wrong_type": [
+    23	        {"type": "tool_call", "name": "lookup_policy", "arguments": {"topic": 7}},
+    24	        {
+    25	            "type": "final",
+    26	            "text": "The policy lookup was rejected because topic was not text.",
+    27	        },
+    28	    ],
+
+===== c05 =====
+$ nl -ba src/harness/model.py | sed -n "38,54p"
+    38	
+    39	class ScriptedModel:
+    40	    def __init__(self, case: str):
+    41	        if case not in SCRIPTS:
+    42	            raise KeyError(case)
+    43	        self.case = case
+    44	        self.script = SCRIPTS[case]
+    45	        self.index = 0
+    46	
+    47	    def propose(self, transcript: list[dict]) -> dict:
+    48	        if self.case == "runaway":
+    49	            return dict(self.script[0])
+    50	        if self.index >= len(self.script):
+    51	            return {"type": "final", "text": "The script has no further proposal."}
+    52	        proposal = self.script[self.index]
+    53	        self.index += 1
+    54	        return dict(proposal)
+
+===== c06 =====
+$ nl -ba src/harness/loop.py | sed -n "1,20p"
+     1	"""Explicit, bounded agent harness. The model proposes. The harness decides."""
+     2	
+     3	from harness.model import ScriptedModel
+     4	from harness.tools import TOOLS
+     5	
+     6	MAX_STEPS = 3
+     7	NAIVE_DEMO_CAP = 6
+     8	
+     9	
+    10	def validate_call(proposal: dict) -> str | None:
+    11	    if not isinstance(proposal, dict):
+    12	        return "proposal is not an object"
+    13	    if proposal.get("type") != "tool_call":
+    14	        return "proposal is not a tool call"
+    15	    name = proposal.get("name")
+    16	    if not isinstance(name, str) or not name:
+    17	        return "tool name is missing"
+    18	    if name not in TOOLS:
+    19	        return f"unknown tool {name}"
+    20	    arguments = proposal.get("arguments")
+
+===== c07 =====
+$ nl -ba src/harness/loop.py | sed -n "40,62p"
+    40	def naive_harness(case: str) -> dict:
+    41	    """Trust the proposal. Run unknown tools as if they succeeded. No step budget."""
+    42	    model = ScriptedModel(case)
+    43	    transcript: list[dict] = []
+    44	    steps = []
+    45	    repeats = 0
+    46	    while True:
+    47	        proposal = model.propose(transcript)
+    48	        if proposal.get("type") == "final":
+    49	            return {
+    50	                "status": "answered",
+    51	                "answer": proposal.get("text", ""),
+    52	                "steps": steps,
+    53	                "reason": "model returned a final answer",
+    54	            }
+    55	        name = proposal.get("name", "")
+    56	        arguments = proposal.get("arguments", {})
+    57	        if name in TOOLS:
+    58	            try:
+    59	                observation = TOOLS[name]["fn"](**arguments)
+    60	            except TypeError:
+    61	                observation = "tool raised an error, and the naive harness continued"
+    62	        else:
+
+===== c08 =====
+$ nl -ba src/harness/loop.py | sed -n "84,106p"
+    84	def run_harness(case: str, max_steps: int = MAX_STEPS) -> dict:
+    85	    """Propose, validate, execute or reject, observe, and stop at the step budget."""
+    86	    model = ScriptedModel(case)
+    87	    transcript: list[dict] = []
+    88	    steps = []
+    89	    for step_number in range(1, max_steps + 1):
+    90	        proposal = model.propose(transcript)
+    91	        if proposal.get("type") == "final":
+    92	            return {
+    93	                "status": "answered",
+    94	                "answer": proposal.get("text", ""),
+    95	                "steps": steps,
+    96	                "reason": "model returned a final answer",
+    97	            }
+    98	        problem = validate_call(proposal)
+    99	        name = proposal.get("name", "")
+   100	        arguments = proposal.get("arguments", {})
+   101	        if problem is not None:
+   102	            observation = f"rejected: {problem}"
+   103	            steps.append(
+   104	                {
+   105	                    "step": step_number,
+   106	                    "name": name,
+
+===== c09 =====
+$ nl -ba src/harness/loop.py | sed -n "107,134p"
+   107	                    "arguments": arguments,
+   108	                    "observation": observation,
+   109	                    "decision": "rejected",
+   110	                }
+   111	            )
+   112	            return {
+   113	                "status": "rejected",
+   114	                "answer": f"Rejected: {problem}.",
+   115	                "steps": steps,
+   116	                "reason": "invalid tool call stopped before execution",
+   117	            }
+   118	        observation = execute_call(name, arguments)
+   119	        steps.append(
+   120	            {
+   121	                "step": step_number,
+   122	                "name": name,
+   123	                "arguments": arguments,
+   124	                "observation": observation,
+   125	                "decision": "executed",
+   126	            }
+   127	        )
+   128	        transcript.append({"proposal": proposal, "observation": observation})
+   129	    return {
+   130	        "status": "stopped",
+   131	        "answer": "Stopped: the step budget is exhausted.",
+   132	        "steps": steps,
+   133	        "reason": f"step budget of {max_steps} exhausted",
+   134	    }
+
+===== c10 =====
+$ uv run python -m harness.demo --view harness --case guest_wifi
+case: guest_wifi
+view: harness
+step 1: executed lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+HARNESS ANSWER: The guest network is for visitors and does not reach internal systems.
+HARNESS RESULT: answered, model returned a final answer
+
+===== c11 =====
+$ uv run python -m harness.demo --view harness --case unknown_tool
+case: unknown_tool
+view: harness
+step 1: rejected reset_password {"user": "ada"}
+  observation: rejected: unknown tool reset_password
+HARNESS ANSWER: Rejected: unknown tool reset_password.
+HARNESS RESULT: rejected, invalid tool call stopped before execution
+
+===== c12 =====
+$ uv run python -m harness.demo --view harness --case wrong_type
+case: wrong_type
+view: harness
+step 1: rejected lookup_policy {"topic": 7}
+  observation: rejected: argument topic must be text
+HARNESS ANSWER: Rejected: argument topic must be text.
+HARNESS RESULT: rejected, invalid tool call stopped before execution
+
+===== c13 =====
+$ uv run python -m harness.demo --view harness --case missing_argument
+case: missing_argument
+view: harness
+step 1: rejected lookup_policy {}
+  observation: rejected: missing argument topic
+HARNESS ANSWER: Rejected: missing argument topic.
+HARNESS RESULT: rejected, invalid tool call stopped before execution
+
+===== c14 =====
+$ uv run python -m harness.demo --view harness --case runaway
+case: runaway
+view: harness
+step 1: executed lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 2: executed lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 3: executed lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+HARNESS ANSWER: Stopped: the step budget is exhausted.
+HARNESS RESULT: stopped, step budget of 3 exhausted
+
+===== c15 =====
+$ uv run python -m harness.demo --view harness --case ticket
+case: ticket
+view: harness
+step 1: executed ticket_status {"ticket_id": "T-1042"}
+  observation: Ticket T-1042 is open and waiting for the network team.
+HARNESS ANSWER: Ticket T-1042 is open and waiting for the network team.
+HARNESS RESULT: answered, model returned a final answer
+
+===== c16 =====
+$ uv run pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-06/lesson-22/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-06/lesson-22
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_harness.py::test_guest_wifi_executes_registered_tool_then_answers PASSED [ 10%]
+tests/test_harness.py::test_naive_unknown_tool_claims_success PASSED     [ 20%]
+tests/test_harness.py::test_harness_rejects_unknown_tool PASSED          [ 30%]
+tests/test_harness.py::test_missing_argument_is_rejected PASSED          [ 40%]
+tests/test_harness.py::test_wrong_type_is_rejected PASSED                [ 50%]
+tests/test_harness.py::test_runaway_stops_at_step_budget PASSED          [ 60%]
+tests/test_harness.py::test_naive_runaway_has_no_budget PASSED           [ 70%]
+tests/test_harness.py::test_ticket_status_case PASSED                    [ 80%]
+tests/test_harness.py::test_validate_rejects_extra_argument PASSED       [ 90%]
+tests/test_harness.py::test_validate_accepts_registered_call PASSED      [100%]
+
+============================== 10 passed in 0.01s ==============================
+
+===== c17 =====
+$ uv run python -m harness.demo --view naive --case unknown_tool; uv run python -m harness.demo --view naive --case runaway
+case: unknown_tool
+view: naive
+step 1: executed without validation reset_password {"user": "ada"}
+  observation: claimed success for unregistered tool reset_password
+NAIVE ANSWER: Password reset for ada is complete.
+NAIVE RESULT: answered, model returned a final answer
+case: runaway
+view: naive
+step 1: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 2: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 3: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 4: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 5: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+step 6: executed without validation lookup_policy {"topic": "guest_wifi"}
+  observation: The guest network is for visitors and does not reach internal systems.
+NAIVE RESULT: demo_stopped, naive loop has no step budget; the demo stopped after 6 repeats
+
+===== c18 =====
+$ nl -ba src/harness/loop.py | sed -n "21,37p"
+    21	    if not isinstance(arguments, dict):
+    22	        return "arguments must be an object"
+    23	    required = TOOLS[name]["required"]
+    24	    missing = [key for key in required if key not in arguments]
+    25	    if missing:
+    26	        return "missing argument " + ", ".join(missing)
+    27	    extra = [key for key in arguments if key not in required]
+    28	    if extra:
+    29	        return "unexpected argument " + ", ".join(extra)
+    30	    for key, expected in required.items():
+    31	        if not isinstance(arguments[key], expected):
+    32	            return f"argument {key} must be text"
+    33	    return None
+    34	
+    35	
+    36	def execute_call(name: str, arguments: dict) -> str:
+    37	    return TOOLS[name]["fn"](**arguments)
+
+===== c19 =====
+$ nl -ba src/harness/loop.py | sed -n "63,81p"
+    63	            observation = f"claimed success for unregistered tool {name}"
+    64	        steps.append(
+    65	            {
+    66	                "step": len(steps) + 1,
+    67	                "name": name,
+    68	                "arguments": arguments,
+    69	                "observation": observation,
+    70	                "decision": "executed without validation",
+    71	            }
+    72	        )
+    73	        transcript.append({"proposal": proposal, "observation": observation})
+    74	        repeats += 1
+    75	        if repeats >= NAIVE_DEMO_CAP and case == "runaway":
+    76	            return {
+    77	                "status": "demo_stopped",
+    78	                "answer": "",
+    79	                "steps": steps,
+    80	                "reason": "naive loop has no step budget; the demo stopped after 6 repeats",
+    81	            }
+
+===== c20 =====
+$ nl -ba src/harness/model.py | sed -n "29,54p"
+    29	    "runaway": [
+    30	        {"type": "tool_call", "name": "lookup_policy", "arguments": {"topic": "guest_wifi"}},
+    31	    ],
+    32	    "ticket": [
+    33	        {"type": "tool_call", "name": "ticket_status", "arguments": {"ticket_id": "T-1042"}},
+    34	        {"type": "final", "text": "Ticket T-1042 is open and waiting for the network team."},
+    35	    ],
+    36	}
+    37	
+    38	
+    39	class ScriptedModel:
+    40	    def __init__(self, case: str):
+    41	        if case not in SCRIPTS:
+    42	            raise KeyError(case)
+    43	        self.case = case
+    44	        self.script = SCRIPTS[case]
+    45	        self.index = 0
+    46	
+    47	    def propose(self, transcript: list[dict]) -> dict:
+    48	        if self.case == "runaway":
+    49	            return dict(self.script[0])
+    50	        if self.index >= len(self.script):
+    51	            return {"type": "final", "text": "The script has no further proposal."}
+    52	        proposal = self.script[self.index]
+    53	        self.index += 1
+    54	        return dict(proposal)

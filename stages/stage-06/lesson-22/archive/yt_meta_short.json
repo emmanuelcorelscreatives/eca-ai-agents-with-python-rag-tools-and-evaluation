@@ -1,0 +1,15 @@
+{
+  "title": "Unknown Tool, Claimed Success? Check the Registry (2027)",
+  "description": "The model can ask for a tool that does not exist. A scripted model proposes reset password, and the naive harness claims success. The bounded harness checks the registry, rejects the unknown tool, and stops a repeated lookup at the step budget.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #toolcalling #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "tool calling",
+    "agent harness"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you let a model run a tool name that is not in the registry? Tell us below."
+}

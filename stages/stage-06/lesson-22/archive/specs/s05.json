@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 68,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Propose, Validate, Bound",
+      "accent": "Validate",
+      "accent_color": "cyan",
+      "subtitle": "A rejected call stops before execution"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:message-square",
+      "color": "cyan",
+      "label": "1. Propose",
+      "sublabel": "Tool call or final answer",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 500,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:search-check",
+      "color": "orange",
+      "label": "2. Validate",
+      "sublabel": "Name, keys, and types",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:ban",
+      "color": "green",
+      "label": "3. Reject or Execute",
+      "sublabel": "Stop before a false success",
+      "t_in": 18,
+      "x": 1560,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:notebook-pen",
+      "color": "cyan",
+      "label": "4. Observe",
+      "sublabel": "Append the tool result",
+      "t_in": 34,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:timer",
+      "color": "orange",
+      "label": "5. Step Budget",
+      "sublabel": "Stop after 3 steps",
+      "t_in": 48,
+      "x": 1320,
+      "y": 760,
+      "w": 620,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 34.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 48.2
+    }
+  ]
+}

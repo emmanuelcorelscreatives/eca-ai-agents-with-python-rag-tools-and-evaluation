@@ -1,0 +1,111 @@
+{
+  "master_duration": 877.238,
+  "short_duration": 21.28,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the model asked for a tool that does not exist",
+      "start": 0.0,
+      "end": 23.66,
+      "duration": 23.66
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what Stage 6 starts with",
+      "start": 23.66,
+      "end": 89.559,
+      "duration": 65.9
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: claimed success and a loop with no budget",
+      "start": 89.559,
+      "end": 155.459,
+      "duration": 65.9
+    },
+    {
+      "id": "s04",
+      "title": "A waiter, a menu, and a kitchen that checks the slip",
+      "start": 155.459,
+      "end": 203.125,
+      "duration": 47.666
+    },
+    {
+      "id": "s05",
+      "title": "Design: propose, validate, execute or reject, then bound the loop",
+      "start": 203.125,
+      "end": 269.364,
+      "duration": 66.239
+    },
+    {
+      "id": "s06",
+      "title": "The tools and the scripted model, line by line",
+      "start": 269.364,
+      "end": 381.03,
+      "duration": 111.666
+    },
+    {
+      "id": "s07",
+      "title": "validate_call, line by line",
+      "start": 381.03,
+      "end": 461.976,
+      "duration": 80.946
+    },
+    {
+      "id": "s08",
+      "title": "The naive harness, line by line",
+      "start": 461.976,
+      "end": 540.363,
+      "duration": 78.386
+    },
+    {
+      "id": "s09",
+      "title": "The bounded harness, line by line",
+      "start": 540.363,
+      "end": 616.189,
+      "duration": 75.826
+    },
+    {
+      "id": "s10",
+      "title": "The guest Wi-Fi answer and the unknown tool rejection",
+      "start": 616.189,
+      "end": 670.568,
+      "duration": 54.38
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict the numeric topic",
+      "start": 670.568,
+      "end": 689.108,
+      "duration": 18.54
+    },
+    {
+      "id": "s12",
+      "title": "Wrong type, missing argument, runaway stop, ticket, and pytest",
+      "start": 689.108,
+      "end": 768.774,
+      "duration": 79.666
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "start": 768.774,
+      "end": 818.373,
+      "duration": 49.599
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "start": 818.373,
+      "end": 866.039,
+      "duration": 47.666
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "start": 866.039,
+      "end": 877.238,
+      "duration": 11.199
+    }
+  ]
+}

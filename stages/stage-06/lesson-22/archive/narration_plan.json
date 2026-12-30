@@ -1,0 +1,81 @@
+{
+  "lesson": 22,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the model asked for a tool that does not exist",
+      "text": "The model asks to reset a password. The tool is not registered. The naive harness still writes claimed success for unregistered tool reset_password, and the answer says password reset for ada is complete. Nothing reset that password. The harness trusted a proposal it never checked. A tool call is only a request. The program that receives the request decides whether the request may run."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what Stage 6 starts with",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 22, tool calling from first principles, building an explicit, bounded Python agent harness. This lesson opens Stage 6, tool calling, MCP servers, and custom agent loops. Stage 5 ended with a tested retrieval engine that could answer, clarify, or abstain. Stage 6 adds actions. An agent may look up a policy or read a ticket status. The danger is treating the model's request as if the action already happened. Today we write the loop ourselves, in plain Python, with no framework. The model proposes. The harness checks the name, checks the arguments, runs the tool only when the check passes, and stops when the step budget is used up. The lab lives in stages, stage 06, lesson 22. The files are tools.py, model.py, loop.py, and demo.py. The commands and the line-by-line notes are in the commands and explanations guide."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: claimed success and a loop with no budget",
+      "text": "Start with the failure. Run the naive harness on the unknown tool case. The case is unknown tool. Step 1 says executed without validation, reset password, with user ada. The observation says claimed success for unregistered tool reset_password. The naive answer says password reset for ada is complete. The result says answered, model returned a final answer. The harness never looked up a registry. It treated the proposal as an action, and it let the next sentence report success. Now run the naive harness on the runaway case. The scripted model keeps proposing lookup policy for guest wifi. Step 1 through step 6 repeat the same call. The observation each time is the guest network sentence. The result says demo stopped, naive loop has no step budget, the demo stopped after 6 repeats. The six is only a recording cap inside the demo. The naive loop itself is a while True loop. If that cap were removed, the same proposal would continue."
+    },
+    {
+      "id": "s04",
+      "title": "A waiter, a menu, and a kitchen that checks the slip",
+      "text": "Think of a restaurant. A guest tells the waiter what they want. The waiter writes an order slip. The slip is a proposal. It is not the meal. The kitchen does not cook a dish just because the slip names it. A cook checks the slip against the menu. If the dish is not on the menu, the kitchen sends the slip back and says the dish is not served. If the slip is missing the table number, or the table number is written as a word the kitchen cannot use, the slip comes back too. If the same slip keeps coming back, the manager stops the round after a fixed number of trips. The waiter can suggest. The kitchen decides what is cooked, and the manager decides when the round ends. In this lesson, the scripted model is the waiter, the proposal is the slip, the registry is the menu, and the harness is the kitchen plus the manager."
+    },
+    {
+      "id": "s05",
+      "title": "Design: propose, validate, execute or reject, then bound the loop",
+      "text": "The design has a fixed order. First, the scripted model proposes either a tool call or a final answer. A tool call has a type, a name, and an arguments object. Second, if the proposal is a final answer, the harness returns that text and stops. Third, if the proposal is a tool call, validate call checks it before any function runs. The name must be a non-empty string. The name must be in the registry. The arguments must be an object. Every required key must be present. No extra key is allowed. Each required value must be text. Fourth, a failed check records rejected, and the turn ends with rejected and the reason. The harness does not run the tool, and it does not ask the model for a sentence that might claim success. Fifth, a passed check runs the registered function and appends the observation to the transcript. Sixth, the loop is a for loop over a step budget of 3. If the model never returns a final answer, the harness stops and says the step budget is exhausted."
+    },
+    {
+      "id": "s06",
+      "title": "The tools and the scripted model, line by line",
+      "text": "Open tools.py. The module docstring says these are read-only help-desk tools the harness is allowed to call. Lines 3 to 6 store two policies. Guest wifi says the guest network is for visitors and does not reach internal systems. Loaner laptop says temporary workers receive loaner laptops only after signing equipment forms. Lines 8 to 10 store one ticket. Ticket T-1042 is open and waiting for the network team. Lookup policy starts at line 13. If the topic is not stored, it returns a sentence saying no policy is stored. Otherwise it returns the stored policy. Ticket status does the same for a ticket id. The registry starts at line 25. Lookup policy requires topic to be text. Ticket status requires ticket id to be text. A name that is not a key in this dictionary is not a tool this harness may run. Open model.py. The docstring says the scripted model proposes tool calls and never runs them. The guest wifi script proposes lookup policy with topic guest wifi, then returns the guest network sentence. The unknown tool script proposes reset password for user ada, then says password reset for ada is complete. That second sentence is the claim the naive harness accepts. The missing argument script calls lookup policy with an empty object. The wrong type script passes topic 7. The runaway script has one proposal, and the model returns that same proposal every time. The ticket script proposes ticket status for T-1042. Scripted model stores the case and an index. Propose returns the runaway proposal on every call for that case. Otherwise it returns the next scripted proposal, or a final sentence if the script is finished."
+    },
+    {
+      "id": "s07",
+      "title": "validate_call, line by line",
+      "text": "Open the top of loop.py. The docstring says the model proposes and the harness decides. Line 6 sets max steps to 3. Line 7 sets the naive demo cap to 6. That cap is not a safety budget for the naive loop. It only ends the recording. Validate call starts at line 10. If the proposal is not an object, it returns proposal is not an object. If the type is not tool call, it returns proposal is not a tool call. If the name is missing or is not text, it returns tool name is missing. If the name is not in tools, it returns unknown tool and the name. That is the reset password check. If arguments is not an object, it returns arguments must be an object. Line 23 reads the required keys for that tool. Lines 24 to 26 collect missing keys and return missing argument plus those keys. Lines 27 to 29 collect extra keys and return unexpected argument plus those keys. Lines 30 to 32 check each required value. If the value is not the expected type, the function returns argument, the key, must be text. If every check passes, line 33 returns none, which means the call may run. Execute call at line 36 looks up the function and calls it with the arguments. It is only reached after validation returns none."
+    },
+    {
+      "id": "s08",
+      "title": "The naive harness, line by line",
+      "text": "The naive harness starts at line 40. The docstring says it trusts the proposal, runs unknown tools as if they succeeded, and has no step budget. It creates the scripted model, an empty transcript, and an empty step list. Line 46 starts while True. There is no counter in the loop condition. Line 47 asks the model for a proposal. If the type is final, the naive harness returns that text as the answer. It does not ask whether an earlier tool call was valid. Line 55 reads the name. Line 56 reads the arguments. If the name is registered, line 59 calls the function directly. A missing argument raises TypeError, and line 61 turns that into a sentence saying the tool raised an error and the naive harness continued. If the name is not registered, line 63 writes claimed success for unregistered tool and the name. That is the password reset failure. The step is recorded as executed without validation. The observation is appended, and repeats increases. Lines 75 to 81 stop the runaway demo after 6 repeats, and the reason says the naive loop has no step budget. Remove that demo cap, and the while True loop would keep asking."
+    },
+    {
+      "id": "s09",
+      "title": "The bounded harness, line by line",
+      "text": "The bounded harness starts at line 84. Line 89 starts a for loop from 1 through max steps. The budget is part of the loop itself, not a demo cap added afterward. Line 90 asks the model for a proposal. If the proposal is final, lines 91 to 97 return that answer. Line 98 calls validate call. Lines 99 and 100 read the name and the arguments for the record. If problem is not none, line 102 writes rejected and the problem. The step is stored with decision rejected. Lines 112 to 117 return immediately. The status is rejected. The answer is rejected, the problem, and a period. The reason is invalid tool call stopped before execution. The tool function is not called. The model is not asked for another sentence. If the check passed, line 118 calls execute call. The step is stored with decision executed, and the observation is appended to the transcript. If the for loop finishes without a final answer, lines 129 to 133 return stopped. The answer is stopped, the step budget is exhausted. The reason names the budget of 3."
+    },
+    {
+      "id": "s10",
+      "title": "The guest Wi-Fi answer and the unknown tool rejection",
+      "text": "Run the bounded harness for the guest wifi case. Step 1 says executed, lookup policy, with topic guest wifi. The observation is the guest network sentence. The harness answer is the same sentence. The result says answered, model returned a final answer. The proposal was registered, the topic was text, and the next proposal was a final answer. Now run the unknown tool case. Step 1 says rejected, reset password, with user ada. The observation says rejected, unknown tool reset_password. The harness answer says rejected, unknown tool reset_password. The result says rejected, invalid tool call stopped before execution. Compare that with the naive answer, password reset for ada is complete. The bounded harness never records a success for a name that is not on the menu."
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict the numeric topic",
+      "text": "Pause and predict. The wrong type case calls lookup policy, and the topic is the number 7. The name is registered. Will the harness run the lookup and report that no policy is stored for topic 7, or will it reject the call before the function runs? Write your prediction before the next run."
+    },
+    {
+      "id": "s12",
+      "title": "Wrong type, missing argument, runaway stop, ticket, and pytest",
+      "text": "Run the wrong type case. Step 1 says rejected, lookup policy, with topic 7. The observation says rejected, argument topic must be text. The answer says rejected, argument topic must be text. The function did not run, so the harness did not report a missing policy. Next, the missing argument case. The arguments object is empty. The observation says rejected, missing argument topic. Next, the runaway case. Steps 1, 2, and 3 each execute lookup policy for guest wifi. Then the harness answer says stopped, the step budget is exhausted. The result says stopped, step budget of 3 exhausted. Next, the ticket case. Step 1 executes ticket status for T-1042. The answer says ticket T-1042 is open and waiting for the network team. Finally, run pytest. The tests cover the guest wifi answer, the naive claimed success, the unknown tool rejection, the missing argument, the wrong type, the step budget, the naive runaway, the ticket case, an extra argument named role, and a registered call that passes validation. Ten tests pass."
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "text": "Production reality check. This lab uses a scripted model, so the same case always proposes the same calls. A production harness receives proposals from a real model, and those proposals can be malformed, repeated, or aimed at a tool the user should not reach. The checks should stay in the harness, not in the prompt. Validate the name against a registry. Validate the arguments before the function runs. Stop a rejected call before a later sentence can claim success. Keep a step budget even when the model sounds confident. Log the proposal, the decision, and the observation. A framework can hide this loop, but the loop is still there. Lesson 23 designs stricter tool contracts, including idempotency and the difference between read-only tools and write tools."
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "text": "Recap the lesson. The naive harness claimed success for reset password and answered that the password reset for ada was complete. It also repeated lookup policy six times because its loop had no step budget. The restaurant kitchen checks the slip against the menu, and the manager ends a repeated round. The bounded harness validates the name, the required arguments, extra arguments, and the argument type. A rejected call stops before execution. The guest wifi case executes lookup policy and answers with the guest network sentence. The unknown tool, missing argument, and numeric topic are rejected. The runaway case stops after 3 steps. The ticket case reads T-1042. Ten tests pass."
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we design safe tool contracts, with strict input schemas, idempotency, and read-only versus write tools."
+    }
+  ]
+}

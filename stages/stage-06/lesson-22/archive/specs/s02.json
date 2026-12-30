@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 68,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 22: Bounded Agent Harness",
+      "accent": "Harness",
+      "accent_color": "cyan",
+      "subtitle": "The model proposes. The harness decides."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:message-square",
+      "color": "cyan",
+      "label": "Model Proposal",
+      "sublabel": "A name and arguments",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:list-checks",
+      "color": "orange",
+      "label": "Registry Check",
+      "sublabel": "Only registered tools",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:shield-check",
+      "color": "green",
+      "label": "Argument Check",
+      "sublabel": "Required keys, text values",
+      "t_in": 16,
+      "x": 1540,
+      "y": 360,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:play",
+      "color": "cyan",
+      "label": "Execute or Reject",
+      "sublabel": "No success claim after rejection",
+      "t_in": 32,
+      "x": 680,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:timer",
+      "color": "orange",
+      "label": "Step Budget",
+      "sublabel": "Stop after 3 steps",
+      "t_in": 46,
+      "x": 1300,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 6
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 32.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 46.2
+    }
+  ]
+}

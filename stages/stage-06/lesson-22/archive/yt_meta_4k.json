@@ -1,0 +1,17 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 22: Bounded Python Agent Harness",
+  "description": "Lesson 22 of AI Agents with Python 2027: RAG, Tools & Evaluation opens Stage 6, Tool Calling, MCP Servers & Custom Agent Loops. It builds an explicit, bounded Python agent harness without a framework.\n\nThe model only proposes. A scripted model proposes reset_password for user ada. That name is not in the tool registry. The naive harness records claimed success for unregistered tool reset_password and answers that the password reset for ada is complete. The bounded harness checks the name and the arguments before any tool runs. A rejected call stops the turn. A for loop over a step budget of 3 stops a model that keeps proposing the same lookup.\n\nChapters:\n0:00 Cold open: the model asked for a tool that does not exist\n0:23 Welcome and what Stage 6 starts with\n1:29 Failure first: claimed success and a loop with no budget\n2:35 The kitchen checks the slip\n3:23 Design: propose, validate, execute or reject, then bound the loop\n4:29 The tools and the scripted model, line by line\n6:20 validate_call, line by line\n7:42 The naive harness, line by line\n9:00 The bounded harness, line by line\n10:16 The guest Wi-Fi answer and the unknown tool rejection\n11:10 Pause and predict the numeric topic\n11:29 Wrong type, missing argument, runaway stop, ticket, and pytest\n12:48 Production reality check\n13:38 Recap\n14:25 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "tool calling",
+    "agent harness",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson22.srt",
+  "pinned_comment": "If a model proposes a tool name that is not in your registry, would you run it and trust the next sentence, or would you reject the call before anything executes? Share the check you would refuse to skip."
+}

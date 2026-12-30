@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.34,Default,,0,0,0,,The model can ask for
+Dialogue: 0,0:00:01.34,0:00:02.18,Default,,0,0,0,,a tool that does not
+Dialogue: 0,0:00:02.18,0:00:02.52,Default,,0,0,0,,exist.
+Dialogue: 0,0:00:03.54,0:00:04.20,Default,,0,0,0,,A scripted model
+Dialogue: 0,0:00:04.20,0:00:05.48,Default,,0,0,0,,proposes reset password,
+Dialogue: 0,0:00:05.48,0:00:07.20,Default,,0,0,0,,and the naive harness
+Dialogue: 0,0:00:07.20,0:00:07.94,Default,,0,0,0,,claims success,
+Dialogue: 0,0:00:08.88,0:00:09.72,Default,,0,0,0,,then says the password
+Dialogue: 0,0:00:09.72,0:00:10.94,Default,,0,0,0,,reset for ada is
+Dialogue: 0,0:00:10.94,0:00:11.24,Default,,0,0,0,,complete.
+Dialogue: 0,0:00:12.30,0:00:13.08,Default,,0,0,0,,The bounded harness
+Dialogue: 0,0:00:13.08,0:00:13.76,Default,,0,0,0,,checks the registry,
+Dialogue: 0,0:00:14.84,0:00:15.24,Default,,0,0,0,,rejects the unknown
+Dialogue: 0,0:00:15.24,0:00:16.42,Default,,0,0,0,,tool, and stops.
+Dialogue: 0,0:00:17.46,0:00:18.52,Default,,0,0,0,,A repeated lookup stops
+Dialogue: 0,0:00:18.52,0:00:19.74,Default,,0,0,0,,when the step budget of
+Dialogue: 0,0:00:19.74,0:00:20.50,Default,,0,0,0,,3 is exhausted.

@@ -1,0 +1,1279 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.880
+The model asks to reset a password.
+
+2
+00:00:02.740 --> 00:00:03.560
+The tool is not registered.
+
+3
+00:00:04.560 --> 00:00:06.740
+The naive harness still writes claimed success
+
+4
+00:00:06.740 --> 00:00:08.320
+for unregistered tool reset_password,
+
+5
+00:00:09.200 --> 00:00:11.940
+and the answer says password reset for ada is complete.
+
+6
+00:00:12.840 --> 00:00:13.940
+Nothing reset that password.
+
+7
+00:00:14.840 --> 00:00:17.060
+The harness trusted a proposal it never checked.
+
+8
+00:00:17.720 --> 00:00:18.980
+A tool call is only a request.
+
+9
+00:00:19.820 --> 00:00:21.220
+The program that receives the request
+
+10
+00:00:21.220 --> 00:00:23.040
+decides whether the request may run.
+
+11
+00:00:23.940 --> 00:00:24.200
+Welcome back.
+
+12
+00:00:25.060 --> 00:00:26.440
+I am Emmanuel Corels,
+
+13
+00:00:26.920 --> 00:00:28.100
+and this is Lesson 22,
+
+14
+00:00:28.100 --> 00:00:30.540
+tool calling from first principles,
+
+15
+00:00:31.200 --> 00:00:34.380
+building an explicit, bounded Python agent harness.
+
+16
+00:00:35.160 --> 00:00:36.900
+This lesson opens Stage 6,
+
+17
+00:00:37.440 --> 00:00:38.100
+tool calling,
+
+18
+00:00:38.660 --> 00:00:41.220
+MCP servers, and custom agent loops.
+
+19
+00:00:42.020 --> 00:00:44.760
+Stage 5 ended with a tested retrieval engine
+
+20
+00:00:44.760 --> 00:00:47.780
+that could answer, clarify, or abstain.
+
+21
+00:00:48.500 --> 00:00:49.960
+Stage 6 adds actions.
+
+22
+00:00:50.840 --> 00:00:53.740
+An agent may look up a policy or read a ticket status.
+
+23
+00:00:54.720 --> 00:00:56.640
+The danger is treating the model's request
+
+24
+00:00:56.640 --> 00:00:58.480
+as if the action already happened.
+
+25
+00:00:59.300 --> 00:01:02.120
+Today we write the loop ourselves, in plain Python,
+
+26
+00:01:02.760 --> 00:01:03.340
+with no framework.
+
+27
+00:01:04.280 --> 00:01:05.080
+The model proposes.
+
+28
+00:01:05.840 --> 00:01:08.340
+The harness checks the name, checks the arguments,
+
+29
+00:01:08.860 --> 00:01:10.900
+runs the tool only when the check passes,
+
+30
+00:01:11.560 --> 00:01:13.440
+and stops when the step budget is used up.
+
+31
+00:01:14.060 --> 00:01:15.120
+The lab lives in stages,
+
+32
+00:01:15.800 --> 00:01:17.560
+stage 06, lesson 22.
+
+33
+00:01:18.340 --> 00:01:22.700
+The files are tools.py, model.py, loop.py,
+
+34
+00:01:23.360 --> 00:01:24.200
+and demo.py.
+
+35
+00:01:24.200 --> 00:01:26.760
+The commands and the line-by-line notes
+
+36
+00:01:26.760 --> 00:01:28.820
+are in the commands and explanations guide.
+
+37
+00:01:29.560 --> 00:01:30.520
+Start with the failure.
+
+38
+00:01:31.420 --> 00:01:33.960
+Run the naive harness on the unknown tool case.
+
+39
+00:01:34.800 --> 00:01:36.000
+The case is unknown tool.
+
+40
+00:01:36.880 --> 00:01:39.260
+Step 1 says executed without validation,
+
+41
+00:01:40.320 --> 00:01:42.320
+reset password, with user ada.
+
+42
+00:01:43.420 --> 00:01:45.140
+The observation says claimed success
+
+43
+00:01:45.140 --> 00:01:48.420
+for unregistered tool reset_password.
+
+44
+00:01:49.380 --> 00:01:52.560
+The naive answer says password reset for ada is complete.
+
+45
+00:01:53.560 --> 00:01:56.860
+The result says answered, model returned a final answer.
+
+46
+00:01:57.780 --> 00:01:59.380
+The harness never looked up a registry.
+
+47
+00:02:00.160 --> 00:02:01.680
+It treated the proposal as an action,
+
+48
+00:02:02.400 --> 00:02:04.240
+and it let the next sentence report success.
+
+49
+00:02:05.280 --> 00:02:07.700
+Now run the naive harness on the runaway case.
+
+50
+00:02:08.400 --> 00:02:10.660
+The scripted model keeps proposing lookup policy
+
+51
+00:02:10.660 --> 00:02:11.720
+for guest wifi.
+
+52
+00:02:12.820 --> 00:02:14.980
+Step 1 through step 6 repeat the same call.
+
+53
+00:02:15.860 --> 00:02:18.280
+The observation each time is the guest network sentence.
+
+54
+00:02:19.220 --> 00:02:20.780
+The result says demo stopped,
+
+55
+00:02:21.340 --> 00:02:23.020
+naive loop has no step budget,
+
+56
+00:02:23.740 --> 00:02:25.380
+the demo stopped after 6 repeats.
+
+57
+00:02:26.140 --> 00:02:28.560
+The six is only a recording cap inside the demo.
+
+58
+00:02:29.220 --> 00:02:31.360
+The naive loop itself is a while True loop.
+
+59
+00:02:31.960 --> 00:02:33.000
+If that cap were removed,
+
+60
+00:02:33.580 --> 00:02:34.860
+the same proposal would continue.
+
+61
+00:02:35.420 --> 00:02:36.120
+Think of a restaurant.
+
+62
+00:02:37.160 --> 00:02:38.760
+A guest tells the waiter what they want.
+
+63
+00:02:39.480 --> 00:02:40.720
+The waiter writes an order slip.
+
+64
+00:02:41.460 --> 00:02:42.240
+The slip is a proposal.
+
+65
+00:02:43.280 --> 00:02:43.940
+It is not the meal.
+
+66
+00:02:44.820 --> 00:02:46.040
+The kitchen does not cook a dish
+
+67
+00:02:46.040 --> 00:02:47.500
+just because the slip names it.
+
+68
+00:02:48.140 --> 00:02:49.740
+A cook checks the slip against the menu.
+
+69
+00:02:49.740 --> 00:02:51.680
+If the dish is not on the menu,
+
+70
+00:02:52.240 --> 00:02:53.540
+the kitchen sends the slip back
+
+71
+00:02:53.540 --> 00:02:54.960
+and says the dish is not served.
+
+72
+00:02:55.580 --> 00:02:57.220
+If the slip is missing the table number,
+
+73
+00:02:57.980 --> 00:02:59.600
+or the table number is written as a word
+
+74
+00:02:59.600 --> 00:03:02.260
+the kitchen cannot use, the slip comes back too.
+
+75
+00:03:02.940 --> 00:03:04.500
+If the same slip keeps coming back,
+
+76
+00:03:04.980 --> 00:03:07.420
+the manager stops the round after a fixed number of trips.
+
+77
+00:03:08.220 --> 00:03:11.140
+The waiter can suggest. The kitchen decides what is cooked,
+
+78
+00:03:11.780 --> 00:03:13.540
+and the manager decides when the round ends.
+
+79
+00:03:14.240 --> 00:03:16.700
+In this lesson, the scripted model is the waiter,
+
+80
+00:03:17.440 --> 00:03:18.400
+the proposal is the slip,
+
+81
+00:03:18.400 --> 00:03:19.960
+the registry is the menu,
+
+82
+00:03:20.600 --> 00:03:22.400
+and the harness is the kitchen plus the manager.
+
+83
+00:03:23.200 --> 00:03:24.660
+The design has a fixed order.
+
+84
+00:03:25.480 --> 00:03:29.040
+First, the scripted model proposes either a tool call
+
+85
+00:03:29.040 --> 00:03:30.280
+or a final answer.
+
+86
+00:03:31.260 --> 00:03:34.960
+A tool call has a type, a name, and an arguments object.
+
+87
+00:03:35.960 --> 00:03:38.660
+Second, if the proposal is a final answer,
+
+88
+00:03:39.300 --> 00:03:41.040
+the harness returns that text and stops.
+
+89
+00:03:42.060 --> 00:03:44.500
+Third, if the proposal is a tool call,
+
+90
+00:03:44.500 --> 00:03:47.560
+validate call checks it before any function runs.
+
+91
+00:03:48.400 --> 00:03:50.100
+The name must be a non-empty string.
+
+92
+00:03:50.700 --> 00:03:51.840
+The name must be in the registry.
+
+93
+00:03:52.660 --> 00:03:53.940
+The arguments must be an object.
+
+94
+00:03:54.660 --> 00:03:56.380
+Every required key must be present.
+
+95
+00:03:57.320 --> 00:03:58.340
+No extra key is allowed.
+
+96
+00:03:59.140 --> 00:04:00.880
+Each required value must be text.
+
+97
+00:04:01.460 --> 00:04:03.940
+Fourth, a failed check records rejected,
+
+98
+00:04:04.740 --> 00:04:06.860
+and the turn ends with rejected and the reason.
+
+99
+00:04:07.680 --> 00:04:09.160
+The harness does not run the tool,
+
+100
+00:04:09.160 --> 00:04:11.600
+and it does not ask the model for a sentence
+
+101
+00:04:11.600 --> 00:04:12.540
+that might claim success.
+
+102
+00:04:13.140 --> 00:04:16.280
+Fifth, a passed check runs the registered function
+
+103
+00:04:16.860 --> 00:04:18.700
+and appends the observation to the transcript.
+
+104
+00:04:19.460 --> 00:04:23.080
+Sixth, the loop is a for loop over a step budget of 3.
+
+105
+00:04:23.740 --> 00:04:25.700
+If the model never returns a final answer,
+
+106
+00:04:26.280 --> 00:04:28.620
+the harness stops and says the step budget is exhausted.
+
+107
+00:04:29.440 --> 00:04:30.560
+Open tools.py.
+
+108
+00:04:31.480 --> 00:04:33.240
+The module docstring says
+
+109
+00:04:33.620 --> 00:04:35.440
+these are read-only help-desk tools
+
+110
+00:04:36.200 --> 00:04:37.480
+the harness is allowed to call.
+
+111
+00:04:38.660 --> 00:04:40.400
+Lines 3 to 6 store two policies.
+
+112
+00:04:41.280 --> 00:04:42.640
+Guest wifi says
+
+113
+00:04:43.080 --> 00:04:44.640
+the guest network is for visitors
+
+114
+00:04:44.640 --> 00:04:46.940
+and does not reach internal systems.
+
+115
+00:04:47.560 --> 00:04:48.720
+Loaner laptop says
+
+116
+00:04:49.400 --> 00:04:51.440
+temporary workers receive loaner laptops
+
+117
+00:04:51.440 --> 00:04:53.400
+only after signing equipment forms.
+
+118
+00:04:54.360 --> 00:04:56.220
+Lines 8 to 10 store one ticket.
+
+119
+00:04:57.020 --> 00:05:00.940
+Ticket T-1042 is open and waiting for the network team.
+
+120
+00:05:01.800 --> 00:05:03.740
+Lookup policy starts at line 13.
+
+121
+00:05:04.480 --> 00:05:05.720
+If the topic is not stored,
+
+122
+00:05:06.260 --> 00:05:08.880
+it returns a sentence saying no policy is stored.
+
+123
+00:05:09.520 --> 00:05:11.460
+Otherwise it returns the stored policy.
+
+124
+00:05:12.340 --> 00:05:14.600
+Ticket status does the same for a ticket id.
+
+125
+00:05:15.440 --> 00:05:17.120
+The registry starts at line 25.
+
+126
+00:05:17.940 --> 00:05:20.100
+Lookup policy requires topic to be text.
+
+127
+00:05:20.760 --> 00:05:23.300
+Ticket status requires ticket id to be text.
+
+128
+00:05:24.080 --> 00:05:25.880
+A name that is not a key in this dictionary
+
+129
+00:05:25.880 --> 00:05:27.720
+is not a tool this harness may run.
+
+130
+00:05:28.460 --> 00:05:29.500
+Open model.py.
+
+131
+00:05:30.320 --> 00:05:31.080
+The docstring says
+
+132
+00:05:31.140 --> 00:05:34.340
+the scripted model proposes tool calls and never runs them.
+
+133
+00:05:35.120 --> 00:05:37.480
+The guest wifi script proposes lookup policy
+
+134
+00:05:37.480 --> 00:05:38.940
+with topic guest wifi,
+
+135
+00:05:39.400 --> 00:05:41.120
+then returns the guest network sentence.
+
+136
+00:05:42.040 --> 00:05:44.280
+The unknown tool script proposes reset password
+
+137
+00:05:44.280 --> 00:05:45.240
+for user ada,
+
+138
+00:05:45.780 --> 00:05:48.140
+then says password reset for ada is complete.
+
+139
+00:05:48.960 --> 00:05:51.720
+That second sentence is the claim the naive harness accepts.
+
+140
+00:05:52.600 --> 00:05:54.720
+The missing argument script calls lookup policy
+
+141
+00:05:54.720 --> 00:05:55.780
+with an empty object.
+
+142
+00:05:56.600 --> 00:05:58.560
+The wrong type script passes topic 7.
+
+143
+00:05:59.260 --> 00:06:00.780
+The runaway script has one proposal,
+
+144
+00:06:01.600 --> 00:06:04.000
+and the model returns that same proposal every time.
+
+145
+00:06:04.560 --> 00:06:06.440
+The ticket script proposes ticket status
+
+146
+00:06:06.440 --> 00:06:07.880
+for T-1042.
+
+147
+00:06:08.620 --> 00:06:10.940
+Scripted model stores the case and an index.
+
+148
+00:06:11.540 --> 00:06:13.140
+Propose returns the runaway proposal
+
+149
+00:06:13.140 --> 00:06:14.800
+on every call for that case.
+
+150
+00:06:15.500 --> 00:06:17.520
+Otherwise it returns the next scripted proposal,
+
+151
+00:06:18.240 --> 00:06:20.220
+or a final sentence if the script is finished.
+
+152
+00:06:20.980 --> 00:06:22.580
+Open the top of loop.py.
+
+153
+00:06:23.380 --> 00:06:25.380
+The docstring says the model proposes
+
+154
+00:06:25.380 --> 00:06:26.620
+and the harness decides.
+
+155
+00:06:27.720 --> 00:06:29.540
+Line 6 sets max steps to 3.
+
+156
+00:06:30.300 --> 00:06:32.600
+Line 7 sets the naive demo cap to 6.
+
+157
+00:06:33.140 --> 00:06:36.000
+That cap is not a safety budget for the naive loop.
+
+158
+00:06:36.600 --> 00:06:37.680
+It only ends the recording.
+
+159
+00:06:38.620 --> 00:06:40.580
+Validate call starts at line 10.
+
+160
+00:06:41.480 --> 00:06:42.760
+If the proposal is not an object,
+
+161
+00:06:43.420 --> 00:06:45.120
+it returns proposal is not an object.
+
+162
+00:06:45.860 --> 00:06:47.260
+If the type is not tool call,
+
+163
+00:06:47.780 --> 00:06:49.580
+it returns proposal is not a tool call.
+
+164
+00:06:50.340 --> 00:06:51.960
+If the name is missing or is not text,
+
+165
+00:06:52.560 --> 00:06:53.900
+it returns tool name is missing.
+
+166
+00:06:54.680 --> 00:06:55.860
+If the name is not in tools,
+
+167
+00:06:56.340 --> 00:06:58.100
+it returns unknown tool and the name.
+
+168
+00:06:58.720 --> 00:07:00.200
+That is the reset password check.
+
+169
+00:07:00.880 --> 00:07:02.240
+If arguments is not an object,
+
+170
+00:07:02.800 --> 00:07:04.600
+it returns arguments must be an object.
+
+171
+00:07:05.220 --> 00:07:07.800
+Line 23 reads the required keys for that tool.
+
+172
+00:07:08.440 --> 00:07:10.980
+Lines 24 to 26 collect missing keys
+
+173
+00:07:10.980 --> 00:07:13.180
+and return missing argument plus those keys.
+
+174
+00:07:13.940 --> 00:07:16.560
+Lines 27 to 29 collect extra keys
+
+175
+00:07:16.560 --> 00:07:19.000
+and return unexpected argument plus those keys.
+
+176
+00:07:19.940 --> 00:07:22.360
+Lines 30 to 32 check each required value.
+
+177
+00:07:23.000 --> 00:07:24.720
+If the value is not the expected type,
+
+178
+00:07:25.120 --> 00:07:27.860
+the function returns argument, the key, must be text.
+
+179
+00:07:28.620 --> 00:07:31.700
+If every check passes, line 33 returns none,
+
+180
+00:07:32.200 --> 00:07:33.420
+which means the call may run.
+
+181
+00:07:34.000 --> 00:07:36.620
+Execute call at line 36 looks up the function
+
+182
+00:07:36.620 --> 00:07:38.000
+and calls it with the arguments.
+
+183
+00:07:38.860 --> 00:07:41.140
+It is only reached after validation returns none.
+
+184
+00:07:42.000 --> 00:07:43.980
+The naive harness starts at line 40.
+
+185
+00:07:45.100 --> 00:07:47.080
+The docstring says it trusts the proposal,
+
+186
+00:07:47.980 --> 00:07:49.920
+runs unknown tools as if they succeeded,
+
+187
+00:07:50.700 --> 00:07:51.700
+and has no step budget.
+
+188
+00:07:52.540 --> 00:07:55.120
+It creates the scripted model, an empty transcript,
+
+189
+00:07:55.660 --> 00:07:57.080
+and an empty step list.
+
+190
+00:07:58.100 --> 00:08:00.020
+Line 46 starts while True.
+
+191
+00:08:00.820 --> 00:08:02.420
+There is no counter in the loop condition.
+
+192
+00:08:03.520 --> 00:08:05.900
+Line 47 asks the model for a proposal.
+
+193
+00:08:06.780 --> 00:08:09.660
+If the type is final, the naive harness returns
+
+194
+00:08:09.660 --> 00:08:10.840
+that text as the answer.
+
+195
+00:08:11.500 --> 00:08:13.960
+It does not ask whether an earlier tool call was valid.
+
+196
+00:08:14.840 --> 00:08:16.340
+Line 55 reads the name.
+
+197
+00:08:17.100 --> 00:08:18.520
+Line 56 reads the arguments.
+
+198
+00:08:19.380 --> 00:08:23.080
+If the name is registered, line 59 calls the function directly.
+
+199
+00:08:23.960 --> 00:08:25.860
+A missing argument raises TypeError,
+
+200
+00:08:26.520 --> 00:08:28.800
+and line 61 turns that into a sentence
+
+201
+00:08:28.800 --> 00:08:30.400
+saying the tool raised an error
+
+202
+00:08:30.920 --> 00:08:32.160
+and the naive harness continued.
+
+203
+00:08:33.020 --> 00:08:34.060
+If the name is not registered,
+
+204
+00:08:34.820 --> 00:08:37.840
+line 63 writes claimed success for unregistered tool
+
+205
+00:08:37.840 --> 00:08:38.480
+and the name.
+
+206
+00:08:39.200 --> 00:08:40.800
+That is the password reset failure.
+
+207
+00:08:41.600 --> 00:08:44.140
+The step is recorded as executed without validation.
+
+208
+00:08:45.140 --> 00:08:47.580
+The observation is appended, and repeats increases.
+
+209
+00:08:48.760 --> 00:08:51.380
+Lines 75 to 81 stop the runaway demo
+
+210
+00:08:51.380 --> 00:08:53.780
+after 6 repeats, and the reason says
+
+211
+00:08:53.780 --> 00:08:55.600
+the naive loop has no step budget.
+
+212
+00:08:56.360 --> 00:08:59.620
+Remove that demo cap, and the while True loop would keep asking.
+
+213
+00:09:00.360 --> 00:09:02.460
+The bounded harness starts at line 84.
+
+214
+00:09:03.480 --> 00:09:06.640
+Line 89 starts a for loop from 1 through max steps.
+
+215
+00:09:07.580 --> 00:09:09.240
+The budget is part of the loop itself,
+
+216
+00:09:09.680 --> 00:09:11.340
+not a demo cap added afterward.
+
+217
+00:09:12.460 --> 00:09:14.360
+Line 90 asks the model for a proposal.
+
+218
+00:09:15.320 --> 00:09:16.360
+If the proposal is final,
+
+219
+00:09:17.140 --> 00:09:19.840
+lines 91 to 97 return that answer.
+
+220
+00:09:20.680 --> 00:09:22.720
+Line 98 calls validate call.
+
+221
+00:09:23.420 --> 00:09:25.720
+Lines 99 and 100 read the name
+
+222
+00:09:25.720 --> 00:09:27.220
+and the arguments for the record.
+
+223
+00:09:28.120 --> 00:09:29.180
+If problem is not none,
+
+224
+00:09:29.800 --> 00:09:32.540
+line 102 writes rejected and the problem.
+
+225
+00:09:33.420 --> 00:09:35.240
+The step is stored with decision rejected.
+
+226
+00:09:36.280 --> 00:09:39.520
+Lines 112 to 117 return immediately.
+
+227
+00:09:40.560 --> 00:09:41.440
+The status is rejected.
+
+228
+00:09:42.440 --> 00:09:44.880
+The answer is rejected, the problem, and a period.
+
+229
+00:09:45.760 --> 00:09:48.440
+The reason is invalid tool call stopped before execution.
+
+230
+00:09:49.040 --> 00:09:50.840
+The tool function is not called.
+
+231
+00:09:51.500 --> 00:09:53.260
+The model is not asked for another sentence.
+
+232
+00:09:54.180 --> 00:09:57.900
+If the check passed, line 118 calls execute call.
+
+233
+00:09:58.560 --> 00:10:00.320
+The step is stored with decision executed,
+
+234
+00:10:01.000 --> 00:10:03.000
+and the observation is appended to the transcript.
+
+235
+00:10:03.900 --> 00:10:06.160
+If the for loop finishes without a final answer,
+
+236
+00:10:06.700 --> 00:10:09.720
+lines 129 to 133 return stopped.
+
+237
+00:10:10.540 --> 00:10:13.020
+The answer is stopped, the step budget is exhausted.
+
+238
+00:10:13.900 --> 00:10:15.400
+The reason names the budget of 3.
+
+239
+00:10:16.200 --> 00:10:18.840
+Run the bounded harness for the guest wifi case.
+
+240
+00:10:19.520 --> 00:10:24.360
+Step 1 says executed, lookup policy, with topic guest wifi.
+
+241
+00:10:25.160 --> 00:10:27.280
+The observation is the guest network sentence.
+
+242
+00:10:28.320 --> 00:10:30.060
+The harness answer is the same sentence.
+
+243
+00:10:30.980 --> 00:10:34.160
+The result says answered, model returned a final answer.
+
+244
+00:10:35.040 --> 00:10:37.640
+The proposal was registered, the topic was text,
+
+245
+00:10:38.360 --> 00:10:40.220
+and the next proposal was a final answer.
+
+246
+00:10:41.040 --> 00:10:42.540
+Now run the unknown tool case.
+
+247
+00:10:43.180 --> 00:10:47.180
+Step 1 says rejected, reset password, with user ada.
+
+248
+00:10:47.800 --> 00:10:51.380
+The observation says rejected, unknown tool reset_password.
+
+249
+00:10:52.340 --> 00:10:56.140
+The harness answer says rejected, unknown tool reset_password.
+
+250
+00:10:56.840 --> 00:11:00.700
+The result says rejected, invalid tool call stopped before execution.
+
+251
+00:11:01.480 --> 00:11:03.160
+Compare that with the naive answer,
+
+252
+00:11:03.660 --> 00:11:05.400
+password reset for ada is complete.
+
+253
+00:11:06.280 --> 00:11:09.740
+The bounded harness never records a success for a name that is not on the menu.
+
+254
+00:11:10.340 --> 00:11:11.360
+Pause and predict.
+
+255
+00:11:12.180 --> 00:11:16.380
+The wrong type case calls lookup policy, and the topic is the number 7.
+
+256
+00:11:17.020 --> 00:11:17.840
+The name is registered.
+
+257
+00:11:18.900 --> 00:11:22.880
+Will the harness run the lookup and report that no policy is stored for topic 7,
+
+258
+00:11:23.420 --> 00:11:25.780
+or will it reject the call before the function runs?
+
+259
+00:11:26.660 --> 00:11:28.500
+Write your prediction before the next run.
+
+260
+00:11:29.020 --> 00:11:30.360
+Run the wrong type case.
+
+261
+00:11:31.320 --> 00:11:35.780
+Step 1 says rejected, lookup policy, with topic 7.
+
+262
+00:11:36.660 --> 00:11:40.620
+The observation says rejected, argument topic must be text.
+
+263
+00:11:41.600 --> 00:11:45.080
+The answer says rejected, argument topic must be text.
+
+264
+00:11:46.000 --> 00:11:49.860
+The function did not run, so the harness did not report a missing policy.
+
+265
+00:11:50.960 --> 00:11:53.020
+Next, the missing argument case.
+
+266
+00:11:53.920 --> 00:11:55.320
+The arguments object is empty.
+
+267
+00:11:56.340 --> 00:11:59.400
+The observation says rejected, missing argument topic.
+
+268
+00:12:00.420 --> 00:12:02.020
+Next, the runaway case.
+
+269
+00:12:02.740 --> 00:12:06.980
+Steps 1, 2, and 3 each execute lookup policy for guest wifi.
+
+270
+00:12:07.680 --> 00:12:09.560
+Then the harness answer says stopped,
+
+271
+00:12:10.380 --> 00:12:11.600
+the step budget is exhausted.
+
+272
+00:12:12.660 --> 00:12:13.620
+The result says stopped,
+
+273
+00:12:14.500 --> 00:12:15.560
+step budget of 3 exhausted.
+
+274
+00:12:16.680 --> 00:12:17.780
+Next, the ticket case.
+
+275
+00:12:18.640 --> 00:12:21.560
+Step 1 executes ticket status for T-1042.
+
+276
+00:12:22.500 --> 00:12:27.020
+The answer says ticket T-1042 is open and waiting for the network team.
+
+277
+00:12:27.940 --> 00:12:29.680
+Finally, run pytest.
+
+278
+00:12:30.320 --> 00:12:32.360
+The tests cover the guest wifi answer,
+
+279
+00:12:33.000 --> 00:12:33.980
+the naive claimed success,
+
+280
+00:12:34.740 --> 00:12:35.740
+the unknown tool rejection,
+
+281
+00:12:36.500 --> 00:12:37.040
+the missing argument,
+
+282
+00:12:37.820 --> 00:12:38.260
+the wrong type,
+
+283
+00:12:38.900 --> 00:12:39.380
+the step budget,
+
+284
+00:12:40.100 --> 00:12:40.780
+the naive runaway,
+
+285
+00:12:41.360 --> 00:12:41.900
+the ticket case,
+
+286
+00:12:42.540 --> 00:12:43.900
+an extra argument named role,
+
+287
+00:12:44.460 --> 00:12:46.160
+and a registered call that passes validation.
+
+288
+00:12:47.380 --> 00:12:48.160
+Ten tests pass.
+
+289
+00:12:48.680 --> 00:12:49.980
+Production reality check.
+
+290
+00:12:50.700 --> 00:12:52.500
+This lab uses a scripted model,
+
+291
+00:12:53.200 --> 00:12:55.500
+so the same case always proposes the same calls.
+
+292
+00:12:56.520 --> 00:12:59.400
+A production harness receives proposals from a real model,
+
+293
+00:12:59.680 --> 00:13:05.320
+and those proposals can be malformed, repeated, or aimed at a tool the user should
+not reach.
+
+294
+00:13:06.140 --> 00:13:08.760
+The checks should stay in the harness, not in the prompt.
+
+295
+00:13:09.580 --> 00:13:11.440
+Validate the name against a registry.
+
+296
+00:13:12.280 --> 00:13:14.520
+Validate the arguments before the function runs.
+
+297
+00:13:15.420 --> 00:13:18.600
+Stop a rejected call before a later sentence can claim success.
+
+298
+00:13:19.640 --> 00:13:22.220
+Keep a step budget even when the model sounds confident.
+
+299
+00:13:22.980 --> 00:13:25.300
+Log the proposal, the decision, and the observation.
+
+300
+00:13:26.240 --> 00:13:27.700
+A framework can hide this loop,
+
+301
+00:13:27.700 --> 00:13:29.360
+but the loop is still there.
+
+302
+00:13:29.980 --> 00:13:32.500
+Lesson 23 designs stricter tool contracts,
+
+303
+00:13:33.080 --> 00:13:37.540
+including idempotency and the difference between read-only tools and write tools.
+
+304
+00:13:38.220 --> 00:13:39.220
+Recap the lesson.
+
+305
+00:13:40.240 --> 00:13:43.000
+The naive harness claimed success for reset password
+
+306
+00:13:43.540 --> 00:13:46.560
+and answered that the password reset for ada was complete.
+
+307
+00:13:47.520 --> 00:13:52.060
+It also repeated lookup policy six times because its loop had no step budget.
+
+308
+00:13:52.860 --> 00:13:55.400
+The restaurant kitchen checks the slip against the menu,
+
+309
+00:13:55.960 --> 00:13:57.780
+and the manager ends a repeated round.
+
+310
+00:13:58.700 --> 00:14:02.040
+The bounded harness validates the name, the required arguments,
+
+311
+00:14:02.420 --> 00:14:04.660
+extra arguments, and the argument type.
+
+312
+00:14:05.340 --> 00:14:07.280
+A rejected call stops before execution.
+
+313
+00:14:08.320 --> 00:14:13.120
+The guest wifi case executes lookup policy and answers with the guest network
+sentence.
+
+314
+00:14:13.960 --> 00:14:17.740
+The unknown tool, missing argument, and numeric topic are rejected.
+
+315
+00:14:18.600 --> 00:14:20.460
+The runaway case stops after 3 steps.
+
+316
+00:14:21.020 --> 00:14:25.360
+The ticket case reads T-1042. Ten tests pass.
+
+317
+00:14:25.960 --> 00:14:27.720
+Thanks for learning with us at the Academy.
+
+318
+00:14:28.620 --> 00:14:33.340
+In the next lesson, we design safe tool contracts, with strict input schemas,
+
+319
+00:14:33.860 --> 00:14:36.540
+idempotency, and read-only versus write tools.
