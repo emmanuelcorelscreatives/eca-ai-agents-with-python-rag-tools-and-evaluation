@@ -1,0 +1,18 @@
+{
+  "title": "AI Agents with Python 2027 \u2014 Lesson 11: Structure-Aware Chunking",
+  "description": "Lesson 11 of AI Agents with Python 2027: RAG, Tools & Evaluation continues Stage 3, Document Governance, Ingestion and Chunking. It builds structure-aware and contextual chunking so a policy is not split and a heading is not lost. A naive chunker cuts fixed 90-character windows and splits the split tunneling rule. The governed chunker keeps each rule whole and prepends the source file, the heading path, and the line or page.\n\nChapters:\n0:00 Cold open: a policy cut in half\n0:40 Welcome and what you will build\n1:39 Failure first: the naive chunker\n2:39 A recipe card cut into equal strips\n3:22 Design: one whole rule, with context in front\n4:04 The chunker, line by line\n5:09 The structure-aware chunks\n6:13 The policy view\n6:54 Pause and predict\n7:15 Context and table views\n8:06 pytest: 10 offline checks\n9:08 Production reality check\n9:51 Recap\n10:28 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "chunking",
+    "rag",
+    "python",
+    "pytest",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson11.srt",
+  "pinned_comment": "Have you ever retrieved half a policy because a fixed chunk window cut the rule in two? Share how you keep a rule whole and keep its heading with the chunk."
+}

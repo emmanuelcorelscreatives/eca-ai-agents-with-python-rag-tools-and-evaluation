@@ -1,0 +1,571 @@
+1
+00:00:00,000 --> 00:00:05,520
+A fixed window cuts the help desk text every ninety characters, and one policy is
+cut in half.
+
+2
+00:00:06,460 --> 00:00:10,300
+Chunk 6 ends with the words split tunneling is disabled for.
+
+3
+00:00:10,860 --> 00:00:13,520
+Chunk 7 begins with every VPN connection.
+
+4
+00:00:14,480 --> 00:00:19,800
+The rule that says split tunneling is disabled for every VPN connection is no longer
+one piece.
+
+5
+00:00:20,660 --> 00:00:27,600
+The heading Split Tunneling is not attached to either piece, and neither piece says
+which line of vpn-policy.md held the rule.
+
+6
+00:00:27,600 --> 00:00:33,640
+A later search can retrieve half a rule, and the half it retrieves does not say
+which policy it belongs to.
+
+7
+00:00:34,480 --> 00:00:39,840
+This lesson builds a chunker that keeps each rule whole and prepends the heading
+path and the source location.
+
+8
+00:00:40,600 --> 00:00:46,140
+Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation.
+
+9
+00:00:47,040 --> 00:00:49,480
+I'm Emmanuel Corels, and this is lesson 11.
+
+10
+00:00:50,300 --> 00:00:55,440
+Structure-aware and contextual chunking, preventing split-policy and lost-header
+failures.
+
+11
+00:00:56,280 --> 00:01:04,160
+Lesson 10 extracted text from PDF, Markdown, HTML, and tables, and kept the heading
+path and the source location.
+
+12
+00:01:05,040 --> 00:01:08,680
+This lesson takes those extracted blocks and turns them into chunks.
+
+13
+00:01:09,600 --> 00:01:16,100
+You will build the chunker in the lesson 11 folder, stages stage 03 lesson 11,
+package doc chunk.
+
+14
+00:01:16,100 --> 00:01:30,140
+The sources folder holds the same four help desk files: vpn-policy.md,
+wifi-guide.html, printer-queue.md, and vpn-client-handbook.pdf.
+
+15
+00:01:30,620 --> 00:01:38,340
+By the end, every chunk keeps one whole rule, and the chunk starts with its source
+file, its heading path, and its line or page.
+
+16
+00:01:39,100 --> 00:01:40,000
+Start with the failure.
+
+17
+00:01:40,000 --> 00:01:47,540
+The file naive/naive_chunk.py is the failure first example in the lesson 11 folder
+of the course repository.
+
+18
+00:01:48,380 --> 00:01:49,120
+Open it.
+
+19
+00:01:49,780 --> 00:01:57,500
+The script imports extract all, which is the Lesson 10 extractor, so the input is
+the extracted blocks, not a fresh reading of the files.
+
+20
+00:01:58,340 --> 00:01:59,160
+WINDOW is 90.
+
+21
+00:02:00,240 --> 00:02:05,840
+naive chunks joins every block text with a space, then slices that long string every
+90 characters.
+
+22
+00:02:05,840 --> 00:02:09,820
+It does not look at headings, sentences, or source files.
+
+23
+00:02:10,640 --> 00:02:11,760
+Run the naive chunker.
+
+24
+00:02:12,220 --> 00:02:12,820
+It prints chunks:
+
+25
+00:02:13,480 --> 00:02:15,600
+11, and window: 90 characters,
+
+26
+00:02:16,320 --> 00:02:17,200
+headings not attached.
+
+27
+00:02:17,920 --> 00:02:19,940
+Chunk 1 ends in the middle of Queue Actions.
+
+28
+00:02:20,640 --> 00:02:26,340
+Chunk 6 ends with split tunneling is disabled for, and chunk 7 begins with every VPN
+connection.
+
+29
+00:02:27,240 --> 00:02:28,960
+The last line says naive result:
+
+30
+00:02:29,640 --> 00:02:32,040
+fixed windows can split a policy and drop the heading.
+
+31
+00:02:32,040 --> 00:02:39,180
+The failure is not that the words are missing. The failure is that a rule is split,
+and the heading that named the rule is not kept with it.
+
+32
+00:02:39,880 --> 00:02:41,140
+Think of a recipe card.
+
+33
+00:02:41,680 --> 00:02:45,880
+The title at the top says tomato soup, and the card lists the steps in order.
+
+34
+00:02:46,780 --> 00:02:54,800
+If someone cuts the card into strips of equal length, one strip can end in the
+middle of a step, and the next strip starts with the rest of that step.
+
+35
+00:02:55,400 --> 00:02:58,120
+Neither strip still carries the title tomato soup.
+
+36
+00:02:58,960 --> 00:03:03,640
+A cook holding one strip cannot tell which recipe it came from, and cannot finish
+the step.
+
+37
+00:03:04,380 --> 00:03:06,280
+The heading path is the title on the card.
+
+38
+00:03:06,960 --> 00:03:09,460
+The line or page is the place the card was filed.
+
+39
+00:03:10,180 --> 00:03:15,360
+Structure-aware chunking cuts on the steps, not on a fixed length, so a step stays
+whole.
+
+40
+00:03:16,120 --> 00:03:22,240
+Contextual chunking writes the title and the place at the top of each piece, so the
+piece can be understood on its own.
+
+41
+00:03:22,240 --> 00:03:26,040
+Here is the design. The chunker starts from the extracted blocks.
+
+42
+00:03:26,840 --> 00:03:31,860
+A heading block is not a chunk by itself, because a heading is the context for the
+rules under it.
+
+43
+00:03:32,440 --> 00:03:35,120
+Each paragraph and each table row becomes one chunk.
+
+44
+00:03:35,860 --> 00:03:40,280
+The chunk keeps the source file, the heading path, the location, and the text.
+
+45
+00:03:40,960 --> 00:03:48,580
+Then the chunker builds a context line: the source file, then the heading path, then
+the location, separated by vertical bars.
+
+46
+00:03:48,580 --> 00:03:52,480
+The contextual text puts that context line in front of the rule.
+
+47
+00:03:53,140 --> 00:03:57,700
+A later retrieval can match the rule, and the stored chunk still says where the rule
+came from.
+
+48
+00:03:58,260 --> 00:04:03,440
+Because the cut follows the extracted block, a sentence that Lesson 10 already
+joined stays joined.
+
+49
+00:04:04,140 --> 00:04:08,480
+Open src/doc_chunk/chunk.py.
+
+50
+00:04:09,180 --> 00:04:12,400
+The function _chunk builds one chunk from one block.
+
+51
+00:04:13,020 --> 00:04:16,520
+If the heading path is empty, heading becomes the text none,
+
+52
+00:04:16,520 --> 00:04:19,440
+so the context line still has a place for the heading.
+
+53
+00:04:20,300 --> 00:04:24,640
+The context joins the source, the heading, and the location with a vertical bar.
+
+54
+00:04:25,340 --> 00:04:34,300
+The returned dictionary keeps an id, the source, the heading path, the location, the
+kind, the text, the context, and the contextual text.
+
+55
+00:04:34,900 --> 00:04:38,860
+The contextual text is the context, then a newline, then the rule.
+
+56
+00:04:39,640 --> 00:04:43,180
+chunk blocks starts with an empty list. It walks the extracted blocks.
+
+57
+00:04:43,180 --> 00:04:48,500
+If a block is a heading, it continues, and that heading is not stored as its own
+chunk.
+
+58
+00:04:49,020 --> 00:04:51,920
+Otherwise it appends one chunk, numbered from 1.
+
+59
+00:04:52,500 --> 00:04:54,520
+That is why a rule is never cut in the middle:
+
+60
+00:04:55,100 --> 00:05:00,360
+the unit is the extracted block, and Lesson 10 already kept each paragraph and each
+table row whole.
+
+61
+00:05:00,940 --> 00:05:05,080
+chunk all extracts the sources folder and passes those blocks to chunk blocks.
+
+62
+00:05:05,660 --> 00:05:09,100
+rule is whole checks whether a sentence appears inside one chunk text.
+
+63
+00:05:09,100 --> 00:05:18,840
+Run the governed chunker with uv run python -m doc_chunk.demo --view all.
+
+64
+00:05:19,560 --> 00:05:27,020
+It prints chunks: 12. The heading blocks are skipped, so the twelve chunks are the
+paragraphs and the table rows.
+
+65
+00:05:27,860 --> 00:05:30,840
+chunk 08 is vpn-policy.md,
+
+66
+00:05:30,840 --> 00:05:36,460
+under VPN Policy 2027, then Split Tunneling, at line 7.
+
+67
+00:05:37,180 --> 00:05:38,660
+Its text is the whole sentence:
+
+68
+00:05:39,340 --> 00:05:41,940
+split tunneling is disabled for every VPN connection.
+
+69
+00:05:42,920 --> 00:05:46,920
+chunk 06 is vpn-client-handbook.pdf,
+
+70
+00:05:47,520 --> 00:05:49,140
+under VPN Client Handbook,
+
+71
+00:05:49,620 --> 00:05:51,200
+then Connect, at page 2.
+
+72
+00:05:52,040 --> 00:05:55,860
+The connection sentence is whole, including approve the multi-factor prompt.
+
+73
+00:05:56,500 --> 00:05:59,980
+chunk 02 and chunk 03 are the printer table rows,
+
+74
+00:06:00,640 --> 00:06:04,640
+under Printer Queue Guide, then Queue Actions, at lines 7 to 10.
+
+75
+00:06:05,340 --> 00:06:07,220
+Each row keeps symptom and action together.
+
+76
+00:06:08,020 --> 00:06:13,260
+The last line says chunk result: each rule stays whole, with its heading path and
+source location.
+
+77
+00:06:13,980 --> 00:06:15,060
+Run the policy view,
+
+78
+00:06:16,060 --> 00:06:17,560
+--view policy. It prints chunks: 3.
+
+79
+00:06:18,260 --> 00:06:21,580
+All three come from vpn-policy.md.
+
+80
+00:06:21,580 --> 00:06:27,260
+The gateway sentence is under VPN Policy 2027 at line 3.
+
+81
+00:06:28,020 --> 00:06:34,600
+The split tunneling sentence is under VPN Policy 2027, then Split Tunneling, at line
+7,
+
+82
+00:06:35,160 --> 00:06:36,220
+and it is one sentence.
+
+83
+00:06:37,200 --> 00:06:44,040
+The multi-factor sentence is under VPN Policy 2027, then Multi-Factor
+Authentication, at line 11.
+
+84
+00:06:44,880 --> 00:06:49,160
+The naive windows split the split tunneling sentence across chunk 6 and chunk 7.
+
+85
+00:06:49,160 --> 00:06:54,300
+The policy view keeps that sentence in one chunk, and the heading path stays with
+it.
+
+86
+00:06:54,960 --> 00:06:56,380
+Here is a pause and predict.
+
+87
+00:06:57,260 --> 00:06:58,880
+The next view is the context view.
+
+88
+00:06:59,620 --> 00:07:02,640
+It prints the context line, and then the text under it.
+
+89
+00:07:03,280 --> 00:07:08,680
+Pause the video and predict whether the split tunneling chunk still begins with
+vpn-policy.md,
+
+90
+00:07:09,840 --> 00:07:15,740
+VPN Policy 2027, then Split Tunneling, and line 7, before the rule itself.
+
+91
+00:07:15,740 --> 00:07:17,320
+Run --view context.
+
+92
+00:07:18,020 --> 00:07:19,640
+It prints chunks: 12.
+
+93
+00:07:20,280 --> 00:07:23,000
+Each chunk prints a context line, then the text.
+
+94
+00:07:23,720 --> 00:07:31,080
+The split tunneling chunk prints context: vpn-policy.md, VPN Policy 2027,
+
+95
+00:07:31,860 --> 00:07:33,400
+then Split Tunneling, line 7. The next line is the whole rule.
+
+96
+00:07:34,140 --> 00:07:35,360
+That is the contextual part:
+
+97
+00:07:36,120 --> 00:07:39,760
+the heading and the location are prepended, so the chunk can stand alone.
+
+98
+00:07:40,700 --> 00:07:41,320
+Run --view tables.
+
+99
+00:07:42,160 --> 00:07:43,420
+It prints chunks: 2.
+
+100
+00:07:43,420 --> 00:07:50,060
+Both rows are under Printer Queue Guide, then Queue Actions, and both locations are
+lines 7 to 10.
+
+101
+00:07:50,760 --> 00:07:55,280
+The first row keeps symptom equals queued job and action equals cancel that job.
+
+102
+00:07:55,900 --> 00:08:00,560
+The second keeps symptom equals stuck spooler and action equals restart the print
+spooler.
+
+103
+00:08:01,160 --> 00:08:05,360
+The column names stay attached to the values, and the row is not cut by a character
+window.
+
+104
+00:08:06,000 --> 00:08:08,820
+Run the tests with pytest in verbose mode.
+
+105
+00:08:09,760 --> 00:08:10,620
+Ten checks pass.
+
+106
+00:08:10,620 --> 00:08:13,620
+The sources test expects the four files.
+
+107
+00:08:14,380 --> 00:08:16,660
+The count test expects twelve content chunks.
+
+108
+00:08:17,520 --> 00:08:22,080
+The whole-rule test expects the split tunneling sentence to appear inside one chunk.
+
+109
+00:08:22,940 --> 00:08:30,100
+The heading test expects that chunk to keep VPN Policy 2027, then Split Tunneling,
+and line 7.
+
+110
+00:08:31,080 --> 00:08:34,720
+The context test expects the contextual text to start with the context line.
+
+111
+00:08:34,720 --> 00:08:40,460
+The PDF test expects the connection sentence to stay whole on page 2, under Connect.
+
+112
+00:08:41,300 --> 00:08:48,660
+The HTML test expects the guest network sentence to keep WiFi Guide 2027, then Guest
+Network, and line 9.
+
+113
+00:08:49,400 --> 00:08:52,560
+The table test expects two whole rows at lines 7 to 10.
+
+114
+00:08:53,460 --> 00:08:56,300
+The heading-skip test expects no chunk whose kind is heading.
+
+115
+00:08:57,020 --> 00:09:01,200
+The context test for every chunk expects a source, a heading path, and a location.
+
+116
+00:09:01,740 --> 00:09:08,240
+These checks lock the whole rule and the prepended context, so a later change cannot
+quietly cut a policy in half.
+
+117
+00:09:08,940 --> 00:09:10,240
+Production reality check.
+
+118
+00:09:11,080 --> 00:09:19,280
+A fixed character window is simple, and it is a poor boundary for policies, because
+a rule can be longer than the window or start near the end of one.
+
+119
+00:09:20,080 --> 00:09:27,220
+Some production chunkers use a token limit, and they still need a structure
+boundary, or a long rule is split between two chunks.
+
+120
+00:09:27,860 --> 00:09:34,920
+If a paragraph is longer than the model can embed, split it on sentence boundaries,
+and repeat the heading path on every piece.
+
+121
+00:09:35,640 --> 00:09:41,840
+Overlap can help a retriever see both sides of a boundary, but overlap does not
+restore a heading that was never stored.
+
+122
+00:09:42,700 --> 00:09:51,440
+Keep the source file, the heading path, and the line or page in front of every
+chunk, and check a sample of chunks against the original section before indexing
+them.
+
+123
+00:09:51,440 --> 00:09:52,820
+Let us recap.
+
+124
+00:09:53,860 --> 00:10:01,040
+We opened with a naive chunker that cut the extracted text every ninety characters
+and split the split tunneling rule across two chunks.
+
+125
+00:10:02,040 --> 00:10:05,700
+The recipe card picture separated a step from the title on the card.
+
+126
+00:10:06,580 --> 00:10:14,460
+The chunker skips heading blocks, keeps each paragraph and table row whole, and
+prepends the source, the heading path, and the location.
+
+127
+00:10:15,060 --> 00:10:21,780
+The full view keeps twelve chunks. The policy view keeps the split tunneling
+sentence in one chunk at line 7.
+
+128
+00:10:22,540 --> 00:10:25,300
+The context view prints the context line before the rule.
+
+129
+00:10:26,100 --> 00:10:27,500
+Ten tests lock those outcomes.
+
+130
+00:10:28,280 --> 00:10:30,040
+Thanks for learning with us at the Academy.
+
+131
+00:10:31,020 --> 00:10:40,500
+In the next lesson, we build a verified corpus manifest and a reproducible ingestion
+pipeline, with hashes, versions, and access metadata.

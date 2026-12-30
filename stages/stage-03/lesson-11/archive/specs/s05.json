@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 44,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "One Whole Rule, With Context in Front",
+   "accent": "Context",
+   "accent_color": "cyan",
+   "subtitle": "Source, heading path, and location before the rule"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blk",
+   "icon": "lucide:file-text",
+   "color": "cyan",
+   "label": "Extracted Block",
+   "sublabel": "Paragraph or table row",
+   "t_in": -1,
+   "x": 960,
+   "y": 300,
+   "w": 700,
+   "h": 170
+  },
+  {
+   "id": "skip",
+   "icon": "lucide:bookmark",
+   "color": "orange",
+   "label": "Heading Block",
+   "sublabel": "Context, not its own chunk",
+   "t_in": 8,
+   "x": 340,
+   "y": 640,
+   "w": 560,
+   "h": 180
+  },
+  {
+   "id": "chunk",
+   "icon": "lucide:file-check",
+   "color": "green",
+   "label": "One Chunk",
+   "sublabel": "The rule stays whole",
+   "t_in": 20,
+   "x": 1000,
+   "y": 640,
+   "w": 520,
+   "h": 180
+  },
+  {
+   "id": "ctx",
+   "icon": "lucide:map-pin",
+   "color": "cyan",
+   "label": "Context Line",
+   "sublabel": "Source, heading path, location",
+   "t_in": 32,
+   "x": 1620,
+   "y": 640,
+   "w": 600,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "blk",
+   "to": "skip",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 8.2
+  },
+  {
+   "from": "blk",
+   "to": "chunk",
+   "type": "straight",
+   "color": "green",
+   "t_in": 20.2
+  },
+  {
+   "from": "chunk",
+   "to": "ctx",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 32.2
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 60,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 11: Structure-Aware Chunking",
+   "accent": "Chunking",
+   "accent_color": "cyan",
+   "subtitle": "Keep each rule whole and prepend its context"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l10",
+   "icon": "lucide:file-text",
+   "color": "cyan",
+   "label": "Lesson 10 Extraction",
+   "sublabel": "Heading path and location",
+   "t_in": -1,
+   "x": 480,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "l11",
+   "icon": "lucide:scissors",
+   "color": "orange",
+   "label": "Lesson 11 Chunking",
+   "sublabel": "Whole rules, context in front",
+   "t_in": 8,
+   "x": 1420,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "whole",
+   "icon": "lucide:file-check",
+   "color": "green",
+   "label": "Whole Rule",
+   "sublabel": "Do not cut a policy in half",
+   "t_in": 20,
+   "x": 360,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "head",
+   "icon": "lucide:bookmark",
+   "color": "cyan",
+   "label": "Heading Path",
+   "sublabel": "Title stays with the chunk",
+   "t_in": 32,
+   "x": 1000,
+   "y": 760,
+   "w": 540,
+   "h": 190
+  },
+  {
+   "id": "loc",
+   "icon": "lucide:map-pin",
+   "color": "orange",
+   "label": "Source Location",
+   "sublabel": "Line or page stays recorded",
+   "t_in": 44,
+   "x": 1620,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "l10",
+   "to": "l11",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 8.2
+  },
+  {
+   "from": "l11",
+   "to": "whole",
+   "type": "curve",
+   "color": "green",
+   "t_in": 20.2
+  },
+  {
+   "from": "l11",
+   "to": "head",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 32.2
+  },
+  {
+   "from": "l11",
+   "to": "loc",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 44.2
+  }
+ ]
+}

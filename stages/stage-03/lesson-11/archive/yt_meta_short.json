@@ -1,0 +1,10 @@
+{
+  "title": "Policy Cut in Half? Keep the Rule Whole (2027)",
+  "description": "A fixed window cut the split tunneling rule in half, and the heading was not attached to either piece. The structure-aware chunker keeps that rule whole and prepends the source file, the heading path, and the line.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": ["ai agents", "python", "rag", "chunking"],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Does your chunker keep a policy whole and keep its heading with the chunk? Tell us below."
+}

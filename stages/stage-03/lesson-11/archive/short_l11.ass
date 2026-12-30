@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.56,Default,,0,0,0,,A fixed window cut the
+Dialogue: 0,0:00:01.56,0:00:02.70,Default,,0,0,0,,split tunneling rule in
+Dialogue: 0,0:00:02.70,0:00:02.90,Default,,0,0,0,,half,
+Dialogue: 0,0:00:03.74,0:00:04.56,Default,,0,0,0,,and the heading was not
+Dialogue: 0,0:00:04.56,0:00:05.32,Default,,0,0,0,,attached to either
+Dialogue: 0,0:00:05.32,0:00:05.62,Default,,0,0,0,,piece.
+Dialogue: 0,0:00:06.62,0:00:07.30,Default,,0,0,0,,The structure-aware
+Dialogue: 0,0:00:07.30,0:00:08.66,Default,,0,0,0,,chunker keeps that rule
+Dialogue: 0,0:00:08.66,0:00:08.94,Default,,0,0,0,,whole.
+Dialogue: 0,0:00:09.76,0:00:10.72,Default,,0,0,0,,It prepends the source
+Dialogue: 0,0:00:10.72,0:00:11.08,Default,,0,0,0,,file,
+Dialogue: 0,0:00:11.60,0:00:12.18,Default,,0,0,0,,the heading path,
+Dialogue: 0,0:00:12.52,0:00:13.06,Default,,0,0,0,,and the line,
+Dialogue: 0,0:00:13.52,0:00:14.76,Default,,0,0,0,,so the chunk still says
+Dialogue: 0,0:00:14.76,0:00:15.80,Default,,0,0,0,,which policy it came
+Dialogue: 0,0:00:15.80,0:00:16.12,Default,,0,0,0,,from.
+Dialogue: 0,0:00:17.02,0:00:18.14,Default,,0,0,0,,A later citation can
+Dialogue: 0,0:00:18.14,0:00:18.92,Default,,0,0,0,,point back to the
+Dialogue: 0,0:00:18.92,0:00:19.60,Default,,0,0,0,,original section.

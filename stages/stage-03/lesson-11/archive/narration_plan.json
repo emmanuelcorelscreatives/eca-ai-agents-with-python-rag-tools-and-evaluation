@@ -1,0 +1,90 @@
+{
+ "lesson": 11,
+ "voice_id": "yw448gjhxhdz",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Cold open: a policy cut in half",
+   "visual": "live terminal naive chunk windows",
+   "text": "A fixed window cuts the help desk text every ninety characters, and one policy is cut in half. Chunk 6 ends with the words split tunneling is disabled for. Chunk 7 begins with every VPN connection. The rule that says split tunneling is disabled for every VPN connection is no longer one piece. The heading Split Tunneling is not attached to either piece, and neither piece says which line of vpn-policy.md held the rule. A later search can retrieve half a rule, and the half it retrieves does not say which policy it belongs to. This lesson builds a chunker that keeps each rule whole and prepends the heading path and the source location."
+  },
+  {
+   "id": "s02",
+   "title": "Welcome and what you will build",
+   "visual": "motion lesson map",
+   "text": "Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation. I'm Emmanuel Corels, and this is lesson 11. Structure-aware and contextual chunking, preventing split-policy and lost-header failures. Lesson 10 extracted text from PDF, Markdown, HTML, and tables, and kept the heading path and the source location. This lesson takes those extracted blocks and turns them into chunks. You will build the chunker in the lesson 11 folder, stages stage 03 lesson 11, package doc chunk. The sources folder holds the same four help desk files: vpn-policy.md, wifi-guide.html, printer-queue.md, and vpn-client-handbook.pdf. By the end, every chunk keeps one whole rule, and the chunk starts with its source file, its heading path, and its line or page."
+  },
+  {
+   "id": "s03",
+   "title": "Failure first: the naive chunker",
+   "visual": "live terminal naive source and run",
+   "text": "Start with the failure. The file naive/naive_chunk.py is the failure first example in the lesson 11 folder of the course repository. Open it. The script imports extract all, which is the Lesson 10 extractor, so the input is the extracted blocks, not a fresh reading of the files. WINDOW is 90. naive chunks joins every block text with a space, then slices that long string every 90 characters. It does not look at headings, sentences, or source files. Run the naive chunker. It prints chunks: 11, and window: 90 characters, headings not attached. Chunk 1 ends in the middle of Queue Actions. Chunk 6 ends with split tunneling is disabled for, and chunk 7 begins with every VPN connection. The last line says naive result: fixed windows can split a policy and drop the heading. The failure is not that the words are missing. The failure is that a rule is split, and the heading that named the rule is not kept with it."
+  },
+  {
+   "id": "s04",
+   "title": "A recipe card cut with scissors",
+   "visual": "motion analogy",
+   "text": "Think of a recipe card. The title at the top says tomato soup, and the card lists the steps in order. If someone cuts the card into strips of equal length, one strip can end in the middle of a step, and the next strip starts with the rest of that step. Neither strip still carries the title tomato soup. A cook holding one strip cannot tell which recipe it came from, and cannot finish the step. The heading path is the title on the card. The line or page is the place the card was filed. Structure-aware chunking cuts on the steps, not on a fixed length, so a step stays whole. Contextual chunking writes the title and the place at the top of each piece, so the piece can be understood on its own."
+  },
+  {
+   "id": "s05",
+   "title": "Design: one whole rule, with context in front",
+   "visual": "motion design",
+   "text": "Here is the design. The chunker starts from the extracted blocks. A heading block is not a chunk by itself, because a heading is the context for the rules under it. Each paragraph and each table row becomes one chunk. The chunk keeps the source file, the heading path, the location, and the text. Then the chunker builds a context line: the source file, then the heading path, then the location, separated by vertical bars. The contextual text puts that context line in front of the rule. A later retrieval can match the rule, and the stored chunk still says where the rule came from. Because the cut follows the extracted block, a sentence that Lesson 10 already joined stays joined."
+  },
+  {
+   "id": "s06",
+   "title": "The chunker, line by line",
+   "visual": "live terminal chunk.py",
+   "text": "Open src/doc_chunk/chunk.py. The function _chunk builds one chunk from one block. If the heading path is empty, heading becomes the text none, so the context line still has a place for the heading. The context joins the source, the heading, and the location with a vertical bar. The returned dictionary keeps an id, the source, the heading path, the location, the kind, the text, the context, and the contextual text. The contextual text is the context, then a newline, then the rule. chunk blocks starts with an empty list. It walks the extracted blocks. If a block is a heading, it continues, and that heading is not stored as its own chunk. Otherwise it appends one chunk, numbered from 1. That is why a rule is never cut in the middle: the unit is the extracted block, and Lesson 10 already kept each paragraph and each table row whole. chunk all extracts the sources folder and passes those blocks to chunk blocks. rule is whole checks whether a sentence appears inside one chunk text."
+  },
+  {
+   "id": "s07",
+   "title": "Run the structure-aware chunks",
+   "visual": "live terminal all view",
+   "text": "Run the governed chunker with uv run python -m doc_chunk.demo --view all. It prints chunks: 12. The heading blocks are skipped, so the twelve chunks are the paragraphs and the table rows. chunk 08 is vpn-policy.md, under VPN Policy 2027, then Split Tunneling, at line 7. Its text is the whole sentence: split tunneling is disabled for every VPN connection. chunk 06 is vpn-client-handbook.pdf, under VPN Client Handbook, then Connect, at page 2. The connection sentence is whole, including approve the multi-factor prompt. chunk 02 and chunk 03 are the printer table rows, under Printer Queue Guide, then Queue Actions, at lines 7 to 10. Each row keeps symptom and action together. The last line says chunk result: each rule stays whole, with its heading path and source location."
+  },
+  {
+   "id": "s08",
+   "title": "The policy view",
+   "visual": "live terminal policy view",
+   "text": "Run the policy view, --view policy. It prints chunks: 3. All three come from vpn-policy.md. The gateway sentence is under VPN Policy 2027 at line 3. The split tunneling sentence is under VPN Policy 2027, then Split Tunneling, at line 7, and it is one sentence. The multi-factor sentence is under VPN Policy 2027, then Multi-Factor Authentication, at line 11. The naive windows split the split tunneling sentence across chunk 6 and chunk 7. The policy view keeps that sentence in one chunk, and the heading path stays with it."
+  },
+  {
+   "id": "s09",
+   "title": "Pause and predict",
+   "visual": "live terminal pause banner",
+   "text": "Here is a pause and predict. The next view is the context view. It prints the context line, and then the text under it. Pause the video and predict whether the split tunneling chunk still begins with vpn-policy.md, VPN Policy 2027, then Split Tunneling, and line 7, before the rule itself."
+  },
+  {
+   "id": "s10",
+   "title": "Context and table views",
+   "visual": "live terminal context and tables",
+   "text": "Run --view context. It prints chunks: 12. Each chunk prints a context line, then the text. The split tunneling chunk prints context: vpn-policy.md, VPN Policy 2027, then Split Tunneling, line 7. The next line is the whole rule. That is the contextual part: the heading and the location are prepended, so the chunk can stand alone. Run --view tables. It prints chunks: 2. Both rows are under Printer Queue Guide, then Queue Actions, and both locations are lines 7 to 10. The first row keeps symptom equals queued job and action equals cancel that job. The second keeps symptom equals stuck spooler and action equals restart the print spooler. The column names stay attached to the values, and the row is not cut by a character window."
+  },
+  {
+   "id": "s11",
+   "title": "pytest: 10 offline checks",
+   "visual": "live terminal pytest",
+   "text": "Run the tests with pytest in verbose mode. Ten checks pass. The sources test expects the four files. The count test expects twelve content chunks. The whole-rule test expects the split tunneling sentence to appear inside one chunk. The heading test expects that chunk to keep VPN Policy 2027, then Split Tunneling, and line 7. The context test expects the contextual text to start with the context line. The PDF test expects the connection sentence to stay whole on page 2, under Connect. The HTML test expects the guest network sentence to keep WiFi Guide 2027, then Guest Network, and line 9. The table test expects two whole rows at lines 7 to 10. The heading-skip test expects no chunk whose kind is heading. The context test for every chunk expects a source, a heading path, and a location. These checks lock the whole rule and the prepended context, so a later change cannot quietly cut a policy in half."
+  },
+  {
+   "id": "s12",
+   "title": "Production reality check",
+   "visual": "motion production",
+   "text": "Production reality check. A fixed character window is simple, and it is a poor boundary for policies, because a rule can be longer than the window or start near the end of one. Some production chunkers use a token limit, and they still need a structure boundary, or a long rule is split between two chunks. If a paragraph is longer than the model can embed, split it on sentence boundaries, and repeat the heading path on every piece. Overlap can help a retriever see both sides of a boundary, but overlap does not restore a heading that was never stored. Keep the source file, the heading path, and the line or page in front of every chunk, and check a sample of chunks against the original section before indexing them."
+  },
+  {
+   "id": "s13",
+   "title": "Recap",
+   "visual": "recap montage",
+   "text": "Let us recap. We opened with a naive chunker that cut the extracted text every ninety characters and split the split tunneling rule across two chunks. The recipe card picture separated a step from the title on the card. The chunker skips heading blocks, keeps each paragraph and table row whole, and prepends the source, the heading path, and the location. The full view keeps twelve chunks. The policy view keeps the split tunneling sentence in one chunk at line 7. The context view prints the context line before the rule. Ten tests lock those outcomes."
+  },
+  {
+   "id": "s14",
+   "title": "Outro",
+   "visual": "official outro",
+   "text": "Thanks for learning with us at the Academy. In the next lesson, we build a verified corpus manifest and a reproducible ingestion pipeline, with hashes, versions, and access metadata."
+  }
+ ]
+}

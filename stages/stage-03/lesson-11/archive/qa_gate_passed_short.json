@@ -1,0 +1,17 @@
+{
+  "status": "PASSED",
+  "video": "/workspace/ai-agents-2027/lesson11/lesson11_short.mp4",
+  "is_short": true,
+  "manifest": null,
+  "engine_enforced": true,
+  "passed_utc": "2026-12-30T00:42:56.271918Z",
+  "short_subtitles_qa": {
+    "verbatim_match_ratio": 1.0,
+    "cue_count": 19,
+    "auth_word_count": 58,
+    "ass_word_count": 58,
+    "matched_cues": 19,
+    "median_drift_s": 0.0,
+    "max_drift_s": 0.02
+  }
+}

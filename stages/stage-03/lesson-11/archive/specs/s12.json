@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 46,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Reality",
+   "accent_color": "cyan",
+   "subtitle": "A length limit still needs a structure boundary"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "win",
+   "icon": "lucide:scissors",
+   "color": "red",
+   "label": "Fixed Window",
+   "sublabel": "Can split a policy",
+   "t_in": -1,
+   "x": 400,
+   "y": 400,
+   "w": 600,
+   "h": 190
+  },
+  {
+   "id": "tok",
+   "icon": "lucide:hash",
+   "color": "orange",
+   "label": "Token Limit",
+   "sublabel": "Still needs a boundary",
+   "t_in": 10,
+   "x": 1280,
+   "y": 400,
+   "w": 620,
+   "h": 190
+  },
+  {
+   "id": "sent",
+   "icon": "lucide:file-text",
+   "color": "cyan",
+   "label": "Sentence Boundary",
+   "sublabel": "Repeat the heading path",
+   "t_in": 22,
+   "x": 400,
+   "y": 820,
+   "w": 640,
+   "h": 190
+  },
+  {
+   "id": "chk",
+   "icon": "lucide:file-check",
+   "color": "green",
+   "label": "Check a Sample",
+   "sublabel": "Compare chunks to the section",
+   "t_in": 32,
+   "x": 1280,
+   "y": 820,
+   "w": 680,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "win",
+   "to": "tok",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 10.2
+  },
+  {
+   "from": "win",
+   "to": "sent",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 22.2
+  },
+  {
+   "from": "tok",
+   "to": "chk",
+   "type": "curve",
+   "color": "green",
+   "t_in": 32.2
+  }
+ ]
+}

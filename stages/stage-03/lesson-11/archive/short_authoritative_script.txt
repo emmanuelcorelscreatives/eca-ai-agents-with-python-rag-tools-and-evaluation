@@ -1,0 +1,1 @@
+A fixed window cut the split tunneling rule in half, and the heading was not attached to either piece. The structure-aware chunker keeps that rule whole. It prepends the source file, the heading path, and the line, so the chunk still says which policy it came from. A later citation can point back to the original section.

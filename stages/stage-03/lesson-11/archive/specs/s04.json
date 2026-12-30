@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 46,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Recipe Card Cut Into Equal Strips",
+   "accent": "Recipe",
+   "accent_color": "cyan",
+   "subtitle": "A step stays whole, and the title stays on the piece"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "card",
+   "icon": "lucide:file-text",
+   "color": "cyan",
+   "label": "Recipe Card",
+   "sublabel": "Title: tomato soup",
+   "t_in": -1,
+   "x": 960,
+   "y": 320,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "cut",
+   "icon": "lucide:scissors",
+   "color": "red",
+   "label": "Equal Strips",
+   "sublabel": "A step can be cut in half",
+   "t_in": 8,
+   "x": 360,
+   "y": 740,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "step",
+   "icon": "lucide:list",
+   "color": "green",
+   "label": "Whole Step",
+   "sublabel": "Cut on the steps, not length",
+   "t_in": 20,
+   "x": 1000,
+   "y": 740,
+   "w": 580,
+   "h": 190
+  },
+  {
+   "id": "title",
+   "icon": "lucide:bookmark",
+   "color": "orange",
+   "label": "Title on Top",
+   "sublabel": "Heading and place stay attached",
+   "t_in": 32,
+   "x": 1640,
+   "y": 740,
+   "w": 580,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "card",
+   "to": "cut",
+   "type": "curve",
+   "color": "red",
+   "t_in": 8.2
+  },
+  {
+   "from": "card",
+   "to": "step",
+   "type": "straight",
+   "color": "green",
+   "t_in": 20.2
+  },
+  {
+   "from": "card",
+   "to": "title",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 32.2
+  }
+ ]
+}

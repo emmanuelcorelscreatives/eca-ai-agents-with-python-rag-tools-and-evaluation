@@ -1,0 +1,237 @@
+===== c01 =====
+$ uv run python naive/naive_chunk.py
+chunks: 11
+window: 90 characters, headings not attached
+NAIVE CHUNK 1: Printer Queue Guide Use this table when a print job does not leave the queue. Queue Action
+NAIVE CHUNK 2: s Symptom=Queued job; Action=Cancel that job Symptom=Stuck spooler; Action=Restart the pri
+NAIVE CHUNK 3: nt spooler VPN Client Handbook Install the current VPN client before the first connection.
+NAIVE CHUNK 4:  Install Download the signed client from the internal software catalog. Connect Open the c
+NAIVE CHUNK 5: lient, choose vpn.examplecorp.local, and approve the multi-factor prompt. VPN Policy 2027 
+NAIVE CHUNK 6: Employees connect through the VPN gateway. Split Tunneling Split tunneling is disabled for
+NAIVE CHUNK 7:  every VPN connection. Multi-Factor Authentication Multi-factor authentication is required
+NAIVE CHUNK 8:  for every VPN connection. WiFi Guide 2027 Connect to the office wireless network with you
+NAIVE CHUNK 9: r employee account. Office Network The office network requires the employee password and d
+NAIVE CHUNK 10: evice certificate. Guest Network The guest network is for visitors and does not reach inte
+NAIVE CHUNK 11: rnal systems.
+NAIVE RESULT: fixed windows can split a policy and drop the heading
+
+===== c02 =====
+$ ls sources
+printer-queue.md
+vpn-client-handbook.pdf
+vpn-policy.md
+wifi-guide.html
+
+===== c03 =====
+$ nl -ba naive/naive_chunk.py
+     1	"""Failure-first chunking: join every extracted line, then cut fixed-size windows."""
+     2	
+     3	from pathlib import Path
+     4	
+     5	from doc_chunk.extract import extract_all
+     6	
+     7	WINDOW = 90
+     8	
+     9	
+    10	def naive_chunks(folder: Path = Path("sources"), window: int = WINDOW) -> list[str]:
+    11	    text = " ".join(block["text"] for block in extract_all(folder))
+    12	    return [text[i:i + window] for i in range(0, len(text), window)]
+    13	
+    14	
+    15	def main() -> None:
+    16	    chunks = naive_chunks()
+    17	    print(f"chunks: {len(chunks)}")
+    18	    print(f"window: {WINDOW} characters, headings not attached")
+    19	    for i, chunk in enumerate(chunks, start=1):
+    20	        print(f"NAIVE CHUNK {i}: {chunk}")
+    21	    print("NAIVE RESULT: fixed windows can split a policy and drop the heading")
+    22	
+    23	
+    24	if __name__ == "__main__":
+    25	    main()
+
+===== c04 =====
+$ nl -ba sources/vpn-policy.md
+     1	# VPN Policy 2027
+     2	
+     3	Employees connect through the VPN gateway.
+     4	
+     5	## Split Tunneling
+     6	
+     7	Split tunneling is disabled for every VPN connection.
+     8	
+     9	## Multi-Factor Authentication
+    10	
+    11	Multi-factor authentication is required for every VPN connection.
+
+===== c05 =====
+$ nl -ba src/doc_chunk/chunk.py
+     1	"""Keep each rule whole and prepend the heading path and source location."""
+     2	
+     3	from pathlib import Path
+     4	
+     5	from doc_chunk.extract import extract_all
+     6	
+     7	
+     8	def _chunk(block: dict, index: int) -> dict:
+     9	    heading = block["heading_path"] or "(none)"
+    10	    context = f"{block['source']} | {heading} | {block['location']}"
+    11	    return {
+    12	        "id": f"chunk-{index:02d}",
+    13	        "source": block["source"],
+    14	        "heading_path": heading,
+    15	        "location": block["location"],
+    16	        "kind": block["kind"],
+    17	        "text": block["text"],
+    18	        "context": context,
+    19	        "contextual_text": f"{context}\n{block['text']}",
+    20	    }
+    21	
+    22	
+    23	def chunk_blocks(blocks: list[dict]) -> list[dict]:
+    24	    chunks = []
+    25	    for block in blocks:
+    26	        if block["kind"] == "heading":
+    27	            continue
+    28	        chunks.append(_chunk(block, len(chunks) + 1))
+    29	    return chunks
+    30	
+    31	
+    32	def chunk_all(folder: Path = Path("sources")) -> list[dict]:
+    33	    return chunk_blocks(extract_all(folder))
+    34	
+    35	
+    36	def rule_is_whole(chunks: list[dict], sentence: str) -> bool:
+    37	    return any(sentence in chunk["text"] for chunk in chunks)
+
+===== c06 =====
+$ uv run python -m doc_chunk.demo --view all
+chunks: 12
+chunk-01 printer-queue.md | Printer Queue Guide | line 3 | Use this table when a print job does not leave the queue.
+chunk-02 printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Queued job; Action=Cancel that job
+chunk-03 printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Stuck spooler; Action=Restart the print spooler
+chunk-04 vpn-client-handbook.pdf | VPN Client Handbook | page 1 | Install the current VPN client before the first connection.
+chunk-05 vpn-client-handbook.pdf | VPN Client Handbook > Install | page 1 | Download the signed client from the internal software catalog.
+chunk-06 vpn-client-handbook.pdf | VPN Client Handbook > Connect | page 2 | Open the client, choose vpn.examplecorp.local, and approve the multi-factor prompt.
+chunk-07 vpn-policy.md | VPN Policy 2027 | line 3 | Employees connect through the VPN gateway.
+chunk-08 vpn-policy.md | VPN Policy 2027 > Split Tunneling | line 7 | Split tunneling is disabled for every VPN connection.
+chunk-09 vpn-policy.md | VPN Policy 2027 > Multi-Factor Authentication | line 11 | Multi-factor authentication is required for every VPN connection.
+chunk-10 wifi-guide.html | WiFi Guide 2027 | line 5 | Connect to the office wireless network with your employee account.
+chunk-11 wifi-guide.html | WiFi Guide 2027 > Office Network | line 7 | The office network requires the employee password and device certificate.
+chunk-12 wifi-guide.html | WiFi Guide 2027 > Guest Network | line 9 | The guest network is for visitors and does not reach internal systems.
+CHUNK RESULT: each rule stays whole, with its heading path and source location
+
+===== c07 =====
+$ uv run python -m doc_chunk.demo --view policy
+chunks: 3
+chunk-07 vpn-policy.md | VPN Policy 2027 | line 3 | Employees connect through the VPN gateway.
+chunk-08 vpn-policy.md | VPN Policy 2027 > Split Tunneling | line 7 | Split tunneling is disabled for every VPN connection.
+chunk-09 vpn-policy.md | VPN Policy 2027 > Multi-Factor Authentication | line 11 | Multi-factor authentication is required for every VPN connection.
+
+===== c08 =====
+$ uv run python -m doc_chunk.demo --view context
+chunks: 12
+chunk-01 CONTEXT: printer-queue.md | Printer Queue Guide | line 3
+  TEXT: Use this table when a print job does not leave the queue.
+chunk-02 CONTEXT: printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10
+  TEXT: Symptom=Queued job; Action=Cancel that job
+chunk-03 CONTEXT: printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10
+  TEXT: Symptom=Stuck spooler; Action=Restart the print spooler
+chunk-04 CONTEXT: vpn-client-handbook.pdf | VPN Client Handbook | page 1
+  TEXT: Install the current VPN client before the first connection.
+chunk-05 CONTEXT: vpn-client-handbook.pdf | VPN Client Handbook > Install | page 1
+  TEXT: Download the signed client from the internal software catalog.
+chunk-06 CONTEXT: vpn-client-handbook.pdf | VPN Client Handbook > Connect | page 2
+  TEXT: Open the client, choose vpn.examplecorp.local, and approve the multi-factor prompt.
+chunk-07 CONTEXT: vpn-policy.md | VPN Policy 2027 | line 3
+  TEXT: Employees connect through the VPN gateway.
+chunk-08 CONTEXT: vpn-policy.md | VPN Policy 2027 > Split Tunneling | line 7
+  TEXT: Split tunneling is disabled for every VPN connection.
+chunk-09 CONTEXT: vpn-policy.md | VPN Policy 2027 > Multi-Factor Authentication | line 11
+  TEXT: Multi-factor authentication is required for every VPN connection.
+chunk-10 CONTEXT: wifi-guide.html | WiFi Guide 2027 | line 5
+  TEXT: Connect to the office wireless network with your employee account.
+chunk-11 CONTEXT: wifi-guide.html | WiFi Guide 2027 > Office Network | line 7
+  TEXT: The office network requires the employee password and device certificate.
+chunk-12 CONTEXT: wifi-guide.html | WiFi Guide 2027 > Guest Network | line 9
+  TEXT: The guest network is for visitors and does not reach internal systems.
+
+===== c09 =====
+$ uv run python -m doc_chunk.demo --view tables
+chunks: 2
+chunk-02 printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Queued job; Action=Cancel that job
+chunk-03 printer-queue.md | Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Stuck spooler; Action=Restart the print spooler
+
+===== c10 =====
+$ uv run pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-03/lesson-11/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-03/lesson-11
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_chunk.py::test_four_sources_are_present PASSED                [ 10%]
+tests/test_chunk.py::test_twelve_content_chunks PASSED                   [ 20%]
+tests/test_chunk.py::test_split_tunneling_rule_stays_whole PASSED        [ 30%]
+tests/test_chunk.py::test_split_tunneling_keeps_heading_and_line PASSED  [ 40%]
+tests/test_chunk.py::test_context_is_prepended PASSED                    [ 50%]
+tests/test_chunk.py::test_pdf_connect_rule_keeps_page_two PASSED         [ 60%]
+tests/test_chunk.py::test_html_guest_network_keeps_heading_and_line PASSED [ 70%]
+tests/test_chunk.py::test_table_rows_stay_whole_with_columns PASSED      [ 80%]
+tests/test_chunk.py::test_headings_are_not_separate_chunks PASSED        [ 90%]
+tests/test_chunk.py::test_every_chunk_has_context PASSED                 [100%]
+
+============================== 10 passed in 0.15s ==============================
+
+===== c11 =====
+$ nl -ba src/doc_chunk/extract.py | sed -n "21,54p"
+    21	def extract_markdown(path: Path) -> list[dict]:
+    22	    blocks = []
+    23	    headings = []
+    24	    lines = path.read_text(encoding="utf-8").splitlines()
+    25	    i = 0
+    26	    while i < len(lines):
+    27	        line = lines[i]
+    28	        stripped = line.strip()
+    29	        if stripped.startswith("|"):
+    30	            start = i + 1
+    31	            rows = []
+    32	            while i < len(lines) and lines[i].strip().startswith("|"):
+    33	                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+    34	                if not all(set(c) <= {"-", ":", " "} for c in cells):
+    35	                    rows.append(cells)
+    36	                i += 1
+    37	            end = i
+    38	            header = rows[0]
+    39	            for offset, row in enumerate(rows[1:], start=1):
+    40	                pairs = "; ".join(f"{h}={v}" for h, v in zip(header, row))
+    41	                blocks.append(_block(
+    42	                    path.name, "table", " > ".join(headings), f"lines {start}-{end}", pairs
+    43	                ))
+    44	            continue
+    45	        match = re.match(r"^(#{1,6})\s+(.*)", stripped)
+    46	        if match:
+    47	            level = len(match.group(1))
+    48	            title = match.group(2).strip()
+    49	            headings = headings[: level - 1] + [title]
+    50	            blocks.append(_block(path.name, "heading", " > ".join(headings), f"line {i + 1}", title))
+    51	        elif stripped:
+    52	            blocks.append(_block(path.name, "paragraph", " > ".join(headings), f"line {i + 1}", stripped))
+    53	        i += 1
+    54	    return blocks
+
+===== c12 =====
+$ nl -ba sources/printer-queue.md
+     1	# Printer Queue Guide
+     2	
+     3	Use this table when a print job does not leave the queue.
+     4	
+     5	## Queue Actions
+     6	
+     7	| Symptom | Action |
+     8	|---|---|
+     9	| Queued job | Cancel that job |
+    10	| Stuck spooler | Restart the print spooler |
+

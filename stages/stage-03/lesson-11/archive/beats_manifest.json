@@ -1,0 +1,167 @@
+{
+  "beats": [
+    {
+      "id": "b01a",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b01a.mp4",
+      "start": 0.0,
+      "end": 20.66,
+      "transition": "smoothleft",
+      "cue_phrase": "a fixed window",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b01b",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b01b.mp4",
+      "start": 20.66,
+      "end": 40.6,
+      "transition": "wipeleft",
+      "cue_phrase": "the heading split",
+      "cue_time": 20.66
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b02.mp4",
+      "start": 40.6,
+      "end": 99.1,
+      "transition": "slideleft",
+      "cue_phrase": "welcome back to",
+      "cue_time": 40.6
+    },
+    {
+      "id": "b03a",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b03a.mp4",
+      "start": 99.1,
+      "end": 108.38,
+      "transition": "smoothright",
+      "cue_phrase": "start with the",
+      "cue_time": 99.1
+    },
+    {
+      "id": "b03b",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b03b.mp4",
+      "start": 108.38,
+      "end": 130.64,
+      "transition": "wiperight",
+      "cue_phrase": "open it the",
+      "cue_time": 108.38
+    },
+    {
+      "id": "b03c",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b03c.mp4",
+      "start": 130.64,
+      "end": 159.88,
+      "transition": "circleopen",
+      "cue_phrase": "run the naive",
+      "cue_time": 130.64
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b04.mp4",
+      "start": 159.88,
+      "end": 202.24,
+      "transition": "slideup",
+      "cue_phrase": "think of a",
+      "cue_time": 159.88
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b05.mp4",
+      "start": 202.24,
+      "end": 244.14,
+      "transition": "wipetl",
+      "cue_phrase": "here is the",
+      "cue_time": 202.24
+    },
+    {
+      "id": "b06",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b06.mp4",
+      "start": 244.14,
+      "end": 309.1,
+      "transition": "radial",
+      "cue_phrase": "open src slash",
+      "cue_time": 244.14
+    },
+    {
+      "id": "b07",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b07.mp4",
+      "start": 309.1,
+      "end": 373.98,
+      "transition": "smoothleft",
+      "cue_phrase": "run the governed",
+      "cue_time": 309.1
+    },
+    {
+      "id": "b08",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b08.mp4",
+      "start": 373.98,
+      "end": 414.96,
+      "transition": "wipeleft",
+      "cue_phrase": "run the policy",
+      "cue_time": 373.98
+    },
+    {
+      "id": "b09",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b09.mp4",
+      "start": 414.96,
+      "end": 435.74,
+      "transition": "slideleft",
+      "cue_phrase": "here is a",
+      "cue_time": 414.96
+    },
+    {
+      "id": "b10a",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b10a.mp4",
+      "start": 435.74,
+      "end": 460.7,
+      "transition": "smoothright",
+      "cue_phrase": "run view context",
+      "cue_time": 435.74
+    },
+    {
+      "id": "b10b",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b10b.mp4",
+      "start": 460.7,
+      "end": 486.0,
+      "transition": "wiperight",
+      "cue_phrase": "run view tables",
+      "cue_time": 460.7
+    },
+    {
+      "id": "b11",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b11.mp4",
+      "start": 486.0,
+      "end": 548.94,
+      "transition": "circleopen",
+      "cue_phrase": "run the tests",
+      "cue_time": 486.0
+    },
+    {
+      "id": "b12",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b12.mp4",
+      "start": 548.94,
+      "end": 591.44,
+      "transition": "slideup",
+      "cue_phrase": "production reality check",
+      "cue_time": 548.94
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b13.mp4",
+      "start": 591.44,
+      "end": 628.28,
+      "transition": "wipetl",
+      "cue_phrase": "let us recap",
+      "cue_time": 591.44
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson11/scenes/b14.mp4",
+      "start": 628.28,
+      "end": 641.465,
+      "transition": "radial",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 628.28
+    }
+  ],
+  "audio_duration": 641.465
+}

@@ -1,0 +1,104 @@
+{
+  "master_duration": 641.465,
+  "short_duration": 20.339,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: a policy cut in half",
+      "start": 0.0,
+      "end": 40.639,
+      "duration": 40.639
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 40.639,
+      "end": 99.198,
+      "duration": 58.559
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive chunker",
+      "start": 99.198,
+      "end": 159.978,
+      "duration": 60.78
+    },
+    {
+      "id": "s04",
+      "title": "A recipe card cut with scissors",
+      "start": 159.978,
+      "end": 202.838,
+      "duration": 42.86
+    },
+    {
+      "id": "s05",
+      "title": "Design: one whole rule, with context in front",
+      "start": 202.838,
+      "end": 244.104,
+      "duration": 41.266
+    },
+    {
+      "id": "s06",
+      "title": "The chunker, line by line",
+      "start": 244.104,
+      "end": 310.003,
+      "duration": 65.9
+    },
+    {
+      "id": "s07",
+      "title": "Run the structure-aware chunks",
+      "start": 310.003,
+      "end": 373.996,
+      "duration": 63.993
+    },
+    {
+      "id": "s08",
+      "title": "The policy view",
+      "start": 373.996,
+      "end": 414.949,
+      "duration": 40.953
+    },
+    {
+      "id": "s09",
+      "title": "Pause and predict",
+      "start": 414.949,
+      "end": 436.388,
+      "duration": 21.439
+    },
+    {
+      "id": "s10",
+      "title": "Context and table views",
+      "start": 436.388,
+      "end": 485.987,
+      "duration": 49.599
+    },
+    {
+      "id": "s11",
+      "title": "pytest: 10 offline checks",
+      "start": 485.987,
+      "end": 549.013,
+      "duration": 63.026
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 549.013,
+      "end": 592.212,
+      "duration": 43.199
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 592.212,
+      "end": 628.358,
+      "duration": 36.146
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 628.358,
+      "end": 641.465,
+      "duration": 13.106
+    }
+  ]
+}

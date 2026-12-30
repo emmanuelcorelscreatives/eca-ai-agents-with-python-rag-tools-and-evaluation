@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 and 11. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 and 12. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -25,6 +25,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 9: Corpus Governance: Inventorying Messy Docs, Stale Policies, Conflicts & Access-Control Metadata](#lesson-9-corpus-governance-inventorying-messy-docs-stale-policies-conflicts--access-control-metadata)
 - [Lesson 10: Clean Extraction from PDF, Markdown, HTML & Tables While Preserving Headings & Provenance](#lesson-10-clean-extraction-from-pdf-markdown-html--tables-while-preserving-headings--provenance)
 - [Lesson 11: Structure-Aware & Contextual Chunking: Preventing Split-Policy & Lost-Header Failures](#lesson-11-structure-aware--contextual-chunking-preventing-split-policy--lost-header-failures)
+- [Lesson 12: Milestone 1 — Building a Verified Corpus Manifest & Reproducible Ingestion Pipeline](#lesson-12-milestone-1--building-a-verified-corpus-manifest--reproducible-ingestion-pipeline)
 
 ## Environment Setup
 
@@ -4455,3 +4456,329 @@ Ten checks pass. They lock the whole rule and the prepended context.
 | Heading path | Not attached | Prepended with the source and location |
 | Table row | Can be cut by the 90-character window | One row, with symptom and action together |
 | Heading block | Joined into the character stream | Skipped as its own chunk, kept as context |
+
+## Lesson 12: Milestone 1 — Building a Verified Corpus Manifest & Reproducible Ingestion Pipeline
+
+Folder: `stages/stage-03/lesson-12/`
+
+Lesson 9 inventoried the corpus and held back stale, conflicting, restricted, and unlabeled documents. Lesson 10 kept headings and source locations. Lesson 11 kept each rule whole and prepended that context. This milestone records what was ingested, and it records enough metadata to prove it later. A naive manifest lists file names and stores no hash, no version, and no access label. The verified manifest stores a hash, a version, a status, and an access label for every document, keeps held-back rows with their reasons, and produces the same manifest hash on a second run.
+
+### Setup
+
+```bash
+cd stages/stage-03/lesson-12
+uv sync
+```
+
+### Failure first: the naive manifest
+
+```python
+  1  """Failure-first manifest: list every file name and treat the listing as the corpus record."""
+  2  
+  3  from pathlib import Path
+  4  
+  5  CORPUS = Path("corpus")
+  6  
+  7  
+  8  def main() -> None:
+  9      files = sorted(p.name for p in CORPUS.iterdir() if p.suffix == ".md")
+ 10      print(f"files: {len(files)}")
+ 11      for name in files:
+ 12          print(f"NAIVE ENTRY {name}: listed, no hash, no version, no access")
+ 13      print("NAIVE RESULT: a file listing cannot prove which version was ingested or who may read it")
+ 14  
+ 15  
+ 16  if __name__ == "__main__":
+ 17      main()
+```
+
+The naive script lists every markdown file in `corpus` and sorts the names. Sorting makes the printed order stable, but a stable order is not a verification. For each name it prints `NAIVE ENTRY`, the file name, and `listed, no hash, no version, no access`. It never opens the file, so it never reads the header and never hashes the bytes. Without opening the file, a later swap of the 2024 VPN guide can keep the same file name and the listing will not notice.
+
+```bash
+uv run python naive/naive_manifest.py
+```
+
+```text
+files: 6
+NAIVE ENTRY HR-NOTE-RESTRICTED.md: listed, no hash, no version, no access
+NAIVE ENTRY MFA-NOTE-2025.md: listed, no hash, no version, no access
+NAIVE ENTRY PRINTER-NOTE-DRAFT.md: listed, no hash, no version, no access
+NAIVE ENTRY VPN-GUIDE-2024.md: listed, no hash, no version, no access
+NAIVE ENTRY VPN-POLICY-2027.md: listed, no hash, no version, no access
+NAIVE ENTRY WIFI-GUIDE-2027.md: listed, no hash, no version, no access
+NAIVE RESULT: a file listing cannot prove which version was ingested or who may read it
+```
+
+It prints `files: 6`. All six files are listed, including the superseded 2024 guide, the conflicting MFA note, the restricted HR note, and the unlabeled printer draft. The last line says a file listing cannot prove which version was ingested or who may read it.
+
+### A document header
+
+```markdown
+  1  ---
+  2  doc_id: VPN-POLICY-2027
+  3  title: Remote Access and VPN Policy (2027)
+  4  version: 2027.1
+  5  effective_date: 2027-01-08
+  6  status: current
+  7  superseded_by: 
+  8  access: employee
+  9  ---
+```
+
+The header is the source of the version, the status, and the access label. `VPN-POLICY-2027` is version `2027.1`, status `current`, and access `employee`. The manifest copies those labels. It does not invent them.
+
+### Reading the header and hashing, line by line
+
+```python
+ 11  def parse_header(text: str) -> tuple[dict, str]:
+ 12      if not text.startswith("---"):
+ 13          return {}, text
+ 14      parts = text.split("---", 2)
+ 15      if len(parts) < 3:
+ 16          return {}, text
+ 17      header = {}
+ 18      for line in parts[1].splitlines():
+ 19          if ":" not in line:
+ 20              continue
+ 21          key, value = line.split(":", 1)
+ 22          header[key.strip()] = value.strip()
+ 23      return header, parts[2].strip()
+ 24  
+ 25  
+ 26  def sha256_text(text: str) -> str:
+ 27      return hashlib.sha256(text.encode("utf-8")).hexdigest()
+ 28  
+ 29  
+ 30  def classify(header: dict) -> tuple[bool, list[str]]:
+ 31      reasons = []
+ 32      missing = [field for field in REQUIRED if not header.get(field)]
+ 33      if missing:
+ 34          reasons.append("missing " + ", ".join(missing))
+ 35      status = header.get("status") or "missing"
+ 36      access = header.get("access") or "missing"
+ 37      if status == "superseded":
+ 38          reasons.append("superseded by " + (header.get("superseded_by") or "unknown"))
+ 39      if status == "conflicting":
+ 40          reasons.append("conflicts with a current policy")
+ 41      if access == "hr":
+ 42          reasons.append("restricted to hr")
+ 43      eligible = not reasons and status == "current" and access == "employee"
+ 44      return eligible, reasons
+```
+
+`parse_header` checks whether the text starts with three dashes. If it does not, there is no header, and the whole text is the body. Without that check, a file with no header would be split on dashes that belong to the content. The text is split on the dash lines at most twice, so a dash line inside the body is not treated as the end of the header. Each header line is split on the first colon, because a title can contain a colon. The key and the value are stripped. An empty value stays empty. If the parser guessed a status, an unlabeled draft could be recorded as current.
+
+`sha256_text` encodes the text as UTF-8 and returns the SHA-256 hex digest. UTF-8 is named explicitly, because the default encoding can differ between machines, and a different encoding would change the hash of the same file.
+
+`classify` starts with an empty reason list. It collects each required field whose value is empty. `REQUIRED` lists `doc_id`, `title`, `version`, `effective_date`, `status`, and `access`. If status is empty, status becomes `missing`. If access is empty, access becomes `missing`. A superseded status adds `superseded by` and the replacement id. A conflicting status adds `conflicts with a current policy`. An `hr` access label adds `restricted to hr`. Line 43 is the eligibility rule: eligible is true only when reasons is empty, status is `current`, and access is `employee`. Without the access check, a current HR note would be included. Without the reasons check, a document with a missing date could still look current.
+
+### Building the manifest, line by line
+
+```python
+ 47  def build_manifest(folder: Path = CORPUS) -> dict:
+ 48      documents = []
+ 49      for path in sorted(folder.iterdir()):
+ 50          if path.suffix != ".md":
+ 51              continue
+ 52          raw = path.read_text(encoding="utf-8")
+ 53          header, body = parse_header(raw)
+ 54          eligible, reasons = classify(header)
+ 55          documents.append({
+ 56              "file": path.name,
+ 57              "doc_id": header.get("doc_id", ""),
+ 58              "title": header.get("title", ""),
+ 59              "version": header.get("version", ""),
+ 60              "effective_date": header.get("effective_date", ""),
+ 61              "status": header.get("status", ""),
+ 62              "access": header.get("access", ""),
+ 63              "sha256": sha256_text(raw),
+ 64              "body_sha256": sha256_text(body),
+ 65              "eligible": eligible,
+ 66              "reasons": reasons,
+ 67          })
+ 68      included = [d for d in documents if d["eligible"]]
+ 69      held = [d for d in documents if not d["eligible"]]
+ 70      manifest = {
+ 71          "pipeline": "corpus-manifest",
+ 72          "pipeline_version": "0.12.0",
+ 73          "document_count": len(documents),
+ 74          "included_count": len(included),
+ 75          "held_back_count": len(held),
+ 76          "documents": documents,
+ 77      }
+ 78      canonical = json.dumps(manifest, sort_keys=True, separators=(",", ":"))
+ 79      manifest["manifest_sha256"] = sha256_text(canonical)
+ 80      return manifest
+```
+
+`build_manifest` starts with an empty document list. It walks the folder in sorted order. The sort is why the row order does not depend on the order the operating system happens to list the files. A file that is not markdown is skipped, so a stray file cannot become a document row. The whole file is read, then `parse_header` separates the labels from the body.
+
+The file hash is taken from the raw text, not from the body alone. If only the body were hashed, someone could change the access label and the hash would stay the same. The body hash is stored as well, so the content can be compared on its own. The row keeps the version, the effective date, the status, the access label, both hashes, the eligibility flag, and the reasons.
+
+`included` counts the eligible rows. `held` counts the rest. The manifest records the pipeline name, the pipeline version, and those counts. The canonical JSON sorts the keys and removes extra spaces. Without sorted keys, the same dictionary could serialize in a different key order and produce a different hash. The manifest hash is the SHA-256 of that canonical text, and it is added after the canonical text is built. If the hash were included in the text being hashed, the hash would depend on itself.
+
+### The verified manifest
+
+```bash
+uv run python -m corpus_manifest.demo --view all
+uv run python -m corpus_manifest.demo --view included
+uv run python -m corpus_manifest.demo --view held
+```
+
+```text
+documents: 6
+included: 2
+held back: 4
+HELD BACK HR-NOTE-RESTRICTED | version=2027.1 | status=current | access=hr | sha256=e3503fff24bb | restricted to hr
+HELD BACK MFA-NOTE-2025 | version=2025.2 | status=conflicting | access=employee | sha256=870ac5289b63 | conflicts with a current policy
+HELD BACK PRINTER-NOTE-DRAFT | version=draft | status=(missing) | access=(missing) | sha256=04f0fa010e31 | missing effective_date, status, access
+HELD BACK VPN-GUIDE-2024 | version=2024.1 | status=superseded | access=employee | sha256=365f59095b1f | superseded by VPN-POLICY-2027
+INCLUDED VPN-POLICY-2027 | version=2027.1 | status=current | access=employee | sha256=c78e7e6af1f9 | current employee document
+INCLUDED WIFI-GUIDE-2027 | version=2027.1 | status=current | access=employee | sha256=7b592f34a8a3 | current employee document
+manifest_sha256: 5e20152aca08032e6a8abf56848fafc92c3a08f757048f11d8e44e969246aea0
+```
+
+It prints `documents: 6`, `included: 2`, and `held back: 4`. `HR-NOTE-RESTRICTED` is held back because it is restricted to hr. `MFA-NOTE-2025` is held back because it conflicts with a current policy. `PRINTER-NOTE-DRAFT` is held back because `effective_date`, `status`, and `access` are missing. `VPN-GUIDE-2024` is held back because it is superseded by `VPN-POLICY-2027`. `VPN-POLICY-2027` and `WIFI-GUIDE-2027` are included. Each row prints the first 12 characters of its file hash. The last line prints the manifest hash.
+
+```text
+documents: 6
+included: 2
+held back: 4
+INCLUDED VPN-POLICY-2027 | version=2027.1 | status=current | access=employee | sha256=c78e7e6af1f9 | current employee document
+INCLUDED WIFI-GUIDE-2027 | version=2027.1 | status=current | access=employee | sha256=7b592f34a8a3 | current employee document
+manifest_sha256: 5e20152aca08032e6a8abf56848fafc92c3a08f757048f11d8e44e969246aea0
+```
+
+The counts still describe the whole manifest. The rows shown are only the included documents.
+
+```text
+documents: 6
+included: 2
+held back: 4
+HELD BACK HR-NOTE-RESTRICTED | version=2027.1 | status=current | access=hr | sha256=e3503fff24bb | restricted to hr
+HELD BACK MFA-NOTE-2025 | version=2025.2 | status=conflicting | access=employee | sha256=870ac5289b63 | conflicts with a current policy
+HELD BACK PRINTER-NOTE-DRAFT | version=draft | status=(missing) | access=(missing) | sha256=04f0fa010e31 | missing effective_date, status, access
+HELD BACK VPN-GUIDE-2024 | version=2024.1 | status=superseded | access=employee | sha256=365f59095b1f | superseded by VPN-POLICY-2027
+manifest_sha256: 5e20152aca08032e6a8abf56848fafc92c3a08f757048f11d8e44e969246aea0
+```
+
+The held-back rows stay in the manifest. They are not deleted. A later audit can see that the superseded guide was present and was held back, instead of wondering whether the file was never found.
+
+### Write, verify, and inspect the manifest
+
+```bash
+uv run python -m corpus_manifest.demo --view verify
+```
+
+```text
+manifest: out/manifest.json
+manifest_sha256: 5e20152aca08032e6a8abf56848fafc92c3a08f757048f11d8e44e969246aea0
+VERIFY OK: every file hash matches the manifest
+```
+
+The verify view writes `out/manifest.json` and checks it. A second run, with the corpus unchanged, prints the same manifest hash.
+
+```python
+ 83  def write_manifest(manifest: dict, path: Path) -> None:
+ 84      path.parent.mkdir(parents=True, exist_ok=True)
+ 85      path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+ 86  
+ 87  
+ 88  def verify_manifest(manifest: dict, folder: Path = CORPUS) -> list[str]:
+ 89      problems = []
+ 90      stored = manifest.get("manifest_sha256", "")
+ 91      body = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
+ 92      canonical = json.dumps(body, sort_keys=True, separators=(",", ":"))
+ 93      if sha256_text(canonical) != stored:
+ 94          problems.append("manifest hash does not match its contents")
+ 95      by_file = {d["file"]: d for d in manifest.get("documents", [])}
+ 96      for path in sorted(folder.iterdir()):
+ 97          if path.suffix != ".md":
+ 98              continue
+ 99          entry = by_file.get(path.name)
+100          if entry is None:
+101              problems.append(f"{path.name} is missing from the manifest")
+102              continue
+103          current = sha256_text(path.read_text(encoding="utf-8"))
+104          if current != entry["sha256"]:
+105              problems.append(f"{path.name} hash changed")
+106      return problems
+```
+
+`write_manifest` creates the output folder if it is missing, and it writes indented JSON with sorted keys and a final newline. Sorted keys keep the written file stable. `verify_manifest` copies the manifest without the stored manifest hash, rebuilds the canonical JSON, and hashes it. If that hash differs from the stored hash, the manifest contents changed after it was written. Then it hashes each markdown file again. If a file is missing from the manifest, it records that. If the current hash differs from the stored file hash, it records that the file hash changed.
+
+```bash
+nl -ba out/manifest.json | sed -n "1,24p"
+```
+
+```text
+     1	{
+     2	  "document_count": 6,
+     3	  "documents": [
+     4	    {
+     5	      "access": "hr",
+     6	      "body_sha256": "695e9896c5aa59048fac771314bfaa821ab1b3b8e9335261523826abba855188",
+     7	      "doc_id": "HR-NOTE-RESTRICTED",
+     8	      "effective_date": "2027-02-01",
+     9	      "eligible": false,
+    10	      "file": "HR-NOTE-RESTRICTED.md",
+    11	      "reasons": [
+    12	        "restricted to hr"
+    13	      ],
+    14	      "sha256": "e3503fff24bb5035060168ee89aaf812f8f31777d6a8cd03d50db3d47e0241f8",
+    15	      "status": "current",
+    16	      "title": "HR Restricted Note: Contractor VPN Exceptions",
+    17	      "version": "2027.1"
+    18	    },
+    19	    {
+    20	      "access": "employee",
+    21	      "body_sha256": "47689c3725cd0da7e8de7ea6edd7f06fbcb249eb5fa85ce6e0424e8ed1ebe016",
+    22	      "doc_id": "MFA-NOTE-2025",
+    23	      "effective_date": "2025-06-01",
+    24	      "eligible": false,
+```
+
+The keys are sorted. The first document is `HR-NOTE-RESTRICTED`, access `hr`, eligible false, and the reason is `restricted to hr`.
+
+### Tests
+
+```bash
+uv run pytest -v
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-03/lesson-12/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-03/lesson-12
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_manifest.py::test_six_documents_are_recorded PASSED           [ 10%]
+tests/test_manifest.py::test_two_documents_are_included PASSED           [ 20%]
+tests/test_manifest.py::test_current_vpn_policy_is_included_with_version PASSED [ 30%]
+tests/test_manifest.py::test_wifi_guide_is_included PASSED               [ 40%]
+tests/test_manifest.py::test_superseded_guide_is_held_back PASSED        [ 50%]
+tests/test_manifest.py::test_conflicting_note_is_held_back PASSED        [ 60%]
+tests/test_manifest.py::test_restricted_note_is_held_back PASSED         [ 70%]
+tests/test_manifest.py::test_unlabeled_draft_is_held_back PASSED         [ 80%]
+tests/test_manifest.py::test_manifest_hash_is_reproducible PASSED        [ 90%]
+tests/test_manifest.py::test_verify_accepts_unchanged_corpus PASSED      [100%]
+
+============================== 10 passed in 0.05s ==============================
+```
+
+Ten checks pass. They lock the document count, the two included documents, the four held-back reasons, the 64-character hashes, reproducibility of the manifest hash, and verification of the unchanged corpus.
+
+### File listing vs. verified manifest
+
+| Case | Naive listing | Verified manifest |
+|---|---|---|
+| File changed, name unchanged | Listing looks the same | File hash changes |
+| Access label changed | Not recorded | Whole-file hash changes, and the access label is stored |
+| Superseded 2024 guide | Listed with no status | Held back, superseded by VPN-POLICY-2027 |
+| Restricted HR note | Listed with no access label | Held back, restricted to hr |
+| Second run | Order is stable, contents are unproven | Same manifest hash |
+
+A hash proves that the bytes are the same. It does not prove that the labels are correct. If a superseded policy is labeled current, the hash will faithfully record the wrong label. Do not put a timestamp in the hashed manifest if two runs of the same corpus must match.

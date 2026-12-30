@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 11 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 11 Cheat Sheet: Structure-Aware &amp; Contextual Chunking</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 3, Lesson 11</div>
+<h2>What a chunk keeps</h2>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td>text</td><td>One whole paragraph or table row. A rule is not cut by a character window.</td></tr>
+<tr><td>heading_path</td><td>The headings above the rule, joined with <code> &gt; </code>.</td></tr>
+<tr><td>location</td><td>The line, line range, or page from Lesson 10.</td></tr>
+<tr><td>context</td><td><code>source | heading path | location</code>, prepended to the rule.</td></tr>
+</table>
+<h2>Commands</h2>
+<pre>cd stages/stage-03/lesson-11
+uv sync
+uv run python naive/naive_chunk.py
+uv run python -m doc_chunk.demo --view all
+uv run python -m doc_chunk.demo --view policy
+uv run python -m doc_chunk.demo --view context
+uv run python -m doc_chunk.demo --view tables
+uv run pytest -v</pre>
+<h2>What the demos print</h2>
+<table>
+<tr><th>View</th><th>Result</th></tr>
+<tr><td>Naive chunker</td><td><code>chunks: 11</code>. Chunk 6 ends with <code>split tunneling is disabled for</code>, and chunk 7 begins with <code>every VPN connection</code>.</td></tr>
+<tr><td>All</td><td><code>chunks: 12</code>. The split tunneling sentence stays whole at line 7.</td></tr>
+<tr><td>Policy</td><td><code>chunks: 3</code> from <code>vpn-policy.md</code>.</td></tr>
+<tr><td>Context</td><td>Each chunk prints its context line, then the rule.</td></tr>
+<tr><td>Tables</td><td>Two whole rows at lines 7-10.</td></tr>
+<tr><td>Tests</td><td>10 passed.</td></tr>
+</table>
+</body></html>
