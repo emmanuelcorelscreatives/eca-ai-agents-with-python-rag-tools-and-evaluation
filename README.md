@@ -28,6 +28,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 5, Lesson 20: Handling Conflicting Policies, Ambiguous Queries & Clean Abstention](stages/stage-05/lesson-20/README.md) — handle conflicting policies, ask a clarifying question, and abstain when there is no verified evidence, and [Lesson 20 cheat sheet](stages/stage-05/lesson-20/Lesson_20_Cheat_Sheet.pdf)
 - [Stage 5, Lesson 21: Milestone 2 — Shipping a Tested, Citation-Verified Hybrid RAG Engine](stages/stage-05/lesson-21/README.md) — ship a tested citation-verified hybrid RAG engine, and [Lesson 21 cheat sheet](stages/stage-05/lesson-21/Lesson_21_Cheat_Sheet.pdf)
 - [Stage 6, Lesson 22: Tool Calling from First Principles: Building an Explicit, Bounded Python Agent Harness](stages/stage-06/lesson-22/README.md) — build an explicit, bounded Python agent harness without a framework, and [Lesson 22 cheat sheet](stages/stage-06/lesson-22/Lesson_22_Cheat_Sheet.pdf)
+- [Stage 6, Lesson 23: Designing Safe Tool Contracts: Strict Input Schemas, Idempotency, Read-Only vs. Write Tools](stages/stage-06/lesson-23/README.md) — design typed tool contracts with strict input schemas, idempotency keys, and read-only versus write tools, and [Lesson 23 cheat sheet](stages/stage-06/lesson-23/Lesson_23_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy

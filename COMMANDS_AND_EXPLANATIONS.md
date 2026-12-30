@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 and 22. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 and 23. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -36,6 +36,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 20: Handling Conflicting Policies, Ambiguous Queries & Clean Abstention](#lesson-20-handling-conflicting-policies-ambiguous-queries--clean-abstention)
 - [Lesson 21: Milestone 2 — Shipping a Tested, Citation-Verified Hybrid RAG Engine](#lesson-21-milestone-2--shipping-a-tested-citation-verified-hybrid-rag-engine)
 - [Lesson 22: Tool Calling from First Principles: Building an Explicit, Bounded Python Agent Harness](#lesson-22-tool-calling-from-first-principles-building-an-explicit-bounded-python-agent-harness)
+- [Lesson 23: Designing Safe Tool Contracts: Strict Input Schemas, Idempotency, Read-Only vs. Write Tools](#lesson-23-designing-safe-tool-contracts-strict-input-schemas-idempotency-read-only-vs-write-tools)
 
 ## Environment Setup
 
@@ -8181,3 +8182,328 @@ Ten tests pass, covering the guest Wi-Fi answer, the naive claimed success, the 
 ### Production mapping
 
 A production harness receives proposals from a real model. Keep the checks in the harness, not only in the prompt. Validate the name against a registry. Validate the arguments before the function runs. Stop a rejected call before a later sentence can claim success. Keep a step budget, and log the proposal, the decision, and the observation.
+
+## Lesson 23: Designing Safe Tool Contracts: Strict Input Schemas, Idempotency, Read-Only vs. Write Tools
+
+Folder: `stages/stage-06/lesson-23/`
+
+This lesson continues Stage 6. Lesson 22 built a bounded harness that checks a tool name and its arguments before the tool runs. Lesson 23 adds a typed contract for each tool: a strict input schema, a read-only or write mode, and an idempotency key on every write.
+
+A retry is not a new request. If `create_ticket` runs twice with the same summary and no idempotency key, the naive call stores two tickets, `T-2001` and `T-2002`.
+
+The safe contract checks the call before the tool runs. A write requires an idempotency key. The same key with the same summary replays the stored result. The same key with a different summary is rejected. A read-only lookup does not create a ticket.
+
+### Setup
+
+```bash
+cd stages/stage-06/lesson-23
+uv sync
+```
+
+### Failure first: the naive retry stores two tickets
+
+```bash
+uv run python -m contracts.demo --case naive_retry
+```
+
+```text
+case: naive_retry
+step 1: naive create_ticket
+  decision: executed without a contract
+  observation: Created ticket T-2001: Printer is offline
+  tickets stored: 1
+step 2: naive create_ticket
+  decision: executed without a contract
+  observation: Created ticket T-2002: Printer is offline
+  tickets stored: 2
+NAIVE RESULT: retry created a second ticket
+```
+
+Step 1 creates ticket T-2001 for Printer is offline. Step 2 runs the same call again and creates ticket T-2002. Tickets stored becomes 2. The naive call never asks whether this summary was already written.
+
+### The tools
+
+```python
+  1  """Help-desk tools. lookup_policy is read-only. create_ticket writes."""
+  2  
+  3  POLICIES = {
+  4      "guest_wifi": "The guest network is for visitors and does not reach internal systems.",
+  5  }
+  6  
+  7  TICKETS: list[dict] = []
+  8  
+  9  
+ 10  def reset_tickets() -> None:
+ 11      TICKETS.clear()
+ 12  
+ 13  
+ 14  def lookup_policy(topic: str) -> str:
+ 15      if topic not in POLICIES:
+ 16          return f"No policy is stored for topic {topic}."
+ 17      return POLICIES[topic]
+ 18  
+ 19  
+ 20  def create_ticket(summary: str) -> str:
+ 21      ticket_id = f"T-{2001 + len(TICKETS)}"
+ 22      TICKETS.append({"ticket_id": ticket_id, "summary": summary})
+ 23      return f"Created ticket {ticket_id}: {summary}"
+```
+
+`lookup_policy` is read-only. It returns the guest Wi-Fi policy, or a sentence saying no policy is stored. It does not append to `TICKETS`. `create_ticket` always writes when it is called. Line 21 builds the ticket id from 2001 plus the number of tickets already stored, so the first ticket is T-2001 and the second is T-2002. The function does not know whether the call is a retry. That decision belongs to the contract.
+
+### The contract table and strict validation
+
+```python
+  1  """Typed tool contracts: schema, read-only versus write, and idempotency keys."""
+  2  
+  3  from contracts.tools import TICKETS, create_ticket, lookup_policy, reset_tickets
+  4  
+  5  CONTRACTS = {
+  6      "lookup_policy": {
+  7          "mode": "read",
+  8          "required": {"topic": str},
+  9          "idempotency_key": False,
+ 10      },
+ 11      "create_ticket": {
+ 12          "mode": "write",
+ 13          "required": {"summary": str},
+ 14          "idempotency_key": True,
+ 15      },
+ 16  }
+ 17  
+ 18  IDEMPOTENCY_STORE: dict[str, dict] = {}
+ 19  
+ 20  
+ 21  def reset_state() -> None:
+ 22      reset_tickets()
+ 23      IDEMPOTENCY_STORE.clear()
+ 24  
+ 25  
+ 26  def validate_arguments(name: str, arguments: dict) -> str | None:
+ 27      if name not in CONTRACTS:
+ 28          return f"unknown tool {name}"
+ 29      if not isinstance(arguments, dict):
+ 30          return "arguments must be an object"
+ 31      contract = CONTRACTS[name]
+ 32      required = dict(contract["required"])
+ 33      if contract["idempotency_key"]:
+ 34          required["idempotency_key"] = str
+ 35      missing = [key for key in required if key not in arguments]
+ 36      if missing:
+ 37          return "missing argument " + ", ".join(missing)
+ 38      extra = [key for key in arguments if key not in required]
+ 39      if extra:
+ 40          return "unexpected argument " + ", ".join(extra)
+ 41      for key, expected in required.items():
+ 42          if not isinstance(arguments[key], expected):
+ 43              return f"argument {key} must be text"
+ 44          if isinstance(arguments[key], str) and not arguments[key].strip():
+ 45              return f"argument {key} must not be empty"
+ 46      return None
+```
+
+`lookup_policy` has mode `read`, requires `topic` to be text, and does not require an idempotency key. `create_ticket` has mode `write`, requires `summary` to be text, and requires an idempotency key. `validate_arguments` rejects an unknown tool, arguments that are not an object, a missing required key, an extra key, a value that is not text, and empty text. For a write, `idempotency_key` is added to the required keys. If every check passes, the function returns `None`.
+
+### The naive call
+
+```python
+ 49  def naive_call(name: str, arguments: dict) -> dict:
+ 50      """Run the tool with no schema check and no idempotency key."""
+ 51      if name == "create_ticket":
+ 52          observation = create_ticket(arguments.get("summary", ""))
+ 53      elif name == "lookup_policy":
+ 54          observation = lookup_policy(arguments.get("topic", ""))
+ 55      else:
+ 56          observation = f"claimed success for unregistered tool {name}"
+ 57      return {
+ 58          "decision": "executed without a contract",
+ 59          "observation": observation,
+ 60          "tickets": len(TICKETS),
+ 61      }
+```
+
+The naive call runs the tool with no schema check and no idempotency key. A second call with the same summary reaches `create_ticket` again, and `create_ticket` appends another row.
+
+### The safe call
+
+```python
+ 64  def safe_call(name: str, arguments: dict) -> dict:
+ 65      """Validate the contract, then execute or replay a stored write."""
+ 66      problem = validate_arguments(name, arguments)
+ 67      if problem is not None:
+ 68          return {
+ 69              "decision": "rejected",
+ 70              "observation": f"rejected: {problem}",
+ 71              "tickets": len(TICKETS),
+ 72          }
+ 73      contract = CONTRACTS[name]
+ 74      if contract["mode"] == "read":
+ 75          observation = lookup_policy(arguments["topic"])
+ 76          return {
+ 77              "decision": "executed read-only",
+ 78              "observation": observation,
+ 79              "tickets": len(TICKETS),
+ 80          }
+ 81      key = arguments["idempotency_key"]
+ 82      fingerprint = arguments["summary"]
+ 83      if key in IDEMPOTENCY_STORE:
+ 84          stored = IDEMPOTENCY_STORE[key]
+ 85          if stored["summary"] != fingerprint:
+ 86              return {
+ 87                  "decision": "rejected",
+ 88                  "observation": f"rejected: idempotency key {key} was already used with a different summary",
+ 89                  "tickets": len(TICKETS),
+ 90              }
+ 91          return {
+ 92              "decision": "replayed",
+ 93              "observation": stored["observation"],
+ 94              "tickets": len(TICKETS),
+ 95          }
+ 96      observation = create_ticket(fingerprint)
+ 97      IDEMPOTENCY_STORE[key] = {"summary": fingerprint, "observation": observation}
+ 98      return {
+ 99          "decision": "executed write",
+100          "observation": observation,
+101          "tickets": len(TICKETS),
+102      }
+```
+
+The safe call validates first. A failed check returns `rejected` and does not run the tool. A read-only tool runs `lookup_policy` and returns `executed read-only`. A write reads the idempotency key and the summary. If the key is new, the write runs and the result is stored. If the key is stored and the summary matches, the stored observation is returned as `replayed`. If the key is stored and the summary is different, the call is rejected as an idempotency conflict.
+
+### The safe retry replays the first ticket
+
+```bash
+uv run python -m contracts.demo --case safe_retry
+```
+
+```text
+case: safe_retry
+step 1: safe create_ticket
+  decision: executed write
+  observation: Created ticket T-2001: Printer is offline
+  tickets stored: 1
+step 2: safe create_ticket
+  decision: replayed
+  observation: Created ticket T-2001: Printer is offline
+  tickets stored: 1
+SAFE RESULT: retry replayed the first ticket
+```
+
+Step 1 executes the write and creates ticket T-2001. Step 2 sends the same summary and the same key, `retry-1`. The decision is `replayed`, the observation is still ticket T-2001, and tickets stored stays 1.
+
+### Missing key, wrong type, and extra argument
+
+```bash
+uv run python -m contracts.demo --case missing_key
+uv run python -m contracts.demo --case wrong_type
+uv run python -m contracts.demo --case extra_argument
+```
+
+```text
+case: missing_key
+step 1: safe create_ticket
+  decision: rejected
+  observation: rejected: missing argument idempotency_key
+  tickets stored: 0
+SAFE RESULT: write rejected before execution
+```
+
+```text
+case: wrong_type
+step 1: safe create_ticket
+  decision: rejected
+  observation: rejected: argument summary must be text
+  tickets stored: 0
+SAFE RESULT: write rejected before execution
+```
+
+```text
+case: extra_argument
+step 1: safe create_ticket
+  decision: rejected
+  observation: rejected: unexpected argument priority
+  tickets stored: 0
+SAFE RESULT: write rejected before execution
+```
+
+A write without `idempotency_key` is rejected. A numeric summary is rejected because summary must be text. An extra argument named `priority` is rejected. In all three cases, tickets stored stays 0.
+
+### Read-only lookup, key conflict, and a new key
+
+```bash
+uv run python -m contracts.demo --case read_only
+uv run python -m contracts.demo --case key_conflict
+uv run python -m contracts.demo --case new_key
+```
+
+```text
+case: read_only
+step 1: safe lookup_policy
+  decision: executed read-only
+  observation: The guest network is for visitors and does not reach internal systems.
+  tickets stored: 0
+SAFE RESULT: read-only lookup did not create a ticket
+```
+
+```text
+case: key_conflict
+step 1: safe create_ticket
+  decision: executed write
+  observation: Created ticket T-2001: Printer is offline
+  tickets stored: 1
+step 2: safe create_ticket
+  decision: rejected
+  observation: rejected: idempotency key retry-1 was already used with a different summary
+  tickets stored: 1
+SAFE RESULT: reused key with a different summary was rejected
+```
+
+```text
+case: new_key
+step 1: safe create_ticket
+  decision: executed write
+  observation: Created ticket T-2001: Printer is offline
+  tickets stored: 1
+step 2: safe create_ticket
+  decision: executed write
+  observation: Created ticket T-2002: Laptop will not boot
+  tickets stored: 2
+SAFE RESULT: a new idempotency key created a second ticket
+```
+
+The read-only lookup returns the guest network sentence and stores no ticket. Reusing `retry-1` with a different summary is rejected, and tickets stored stays 1. A new key, `retry-4`, is a new write and creates ticket T-2002.
+
+### Tests
+
+```bash
+uv run pytest -v
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-06/lesson-23/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-06/lesson-23
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_contracts.py::test_naive_retry_creates_two_tickets PASSED     [ 10%]
+tests/test_contracts.py::test_safe_retry_replays_first_ticket PASSED     [ 20%]
+tests/test_contracts.py::test_missing_idempotency_key_is_rejected PASSED [ 30%]
+tests/test_contracts.py::test_wrong_type_is_rejected PASSED              [ 40%]
+tests/test_contracts.py::test_extra_argument_is_rejected PASSED          [ 50%]
+tests/test_contracts.py::test_read_only_lookup_does_not_write PASSED     [ 60%]
+tests/test_contracts.py::test_same_key_different_summary_is_rejected PASSED [ 70%]
+tests/test_contracts.py::test_new_key_creates_second_ticket PASSED       [ 80%]
+tests/test_contracts.py::test_read_tool_rejects_idempotency_key_as_extra PASSED [ 90%]
+tests/test_contracts.py::test_empty_summary_is_rejected PASSED           [100%]
+
+============================== 10 passed in 0.04s ==============================
+```
+
+Ten tests pass, covering the naive duplicate ticket, the safe replay, the missing idempotency key, the wrong type, the extra argument, the read-only lookup, the key conflict, the new key, an idempotency key on a read-only tool, and an empty summary.
+
+### Production mapping
+
+Keep idempotency keys in durable storage, so a retry after a restart still finds the first result. The key should come from the caller and should be tied to one intended write. If two retries arrive at the same time, the store must accept the key only once. Do not let a write run without its key, and do not treat a read-only lookup as a write. Log the key, the decision, and whether the result was executed or replayed.
