@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 and 23. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 and 24. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -37,6 +37,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 21: Milestone 2 — Shipping a Tested, Citation-Verified Hybrid RAG Engine](#lesson-21-milestone-2--shipping-a-tested-citation-verified-hybrid-rag-engine)
 - [Lesson 22: Tool Calling from First Principles: Building an Explicit, Bounded Python Agent Harness](#lesson-22-tool-calling-from-first-principles-building-an-explicit-bounded-python-agent-harness)
 - [Lesson 23: Designing Safe Tool Contracts: Strict Input Schemas, Idempotency, Read-Only vs. Write Tools](#lesson-23-designing-safe-tool-contracts-strict-input-schemas-idempotency-read-only-vs-write-tools)
+- [Lesson 24: Building a Python MCP (Model Context Protocol) Tool Server (Knowledge + Ticketing Tools)](#lesson-24-building-a-python-mcp-model-context-protocol-tool-server-knowledge--ticketing-tools)
 
 ## Environment Setup
 
@@ -8507,3 +8508,342 @@ Ten tests pass, covering the naive duplicate ticket, the safe replay, the missin
 ### Production mapping
 
 Keep idempotency keys in durable storage, so a retry after a restart still finds the first result. The key should come from the caller and should be tied to one intended write. If two retries arrive at the same time, the store must accept the key only once. Do not let a write run without its key, and do not treat a read-only lookup as a write. Log the key, the decision, and whether the result was executed or replayed.
+
+## Lesson 24: Building a Python MCP (Model Context Protocol) Tool Server (Knowledge + Ticketing Tools)
+
+Folder: `stages/stage-06/lesson-24/`
+
+This lesson continues Stage 6. Lessons 22 and 23 built a bounded harness and safe tool contracts inside one program. Lesson 24 publishes two tools from an MCP server: `search_knowledge` and `draft_ticket`.
+
+A direct call has no published tool list. Calling `draft_ticket` twice with summary `Printer is offline` submits `D-3001` and then `D-3002`. The lab uses MCP Python SDK 2.4.1, where the server class is `MCPServer`.
+
+### Setup
+
+```bash
+cd stages/stage-06/lesson-24
+uv sync
+```
+
+### Failure first: a direct call submits the ticket twice
+
+```bash
+uv run python -m helpdesk_mcp.demo --case naive_retry
+uv run python -m helpdesk_mcp.demo --case naive_unknown
+```
+
+```text
+case: naive_retry
+step 1: Submitted ticket D-3001: Printer is offline
+  drafts stored: 1
+step 2: Submitted ticket D-3002: Printer is offline
+  drafts stored: 2
+NAIVE RESULT: retry submitted a second ticket
+```
+
+```text
+case: naive_unknown
+decision: called directly
+result: claimed success for unknown tool close_ticket
+NAIVE RESULT: unknown tool was reported as success
+```
+
+The naive retry submits D-3001 and then D-3002. The unknown name `close_ticket` is reported as claimed success.
+
+### Knowledge articles and ticket drafts
+
+```python
+  1  """Synthetic help-desk knowledge articles searched by the MCP server."""
+  2  
+  3  ARTICLES = [
+  4      {
+  5          "id": "KB-01",
+  6          "title": "Guest Wi-Fi",
+  7          "text": "The guest network is for visitors and does not reach internal systems.",
+  8      },
+  9      {
+ 10          "id": "KB-02",
+ 11          "title": "Printer offline",
+ 12          "text": "If the printer is offline, check the cable and restart the print queue.",
+ 13      },
+ 14      {
+ 15          "id": "KB-03",
+ 16          "title": "Loaner laptop",
+ 17          "text": "Temporary workers receive loaner laptops only after signing equipment forms.",
+ 18      },
+ 19  ]
+ 20  
+ 21  
+ 22  def search_articles(query: str) -> list[dict]:
+ 23      needle = query.strip().lower()
+ 24      hits = []
+ 25      for article in ARTICLES:
+ 26          haystack = f"{article['title']} {article['text']}".lower()
+ 27          if needle and needle in haystack:
+ 28              hits.append(article)
+ 29      return hits
+```
+
+```python
+  1  """Ticket drafts. A draft is stored, but it is not submitted."""
+  2  
+  3  DRAFTS: list[dict] = []
+  4  IDEMPOTENCY_STORE: dict[str, dict] = {}
+  5  
+  6  
+  7  def reset_drafts() -> None:
+  8      DRAFTS.clear()
+  9      IDEMPOTENCY_STORE.clear()
+ 10  
+ 11  
+ 12  def draft_ticket(summary: str, idempotency_key: str) -> dict:
+ 13      if idempotency_key in IDEMPOTENCY_STORE:
+ 14          stored = IDEMPOTENCY_STORE[idempotency_key]
+ 15          if stored["summary"] != summary:
+ 16              return {
+ 17                  "status": "rejected",
+ 18                  "message": f"idempotency key {idempotency_key} was already used with a different summary",
+ 19                  "drafts": len(DRAFTS),
+ 20              }
+ 21          return {
+ 22              "status": "replayed",
+ 23              "message": stored["message"],
+ 24              "drafts": len(DRAFTS),
+ 25          }
+ 26      draft_id = f"D-{3001 + len(DRAFTS)}"
+ 27      DRAFTS.append({"draft_id": draft_id, "summary": summary, "submitted": False})
+ 28      message = f"Drafted ticket {draft_id}: {summary}"
+ 29      IDEMPOTENCY_STORE[idempotency_key] = {"summary": summary, "message": message}
+ 30      return {"status": "drafted", "message": message, "drafts": len(DRAFTS)}
+```
+
+`search_articles` keeps an article when the query appears in its title or text. `draft_ticket` replays a stored result when the key and summary match, rejects the same key with a different summary, and stores a new draft with `submitted` set to false.
+
+### The naive handler
+
+```python
+  1  """Naive tool handler: no protocol listing, no schema, no idempotency key."""
+  2  
+  3  from helpdesk_mcp.knowledge import search_articles
+  4  from helpdesk_mcp.tickets import DRAFTS, reset_drafts
+  5  
+  6  
+  7  def naive_call(name: str, arguments: dict) -> dict:
+  8      if name == "search_knowledge":
+  9          hits = search_articles(str(arguments.get("query", "")))
+ 10          return {"decision": "called directly", "result": hits, "drafts": len(DRAFTS)}
+ 11      if name == "draft_ticket":
+ 12          summary = str(arguments.get("summary", ""))
+ 13          draft_id = f"D-{3001 + len(DRAFTS)}"
+ 14          DRAFTS.append({"draft_id": draft_id, "summary": summary, "submitted": True})
+ 15          return {
+ 16              "decision": "called directly",
+ 17              "result": f"Submitted ticket {draft_id}: {summary}",
+ 18              "drafts": len(DRAFTS),
+ 19          }
+ 20      return {
+ 21          "decision": "called directly",
+ 22          "result": f"claimed success for unknown tool {name}",
+ 23          "drafts": len(DRAFTS),
+ 24      }
+ 25  
+ 26  
+ 27  def naive_retry() -> None:
+ 28      reset_drafts()
+ 29      first = naive_call("draft_ticket", {"summary": "Printer is offline"})
+ 30      second = naive_call("draft_ticket", {"summary": "Printer is offline"})
+ 31      print("case: naive_retry")
+ 32      print(f"step 1: {first['result']}")
+ 33      print(f"  drafts stored: {first['drafts']}")
+ 34      print(f"step 2: {second['result']}")
+ 35      print(f"  drafts stored: {second['drafts']}")
+ 36      print("NAIVE RESULT: retry submitted a second ticket")
+```
+
+The naive handler has no protocol listing, no schema, and no idempotency key. A draft call marks the row as submitted. An unknown name returns claimed success.
+
+### The MCP server
+
+```python
+  1  """MCP tool server exposing knowledge search and ticket-draft tools."""
+  2  
+  3  from typing import Annotated
+  4  
+  5  from mcp.server.mcpserver import MCPServer
+  6  from mcp.types import ToolAnnotations
+  7  from pydantic import Field
+  8  
+  9  from helpdesk_mcp.knowledge import search_articles
+ 10  from helpdesk_mcp.tickets import draft_ticket
+ 11  
+ 12  mcp = MCPServer(
+ 13      "helpdesk-tools",
+ 14      instructions="Search help-desk knowledge and draft tickets. Drafts are not submitted.",
+ 15  )
+ 16  
+ 17  
+ 18  @mcp.tool(
+ 19      name="search_knowledge",
+ 20      description="Search help-desk knowledge articles. This tool only reads.",
+ 21      annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
+ 22  )
+ 23  def search_knowledge(
+ 24      query: Annotated[str, Field(min_length=1, description="Words to find in the knowledge articles")],
+ 25  ) -> str:
+ 26      hits = search_articles(query)
+ 27      if not hits:
+ 28          return f"No knowledge article matched query {query}."
+ 29      return " | ".join(f"{hit['id']} {hit['title']}: {hit['text']}" for hit in hits)
+ 30  
+ 31  
+ 32  @mcp.tool(
+ 33      name="draft_ticket",
+ 34      description="Draft a help-desk ticket. The draft is stored and is not submitted.",
+ 35      annotations=ToolAnnotations(read_only_hint=False, idempotent_hint=True),
+ 36  )
+ 37  def draft_ticket_tool(
+ 38      summary: Annotated[str, Field(min_length=1, description="Short description of the problem")],
+ 39      idempotency_key: Annotated[str, Field(min_length=1, description="Key that identifies one intended draft")],
+ 40  ) -> str:
+ 41      result = draft_ticket(summary, idempotency_key)
+ 42      return f"{result['status']}: {result['message']} | drafts stored: {result['drafts']}"
+ 43  
+ 44  
+ 45  def main() -> None:
+ 46      mcp.run(transport="stdio")
+ 47  
+ 48  
+ 49  if __name__ == "__main__":
+ 50      main()
+```
+
+`MCPServer` is named `helpdesk-tools`. `search_knowledge` is registered as read-only and requires `query`. `draft_ticket` is registered as a write that is idempotent, and it requires `summary` and `idempotency_key`. `mcp.run(transport="stdio")` starts the server on standard input and output.
+
+### List, search, and draft
+
+```bash
+uv run python -m helpdesk_mcp.demo --case list_tools
+uv run python -m helpdesk_mcp.demo --case search
+uv run python -m helpdesk_mcp.demo --case draft
+uv run python -m helpdesk_mcp.demo --case draft_retry
+```
+
+```text
+case: list_tools
+tool: search_knowledge
+  description: Search help-desk knowledge articles. This tool only reads.
+  required: query
+  query: string
+  read_only_hint: True
+  idempotent_hint: True
+tool: draft_ticket
+  description: Draft a help-desk ticket. The draft is stored and is not submitted.
+  required: summary, idempotency_key
+  summary: string
+  idempotency_key: string
+  read_only_hint: False
+  idempotent_hint: True
+```
+
+```text
+case: search
+step 1: search_knowledge {"query": "guest"}
+  status: ok
+  result: KB-01 Guest Wi-Fi: The guest network is for visitors and does not reach internal systems.
+```
+
+```text
+case: draft
+step 1: draft_ticket {"summary": "Printer is offline", "idempotency_key": "draft-1"}
+  status: ok
+  result: drafted: Drafted ticket D-3001: Printer is offline | drafts stored: 1
+```
+
+```text
+case: draft_retry
+step 1: draft_ticket {"summary": "Printer is offline", "idempotency_key": "draft-1"}
+  status: ok
+  result: drafted: Drafted ticket D-3001: Printer is offline | drafts stored: 1
+step 2: draft_ticket {"summary": "Printer is offline", "idempotency_key": "draft-1"}
+  status: ok
+  result: replayed: Drafted ticket D-3001: Printer is offline | drafts stored: 1
+```
+
+The tool list shows `search_knowledge` as read-only and `draft_ticket` as a write that requires an idempotency key. Search returns KB-01. The first draft stores D-3001. The retry replays D-3001, and drafts stored stays 1.
+
+### Missing key, wrong type, and key conflict
+
+```bash
+uv run python -m helpdesk_mcp.demo --case missing_key
+uv run python -m helpdesk_mcp.demo --case wrong_type
+uv run python -m helpdesk_mcp.demo --case key_conflict
+```
+
+```text
+case: missing_key
+step 1: draft_ticket {"summary": "Printer is offline"}
+  status: error
+  result: Error executing tool draft_ticket: 1 validation error for draft_ticket_toolArguments
+idempotency_key
+  Field required [type=missing]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+Tool 'draft_ticket' rejected arguments: ['idempotency_key']
+```
+
+```text
+case: wrong_type
+step 1: draft_ticket {"summary": 7, "idempotency_key": "draft-2"}
+  status: error
+  result: Error executing tool draft_ticket: 1 validation error for draft_ticket_toolArguments
+summary
+  Input should be a valid string [type=string_type]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+Tool 'draft_ticket' rejected arguments: ['summary']
+```
+
+```text
+case: key_conflict
+step 1: draft_ticket {"summary": "Printer is offline", "idempotency_key": "draft-1"}
+  status: ok
+  result: drafted: Drafted ticket D-3001: Printer is offline | drafts stored: 1
+step 2: draft_ticket {"summary": "Laptop will not boot", "idempotency_key": "draft-1"}
+  status: ok
+  result: rejected: idempotency key draft-1 was already used with a different summary | drafts stored: 1
+```
+
+A missing idempotency key and a numeric summary are errors. Reusing draft-1 with a different summary is rejected, and drafts stored stays 1.
+
+### Tests
+
+```bash
+uv run pytest -v
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-06/lesson-24/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-06/lesson-24
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.17.0
+collecting ... collected 10 items
+
+tests/test_mcp_server.py::test_naive_retry_submits_two_tickets PASSED    [ 10%]
+tests/test_mcp_server.py::test_naive_unknown_tool_claims_success PASSED  [ 20%]
+tests/test_mcp_server.py::test_list_tools_exposes_search_and_draft PASSED [ 30%]
+tests/test_mcp_server.py::test_search_returns_guest_wifi_article PASSED  [ 40%]
+tests/test_mcp_server.py::test_draft_stores_unsubmitted_draft PASSED     [ 50%]
+tests/test_mcp_server.py::test_retry_replays_same_draft PASSED           [ 60%]
+tests/test_mcp_server.py::test_missing_key_is_rejected PASSED            [ 70%]
+tests/test_mcp_server.py::test_wrong_type_is_rejected PASSED             [ 80%]
+tests/test_mcp_server.py::test_same_key_different_summary_is_rejected PASSED [ 90%]
+tests/test_mcp_server.py::test_draft_function_marks_draft_unsubmitted PASSED [100%]
+
+============================= 10 passed in 12.56s ==============================
+```
+
+Ten tests pass, covering the naive duplicate submission, the unknown tool claim, the published tool list, search, the unsubmitted draft, the replay, the missing key, the wrong type, the key conflict, and the unsubmitted flag.
+
+### Production mapping
+
+Keep drafts and idempotency keys in durable storage. Authenticate remote callers. Treat tool annotations as hints, not as the checks themselves. Keep drafts unsubmitted until a separate approval step, and log the tool name, the key, and the decision.
