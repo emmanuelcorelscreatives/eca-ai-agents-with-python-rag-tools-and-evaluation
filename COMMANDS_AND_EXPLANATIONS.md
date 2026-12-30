@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 and 27. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 and 28. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -41,6 +41,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 25: Consuming MCP Tools & Resource Discovery from a Python Client](#lesson-25-consuming-mcp-tools--resource-discovery-from-a-python-client)
 - [Lesson 26: Loop Guards, Max-Step Budgets, Context Compaction & Preventing Infinite Tool-Call Spirals](#lesson-26-loop-guards-max-step-budgets-context-compaction--preventing-infinite-tool-call-spirals)
 - [Lesson 27: Type-Safe Agents with PydanticAI 2.x: Typed Agents, Dependency Injection & Structured Results](#lesson-27-type-safe-agents-with-pydanticai-2x-typed-agents-dependency-injection--structured-results)
+- [Lesson 28: PydanticAI Deferred Tool Approvals: Holding Write Actions for Review](#lesson-28-pydanticai-deferred-tool-approvals-holding-write-actions-for-review)
 
 ## Environment Setup
 
@@ -9890,3 +9891,246 @@ Seven tests pass.
 ### Production mapping
 
 Keep the output model strict, and treat a validation failure as a failed run. Inject the knowledge base and desk name at the boundary so tests can swap them. Use FunctionModel when a test must check the actual answer. A live provider needs credentials, timeouts, and a cost limit. Structured output makes the result checkable. It does not make the model's facts true.
+
+## Lesson 28: PydanticAI Deferred Tool Approvals: Holding Write Actions for Review
+
+Folder: `stages/stage-07/lesson-28/`
+
+This is the second lesson of Stage 7. Lesson 27 built a typed PydanticAI agent with injected dependencies and structured results. A typed result checks the shape of an answer. It does not stop a write tool from running. Lesson 28 holds a write action until a reviewer approves or denies it.
+
+A naive agent drafts a ticket as soon as the model asks. The naive output is `Ticket drafted without review.`, writes is 1, and the write log holds `Printer offline`.
+
+The lab stays offline. `FunctionModel` scripts the lookup, the draft proposal, and the finish. `TestModel` is also offline: it proposes `draft_ticket` with the placeholder title `a`, and `requires_approval=True` still holds that write. The provider name `openai:gpt-4.1` is recorded and is not called. A live run would pass that name to `Agent` and set `OPENAI_API_KEY`.
+
+### Setup
+
+```bash
+cd stages/stage-07/lesson-28
+uv sync
+uv run python -m helpdesk_agent.demo --case version
+```
+
+```text
+pydantic-ai 2.85.0
+```
+
+### Failure first: the naive write
+
+```bash
+uv run python -m helpdesk_agent.demo --case naive
+```
+
+```text
+NAIVE OUTPUT: Ticket drafted without review.
+writes: 1
+write log: ['Printer offline']
+NAIVE RESULT: write executed before any review
+```
+
+The naive agent registers `draft_ticket` without `requires_approval`. The scripted model proposes `draft_ticket` with title `Printer offline`, and the tool runs before any review.
+
+### Naive agent
+
+```python
+  1  from pydantic_ai import Agent
+  2  
+  3  from helpdesk_agent.store import record_draft
+  4  
+  5  naive_agent = Agent(
+  6      output_type=str,
+  7      instructions="Draft the requested ticket.",
+  8      defer_model_check=True,
+  9  )
+ 10  
+ 11  
+ 12  @naive_agent.tool_plain
+ 13  def draft_ticket(title: str) -> str:
+ 14      """Write a ticket draft immediately, with no review step."""
+ 15      return record_draft(title)
+```
+
+Line 5 creates `naive_agent` with `output_type=str`. Line 8 sets `defer_model_check=True`, so the agent can be built before a model is attached. Lines 12 through 15 define `draft_ticket`. Line 12 uses `tool_plain` with no `requires_approval` flag. Line 15 returns `record_draft` of the title.
+
+### Write log
+
+```python
+  1  """In-memory write log. A draft is recorded only when the write tool runs."""
+  2  
+  3  WRITES: list[str] = []
+  4  
+  5  
+  6  def reset_writes() -> None:
+  7      WRITES.clear()
+  8  
+  9  
+ 10  def record_draft(title: str) -> str:
+ 11      WRITES.append(title)
+ 12      return f"drafted: {title}"
+```
+
+Line 3 creates the `WRITES` list. Lines 6 and 7 clear that list before each case. Lines 10 through 12 append the title and return `drafted:` followed by the title. The write log is the evidence. An empty list means the write tool did not run. `Printer offline` in the list means the write tool ran.
+
+### Approval agent
+
+```python
+  1  from pydantic_ai import Agent, DeferredToolRequests
+  2  
+  3  from helpdesk_agent.store import record_draft
+  4  
+  5  # Real provider configuration. This lab never calls a provider.
+  6  # A live run would pass PROVIDER_MODEL to Agent and set OPENAI_API_KEY.
+  7  PROVIDER_MODEL = "openai:gpt-4.1"
+  8  
+  9  agent = Agent(
+ 10      output_type=[str, DeferredToolRequests],
+ 11      instructions=(
+ 12          "Look up the topic, then draft a ticket only when a write is needed. "
+ 13          "A draft is a write action and must wait for review."
+ 14      ),
+ 15      defer_model_check=True,
+ 16  )
+ 17  
+ 18  
+ 19  @agent.tool_plain
+ 20  def lookup_article(topic: str) -> str:
+ 21      """Read one knowledge-base article. Reads do not need approval."""
+ 22      articles = {
+ 23          "printer": "The printer is offline until facilities replaces the toner.",
+ 24          "guest": "The guest network is for visitors and does not reach internal systems.",
+ 25      }
+ 26      return articles.get(topic, "not found")
+ 27  
+ 28  
+ 29  @agent.tool_plain(requires_approval=True)
+ 30  def draft_ticket(title: str) -> str:
+ 31      """Write a ticket draft. The call is held until a reviewer approves it."""
+ 32      return record_draft(title)
+```
+
+Line 1 imports `Agent` and `DeferredToolRequests`. Line 7 stores `PROVIDER_MODEL = "openai:gpt-4.1"`. The comment says the lab never calls a provider. Line 9 creates the agent. Line 10 sets `output_type` to a list of `str` and `DeferredToolRequests`. A normal finish is a string. A held write is a `DeferredToolRequests` object. Lines 11 through 14 tell the model that a draft is a write action and must wait for review. Line 15 defers the model check. Lines 19 through 26 define `lookup_article`. It is a plain tool, so a read runs immediately. Lines 29 through 32 define `draft_ticket`. Line 29 sets `requires_approval=True`. That flag holds the write. Line 32 calls `record_draft` only if the tool is actually executed.
+
+### Scripted model and review decisions
+
+```python
+ 19  def review_script(messages, info):
+ 20      last = messages[-1]
+ 21      returns = [p for p in last.parts if getattr(p, "part_kind", "") == "tool-return"]
+ 22      if not returns:
+ 23          return ModelResponse(parts=[ToolCallPart("lookup_article", {"topic": "printer"})])
+ 24      if returns[0].tool_name == "lookup_article":
+ 25          return ModelResponse(parts=[ToolCallPart("draft_ticket", {"title": "Printer offline"})])
+ 26      return ModelResponse(parts=[TextPart(f"finished: {returns[0].content}")])
+ 27  
+ 28  
+ 29  def naive_script(messages, info):
+ 30      last = messages[-1]
+ 31      returns = [p for p in last.parts if getattr(p, "part_kind", "") == "tool-return"]
+ 32      if returns:
+ 33          return ModelResponse(parts=[TextPart("Ticket drafted without review.")])
+ 34      return ModelResponse(parts=[ToolCallPart("draft_ticket", {"title": "Printer offline"})])
+ 35  
+ 36  
+ 37  def hold_write():
+ 38      with agent.override(model=FunctionModel(review_script)):
+ 39          return agent.run_sync("Check the printer and draft a ticket")
+```
+
+Line 19 defines `review_script`. Line 21 collects tool returns from the last message. Lines 22 and 23 are the first turn: if there is no tool return, the script calls `lookup_article` with topic `printer`. Lines 24 and 25 are the next turn: after the lookup returns, the script calls `draft_ticket` with title `Printer offline`. Line 26 runs after the draft is approved or denied and returns `finished:` followed by the tool return content. Lines 29 through 34 define the naive script, which calls `draft_ticket` and then says `Ticket drafted without review.` Lines 37 through 39 run the review agent with `FunctionModel`.
+
+```python
+ 65  def case_approve() -> None:
+ 66      reset_writes()
+ 67      held = hold_write()
+ 68      call_id = held.output.approvals[0].tool_call_id
+ 69      print("writes before approval:", len(WRITES))
+ 70      decisions = DeferredToolResults(approvals={call_id: ToolApproved()})
+ 71      with agent.override(model=FunctionModel(review_script)):
+ 72          result = agent.run_sync(
+ 73              message_history=held.all_messages(),
+ 74              deferred_tool_results=decisions,
+ 75          )
+ 76      print("APPROVE OUTPUT:", result.output)
+ 77      print("writes:", len(WRITES))
+ 78      print("write log:", WRITES)
+ 79      print("APPROVE RESULT: approved write executed")
+ 80  
+ 81  
+ 82  def case_deny() -> None:
+ 83      reset_writes()
+ 84      held = hold_write()
+ 85      call_id = held.output.approvals[0].tool_call_id
+ 86      print("writes before denial:", len(WRITES))
+ 87      decisions = DeferredToolResults(
+ 88          approvals={call_id: ToolDenied("Reviewer denied the printer ticket.")}
+ 89      )
+ 90      with agent.override(model=FunctionModel(review_script)):
+ 91          result = agent.run_sync(
+ 92              message_history=held.all_messages(),
+ 93              deferred_tool_results=decisions,
+ 94          )
+ 95      print("DENY OUTPUT:", result.output)
+ 96      print("writes:", len(WRITES))
+ 97      print("DENY RESULT: denied write was not executed")
+```
+
+Line 68 reads the tool call id from the held approval. Line 70 builds `DeferredToolResults` with `ToolApproved` for that id. Lines 72 through 75 resume with the earlier message history and those deferred tool results. Line 88 uses `ToolDenied` with the message `Reviewer denied the printer ticket.` The id ties the decision to the held call.
+
+### Hold, approval, denial, provider, and tests
+
+```bash
+uv run python -m helpdesk_agent.demo --case hold
+uv run python -m helpdesk_agent.demo --case approve
+uv run python -m helpdesk_agent.demo --case deny
+uv run python -m helpdesk_agent.demo --case provider
+uv run pytest -q
+```
+
+```text
+HOLD OUTPUT TYPE: DeferredToolRequests
+pending tool: draft_ticket
+pending args: {'title': 'Printer offline'}
+approval requests: 1
+writes: 0
+HOLD RESULT: write held for review
+```
+
+```text
+writes before approval: 0
+APPROVE OUTPUT: finished: drafted: Printer offline
+writes: 1
+write log: ['Printer offline']
+APPROVE RESULT: approved write executed
+```
+
+```text
+writes before denial: 0
+DENY OUTPUT: finished: Reviewer denied the printer ticket.
+writes: 0
+DENY RESULT: denied write was not executed
+```
+
+```text
+provider model: openai:gpt-4.1
+lab model: FunctionModel
+provider called: no
+OPENAI_API_KEY required for a live run: yes
+```
+
+```text
+.....                                                                    [100%]
+5 passed in 1.31s
+```
+
+The hold case returns `DeferredToolRequests`. The pending tool is `draft_ticket`, the pending args are title `Printer offline`, approval requests is 1, and writes is 0.
+
+The approve case starts with writes before approval equal to 0. After `ToolApproved`, the output is `finished: drafted: Printer offline`, and writes is 1.
+
+The deny case starts with writes before denial equal to 0. After `ToolDenied`, the output is `finished: Reviewer denied the printer ticket.`, and writes stays 0.
+
+The provider case prints `openai:gpt-4.1`, says the lab model is `FunctionModel`, and says the provider was not called.
+
+Five tests pass. The hold test also checks `TestModel`: it proposes `draft_ticket` with the placeholder title `a`, and the write is still held.
+
+### Production mapping
+
+This lab keeps the held run in memory and answers it in the same process. A production review can happen minutes or hours later, so the message history and the tool call id must be stored durably before the reviewer answers. Approve only the exact call that was shown. If the arguments can change after review, the approval no longer matches the write. A denial should say why, because that message is what the model sees next. Do not treat a held request as a completed ticket. Log who approved or denied the call. A live provider still needs credentials, and a human approval does not make the model's proposed title correct.

@@ -33,6 +33,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 6, Lesson 25: Consuming MCP Tools & Resource Discovery from a Python Client](stages/stage-06/lesson-25/README.md) — build an MCP client that discovers and calls tools and resources, and [Lesson 25 cheat sheet](stages/stage-06/lesson-25/Lesson_25_Cheat_Sheet.pdf)
 - [Stage 6, Lesson 26: Loop Guards, Max-Step Budgets, Context Compaction & Preventing Infinite Tool-Call Spirals](stages/stage-06/lesson-26/README.md) — add step budgets, repeated-call detection, and context compaction, and [Lesson 26 cheat sheet](stages/stage-06/lesson-26/Lesson_26_Cheat_Sheet.pdf)
 - [Stage 7, Lesson 27: Type-Safe Agents with PydanticAI 2.x: Typed Agents, Dependency Injection & Structured Results](stages/stage-07/lesson-27/README.md) — build a typed PydanticAI agent with injected dependencies and structured results, and [Lesson 27 cheat sheet](stages/stage-07/lesson-27/Lesson_27_Cheat_Sheet.pdf)
+- [Stage 7, Lesson 28: PydanticAI Deferred Tool Approvals: Holding Write Actions for Review](stages/stage-07/lesson-28/README.md) — hold a write tool until a reviewer approves or denies it, and [Lesson 28 cheat sheet](stages/stage-07/lesson-28/Lesson_28_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy
