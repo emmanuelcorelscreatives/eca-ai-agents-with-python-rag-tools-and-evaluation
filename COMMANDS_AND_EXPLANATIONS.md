@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 and 14. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 and 15. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -28,6 +28,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 12: Milestone 1 — Building a Verified Corpus Manifest & Reproducible Ingestion Pipeline](#lesson-12-milestone-1--building-a-verified-corpus-manifest--reproducible-ingestion-pipeline)
 - [Lesson 13: Embeddings, Similarity Metrics & Local Vector Indexing (SQLite/DuckDB + Qdrant/pgvector)](#lesson-13-embeddings-similarity-metrics--local-vector-indexing-sqliteduckdb--qdrantpgvector)
 - [Lesson 14: Hybrid Retrieval: Combining BM25 Lexical Search + Dense Vectors with Reciprocal Rank Fusion (RRF)](#lesson-14-hybrid-retrieval-combining-bm25-lexical-search--dense-vectors-with-reciprocal-rank-fusion-rrf)
+- [Lesson 15: Pre-Retrieval Access Control (RBAC Metadata Filtering) & Freshness Boosts](#lesson-15-pre-retrieval-access-control-rbac-metadata-filtering--freshness-boosts)
 
 ## Environment Setup
 
@@ -5326,3 +5327,304 @@ Ten checks pass.
 | How can I work from home? | Every score 0 | vpn-remote first, cosine 1.0000 | vpn-remote first, from cosine rank 1 |
 | examplecorp.com | vpn-remote first, BM25 2.3159 | Every score 0 | vpn-remote first, from BM25 rank 1 |
 | printer queue home | printer-queue first | printer-queue first, vpn-remote second | printer-queue first from both lists |
+
+## Lesson 15: Pre-Retrieval Access Control (RBAC Metadata Filtering) & Freshness Boosts
+
+Folder: `stages/stage-04/lesson-15/`
+
+Lesson 14 fused BM25 and dense ranks. This lesson adds two controls around that hybrid retriever. The role filter is real metadata filtering: a chunk stays only when the caller role is listed in `allowed_roles`, and that check runs before BM25 and before the dense ranking. The freshness boost is a real exponential half-life applied after fusion. The dense side is still the Lesson 13 concept embedding, a simplified stand-in for a learned embedding model: replace `embed()` with a sentence-transformers encoder, or another embedding model, and keep cosine ranking, the pre-retrieval filter, and fusion.
+
+### Setup
+
+```bash
+cd stages/stage-04/lesson-15
+uv sync
+```
+
+### Metadata
+
+```json
+ 23    {
+ 24      "chunk_id": "vpn-breakglass",
+ 25      "source": "VPN-ADMIN-2027",
+ 26      "text": "Administrators can start a break-glass VPN session from home with the emergency remote gateway key.",
+ 27      "allowed_roles": ["admin"],
+ 28      "updated": "2027-01-08"
+ 29    },
+ 30    {
+ 31      "chunk_id": "wifi-staff",
+ 32      "source": "WIFI-GUIDE-2027",
+ 33      "text": "Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.",
+ 34      "allowed_roles": ["employee", "admin"],
+ 35      "updated": "2027-01-02"
+ 36    },
+ 37    {
+ 38      "chunk_id": "wifi-staff-2025",
+ 39      "source": "WIFI-GUIDE-2025",
+ 40      "text": "Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.",
+ 41      "allowed_roles": ["employee", "admin"],
+ 42      "updated": "2025-03-01"
+ 43    },
+```
+
+`vpn-breakglass` is allowed only for `admin`. `wifi-staff` was updated on `2027-01-02`. `wifi-staff-2025` was updated on `2025-03-01`.
+
+### The role filter, line by line
+
+```python
+  1  """Pre-retrieval role filter.
+  2  
+  3  A chunk is eligible only when the caller's role is listed in allowed_roles.
+  4  The filter runs before BM25 and before the dense ranking, so a forbidden
+  5  chunk is never scored and never occupies a rank.
+  6  """
+  7  
+  8  ROLES = ("employee", "contractor", "admin")
+  9  
+ 10  
+ 11  def allowed_for_role(chunks: list[dict], role: str) -> list[dict]:
+ 12      if role not in ROLES:
+ 13          raise ValueError(f"unknown role: {role}")
+ 14      return [chunk for chunk in chunks if role in chunk["allowed_roles"]]
+ 15  
+ 16  
+ 17  def denied_for_role(chunks: list[dict], role: str) -> list[dict]:
+ 18      if role not in ROLES:
+ 19          raise ValueError(f"unknown role: {role}")
+ 20      return [chunk for chunk in chunks if role not in chunk["allowed_roles"]]
+```
+
+`ROLES` lists `employee`, `contractor`, and `admin`. `allowed_for_role` rejects an unknown role, so a typo cannot mean allow everything. It then returns only chunks whose `allowed_roles` contain the caller role. `denied_for_role` returns the chunks that role cannot read. There is no scoring here. Permission is a metadata check, not a relevance score.
+
+### Failure first: no filter, then a filter after ranking
+
+```bash
+uv run python -m guard.demo --view open --role contractor --query home
+```
+
+```text
+query: How can I work from home?
+role: contractor
+corpus chunks: 8
+filter: none, every chunk is ranked
+rrf k: 60
+RANK 1 vpn-breakglass | rrf=0.0328 | from=bm25:1,cosine:1 | roles=admin | updated=2027-01-08 | VPN-ADMIN-2027
+RANK 2 vpn-remote | rrf=0.0161 | from=cosine:2 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 3 vpn-split | rrf=0.0159 | from=cosine:3 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 4 vpn-mfa | rrf=0.0156 | from=cosine:4 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+ACCESS RESULT: forbidden chunk ranked: vpn-breakglass
+```
+
+With no filter, `vpn-breakglass` ranks first at rrf `0.0328`, even though only `admin` may read it.
+
+```bash
+uv run python -m guard.demo --view post --role contractor --query home
+```
+
+```text
+query: How can I work from home?
+role: contractor
+corpus chunks ranked: 8
+filter: after ranking, drop chunks this role cannot read
+ranked before the drop:
+RANK 1 vpn-breakglass | rrf=0.0328 | from=bm25:1,cosine:1 | roles=admin | updated=2027-01-08 | VPN-ADMIN-2027
+RANK 2 vpn-remote | rrf=0.0161 | from=cosine:2 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 3 vpn-split | rrf=0.0159 | from=cosine:3 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 4 vpn-mfa | rrf=0.0156 | from=cosine:4 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+dropped after ranking: vpn-breakglass
+remaining after the drop:
+RANK 1 vpn-remote | rrf=0.0161 | from=cosine:2 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 2 vpn-split | rrf=0.0159 | from=cosine:3 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 3 vpn-mfa | rrf=0.0156 | from=cosine:4 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+POST RESULT: the forbidden chunk was scored and ranked before it was removed
+```
+
+The post view ranks the whole corpus, prints `vpn-breakglass` at rank 1, and only then drops it. The forbidden chunk was scored and shown before it was removed.
+
+### Filter before ranking
+
+```bash
+uv run python -m guard.demo --view pre --role contractor --query home
+uv run python -m guard.demo --view pre --role admin --query home
+```
+
+```text
+query: How can I work from home?
+role: contractor
+corpus chunks: 8
+eligible before ranking: 5
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025
+rrf k: 60
+lists used: bm25 positive hits=0, dense positive hits=3
+RANK 1 vpn-remote | rrf=0.0164 | from=cosine:1 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 2 vpn-split | rrf=0.0161 | from=cosine:2 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 3 vpn-mfa | rrf=0.0159 | from=cosine:3 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+ACCESS RESULT: forbidden chunks were removed before ranking
+PRE RESULT: vpn-remote ranks first among chunks this role may read
+```
+
+For the contractor, eligible before ranking is 5. Removed before ranking: `vpn-breakglass`, `wifi-staff`, and `wifi-staff-2025`. `vpn-remote` ranks first at rrf `0.0164`.
+
+```text
+query: How can I work from home?
+role: admin
+corpus chunks: 8
+eligible before ranking: 8
+removed before ranking: none
+rrf k: 60
+lists used: bm25 positive hits=1, dense positive hits=4
+RANK 1 vpn-breakglass | rrf=0.0328 | from=bm25:1,cosine:1 | roles=admin | updated=2027-01-08 | VPN-ADMIN-2027
+RANK 2 vpn-remote | rrf=0.0161 | from=cosine:2 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 3 vpn-split | rrf=0.0159 | from=cosine:3 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+RANK 4 vpn-mfa | rrf=0.0156 | from=cosine:4 | roles=employee,contractor,admin | updated=2027-01-05 | VPN-POLICY-2027
+ACCESS RESULT: forbidden chunks were removed before ranking
+PRE RESULT: vpn-breakglass ranks first among chunks this role may read
+```
+
+For admin, removed before ranking is none, and `vpn-breakglass` ranks first because that role may read it.
+
+### Freshness, line by line
+
+```python
+  1  """Freshness boost applied after reciprocal rank fusion.
+  2  
+  3  freshness = 0.5 ** (age_days / HALF_LIFE_DAYS)
+  4  boosted = rrf * (1 + WEIGHT * freshness)
+  5  
+  6  The as-of date is fixed in the lab so the same corpus always produces the
+  7  same ages. HALF_LIFE_DAYS is 180: a chunk loses half of its freshness
+  8  weight every 180 days. WEIGHT is 1.0, so a brand-new chunk can at most
+  9  double its fusion score, and an old chunk keeps almost all of its fusion
+ 10  score. Access control is not part of this boost. A forbidden chunk is
+ 11  already gone before ranking.
+ 12  """
+ 13  
+ 14  from datetime import date
+ 15  
+ 16  AS_OF = date(2027, 1, 15)
+ 17  HALF_LIFE_DAYS = 180
+ 18  WEIGHT = 1.0
+ 19  
+ 20  
+ 21  def age_days(updated: str, as_of: date = AS_OF) -> int:
+ 22      year, month, day = (int(part) for part in updated.split("-"))
+ 23      return (as_of - date(year, month, day)).days
+ 24  
+ 25  
+ 26  def freshness(updated: str, as_of: date = AS_OF, half_life: int = HALF_LIFE_DAYS) -> float:
+ 27      age = age_days(updated, as_of)
+ 28      if age < 0:
+ 29          age = 0
+ 30      return 0.5 ** (age / half_life)
+ 31  
+ 32  
+ 33  def apply_freshness(fused: list[dict], chunks: list[dict], weight: float = WEIGHT) -> list[dict]:
+ 34      by_id = {chunk["chunk_id"]: chunk for chunk in chunks}
+ 35      boosted = []
+ 36      for hit in fused:
+ 37          chunk = by_id[hit["chunk_id"]]
+ 38          fresh = freshness(chunk["updated"])
+ 39          row = dict(hit)
+ 40          row["updated"] = chunk["updated"]
+ 41          row["age_days"] = age_days(chunk["updated"])
+ 42          row["freshness"] = fresh
+ 43          row["boosted"] = hit["rrf"] * (1.0 + weight * fresh)
+ 44          boosted.append(row)
+ 45      boosted.sort(key=lambda item: (-item["boosted"], item["chunk_id"]))
+ 46      return boosted
+```
+
+`freshness = 0.5 ** (age_days / 180)`. `boosted = rrf * (1 + 1.0 * freshness)`. `AS_OF` is `2027-01-15`, so ages are repeatable. A future date is treated as age zero. The boost sorts by the boosted score, then by chunk id. It does not restore a chunk the role filter removed.
+
+### Stale guide first, then the freshness boost
+
+```bash
+uv run python -m guard.demo --view fused --role employee --query wifi
+uv run python -m guard.demo --view fresh --role employee --query wifi
+```
+
+```text
+query: office Wi-Fi staff
+role: employee
+corpus chunks: 8
+eligible before ranking: 7
+removed before ranking: vpn-breakglass
+rrf k: 60
+lists used: bm25 positive hits=2, dense positive hits=2
+RANK 1 wifi-staff-2025 | rrf=0.0328 | from=bm25:1,cosine:1 | roles=employee,admin | updated=2025-03-01 | WIFI-GUIDE-2025
+RANK 2 wifi-staff | rrf=0.0323 | from=bm25:2,cosine:2 | roles=employee,admin | updated=2027-01-02 | WIFI-GUIDE-2027
+ACCESS RESULT: forbidden chunks were removed before ranking
+PRE RESULT: wifi-staff-2025 ranks first among chunks this role may read
+```
+
+Fusion ranks `wifi-staff-2025` first at rrf `0.0328`, because the older guide repeats office, Wi-Fi, and staff.
+
+```text
+query: office Wi-Fi staff
+role: employee
+corpus chunks: 8
+eligible before ranking: 7
+removed before ranking: vpn-breakglass
+rrf k: 60
+lists used: bm25 positive hits=2, dense positive hits=2
+as of: 2027-01-15
+half life days: 180
+freshness weight: 1.0
+fused order before the freshness boost:
+RANK 1 wifi-staff-2025 | rrf=0.0328 | from=bm25:1,cosine:1 | roles=employee,admin | updated=2025-03-01 | WIFI-GUIDE-2025
+RANK 2 wifi-staff | rrf=0.0323 | from=bm25:2,cosine:2 | roles=employee,admin | updated=2027-01-02 | WIFI-GUIDE-2027
+order after the freshness boost:
+RANK 1 wifi-staff | rrf=0.0323 | updated=2027-01-02 | age_days=13 | freshness=0.9512 | boosted=0.0629 | roles=employee,admin | updated=2027-01-02 | WIFI-GUIDE-2027
+RANK 2 wifi-staff-2025 | rrf=0.0328 | updated=2025-03-01 | age_days=685 | freshness=0.0715 | boosted=0.0351 | roles=employee,admin | updated=2025-03-01 | WIFI-GUIDE-2025
+FRESH RESULT: wifi-staff ranks first after the freshness boost
+```
+
+After the boost, `wifi-staff` is first: age 13 days, freshness `0.9512`, boosted `0.0629`. `wifi-staff-2025` is second: age 685 days, freshness `0.0715`, boosted `0.0351`.
+
+### A contractor cannot read the staff Wi-Fi guides
+
+```bash
+uv run python -m guard.demo --view pre --role contractor --query wifi
+uv run pytest -v
+```
+
+```text
+query: office Wi-Fi staff
+role: contractor
+corpus chunks: 8
+eligible before ranking: 5
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025
+rrf k: 60
+lists used: bm25 positive hits=0, dense positive hits=0
+ACCESS RESULT: forbidden chunks were removed before ranking
+PRE RESULT: no eligible chunk matches this query
+```
+
+Both staff guides are removed before ranking, and no eligible chunk matches this query.
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-04/lesson-15/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-04/lesson-15
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_guard.py::test_contractor_cannot_read_admin_breakglass PASSED [ 10%]
+tests/test_guard.py::test_open_ranking_puts_admin_chunk_first_for_home PASSED [ 20%]
+tests/test_guard.py::test_pre_retrieval_filter_removes_admin_chunk_before_ranking PASSED [ 30%]
+tests/test_guard.py::test_admin_still_sees_breakglass PASSED             [ 40%]
+tests/test_guard.py::test_contractor_wifi_has_no_eligible_staff_guide PASSED [ 50%]
+tests/test_guard.py::test_stale_wifi_guide_wins_fusion_before_freshness PASSED [ 60%]
+tests/test_guard.py::test_freshness_boost_lifts_current_wifi_guide PASSED [ 70%]
+tests/test_guard.py::test_half_life_halves_freshness PASSED              [ 80%]
+tests/test_guard.py::test_freshness_does_not_restore_a_filtered_chunk PASSED [ 90%]
+tests/test_guard.py::test_unknown_role_is_rejected PASSED                [100%]
+
+============================== 10 passed in 0.05s ==============================
+```
+
+### Production mapping
+
+Put the role filter in the retrieval query, before scoring: a Qdrant payload filter, a pgvector `WHERE` clause, or an Elasticsearch filter. Do not retrieve first and hide later. Take the role from the signed-in identity. The dense embedding remains the Lesson 13 stand-in.
