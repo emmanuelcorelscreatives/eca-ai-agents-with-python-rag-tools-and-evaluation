@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 and 17. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -30,6 +30,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 14: Hybrid Retrieval: Combining BM25 Lexical Search + Dense Vectors with Reciprocal Rank Fusion (RRF)](#lesson-14-hybrid-retrieval-combining-bm25-lexical-search--dense-vectors-with-reciprocal-rank-fusion-rrf)
 - [Lesson 15: Pre-Retrieval Access Control (RBAC Metadata Filtering) & Freshness Boosts](#lesson-15-pre-retrieval-access-control-rbac-metadata-filtering--freshness-boosts)
 - [Lesson 16: Cross-Encoder Reranking: Reordering Candidates for Precision](#lesson-16-cross-encoder-reranking-reordering-candidates-for-precision)
+- [Lesson 17: Query Rewriting, Multi-Query Expansion & Diagnosing Why Retrieval Missed the Right Chunk](#lesson-17-query-rewriting-multi-query-expansion--diagnosing-why-retrieval-missed-the-right-chunk)
 
 ## Environment Setup
 
@@ -5928,3 +5929,341 @@ tests/test_rerank.py::test_unknown_role_is_rejected PASSED               [100%]
 ### Production mapping
 
 A learned cross-encoder scores the concatenated query and passage, once per candidate. Retrieve a shortlist first, often 20 to 100 candidates, then rerank only that shortlist. Do not send chunks the role filter removed. Do not cut the shortlist so small that the answering chunk never arrives. Reranking improves precision. It does not repair a recall miss.
+
+## Lesson 17: Query Rewriting, Multi-Query Expansion & Diagnosing Why Retrieval Missed the Right Chunk
+
+Folder: `stages/stage-04/lesson-17/`
+
+This lesson closes Stage 4. It builds on Lesson 14 hybrid retrieval, Lesson 15 access control and freshness, and Lesson 16 reranking. A contractor asks `Can a contractor borrow a spare computer?`. The answering chunk, `laptop-loaner`, uses different words: temporary workers, loaner laptops, and equipment forms. The original result list does not contain it. The first result is `laptop-request-log`, which repeats contractor, spare, and computer, but only says the help desk logs the request.
+
+Reranking cannot recover a chunk that never reached the shortlist. The rewrite maps the user's words onto the policy vocabulary. Multi-query expansion keeps the original query, adds the rewrite and a short policy phrase, and fuses the ranked lists with reciprocal rank fusion. The diagnosis checklist says why the right chunk was missed.
+
+The rewrite is a deterministic replacement table, not a language model. A production system would replace `rewrite_query()` with a local model or an API call that proposes rewrites, and keep the role filter, retrieval, multi-query fusion, and the diagnosis checklist.
+
+### Setup
+
+```bash
+cd stages/stage-04/lesson-17
+uv sync
+```
+
+### The new chunks
+
+```json
+108    {
+109      "chunk_id": "laptop-loaner",
+110      "source": "EQUIPMENT-2027",
+111      "text": "Temporary workers receive loaner laptops only after signing equipment forms.",
+112      "allowed_roles": [
+113        "employee",
+114        "contractor",
+115        "admin"
+116      ],
+117      "updated": "2027-01-06"
+118    },
+119    {
+120      "chunk_id": "laptop-request-log",
+121      "source": "EQUIPMENT-HELPDESK-2027",
+122      "text": "Contractor requests for a spare computer are logged by the help desk.",
+123      "allowed_roles": [
+124        "employee",
+125        "contractor",
+126        "admin"
+127      ],
+128      "updated": "2027-01-07"
+129    },
+130    {
+131      "chunk_id": "laptop-admin-stock",
+132      "source": "EQUIPMENT-ADMIN-2027",
+133      "text": "Administrators keep the loaner laptop stock list and approve equipment exceptions.",
+134      "allowed_roles": [
+135        "admin"
+136      ],
+137      "updated": "2027-01-08"
+138    }
+```
+
+`laptop-loaner` is the equipment rule, and employee, contractor, and admin may read it. `laptop-request-log` is the help desk note that shares the user's words. `laptop-admin-stock` is an administrator stock list, and only admin may read it.
+
+### The original query misses the loaner rule
+
+```bash
+uv run python -m rewrite.demo --view original --role contractor
+```
+
+```text
+query: Can a contractor borrow a spare computer?
+role: contractor
+corpus chunks: 13
+eligible before ranking: 9
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025, laptop-admin-stock
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+ORIGINAL 1 laptop-request-log | boosted=0.0323 | from=bm25:1 | Contractor requests for a spare computer are logged by the help desk.
+ORIGINAL 2 wifi-visitor | boosted=0.0310 | from=bm25:3 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+ORIGINAL 3 printer-queue | boosted=0.0291 | from=bm25:2 | If a print job stays in the queue, cancel that job or restart the print spooler.
+ORIGINAL RESULT: laptop-loaner is absent from the original result list
+ORIGINAL RESULT: laptop-request-log is first for the original query
+```
+
+The corpus has 13 chunks. Eligible before ranking is 9. Removed before ranking is `vpn-breakglass`, `wifi-staff`, `wifi-staff-2025`, and `laptop-admin-stock`. Original 1 is `laptop-request-log`, boosted 0.0323. `laptop-loaner` is absent from the original result list.
+
+### Reranking cannot recover the missing chunk
+
+```bash
+uv run python -m rewrite.demo --view rerank --role contractor
+```
+
+```text
+query: Can a contractor borrow a spare computer?
+role: contractor
+corpus chunks: 13
+eligible before ranking: 9
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025, laptop-admin-stock
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+candidate order before reranking:
+CANDIDATE 1 laptop-request-log | boosted=0.0323 | from=bm25:1 | Contractor requests for a spare computer are logged by the help desk.
+CANDIDATE 2 wifi-visitor | boosted=0.0310 | from=bm25:3 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+CANDIDATE 3 printer-queue | boosted=0.0291 | from=bm25:2 | If a print job stays in the queue, cancel that job or restart the print spooler.
+order after cross-encoder reranking:
+RERANK 1 laptop-request-log | pair_score=3.0 | was_candidate=1 | Contractor requests for a spare computer are logged by the help desk.
+RERANK 2 wifi-visitor | pair_score=0.0 | was_candidate=2 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+RERANK 3 printer-queue | pair_score=0.0 | was_candidate=3 | If a print job stays in the queue, cancel that job or restart the print spooler.
+RERANK RESULT: laptop-loaner is still absent, because reranking only reorders the shortlist
+```
+
+After reranking, `laptop-request-log` is still first, pair score 3.0. The rerank result says `laptop-loaner` is still absent, because reranking only reorders the shortlist.
+
+### The rewrite table, line by line
+
+```python
+  1  """Deterministic query rewriting and multi-query expansion.
+  2  
+  3  The user asks in everyday words. The policy uses different words.
+  4  A rewrite maps the user's wording onto the vocabulary of the documents,
+  5  then the same Lesson 16 pipeline retrieves again.
+  6  
+  7  This lab uses a small replacement table, not a language model.
+  8  A production system would replace rewrite_query() with a local model or
+  9  an API call that proposes rewrites, and keep the role filter, retrieval,
+ 10  multi-query fusion, and the diagnosis checklist.
+ 11  
+ 12  Replacements for the spare-computer question:
+ 13  - contractor -> temporary worker
+ 14  - borrow -> receive
+ 15  - spare computer -> loaner laptop
+ 16  
+ 17  Multi-query expansion keeps the original query and adds the rewrite plus
+ 18  a short policy-vocabulary query. Each query is retrieved separately.
+ 19  The ranked lists are fused with reciprocal rank fusion, so a chunk that
+ 20  one wording missed can still rise when another wording finds it.
+ 21  """
+```
+
+The docstring says the user asks in everyday words and the policy uses different words. The rewrite maps the user's wording onto the vocabulary of the documents, then the same Lesson 16 pipeline retrieves again.
+
+```python
+ 29  ORIGINAL = "Can a contractor borrow a spare computer?"
+ 30  EXPECTED = "laptop-loaner"
+ 31  
+ 32  REPLACEMENTS = (
+ 33      ("spare computer", "loaner laptop"),
+ 34      ("contractor", "temporary worker"),
+ 35      ("borrow", "receive"),
+ 36  )
+ 37  
+ 38  EXPANSIONS = {
+ 39      "spare": (
+ 40          ORIGINAL,
+ 41          "Can a temporary worker receive a loaner laptop?",
+ 42          "loaner laptop equipment form",
+ 43      ),
+ 44  }
+ 45  
+ 46  
+ 47  def rewrite_query(query: str) -> tuple[str, list[str]]:
+ 48      rewritten = query
+ 49      applied = []
+ 50      lowered = rewritten.lower()
+ 51      for source, target in REPLACEMENTS:
+ 52          if source in lowered:
+ 53              start = lowered.index(source)
+ 54              rewritten = rewritten[:start] + target + rewritten[start + len(source):]
+ 55              lowered = rewritten.lower()
+ 56              applied.append(f"{source} -> {target}")
+ 57      return rewritten, applied
+```
+
+`ORIGINAL` is the spare computer question. `EXPECTED` is `laptop-loaner`. `REPLACEMENTS` changes `spare computer` to `loaner laptop`, `contractor` to `temporary worker`, and `borrow` to `receive`. The longer phrase is replaced first. `EXPANSIONS` keeps the original query, the rewritten question, and `loaner laptop equipment form`.
+
+`rewrite_query()` copies the query, lowercases a working copy, and walks the replacement table. When a source phrase is present, it replaces that span and records the replacement. It returns the rewritten query and the replacements that applied. `retrieve()` then runs the role filter, BM25, the dense ranking, reciprocal rank fusion, and the freshness boost.
+
+### The rewritten query finds the loaner rule
+
+```bash
+uv run python -m rewrite.demo --view rewrite --role contractor
+```
+
+```text
+original query: Can a contractor borrow a spare computer?
+replacements: spare computer -> loaner laptop; contractor -> temporary worker; borrow -> receive
+rewritten query: Can a temporary worker receive a loaner laptop?
+query: Can a temporary worker receive a loaner laptop?
+role: contractor
+corpus chunks: 13
+eligible before ranking: 9
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025, laptop-admin-stock
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+REWRITE 1 laptop-loaner | boosted=0.0322 | from=bm25:1 | Temporary workers receive loaner laptops only after signing equipment forms.
+REWRITE 2 laptop-request-log | boosted=0.0318 | from=bm25:2 | Contractor requests for a spare computer are logged by the help desk.
+REWRITE 3 wifi-visitor | boosted=0.0305 | from=bm25:4 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+REWRITE 4 printer-queue | boosted=0.0287 | from=bm25:3 | If a print job stays in the queue, cancel that job or restart the print spooler.
+REWRITE RESULT: laptop-loaner is rank 1 for the rewritten query
+```
+
+The rewritten query is `Can a temporary worker receive a loaner laptop?`. Rewrite 1 is `laptop-loaner`, boosted 0.0322.
+
+### Multi-query expansion
+
+```bash
+uv run python -m rewrite.demo --view multi --role contractor
+```
+
+```text
+query: Can a contractor borrow a spare computer?
+role: contractor
+corpus chunks: 13
+eligible before ranking: 9
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025, laptop-admin-stock
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+q1: Can a contractor borrow a spare computer?
+  laptop-loaner absent
+  first: laptop-request-log
+q2: Can a temporary worker receive a loaner laptop?
+  laptop-loaner rank 1
+  first: laptop-loaner
+q3: loaner laptop equipment form
+  laptop-loaner rank 1
+  first: laptop-loaner
+multi-query fusion:
+MULTI 1 laptop-loaner | rrf=0.0328 | from=q2:1,q3:1 | Temporary workers receive loaner laptops only after signing equipment forms.
+MULTI 2 laptop-request-log | rrf=0.0325 | from=q1:1,q2:2 | Contractor requests for a spare computer are logged by the help desk.
+MULTI 3 wifi-visitor | rrf=0.0320 | from=q1:2,q2:3 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+MULTI 4 printer-queue | rrf=0.0315 | from=q1:3,q2:4 | If a print job stays in the queue, cancel that job or restart the print spooler.
+MULTI RESULT: laptop-loaner ranks first after multi-query fusion
+```
+
+q1 is the original question, and `laptop-loaner` is absent. q2 and q3 each put `laptop-loaner` at rank 1. After fusion, MULTI 1 is `laptop-loaner`, rrf 0.0328, from q2 rank 1 and q3 rank 1. MULTI 2 is `laptop-request-log`, rrf 0.0325.
+
+### The diagnosis checklist
+
+```python
+  1  """Retrieval-failure diagnosis checklist.
+  2  
+  3  When the right chunk is missing, do not guess. Check these causes in order:
+  4  
+  5  1. corpus: is the expected chunk in the corpus at all?
+  6  2. access: did the role filter remove it before ranking?
+  7  3. vocabulary: does the original query share any content terms with it?
+  8  4. retrieved: is it absent from the original result list?
+  9  5. cutoff: was it retrieved, but dropped by the candidate cutoff?
+ 10  6. lookalike: did another chunk share the user's words and take rank 1?
+ 11  7. rewrite: does the rewritten query retrieve the expected chunk?
+ 12  
+ 13  The first failing cause that explains the miss is the diagnosis.
+ 14  A missing chunk is a recall problem. Reranking cannot repair it,
+ 15  because the reranker only reorders chunks it receives.
+ 16  """
+```
+
+The checklist checks, in order: corpus, access, vocabulary, retrieved, cutoff, lookalike, and rewrite. The first failing cause that explains the miss is the diagnosis.
+
+```bash
+uv run python -m rewrite.demo --view diagnose --role contractor
+```
+
+```text
+original query: Can a contractor borrow a spare computer?
+role: contractor
+expected chunk: laptop-loaner
+CHECK 1 corpus: laptop-loaner is in the corpus
+CHECK 2 access: laptop-loaner is eligible for this role
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025, laptop-admin-stock
+CHECK 3 vocabulary: original query shares content terms with laptop-loaner: none
+CHECK 4 retrieved: laptop-loaner is absent from the original result list
+CHECK 5 cutoff: not the cause, because the chunk was not retrieved
+CHECK 6 lookalike: laptop-request-log is first and shares computer,contractor,spare
+rewritten query: Can a temporary worker receive a loaner laptop?
+CHECK 7 rewrite: rewritten query retrieves laptop-loaner at rank 1
+DIAGNOSIS RESULT: vocabulary mismatch
+```
+
+`laptop-loaner` is in the corpus and eligible for the contractor. The original query shares no content terms with it, and it is absent from the original result list. The cutoff is not the cause, because the chunk was not retrieved. `laptop-request-log` is first and shares computer, contractor, and spare. The rewritten query retrieves `laptop-loaner` at rank 1. The diagnosis result is vocabulary mismatch.
+
+### An admin stock list can tie the answer
+
+```bash
+uv run python -m rewrite.demo --view multi --role admin
+uv run python -m rewrite.demo --view diagnose --role admin
+uv run pytest -v
+```
+
+```text
+query: Can a contractor borrow a spare computer?
+role: admin
+corpus chunks: 13
+eligible before ranking: 13
+removed before ranking: none
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+q1: Can a contractor borrow a spare computer?
+  laptop-loaner absent
+  first: laptop-request-log
+q2: Can a temporary worker receive a loaner laptop?
+  laptop-loaner rank 1
+  first: laptop-loaner
+q3: loaner laptop equipment form
+  laptop-loaner rank 2
+  first: laptop-admin-stock
+multi-query fusion:
+MULTI 1 laptop-admin-stock | rrf=0.0325 | from=q2:2,q3:1 | Administrators keep the loaner laptop stock list and approve equipment exceptions.
+MULTI 2 laptop-loaner | rrf=0.0325 | from=q2:1,q3:2 | Temporary workers receive loaner laptops only after signing equipment forms.
+MULTI 3 laptop-request-log | rrf=0.0320 | from=q1:1,q2:4 | Contractor requests for a spare computer are logged by the help desk.
+MULTI 4 vpn-breakglass | rrf=0.0320 | from=q1:2,q2:3 | Administrators can start a break-glass VPN session from home with the emergency remote gateway key.
+MULTI 5 wifi-visitor | rrf=0.0313 | from=q1:3,q2:5 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+MULTI RESULT: laptop-loaner is rank 2 after multi-query fusion
+```
+
+For admin, MULTI 1 is `laptop-admin-stock` and MULTI 2 is `laptop-loaner`. Both have rrf 0.0325. The tie breaks by chunk id, so the stock list comes first. The multi result says `laptop-loaner` is rank 2 after multi-query fusion.
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-04/lesson-17/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-04/lesson-17
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 8 items
+
+tests/test_rewrite.py::test_original_query_misses_the_loaner_rule PASSED [ 12%]
+tests/test_rewrite.py::test_reranker_cannot_recover_the_missing_chunk PASSED [ 25%]
+tests/test_rewrite.py::test_rewrite_maps_spare_computer_to_loaner_laptop PASSED [ 37%]
+tests/test_rewrite.py::test_rewritten_query_retrieves_the_loaner_rule_first PASSED [ 50%]
+tests/test_rewrite.py::test_multi_query_fusion_puts_the_loaner_rule_first PASSED [ 62%]
+tests/test_rewrite.py::test_diagnosis_names_vocabulary_mismatch PASSED   [ 75%]
+tests/test_rewrite.py::test_contractor_cannot_read_admin_stock_but_that_is_not_the_miss PASSED [ 87%]
+tests/test_rewrite.py::test_unknown_role_is_rejected PASSED              [100%]
+
+============================== 8 passed in 0.06s ===============================
+```
+
+### Stage 4 mini-challenge
+
+The challenge is in `stages/stage-04/lesson-17/challenge/`. A contractor asks `Why is my printout stuck?`. `printer-queue` is absent from that original result list. Rewrite the question toward `print job stays in the queue`. The worked answer is in `stages/stage-04/lesson-17/solution/`.
+
+### Production mapping
+
+A production rewriter is often a small language model prompt that proposes one rewrite or several paraphrases. Keep the original query in the expansion, because a rewrite can drift and drop a constraint, a product name, or a negation. Fuse the lists, then rerank the fused shortlist. Do not rewrite a query in a way that asks for a chunk the role cannot read. Log the original query, the rewrites, and the diagnosis. Each extra query is another retrieval. When two chunks share the same fusion score, a stable tie break can put a related admin note ahead of the rule the user needed.
