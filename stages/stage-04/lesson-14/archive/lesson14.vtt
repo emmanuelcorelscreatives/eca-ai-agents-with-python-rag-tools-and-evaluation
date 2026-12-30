@@ -1,0 +1,774 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.960
+The same help desk question comes back:
+
+2
+00:00:02.740 --> 00:00:03.820
+how can I work from home?
+
+3
+00:00:04.640 --> 00:00:08.960
+This time the search is BM25, a real lexical ranker.
+
+4
+00:00:09.720 --> 00:00:13.840
+It scores shared terms, and it rewards a rare term more than a common one.
+
+5
+00:00:14.660 --> 00:00:16.820
+Every chunk still scores 0.0000.
+
+6
+00:00:18.540 --> 00:00:21.080
+The printed order is only a tie break by chunk id,
+
+7
+00:00:21.880 --> 00:00:25.620
+so printer-queue sits at rank 1 even though it matched nothing.
+
+8
+00:00:26.520 --> 00:00:28.900
+The VPN remote access rule is still in the corpus.
+
+9
+00:00:29.800 --> 00:00:34.860
+BM25 cannot rank it, because the question says home and the rule says VPN.
+
+10
+00:00:35.760 --> 00:00:37.920
+Lexical search fails on the paraphrase.
+
+11
+00:00:38.440 --> 00:00:42.020
+Dense search, from the previous lesson, can still find that rule.
+
+12
+00:00:42.800 --> 00:00:44.380
+This lesson builds hybrid retrieval:
+
+13
+00:00:45.300 --> 00:00:49.180
+BM25, the dense ranking, and reciprocal rank fusion.
+
+14
+00:00:49.820 --> 00:00:50.520
+Welcome back.
+
+15
+00:00:51.300 --> 00:00:56.880
+I am Emmanuel Corels, and this is Lesson 14 of AI Agents with Python 2027.
+
+16
+00:00:57.760 --> 00:01:03.480
+The lab lives in the course repository, in stages, stage 04, lesson 14.
+
+17
+00:01:04.340 --> 00:01:06.860
+It reuses the same six chunks from Lesson 13:
+
+18
+00:01:07.160 --> 00:01:11.560
+three VPN rules, two Wi-Fi notes, and one printer note.
+
+19
+00:01:12.400 --> 00:01:16.600
+You will run two searches that fail in opposite ways, then fuse their ranks.
+
+20
+00:01:17.540 --> 00:01:22.460
+BM25 is implemented here with the Okapi formula, including term frequency,
+
+21
+00:01:23.320 --> 00:01:26.120
+inverse document frequency, and length normalization.
+
+22
+00:01:26.880 --> 00:01:28.100
+It is not a stand-in.
+
+23
+00:01:28.680 --> 00:01:31.680
+The dense side is the Lesson 13 concept embedding.
+
+24
+00:01:32.180 --> 00:01:35.580
+That part is a simplified stand-in for a learned embedding model,
+
+25
+00:01:36.160 --> 00:01:38.320
+and we will say exactly how it maps to one.
+
+26
+00:01:39.360 --> 00:01:41.340
+Reciprocal rank fusion is the real formula:
+
+27
+00:01:42.120 --> 00:01:45.420
+one divided by k plus the rank, summed across the lists.
+
+28
+00:01:46.160 --> 00:01:51.940
+By the end, a paraphrase and an exact hostname both return the VPN remote access
+chunk first.
+
+29
+00:01:52.500 --> 00:01:54.880
+Watch the opposite failure before we fuse anything.
+
+30
+00:01:55.840 --> 00:01:58.960
+The first command runs BM25 on the home question.
+
+31
+00:02:00.020 --> 00:02:02.400
+The query line repeats how can I work from home.
+
+32
+00:02:03.360 --> 00:02:09.360
+Each rank line shows bm25 equals 0.0000 and matched equals none.
+
+33
+00:02:10.240 --> 00:02:15.700
+The last line says every chunk scores 0, so lexical search cannot rank the
+paraphrase.
+
+34
+00:02:16.460 --> 00:02:20.540
+Now change the question to an exact hostname, examplecorp.com.
+
+35
+00:02:21.180 --> 00:02:30.540
+BM25 ranks vpn-remote first, with bm25 2.3159, because that chunk contains both
+examplecorp and com.
+
+36
+00:02:31.200 --> 00:02:37.980
+wifi-staff is second, at 0.9278, because the staff network name contains
+ExampleCorp.
+
+37
+00:02:38.600 --> 00:02:41.040
+The dense view of that same hostname is the reverse.
+
+38
+00:02:41.820 --> 00:02:44.560
+Every cosine is 0.0000.
+
+39
+00:02:44.980 --> 00:02:48.300
+The concept list knows vpn, home, split, and printer,
+
+40
+00:02:49.020 --> 00:02:51.640
+but it has no dimension for examplecorp or com.
+
+41
+00:02:52.260 --> 00:02:57.660
+The last line says every chunk scores 0, so the concept vector cannot see this exact
+hostname.
+
+42
+00:02:58.420 --> 00:02:59.420
+One search misses meaning.
+
+43
+00:03:00.200 --> 00:03:01.560
+The other misses an exact string.
+
+44
+00:03:02.220 --> 00:03:05.120
+Hybrid retrieval keeps whichever list actually has evidence.
+
+45
+00:03:05.860 --> 00:03:08.320
+Think of two judges marking the same stack of papers.
+
+46
+00:03:09.340 --> 00:03:13.060
+One judge only gives credit when the paper uses the same words as the question.
+
+47
+00:03:13.640 --> 00:03:19.760
+If the question says home and the paper says VPN, that judge writes zero on every
+paper.
+
+48
+00:03:20.660 --> 00:03:22.580
+The other judge groups papers by topic.
+
+49
+00:03:23.220 --> 00:03:28.340
+Home and VPN land in the same topic, so that judge can put the remote access rule
+first.
+
+50
+00:03:29.140 --> 00:03:35.660
+But if the question is a hostname, the topic judge has no topic for those letters,
+and every paper gets zero again.
+
+51
+00:03:36.320 --> 00:03:42.740
+You do not average the two marks, because a BM25 score and a cosine score are not on
+the same scale.
+
+52
+00:03:43.060 --> 00:03:45.120
+You look at the place each judge gave.
+
+53
+00:03:45.740 --> 00:03:47.760
+First place is worth more than second place.
+
+54
+00:03:48.480 --> 00:03:51.740
+A judge who wrote zero on every paper is not asked to assign places.
+
+55
+00:03:52.520 --> 00:03:54.060
+That is reciprocal rank fusion.
+
+56
+00:03:54.840 --> 00:03:56.260
+The design has three pieces.
+
+57
+00:03:57.180 --> 00:03:57.500
+First,
+
+58
+00:03:58.400 --> 00:04:02.000
+BM25 turns the query and each chunk into tokens,
+
+59
+00:04:02.800 --> 00:04:06.540
+counts how often each query term appears, and scores the chunk.
+
+60
+00:04:07.420 --> 00:04:07.800
+Second,
+
+61
+00:04:07.800 --> 00:04:13.620
+the dense ranker embeds the query and each chunk, then sorts by cosine similarity.
+
+62
+00:04:14.360 --> 00:04:14.800
+Third,
+
+63
+00:04:15.720 --> 00:04:20.240
+fusion reads the two ordered lists. It ignores any hit whose own score is zero.
+
+64
+00:04:20.940 --> 00:04:24.960
+For each remaining hit, it adds one divided by 60 plus the rank.
+
+65
+00:04:25.660 --> 00:04:28.380
+Rank 1 adds about 0.0164.
+
+66
+00:04:29.220 --> 00:04:34.580
+A chunk that is first in both lists adds that amount twice, about 0.0328.
+
+67
+00:04:35.380 --> 00:04:39.540
+The constant 60 is the usual default from the reciprocal rank fusion paper,
+
+68
+00:04:40.260 --> 00:04:43.960
+and it is the usual default in Elasticsearch and OpenSearch hybrid search.
+
+69
+00:04:44.720 --> 00:04:49.860
+Because fusion uses the rank, a huge BM25 score cannot drown a cosine score.
+
+70
+00:04:50.460 --> 00:04:51.460
+Only the order matters.
+
+71
+00:04:52.320 --> 00:04:57.420
+Open the BM25 file from the lesson folder, lines 1 through 33.
+
+72
+00:04:58.300 --> 00:05:02.880
+The imports bring in math for the logarithm, a regular expression for tokens,
+
+73
+00:05:03.600 --> 00:05:05.000
+and Counter for term counts.
+
+74
+00:05:05.860 --> 00:05:09.320
+K1 is 1.5 and B is 0.75.
+
+75
+00:05:10.280 --> 00:05:12.580
+Those are the Lucene and Elasticsearch defaults.
+
+76
+00:05:13.480 --> 00:05:17.300
+K1 controls how quickly extra repeats of a term stop adding score.
+
+77
+00:05:18.080 --> 00:05:20.620
+B controls how much a long chunk is penalized.
+
+78
+00:05:21.500 --> 00:05:27.840
+The tokenizer lowercases the text, turns wi-fi into wifi, and keeps runs of letters
+and digits.
+
+79
+00:05:28.680 --> 00:05:32.440
+That is why examplecorp.com becomes examplecorp and com.
+
+80
+00:05:32.880 --> 00:05:35.320
+The idf function is the Lucene form:
+
+81
+00:05:36.000 --> 00:05:43.420
+the log of 1 plus N minus the document frequency plus 0.5, divided by the document
+frequency plus 0.5.
+
+82
+00:05:43.720 --> 00:05:48.000
+Adding 1 keeps the weight positive, even if a term appears in every chunk.
+
+83
+00:05:48.700 --> 00:05:50.820
+Lines 34 through 60 score the chunks.
+
+84
+00:05:51.660 --> 00:05:56.600
+The code builds the token list for each chunk, counts the documents, and computes
+the average length.
+
+85
+00:05:57.120 --> 00:06:02.540
+For each query term that appears in a chunk, it adds the inverse document frequency
+times the saturated
+
+86
+00:06:02.540 --> 00:06:03.200
+term frequency.
+
+87
+00:06:04.000 --> 00:06:06.840
+The numerator is the frequency times K1 plus 1.
+
+88
+00:06:07.360 --> 00:06:13.120
+The denominator is the frequency plus K1 times 1 minus B plus B times the chunk
+length over the
+
+89
+00:06:13.120 --> 00:06:19.020
+average length. A term that is missing adds nothing. The list is sorted by score,
+highest first,
+
+90
+00:06:19.640 --> 00:06:21.140
+and ties fall back to chunk id.
+
+91
+00:06:21.820 --> 00:06:26.440
+That tie break is why printer-queue appeared first when every BM25 score was zero.
+
+92
+00:06:26.980 --> 00:06:28.200
+It is not a relevance judgment.
+
+93
+00:06:28.880 --> 00:06:30.440
+Now open the fusion file.
+
+94
+00:06:30.440 --> 00:06:32.160
+The comment states the formula:
+
+95
+00:06:33.040 --> 00:06:38.540
+the score of a chunk is the sum, over the lists, of one divided by k plus the rank.
+
+96
+00:06:39.260 --> 00:06:42.920
+Ranks start at 1, and RRF_K is 60.
+
+97
+00:06:43.940 --> 00:06:45.360
+The next comment is the guard.
+
+98
+00:06:46.280 --> 00:06:52.780
+A hit whose own score is 0 is not evidence. It is left out, so a tie broken only by
+chunk id
+
+99
+00:06:52.780 --> 00:06:54.280
+cannot add fusion credit.
+
+100
+00:06:54.980 --> 00:06:58.820
+If every hit in a list scores 0, that list adds nothing.
+
+101
+00:06:59.540 --> 00:07:02.840
+positive_hits keeps only rows whose score is greater than 0.
+
+102
+00:07:03.580 --> 00:07:07.400
+reciprocal_rank_fusion walks each list with its score name,
+
+103
+00:07:08.300 --> 00:07:10.020
+bm25 or cosine.
+
+104
+00:07:10.700 --> 00:07:13.620
+For each kept hit, it creates a row if needed,
+
+105
+00:07:14.360 --> 00:07:19.140
+adds one divided by k plus the rank, and records which list and which rank
+contributed.
+
+106
+00:07:20.220 --> 00:07:24.200
+After both lists are read, the fused rows are sorted by fusion score,
+
+107
+00:07:24.840 --> 00:07:27.720
+highest first, with chunk id as the tie break.
+
+108
+00:07:28.440 --> 00:07:31.660
+This is the same rank formula a production hybrid search uses.
+
+109
+00:07:32.460 --> 00:07:36.880
+The difference in production is usually the source of the dense list, not the fusion
+arithmetic.
+
+110
+00:07:37.760 --> 00:07:41.440
+Look at the top of the dense file, because this is the simplified part.
+
+111
+00:07:42.100 --> 00:07:45.440
+The docstring says this is the Lesson 13 concept embedding,
+
+112
+00:07:45.700 --> 00:07:48.100
+reused as the dense side of hybrid search.
+
+113
+00:07:48.880 --> 00:07:52.500
+It is a hand-written concept list, not a learned embedding model.
+
+114
+00:07:53.140 --> 00:07:58.520
+Each dimension is one help desk concept, and synonyms such as home and vpn land on
+the same
+
+115
+00:07:58.520 --> 00:08:03.580
+dimension. A production system would replace embed with a sentence transformers
+encoder,
+
+116
+00:08:03.580 --> 00:08:08.620
+or with an embedding model served locally, and it would keep the same cosine ranking
+step.
+
+117
+00:08:09.380 --> 00:08:11.220
+BM25 does not need that replacement.
+
+118
+00:08:12.200 --> 00:08:14.800
+The BM25 file is the real Okapi calculation.
+
+119
+00:08:15.720 --> 00:08:17.760
+Fusion does not need that replacement either.
+
+120
+00:08:17.760 --> 00:08:23.020
+If you later swap in a learned embedding, you still pass the dense order into the
+same reciprocal
+
+121
+00:08:23.020 --> 00:08:26.040
+rank fusion. Run fusion on the home question.
+
+122
+00:08:27.060 --> 00:08:29.300
+The query is how can I work from home.
+
+123
+00:08:30.180 --> 00:08:33.940
+The constant is printed as rrf k 60.
+
+124
+00:08:34.880 --> 00:08:43.020
+The lists used line says bm25 positive hits equals 0, and dense positive hits equals
+3.
+
+125
+00:08:44.080 --> 00:08:48.480
+BM25 contributed nothing, because every lexical score was zero.
+
+126
+00:08:49.340 --> 00:08:52.100
+The dense list contributed three positive cosine hits.
+
+127
+00:08:52.880 --> 00:08:59.100
+Rank 1 is vpn-remote, rrf 0.0164, from cosine rank 1.
+
+128
+00:08:59.780 --> 00:09:03.660
+Rank 2 is vpn-split, and rank 3 is vpn-mfa.
+
+129
+00:09:04.640 --> 00:09:09.440
+The fusion result says vpn-remote ranks first after reciprocal rank fusion.
+
+130
+00:09:10.320 --> 00:09:12.540
+Now run fusion on examplecorp.com.
+
+131
+00:09:13.120 --> 00:09:18.660
+This time bm25 positive hits equals 2, and dense positive hits equals 0.
+
+132
+00:09:19.620 --> 00:09:25.680
+Rank 1 is vpn-remote, rrf 0.0164, from bm25 rank 1.
+
+133
+00:09:26.240 --> 00:09:29.860
+Rank 2 is wifi-staff, from bm25 rank 2.
+
+134
+00:09:30.540 --> 00:09:34.420
+The exact hostname survives, even though the concept vector saw nothing.
+
+135
+00:09:34.880 --> 00:09:35.740
+Pause and predict.
+
+136
+00:09:36.520 --> 00:09:38.560
+The next query is printer queue home.
+
+137
+00:09:39.440 --> 00:09:41.520
+BM25 can match the word queue.
+
+138
+00:09:42.460 --> 00:09:45.680
+The dense side can also match home to the VPN concept.
+
+139
+00:09:46.660 --> 00:09:52.860
+Which chunk should fusion put first, and will vpn-remote appear even if BM25 never
+matched it?
+
+140
+00:09:53.460 --> 00:09:54.220
+Here is the run.
+
+141
+00:09:55.260 --> 00:09:56.840
+The query is printer queue home.
+
+142
+00:09:57.760 --> 00:09:59.000
+Both lists have evidence:
+
+143
+00:10:00.120 --> 00:10:05.500
+bm25 positive hits equals 1, and dense positive hits equals 4.
+
+144
+00:10:06.460 --> 00:10:15.820
+Rank 1 is printer-queue, rrf 0.0328, from bm25 rank 1 and cosine rank 1.
+
+145
+00:10:16.420 --> 00:10:19.940
+It was first in both lists, so it receives the rank 1 credit twice.
+
+146
+00:10:20.900 --> 00:10:27.620
+Rank 2 is vpn-remote, rrf 0.0161, from cosine rank 2 only.
+
+147
+00:10:28.560 --> 00:10:34.340
+BM25 never matched vpn-remote for this query, but the dense list still kept it in
+the fused result.
+
+148
+00:10:35.060 --> 00:10:36.340
+That is the point of fusion.
+
+149
+00:10:37.200 --> 00:10:39.920
+A chunk can stay visible because one ranker found it.
+
+150
+00:10:40.680 --> 00:10:41.980
+Then run the offline tests.
+
+151
+00:10:42.980 --> 00:10:44.480
+pytest collects 10 tests.
+
+152
+00:10:45.120 --> 00:10:50.020
+They check that the hostname splits into tokens, that inverse document frequency
+stays positive,
+
+153
+00:10:50.820 --> 00:10:57.280
+that the home paraphrase scores zero in BM25, that the hostname ranks vpn-remote
+first in BM25,
+
+154
+00:10:57.960 --> 00:11:03.820
+that dense search finds vpn-remote for the home question, that dense search scores
+zero on the hostname,
+
+155
+00:11:04.340 --> 00:11:07.340
+that fusion keeps the dense winner and the BM25 winner,
+
+156
+00:11:07.960 --> 00:11:10.240
+that both lists contribute on printer queue home,
+
+157
+00:11:10.840 --> 00:11:13.120
+and that fusion uses rank rather than the raw score.
+
+158
+00:11:13.900 --> 00:11:14.560
+All 10 passed.
+
+159
+00:11:15.380 --> 00:11:16.720
+Production reality check.
+
+160
+00:11:17.540 --> 00:11:23.880
+This BM25 is the real Okapi formula, with Lucene's positive inverse document
+frequency,
+
+161
+00:11:24.340 --> 00:11:27.340
+k1 1.5, and b 0.75.
+
+162
+00:11:28.140 --> 00:11:35.760
+A production library such as rank bm25, Lucene, Elasticsearch, or OpenSearch uses
+the same idea,
+
+163
+00:11:36.400 --> 00:11:41.800
+and it may differ in tokenization, stemming, or how it treats a negative inverse
+document frequency.
+
+164
+00:11:42.500 --> 00:11:44.880
+Compare scores only after you match those choices.
+
+165
+00:11:45.940 --> 00:11:47.440
+The dense list here is the stand-in.
+
+166
+00:11:48.100 --> 00:11:51.780
+In production, replace the concept embedding with one learned model,
+
+167
+00:11:52.380 --> 00:11:54.860
+and embed the chunks and the query with that same model.
+
+168
+00:11:55.500 --> 00:12:00.180
+Reciprocal rank fusion is real, and dropping zero-score hits is a deliberate guard
+
+169
+00:12:00.460 --> 00:12:02.400
+so an arbitrary tie order does not vote.
+
+170
+00:12:03.160 --> 00:12:05.580
+Fusion still does not decide who may read a chunk.
+
+171
+00:12:06.320 --> 00:12:11.140
+Access filters belong before ranking, and a later reranker can reorder the fused
+candidates.
+
+172
+00:12:11.960 --> 00:12:12.300
+Recap.
+
+173
+00:12:13.300 --> 00:12:18.620
+BM25 scores shared terms, and it scored every chunk zero for how can I work from
+home.
+
+174
+00:12:19.560 --> 00:12:23.680
+The dense concept vector ranked vpn-remote first for that paraphrase,
+
+175
+00:12:23.680 --> 00:12:27.660
+and it scored every chunk zero for the hostname examplecorp.com.
+
+176
+00:12:28.660 --> 00:12:31.740
+BM25 ranked vpn-remote first for that hostname.
+
+177
+00:12:32.520 --> 00:12:36.120
+Reciprocal rank fusion adds one divided by 60 plus the rank,
+
+178
+00:12:36.680 --> 00:12:38.920
+and it ignores a list that has no positive score.
+
+179
+00:12:39.620 --> 00:12:43.700
+So the paraphrase keeps the dense winner, and the hostname keeps the lexical winner.
+
+180
+00:12:44.500 --> 00:12:48.820
+When both lists have evidence, a chunk that is first in both gets credit twice.
+
+181
+00:12:49.640 --> 00:12:52.020
+The dense embedding is the Lesson 13 stand-in.
+
+182
+00:12:53.120 --> 00:12:55.980
+BM25 and reciprocal rank fusion are the real formulas.
+
+183
+00:12:56.380 --> 00:12:58.560
+Thanks for learning with us at the Academy.
+
+184
+00:12:59.540 --> 00:13:03.000
+In the next lesson, we apply access filters before ranking,
+
+185
+00:13:03.660 --> 00:13:04.840
+and we add freshness boosts.

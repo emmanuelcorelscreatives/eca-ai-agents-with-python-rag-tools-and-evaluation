@@ -1,0 +1,33 @@
+{
+  "lesson": 14,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 14: Hybrid Search and Rank Fusion",
+    "url": "https://youtu.be/8yfK9zdWC1s",
+    "visibility": "members",
+    "processing": "still processing"
+  },
+  "youtube_short": {
+    "title": "Home or Hostname? Fuse the Two Ranks (2027)",
+    "url": "https://youtube.com/shorts/BV_uhcmD9pw",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 4,
+    "section_title": "Stage 4: Hybrid RAG \u2014 Embeddings, Vector Search & Reranking (2027)",
+    "lecture": 14,
+    "placement": "end of Section 4",
+    "title": "Lesson 14: Hybrid Retrieval \u2014 BM25, Dense Vectors & RRF (2027)",
+    "resources": [
+      "Lesson_14_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "Keep lesson14 until processing is confirmed"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

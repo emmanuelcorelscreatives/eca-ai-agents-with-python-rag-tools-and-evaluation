@@ -1,0 +1,69 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 22,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Keep the List That Has Evidence",
+      "accent": "Evidence",
+      "accent_color": "cyan",
+      "subtitle": "Fusion combines BM25 ranks and dense ranks"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bm",
+      "icon": "lucide:search",
+      "color": "orange",
+      "label": "BM25",
+      "sublabel": "Finds the exact hostname",
+      "t_in": -1,
+      "x": 320,
+      "y": 540,
+      "w": 560,
+      "h": 200
+    },
+    {
+      "id": "dn",
+      "icon": "lucide:binary",
+      "color": "cyan",
+      "label": "Dense Rank",
+      "sublabel": "Finds the home paraphrase",
+      "t_in": 3,
+      "x": 980,
+      "y": 540,
+      "w": 620,
+      "h": 200
+    },
+    {
+      "id": "rrf",
+      "icon": "lucide:git-merge",
+      "color": "green",
+      "label": "Rank Fusion",
+      "sublabel": "vpn-remote stays first",
+      "t_in": 6,
+      "x": 1700,
+      "y": 540,
+      "w": 560,
+      "h": 200
+    }
+  ],
+  "connectors": [
+    {
+      "from": "bm",
+      "to": "dn",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 3.2
+    },
+    {
+      "from": "dn",
+      "to": "rrf",
+      "type": "straight",
+      "color": "green",
+      "t_in": 6.2
+    }
+  ]
+}

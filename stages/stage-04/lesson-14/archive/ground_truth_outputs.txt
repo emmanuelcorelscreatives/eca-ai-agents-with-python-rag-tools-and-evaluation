@@ -1,0 +1,257 @@
+===== c01.cmd =====
+uv run python -m hybrid.demo --view bm25 --query home
+query: How can I work from home?
+RANK 1 printer-queue | bm25=0.0000 | matched=none | PRINTER-QUEUE
+RANK 2 vpn-mfa | bm25=0.0000 | matched=none | VPN-POLICY-2027
+RANK 3 vpn-remote | bm25=0.0000 | matched=none | VPN-POLICY-2027
+RANK 4 vpn-split | bm25=0.0000 | matched=none | VPN-POLICY-2027
+RANK 5 wifi-guest | bm25=0.0000 | matched=none | WIFI-GUIDE-2027
+RANK 6 wifi-staff | bm25=0.0000 | matched=none | WIFI-GUIDE-2027
+BM25 RESULT: every chunk scores 0, so lexical search cannot rank the paraphrase
+
+===== c02.cmd =====
+uv run python -m hybrid.demo --view dense --query home
+query: How can I work from home?
+RANK 1 vpn-remote | cosine=1.0000 | VPN-POLICY-2027
+RANK 2 vpn-split | cosine=0.4472 | VPN-POLICY-2027
+RANK 3 vpn-mfa | cosine=0.3162 | VPN-POLICY-2027
+RANK 4 printer-queue | cosine=0.0000 | PRINTER-QUEUE
+RANK 5 wifi-guest | cosine=0.0000 | WIFI-GUIDE-2027
+RANK 6 wifi-staff | cosine=0.0000 | WIFI-GUIDE-2027
+DENSE RESULT: vpn-remote ranks first by cosine similarity
+
+===== c03.cmd =====
+uv run python -m hybrid.demo --view bm25 --query host
+query: examplecorp.com
+RANK 1 vpn-remote | bm25=2.3159 | matched=examplecorp,com | VPN-POLICY-2027
+RANK 2 wifi-staff | bm25=0.9278 | matched=examplecorp | WIFI-GUIDE-2027
+RANK 3 printer-queue | bm25=0.0000 | matched=none | PRINTER-QUEUE
+RANK 4 vpn-mfa | bm25=0.0000 | matched=none | VPN-POLICY-2027
+RANK 5 vpn-split | bm25=0.0000 | matched=none | VPN-POLICY-2027
+RANK 6 wifi-guest | bm25=0.0000 | matched=none | WIFI-GUIDE-2027
+BM25 RESULT: vpn-remote ranks first on shared terms
+
+===== c04.cmd =====
+uv run python -m hybrid.demo --view dense --query host
+query: examplecorp.com
+RANK 1 printer-queue | cosine=0.0000 | PRINTER-QUEUE
+RANK 2 vpn-mfa | cosine=0.0000 | VPN-POLICY-2027
+RANK 3 vpn-remote | cosine=0.0000 | VPN-POLICY-2027
+RANK 4 vpn-split | cosine=0.0000 | VPN-POLICY-2027
+RANK 5 wifi-guest | cosine=0.0000 | WIFI-GUIDE-2027
+RANK 6 wifi-staff | cosine=0.0000 | WIFI-GUIDE-2027
+DENSE RESULT: every chunk scores 0, so the concept vector cannot see this exact hostname
+
+===== c05.cmd =====
+nl -ba src/hybrid/bm25.py | sed -n "1,33p"
+     1	"""Real Okapi BM25 lexical ranking over the lesson chunks."""
+     2	
+     3	import json
+     4	import math
+     5	import re
+     6	from collections import Counter
+     7	from pathlib import Path
+     8	
+     9	CHUNKS = Path("chunks/chunks.json")
+    10	
+    11	# Lucene and Elasticsearch defaults.
+    12	K1 = 1.5
+    13	B = 0.75
+    14	
+    15	
+    16	def tokenize(text: str) -> list[str]:
+    17	    return re.findall(r"[a-z0-9]+", text.lower().replace("wi-fi", "wifi"))
+    18	
+    19	
+    20	def load_chunks(path: Path = CHUNKS) -> list[dict]:
+    21	    return json.loads(path.read_text(encoding="utf-8"))
+    22	
+    23	
+    24	def idf(doc_freq: int, doc_count: int) -> float:
+    25	    # Lucene form: always positive, even when a term appears in every chunk.
+    26	    return math.log(1.0 + (doc_count - doc_freq + 0.5) / (doc_freq + 0.5))
+    27	
+    28	
+    29	def bm25_scores(query: str, chunks: list[dict] | None = None) -> list[dict]:
+    30	    chunks = load_chunks() if chunks is None else chunks
+    31	    docs = [(chunk, tokenize(chunk["text"])) for chunk in chunks]
+    32	    doc_count = len(docs)
+    33	    avgdl = sum(len(tokens) for _chunk, tokens in docs) / doc_count
+
+===== c06.cmd =====
+nl -ba src/hybrid/bm25.py | sed -n "34,60p"
+    34	    query_terms = tokenize(query)
+    35	    df = Counter()
+    36	    for _chunk, tokens in docs:
+    37	        df.update(set(tokens))
+    38	
+    39	    scored = []
+    40	    for chunk, tokens in docs:
+    41	        tf = Counter(tokens)
+    42	        length = len(tokens)
+    43	        score = 0.0
+    44	        matched = []
+    45	        for term in query_terms:
+    46	            freq = tf.get(term, 0)
+    47	            if freq == 0:
+    48	                continue
+    49	            matched.append(term)
+    50	            denom = freq + K1 * (1.0 - B + B * length / avgdl)
+    51	            score += idf(df[term], doc_count) * (freq * (K1 + 1.0)) / denom
+    52	        scored.append({
+    53	            "chunk_id": chunk["chunk_id"],
+    54	            "source": chunk["source"],
+    55	            "text": chunk["text"],
+    56	            "bm25": score,
+    57	            "matched": matched,
+    58	        })
+    59	    scored.sort(key=lambda item: (-item["bm25"], item["chunk_id"]))
+    60	    return scored
+
+===== c07.cmd =====
+nl -ba src/hybrid/rrf.py
+     1	"""Reciprocal Rank Fusion of ranked lists.
+     2	
+     3	RRF score of a chunk = sum over lists of 1 / (k + rank).
+     4	Ranks start at 1. k defaults to 60, the constant from the original RRF paper
+     5	and the usual default in Elasticsearch and OpenSearch hybrid search.
+     6	
+     7	A hit whose own score is 0 is not evidence. It is left out of that list, so a
+     8	tie broken only by chunk id cannot add fusion credit. If every hit in a list
+     9	scores 0, that list adds nothing.
+    10	"""
+    11	
+    12	RRF_K = 60
+    13	
+    14	
+    15	def positive_hits(ranking: list[dict], score_key: str) -> list[dict]:
+    16	    return [hit for hit in ranking if hit[score_key] > 0]
+    17	
+    18	
+    19	def reciprocal_rank_fusion(rankings: list[tuple[list[dict], str]], k: int = RRF_K) -> list[dict]:
+    20	    fused: dict[str, dict] = {}
+    21	    for ranking, score_key in rankings:
+    22	        kept = positive_hits(ranking, score_key)
+    23	        for rank, hit in enumerate(kept, 1):
+    24	            row = fused.setdefault(hit["chunk_id"], {
+    25	                "chunk_id": hit["chunk_id"],
+    26	                "source": hit["source"],
+    27	                "rrf": 0.0,
+    28	                "ranks": [],
+    29	            })
+    30	            row["rrf"] += 1.0 / (k + rank)
+    31	            row["ranks"].append(f"{score_key}:{rank}")
+    32	    fused_list = list(fused.values())
+    33	    fused_list.sort(key=lambda item: (-item["rrf"], item["chunk_id"]))
+    34	    return fused_list
+
+===== c08.cmd =====
+uv run python -m hybrid.demo --view fuse --query home
+query: How can I work from home?
+rrf k: 60
+lists used: bm25 positive hits=0, dense positive hits=3
+RANK 1 vpn-remote | rrf=0.0164 | from=cosine:1 | VPN-POLICY-2027
+RANK 2 vpn-split | rrf=0.0161 | from=cosine:2 | VPN-POLICY-2027
+RANK 3 vpn-mfa | rrf=0.0159 | from=cosine:3 | VPN-POLICY-2027
+FUSION RESULT: vpn-remote ranks first after reciprocal rank fusion
+
+===== c09.cmd =====
+uv run python -m hybrid.demo --view fuse --query host
+query: examplecorp.com
+rrf k: 60
+lists used: bm25 positive hits=2, dense positive hits=0
+RANK 1 vpn-remote | rrf=0.0164 | from=bm25:1 | VPN-POLICY-2027
+RANK 2 wifi-staff | rrf=0.0161 | from=bm25:2 | WIFI-GUIDE-2027
+FUSION RESULT: vpn-remote ranks first after reciprocal rank fusion
+
+===== c10.cmd =====
+uv run python -m hybrid.demo --view fuse --query both
+query: printer queue home
+rrf k: 60
+lists used: bm25 positive hits=1, dense positive hits=4
+RANK 1 printer-queue | rrf=0.0328 | from=bm25:1,cosine:1 | PRINTER-QUEUE
+RANK 2 vpn-remote | rrf=0.0161 | from=cosine:2 | VPN-POLICY-2027
+RANK 3 vpn-split | rrf=0.0159 | from=cosine:3 | VPN-POLICY-2027
+RANK 4 vpn-mfa | rrf=0.0156 | from=cosine:4 | VPN-POLICY-2027
+FUSION RESULT: printer-queue ranks first after reciprocal rank fusion
+
+===== c11.cmd =====
+uv run pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-04/lesson-14/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-04/lesson-14
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_hybrid.py::test_tokenizer_splits_hostname PASSED              [ 10%]
+tests/test_hybrid.py::test_idf_is_positive_for_common_term PASSED        [ 20%]
+tests/test_hybrid.py::test_bm25_home_paraphrase_scores_zero PASSED       [ 30%]
+tests/test_hybrid.py::test_bm25_hostname_ranks_vpn_remote_first PASSED   [ 40%]
+tests/test_hybrid.py::test_dense_home_ranks_vpn_remote_first PASSED      [ 50%]
+tests/test_hybrid.py::test_dense_hostname_scores_zero PASSED             [ 60%]
+tests/test_hybrid.py::test_fusion_home_keeps_dense_winner PASSED         [ 70%]
+tests/test_hybrid.py::test_fusion_hostname_keeps_bm25_winner PASSED      [ 80%]
+tests/test_hybrid.py::test_fusion_adds_both_lists_when_both_have_evidence PASSED [ 90%]
+tests/test_hybrid.py::test_rrf_uses_rank_not_raw_score PASSED            [100%]
+
+============================== 10 passed in 0.01s ==============================
+
+===== c12.cmd =====
+nl -ba src/hybrid/dense.py | sed -n "1,19p"
+     1	"""Lesson 13 concept embedding, reused here as the dense side of hybrid search.
+     2	
+     3	This is a hand-written concept list, not a learned embedding model.
+     4	A production system would replace embed() with a model such as a
+     5	sentence-transformers encoder, or an embedding API, and keep the same
+     6	cosine ranking step.
+     7	"""
+     8	
+     9	import math
+    10	import re
+    11	
+    12	CONCEPTS = (
+    13	    ("vpn", ("vpn", "remote", "home", "gateway")),
+    14	    ("split", ("split", "tunneling")),
+    15	    ("mfa", ("mfa", "multi", "factor", "authentication")),
+    16	    ("wifi", ("wifi", "wireless", "staff")),
+    17	    ("guest", ("guest", "visitor", "visitors")),
+    18	    ("printer", ("printer", "print", "queue", "spooler")),
+    19	)
+
+===== c13.cmd =====
+nl -ba chunks/chunks.json
+     1	[
+     2	  {
+     3	    "chunk_id": "vpn-remote",
+     4	    "source": "VPN-POLICY-2027",
+     5	    "text": "To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com."
+     6	  },
+     7	  {
+     8	    "chunk_id": "vpn-split",
+     9	    "source": "VPN-POLICY-2027",
+    10	    "text": "Split tunneling is disabled on the VPN."
+    11	  },
+    12	  {
+    13	    "chunk_id": "vpn-mfa",
+    14	    "source": "VPN-POLICY-2027",
+    15	    "text": "Multi-factor authentication is required for every VPN connection before the tunnel opens."
+    16	  },
+    17	  {
+    18	    "chunk_id": "wifi-staff",
+    19	    "source": "WIFI-GUIDE-2027",
+    20	    "text": "To join the office Wi-Fi, select the ExampleCorp-Staff network and sign in with your staff account."
+    21	  },
+    22	  {
+    23	    "chunk_id": "wifi-guest",
+    24	    "source": "WIFI-GUIDE-2027",
+    25	    "text": "The guest network is for visitors and does not reach internal systems."
+    26	  },
+    27	  {
+    28	    "chunk_id": "printer-queue",
+    29	    "source": "PRINTER-QUEUE",
+    30	    "text": "If a print job stays in the queue, cancel that job or restart the print spooler."
+    31	  }
+    32	]
+

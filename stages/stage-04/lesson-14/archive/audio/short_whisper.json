@@ -1,0 +1,486 @@
+{
+  "text": " BM25 scores every chunk 0 when the question says home, and the rule says VPN. The dense ranking finds that VPN rule, but it scores every chunk 0 for the exact host name example cop.com. Reciprocal rank fusion keeps the list that has evidence, so both questions return the VPN remote access chunk first.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.72,
+      "text": "BM25 scores every chunk 0 when the question says home, and the rule says VPN.",
+      "tokens": [
+        50363,
+        29944,
+        1495,
+        8198,
+        790,
+        16058,
+        657,
+        618,
+        262,
+        1808,
+        1139,
+        1363,
+        11,
+        290,
+        262,
+        3896,
+        1139,
+        21669,
+        13,
+        50714
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2659757513748972,
+      "compression_ratio": 1.5647668393782384,
+      "no_speech_prob": 0.015542390756309032,
+      "words": [
+        {
+          "word": " BM25",
+          "start": 0.0,
+          "end": 1.04,
+          "probability": 0.7046401500701904
+        },
+        {
+          "word": " scores",
+          "start": 1.04,
+          "end": 1.52,
+          "probability": 0.9428982138633728
+        },
+        {
+          "word": " every",
+          "start": 1.52,
+          "end": 2.12,
+          "probability": 0.9830009937286377
+        },
+        {
+          "word": " chunk",
+          "start": 2.12,
+          "end": 2.38,
+          "probability": 0.7310935258865356
+        },
+        {
+          "word": " 0",
+          "start": 2.38,
+          "end": 2.78,
+          "probability": 0.5187331438064575
+        },
+        {
+          "word": " when",
+          "start": 2.78,
+          "end": 3.08,
+          "probability": 0.9719939231872559
+        },
+        {
+          "word": " the",
+          "start": 3.08,
+          "end": 3.2,
+          "probability": 0.9914563298225403
+        },
+        {
+          "word": " question",
+          "start": 3.2,
+          "end": 3.46,
+          "probability": 0.9800752401351929
+        },
+        {
+          "word": " says",
+          "start": 3.46,
+          "end": 3.86,
+          "probability": 0.8451253771781921
+        },
+        {
+          "word": " home,",
+          "start": 3.86,
+          "end": 4.14,
+          "probability": 0.38115933537483215
+        },
+        {
+          "word": " and",
+          "start": 4.9,
+          "end": 4.92,
+          "probability": 0.9862507581710815
+        },
+        {
+          "word": " the",
+          "start": 4.92,
+          "end": 5.02,
+          "probability": 0.9850443601608276
+        },
+        {
+          "word": " rule",
+          "start": 5.02,
+          "end": 5.18,
+          "probability": 0.973783016204834
+        },
+        {
+          "word": " says",
+          "start": 5.18,
+          "end": 5.48,
+          "probability": 0.9918082356452942
+        },
+        {
+          "word": " VPN.",
+          "start": 5.48,
+          "end": 5.72,
+          "probability": 0.9652247428894043
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.02,
+      "end": 12.14,
+      "text": "The dense ranking finds that VPN rule, but it scores every chunk 0 for the exact host",
+      "tokens": [
+        50714,
+        383,
+        15715,
+        12759,
+        7228,
+        326,
+        21669,
+        3896,
+        11,
+        475,
+        340,
+        8198,
+        790,
+        16058,
+        657,
+        329,
+        262,
+        2748,
+        2583,
+        50974
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2659757513748972,
+      "compression_ratio": 1.5647668393782384,
+      "no_speech_prob": 0.015542390756309032,
+      "words": [
+        {
+          "word": " The",
+          "start": 7.02,
+          "end": 7.02,
+          "probability": 0.9835819005966187
+        },
+        {
+          "word": " dense",
+          "start": 7.02,
+          "end": 7.22,
+          "probability": 0.7746878862380981
+        },
+        {
+          "word": " ranking",
+          "start": 7.22,
+          "end": 7.52,
+          "probability": 0.9858338236808777
+        },
+        {
+          "word": " finds",
+          "start": 7.52,
+          "end": 8.0,
+          "probability": 0.9939140677452087
+        },
+        {
+          "word": " that",
+          "start": 8.0,
+          "end": 8.2,
+          "probability": 0.9912768602371216
+        },
+        {
+          "word": " VPN",
+          "start": 8.2,
+          "end": 8.56,
+          "probability": 0.9969452023506165
+        },
+        {
+          "word": " rule,",
+          "start": 8.56,
+          "end": 8.98,
+          "probability": 0.9835387468338013
+        },
+        {
+          "word": " but",
+          "start": 9.44,
+          "end": 9.64,
+          "probability": 0.9956847429275513
+        },
+        {
+          "word": " it",
+          "start": 9.64,
+          "end": 9.74,
+          "probability": 0.6543149352073669
+        },
+        {
+          "word": " scores",
+          "start": 9.74,
+          "end": 9.98,
+          "probability": 0.97765052318573
+        },
+        {
+          "word": " every",
+          "start": 9.98,
+          "end": 10.42,
+          "probability": 0.9975177049636841
+        },
+        {
+          "word": " chunk",
+          "start": 10.42,
+          "end": 10.7,
+          "probability": 0.992220938205719
+        },
+        {
+          "word": " 0",
+          "start": 10.7,
+          "end": 11.12,
+          "probability": 0.9625115990638733
+        },
+        {
+          "word": " for",
+          "start": 11.12,
+          "end": 11.42,
+          "probability": 0.9922323226928711
+        },
+        {
+          "word": " the",
+          "start": 11.42,
+          "end": 11.54,
+          "probability": 0.9930096864700317
+        },
+        {
+          "word": " exact",
+          "start": 11.54,
+          "end": 11.74,
+          "probability": 0.9978026747703552
+        },
+        {
+          "word": " host",
+          "start": 11.74,
+          "end": 12.14,
+          "probability": 0.9784140586853027
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 12.14,
+      "end": 13.68,
+      "text": "name example cop.com.",
+      "tokens": [
+        50974,
+        1438,
+        1672,
+        2243,
+        13,
+        785,
+        13,
+        51099
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2659757513748972,
+      "compression_ratio": 1.5647668393782384,
+      "no_speech_prob": 0.015542390756309032,
+      "words": [
+        {
+          "word": " name",
+          "start": 12.14,
+          "end": 12.4,
+          "probability": 0.13883282244205475
+        },
+        {
+          "word": " example",
+          "start": 12.4,
+          "end": 12.9,
+          "probability": 0.9442437887191772
+        },
+        {
+          "word": " cop",
+          "start": 12.9,
+          "end": 13.14,
+          "probability": 0.1382228434085846
+        },
+        {
+          "word": ".com.",
+          "start": 13.14,
+          "end": 13.68,
+          "probability": 0.9341223239898682
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 14.58,
+      "end": 19.6,
+      "text": "Reciprocal rank fusion keeps the list that has evidence, so both questions return the",
+      "tokens": [
+        51099,
+        3311,
+        541,
+        43270,
+        4279,
+        21748,
+        7622,
+        262,
+        1351,
+        326,
+        468,
+        2370,
+        11,
+        523,
+        1111,
+        2683,
+        1441,
+        262,
+        51343
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2659757513748972,
+      "compression_ratio": 1.5647668393782384,
+      "no_speech_prob": 0.015542390756309032,
+      "words": [
+        {
+          "word": " Reciprocal",
+          "start": 14.58,
+          "end": 15.18,
+          "probability": 0.8259178002675375
+        },
+        {
+          "word": " rank",
+          "start": 15.18,
+          "end": 15.52,
+          "probability": 0.8715680241584778
+        },
+        {
+          "word": " fusion",
+          "start": 15.52,
+          "end": 15.86,
+          "probability": 0.9451446533203125
+        },
+        {
+          "word": " keeps",
+          "start": 15.86,
+          "end": 16.28,
+          "probability": 0.9944331049919128
+        },
+        {
+          "word": " the",
+          "start": 16.28,
+          "end": 16.5,
+          "probability": 0.9972333312034607
+        },
+        {
+          "word": " list",
+          "start": 16.5,
+          "end": 16.68,
+          "probability": 0.9829162359237671
+        },
+        {
+          "word": " that",
+          "start": 16.68,
+          "end": 16.94,
+          "probability": 0.9978206157684326
+        },
+        {
+          "word": " has",
+          "start": 16.94,
+          "end": 17.14,
+          "probability": 0.9966447353363037
+        },
+        {
+          "word": " evidence,",
+          "start": 17.14,
+          "end": 17.46,
+          "probability": 0.9969090819358826
+        },
+        {
+          "word": " so",
+          "start": 18.1,
+          "end": 18.36,
+          "probability": 0.9944508075714111
+        },
+        {
+          "word": " both",
+          "start": 18.36,
+          "end": 18.56,
+          "probability": 0.9963871240615845
+        },
+        {
+          "word": " questions",
+          "start": 18.56,
+          "end": 19.02,
+          "probability": 0.9929450154304504
+        },
+        {
+          "word": " return",
+          "start": 19.02,
+          "end": 19.32,
+          "probability": 0.9692875742912292
+        },
+        {
+          "word": " the",
+          "start": 19.32,
+          "end": 19.6,
+          "probability": 0.9795576930046082
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 19.6,
+      "end": 21.28,
+      "text": "VPN remote access chunk first.",
+      "tokens": [
+        51343,
+        21669,
+        6569,
+        1895,
+        16058,
+        717,
+        13,
+        51441
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2659757513748972,
+      "compression_ratio": 1.5647668393782384,
+      "no_speech_prob": 0.015542390756309032,
+      "words": [
+        {
+          "word": " VPN",
+          "start": 19.6,
+          "end": 19.94,
+          "probability": 0.9987873435020447
+        },
+        {
+          "word": " remote",
+          "start": 19.94,
+          "end": 20.32,
+          "probability": 0.8649779558181763
+        },
+        {
+          "word": " access",
+          "start": 20.32,
+          "end": 20.62,
+          "probability": 0.9818436503410339
+        },
+        {
+          "word": " chunk",
+          "start": 20.62,
+          "end": 20.92,
+          "probability": 0.9877463579177856
+        },
+        {
+          "word": " first.",
+          "start": 20.92,
+          "end": 21.28,
+          "probability": 0.9622246623039246
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

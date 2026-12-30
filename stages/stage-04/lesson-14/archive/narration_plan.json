@@ -1,0 +1,90 @@
+{
+  "lesson": 14,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: BM25 cannot rank a paraphrase",
+      "visual": "live terminal BM25 home query",
+      "text": "The same help desk question comes back: how can I work from home? This time the search is BM25, a real lexical ranker. It scores shared terms, and it rewards a rare term more than a common one. Every chunk still scores 0.0000. The printed order is only a tie break by chunk id, so printer-queue sits at rank 1 even though it matched nothing. The VPN remote access rule is still in the corpus. BM25 cannot rank it, because the question says home and the rule says VPN. Lexical search fails on the paraphrase. Dense search, from the previous lesson, can still find that rule. This lesson builds hybrid retrieval: BM25, the dense ranking, and reciprocal rank fusion."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "motion welcome",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 14 of AI Agents with Python 2027. The lab lives in the course repository, in stages, stage 04, lesson 14. It reuses the same six chunks from Lesson 13: three VPN rules, two Wi-Fi notes, and one printer note. You will run two searches that fail in opposite ways, then fuse their ranks. BM25 is implemented here with the Okapi formula, including term frequency, inverse document frequency, and length normalization. It is not a stand-in. The dense side is the Lesson 13 concept embedding. That part is a simplified stand-in for a learned embedding model, and we will say exactly how it maps to one. Reciprocal rank fusion is the real formula: one divided by k plus the rank, summed across the lists. By the end, a paraphrase and an exact hostname both return the VPN remote access chunk first."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: two searches, two misses",
+      "visual": "live terminal opposite failures",
+      "text": "Watch the opposite failure before we fuse anything. The first command runs BM25 on the home question. The query line repeats how can I work from home. Each rank line shows bm25 equals 0.0000 and matched equals none. The last line says every chunk scores 0, so lexical search cannot rank the paraphrase. Now change the question to an exact hostname, examplecorp.com. BM25 ranks vpn-remote first, with bm25 2.3159, because that chunk contains both examplecorp and com. wifi-staff is second, at 0.9278, because the staff network name contains ExampleCorp. The dense view of that same hostname is the reverse. Every cosine is 0.0000. The concept list knows vpn, home, split, and printer, but it has no dimension for examplecorp or com. The last line says every chunk scores 0, so the concept vector cannot see this exact hostname. One search misses meaning. The other misses an exact string. Hybrid retrieval keeps whichever list actually has evidence."
+    },
+    {
+      "id": "s04",
+      "title": "Two judges scoring the same papers",
+      "visual": "motion analogy",
+      "text": "Think of two judges marking the same stack of papers. One judge only gives credit when the paper uses the same words as the question. If the question says home and the paper says VPN, that judge writes zero on every paper. The other judge groups papers by topic. Home and VPN land in the same topic, so that judge can put the remote access rule first. But if the question is a hostname, the topic judge has no topic for those letters, and every paper gets zero again. You do not average the two marks, because a BM25 score and a cosine score are not on the same scale. You look at the place each judge gave. First place is worth more than second place. A judge who wrote zero on every paper is not asked to assign places. That is reciprocal rank fusion."
+    },
+    {
+      "id": "s05",
+      "title": "Design: rank lists, then fuse places",
+      "visual": "motion design",
+      "text": "The design has three pieces. First, BM25 turns the query and each chunk into tokens, counts how often each query term appears, and scores the chunk. Second, the dense ranker embeds the query and each chunk, then sorts by cosine similarity. Third, fusion reads the two ordered lists. It ignores any hit whose own score is zero. For each remaining hit, it adds one divided by 60 plus the rank. Rank 1 adds about 0.0164. A chunk that is first in both lists adds that amount twice, about 0.0328. The constant 60 is the usual default from the reciprocal rank fusion paper, and it is the usual default in Elasticsearch and OpenSearch hybrid search. Because fusion uses the rank, a huge BM25 score cannot drown a cosine score. Only the order matters."
+    },
+    {
+      "id": "s06",
+      "title": "BM25, line by line",
+      "visual": "live terminal bm25 source",
+      "text": "Open the BM25 file from the lesson folder, lines 1 through 33. The imports bring in math for the logarithm, a regular expression for tokens, and Counter for term counts. K1 is 1.5 and B is 0.75. Those are the Lucene and Elasticsearch defaults. K1 controls how quickly extra repeats of a term stop adding score. B controls how much a long chunk is penalized. The tokenizer lowercases the text, turns wi-fi into wifi, and keeps runs of letters and digits. That is why examplecorp.com becomes examplecorp and com. The idf function is the Lucene form: the log of 1 plus N minus the document frequency plus 0.5, divided by the document frequency plus 0.5. Adding 1 keeps the weight positive, even if a term appears in every chunk. Lines 34 through 60 score the chunks. The code builds the token list for each chunk, counts the documents, and computes the average length. For each query term that appears in a chunk, it adds the inverse document frequency times the saturated term frequency. The numerator is the frequency times K1 plus 1. The denominator is the frequency plus K1 times 1 minus B plus B times the chunk length over the average length. A term that is missing adds nothing. The list is sorted by score, highest first, and ties fall back to chunk id. That tie break is why printer-queue appeared first when every BM25 score was zero. It is not a relevance judgment."
+    },
+    {
+      "id": "s07",
+      "title": "Reciprocal rank fusion, line by line",
+      "visual": "live terminal rrf source",
+      "text": "Now open the fusion file. The comment states the formula: the score of a chunk is the sum, over the lists, of one divided by k plus the rank. Ranks start at 1, and RRF_K is 60. The next comment is the guard. A hit whose own score is 0 is not evidence. It is left out, so a tie broken only by chunk id cannot add fusion credit. If every hit in a list scores 0, that list adds nothing. positive_hits keeps only rows whose score is greater than 0. reciprocal_rank_fusion walks each list with its score name, bm25 or cosine. For each kept hit, it creates a row if needed, adds one divided by k plus the rank, and records which list and which rank contributed. After both lists are read, the fused rows are sorted by fusion score, highest first, with chunk id as the tie break. This is the same rank formula a production hybrid search uses. The difference in production is usually the source of the dense list, not the fusion arithmetic."
+    },
+    {
+      "id": "s08",
+      "title": "The dense side is a stand-in",
+      "visual": "live terminal dense source header",
+      "text": "Look at the top of the dense file, because this is the simplified part. The docstring says this is the Lesson 13 concept embedding, reused as the dense side of hybrid search. It is a hand-written concept list, not a learned embedding model. Each dimension is one help desk concept, and synonyms such as home and vpn land on the same dimension. A production system would replace embed with a sentence transformers encoder, or with an embedding model served locally, and it would keep the same cosine ranking step. BM25 does not need that replacement. The BM25 file is the real Okapi calculation. Fusion does not need that replacement either. If you later swap in a learned embedding, you still pass the dense order into the same reciprocal rank fusion."
+    },
+    {
+      "id": "s09",
+      "title": "Fuse the two failures",
+      "visual": "live terminal fusion runs",
+      "text": "Run fusion on the home question. The query is how can I work from home. The constant is printed as rrf k 60. The lists used line says bm25 positive hits equals 0, and dense positive hits equals 3. BM25 contributed nothing, because every lexical score was zero. The dense list contributed three positive cosine hits. Rank 1 is vpn-remote, rrf 0.0164, from cosine rank 1. Rank 2 is vpn-split, and rank 3 is vpn-mfa. The fusion result says vpn-remote ranks first after reciprocal rank fusion. Now run fusion on examplecorp.com. This time bm25 positive hits equals 2, and dense positive hits equals 0. Rank 1 is vpn-remote, rrf 0.0164, from bm25 rank 1. Rank 2 is wifi-staff, from bm25 rank 2. The exact hostname survives, even though the concept vector saw nothing."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "visual": "pause banner",
+      "text": "Pause and predict. The next query is printer queue home. BM25 can match the word queue. The dense side can also match home to the VPN concept. Which chunk should fusion put first, and will vpn-remote appear even if BM25 never matched it?"
+    },
+    {
+      "id": "s11",
+      "title": "Both lists contribute, then pytest",
+      "visual": "live terminal both fusion and pytest",
+      "text": "Here is the run. The query is printer queue home. Both lists have evidence: bm25 positive hits equals 1, and dense positive hits equals 4. Rank 1 is printer-queue, rrf 0.0328, from bm25 rank 1 and cosine rank 1. It was first in both lists, so it receives the rank 1 credit twice. Rank 2 is vpn-remote, rrf 0.0161, from cosine rank 2 only. BM25 never matched vpn-remote for this query, but the dense list still kept it in the fused result. That is the point of fusion. A chunk can stay visible because one ranker found it. Then run the offline tests. pytest collects 10 tests. They check that the hostname splits into tokens, that inverse document frequency stays positive, that the home paraphrase scores zero in BM25, that the hostname ranks vpn-remote first in BM25, that dense search finds vpn-remote for the home question, that dense search scores zero on the hostname, that fusion keeps the dense winner and the BM25 winner, that both lists contribute on printer queue home, and that fusion uses rank rather than the raw score. All 10 passed."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "visual": "motion production",
+      "text": "Production reality check. This BM25 is the real Okapi formula, with Lucene's positive inverse document frequency, k1 1.5, and b 0.75. A production library such as rank bm25, Lucene, Elasticsearch, or OpenSearch uses the same idea, and it may differ in tokenization, stemming, or how it treats a negative inverse document frequency. Compare scores only after you match those choices. The dense list here is the stand-in. In production, replace the concept embedding with one learned model, and embed the chunks and the query with that same model. Reciprocal rank fusion is real, and dropping zero-score hits is a deliberate guard so an arbitrary tie order does not vote. Fusion still does not decide who may read a chunk. Access filters belong before ranking, and a later reranker can reorder the fused candidates."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "visual": "recap montage",
+      "text": "Recap. BM25 scores shared terms, and it scored every chunk zero for how can I work from home. The dense concept vector ranked vpn-remote first for that paraphrase, and it scored every chunk zero for the hostname examplecorp.com. BM25 ranked vpn-remote first for that hostname. Reciprocal rank fusion adds one divided by 60 plus the rank, and it ignores a list that has no positive score. So the paraphrase keeps the dense winner, and the hostname keeps the lexical winner. When both lists have evidence, a chunk that is first in both gets credit twice. The dense embedding is the Lesson 13 stand-in. BM25 and reciprocal rank fusion are the real formulas."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "visual": "outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we apply access filters before ranking, and we add freshness boosts."
+    }
+  ]
+}

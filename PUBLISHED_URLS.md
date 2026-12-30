@@ -18,6 +18,7 @@
 | Lesson 11 | Lesson 11: Structure-Aware & Contextual Chunking (2027) | https://youtu.be/czaW3HOIXCA (Members-only) | https://youtube.com/shorts/tmPFDEB8yLg (Public) | Section 3 / Lecture 11 (with Lesson_11_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 12 | Lesson 12: Milestone 1 — Verified Corpus Manifest (2027) | https://youtu.be/7N8dFdZEOuE (Members-only) | https://youtube.com/shorts/Oq6M2g8UsMQ (Public) | Section 3 / Lecture 12 (with Lesson_12_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 13 | Lesson 13: Embeddings, Similarity Metrics & Local Vector Indexing (2027) | https://youtu.be/omYANvkvMpQ (Members-only) | https://youtube.com/shorts/ZSvfFN-0yT4 (Public) | Section 4 / Lecture 13 (with Lesson_13_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 14 | Lesson 14: Hybrid Retrieval — BM25, Dense Vectors & RRF (2027) | https://youtu.be/8yfK9zdWC1s (Members-only, still processing) | https://youtube.com/shorts/BV_uhcmD9pw (Public) | Section 4 / Lecture 14, end of Section 4 (processing; with Lesson_14_Cheat_Sheet.pdf + GitHub external resource + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
@@ -31,3 +32,4 @@
 - **Lesson 11 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson11 until processing is confirmed.
 - **Lesson 12 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson12 until processing is confirmed.
 - **Lesson 13 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson13 until processing is confirmed.
+- **Lesson 14 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson14 until processing is confirmed.

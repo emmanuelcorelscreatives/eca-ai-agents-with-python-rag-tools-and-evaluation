@@ -1,0 +1,185 @@
+{
+  "beats": [
+    {
+      "id": "b01a",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b01a.mp4",
+      "start": 0.0,
+      "end": 25.1,
+      "transition": "smoothleft",
+      "cue_phrase": "the same help",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b01b",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b01b.mp4",
+      "start": 25.1,
+      "end": 49.91,
+      "transition": "wipeleft",
+      "cue_phrase": "nothing the vpn",
+      "cue_time": 25.1
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b02.mp4",
+      "start": 49.91,
+      "end": 112.62,
+      "transition": "slideleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 49.82
+    },
+    {
+      "id": "b03a",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b03a.mp4",
+      "start": 112.62,
+      "end": 136.46,
+      "transition": "smoothright",
+      "cue_phrase": "watch the opposite",
+      "cue_time": 112.5
+    },
+    {
+      "id": "b03b",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b03b.mp4",
+      "start": 136.46,
+      "end": 158.6,
+      "transition": "wiperight",
+      "cue_phrase": "now change the",
+      "cue_time": 136.46
+    },
+    {
+      "id": "b03c",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b03c.mp4",
+      "start": 158.6,
+      "end": 185.89,
+      "transition": "circleopen",
+      "cue_phrase": "the dense view",
+      "cue_time": 158.6
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b04.mp4",
+      "start": 185.89,
+      "end": 234.84,
+      "transition": "slideup",
+      "cue_phrase": "think of two",
+      "cue_time": 185.86
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b05.mp4",
+      "start": 234.84,
+      "end": 292.43,
+      "transition": "wipetl",
+      "cue_phrase": "the design has",
+      "cue_time": 234.84
+    },
+    {
+      "id": "b06a",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b06a.mp4",
+      "start": 292.43,
+      "end": 348.7,
+      "transition": "radial",
+      "cue_phrase": "open the bm25",
+      "cue_time": 292.32
+    },
+    {
+      "id": "b06b",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b06b.mp4",
+      "start": 348.7,
+      "end": 388.88,
+      "transition": "smoothleft",
+      "cue_phrase": "lines 34 through",
+      "cue_time": 348.7
+    },
+    {
+      "id": "b07",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b07.mp4",
+      "start": 388.88,
+      "end": 457.85,
+      "transition": "wipeleft",
+      "cue_phrase": "now open the",
+      "cue_time": 388.88
+    },
+    {
+      "id": "b08",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b08.mp4",
+      "start": 457.85,
+      "end": 504.55,
+      "transition": "slideleft",
+      "cue_phrase": "look at the",
+      "cue_time": 457.76
+    },
+    {
+      "id": "b09a",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b09a.mp4",
+      "start": 504.55,
+      "end": 550.2,
+      "transition": "smoothright",
+      "cue_phrase": "run fusion on",
+      "cue_time": 504.46
+    },
+    {
+      "id": "b09b",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b09b.mp4",
+      "start": 550.2,
+      "end": 574.94,
+      "transition": "wiperight",
+      "cue_phrase": "now run fusion",
+      "cue_time": 550.2
+    },
+    {
+      "id": "b09",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b09.mp4",
+      "start": 574.94,
+      "end": 593.48,
+      "transition": "circleopen",
+      "cue_phrase": "pause and predict",
+      "cue_time": 574.88
+    },
+    {
+      "id": "b10a",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b10a.mp4",
+      "start": 593.48,
+      "end": 640.68,
+      "transition": "slideup",
+      "cue_phrase": "here is the",
+      "cue_time": 593.46
+    },
+    {
+      "id": "b10b",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b10b.mp4",
+      "start": 640.68,
+      "end": 675.39,
+      "transition": "wipetl",
+      "cue_phrase": "then run the",
+      "cue_time": 640.68
+    },
+    {
+      "id": "b11",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b11.mp4",
+      "start": 675.39,
+      "end": 732.02,
+      "transition": "radial",
+      "cue_phrase": "production reality check",
+      "cue_time": 675.38
+    },
+    {
+      "id": "b12",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b12.mp4",
+      "start": 732.02,
+      "end": 776.98,
+      "transition": "smoothleft",
+      "cue_phrase": "recap bm25 scores",
+      "cue_time": 731.96
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson14/scenes/b13.mp4",
+      "start": 776.98,
+      "end": 785.765,
+      "transition": "wipeleft",
+      "cue_phrase": "for learning with",
+      "cue_time": 776.98
+    }
+  ],
+  "audio_duration": 785.765
+}

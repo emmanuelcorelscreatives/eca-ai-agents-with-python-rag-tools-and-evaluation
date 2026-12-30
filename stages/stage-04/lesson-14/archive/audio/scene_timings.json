@@ -1,0 +1,104 @@
+{
+  "master_duration": 785.765,
+  "short_duration": 21.933,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: BM25 cannot rank a paraphrase",
+      "start": 0.0,
+      "end": 49.913,
+      "duration": 49.913
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 49.913,
+      "end": 112.625,
+      "duration": 62.713
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: two searches, two misses",
+      "start": 112.625,
+      "end": 185.891,
+      "duration": 73.266
+    },
+    {
+      "id": "s04",
+      "title": "Two judges scoring the same papers",
+      "start": 185.891,
+      "end": 234.838,
+      "duration": 48.946
+    },
+    {
+      "id": "s05",
+      "title": "Design: rank lists, then fuse places",
+      "start": 234.838,
+      "end": 292.43,
+      "duration": 57.593
+    },
+    {
+      "id": "s06",
+      "title": "BM25, line by line",
+      "start": 292.43,
+      "end": 389.05,
+      "duration": 96.62
+    },
+    {
+      "id": "s07",
+      "title": "Reciprocal rank fusion, line by line",
+      "start": 389.05,
+      "end": 457.849,
+      "duration": 68.799
+    },
+    {
+      "id": "s08",
+      "title": "The dense side is a stand-in",
+      "start": 457.849,
+      "end": 504.549,
+      "duration": 46.7
+    },
+    {
+      "id": "s09",
+      "title": "Fuse the two failures",
+      "start": 504.549,
+      "end": 574.941,
+      "duration": 70.393
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "start": 574.941,
+      "end": 593.481,
+      "duration": 18.54
+    },
+    {
+      "id": "s11",
+      "title": "Both lists contribute, then pytest",
+      "start": 593.481,
+      "end": 675.394,
+      "duration": 81.913
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 675.394,
+      "end": 732.02,
+      "duration": 56.626
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 732.02,
+      "end": 776.812,
+      "duration": 44.793
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 776.812,
+      "end": 785.765,
+      "duration": 8.953
+    }
+  ]
+}

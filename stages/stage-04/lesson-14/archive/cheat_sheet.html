@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 14 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 14 Cheat Sheet: Hybrid Retrieval and Rank Fusion</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 4, Lesson 14</div>
+<h2>What each ranker does</h2>
+<table>
+<tr><th>Piece</th><th>Why it is written that way</th></tr>
+<tr><td>Okapi BM25</td><td>Real lexical score: term frequency, Lucene IDF, k1 1.5, b 0.75, and length normalization.</td></tr>
+<tr><td>Dense ranking</td><td>Lesson 13 concept embedding. This is a stand-in. Replace embed() with a learned model and keep cosine ranking.</td></tr>
+<tr><td>Reciprocal rank fusion</td><td>Adds 1 / (60 + rank) from each list. Rank matters, not the raw score scale.</td></tr>
+<tr><td>Zero-score guard</td><td>A hit with score 0 is dropped, so a tie broken by chunk id cannot add fusion credit.</td></tr>
+</table>
+<h2>Commands</h2>
+<pre>cd stages/stage-04/lesson-14
+uv sync
+uv run python -m hybrid.demo --view bm25 --query home
+uv run python -m hybrid.demo --view dense --query home
+uv run python -m hybrid.demo --view bm25 --query host
+uv run python -m hybrid.demo --view dense --query host
+uv run python -m hybrid.demo --view fuse --query home
+uv run python -m hybrid.demo --view fuse --query host
+uv run python -m hybrid.demo --view fuse --query both
+uv run pytest -v</pre>
+<h2>What the demos print</h2>
+<table>
+<tr><th>Query</th><th>Result</th></tr>
+<tr><td>How can I work from home?</td><td>BM25 every score 0.0000. Dense ranks vpn-remote first at cosine 1.0000. Fusion keeps vpn-remote from cosine rank 1.</td></tr>
+<tr><td>examplecorp.com</td><td>BM25 ranks vpn-remote first at 2.3159. Dense every score 0.0000. Fusion keeps vpn-remote from BM25 rank 1.</td></tr>
+<tr><td>printer queue home</td><td>Both lists have evidence. printer-queue is first in both, fusion 0.0328. vpn-remote stays from cosine rank 2.</td></tr>
+<tr><td>Tests</td><td>10 passed.</td></tr>
+</table>
+</body></html>

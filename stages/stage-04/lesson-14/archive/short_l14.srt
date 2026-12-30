@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:02,380
+BM25 scores every chunk
+
+2
+00:00:02,380 --> 00:00:03,460
+zero when the question
+
+3
+00:00:03,460 --> 00:00:04,140
+says home
+
+4
+00:00:04,900 --> 00:00:05,720
+and the rule says VPN.
+
+5
+00:00:07,020 --> 00:00:08,000
+The dense ranking finds
+
+6
+00:00:08,000 --> 00:00:08,980
+that VPN rule,
+
+7
+00:00:09,440 --> 00:00:10,420
+but it scores every
+
+8
+00:00:10,420 --> 00:00:11,740
+chunk zero for the exact
+
+9
+00:00:11,740 --> 00:00:12,445
+hostname
+
+10
+00:00:12,445 --> 00:00:13,680
+examplecorp.com.
+
+11
+00:00:14,560 --> 00:00:15,860
+Reciprocal rank fusion
+
+12
+00:00:15,860 --> 00:00:17,140
+keeps the list that has
+
+13
+00:00:17,140 --> 00:00:17,460
+evidence,
+
+14
+00:00:18,100 --> 00:00:19,320
+so both questions return
+
+15
+00:00:19,320 --> 00:00:20,620
+the VPN remote access
+
+16
+00:00:20,620 --> 00:00:21,280
+chunk first.

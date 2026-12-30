@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 58,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "BM25 and fusion are real; the dense embedding is the Lesson 13 stand-in"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bm",
+      "icon": "lucide:search",
+      "color": "orange",
+      "label": "Real Okapi BM25",
+      "sublabel": "Lucene IDF, k1 1.5, b 0.75",
+      "t_in": -1,
+      "x": 340,
+      "y": 340,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "hand",
+      "icon": "lucide:list",
+      "color": "cyan",
+      "label": "Concept Stand-In",
+      "sublabel": "Replace embed with a learned model",
+      "t_in": 5,
+      "x": 1240,
+      "y": 340,
+      "w": 740,
+      "h": 180
+    },
+    {
+      "id": "rrf",
+      "icon": "lucide:git-merge",
+      "color": "green",
+      "label": "Real Rank Fusion",
+      "sublabel": "Same formula as hybrid search",
+      "t_in": 9,
+      "x": 340,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "acl",
+      "icon": "lucide:shield",
+      "color": "orange",
+      "label": "Access Before Rank",
+      "sublabel": "Fusion does not decide permission",
+      "t_in": 18,
+      "x": 1240,
+      "y": 760,
+      "w": 740,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "bm",
+      "to": "hand",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 5.2
+    },
+    {
+      "from": "bm",
+      "to": "rrf",
+      "type": "curve",
+      "color": "green",
+      "t_in": 9.2
+    },
+    {
+      "from": "rrf",
+      "to": "acl",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 18.2
+    }
+  ]
+}

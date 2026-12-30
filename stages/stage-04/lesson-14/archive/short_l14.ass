@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.38,Default,,0,0,0,,BM25 scores every chunk
+Dialogue: 0,0:00:02.38,0:00:03.46,Default,,0,0,0,,zero when the question
+Dialogue: 0,0:00:03.46,0:00:04.14,Default,,0,0,0,,says home
+Dialogue: 0,0:00:04.90,0:00:05.72,Default,,0,0,0,,and the rule says VPN.
+Dialogue: 0,0:00:07.02,0:00:08.00,Default,,0,0,0,,The dense ranking finds
+Dialogue: 0,0:00:08.00,0:00:08.98,Default,,0,0,0,,that VPN rule,
+Dialogue: 0,0:00:09.44,0:00:10.42,Default,,0,0,0,,but it scores every
+Dialogue: 0,0:00:10.42,0:00:11.74,Default,,0,0,0,,chunk zero for the exact
+Dialogue: 0,0:00:11.74,0:00:12.44,Default,,0,0,0,,hostname
+Dialogue: 0,0:00:12.44,0:00:13.68,Default,,0,0,0,,examplecorp.com.
+Dialogue: 0,0:00:14.56,0:00:15.86,Default,,0,0,0,,Reciprocal rank fusion
+Dialogue: 0,0:00:15.86,0:00:17.14,Default,,0,0,0,,keeps the list that has
+Dialogue: 0,0:00:17.14,0:00:17.46,Default,,0,0,0,,evidence,
+Dialogue: 0,0:00:18.10,0:00:19.32,Default,,0,0,0,,so both questions return
+Dialogue: 0,0:00:19.32,0:00:20.62,Default,,0,0,0,,the VPN remote access
+Dialogue: 0,0:00:20.62,0:00:21.28,Default,,0,0,0,,chunk first.

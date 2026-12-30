@@ -1,0 +1,1 @@
+BM25 scores every chunk zero when the question says home and the rule says VPN. The dense ranking finds that VPN rule, but it scores every chunk zero for the exact hostname examplecorp.com. Reciprocal rank fusion keeps the list that has evidence, so both questions return the VPN remote access chunk first.

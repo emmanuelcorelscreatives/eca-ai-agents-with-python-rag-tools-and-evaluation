@@ -1,0 +1,76 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 50,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Two Judges Scoring the Same Papers",
+      "accent": "Judges",
+      "accent_color": "cyan",
+      "subtitle": "Compare the places they gave, not the raw marks"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "words",
+      "icon": "lucide:spell-check",
+      "color": "orange",
+      "label": "Word Judge",
+      "sublabel": "Credit only shared words",
+      "t_in": -1,
+      "x": 360,
+      "y": 340,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "topic",
+      "icon": "lucide:tags",
+      "color": "cyan",
+      "label": "Topic Judge",
+      "sublabel": "Home and VPN share a topic",
+      "t_in": 12,
+      "x": 1260,
+      "y": 340,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "place",
+      "icon": "lucide:list-ordered",
+      "color": "green",
+      "label": "Places, Not Marks",
+      "sublabel": "First place beats second place",
+      "t_in": 26,
+      "x": 760,
+      "y": 760,
+      "w": 760,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "words",
+      "to": "topic",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 12.2
+    },
+    {
+      "from": "topic",
+      "to": "place",
+      "type": "curve",
+      "color": "green",
+      "t_in": 26.2
+    },
+    {
+      "from": "words",
+      "to": "place",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 26.4
+    }
+  ]
+}

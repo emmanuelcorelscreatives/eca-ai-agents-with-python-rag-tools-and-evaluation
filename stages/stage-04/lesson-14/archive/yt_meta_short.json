@@ -1,0 +1,15 @@
+{
+  "title": "Home or Hostname? Fuse the Two Ranks (2027)",
+  "description": "BM25 scores every chunk zero when the question says home and the rule says VPN. The dense ranking finds that VPN rule, but it scores every chunk zero for the exact hostname examplecorp.com. Reciprocal rank fusion keeps the list that has evidence, so both questions return the VPN remote access chunk first.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "bm25"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Does your search keep the VPN rule for both a home question and an exact hostname? Tell us below."
+}

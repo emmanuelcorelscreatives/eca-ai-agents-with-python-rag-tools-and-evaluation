@@ -1,0 +1,19 @@
+{
+  "title": "AI Agents with Python 2027 \u2014 Lesson 14: Hybrid Search and Rank Fusion",
+  "description": "Lesson 14 of AI Agents with Python 2027: RAG, Tools & Evaluation continues Stage 4, Hybrid RAG: Embeddings, Vector Search and Reranking. BM25 is a real Okapi lexical ranker. It scores every chunk 0.0000 for How can I work from home, because the question says home and the VPN rule says VPN. The dense ranking finds vpn-remote for that paraphrase, but it scores every chunk 0.0000 for the exact hostname examplecorp.com, which BM25 ranks first at 2.3159. Reciprocal rank fusion adds 1 / (60 + rank) and ignores a list with no positive score, so both questions return vpn-remote first. The dense side is the Lesson 13 concept embedding, a stand-in for a learned embedding model.\n\nChapters:\n0:00 Cold open: BM25 cannot rank a paraphrase\n0:50 Welcome and what you will build\n1:53 Failure first: two searches, two misses\n3:06 Two judges scoring the same papers\n3:55 Design: rank lists, then fuse places\n4:52 BM25, line by line\n6:29 Reciprocal rank fusion, line by line\n7:38 The dense side is a stand-in\n8:25 Fuse the two failures\n9:35 Pause and predict\n9:53 Both lists contribute, then pytest\n11:15 Production reality check\n12:12 Recap\n12:57 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "hybrid search",
+    "bm25",
+    "reciprocal rank fusion",
+    "rag",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson14.srt",
+  "pinned_comment": "Have you seen one search miss a paraphrase while another misses an exact hostname? Share how you combine BM25 and vector ranks."
+}

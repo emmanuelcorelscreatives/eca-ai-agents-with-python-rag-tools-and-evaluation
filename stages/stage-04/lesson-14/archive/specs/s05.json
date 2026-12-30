@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 59,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Rank Lists, Then Fuse Places",
+      "accent": "Fuse",
+      "accent_color": "cyan",
+      "subtitle": "A zero-score list does not assign places"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bm",
+      "icon": "lucide:search",
+      "color": "orange",
+      "label": "BM25 List",
+      "sublabel": "Term frequency and IDF",
+      "t_in": -1,
+      "x": 340,
+      "y": 340,
+      "w": 600,
+      "h": 180
+    },
+    {
+      "id": "dn",
+      "icon": "lucide:binary",
+      "color": "cyan",
+      "label": "Dense List",
+      "sublabel": "Cosine order of the chunks",
+      "t_in": 12,
+      "x": 1240,
+      "y": 340,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "drop",
+      "icon": "lucide:filter",
+      "color": "orange",
+      "label": "Drop Zero Scores",
+      "sublabel": "A tie by chunk id is not evidence",
+      "t_in": 28,
+      "x": 340,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "sum",
+      "icon": "lucide:git-merge",
+      "color": "green",
+      "label": "1 / (60 + Rank)",
+      "sublabel": "Sum the credit from each list",
+      "t_in": 42,
+      "x": 1240,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "bm",
+      "to": "dn",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 12.2
+    },
+    {
+      "from": "bm",
+      "to": "drop",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 28.2
+    },
+    {
+      "from": "drop",
+      "to": "sum",
+      "type": "straight",
+      "color": "green",
+      "t_in": 42.2
+    }
+  ]
+}

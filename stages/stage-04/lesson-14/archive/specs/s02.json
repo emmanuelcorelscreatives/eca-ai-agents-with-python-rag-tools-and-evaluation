@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 64,
+  "auto_sfx": true,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 14: Hybrid Retrieval",
+      "accent": "Hybrid",
+      "accent_color": "cyan",
+      "subtitle": "BM25 ranks words, dense search ranks meaning, fusion combines the places"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "l13",
+      "icon": "lucide:binary",
+      "color": "cyan",
+      "label": "Lesson 13 Vectors",
+      "sublabel": "Cosine search finds the paraphrase",
+      "t_in": -1,
+      "x": 380,
+      "y": 340,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "bm",
+      "icon": "lucide:search",
+      "color": "orange",
+      "label": "BM25 Lexical",
+      "sublabel": "Shared terms and rare words",
+      "t_in": 12,
+      "x": 1280,
+      "y": 340,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "dn",
+      "icon": "lucide:compass",
+      "color": "cyan",
+      "label": "Dense Ranking",
+      "sublabel": "Concept vectors and cosine",
+      "t_in": 28,
+      "x": 340,
+      "y": 760,
+      "w": 620,
+      "h": 190
+    },
+    {
+      "id": "rrf",
+      "icon": "lucide:git-merge",
+      "color": "green",
+      "label": "Rank Fusion",
+      "sublabel": "Add 1 / (60 + rank)",
+      "t_in": 44,
+      "x": 1240,
+      "y": 760,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "l13",
+      "to": "bm",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 12.2
+    },
+    {
+      "from": "bm",
+      "to": "dn",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 28.2
+    },
+    {
+      "from": "dn",
+      "to": "rrf",
+      "type": "straight",
+      "color": "green",
+      "t_in": 44.2
+    }
+  ]
+}
