@@ -1,0 +1,104 @@
+{
+  "master_duration": 607.558,
+  "short_duration": 26.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the ticket was submitted before any review",
+      "start": 0.0,
+      "end": 21.439,
+      "duration": 21.439
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 21.439,
+      "end": 76.785,
+      "duration": 55.346
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the straight-through submission",
+      "start": 76.785,
+      "end": 112.305,
+      "duration": 35.519
+    },
+    {
+      "id": "s04",
+      "title": "The parcel held at the counter",
+      "start": 112.305,
+      "end": 148.451,
+      "duration": 36.146
+    },
+    {
+      "id": "s05",
+      "title": "Design of the approval queue",
+      "start": 148.451,
+      "end": 185.25,
+      "duration": 36.799
+    },
+    {
+      "id": "s06",
+      "title": "State, draft, and interrupt, line by line",
+      "start": 185.25,
+      "end": 249.242,
+      "duration": 63.993
+    },
+    {
+      "id": "s07",
+      "title": "Router, execute, reject, and compile, line by line",
+      "start": 249.242,
+      "end": 316.422,
+      "duration": 67.18
+    },
+    {
+      "id": "s08",
+      "title": "The graph pauses and SQLite keeps the pending ticket",
+      "start": 316.422,
+      "end": 378.482,
+      "duration": 62.06
+    },
+    {
+      "id": "s09",
+      "title": "Pause and predict the approval",
+      "start": 378.482,
+      "end": 397.674,
+      "duration": 19.193
+    },
+    {
+      "id": "s10",
+      "title": "Approve, reject, and thread isolation",
+      "start": 397.674,
+      "end": 461.667,
+      "duration": 63.993
+    },
+    {
+      "id": "s11",
+      "title": "Tests and what resume does",
+      "start": 461.667,
+      "end": 495.906,
+      "duration": 34.239
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 495.906,
+      "end": 538.766,
+      "duration": 42.86
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 538.766,
+      "end": 592.205,
+      "duration": 53.439
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 592.205,
+      "end": 607.558,
+      "duration": 15.353
+    }
+  ]
+}

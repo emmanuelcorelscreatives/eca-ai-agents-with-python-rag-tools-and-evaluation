@@ -1,0 +1,185 @@
+{
+  "beats": [
+    {
+      "id": "b01a",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b01a.mp4",
+      "start": 0,
+      "end": 14.66,
+      "transition": "smoothleft",
+      "cue_phrase": "a help desk",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b01b",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b01b.mp4",
+      "start": 14.66,
+      "end": 21.68,
+      "transition": "wipeleft",
+      "cue_phrase": "naive result says",
+      "cue_time": 14.66
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b02.mp4",
+      "start": 21.68,
+      "end": 76.7,
+      "transition": "slideleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 21.68
+    },
+    {
+      "id": "b03a",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b03a.mp4",
+      "start": 76.7,
+      "end": 91.02,
+      "transition": "smoothright",
+      "cue_phrase": "start with the",
+      "cue_time": 76.7
+    },
+    {
+      "id": "b03b",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b03b.mp4",
+      "start": 91.02,
+      "end": 112.17,
+      "transition": "wiperight",
+      "cue_phrase": "naive draft is",
+      "cue_time": 91.02
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b04.mp4",
+      "start": 112.17,
+      "end": 148.5,
+      "transition": "circleopen",
+      "cue_phrase": "think of a",
+      "cue_time": 112.17
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b05.mp4",
+      "start": 148.5,
+      "end": 185.28,
+      "transition": "slideup",
+      "cue_phrase": "the design has",
+      "cue_time": 148.5
+    },
+    {
+      "id": "b06a",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b06a.mp4",
+      "start": 185.28,
+      "end": 220.74,
+      "transition": "wipetl",
+      "cue_phrase": "open graph py",
+      "cue_time": 185.28
+    },
+    {
+      "id": "b06b",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b06b.mp4",
+      "start": 220.74,
+      "end": 249.12,
+      "transition": "radial",
+      "cue_phrase": "lines 31 through",
+      "cue_time": 220.74
+    },
+    {
+      "id": "b07a",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b07a.mp4",
+      "start": 249.12,
+      "end": 293.1,
+      "transition": "smoothleft",
+      "cue_phrase": "now lines 41",
+      "cue_time": 249.12
+    },
+    {
+      "id": "b07b",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b07b.mp4",
+      "start": 293.1,
+      "end": 316.36,
+      "transition": "wipeleft",
+      "cue_phrase": "line 67 through",
+      "cue_time": 293.1
+    },
+    {
+      "id": "b08a",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b08a.mp4",
+      "start": 316.36,
+      "end": 360.74,
+      "transition": "slideleft",
+      "cue_phrase": "run the pause",
+      "cue_time": 316.36
+    },
+    {
+      "id": "b08b",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b08b.mp4",
+      "start": 360.74,
+      "end": 378.38,
+      "transition": "smoothright",
+      "cue_phrase": "then reopen the",
+      "cue_time": 360.74
+    },
+    {
+      "id": "b09",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b09.mp4",
+      "start": 378.38,
+      "end": 397.56,
+      "transition": "wiperight",
+      "cue_phrase": "pause and predict",
+      "cue_time": 378.38
+    },
+    {
+      "id": "b10a",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b10a.mp4",
+      "start": 397.56,
+      "end": 425.44,
+      "transition": "circleopen",
+      "cue_phrase": "run the approve",
+      "cue_time": 397.56
+    },
+    {
+      "id": "b10b",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b10b.mp4",
+      "start": 425.44,
+      "end": 461.72,
+      "transition": "slideup",
+      "cue_phrase": "run the reject",
+      "cue_time": 425.44
+    },
+    {
+      "id": "b11",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b11.mp4",
+      "start": 461.72,
+      "end": 495.86,
+      "transition": "wipetl",
+      "cue_phrase": "finally run pytest",
+      "cue_time": 461.72
+    },
+    {
+      "id": "b12",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b12.mp4",
+      "start": 495.86,
+      "end": 538.68,
+      "transition": "radial",
+      "cue_phrase": "production reality check",
+      "cue_time": 495.86
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b13.mp4",
+      "start": 538.68,
+      "end": 592.18,
+      "transition": "smoothleft",
+      "cue_phrase": "recap the lesson",
+      "cue_time": 538.68
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson31/scenes/b14.mp4",
+      "start": 592.18,
+      "end": 607.558,
+      "transition": "wipeleft",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 592.18
+    }
+  ],
+  "audio_duration": 607.558
+}

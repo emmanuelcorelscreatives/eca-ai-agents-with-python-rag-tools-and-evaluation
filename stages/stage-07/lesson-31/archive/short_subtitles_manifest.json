@@ -1,0 +1,932 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The straight-through flow submitted the ticket before any review. The naive status was submitted, and the naive path was draft, then submit. Interrupt paused the graph before ticket submission, and the pending ticket survived in SQLite. Command resume with approve submitted the ticket. Command resume with reject left the ticket unsubmitted. An approval queue pauses before any ticket is submitted.",
+  "audio_path": "/workspace/ai-agents-2027/lesson31/audio/lesson31_short.wav",
+  "audio_duration": 26.4,
+  "ass_path": "/workspace/ai-agents-2027/lesson31/short_l31.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson31/short_l31.srt",
+  "alignment_stats": {
+    "total_auth_words": 60,
+    "exact_matches": 53,
+    "bracketed_matches": 7,
+    "interpolated": 0,
+    "exact_ratio": 0.8833,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "straight-through",
+      "start": 0.34,
+      "end": 0.94,
+      "match": "exact"
+    },
+    {
+      "word": "flow",
+      "start": 0.94,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "submitted",
+      "start": 1.18,
+      "end": 1.56,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.56,
+      "end": 1.9,
+      "match": "bracketed"
+    },
+    {
+      "word": "ticket",
+      "start": 1.9,
+      "end": 2.08,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 2.08,
+      "end": 2.56,
+      "match": "exact"
+    },
+    {
+      "word": "any",
+      "start": 2.56,
+      "end": 2.84,
+      "match": "exact"
+    },
+    {
+      "word": "review.",
+      "start": 2.84,
+      "end": 3.2,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 4.28,
+      "end": 4.32,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 4.32,
+      "end": 4.56,
+      "match": "exact"
+    },
+    {
+      "word": "status",
+      "start": 4.56,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 4.84,
+      "end": 5.24,
+      "match": "exact"
+    },
+    {
+      "word": "submitted,",
+      "start": 5.24,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.42,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 6.48,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 6.58,
+      "end": 6.8,
+      "match": "exact"
+    },
+    {
+      "word": "path",
+      "start": 6.8,
+      "end": 7.14,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 7.14,
+      "end": 7.4,
+      "match": "exact"
+    },
+    {
+      "word": "draft,",
+      "start": 7.4,
+      "end": 7.66,
+      "match": "exact"
+    },
+    {
+      "word": "then",
+      "start": 8.3,
+      "end": 8.48,
+      "match": "exact"
+    },
+    {
+      "word": "submit.",
+      "start": 8.48,
+      "end": 8.78,
+      "match": "exact"
+    },
+    {
+      "word": "Interrupt",
+      "start": 9.74,
+      "end": 10.32,
+      "match": "exact"
+    },
+    {
+      "word": "paused",
+      "start": 10.32,
+      "end": 10.62,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 10.62,
+      "end": 10.8,
+      "match": "exact"
+    },
+    {
+      "word": "graph",
+      "start": 10.8,
+      "end": 11.0,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 11.0,
+      "end": 11.38,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 11.38,
+      "end": 11.6,
+      "match": "exact"
+    },
+    {
+      "word": "submission,",
+      "start": 11.6,
+      "end": 11.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.88,
+      "end": 12.94,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 12.94,
+      "end": 13.04,
+      "match": "exact"
+    },
+    {
+      "word": "pending",
+      "start": 13.04,
+      "end": 13.28,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 13.28,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "survived",
+      "start": 13.58,
+      "end": 14.12,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 14.12,
+      "end": 14.42,
+      "match": "exact"
+    },
+    {
+      "word": "SQLite.",
+      "start": 14.42,
+      "end": 15.02,
+      "match": "exact"
+    },
+    {
+      "word": "Command",
+      "start": 16.16,
+      "end": 16.2,
+      "match": "exact"
+    },
+    {
+      "word": "resume",
+      "start": 16.2,
+      "end": 16.46,
+      "match": "bracketed"
+    },
+    {
+      "word": "with",
+      "start": 16.46,
+      "end": 16.86,
+      "match": "exact"
+    },
+    {
+      "word": "approve",
+      "start": 16.86,
+      "end": 17.06,
+      "match": "bracketed"
+    },
+    {
+      "word": "submitted",
+      "start": 17.06,
+      "end": 17.66,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.66,
+      "end": 17.88,
+      "match": "bracketed"
+    },
+    {
+      "word": "ticket.",
+      "start": 17.88,
+      "end": 18.14,
+      "match": "exact"
+    },
+    {
+      "word": "Command",
+      "start": 19.0,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "resume",
+      "start": 19.26,
+      "end": 19.58,
+      "match": "bracketed"
+    },
+    {
+      "word": "with",
+      "start": 19.58,
+      "end": 19.98,
+      "match": "exact"
+    },
+    {
+      "word": "reject",
+      "start": 19.98,
+      "end": 20.26,
+      "match": "exact"
+    },
+    {
+      "word": "left",
+      "start": 20.76,
+      "end": 20.82,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 20.82,
+      "end": 20.98,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 20.98,
+      "end": 21.3,
+      "match": "exact"
+    },
+    {
+      "word": "unsubmitted.",
+      "start": 21.3,
+      "end": 21.92,
+      "match": "exact"
+    },
+    {
+      "word": "An",
+      "start": 21.92,
+      "end": 22.22,
+      "match": "bracketed"
+    },
+    {
+      "word": "approval",
+      "start": 22.22,
+      "end": 23.42,
+      "match": "bracketed"
+    },
+    {
+      "word": "queue",
+      "start": 23.42,
+      "end": 23.64,
+      "match": "exact"
+    },
+    {
+      "word": "pauses",
+      "start": 23.64,
+      "end": 23.98,
+      "match": "exact"
+    },
+    {
+      "word": "before",
+      "start": 23.98,
+      "end": 24.38,
+      "match": "exact"
+    },
+    {
+      "word": "any",
+      "start": 24.38,
+      "end": 24.62,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 24.62,
+      "end": 24.9,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 24.9,
+      "end": 25.14,
+      "match": "exact"
+    },
+    {
+      "word": "submitted.",
+      "start": 25.14,
+      "end": 25.44,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 0.94,
+      "text": "The straight-through",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.34,
+          "match": "exact"
+        },
+        {
+          "word": "straight-through",
+          "start": 0.34,
+          "end": 0.94,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 0.94,
+      "end": 1.9,
+      "text": "flow submitted the",
+      "words": [
+        {
+          "word": "flow",
+          "start": 0.94,
+          "end": 1.18,
+          "match": "exact"
+        },
+        {
+          "word": "submitted",
+          "start": 1.18,
+          "end": 1.56,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 1.56,
+          "end": 1.9,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 1.9,
+      "end": 2.84,
+      "text": "ticket before any",
+      "words": [
+        {
+          "word": "ticket",
+          "start": 1.9,
+          "end": 2.08,
+          "match": "exact"
+        },
+        {
+          "word": "before",
+          "start": 2.08,
+          "end": 2.56,
+          "match": "exact"
+        },
+        {
+          "word": "any",
+          "start": 2.56,
+          "end": 2.84,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 2.84,
+      "end": 3.2,
+      "text": "review.",
+      "words": [
+        {
+          "word": "review.",
+          "start": 2.84,
+          "end": 3.2,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 4.28,
+      "end": 5.24,
+      "text": "The naive status was",
+      "words": [
+        {
+          "word": "The",
+          "start": 4.28,
+          "end": 4.32,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 4.32,
+          "end": 4.56,
+          "match": "exact"
+        },
+        {
+          "word": "status",
+          "start": 4.56,
+          "end": 4.84,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 4.84,
+          "end": 5.24,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 5.24,
+      "end": 5.62,
+      "text": "submitted,",
+      "words": [
+        {
+          "word": "submitted,",
+          "start": 5.24,
+          "end": 5.62,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 5.62,
+      "end": 7.4,
+      "text": "and the naive path was",
+      "words": [
+        {
+          "word": "and",
+          "start": 5.62,
+          "end": 6.48,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 6.48,
+          "end": 6.58,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 6.58,
+          "end": 6.8,
+          "match": "exact"
+        },
+        {
+          "word": "path",
+          "start": 6.8,
+          "end": 7.14,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 7.14,
+          "end": 7.4,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 7.4,
+      "end": 7.66,
+      "text": "draft,",
+      "words": [
+        {
+          "word": "draft,",
+          "start": 7.4,
+          "end": 7.66,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 8.3,
+      "end": 8.78,
+      "text": "then submit.",
+      "words": [
+        {
+          "word": "then",
+          "start": 8.3,
+          "end": 8.48,
+          "match": "exact"
+        },
+        {
+          "word": "submit.",
+          "start": 8.48,
+          "end": 8.78,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 9.74,
+      "end": 10.8,
+      "text": "Interrupt paused the",
+      "words": [
+        {
+          "word": "Interrupt",
+          "start": 9.74,
+          "end": 10.32,
+          "match": "exact"
+        },
+        {
+          "word": "paused",
+          "start": 10.32,
+          "end": 10.62,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 10.62,
+          "end": 10.8,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 10.8,
+      "end": 11.6,
+      "text": "graph before ticket",
+      "words": [
+        {
+          "word": "graph",
+          "start": 10.8,
+          "end": 11.0,
+          "match": "exact"
+        },
+        {
+          "word": "before",
+          "start": 11.0,
+          "end": 11.38,
+          "match": "exact"
+        },
+        {
+          "word": "ticket",
+          "start": 11.38,
+          "end": 11.6,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 11.6,
+      "end": 11.98,
+      "text": "submission,",
+      "words": [
+        {
+          "word": "submission,",
+          "start": 11.6,
+          "end": 11.98,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 12.0,
+      "end": 13.58,
+      "text": "and the pending ticket",
+      "words": [
+        {
+          "word": "and",
+          "start": 12.0,
+          "end": 12.94,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 12.94,
+          "end": 13.04,
+          "match": "exact"
+        },
+        {
+          "word": "pending",
+          "start": 13.04,
+          "end": 13.28,
+          "match": "exact"
+        },
+        {
+          "word": "ticket",
+          "start": 13.28,
+          "end": 13.58,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 13.58,
+      "end": 15.02,
+      "text": "survived in SQLite.",
+      "words": [
+        {
+          "word": "survived",
+          "start": 13.58,
+          "end": 14.12,
+          "match": "exact"
+        },
+        {
+          "word": "in",
+          "start": 14.12,
+          "end": 14.42,
+          "match": "exact"
+        },
+        {
+          "word": "SQLite.",
+          "start": 14.42,
+          "end": 15.02,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 16.16,
+      "end": 16.86,
+      "text": "Command resume with",
+      "words": [
+        {
+          "word": "Command",
+          "start": 16.16,
+          "end": 16.2,
+          "match": "exact"
+        },
+        {
+          "word": "resume",
+          "start": 16.2,
+          "end": 16.46,
+          "match": "bracketed"
+        },
+        {
+          "word": "with",
+          "start": 16.46,
+          "end": 16.86,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 16.86,
+      "end": 17.88,
+      "text": "approve submitted the",
+      "words": [
+        {
+          "word": "approve",
+          "start": 16.86,
+          "end": 17.06,
+          "match": "bracketed"
+        },
+        {
+          "word": "submitted",
+          "start": 17.06,
+          "end": 17.66,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 17.66,
+          "end": 17.88,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 17.88,
+      "end": 18.14,
+      "text": "ticket.",
+      "words": [
+        {
+          "word": "ticket.",
+          "start": 17.88,
+          "end": 18.14,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "start": 19.0,
+      "end": 19.98,
+      "text": "Command resume with",
+      "words": [
+        {
+          "word": "Command",
+          "start": 19.0,
+          "end": 19.26,
+          "match": "exact"
+        },
+        {
+          "word": "resume",
+          "start": 19.26,
+          "end": 19.58,
+          "match": "bracketed"
+        },
+        {
+          "word": "with",
+          "start": 19.58,
+          "end": 19.98,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "start": 19.98,
+      "end": 20.26,
+      "text": "reject",
+      "words": [
+        {
+          "word": "reject",
+          "start": 19.98,
+          "end": 20.26,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "start": 20.76,
+      "end": 21.3,
+      "text": "left the ticket",
+      "words": [
+        {
+          "word": "left",
+          "start": 20.76,
+          "end": 20.82,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 20.82,
+          "end": 20.98,
+          "match": "exact"
+        },
+        {
+          "word": "ticket",
+          "start": 20.98,
+          "end": 21.3,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "start": 21.3,
+      "end": 21.92,
+      "text": "unsubmitted.",
+      "words": [
+        {
+          "word": "unsubmitted.",
+          "start": 21.3,
+          "end": 21.92,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "start": 21.92,
+      "end": 23.98,
+      "text": "An approval queue pauses",
+      "words": [
+        {
+          "word": "An",
+          "start": 21.92,
+          "end": 22.22,
+          "match": "bracketed"
+        },
+        {
+          "word": "approval",
+          "start": 22.22,
+          "end": 23.42,
+          "match": "bracketed"
+        },
+        {
+          "word": "queue",
+          "start": 23.42,
+          "end": 23.64,
+          "match": "exact"
+        },
+        {
+          "word": "pauses",
+          "start": 23.64,
+          "end": 23.98,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "start": 23.98,
+      "end": 25.14,
+      "text": "before any ticket is",
+      "words": [
+        {
+          "word": "before",
+          "start": 23.98,
+          "end": 24.38,
+          "match": "exact"
+        },
+        {
+          "word": "any",
+          "start": 24.38,
+          "end": 24.62,
+          "match": "exact"
+        },
+        {
+          "word": "ticket",
+          "start": 24.62,
+          "end": 24.9,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 24.9,
+          "end": 25.14,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "start": 25.14,
+      "end": 25.44,
+      "text": "submitted.",
+      "words": [
+        {
+          "word": "submitted.",
+          "start": 25.14,
+          "end": 25.44,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

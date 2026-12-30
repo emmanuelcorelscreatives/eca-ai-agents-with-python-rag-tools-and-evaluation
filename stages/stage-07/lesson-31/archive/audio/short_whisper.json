@@ -1,0 +1,546 @@
+{
+  "text": " The street through flow submitted a ticket before any review. The naive status was submitted and the naive path was draft, then submit. Interrupt paused the graph before ticket submission and the pending ticket survived in SQLite. Command resumed with approved submitted a ticket. Command resumed with reject, left the ticket unsubmitted. An approved queue pauses before any ticket is submitted.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 3.2,
+      "text": "The street through flow submitted a ticket before any review.",
+      "tokens": [
+        50363,
+        383,
+        4675,
+        832,
+        5202,
+        8948,
+        257,
+        7846,
+        878,
+        597,
+        2423,
+        13,
+        50563
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23848788802688187,
+      "compression_ratio": 1.8172043010752688,
+      "no_speech_prob": 0.01567200757563114,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.34,
+          "probability": 0.8605677485466003
+        },
+        {
+          "word": " street",
+          "start": 0.34,
+          "end": 0.64,
+          "probability": 0.5097021460533142
+        },
+        {
+          "word": " through",
+          "start": 0.64,
+          "end": 0.9,
+          "probability": 0.5623339414596558
+        },
+        {
+          "word": " flow",
+          "start": 0.9,
+          "end": 1.2,
+          "probability": 0.8081312775611877
+        },
+        {
+          "word": " submitted",
+          "start": 1.2,
+          "end": 1.58,
+          "probability": 0.9482930898666382
+        },
+        {
+          "word": " a",
+          "start": 1.58,
+          "end": 1.88,
+          "probability": 0.6746002435684204
+        },
+        {
+          "word": " ticket",
+          "start": 1.88,
+          "end": 2.08,
+          "probability": 0.9902464151382446
+        },
+        {
+          "word": " before",
+          "start": 2.08,
+          "end": 2.56,
+          "probability": 0.9973579049110413
+        },
+        {
+          "word": " any",
+          "start": 2.56,
+          "end": 2.84,
+          "probability": 0.9959164261817932
+        },
+        {
+          "word": " review.",
+          "start": 2.84,
+          "end": 3.2,
+          "probability": 0.9934938549995422
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.28,
+      "end": 8.78,
+      "text": "The naive status was submitted and the naive path was draft, then submit.",
+      "tokens": [
+        50563,
+        383,
+        24354,
+        3722,
+        373,
+        8948,
+        290,
+        262,
+        24354,
+        3108,
+        373,
+        4538,
+        11,
+        788,
+        9199,
+        13,
+        50863
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23848788802688187,
+      "compression_ratio": 1.8172043010752688,
+      "no_speech_prob": 0.01567200757563114,
+      "words": [
+        {
+          "word": " The",
+          "start": 4.28,
+          "end": 4.3,
+          "probability": 0.9804639220237732
+        },
+        {
+          "word": " naive",
+          "start": 4.3,
+          "end": 4.56,
+          "probability": 0.6441049575805664
+        },
+        {
+          "word": " status",
+          "start": 4.56,
+          "end": 4.84,
+          "probability": 0.9367650151252747
+        },
+        {
+          "word": " was",
+          "start": 4.84,
+          "end": 5.24,
+          "probability": 0.9731566309928894
+        },
+        {
+          "word": " submitted",
+          "start": 5.24,
+          "end": 5.62,
+          "probability": 0.9811485409736633
+        },
+        {
+          "word": " and",
+          "start": 5.62,
+          "end": 6.48,
+          "probability": 0.6293899416923523
+        },
+        {
+          "word": " the",
+          "start": 6.48,
+          "end": 6.58,
+          "probability": 0.856411874294281
+        },
+        {
+          "word": " naive",
+          "start": 6.58,
+          "end": 6.8,
+          "probability": 0.9707372188568115
+        },
+        {
+          "word": " path",
+          "start": 6.8,
+          "end": 7.14,
+          "probability": 0.9950512051582336
+        },
+        {
+          "word": " was",
+          "start": 7.14,
+          "end": 7.4,
+          "probability": 0.9954858422279358
+        },
+        {
+          "word": " draft,",
+          "start": 7.4,
+          "end": 7.66,
+          "probability": 0.712525486946106
+        },
+        {
+          "word": " then",
+          "start": 8.48,
+          "end": 8.48,
+          "probability": 0.994231641292572
+        },
+        {
+          "word": " submit.",
+          "start": 8.48,
+          "end": 8.78,
+          "probability": 0.9719088077545166
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 9.74,
+      "end": 15.02,
+      "text": "Interrupt paused the graph before ticket submission and the pending ticket survived in SQLite.",
+      "tokens": [
+        50863,
+        4225,
+        3622,
+        24487,
+        262,
+        4823,
+        878,
+        7846,
+        14498,
+        290,
+        262,
+        13310,
+        7846,
+        11803,
+        287,
+        16363,
+        578,
+        13,
+        51163
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23848788802688187,
+      "compression_ratio": 1.8172043010752688,
+      "no_speech_prob": 0.01567200757563114,
+      "words": [
+        {
+          "word": " Interrupt",
+          "start": 9.74,
+          "end": 10.32,
+          "probability": 0.8474973738193512
+        },
+        {
+          "word": " paused",
+          "start": 10.32,
+          "end": 10.64,
+          "probability": 0.18581277132034302
+        },
+        {
+          "word": " the",
+          "start": 10.64,
+          "end": 10.8,
+          "probability": 0.9699535369873047
+        },
+        {
+          "word": " graph",
+          "start": 10.8,
+          "end": 11.0,
+          "probability": 0.9429420828819275
+        },
+        {
+          "word": " before",
+          "start": 11.0,
+          "end": 11.38,
+          "probability": 0.9955447912216187
+        },
+        {
+          "word": " ticket",
+          "start": 11.38,
+          "end": 11.6,
+          "probability": 0.95987468957901
+        },
+        {
+          "word": " submission",
+          "start": 11.6,
+          "end": 12.0,
+          "probability": 0.991426944732666
+        },
+        {
+          "word": " and",
+          "start": 12.0,
+          "end": 12.94,
+          "probability": 0.7298628091812134
+        },
+        {
+          "word": " the",
+          "start": 12.94,
+          "end": 13.04,
+          "probability": 0.797887921333313
+        },
+        {
+          "word": " pending",
+          "start": 13.04,
+          "end": 13.28,
+          "probability": 0.9955528378486633
+        },
+        {
+          "word": " ticket",
+          "start": 13.28,
+          "end": 13.6,
+          "probability": 0.9523671269416809
+        },
+        {
+          "word": " survived",
+          "start": 13.6,
+          "end": 14.12,
+          "probability": 0.9905126690864563
+        },
+        {
+          "word": " in",
+          "start": 14.12,
+          "end": 14.42,
+          "probability": 0.9725802540779114
+        },
+        {
+          "word": " SQLite.",
+          "start": 14.42,
+          "end": 15.02,
+          "probability": 0.7229562848806381
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 15.98,
+      "end": 18.14,
+      "text": "Command resumed with approved submitted a ticket.",
+      "tokens": [
+        51163,
+        9455,
+        28291,
+        351,
+        6325,
+        8948,
+        257,
+        7846,
+        13,
+        51313
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23848788802688187,
+      "compression_ratio": 1.8172043010752688,
+      "no_speech_prob": 0.01567200757563114,
+      "words": [
+        {
+          "word": " Command",
+          "start": 15.98,
+          "end": 16.14,
+          "probability": 0.9745748043060303
+        },
+        {
+          "word": " resumed",
+          "start": 16.14,
+          "end": 16.46,
+          "probability": 0.6730520725250244
+        },
+        {
+          "word": " with",
+          "start": 16.46,
+          "end": 16.86,
+          "probability": 0.987206757068634
+        },
+        {
+          "word": " approved",
+          "start": 16.86,
+          "end": 17.06,
+          "probability": 0.3927328884601593
+        },
+        {
+          "word": " submitted",
+          "start": 17.06,
+          "end": 17.66,
+          "probability": 0.8354073166847229
+        },
+        {
+          "word": " a",
+          "start": 17.66,
+          "end": 17.86,
+          "probability": 0.7901458740234375
+        },
+        {
+          "word": " ticket.",
+          "start": 17.86,
+          "end": 18.14,
+          "probability": 0.9984519481658936
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 18.98,
+      "end": 21.92,
+      "text": "Command resumed with reject, left the ticket unsubmitted.",
+      "tokens": [
+        51313,
+        9455,
+        28291,
+        351,
+        4968,
+        11,
+        1364,
+        262,
+        7846,
+        32793,
+        3291,
+        13,
+        51513
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.23848788802688187,
+      "compression_ratio": 1.8172043010752688,
+      "no_speech_prob": 0.01567200757563114,
+      "words": [
+        {
+          "word": " Command",
+          "start": 18.98,
+          "end": 19.26,
+          "probability": 0.9960806965827942
+        },
+        {
+          "word": " resumed",
+          "start": 19.26,
+          "end": 19.58,
+          "probability": 0.9954385161399841
+        },
+        {
+          "word": " with",
+          "start": 19.58,
+          "end": 19.98,
+          "probability": 0.9885910153388977
+        },
+        {
+          "word": " reject,",
+          "start": 19.98,
+          "end": 20.28,
+          "probability": 0.9169630408287048
+        },
+        {
+          "word": " left",
+          "start": 20.74,
+          "end": 20.82,
+          "probability": 0.9782572984695435
+        },
+        {
+          "word": " the",
+          "start": 20.82,
+          "end": 20.98,
+          "probability": 0.8797040581703186
+        },
+        {
+          "word": " ticket",
+          "start": 20.98,
+          "end": 21.28,
+          "probability": 0.9981902241706848
+        },
+        {
+          "word": " unsubmitted.",
+          "start": 21.28,
+          "end": 21.92,
+          "probability": 0.8327474594116211
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "seek": 2192,
+      "start": 21.92,
+      "end": 25.44,
+      "text": "An approved queue pauses before any ticket is submitted.",
+      "tokens": [
+        50363,
+        1052,
+        6325,
+        16834,
+        37622,
+        878,
+        597,
+        7846,
+        318,
+        8948,
+        13,
+        50563
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.17413667532113883,
+      "compression_ratio": 0.9032258064516129,
+      "no_speech_prob": 0.6333592534065247,
+      "words": [
+        {
+          "word": " An",
+          "start": 21.92,
+          "end": 22.96,
+          "probability": 0.2506199777126312
+        },
+        {
+          "word": " approved",
+          "start": 22.96,
+          "end": 23.18,
+          "probability": 0.30701500177383423
+        },
+        {
+          "word": " queue",
+          "start": 23.18,
+          "end": 23.62,
+          "probability": 0.11885249614715576
+        },
+        {
+          "word": " pauses",
+          "start": 23.62,
+          "end": 23.98,
+          "probability": 0.8525125980377197
+        },
+        {
+          "word": " before",
+          "start": 23.98,
+          "end": 24.38,
+          "probability": 0.995728075504303
+        },
+        {
+          "word": " any",
+          "start": 24.38,
+          "end": 24.6,
+          "probability": 0.9510701298713684
+        },
+        {
+          "word": " ticket",
+          "start": 24.6,
+          "end": 24.88,
+          "probability": 0.9439449906349182
+        },
+        {
+          "word": " is",
+          "start": 24.88,
+          "end": 25.14,
+          "probability": 0.9978075623512268
+        },
+        {
+          "word": " submitted.",
+          "start": 25.14,
+          "end": 25.44,
+          "probability": 0.9861903190612793
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

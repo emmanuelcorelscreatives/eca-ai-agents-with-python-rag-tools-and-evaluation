@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 57,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 31: Ticket Approval Queue",
+      "accent": "Approval",
+      "accent_color": "cyan",
+      "subtitle": "interrupt pauses before any ticket is submitted"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:database",
+      "color": "cyan",
+      "label": "Lesson 31",
+      "sublabel": "Human-in-the-loop interrupt",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:layers",
+      "color": "orange",
+      "label": "Stage 7",
+      "sublabel": "After SQLite crash recovery",
+      "t_in": -1,
+      "x": 960,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:hard-drive",
+      "color": "green",
+      "label": "Interrupt",
+      "sublabel": "Pause inside the review node",
+      "t_in": 27.6,
+      "x": 1540,
+      "y": 360,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:key-round",
+      "color": "cyan",
+      "label": "Pending Ticket",
+      "sublabel": "Saved in SQLite until review",
+      "t_in": 30.5,
+      "x": 600,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:folder-code",
+      "color": "orange",
+      "label": "Command Resume",
+      "sublabel": "Approve or reject the draft",
+      "t_in": 32.9,
+      "x": 1340,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 11.0
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 27.8
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 30.7
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 33.1
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "lesson": 31,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the ticket was submitted before any review",
+      "text": "A help-desk draft is ready, and the straight-through flow submits it before anyone reviews it. The naive decision is none. The naive status is submitted. The naive submitted flag is true. The naive path is draft, then submit. The naive result says the ticket was submitted before any review. A ticket that nobody approved has already gone out."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 31. Human in the loop interrupt, for a ticket approval queue. This is the fifth lesson of stage 7, production agent frameworks, durable state, and human in the loop. Lesson 30 saved each graph step to SQLite and resumed the same thread after a crash. That checkpoint kept progress, but it did not ask a person before a write. This lesson pauses the graph with interrupt, keeps the pending ticket in SQLite, and resumes with command resume when a reviewer approves or rejects. The lab lives in stages, stage 07, lesson 31. It keeps LangGraph version 1.3.6 and langgraph checkpoint sqlite version 3.2.0. The files are naive.py, graph.py, demo.py, and knowledge.py."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the straight-through submission",
+      "text": "Start with the failure. The command is uv run python dash m helpdesk approval demo, with case naive. The straight-through flow looks up printer and builds a draft. It never stops for a reviewer. The naive draft is ticket for printer, followed by the printer sentence. The naive decision is none. The naive status is submitted. The naive submitted flag is true. The naive path is draft, then submit. The naive result says the ticket was submitted before any review. The draft existed, but the submission did not wait."
+    },
+    {
+      "id": "s04",
+      "title": "The parcel held at the counter",
+      "text": "Think of a parcel held at a counter. The clerk writes the label, then puts the parcel on the hold shelf. The parcel is not handed to the courier yet. The hold shelf is the SQLite checkpoint. The claim ticket is the thread id, ticket approve. The written label is the draft. The clerk asking approve this support ticket is the interrupt. Saying approve is command resume with approve, and the parcel is submitted. Saying reject is command resume with reject, and the parcel stays unsent. A second claim ticket, ticket reject, is a different parcel."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the approval queue",
+      "text": "The design has five decisions. First, draft the ticket and mark it drafted, with submitted false. Second, enter the review node and call interrupt with the question and the draft. Third, compile the graph with SQLite saver, because interrupt needs a checkpointer to persist the pause. Fourth, reopen the same thread and confirm the pending ticket is still there. Fifth, resume with command resume. Approve goes to execute and submits. Anything else goes to reject and stays unsubmitted. The graph pauses before any ticket is submitted."
+    },
+    {
+      "id": "s06",
+      "title": "State, draft, and interrupt, line by line",
+      "text": "Open graph.py, lines 1 through 40. Line 5 imports end, start, and state graph. Line 6 imports interrupt. Lines 11 through 17 define approval state, with topic, draft, decision, status, submitted, and path. Lines 20 through 28 define draft ticket. Line 21 looks up the topic. Line 22 builds the draft sentence. Line 25 sets status to drafted. Line 26 sets submitted to false, so the draft is not a submission. Line 27 appends draft to the path. Lines 31 through 42 define review ticket. Line 32 calls interrupt. Lines 34 through 36 pass the question, approve this support ticket, plus the draft and the status. The first time this node runs, interrupt stops the graph and returns that payload to the caller. The node does not continue to its return until a resume value arrives. On resume, the node starts again, and interrupt returns the reviewer's decision instead of pausing."
+    },
+    {
+      "id": "s07",
+      "title": "Router, execute, reject, and compile, line by line",
+      "text": "Now lines 41 through 96. Line 41 appends review to the path, but only after interrupt has returned a decision. Lines 45 through 48 define route after review. Line 46 checks whether the decision equals approve. If it does, line 47 returns execute. Otherwise line 48 returns reject. Lines 51 through 56 define execute ticket. Line 53 sets status to submitted, and line 54 sets submitted to true. Lines 59 through 64 define reject ticket. Line 61 sets status to rejected, and line 62 keeps submitted false. Lines 67 through 82 build the graph. Start goes to draft, and draft goes to review. Lines 75 through 79 add conditional edges from review to execute or reject. Line 82 compiles with the checkpointer. Lines 85 through 92 set the printer start state. Lines 95 and 96 build a thread config from a thread id."
+    },
+    {
+      "id": "s08",
+      "title": "The graph pauses and SQLite keeps the pending ticket",
+      "text": "Run the pause case. The command is uv run python dash m helpdesk approval demo, with case pause. The demo deletes any old database, opens out slash approvals dot sqlite with SQLite saver from conn string, and invokes the printer start state on thread ticket approve. The pause thread is ticket approve. The pause next is review. The pause draft is the printer ticket. The pause status is drafted. The pause submitted flag is false. The pause path is draft. The pause question is approve this support ticket. The pause file is out slash approvals dot sqlite. The pause result says the graph paused before ticket submission. Then reopen the file. The pending case reads thread ticket approve without sending a decision. The pending next is still review. The pending status is drafted. The pending submitted flag is false. The pending question is still approve this support ticket. The pending result says the pending ticket survived in SQLite."
+    },
+    {
+      "id": "s09",
+      "title": "Pause and predict the approval",
+      "text": "Pause and predict. The next run opens the same SQLite file and thread ticket approve. It sends command resume with approve. Pause the video and predict the status, the submitted flag, and the path. Then we will approve that thread, and then run a separate thread that rejects."
+    },
+    {
+      "id": "s10",
+      "title": "Approve, reject, and thread isolation",
+      "text": "Run the approve case. The command is uv run python dash m helpdesk approval demo, with case approve. The approve thread is ticket approve. Command resume sends approve into the paused review node. The approve decision is approve. The approve status is submitted. The approve submitted flag is true. The approve path is draft, review, then execute. The approve result says the approved ticket was submitted. Run the reject case. A new thread, ticket reject, pauses first. The reject pause next is review, and the reject pause submitted flag is false. Then command resume sends reject. The reject decision is reject. The reject status is rejected. The reject submitted flag is false. The reject path is draft, review, then reject. The approve thread status is still submitted, and its submitted flag is still true. The SQLite tables are checkpoints and writes. The SQLite threads are ticket approve and ticket reject. The reject result says the rejected ticket was not submitted."
+    },
+    {
+      "id": "s11",
+      "title": "Tests and what resume does",
+      "text": "Finally, run pytest. Five tests passed. The first test checks that the naive flow submits before review. The second checks that interrupt pauses on review, with status drafted and submitted false. The third reopens SQLite and finds the pending draft. The fourth resumes with approve and checks the path draft, review, execute. The fifth rejects a second thread and checks that the approved thread stays submitted. Command resume is not a new start state. It answers the interrupt that is already waiting on that thread."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A real approval can wait minutes or days, so the pending ticket must live in a durable store. SQLite is enough for this offline lab. A service with several workers should use a shared checkpoint store, such as PostgreSQL, with the same thread id. Show the reviewer the draft that interrupt returned, and do not submit from the draft node. Treat only the exact decision approve as permission to execute. Any other resume value takes the reject path in this lab, which is safer than submitting on an unknown answer. Keep one thread id for one ticket. An approval queue pauses the write. It does not prove the draft is correct."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The straight-through flow submitted the printer ticket before any review. The naive status was submitted, and the naive path was draft, then submit. The parcel at the counter is the picture: the hold shelf is SQLite, and the claim ticket is the thread id. Draft ticket writes the draft and sets submitted to false. Review ticket calls interrupt, and the graph stops before execute. The pause left next review, status drafted, and submitted false. Reopening SQLite still showed the pending question. Command resume with approve finished with status submitted and path draft, review, execute. Command resume with reject finished with status rejected, submitted false, and path draft, review, reject. The approved thread stayed submitted. Five tests passed. The next lesson compares multi-agent handoffs and routing."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we continue Stage 7 with multi-agent handoffs and routing, and we compare a custom harness, PydanticAI, LangGraph, and the OpenAI Agents SDK."
+    }
+  ]
+}

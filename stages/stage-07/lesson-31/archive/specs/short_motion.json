@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 24,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Ticket Submitted Before Review",
+      "accent": "Ticket",
+      "accent_color": "cyan",
+      "subtitle": "Interrupt pauses, then approve or reject"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:unplug",
+      "color": "orange",
+      "label": "Submitted Early",
+      "sublabel": "naive path draft, then submit",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:database",
+      "color": "cyan",
+      "label": "Paused for Review",
+      "sublabel": "pending ticket stays in SQLite",
+      "t_in": 6,
+      "x": 1400,
+      "y": 560,
+      "w": 680,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}

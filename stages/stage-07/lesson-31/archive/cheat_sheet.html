@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 31 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 22px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 31 Cheat Sheet: interrupt() Ticket Approval Queue</h1>
+<p>AI Agents with Python 2027. Stage 7 continues with LangGraph 1.3.6: a human-in-the-loop approval queue that pauses before any ticket is submitted.</p>
+<h2>The failure</h2>
+<p>The straight-through flow submits the printer ticket before any review. The naive decision is <code>none</code>, the naive status is <code>submitted</code>, the naive submitted flag is <code>True</code>, and the naive path is <code>draft</code>, then <code>submit</code>.</p>
+<h2>Approval queue</h2>
+<table>
+<tr><th>Piece</th><th>Role</th></tr>
+<tr><td><code>draft_ticket</code></td><td>Writes the draft, sets status <code>drafted</code>, and keeps <code>submitted</code> false.</td></tr>
+<tr><td><code>interrupt()</code></td><td>Pauses the review node and returns the question and draft to the caller.</td></tr>
+<tr><td><code>SqliteSaver</code></td><td>Persists the pending ticket in <code>out/approvals.sqlite</code>.</td></tr>
+<tr><td><code>thread_id</code></td><td><code>ticket-approve</code> and <code>ticket-reject</code> keep separate tickets.</td></tr>
+<tr><td><code>Command(resume=...)</code></td><td>Answers the waiting interrupt. Approve executes. Reject does not submit.</td></tr>
+<tr><td><code>route_after_review</code></td><td>Returns <code>execute</code> only when the decision is <code>approve</code>.</td></tr>
+</table>
+<h2>Results</h2>
+<table>
+<tr><th>Case</th><th>What happens</th></tr>
+<tr><td>naive</td><td>Submitted before any review. Path draft, then submit.</td></tr>
+<tr><td>pause</td><td>Next is review. Status drafted. Submitted false. Path draft.</td></tr>
+<tr><td>pending</td><td>Reopened SQLite still shows the pending question.</td></tr>
+<tr><td>approve</td><td>Decision approve. Status submitted. Path draft, review, execute.</td></tr>
+<tr><td>reject</td><td>Decision reject. Status rejected. Submitted false. Path draft, review, reject.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-07/lesson-31</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m helpdesk_approval.demo --case naive</code><br>
+<code>uv run python -m helpdesk_approval.demo --case pause</code><br>
+<code>uv run python -m helpdesk_approval.demo --case pending</code><br>
+<code>uv run python -m helpdesk_approval.demo --case approve</code><br>
+<code>uv run python -m helpdesk_approval.demo --case reject</code><br>
+<code>uv run pytest -q</code></p>
+<p>Five tests pass. The lab is offline. An approval queue pauses the write. It does not prove the draft is correct. The next lesson compares multi-agent handoffs and routing.</p>
+</body></html>

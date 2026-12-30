@@ -1,0 +1,36 @@
+{
+  "lesson": 31,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 31: interrupt() Ticket Approval Queue",
+    "url": "https://youtu.be/2mBqfVNOZEs",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "uploaded"
+  },
+  "youtube_short": {
+    "title": "Ticket Submitted Before Review? Pause the Queue for Approval (2027)",
+    "url": "https://youtube.com/shorts/jC0VsT62Oks",
+    "visibility": "public",
+    "custom_thumbnail": "uploaded"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 7,
+    "section_title": "Stage 7: Production Agent Frameworks, Durable State & Human-in-the-Loop (2027)",
+    "lecture": 31,
+    "title": "Lesson 31: interrupt() Ticket Approval Queue, Draft and Review (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_31_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Lecture 31 added in Section 7. Lecture 1 commands PDF refreshed. Both custom thumbnails uploaded."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

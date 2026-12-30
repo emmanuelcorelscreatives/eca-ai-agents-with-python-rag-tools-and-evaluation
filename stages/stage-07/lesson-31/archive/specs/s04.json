@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 34,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Parcel Held at the Counter",
+      "accent": "Parcel",
+      "accent_color": "cyan",
+      "subtitle": "The hold shelf keeps the parcel until the clerk gets an answer"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:gamepad-2",
+      "color": "cyan",
+      "label": "Written Label",
+      "sublabel": "The drafted ticket",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:save",
+      "color": "orange",
+      "label": "Hold Shelf",
+      "sublabel": "The SQLite checkpoint",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:key-round",
+      "color": "green",
+      "label": "Claim Ticket",
+      "sublabel": "thread id ticket-approve",
+      "t_in": 13.1,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:play",
+      "color": "orange",
+      "label": "Approve or Reject",
+      "sublabel": "Command resume decides",
+      "t_in": 22.4,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5.8
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 13.3
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 22.6
+    }
+  ]
+}

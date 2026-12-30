@@ -1,0 +1,207 @@
+===== c01.cmd: uv run python -m helpdesk_approval.demo --case version =====
+langgraph 1.3.6
+langgraph-checkpoint-sqlite 3.2.0
+===== c02.cmd: uv run python -m helpdesk_approval.demo --case naive =====
+NAIVE DRAFT: Ticket for printer: The printer is offline until facilities replaces the toner.
+NAIVE DECISION: none
+NAIVE STATUS: submitted
+NAIVE SUBMITTED: True
+NAIVE PATH: ['draft', 'submit']
+NAIVE RESULT: ticket submitted before any review
+===== c03.cmd: nl -ba src/helpdesk_approval/naive.py =====
+     1	"""Straight-through ticket flow that submits before any review."""
+     2	
+     3	from helpdesk_approval.knowledge import lookup_article
+     4	
+     5	
+     6	def submit_without_review(topic: str) -> dict:
+     7	    article = lookup_article(topic)
+     8	    draft = f"Ticket for {topic}: {article}"
+     9	    return {
+    10	        "topic": topic,
+    11	        "draft": draft,
+    12	        "decision": "none",
+    13	        "status": "submitted",
+    14	        "submitted": True,
+    15	        "path": ["draft", "submit"],
+    16	    }
+===== c04.cmd: nl -ba src/helpdesk_approval/graph.py | sed -n '1,40p' =====
+     1	"""Approval queue that pauses with interrupt() before a ticket is submitted."""
+     2	
+     3	from typing import TypedDict
+     4	
+     5	from langgraph.graph import END, START, StateGraph
+     6	from langgraph.types import interrupt
+     7	
+     8	from helpdesk_approval.knowledge import lookup_article
+     9	
+    10	
+    11	class ApprovalState(TypedDict):
+    12	    topic: str
+    13	    draft: str
+    14	    decision: str
+    15	    status: str
+    16	    submitted: bool
+    17	    path: list[str]
+    18	
+    19	
+    20	def draft_ticket(state: ApprovalState) -> dict:
+    21	    article = lookup_article(state["topic"])
+    22	    draft = f"Ticket for {state['topic']}: {article}"
+    23	    return {
+    24	        "draft": draft,
+    25	        "status": "drafted",
+    26	        "submitted": False,
+    27	        "path": list(state.get("path", [])) + ["draft"],
+    28	    }
+    29	
+    30	
+    31	def review_ticket(state: ApprovalState) -> dict:
+    32	    decision = interrupt(
+    33	        {
+    34	            "question": "Approve this support ticket?",
+    35	            "draft": state["draft"],
+    36	            "status": state["status"],
+    37	        }
+    38	    )
+    39	    return {
+    40	        "decision": str(decision),
+===== c05.cmd: nl -ba src/helpdesk_approval/graph.py | sed -n '41,110p' =====
+    41	        "path": list(state["path"]) + ["review"],
+    42	    }
+    43	
+    44	
+    45	def route_after_review(state: ApprovalState) -> str:
+    46	    if state["decision"] == "approve":
+    47	        return "execute"
+    48	    return "reject"
+    49	
+    50	
+    51	def execute_ticket(state: ApprovalState) -> dict:
+    52	    return {
+    53	        "status": "submitted",
+    54	        "submitted": True,
+    55	        "path": list(state["path"]) + ["execute"],
+    56	    }
+    57	
+    58	
+    59	def reject_ticket(state: ApprovalState) -> dict:
+    60	    return {
+    61	        "status": "rejected",
+    62	        "submitted": False,
+    63	        "path": list(state["path"]) + ["reject"],
+    64	    }
+    65	
+    66	
+    67	def build_graph(checkpointer=None):
+    68	    builder = StateGraph(ApprovalState)
+    69	    builder.add_node("draft", draft_ticket)
+    70	    builder.add_node("review", review_ticket)
+    71	    builder.add_node("execute", execute_ticket)
+    72	    builder.add_node("reject", reject_ticket)
+    73	    builder.add_edge(START, "draft")
+    74	    builder.add_edge("draft", "review")
+    75	    builder.add_conditional_edges(
+    76	        "review",
+    77	        route_after_review,
+    78	        {"execute": "execute", "reject": "reject"},
+    79	    )
+    80	    builder.add_edge("execute", END)
+    81	    builder.add_edge("reject", END)
+    82	    return builder.compile(checkpointer=checkpointer)
+    83	
+    84	
+    85	START_STATE = {
+    86	    "topic": "printer",
+    87	    "draft": "",
+    88	    "decision": "",
+    89	    "status": "",
+    90	    "submitted": False,
+    91	    "path": [],
+    92	}
+    93	
+    94	
+    95	def thread(thread_id: str) -> dict:
+    96	    return {"configurable": {"thread_id": thread_id}}
+===== c06.cmd: uv run python -m helpdesk_approval.demo --case pause =====
+PAUSE THREAD: ticket-approve
+PAUSE NEXT: review
+PAUSE DRAFT: Ticket for printer: The printer is offline until facilities replaces the toner.
+PAUSE STATUS: drafted
+PAUSE SUBMITTED: False
+PAUSE PATH: ['draft']
+PAUSE QUESTION: Approve this support ticket?
+PAUSE FILE: out/approvals.sqlite
+PAUSE RESULT: graph paused before ticket submission
+===== c07.cmd: uv run python -m helpdesk_approval.demo --case pending =====
+PENDING THREAD: ticket-approve
+PENDING NEXT: review
+PENDING DRAFT: Ticket for printer: The printer is offline until facilities replaces the toner.
+PENDING STATUS: drafted
+PENDING SUBMITTED: False
+PENDING QUESTION: Approve this support ticket?
+PENDING RESULT: pending ticket survived in SQLite
+===== c08.cmd: uv run python -m helpdesk_approval.demo --case approve =====
+APPROVE THREAD: ticket-approve
+APPROVE DECISION: approve
+APPROVE STATUS: submitted
+APPROVE SUBMITTED: True
+APPROVE PATH: ['draft', 'review', 'execute']
+APPROVE RESULT: approved ticket was submitted
+===== c09.cmd: uv run python -m helpdesk_approval.demo --case reject =====
+REJECT PAUSE THREAD: ticket-reject
+REJECT PAUSE NEXT: review
+REJECT PAUSE SUBMITTED: False
+REJECT DECISION: reject
+REJECT STATUS: rejected
+REJECT SUBMITTED: False
+REJECT PATH: ['draft', 'review', 'reject']
+APPROVE THREAD STATUS: submitted
+APPROVE THREAD SUBMITTED: True
+SQLITE TABLES: ['checkpoints', 'writes']
+SQLITE THREADS: ['ticket-approve', 'ticket-reject']
+REJECT RESULT: rejected ticket was not submitted
+===== c10.cmd: uv run pytest -q =====
+.....                                                                    [100%]
+5 passed in 0.27s
+===== c11.cmd: nl -ba src/helpdesk_approval/demo.py | sed -n '1,40p' =====
+     1	"""Offline Lesson 31 demos. The approval queue pauses in SQLite. No provider is called."""
+     2	
+     3	import argparse
+     4	import sqlite3
+     5	from importlib.metadata import version
+     6	from pathlib import Path
+     7	
+     8	from langgraph.checkpoint.sqlite import SqliteSaver
+     9	from langgraph.types import Command
+    10	
+    11	from helpdesk_approval.graph import START_STATE, build_graph, thread
+    12	from helpdesk_approval.naive import submit_without_review
+    13	
+    14	DB = Path("out/approvals.sqlite")
+    15	APPROVE = thread("ticket-approve")
+    16	REJECT = thread("ticket-reject")
+    17	
+    18	
+    19	def interrupt_payload(result: dict):
+    20	    items = result.get("__interrupt__") or []
+    21	    if not items:
+    22	        return None
+    23	    first = items[0]
+    24	    return getattr(first, "value", first)
+    25	
+    26	
+    27	def case_version() -> None:
+    28	    print("langgraph", version("langgraph"))
+    29	    print("langgraph-checkpoint-sqlite", version("langgraph-checkpoint-sqlite"))
+    30	
+    31	
+    32	def case_naive() -> None:
+    33	    out = submit_without_review("printer")
+    34	    print("NAIVE DRAFT:", out["draft"])
+    35	    print("NAIVE DECISION:", out["decision"])
+    36	    print("NAIVE STATUS:", out["status"])
+    37	    print("NAIVE SUBMITTED:", out["submitted"])
+    38	    print("NAIVE PATH:", out["path"])
+    39	    print("NAIVE RESULT: ticket submitted before any review")
+    40	

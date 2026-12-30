@@ -1,0 +1,15 @@
+{
+  "title": "Ticket Submitted Before Review? Pause the Queue for Approval (2027)",
+  "description": "The straight-through flow submitted the ticket before any review. The naive status was submitted, and the naive path was draft, then submit. Interrupt paused the graph before ticket submission, and the pending ticket survived in SQLite. Command resume with approve submitted the ticket. Command resume with reject left the ticket unsubmitted. An approval queue pauses before any ticket is submitted.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #langgraph #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "langgraph",
+    "human in the loop"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you submit a drafted ticket immediately, or pause until a reviewer approves or rejects it?"
+}

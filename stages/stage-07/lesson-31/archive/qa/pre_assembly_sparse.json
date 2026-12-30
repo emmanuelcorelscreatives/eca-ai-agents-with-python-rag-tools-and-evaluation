@@ -1,0 +1,285 @@
+{
+  "report": [
+    {
+      "id": "b01a",
+      "kind": "terminal",
+      "gate_samples": 5,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 24.4,
+        "edge_energy": 11.14,
+        "fg_ratio": 0.0688,
+        "bright_frac": 0.051,
+        "bright_rows": 0.617
+      }
+    },
+    {
+      "id": "b01b",
+      "kind": "terminal",
+      "gate_samples": 2,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 24.4,
+        "edge_energy": 11.14,
+        "fg_ratio": 0.0688,
+        "bright_frac": 0.051,
+        "bright_rows": 0.617
+      }
+    },
+    {
+      "id": "b02",
+      "kind": "motion",
+      "gate_samples": 18,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 16.09,
+        "edge_energy": 2.16,
+        "fg_ratio": 0.1094,
+        "bright_frac": 0.0099,
+        "bright_rows": 0.316
+      }
+    },
+    {
+      "id": "b03a",
+      "kind": "terminal",
+      "gate_samples": 5,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 24.4,
+        "edge_energy": 11.14,
+        "fg_ratio": 0.0688,
+        "bright_frac": 0.051,
+        "bright_rows": 0.617
+      }
+    },
+    {
+      "id": "b03b",
+      "kind": "terminal",
+      "gate_samples": 7,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 24.4,
+        "edge_energy": 11.14,
+        "fg_ratio": 0.0688,
+        "bright_frac": 0.051,
+        "bright_rows": 0.617
+      }
+    },
+    {
+      "id": "b04",
+      "kind": "motion",
+      "gate_samples": 12,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 16.66,
+        "edge_energy": 2.29,
+        "fg_ratio": 0.1119,
+        "bright_frac": 0.01,
+        "bright_rows": 0.316
+      }
+    },
+    {
+      "id": "b05",
+      "kind": "motion",
+      "gate_samples": 12,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 17.1,
+        "edge_energy": 2.85,
+        "fg_ratio": 0.1086,
+        "bright_frac": 0.0133,
+        "bright_rows": 0.278
+      }
+    },
+    {
+      "id": "b06a",
+      "kind": "terminal",
+      "gate_samples": 12,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 22.03,
+        "edge_energy": 9.31,
+        "fg_ratio": 0.0525,
+        "bright_frac": 0.0382,
+        "bright_rows": 0.651
+      }
+    },
+    {
+      "id": "b06b",
+      "kind": "terminal",
+      "gate_samples": 9,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 22.03,
+        "edge_energy": 9.31,
+        "fg_ratio": 0.0525,
+        "bright_frac": 0.0382,
+        "bright_rows": 0.651
+      }
+    },
+    {
+      "id": "b07a",
+      "kind": "terminal",
+      "gate_samples": 15,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 20.99,
+        "edge_energy": 8.04,
+        "fg_ratio": 0.0469,
+        "bright_frac": 0.0349,
+        "bright_rows": 0.67
+      }
+    },
+    {
+      "id": "b07b",
+      "kind": "terminal",
+      "gate_samples": 8,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 20.99,
+        "edge_energy": 8.04,
+        "fg_ratio": 0.0469,
+        "bright_frac": 0.0349,
+        "bright_rows": 0.67
+      }
+    },
+    {
+      "id": "b08a",
+      "kind": "terminal",
+      "gate_samples": 15,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 23.18,
+        "edge_energy": 10.13,
+        "fg_ratio": 0.0619,
+        "bright_frac": 0.045,
+        "bright_rows": 0.641
+      }
+    },
+    {
+      "id": "b08b",
+      "kind": "terminal",
+      "gate_samples": 6,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 23.92,
+        "edge_energy": 10.95,
+        "fg_ratio": 0.0652,
+        "bright_frac": 0.0478,
+        "bright_rows": 0.66
+      }
+    },
+    {
+      "id": "b09",
+      "kind": "terminal",
+      "gate_samples": 6,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 23.92,
+        "edge_energy": 10.95,
+        "fg_ratio": 0.0652,
+        "bright_frac": 0.0478,
+        "bright_rows": 0.66
+      }
+    },
+    {
+      "id": "b10a",
+      "kind": "terminal",
+      "gate_samples": 9,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 22.44,
+        "edge_energy": 9.19,
+        "fg_ratio": 0.0569,
+        "bright_frac": 0.0422,
+        "bright_rows": 0.627
+      }
+    },
+    {
+      "id": "b10b",
+      "kind": "terminal",
+      "gate_samples": 12,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 22.98,
+        "edge_energy": 9.84,
+        "fg_ratio": 0.0614,
+        "bright_frac": 0.0449,
+        "bright_rows": 0.612
+      }
+    },
+    {
+      "id": "b11",
+      "kind": "terminal",
+      "gate_samples": 11,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 21.64,
+        "edge_energy": 8.6,
+        "fg_ratio": 0.0513,
+        "bright_frac": 0.0388,
+        "bright_rows": 0.651
+      }
+    },
+    {
+      "id": "b12",
+      "kind": "motion",
+      "gate_samples": 14,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 16.93,
+        "edge_energy": 2.45,
+        "fg_ratio": 0.1135,
+        "bright_frac": 0.0113,
+        "bright_rows": 0.316
+      }
+    },
+    {
+      "id": "b13",
+      "kind": "recap",
+      "gate_samples": 18,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 24.41,
+        "edge_energy": 11.13,
+        "fg_ratio": 0.0689,
+        "bright_frac": 0.051,
+        "bright_rows": 0.617
+      }
+    },
+    {
+      "id": "b14",
+      "kind": "outro",
+      "gate_samples": 5,
+      "gate_failures": [],
+      "opening_sparse": false,
+      "opening": {
+        "std": 52.73,
+        "edge_energy": 12.76,
+        "fg_ratio": 0.3798,
+        "bright_frac": 0.2308,
+        "bright_rows": 0.766
+      }
+    }
+  ],
+  "failed": []
+}
