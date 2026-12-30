@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 and 26. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 and 27. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -40,6 +40,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 24: Building a Python MCP (Model Context Protocol) Tool Server (Knowledge + Ticketing Tools)](#lesson-24-building-a-python-mcp-model-context-protocol-tool-server-knowledge--ticketing-tools)
 - [Lesson 25: Consuming MCP Tools & Resource Discovery from a Python Client](#lesson-25-consuming-mcp-tools--resource-discovery-from-a-python-client)
 - [Lesson 26: Loop Guards, Max-Step Budgets, Context Compaction & Preventing Infinite Tool-Call Spirals](#lesson-26-loop-guards-max-step-budgets-context-compaction--preventing-infinite-tool-call-spirals)
+- [Lesson 27: Type-Safe Agents with PydanticAI 2.x: Typed Agents, Dependency Injection & Structured Results](#lesson-27-type-safe-agents-with-pydanticai-2x-typed-agents-dependency-injection--structured-results)
 
 ## Environment Setup
 
@@ -9635,3 +9636,257 @@ See `challenge/README.md` and `solution/README.md`.
 ### Production mapping
 
 Normalize signatures before comparing them. Choose the step budget from the task. Keep the goal and any fact the next decision needs when compacting. Log whether the loop stopped for a budget, a repeated call, an undiscovered tool, or a final answer. A stopped loop is not the same as a successful answer.
+
+## Lesson 27: Type-Safe Agents with PydanticAI 2.x: Typed Agents, Dependency Injection & Structured Results
+
+Folder: `stages/stage-07/lesson-27/`
+
+This lesson opens Stage 7. Stage 6 ended with loop guards around a custom harness and an MCP client. Those guards decide whether a tool call may run. They do not decide what shape the final answer must have. Lesson 27 uses PydanticAI 2.85.0 so a typed agent declares its dependencies and returns a structured result.
+
+A naive agent returns one sentence. Splitting that sentence on a vertical bar expects topic, answer, and source. The split finds 1 part, and the naive parse fails.
+
+The lab stays offline. `FunctionModel` scripts the tool call and the structured result. `TestModel` is also offline, but it fills structured fields with the placeholder `a`. The provider name `openai:gpt-4.1` is recorded and is not called. A live run would pass that name to `Agent` and set `OPENAI_API_KEY`.
+
+### Setup
+
+```bash
+cd stages/stage-07/lesson-27
+uv sync
+uv run python -m helpdesk_agent.demo --case version
+```
+
+```text
+pydantic-ai 2.85.0
+```
+
+### Failure first: the naive string parse
+
+```bash
+uv run python -m helpdesk_agent.demo --case naive
+```
+
+```text
+NAIVE OUTPUT TYPE: str
+RAW: The guest network is for visitors and does not reach internal systems.
+SPLIT PARTS: 1
+NAIVE PARSE FAILED: expected topic|answer|source, got 1 part
+```
+
+The naive output type is `str`. The raw sentence has no vertical bar, so `SPLIT PARTS` is 1 and the naive parse fails.
+
+### Dependencies
+
+```python
+  1  from dataclasses import dataclass
+  2  
+  3  
+  4  @dataclass(frozen=True)
+  5  class HelpDeskDeps:
+  6      desk_name: str
+  7      knowledge: dict[str, str]
+  8  
+  9  
+ 10  FRONT_DESK = HelpDeskDeps(
+ 11      desk_name="front-desk",
+ 12      knowledge={
+ 13          "guest": "The guest network is for visitors and does not reach internal systems.",
+ 14          "printer": "The printer is offline until facilities replaces the toner.",
+ 15      },
+ 16  )
+ 17  
+ 18  NIGHT_DESK = HelpDeskDeps(
+ 19      desk_name="night-desk",
+ 20      knowledge={
+ 21          "guest": "After hours, guest access is issued only with a staff escort.",
+ 22          "printer": "Night shift logs printer faults for the morning facilities team.",
+ 23      },
+ 24  )
+```
+
+`HelpDeskDeps` is frozen. It stores `desk_name` and `knowledge`. `FRONT_DESK` answers guest with the visitor sentence. `NIGHT_DESK` answers guest with the after-hours escort sentence. The desk is injected, so the same topic can have two answers.
+
+### Structured result
+
+```python
+  1  from pydantic import BaseModel, Field
+  2  
+  3  
+  4  class DeskAnswer(BaseModel):
+  5      topic: str = Field(description="Knowledge topic that was looked up")
+  6      answer: str = Field(description="Answer copied from the injected knowledge base")
+  7      source: str = Field(description="Desk that supplied the knowledge")
+```
+
+`DeskAnswer` requires `topic`, `answer`, and `source`. A result that omits `source` is not a `DeskAnswer`.
+
+### Typed agent
+
+```python
+  1  from pydantic_ai import Agent, RunContext
+  2  
+  3  from helpdesk_agent.deps import HelpDeskDeps
+  4  from helpdesk_agent.models import DeskAnswer
+  5  
+  6  # Real provider configuration. This lab never calls a provider.
+  7  # A live run would pass PROVIDER_MODEL to Agent and set OPENAI_API_KEY.
+  8  PROVIDER_MODEL = "openai:gpt-4.1"
+  9  
+ 10  agent = Agent(
+ 11      deps_type=HelpDeskDeps,
+ 12      output_type=DeskAnswer,
+ 13      instructions=(
+ 14          "Look up the topic with lookup_article. "
+ 15          "Return a DeskAnswer whose answer comes from that lookup "
+ 16          "and whose source is the injected desk name."
+ 17      ),
+ 18      defer_model_check=True,
+ 19  )
+ 20  
+ 21  
+ 22  @agent.instructions
+ 23  def desk_instructions(ctx: RunContext[HelpDeskDeps]) -> str:
+ 24      return f"The active desk is {ctx.deps.desk_name}."
+ 25  
+ 26  
+ 27  @agent.tool
+ 28  def lookup_article(ctx: RunContext[HelpDeskDeps], topic: str) -> str:
+ 29      """Return the knowledge-base article for one topic."""
+ 30      return ctx.deps.knowledge.get(topic, "not found")
+```
+
+Line 8 stores `PROVIDER_MODEL = "openai:gpt-4.1"`. Line 10 creates the agent without passing that provider, so construction does not contact a model service. Line 11 sets `deps_type=HelpDeskDeps`. Line 12 sets `output_type=DeskAnswer`. Lines 22 through 24 add dynamic instructions from the injected desk name. Lines 27 through 30 define `lookup_article`, which reads `ctx.deps.knowledge` instead of a global desk.
+
+### Scripted FunctionModel
+
+```python
+ 22  def scripted_lookup(topic: str, deps: HelpDeskDeps):
+ 23      turns = {"n": 0}
+ 24  
+ 25      def script(messages, info):
+ 26          turns["n"] += 1
+ 27          if turns["n"] == 1:
+ 28              return ModelResponse(parts=[ToolCallPart(tool_name="lookup_article", args={"topic": topic})])
+ 29          answer = deps.knowledge.get(topic, "not found")
+ 30          output_name = info.output_tools[0].name
+ 31          return ModelResponse(
+ 32              parts=[
+ 33                  ToolCallPart(
+ 34                      tool_name=output_name,
+ 35                      args={"topic": topic, "answer": answer, "source": deps.desk_name},
+ 36                  )
+ 37              ]
+ 38          )
+ 39  
+ 40      return FunctionModel(script)
+ 41  
+ 42  
+ 43  def naive_prose(messages, info):
+ 44      return ModelResponse(
+ 45          parts=[TextPart(content="The guest network is for visitors and does not reach internal systems.")]
+ 46      )
+ 47  
+ 48  
+ 49  def missing_source(messages, info):
+ 50      output_name = info.output_tools[0].name
+ 51      return ModelResponse(
+ 52          parts=[ToolCallPart(tool_name=output_name, args={"topic": "guest", "answer": "visitors"})]
+ 53      )
+```
+
+The first turn calls `lookup_article`. The second turn calls the output tool, named `final_result`, with topic, answer, and source. `naive_prose` returns the guest sentence as text. `missing_source` omits `source`.
+
+### Typed result, injected night desk, rejected result, TestModel, provider, and tests
+
+```bash
+uv run python -m helpdesk_agent.demo --case typed
+uv run python -m helpdesk_agent.demo --case night
+uv run python -m helpdesk_agent.demo --case invalid
+uv run python -m helpdesk_agent.demo --case testmodel
+uv run python -m helpdesk_agent.demo --case provider
+uv run pytest -v
+```
+
+```text
+FRONT DESK type: DeskAnswer
+topic: guest
+answer: The guest network is for visitors and does not reach internal systems.
+source: front-desk
+requests: 2
+tool calls: 1
+```
+
+```text
+FRONT DESK type: DeskAnswer
+topic: guest
+answer: The guest network is for visitors and does not reach internal systems.
+source: front-desk
+requests: 2
+tool calls: 1
+---
+NIGHT DESK type: DeskAnswer
+topic: guest
+answer: After hours, guest access is issued only with a staff escort.
+source: night-desk
+requests: 2
+tool calls: 1
+desk changed: yes
+```
+
+```text
+TYPED RESULT: rejected
+error: OutputRetriesExceeded
+Exceeded maximum output retries (1)
+validation: source Field required
+```
+
+```text
+TESTMODEL type: DeskAnswer
+topic: a
+answer: a
+source: a
+TESTMODEL NOTE: placeholder values, not the guest article
+```
+
+```text
+provider model: openai:gpt-4.1
+lab model: FunctionModel or TestModel
+provider called: no
+OPENAI_API_KEY required for a live run: yes
+```
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-07/lesson-27/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-07/lesson-27
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.16.0, anyio-4.17.0, logfire-sdk-6.3.0
+collecting ... collected 7 items
+
+tests/test_typed_agent.py::test_naive_string_cannot_be_split_into_fields PASSED [ 14%]
+tests/test_typed_agent.py::test_typed_front_desk_returns_structured_answer PASSED [ 28%]
+tests/test_typed_agent.py::test_injected_night_desk_changes_source_and_answer PASSED [ 42%]
+tests/test_typed_agent.py::test_missing_source_is_rejected PASSED        [ 57%]
+tests/test_typed_agent.py::test_testmodel_is_deterministic_but_uses_placeholders PASSED [ 71%]
+tests/test_typed_agent.py::test_provider_model_is_configured_but_not_required_offline PASSED [ 85%]
+tests/test_typed_agent.py::test_lookup_reads_injected_knowledge PASSED   [100%]
+
+============================== 7 passed in 2.01s ===============================
+```
+
+The typed front desk returns `DeskAnswer` with topic `guest`, the visitor sentence, and source `front-desk`. Requests is 2. Tool calls is 1.
+
+The night case runs the same agent twice. The front desk stays `front-desk`. The night desk returns the after-hours answer and source `night-desk`. `desk changed` is yes.
+
+The invalid case is rejected. The error is `OutputRetriesExceeded`, and validation says `source Field required`.
+
+TestModel returns topic, answer, and source equal to `a`. Those are placeholders, not the guest article.
+
+The provider case prints `openai:gpt-4.1` and says the provider was not called.
+
+Seven tests pass.
+
+### Production mapping
+
+Keep the output model strict, and treat a validation failure as a failed run. Inject the knowledge base and desk name at the boundary so tests can swap them. Use FunctionModel when a test must check the actual answer. A live provider needs credentials, timeouts, and a cost limit. Structured output makes the result checkable. It does not make the model's facts true.
