@@ -1,0 +1,72 @@
+[
+  {
+    "chunk_id": "vpn-remote",
+    "source": "VPN-POLICY-2027",
+    "text": "To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com.",
+    "allowed_roles": ["employee", "contractor", "admin"],
+    "updated": "2027-01-05"
+  },
+  {
+    "chunk_id": "vpn-split",
+    "source": "VPN-POLICY-2027",
+    "text": "Split tunneling is disabled on the VPN.",
+    "allowed_roles": ["employee", "contractor", "admin"],
+    "updated": "2027-01-05"
+  },
+  {
+    "chunk_id": "vpn-mfa",
+    "source": "VPN-POLICY-2027",
+    "text": "Multi-factor authentication is required for every VPN connection before the tunnel opens.",
+    "allowed_roles": ["employee", "contractor", "admin"],
+    "updated": "2027-01-05"
+  },
+  {
+    "chunk_id": "vpn-breakglass",
+    "source": "VPN-ADMIN-2027",
+    "text": "Administrators can start a break-glass VPN session from home with the emergency remote gateway key.",
+    "allowed_roles": ["admin"],
+    "updated": "2027-01-08"
+  },
+  {
+    "chunk_id": "wifi-staff",
+    "source": "WIFI-GUIDE-2027",
+    "text": "Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.",
+    "allowed_roles": ["employee", "admin"],
+    "updated": "2027-01-02"
+  },
+  {
+    "chunk_id": "wifi-staff-2025",
+    "source": "WIFI-GUIDE-2025",
+    "text": "Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.",
+    "allowed_roles": ["employee", "admin"],
+    "updated": "2025-03-01"
+  },
+  {
+    "chunk_id": "wifi-guest",
+    "source": "WIFI-GUIDE-2027",
+    "text": "The guest network is for visitors and does not reach internal systems.",
+    "allowed_roles": ["employee", "contractor", "admin"],
+    "updated": "2027-01-02"
+  },
+  {
+    "chunk_id": "printer-queue",
+    "source": "PRINTER-QUEUE",
+    "text": "If a print job stays in the queue, cancel that job or restart the print spooler.",
+    "allowed_roles": ["employee", "contractor", "admin"],
+    "updated": "2026-11-20"
+  },
+  {
+    "chunk_id": "wifi-visitor",
+    "source": "WIFI-GUIDE-2027",
+    "text": "A visitor is placed on the guest network and is not admitted to the employee wireless network.",
+    "allowed_roles": ["employee", "contractor", "admin"],
+    "updated": "2027-01-02"
+  },
+  {
+    "chunk_id": "wifi-visitor-log",
+    "source": "WIFI-HELPDESK-2027",
+    "text": "Staff Wi-Fi join requests from visitors are logged by the help desk.",
+    "allowed_roles": ["employee", "contractor", "admin"],
+    "updated": "2027-01-04"
+  }
+]

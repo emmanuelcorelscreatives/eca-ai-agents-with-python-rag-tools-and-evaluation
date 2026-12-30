@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 and 15. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -29,6 +29,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 13: Embeddings, Similarity Metrics & Local Vector Indexing (SQLite/DuckDB + Qdrant/pgvector)](#lesson-13-embeddings-similarity-metrics--local-vector-indexing-sqliteduckdb--qdrantpgvector)
 - [Lesson 14: Hybrid Retrieval: Combining BM25 Lexical Search + Dense Vectors with Reciprocal Rank Fusion (RRF)](#lesson-14-hybrid-retrieval-combining-bm25-lexical-search--dense-vectors-with-reciprocal-rank-fusion-rrf)
 - [Lesson 15: Pre-Retrieval Access Control (RBAC Metadata Filtering) & Freshness Boosts](#lesson-15-pre-retrieval-access-control-rbac-metadata-filtering--freshness-boosts)
+- [Lesson 16: Cross-Encoder Reranking: Reordering Candidates for Precision](#lesson-16-cross-encoder-reranking-reordering-candidates-for-precision)
 
 ## Environment Setup
 
@@ -5628,3 +5629,302 @@ tests/test_guard.py::test_unknown_role_is_rejected PASSED                [100%]
 ### Production mapping
 
 Put the role filter in the retrieval query, before scoring: a Qdrant payload filter, a pgvector `WHERE` clause, or an Elasticsearch filter. Do not retrieve first and hide later. Take the role from the signed-in identity. The dense embedding remains the Lesson 13 stand-in.
+
+## Lesson 16: Cross-Encoder Reranking: Reordering Candidates for Precision
+
+Folder: `stages/stage-04/lesson-16/`
+
+Lesson 15 leaves a short candidate list after the role filter, fusion, and the freshness boost. This lesson reranks that list. A cross-encoder reads the query and one candidate together. The lab pair score is a deterministic stand-in for a learned cross-encoder: replace `pair_score()` with a sentence-transformers `CrossEncoder`, and keep the role filter, the candidate cutoff, and the sort.
+
+### Setup
+
+```bash
+cd stages/stage-04/lesson-16
+uv sync
+```
+
+### The new chunks
+
+```json
+ 58    {
+ 59      "chunk_id": "wifi-visitor",
+ 60      "source": "WIFI-GUIDE-2027",
+ 61      "text": "A visitor is placed on the guest network and is not admitted to the employee wireless network.",
+ 62      "allowed_roles": ["employee", "contractor", "admin"],
+ 63      "updated": "2027-01-02"
+ 64    },
+ 65    {
+ 66      "chunk_id": "wifi-visitor-log",
+ 67      "source": "WIFI-HELPDESK-2027",
+ 68      "text": "Staff Wi-Fi join requests from visitors are logged by the help desk.",
+ 69      "allowed_roles": ["employee", "contractor", "admin"],
+ 70      "updated": "2027-01-04"
+ 71    }
+```
+
+`wifi-visitor` says a visitor is placed on the guest network and is not admitted to the employee wireless network. `wifi-visitor-log` says staff Wi-Fi join requests from visitors are logged by the help desk. Both allow employee, contractor, and admin.
+
+### Failure first: the log is first
+
+```bash
+uv run python -m rerank.demo --view candidates --role contractor --query visitor
+```
+
+```text
+query: Can visitors join the staff Wi-Fi?
+role: contractor
+corpus chunks: 10
+eligible before ranking: 7
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+CANDIDATE 1 wifi-visitor-log | boosted=0.0642 | rrf=0.0328 | updated=2027-01-04 | Staff Wi-Fi join requests from visitors are logged by the help desk.
+CANDIDATE 2 wifi-guest | boosted=0.0624 | rrf=0.0320 | updated=2027-01-02 | The guest network is for visitors and does not reach internal systems.
+CANDIDATE 3 wifi-visitor | boosted=0.0615 | rrf=0.0315 | updated=2027-01-02 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+CANDIDATE 4 vpn-remote | boosted=0.0307 | rrf=0.0156 | updated=2027-01-05 | To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com.
+CANDIDATE 5 vpn-split | boosted=0.0297 | rrf=0.0152 | updated=2027-01-05 | Split tunneling is disabled on the VPN.
+CANDIDATE RESULT: wifi-visitor-log is first before reranking
+```
+
+For the contractor, removed before ranking is `vpn-breakglass`, `wifi-staff`, and `wifi-staff-2025`. Candidate 1 is `wifi-visitor-log`, boosted `0.0642`. Candidate 3 is `wifi-visitor`, boosted `0.0596`. The log shares the question words and does not answer whether a visitor may join.
+
+### The pair score, line by line
+
+```python
+  1  """Cross-encoder style reranker over a short candidate list.
+  2  
+  3  A bi-encoder, and the Lesson 14 fusion step, scores the query and a chunk
+  4  separately and then compares those scores. A cross-encoder reads the query
+  5  and the chunk together, so it can tell a passage that answers the question
+  6  from a passage that only repeats the question's words.
+  7  
+  8  This lab uses a deterministic pair scorer, not a learned cross-encoder.
+  9  It is a simplified stand-in. A production system would replace pair_score()
+ 10  with a cross-encoder model, such as a local sentence-transformers
+ 11  CrossEncoder, and keep the same candidate cutoff and the same sort.
+ 12  
+ 13  pair_score =
+ 14      shared content terms
+ 15      + 4 if the query asks permission and the chunk states a permission decision
+ 16      - 3 if the query asks permission and the chunk only says a request was logged
+ 17  
+ 18  The reranker never sees a chunk that the role filter already removed, and it
+ 19  never adds a chunk that was outside the candidate list.
+ 20  """
+ 21  
+ 22  import re
+ 23  
+ 24  STOP = {
+ 25      "a", "an", "the", "to", "of", "for", "on", "in", "is", "are", "do", "does",
+ 26      "can", "may", "and", "or", "be", "by", "from", "with", "should", "which",
+ 27  }
+ 28  
+ 29  PERMISSION_CUES = ("can", "allowed", "may")
+ 30  DECISION_PHRASES = (
+ 31      "not admitted",
+ 32      "cannot",
+ 33      "must use",
+ 34      "use the guest",
+ 35      "instead",
+ 36  )
+ 37  
+ 38  
+ 39  def tokens(text: str) -> list[str]:
+ 40      words = re.findall(r"[a-z0-9]+", text.lower().replace("wi-fi", "wifi"))
+ 41      return ["visitor" if word == "visitors" else word for word in words]
+ 42  
+ 43  
+ 44  def content_terms(text: str) -> set[str]:
+ 45      return {word for word in tokens(text) if word not in STOP}
+ 46  
+ 47  
+ 48  def asks_permission(query: str) -> bool:
+ 49      words = set(tokens(query))
+ 50      if "allowed" in words:
+ 51          return True
+ 52      return "can" in words and ("join" in words or "visitor" in words)
+ 53  
+ 54  
+ 55  def states_decision(text: str) -> bool:
+ 56      lowered = text.lower()
+ 57      return any(phrase in lowered for phrase in DECISION_PHRASES)
+ 58  
+ 59  
+ 60  def pair_score(query: str, text: str) -> dict:
+ 61      shared = sorted(content_terms(query) & content_terms(text))
+ 62      score = float(len(shared))
+ 63      permission = asks_permission(query)
+ 64      decision = states_decision(text)
+ 65      logged_only = permission and "logged" in tokens(text) and not decision
+ 66      if permission and decision:
+ 67          score += 4.0
+ 68      if logged_only:
+ 69          score -= 3.0
+ 70      return {
+ 71          "shared": shared,
+ 72          "permission_question": permission,
+ 73          "decision": decision,
+ 74          "logged_only": logged_only,
+ 75          "pair_score": score,
+ 76      }
+ 77  
+ 78  
+ 79  def rerank(query: str, candidates: list[dict], chunks: list[dict]) -> list[dict]:
+ 80      by_id = {chunk["chunk_id"]: chunk for chunk in chunks}
+ 81      rows = []
+ 82      for rank, hit in enumerate(candidates, 1):
+ 83          chunk = by_id[hit["chunk_id"]]
+ 84          detail = pair_score(query, chunk["text"])
+ 85          row = dict(hit)
+ 86          row["candidate_rank"] = rank
+ 87          row["text"] = chunk["text"]
+ 88          row.update(detail)
+ 89          rows.append(row)
+ 90      rows.sort(key=lambda item: (-item["pair_score"], item["candidate_rank"], item["chunk_id"]))
+ 91      return rows
+```
+
+`tokens` treats `visitors` as `visitor`. `asks_permission` is true for `allowed`, or for `can` together with `join` or `visitor`. `states_decision` looks for `not admitted`, `cannot`, `must use`, `use the guest`, or `instead`. `pair_score` starts from the shared content terms, adds 4 when a permission question meets a decision, and subtracts 3 when a permission question meets a chunk that only says a request was logged. `rerank` scores only the shortlist and sorts by pair score, then by the earlier candidate rank.
+
+### Pair scores
+
+```bash
+uv run python -m rerank.demo --view pair --role contractor --query visitor
+```
+
+```text
+query: Can visitors join the staff Wi-Fi?
+role: contractor
+corpus chunks: 10
+eligible before ranking: 7
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+PAIR wifi-visitor-log | shared=join,staff,visitor,wifi | permission_question=true | decision=false | logged_only=true | pair_score=1.0
+PAIR wifi-guest | shared=visitor | permission_question=true | decision=false | logged_only=false | pair_score=1.0
+PAIR wifi-visitor | shared=visitor | permission_question=true | decision=true | logged_only=false | pair_score=5.0
+PAIR vpn-remote | shared=none | permission_question=true | decision=false | logged_only=false | pair_score=0.0
+PAIR vpn-split | shared=none | permission_question=true | decision=false | logged_only=false | pair_score=0.0
+```
+
+`wifi-visitor-log` shares join, staff, visitor, and wifi, and scores `1.0` because it is logged only. `wifi-visitor` shares visitor, states a decision, and scores `5.0`.
+
+### Rerank the contractor shortlist
+
+```bash
+uv run python -m rerank.demo --view rerank --role contractor --query visitor
+```
+
+```text
+query: Can visitors join the staff Wi-Fi?
+role: contractor
+corpus chunks: 10
+eligible before ranking: 7
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+candidate order before reranking:
+CANDIDATE 1 wifi-visitor-log | boosted=0.0642 | rrf=0.0328 | updated=2027-01-04 | Staff Wi-Fi join requests from visitors are logged by the help desk.
+CANDIDATE 2 wifi-guest | boosted=0.0624 | rrf=0.0320 | updated=2027-01-02 | The guest network is for visitors and does not reach internal systems.
+CANDIDATE 3 wifi-visitor | boosted=0.0615 | rrf=0.0315 | updated=2027-01-02 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+CANDIDATE 4 vpn-remote | boosted=0.0307 | rrf=0.0156 | updated=2027-01-05 | To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com.
+CANDIDATE 5 vpn-split | boosted=0.0297 | rrf=0.0152 | updated=2027-01-05 | Split tunneling is disabled on the VPN.
+order after cross-encoder reranking:
+RERANK 1 wifi-visitor | pair_score=5.0 | was_candidate=3 | shared=visitor | decision=true | logged_only=false | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+RERANK 2 wifi-visitor-log | pair_score=1.0 | was_candidate=1 | shared=join,staff,visitor,wifi | decision=false | logged_only=true | Staff Wi-Fi join requests from visitors are logged by the help desk.
+RERANK 3 wifi-guest | pair_score=1.0 | was_candidate=2 | shared=visitor | decision=false | logged_only=false | The guest network is for visitors and does not reach internal systems.
+RERANK 4 vpn-remote | pair_score=0.0 | was_candidate=4 | shared=none | decision=false | logged_only=false | To connect to the company VPN, use the 2027 VPN client and connect to vpn.examplecorp.com.
+RERANK 5 vpn-split | pair_score=0.0 | was_candidate=5 | shared=none | decision=false | logged_only=false | Split tunneling is disabled on the VPN.
+ACCESS RESULT: the reranker only saw chunks this role may read
+CANDIDATE RESULT: reranker only reordered the shortlist
+RERANK RESULT: wifi-visitor ranks first after reranking
+```
+
+`wifi-visitor` moves from candidate 3 to rank 1. The reranker only saw chunks this role may read, and it only reordered the shortlist.
+
+### The employee can read the staff guide
+
+```bash
+uv run python -m rerank.demo --view rerank --role employee --query visitor
+```
+
+```text
+query: Can visitors join the staff Wi-Fi?
+role: employee
+corpus chunks: 10
+eligible before ranking: 9
+removed before ranking: vpn-breakglass
+as of: 2027-01-15
+candidate cutoff: top 5 after fusion and the freshness boost
+candidate order before reranking:
+CANDIDATE 1 wifi-visitor-log | boosted=0.0642 | rrf=0.0328 | updated=2027-01-04 | Staff Wi-Fi join requests from visitors are logged by the help desk.
+CANDIDATE 2 wifi-staff | boosted=0.0619 | rrf=0.0317 | updated=2027-01-02 | Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.
+CANDIDATE 3 wifi-guest | boosted=0.0605 | rrf=0.0310 | updated=2027-01-02 | The guest network is for visitors and does not reach internal systems.
+CANDIDATE 4 wifi-visitor | boosted=0.0596 | rrf=0.0306 | updated=2027-01-02 | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+CANDIDATE 5 wifi-staff-2025 | boosted=0.0346 | rrf=0.0323 | updated=2025-03-01 | Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+order after cross-encoder reranking:
+RERANK 1 wifi-staff | pair_score=6.0 | was_candidate=2 | shared=staff,visitor | decision=true | logged_only=false | Staff sign in with an account. Visitors use the guest network instead. The shared password was retired.
+RERANK 2 wifi-visitor | pair_score=5.0 | was_candidate=4 | shared=visitor | decision=true | logged_only=false | A visitor is placed on the guest network and is not admitted to the employee wireless network.
+RERANK 3 wifi-staff-2025 | pair_score=3.0 | was_candidate=5 | shared=join,staff,wifi | decision=false | logged_only=false | Office Wi-Fi staff access: join the office Wi-Fi staff network with the shared 2025 password.
+RERANK 4 wifi-visitor-log | pair_score=1.0 | was_candidate=1 | shared=join,staff,visitor,wifi | decision=false | logged_only=true | Staff Wi-Fi join requests from visitors are logged by the help desk.
+RERANK 5 wifi-guest | pair_score=1.0 | was_candidate=3 | shared=visitor | decision=false | logged_only=false | The guest network is for visitors and does not reach internal systems.
+ACCESS RESULT: the reranker only saw chunks this role may read
+CANDIDATE RESULT: reranker only reordered the shortlist
+RERANK RESULT: wifi-staff ranks first after reranking
+```
+
+An employee may read `wifi-staff`. After reranking, `wifi-staff` is first with pair score `6.0`, because it says visitors use the guest network instead.
+
+### A cutoff of 2 cannot recover the answer
+
+```bash
+uv run python -m rerank.demo --view candidates --role contractor --query visitor --top 2
+uv run python -m rerank.demo --view rerank --role contractor --query visitor --top 2
+uv run pytest -v
+```
+
+```text
+query: Can visitors join the staff Wi-Fi?
+role: contractor
+corpus chunks: 10
+eligible before ranking: 7
+removed before ranking: vpn-breakglass, wifi-staff, wifi-staff-2025
+as of: 2027-01-15
+candidate cutoff: top 2 after fusion and the freshness boost
+candidate order before reranking:
+CANDIDATE 1 wifi-visitor-log | boosted=0.0642 | rrf=0.0328 | updated=2027-01-04 | Staff Wi-Fi join requests from visitors are logged by the help desk.
+CANDIDATE 2 wifi-guest | boosted=0.0624 | rrf=0.0320 | updated=2027-01-02 | The guest network is for visitors and does not reach internal systems.
+order after cross-encoder reranking:
+RERANK 1 wifi-visitor-log | pair_score=1.0 | was_candidate=1 | shared=join,staff,visitor,wifi | decision=false | logged_only=true | Staff Wi-Fi join requests from visitors are logged by the help desk.
+RERANK 2 wifi-guest | pair_score=1.0 | was_candidate=2 | shared=visitor | decision=false | logged_only=false | The guest network is for visitors and does not reach internal systems.
+ACCESS RESULT: the reranker only saw chunks this role may read
+CANDIDATE RESULT: reranker only reordered the shortlist
+RERANK RESULT: wifi-visitor-log ranks first after reranking
+```
+
+With top 2, `wifi-visitor` is not in the shortlist, so `wifi-visitor-log` stays first after reranking.
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-04/lesson-16/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-04/lesson-16
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 8 items
+
+tests/test_rerank.py::test_contractor_candidates_put_the_log_first PASSED [ 12%]
+tests/test_rerank.py::test_contractor_rerank_promotes_the_visitor_rule PASSED [ 25%]
+tests/test_rerank.py::test_reranker_does_not_restore_filtered_staff_guides PASSED [ 37%]
+tests/test_rerank.py::test_reranker_only_reorders_the_shortlist PASSED   [ 50%]
+tests/test_rerank.py::test_pair_score_rewards_a_permission_decision PASSED [ 62%]
+tests/test_rerank.py::test_employee_still_sees_staff_guide_after_rerank PASSED [ 75%]
+tests/test_rerank.py::test_top_cutoff_can_hide_a_later_candidate PASSED  [ 87%]
+tests/test_rerank.py::test_unknown_role_is_rejected PASSED               [100%]
+
+============================== 8 passed in 0.13s ===============================
+```
+
+### Production mapping
+
+A learned cross-encoder scores the concatenated query and passage, once per candidate. Retrieve a shortlist first, often 20 to 100 candidates, then rerank only that shortlist. Do not send chunks the role filter removed. Do not cut the shortlist so small that the answering chunk never arrives. Reranking improves precision. It does not repair a recall miss.
