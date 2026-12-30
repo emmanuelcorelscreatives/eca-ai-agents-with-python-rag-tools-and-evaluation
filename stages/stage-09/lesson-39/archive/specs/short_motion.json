@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 22,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Agent Cancelled the Order",
+      "accent": "Cancelled",
+      "accent_color": "cyan",
+      "subtitle": "Tool choice, arguments, and plan adherence"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:wrench",
+      "color": "orange",
+      "label": "Wrong Tool",
+      "sublabel": "lookup order, then cancel order",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 720,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:route",
+      "color": "cyan",
+      "label": "DeepEval Trajectory",
+      "sublabel": "Tool choice 0.5000",
+      "t_in": 6,
+      "x": 1440,
+      "y": 560,
+      "w": 700,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+1
+00:00:00,000 --> 00:00:02,400
+A customer asks what the refund window is.
+
+2
+00:00:03,240 --> 00:00:06,940
+The retrieved policy says refunds are available within 30 days of purchase.
+
+3
+00:00:08,100 --> 00:00:11,340
+The answer says refunds are available within 90 days of purchase.
+
+4
+00:00:12,360 --> 00:00:15,900
+The answer is on topic, so answer relevancy is 1.0000.
+
+5
+00:00:17,360 --> 00:00:23,220
+The number is invented, so faithfulness is 0.0000, and the faithfulness check fails.
+
+6
+00:00:24,220 --> 00:00:27,180
+A fluent answer can still contradict the documents it was given.
+
+7
+00:00:27,860 --> 00:00:28,440
+Welcome back.
+
+8
+00:00:29,160 --> 00:00:32,080
+I am Emmanuel Corels, and this is lesson 38.
+
+9
+00:00:32,980 --> 00:00:38,600
+Answer evaluation in pytest with DeepEval, covering faithfulness and answer
+relevancy.
+
+10
+00:00:39,360 --> 00:00:41,280
+This lesson continues stage 9,
+
+11
+00:00:42,060 --> 00:00:44,660
+evaluation, tracing, and reliability engineering.
+
+12
+00:00:45,700 --> 00:00:49,100
+Lesson 37 scored retrieval with a golden dataset.
+
+13
+00:00:49,760 --> 00:00:57,420
+Recall at k, mean reciprocal rank, context precision, and context recall asked
+whether the right documents came back.
+
+14
+00:00:58,140 --> 00:01:03,400
+They did not ask whether the answer stayed faithful to those documents, or whether
+the answer addressed the question.
+
+15
+00:01:04,180 --> 00:01:05,740
+That is the gap this lesson closes.
+
+16
+00:01:06,660 --> 00:01:08,140
+The lab lives in the course repository,
+
+17
+00:01:08,720 --> 00:01:11,480
+in stages, stage 09, lesson 38.
+
+18
+00:01:12,140 --> 00:01:14,640
+Every file we open comes from that lesson folder.
+
+19
+00:01:15,440 --> 00:01:18,000
+Start with the failure, then look at the answer set.
+
+20
+00:01:18,860 --> 00:01:22,400
+The files are in stages, stage 09, lesson 38.
+
+21
+00:01:23,300 --> 00:01:24,560
+First list the four cases.
+
+22
+00:01:25,440 --> 00:01:30,880
+The command is uv run python dash m answer eval demo, with case answers.
+
+23
+00:01:31,680 --> 00:01:32,600
+There are four cases.
+
+24
+00:01:33,380 --> 00:01:36,120
+The grounded case asks what the refund window is.
+
+25
+00:01:36,780 --> 00:01:40,140
+The context says 30 days, and the answer says 30 days.
+
+26
+00:01:40,740 --> 00:01:46,320
+The invented window case uses the same question and the same context, but the answer
+says 90 days.
+
+27
+00:01:47,100 --> 00:01:50,660
+The off topic case answers that the office cafeteria serves lunch at noon.
+
+28
+00:01:51,380 --> 00:01:55,780
+The mixed case keeps the correct 30 day sentence, and then adds the cafeteria
+sentence.
+
+29
+00:01:56,460 --> 00:01:58,000
+Now run the invented window case.
+
+30
+00:01:58,740 --> 00:02:04,280
+The command is uv run python dash m answer eval demo, with case invented window.
+
+31
+00:02:05,060 --> 00:02:09,660
+The truth extracted from the context is refunds are available within 30 days of
+purchase.
+
+32
+00:02:10,500 --> 00:02:14,920
+The claim extracted from the answer is refunds are available within 90 days of
+purchase.
+
+33
+00:02:15,800 --> 00:02:18,840
+The faithfulness verdict is no, because the claim says 90,
+
+34
+00:02:18,840 --> 00:02:21,160
+but the retrieval context says 30.
+
+35
+00:02:21,820 --> 00:02:26,080
+Faithfulness is 0.0000, and faithfulness pass is false.
+
+36
+00:02:26,840 --> 00:02:31,740
+Answer relevancy is 1.0000, and answer relevancy pass is true,
+
+37
+00:02:32,120 --> 00:02:33,940
+because the answer still talks about refunds.
+
+38
+00:02:34,940 --> 00:02:37,420
+Relevancy alone would have accepted the invented window.
+
+39
+00:02:38,040 --> 00:02:39,840
+Think of a shop counter with two checks.
+
+40
+00:02:40,820 --> 00:02:44,240
+The customer asks one question, and the clerk reads from a receipt.
+
+41
+00:02:45,220 --> 00:02:48,260
+The first check asks whether the clerk stayed faithful to the receipt.
+
+42
+00:02:48,840 --> 00:02:55,240
+If the receipt says 30 days and the clerk says 90 days, that check fails, even if
+the clerk sounds
+
+43
+00:02:55,240 --> 00:02:59,600
+sure. The second check asks whether the clerk answered the question that was asked.
+
+44
+00:03:00,400 --> 00:03:04,480
+If the customer asks about the refund window and the clerk talks about the
+cafeteria,
+
+45
+00:03:05,360 --> 00:03:09,260
+that check fails, even if the cafeteria sentence is true somewhere else.
+
+46
+00:03:10,060 --> 00:03:12,620
+Faithfulness compares the answer with the retrieved context.
+
+47
+00:03:13,420 --> 00:03:15,840
+Answer relevancy compares the answer with the question.
+
+48
+00:03:15,840 --> 00:03:19,080
+An answer can pass one check and fail the other.
+
+49
+00:03:19,940 --> 00:03:22,920
+The invented 90 day answer is relevant and unfaithful.
+
+50
+00:03:23,580 --> 00:03:25,460
+The cafeteria answer fails both checks.
+
+51
+00:03:26,400 --> 00:03:27,740
+The design has five decisions.
+
+52
+00:03:29,100 --> 00:03:31,320
+First, keep four answer cases in data,
+
+53
+00:03:32,080 --> 00:03:35,260
+answers dot json, so every score can be checked by eye.
+
+54
+00:03:36,100 --> 00:03:41,540
+Second, turn each case into a DeepEval test case with the question, the answer,
+
+55
+00:03:42,200 --> 00:03:42,980
+and the retrieval context.
+
+56
+00:03:43,860 --> 00:03:49,360
+Third, use a local deterministic judge, so pytest stays offline and repeatable.
+
+57
+00:03:50,040 --> 00:03:56,400
+DeepEval version 4.3.7 is installed in this lab, and the judge implements the
+DeepEval base
+
+58
+00:03:56,400 --> 00:04:02,540
+model interface. Fourth, score faithfulness and answer relevancy with a threshold of
+0.75.
+
+59
+00:04:03,860 --> 00:04:08,980
+Fifth, lock the expected scores in pytest, so a later change cannot quietly accept
+an
+
+60
+00:04:09,140 --> 00:04:10,560
+invented or off topic answer.
+
+61
+00:04:11,540 --> 00:04:14,660
+Open judge dot py, lines 63 through 92.
+
+62
+00:04:15,680 --> 00:04:18,100
+Line 64 defines the faithfulness verdict.
+
+63
+00:04:18,880 --> 00:04:23,020
+Lines 65 and 66 collect the numbers in the claim and in the context.
+
+64
+00:04:23,940 --> 00:04:28,000
+Line 67 finds the content words shared by the claim and the context.
+
+65
+00:04:28,840 --> 00:04:30,980
+Line 68 is the contradiction check.
+
+66
+00:04:31,660 --> 00:04:36,420
+If both sides have numbers, the numbers do not overlap, and the claim still shares
+
+67
+00:04:36,420 --> 00:04:41,520
+words with the context, the verdict is no. That is why 90 contradicts 30.
+
+68
+00:04:42,640 --> 00:04:48,400
+Lines 73 through 75 accept a claim when every content word of the claim is already
+in the context.
+
+69
+00:04:49,420 --> 00:04:53,300
+Lines 76 through 79 mark a partial overlap as borderline.
+
+70
+00:04:54,200 --> 00:04:58,920
+Lines 81 through 83 reject a claim that shares no content words with the context.
+
+71
+00:04:59,940 --> 00:05:02,120
+Line 87 defines the relevancy verdict.
+
+72
+00:05:02,840 --> 00:05:06,980
+Line 88 marks a statement relevant when it shares a content word with the question.
+
+73
+00:05:07,800 --> 00:05:11,580
+Refund and refunds match, because the stem drops a trailing s.
+
+74
+00:05:12,340 --> 00:05:17,160
+Lines 89 through 92 mark a statement irrelevant when it does not address the
+question.
+
+75
+00:05:18,020 --> 00:05:21,840
+Open evaluate dot py, lines 10 through 32.
+
+76
+00:05:22,720 --> 00:05:25,380
+Line 10 sets the threshold to 0.75.
+
+77
+00:05:26,580 --> 00:05:28,960
+A score must reach 0.75 to pass.
+
+78
+00:05:29,720 --> 00:05:31,860
+Line 16 creates the local judge.
+
+79
+00:05:32,720 --> 00:05:36,040
+Lines 18 through 24 build the faithfulness metric.
+
+80
+00:05:36,900 --> 00:05:38,500
+The threshold is 0.75.
+
+81
+00:05:39,560 --> 00:05:43,800
+The model is the local judge, so DeepEval does not call a hosted model.
+
+82
+00:05:44,680 --> 00:05:47,880
+Async mode is false, so the score is computed in order.
+
+83
+00:05:48,560 --> 00:05:51,440
+Include reason is true, so the verdict reasons are kept.
+
+84
+00:05:52,500 --> 00:05:56,740
+Penalize ambiguous claims is true, so a borderline claim does not count as a pass.
+
+85
+00:05:57,540 --> 00:06:03,600
+Lines 25 through 30 build the answer relevancy metric with the same threshold and
+the same local
+
+86
+00:06:03,600 --> 00:06:07,720
+judge. Line 31 asks faithfulness to measure the test case.
+
+87
+00:06:08,420 --> 00:06:13,160
+DeepEval extracts truths from the retrieval context, extracts claims from the
+answer,
+
+88
+00:06:13,840 --> 00:06:17,260
+asks the judge for one verdict per claim, and then calculates the score.
+
+89
+00:06:18,160 --> 00:06:21,520
+Line 32 asks answer relevancy to measure the same test case.
+
+90
+00:06:22,460 --> 00:06:26,480
+DeepEval breaks the answer into statements, asks the judge whether each statement
+
+91
+00:06:26,480 --> 00:06:29,240
+addresses the question, and then calculates the score.
+
+92
+00:06:30,000 --> 00:06:32,320
+The local judge reads the prompt DeepEval built.
+
+93
+00:06:32,980 --> 00:06:36,220
+When the schema is truths, it splits the context into sentences.
+
+94
+00:06:36,940 --> 00:06:39,820
+When the schema is claims, it splits the answer into sentences.
+
+95
+00:06:40,640 --> 00:06:43,700
+When the schema is verdicts and the prompt contains retrieval contexts,
+
+96
+00:06:44,200 --> 00:06:45,080
+it judges faithfulness.
+
+97
+00:06:45,740 --> 00:06:48,680
+Otherwise a verdicts request is an answer relevancy judgment.
+
+98
+00:06:49,460 --> 00:06:50,620
+Run the grounded case.
+
+99
+00:06:51,260 --> 00:06:57,640
+The command is uv run python dash m answer eval demo, with case grounded.
+
+100
+00:06:58,660 --> 00:07:01,040
+The question is what is the refund window.
+
+101
+00:07:01,760 --> 00:07:06,740
+The context and the answer both say refunds are available within 30 days of
+purchase.
+
+102
+00:07:07,780 --> 00:07:09,840
+The faithfulness verdict is yes, supported.
+
+103
+00:07:10,600 --> 00:07:15,300
+Faithfulness is 1.0000, and faithfulness pass is true.
+
+104
+00:07:16,020 --> 00:07:24,160
+The relevancy verdict is yes, relevant. Answer relevancy is 1.0000, and answer
+relevancy pass is true.
+
+105
+00:07:25,100 --> 00:07:27,340
+This is the answer we want the suite to keep accepting.
+
+106
+00:07:28,240 --> 00:07:29,480
+Run the off topic case.
+
+107
+00:07:30,220 --> 00:07:36,780
+The command is uv run python dash m answer eval demo, with case off topic.
+
+108
+00:07:37,520 --> 00:07:40,440
+The answer is the office cafeteria serves lunch at noon.
+
+109
+00:07:41,240 --> 00:07:46,280
+The faithfulness verdict is no, because the claim is not supported by the retrieval
+context.
+
+110
+00:07:47,080 --> 00:07:49,120
+Faithfulness is 0.0000.
+
+111
+00:07:50,420 --> 00:07:54,840
+The relevancy verdict is no, because the statement does not address the question.
+
+112
+00:07:55,680 --> 00:07:57,840
+Answer relevancy is 0.0000.
+
+113
+00:07:59,340 --> 00:07:59,980
+Both checks fail.
+
+114
+00:08:00,960 --> 00:08:01,840
+Now run the mixed case.
+
+115
+00:08:02,640 --> 00:08:08,300
+The command is uv run python dash m answer eval demo, with case mixed.
+
+116
+00:08:08,940 --> 00:08:10,260
+The answer has two sentences.
+
+117
+00:08:11,100 --> 00:08:13,800
+The first sentence is the correct 30 day refund sentence.
+
+118
+00:08:14,520 --> 00:08:16,560
+The second sentence is the cafeteria sentence.
+
+119
+00:08:17,400 --> 00:08:18,920
+Faithfulness verdict 1 is yes.
+
+120
+00:08:19,540 --> 00:08:21,060
+Faithfulness verdict 2 is no.
+
+121
+00:08:21,660 --> 00:08:30,640
+Faithfulness is 0.5000, and faithfulness pass is false, because 0.5000 is below the
+threshold of 0.75.
+
+122
+00:08:31,460 --> 00:08:32,940
+Relevancy verdict 1 is yes.
+
+123
+00:08:33,560 --> 00:08:35,040
+Relevancy verdict 2 is no.
+
+124
+00:08:35,580 --> 00:08:40,380
+Answer relevancy is 0.5000, and answer relevancy pass is false.
+
+125
+00:08:41,080 --> 00:08:43,180
+Half of a correct answer is not enough to pass.
+
+126
+00:08:43,620 --> 00:08:44,460
+Pause and predict.
+
+127
+00:08:45,340 --> 00:08:48,560
+The next command runs pytest on the six answer tests.
+
+128
+00:08:49,220 --> 00:08:54,580
+Pause the video and predict how many tests pass, and whether the mixed answer is
+locked as a failure.
+
+129
+00:08:55,560 --> 00:08:57,100
+Then we will run it and read the result.
+
+130
+00:08:57,840 --> 00:08:58,620
+Run pytest.
+
+131
+00:08:59,500 --> 00:09:02,680
+The command is uv run pytest dash q.
+
+132
+00:09:03,260 --> 00:09:04,680
+Six tests passed.
+
+133
+00:09:05,280 --> 00:09:08,180
+The first test checks that the answer set has the four cases,
+
+134
+00:09:08,880 --> 00:09:12,580
+grounded, invented window, off topic, and mixed.
+
+135
+00:09:13,640 --> 00:09:18,040
+The second test checks that the grounded answer passes faithfulness and answer
+relevancy,
+
+136
+00:09:18,500 --> 00:09:19,840
+both at 1.0.
+
+137
+00:09:20,540 --> 00:09:25,260
+The third test checks that the invented refund window fails faithfulness at 0.0,
+
+138
+00:09:25,820 --> 00:09:28,180
+while answer relevancy stays 1.0.
+
+139
+00:09:28,620 --> 00:09:33,700
+The fourth test checks that the off topic answer fails answer relevancy at 0.0,
+
+140
+00:09:33,700 --> 00:09:35,300
+and also fails faithfulness.
+
+141
+00:09:36,140 --> 00:09:40,180
+The fifth test checks that the mixed answer scores 0.5 on both metrics,
+
+142
+00:09:40,700 --> 00:09:43,480
+and that both checks fail the 0.75 threshold.
+
+143
+00:09:44,480 --> 00:09:48,100
+The sixth test builds the DeepEval metrics directly inside pytest
+
+144
+00:09:48,100 --> 00:09:50,660
+and checks that the grounded answer meets the threshold.
+
+145
+00:09:51,780 --> 00:09:53,620
+Open the test file if you want the exact assertions.
+
+146
+00:09:54,600 --> 00:09:57,320
+The downloadable commands guide lists them line by line.
+
+147
+00:09:57,880 --> 00:09:59,280
+Production reality check.
+
+148
+00:09:59,980 --> 00:10:03,040
+A hosted judge model can disagree with itself across runs,
+
+149
+00:10:03,640 --> 00:10:06,000
+and it costs time and money on every pull request.
+
+150
+00:10:06,840 --> 00:10:12,480
+This lab uses a local deterministic judge, so the same answer gets the same verdict
+every time.
+
+151
+00:10:13,360 --> 00:10:14,900
+That judge is deliberately narrow.
+
+152
+00:10:15,640 --> 00:10:18,720
+It compares numbers, content words, and sentence splits.
+
+153
+00:10:19,580 --> 00:10:22,520
+It will not understand a paraphrase that uses none of the same words.
+
+154
+00:10:23,380 --> 00:10:26,820
+In production, keep the deterministic checks for the cases you can lock,
+
+155
+00:10:26,820 --> 00:10:29,620
+and review judge prompts when you add a hosted model.
+
+156
+00:10:30,520 --> 00:10:31,400
+Also read the threshold.
+
+157
+00:10:32,260 --> 00:10:35,140
+A threshold of 0.5 would have passed the mixed answer,
+
+158
+00:10:35,140 --> 00:10:38,800
+because 0.5000 meets 0.5.
+
+159
+00:10:39,340 --> 00:10:43,400
+This suite uses 0.75, so a half supported answer fails.
+
+160
+00:10:44,160 --> 00:10:46,960
+Faithfulness and answer relevancy answer different questions.
+
+161
+00:10:47,620 --> 00:10:51,540
+Keep both scores, and do not let a relevant answer hide a contradicted fact.
+
+162
+00:10:52,340 --> 00:10:53,160
+Recap the lesson.
+
+163
+00:10:53,960 --> 00:10:58,680
+The invented answer said 90 days while the retrieval context said 30 days.
+
+164
+00:10:59,460 --> 00:11:04,980
+Faithfulness was 0.0000, and answer relevancy was 1.0000.
+
+165
+00:11:06,640 --> 00:11:11,120
+The four cases were grounded, invented window, off topic, and mixed.
+
+166
+00:11:11,960 --> 00:11:15,760
+Faithfulness compared claims in the answer with truths in the retrieval context.
+
+167
+00:11:16,620 --> 00:11:19,820
+Answer relevancy compared statements in the answer with the question.
+
+168
+00:11:20,700 --> 00:11:24,460
+The grounded answer scored 1.0000 on both metrics.
+
+169
+00:11:25,320 --> 00:11:29,680
+The off topic cafeteria answer scored 0.0000 on both metrics.
+
+170
+00:11:30,440 --> 00:11:33,960
+The mixed answer scored 0.5000 on both metrics,
+
+171
+00:11:34,720 --> 00:11:37,380
+and both checks failed the 0.75 threshold.
+
+172
+00:11:38,220 --> 00:11:40,720
+Pytest locked those results in six passing tests.
+
+173
+00:11:41,420 --> 00:11:43,200
+Thanks for learning with us at the academy.
+
+174
+00:11:44,040 --> 00:11:47,340
+In the next lesson, we test agent trajectories in DeepEval,
+
+175
+00:11:47,340 --> 00:11:50,680
+including tool choice, arguments, and plan adherence.

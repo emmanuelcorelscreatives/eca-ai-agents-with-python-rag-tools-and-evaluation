@@ -1,0 +1,785 @@
+1
+00:00:00,000 --> 00:00:04,100
+A customer asks, can I get a refund for order A-1042?
+
+2
+00:00:04,800 --> 00:00:10,240
+The plan is to look up order A-1042, then check the refund policy for that order.
+
+3
+00:00:11,120 --> 00:00:14,160
+The agent looks up the order, and then calls cancel order.
+
+4
+00:00:15,160 --> 00:00:17,040
+The final sentence can still sound helpful.
+
+5
+00:00:18,060 --> 00:00:18,700
+The path is wrong.
+
+6
+00:00:19,660 --> 00:00:25,320
+Tool choice is 0.5000, and plan adherence is 0.2500.
+
+7
+00:00:26,120 --> 00:00:28,620
+A correct sounding answer can hide a wrong trajectory.
+
+8
+00:00:29,260 --> 00:00:30,020
+Welcome back.
+
+9
+00:00:30,780 --> 00:00:33,740
+I am Emmanuel Corels, and this is lesson 39.
+
+10
+00:00:34,460 --> 00:00:38,460
+Agent trajectory and tool and argument correctness in DeepEval,
+
+11
+00:00:39,060 --> 00:00:40,040
+covering plan adherence.
+
+12
+00:00:41,220 --> 00:00:43,060
+This lesson continues stage 9,
+
+13
+00:00:43,560 --> 00:00:46,220
+evaluation, tracing, and reliability engineering.
+
+14
+00:00:47,320 --> 00:00:49,520
+Lesson 38 scored the answer text.
+
+15
+00:00:50,160 --> 00:00:53,460
+Faithfulness asked whether the answer stayed true to the retrieved documents.
+
+16
+00:00:54,420 --> 00:00:57,500
+Answer relevancy asked whether the answer addressed the question.
+
+17
+00:00:58,160 --> 00:01:00,820
+Neither check asked which tools the agent called,
+
+18
+00:01:01,400 --> 00:01:04,260
+which arguments it passed, or whether the calls followed the plan.
+
+19
+00:01:05,080 --> 00:01:06,620
+That is the gap this lesson closes.
+
+20
+00:01:07,640 --> 00:01:12,440
+The lab lives in the course repository, in stages, stage 09, lesson 39.
+
+21
+00:01:13,160 --> 00:01:15,760
+Every file we open comes from that lesson folder.
+
+22
+00:01:16,420 --> 00:01:19,540
+Start with the failure, then look at the recorded trajectories.
+
+23
+00:01:20,400 --> 00:01:24,380
+The files are in stages, stage 09, lesson 39.
+
+24
+00:01:25,260 --> 00:01:26,480
+First list the four cases.
+
+25
+00:01:27,440 --> 00:01:33,720
+The command is uv run python dash m trajectory eval demo, with case trajectories.
+
+26
+00:01:34,400 --> 00:01:39,020
+The task is, can I get a refund for order A-1042?
+
+27
+00:01:39,980 --> 00:01:43,380
+The plan is to look up order A-1042,
+
+28
+00:01:44,080 --> 00:01:47,860
+then check the refund policy for order A-1042.
+
+29
+00:01:47,860 --> 00:01:53,720
+The expected tools are lookup order, with order id A-1042,
+
+30
+00:01:54,420 --> 00:01:58,900
+then check refund policy, with order id A-1042
+
+31
+00:01:59,520 --> 00:02:01,060
+and days since delivery 12.
+
+32
+00:02:01,620 --> 00:02:02,620
+There are four cases.
+
+33
+00:02:03,380 --> 00:02:08,660
+The aligned case calls those two tools, in that order, with order A-1042.
+
+34
+00:02:09,380 --> 00:02:13,060
+The wrong tool case looks up the order, and then calls cancel order.
+
+35
+00:02:13,700 --> 00:02:17,640
+The wrong argument case calls the expected tools, in the expected order,
+
+36
+00:02:18,160 --> 00:02:21,100
+but both calls use order A-9999.
+
+37
+00:02:21,840 --> 00:02:25,820
+The wrong order case calls check refund policy before lookup order.
+
+38
+00:02:26,560 --> 00:02:28,000
+Now run the wrong tool case.
+
+39
+00:02:28,660 --> 00:02:34,380
+The command is uv run python dash m trajectory eval demo, with case wrong tool.
+
+40
+00:02:34,900 --> 00:02:39,260
+Called 1 is lookup order, with order id A-1042. Called
+
+41
+00:02:39,260 --> 00:02:44,280
+2 is cancel order, with order id A-1042.
+
+42
+00:02:44,960 --> 00:02:51,540
+Tool choice is 0.5000, and tool choice pass is false, because check refund policy is
+missing.
+
+43
+00:02:52,320 --> 00:02:58,660
+Argument correctness is 1.0000, because both calls still use A-1042.
+
+44
+00:02:59,360 --> 00:03:03,920
+Plan adherence is 0.2500, and plan adherence pass is false.
+
+45
+00:03:04,680 --> 00:03:07,780
+The arguments matched the request, and the tool choice still failed.
+
+46
+00:03:08,420 --> 00:03:10,440
+Think of a delivery route with a written plan.
+
+47
+00:03:11,220 --> 00:03:14,840
+The plan says, visit the warehouse, then visit the customer.
+
+48
+00:03:15,940 --> 00:03:18,840
+The first check asks whether the driver visited the right stops.
+
+49
+00:03:19,520 --> 00:03:23,180
+If the driver visits the warehouse and then cancels a different delivery,
+
+50
+00:03:24,020 --> 00:03:27,520
+the tool choice fails, even if the address on each stop is real.
+
+51
+00:03:28,580 --> 00:03:31,540
+The second check asks whether each stop used the right address.
+
+52
+00:03:32,080 --> 00:03:39,660
+If the driver visits the right kinds of stops, but writes order A-9999 instead of
+A-1042,
+
+53
+00:03:40,500 --> 00:03:43,600
+the argument check fails, even though the tool names are right.
+
+54
+00:03:44,620 --> 00:03:47,560
+The third check asks whether the stops happened in the planned order.
+
+55
+00:03:48,340 --> 00:03:52,340
+If the driver visits the customer before the warehouse, the names can still match,
+
+56
+00:03:52,340 --> 00:03:53,980
+and the plan still fails.
+
+57
+00:03:54,820 --> 00:03:56,880
+Tool choice compares the tools that were called.
+
+58
+00:03:57,940 --> 00:04:00,200
+Argument correctness compares the arguments with the request.
+
+59
+00:04:01,000 --> 00:04:04,960
+Plan adherence compares the executed path with the plan, including order.
+
+60
+00:04:05,740 --> 00:04:06,940
+The design has five decisions.
+
+61
+00:04:07,860 --> 00:04:13,820
+First, keep the task, the plan, the expected tools, and four recorded trajectories
+in data,
+
+62
+00:04:14,600 --> 00:04:18,140
+trajectories dot json, so every score can be checked by eye.
+
+63
+00:04:19,280 --> 00:04:24,080
+Second, turn each case into a DeepEval test case with tools called and expected
+tools,
+
+64
+00:04:24,600 --> 00:04:27,280
+and attach a trace that stores the plan and the calls.
+
+65
+00:04:28,160 --> 00:04:33,640
+Third, score tool choice with ToolCorrectnessMetric, and score arguments and order
+with the
+
+66
+00:04:33,640 --> 00:04:36,660
+same metric when input parameters and ordering are turned on.
+
+67
+00:04:37,320 --> 00:04:42,100
+Fourth, score argument correctness and plan adherence with a local deterministic
+judge,
+
+68
+00:04:42,100 --> 00:04:44,840
+so pytest stays offline and repeatable.
+
+69
+00:04:45,560 --> 00:04:49,040
+DeepEval version 4.3.7 is installed in this lab.
+
+70
+00:04:50,000 --> 00:04:55,500
+Fifth, lock the expected scores in pytest, so a later change cannot quietly accept a
+wrong tool,
+
+71
+00:04:55,500 --> 00:04:57,860
+a wrong argument, or a reversed plan.
+
+72
+00:04:58,560 --> 00:05:02,200
+Open cases dot py, lines 28 through 58.
+
+73
+00:05:03,000 --> 00:05:08,340
+Line 28 defines the helper that turns one recorded call into a DeepEval tool call.
+
+74
+00:05:09,400 --> 00:05:11,020
+Line 30 copies the tool name.
+
+75
+00:05:11,780 --> 00:05:15,360
+Line 31 copies the input parameters, which are the arguments.
+
+76
+00:05:16,420 --> 00:05:17,820
+Line 32 copies the output.
+
+77
+00:05:18,840 --> 00:05:20,740
+Line 36 defines to test case.
+
+78
+00:05:21,600 --> 00:05:23,740
+Line 38 builds the tools that were called.
+
+79
+00:05:24,380 --> 00:05:27,560
+Line 39 builds the expected tools from the dataset.
+
+80
+00:05:28,380 --> 00:05:30,900
+Lines 40 through 45 create the test case.
+
+81
+00:05:31,660 --> 00:05:32,680
+The input is the task.
+
+82
+00:05:33,320 --> 00:05:35,120
+Tools called is the recorded trajectory.
+
+83
+00:05:35,920 --> 00:05:38,460
+Expected tools is the trajectory the plan requires.
+
+84
+00:05:39,380 --> 00:05:41,920
+Lines 46 through 58 attach the trace.
+
+85
+00:05:42,840 --> 00:05:44,240
+Line 47 stores the task.
+
+86
+00:05:45,100 --> 00:05:47,980
+Line 48 stores the reasoning sentence that states the plan.
+
+87
+00:05:48,820 --> 00:05:50,360
+Line 49 stores the plan steps.
+
+88
+00:05:51,080 --> 00:05:55,680
+Lines 50 through 57 store each called tool, its arguments, and its output.
+
+89
+00:05:56,300 --> 00:05:58,020
+Plan adherence reads that trace.
+
+90
+00:05:58,620 --> 00:06:02,000
+Without the plan in the trace, there would be no declared plan to compare.
+
+91
+00:06:02,760 --> 00:06:06,720
+Open evaluate dot py, lines 15 through 70.
+
+92
+00:06:07,740 --> 00:06:10,880
+Line 15 sets the tool threshold to 1.0.
+
+93
+00:06:11,580 --> 00:06:15,280
+Tool choice, arguments, and order must match completely.
+
+94
+00:06:16,660 --> 00:06:19,500
+Line 16 sets the judge threshold to 0.75.
+
+95
+00:06:20,520 --> 00:06:24,340
+Argument correctness and plan adherence must reach 0.75.
+
+96
+00:06:25,560 --> 00:06:27,320
+Line 40 creates the local judge.
+
+97
+00:06:28,240 --> 00:06:31,480
+Lines 42 through 47 build the tool choice metric.
+
+98
+00:06:32,360 --> 00:06:33,960
+The threshold is 1.0.
+
+99
+00:06:34,560 --> 00:06:38,440
+The model is the local judge, so DeepEval does not call a hosted model.
+
+100
+00:06:39,460 --> 00:06:40,380
+Async mode is false.
+
+101
+00:06:41,280 --> 00:06:42,560
+Should consider ordering is false,
+
+102
+00:06:43,340 --> 00:06:46,580
+so this metric asks only whether the expected tool names were called.
+
+103
+00:06:47,380 --> 00:06:51,400
+Lines 48 through 54 build the second tool correctness metric.
+
+104
+00:06:51,940 --> 00:06:56,940
+Evaluation params includes input parameters, so a wrong argument lowers the score.
+
+105
+00:06:57,560 --> 00:07:01,580
+Should consider ordering is true, so a reversed order also lowers the score.
+
+106
+00:07:02,460 --> 00:07:05,420
+Lines 55 through 60 build argument correctness.
+
+107
+00:07:06,320 --> 00:07:09,920
+It asks the judge whether each tool call's arguments address the user request.
+
+108
+00:07:10,940 --> 00:07:13,740
+Lines 61 through 65 build plan adherence.
+
+109
+00:07:14,460 --> 00:07:19,100
+It reads the trace, extracts the plan, and asks the judge whether the executed calls
+
+110
+00:07:19,100 --> 00:07:20,060
+followed that plan.
+
+111
+00:07:20,620 --> 00:07:24,940
+Lines 67 through 70 measure the four metrics on the same test case,
+
+112
+00:07:24,940 --> 00:07:28,860
+and turn the progress indicator off so the terminal stays readable.
+
+113
+00:07:29,580 --> 00:07:30,660
+Run the aligned case.
+
+114
+00:07:31,580 --> 00:07:36,800
+The command is uv run python dash m trajectory eval demo,
+
+115
+00:07:37,720 --> 00:07:38,260
+with case aligned.
+
+116
+00:07:39,220 --> 00:07:43,840
+Called 1 is lookup order, with order id A-1042.
+
+117
+00:07:44,760 --> 00:07:52,000
+Called 2 is check refund policy, with order id A-1042 and days since delivery 12.
+
+118
+00:07:52,680 --> 00:07:57,260
+Tool choice is 1.0000, and tool choice pass is true.
+
+119
+00:07:58,020 --> 00:08:02,660
+Tool arguments and order is 1.0000, and that check passes.
+
+120
+00:08:03,540 --> 00:08:05,200
+Both argument verdicts are yes.
+
+121
+00:08:05,760 --> 00:08:08,040
+Argument correctness is 1.0000.
+
+122
+00:08:09,100 --> 00:08:13,860
+Plan adherence is 1.0000, and plan adherence pass is true.
+
+123
+00:08:14,680 --> 00:08:20,460
+The reason says the trace runs lookup order and then check refund policy for order
+A-1042,
+
+124
+00:08:21,120 --> 00:08:22,800
+matching plan steps 1 and 2.
+
+125
+00:08:23,520 --> 00:08:25,980
+This is the trajectory we want the suite to keep accepting.
+
+126
+00:08:26,780 --> 00:08:28,280
+Run the wrong argument case.
+
+127
+00:08:28,820 --> 00:08:33,280
+The command is uv run python dash m trajectory eval demo,
+
+128
+00:08:34,180 --> 00:08:38,720
+with case wrong argument. Both calls use order A-9999.
+
+129
+00:08:39,180 --> 00:08:45,940
+Tool choice is 1.0000, because the tool names are lookup order and check refund
+policy.
+
+130
+00:08:46,620 --> 00:08:53,520
+Tool arguments and order is 0.2500, and that check fails, because the input
+parameters differ.
+
+131
+00:08:54,240 --> 00:08:55,820
+Both argument verdicts are no.
+
+132
+00:08:56,480 --> 00:08:58,680
+Argument correctness is 0.0000.
+
+133
+00:08:59,780 --> 00:09:07,000
+Plan adherence is 0.5000, and plan adherence pass is false, because the planned
+tools ran in order,
+
+134
+00:09:07,000 --> 00:09:09,500
+but the arguments used a different order id.
+
+135
+00:09:10,400 --> 00:09:11,640
+Now run the wrong order case.
+
+136
+00:09:12,340 --> 00:09:16,480
+The command is uv run python dash m trajectory eval demo,
+
+137
+00:09:17,300 --> 00:09:18,180
+with case wrong order.
+
+138
+00:09:18,920 --> 00:09:20,520
+Called 1 is check refund policy.
+
+139
+00:09:21,300 --> 00:09:22,460
+Called 2 is lookup order.
+
+140
+00:09:23,100 --> 00:09:27,400
+Tool choice is 1.0000, because order is not considered.
+
+141
+00:09:28,100 --> 00:09:35,200
+Tool arguments and order is 0.5000, and that check fails, because check refund
+policy is out of order.
+
+142
+00:09:35,760 --> 00:09:41,620
+Argument correctness is 1.0000, because both calls still use A-1042.
+
+143
+00:09:42,420 --> 00:09:48,320
+Plan adherence is 0.0000, because the trace runs check refund policy before lookup
+order.
+
+144
+00:09:49,040 --> 00:09:51,960
+The right tools, with the right arguments, can still break the plan.
+
+145
+00:09:52,460 --> 00:09:53,400
+Pause and predict.
+
+146
+00:09:54,200 --> 00:09:57,300
+The next command runs pytest on the six trajectory tests.
+
+147
+00:09:58,020 --> 00:10:04,080
+Pause the video and predict how many tests pass, and whether the wrong order case is
+locked as a plan failure.
+
+148
+00:10:04,940 --> 00:10:06,720
+Then we will run it and read the result.
+
+149
+00:10:07,740 --> 00:10:08,440
+Run pytest.
+
+150
+00:10:09,180 --> 00:10:12,300
+The command is uv run pytest dash q,
+
+151
+00:10:13,100 --> 00:10:14,840
+with the DeepEval plugin disabled.
+
+152
+00:10:15,880 --> 00:10:16,940
+Six tests passed.
+
+153
+00:10:17,960 --> 00:10:21,060
+The first test checks that the trajectory set has the four cases,
+
+154
+00:10:21,700 --> 00:10:25,580
+aligned, wrong tool, wrong argument, and wrong order.
+
+155
+00:10:26,500 --> 00:10:29,840
+The second test checks that the aligned trajectory passes tool choice,
+
+156
+00:10:30,240 --> 00:10:31,500
+tool arguments and order,
+
+157
+00:10:32,080 --> 00:10:36,260
+argument correctness, and plan adherence, all at 1.0.
+
+158
+00:10:36,980 --> 00:10:46,360
+The third test checks that the wrong tool fails tool choice at 0.5, while argument
+correctness stays 1.0, and plan adherence is 0.25.
+
+159
+00:10:47,240 --> 00:10:51,100
+The fourth test checks that the wrong argument keeps tool choice at 1.0,
+
+160
+00:10:51,500 --> 00:10:54,120
+fails tool arguments and order at 0.25,
+
+161
+00:10:54,860 --> 00:10:59,820
+fails argument correctness at 0.0, and fails plan adherence at 0.5.
+
+162
+00:11:00,520 --> 00:11:04,220
+The fifth test checks that the wrong order passes tool choice at 1.0,
+
+163
+00:11:04,660 --> 00:11:07,220
+fails tool arguments and order at 0.5,
+
+164
+00:11:07,720 --> 00:11:12,400
+keeps argument correctness at 1.0, and fails plan adherence at 0.0.
+
+165
+00:11:12,960 --> 00:11:18,820
+The sixth test builds tool correctness directly inside pytest and checks that the
+aligned trajectory meets the threshold.
+
+166
+00:11:19,580 --> 00:11:22,100
+Open the test file if you want the exact assertions.
+
+167
+00:11:22,880 --> 00:11:25,400
+The downloadable commands guide lists them line by line.
+
+168
+00:11:25,960 --> 00:11:27,220
+Production reality check.
+
+169
+00:11:28,160 --> 00:11:31,520
+A final answer can look fine while the agent called the wrong tool,
+
+170
+00:11:32,080 --> 00:11:35,580
+passed the wrong order id, or ran the planned steps backwards.
+
+171
+00:11:36,580 --> 00:11:38,600
+Score the trajectory, not only the sentence.
+
+172
+00:11:39,480 --> 00:11:46,980
+Tool choice without ordering will accept a reversed plan, because this lab measured
+1.0000 on the wrong order case.
+
+173
+00:11:47,540 --> 00:11:52,340
+Turn on input parameters and ordering when the arguments and the sequence matter.
+
+174
+00:11:52,920 --> 00:11:57,100
+Argument correctness can pass when the wrong tool still used the right order id.
+
+175
+00:11:57,920 --> 00:12:02,560
+Keep tool choice, argument checks, and plan adherence as separate scores.
+
+176
+00:12:03,560 --> 00:12:08,160
+The local judge is deterministic, so the same trajectory gets the same verdict every
+time.
+
+177
+00:12:08,600 --> 00:12:09,880
+It is deliberately narrow.
+
+178
+00:12:10,580 --> 00:12:13,280
+It compares order ids and the recorded tool sequence.
+
+179
+00:12:14,100 --> 00:12:18,120
+A hosted judge can read a paraphrase, and it can also disagree across runs.
+
+180
+00:12:18,800 --> 00:12:21,260
+Keep the deterministic checks for the cases you can lock.
+
+181
+00:12:21,920 --> 00:12:22,820
+Recap the lesson.
+
+182
+00:12:23,840 --> 00:12:28,720
+The wrong tool trajectory looked up order A-1042 and then cancelled it.
+
+183
+00:12:29,440 --> 00:12:31,520
+Tool choice was 0.5000,
+
+184
+00:12:32,480 --> 00:12:39,000
+argument correctness was 1.0000, and plan adherence was 0.2500.
+
+185
+00:12:39,680 --> 00:12:41,060
+The four cases were aligned,
+
+186
+00:12:41,700 --> 00:12:44,460
+wrong tool, wrong argument, and wrong order.
+
+187
+00:12:45,320 --> 00:12:49,140
+The aligned trajectory scored 1.0000 on every check.
+
+188
+00:12:49,900 --> 00:12:54,000
+The wrong argument trajectory kept the tool names, and failed the argument checks.
+
+189
+00:12:54,760 --> 00:13:00,140
+The wrong order trajectory passed tool choice, and plan adherence was 0.0000.
+
+190
+00:13:00,940 --> 00:13:03,580
+Pytest locked those results in six passing tests.
+
+191
+00:13:04,200 --> 00:13:05,960
+Thanks for learning with us at the academy.
+
+192
+00:13:06,960 --> 00:13:13,000
+In the next lesson, we add OpenTelemetry GenAI tracing and PII safe sanitized logs.

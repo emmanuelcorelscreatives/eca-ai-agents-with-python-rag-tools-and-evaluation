@@ -1,0 +1,1 @@
+The agent looked up order A-1042, then cancelled it. Tool choice was one half, and plan adherence was one quarter. DeepEval scored tool choice, arguments, and plan adherence. The aligned trajectory passed every check. The reversed plan passed tool choice, and plan adherence was zero.

@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 58,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Three Checks on the Delivery Route",
+      "accent": "Checks",
+      "accent_color": "cyan",
+      "subtitle": "Right stops, right address, planned order"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:clipboard-list",
+      "color": "cyan",
+      "label": "Written Plan",
+      "sublabel": "Warehouse, then customer",
+      "t_in": -1,
+      "x": 960,
+      "y": 340,
+      "w": 680,
+      "h": 170
+    },
+    {
+      "id": "b",
+      "icon": "lucide:wrench",
+      "color": "orange",
+      "label": "Tool Choice",
+      "sublabel": "Cancel order is the wrong stop",
+      "t_in": 12.0,
+      "x": 400,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:map-pin",
+      "color": "green",
+      "label": "Arguments",
+      "sublabel": "A-9999 is the wrong address",
+      "t_in": 24.0,
+      "x": 1040,
+      "y": 760,
+      "w": 620,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:git-branch",
+      "color": "orange",
+      "label": "Plan Order",
+      "sublabel": "Customer before warehouse fails",
+      "t_in": 36.0,
+      "x": 1580,
+      "y": 760,
+      "w": 540,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 12.2
+    },
+    {
+      "from": "a",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 24.2
+    },
+    {
+      "from": "a",
+      "to": "d",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 36.2
+    }
+  ]
+}

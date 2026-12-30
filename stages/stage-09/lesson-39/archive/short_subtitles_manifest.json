@@ -1,0 +1,696 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The agent looked up order A-1042, then cancelled it. Tool choice was one half, and plan adherence was one quarter. DeepEval scored tool choice, arguments, and plan adherence. The aligned trajectory passed every check. The reversed plan passed tool choice, and plan adherence was zero.",
+  "audio_path": "/workspace/ai-agents-2027/lesson39/audio/lesson39_short.wav",
+  "audio_duration": 21.28,
+  "ass_path": "/workspace/ai-agents-2027/lesson39/short_l39.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson39/short_l39.srt",
+  "alignment_stats": {
+    "total_auth_words": 45,
+    "exact_matches": 43,
+    "bracketed_matches": 2,
+    "interpolated": 0,
+    "exact_ratio": 0.9556,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 0.36,
+      "end": 0.6,
+      "match": "exact"
+    },
+    {
+      "word": "looked",
+      "start": 0.6,
+      "end": 0.9,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 0.9,
+      "end": 1.12,
+      "match": "exact"
+    },
+    {
+      "word": "order",
+      "start": 1.12,
+      "end": 1.42,
+      "match": "exact"
+    },
+    {
+      "word": "A-1042,",
+      "start": 1.42,
+      "end": 2.66,
+      "match": "bracketed"
+    },
+    {
+      "word": "then",
+      "start": 3.3,
+      "end": 3.6,
+      "match": "exact"
+    },
+    {
+      "word": "cancelled",
+      "start": 3.6,
+      "end": 3.9,
+      "match": "exact"
+    },
+    {
+      "word": "it.",
+      "start": 3.9,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "Tool",
+      "start": 4.9,
+      "end": 5.12,
+      "match": "exact"
+    },
+    {
+      "word": "choice",
+      "start": 5.12,
+      "end": 5.38,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 5.38,
+      "end": 5.72,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 5.72,
+      "end": 6.04,
+      "match": "exact"
+    },
+    {
+      "word": "half,",
+      "start": 6.04,
+      "end": 6.28,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 6.76,
+      "end": 6.82,
+      "match": "exact"
+    },
+    {
+      "word": "plan",
+      "start": 6.82,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "adherence",
+      "start": 7.04,
+      "end": 7.22,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 7.22,
+      "end": 7.8,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 7.8,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "quarter.",
+      "start": 8.04,
+      "end": 8.38,
+      "match": "exact"
+    },
+    {
+      "word": "DeepEval",
+      "start": 9.56,
+      "end": 9.8,
+      "match": "bracketed"
+    },
+    {
+      "word": "scored",
+      "start": 9.8,
+      "end": 10.26,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 10.26,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "choice,",
+      "start": 10.7,
+      "end": 11.08,
+      "match": "exact"
+    },
+    {
+      "word": "arguments,",
+      "start": 11.58,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 12.3,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "plan",
+      "start": 12.4,
+      "end": 12.62,
+      "match": "exact"
+    },
+    {
+      "word": "adherence.",
+      "start": 12.62,
+      "end": 12.84,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 14.0,
+      "end": 14.1,
+      "match": "exact"
+    },
+    {
+      "word": "aligned",
+      "start": 14.1,
+      "end": 14.3,
+      "match": "exact"
+    },
+    {
+      "word": "trajectory",
+      "start": 14.3,
+      "end": 14.74,
+      "match": "exact"
+    },
+    {
+      "word": "passed",
+      "start": 14.74,
+      "end": 15.26,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 15.26,
+      "end": 15.68,
+      "match": "exact"
+    },
+    {
+      "word": "check.",
+      "start": 15.68,
+      "end": 15.94,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 16.88,
+      "end": 16.94,
+      "match": "exact"
+    },
+    {
+      "word": "reversed",
+      "start": 16.94,
+      "end": 17.14,
+      "match": "exact"
+    },
+    {
+      "word": "plan",
+      "start": 17.14,
+      "end": 17.62,
+      "match": "exact"
+    },
+    {
+      "word": "passed",
+      "start": 17.62,
+      "end": 18.02,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 18.02,
+      "end": 18.3,
+      "match": "exact"
+    },
+    {
+      "word": "choice,",
+      "start": 18.3,
+      "end": 18.68,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 19.1,
+      "end": 19.3,
+      "match": "exact"
+    },
+    {
+      "word": "plan",
+      "start": 19.3,
+      "end": 19.5,
+      "match": "exact"
+    },
+    {
+      "word": "adherence",
+      "start": 19.5,
+      "end": 19.76,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 19.76,
+      "end": 20.28,
+      "match": "exact"
+    },
+    {
+      "word": "zero.",
+      "start": 20.28,
+      "end": 20.6,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.12,
+      "text": "The agent looked up",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.36,
+          "match": "exact"
+        },
+        {
+          "word": "agent",
+          "start": 0.36,
+          "end": 0.6,
+          "match": "exact"
+        },
+        {
+          "word": "looked",
+          "start": 0.6,
+          "end": 0.9,
+          "match": "exact"
+        },
+        {
+          "word": "up",
+          "start": 0.9,
+          "end": 1.12,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.12,
+      "end": 2.66,
+      "text": "order A-1042,",
+      "words": [
+        {
+          "word": "order",
+          "start": 1.12,
+          "end": 1.42,
+          "match": "exact"
+        },
+        {
+          "word": "A-1042,",
+          "start": 1.42,
+          "end": 2.66,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 3.3,
+      "end": 4.44,
+      "text": "then cancelled it.",
+      "words": [
+        {
+          "word": "then",
+          "start": 3.3,
+          "end": 3.6,
+          "match": "exact"
+        },
+        {
+          "word": "cancelled",
+          "start": 3.6,
+          "end": 3.9,
+          "match": "exact"
+        },
+        {
+          "word": "it.",
+          "start": 3.9,
+          "end": 4.44,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 4.9,
+      "end": 6.04,
+      "text": "Tool choice was one",
+      "words": [
+        {
+          "word": "Tool",
+          "start": 4.9,
+          "end": 5.12,
+          "match": "exact"
+        },
+        {
+          "word": "choice",
+          "start": 5.12,
+          "end": 5.38,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 5.38,
+          "end": 5.72,
+          "match": "exact"
+        },
+        {
+          "word": "one",
+          "start": 5.72,
+          "end": 6.04,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 6.04,
+      "end": 6.28,
+      "text": "half,",
+      "words": [
+        {
+          "word": "half,",
+          "start": 6.04,
+          "end": 6.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.76,
+      "end": 7.8,
+      "text": "and plan adherence was",
+      "words": [
+        {
+          "word": "and",
+          "start": 6.76,
+          "end": 6.82,
+          "match": "exact"
+        },
+        {
+          "word": "plan",
+          "start": 6.82,
+          "end": 7.04,
+          "match": "exact"
+        },
+        {
+          "word": "adherence",
+          "start": 7.04,
+          "end": 7.22,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 7.22,
+          "end": 7.8,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.8,
+      "end": 8.38,
+      "text": "one quarter.",
+      "words": [
+        {
+          "word": "one",
+          "start": 7.8,
+          "end": 8.04,
+          "match": "exact"
+        },
+        {
+          "word": "quarter.",
+          "start": 8.04,
+          "end": 8.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 9.56,
+      "end": 10.7,
+      "text": "DeepEval scored tool",
+      "words": [
+        {
+          "word": "DeepEval",
+          "start": 9.56,
+          "end": 9.8,
+          "match": "bracketed"
+        },
+        {
+          "word": "scored",
+          "start": 9.8,
+          "end": 10.26,
+          "match": "exact"
+        },
+        {
+          "word": "tool",
+          "start": 10.26,
+          "end": 10.7,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 10.7,
+      "end": 11.08,
+      "text": "choice,",
+      "words": [
+        {
+          "word": "choice,",
+          "start": 10.7,
+          "end": 11.08,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 11.58,
+      "end": 11.84,
+      "text": "arguments,",
+      "words": [
+        {
+          "word": "arguments,",
+          "start": 11.58,
+          "end": 11.84,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 12.3,
+      "end": 12.84,
+      "text": "and plan adherence.",
+      "words": [
+        {
+          "word": "and",
+          "start": 12.3,
+          "end": 12.4,
+          "match": "exact"
+        },
+        {
+          "word": "plan",
+          "start": 12.4,
+          "end": 12.62,
+          "match": "exact"
+        },
+        {
+          "word": "adherence.",
+          "start": 12.62,
+          "end": 12.84,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 14.0,
+      "end": 14.74,
+      "text": "The aligned trajectory",
+      "words": [
+        {
+          "word": "The",
+          "start": 14.0,
+          "end": 14.1,
+          "match": "exact"
+        },
+        {
+          "word": "aligned",
+          "start": 14.1,
+          "end": 14.3,
+          "match": "exact"
+        },
+        {
+          "word": "trajectory",
+          "start": 14.3,
+          "end": 14.74,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 14.74,
+      "end": 15.94,
+      "text": "passed every check.",
+      "words": [
+        {
+          "word": "passed",
+          "start": 14.74,
+          "end": 15.26,
+          "match": "exact"
+        },
+        {
+          "word": "every",
+          "start": 15.26,
+          "end": 15.68,
+          "match": "exact"
+        },
+        {
+          "word": "check.",
+          "start": 15.68,
+          "end": 15.94,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 16.88,
+      "end": 18.02,
+      "text": "The reversed plan passed",
+      "words": [
+        {
+          "word": "The",
+          "start": 16.88,
+          "end": 16.94,
+          "match": "exact"
+        },
+        {
+          "word": "reversed",
+          "start": 16.94,
+          "end": 17.14,
+          "match": "exact"
+        },
+        {
+          "word": "plan",
+          "start": 17.14,
+          "end": 17.62,
+          "match": "exact"
+        },
+        {
+          "word": "passed",
+          "start": 17.62,
+          "end": 18.02,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 18.02,
+      "end": 18.68,
+      "text": "tool choice,",
+      "words": [
+        {
+          "word": "tool",
+          "start": 18.02,
+          "end": 18.3,
+          "match": "exact"
+        },
+        {
+          "word": "choice,",
+          "start": 18.3,
+          "end": 18.68,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 19.1,
+      "end": 20.28,
+      "text": "and plan adherence was",
+      "words": [
+        {
+          "word": "and",
+          "start": 19.1,
+          "end": 19.3,
+          "match": "exact"
+        },
+        {
+          "word": "plan",
+          "start": 19.3,
+          "end": 19.5,
+          "match": "exact"
+        },
+        {
+          "word": "adherence",
+          "start": 19.5,
+          "end": 19.76,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 19.76,
+          "end": 20.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 20.28,
+      "end": 20.6,
+      "text": "zero.",
+      "words": [
+        {
+          "word": "zero.",
+          "start": 20.28,
+          "end": 20.6,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

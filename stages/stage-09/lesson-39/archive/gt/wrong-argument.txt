@@ -1,0 +1,18 @@
+WRONG-ARGUMENT TASK: Can I get a refund for order A-1042?
+WRONG-ARGUMENT PLAN: Look up order A-1042 -> Check the refund policy for order A-1042
+WRONG-ARGUMENT EXPECTED: lookup_order(order_id=A-1042) -> check_refund_policy(order_id=A-1042, days_since_delivery=12)
+WRONG-ARGUMENT CALLED 1: lookup_order(order_id=A-9999)
+WRONG-ARGUMENT CALLED 2: check_refund_policy(order_id=A-9999, days_since_delivery=12)
+WRONG-ARGUMENT TOOL CHOICE: 1.0000
+WRONG-ARGUMENT TOOL CHOICE PASS: True
+WRONG-ARGUMENT TOOL CHOICE REASON: All expected tools ['lookup_order', 'check_refund_policy'] were called (order not considered).
+WRONG-ARGUMENT TOOL ARGUMENTS AND ORDER: 0.2500
+WRONG-ARGUMENT TOOL ARGUMENTS AND ORDER PASS: False
+WRONG-ARGUMENT TOOL ARGUMENTS AND ORDER REASON: Incorrect tool usage: different input parameters for ['lookup_order', 'check_refund_policy']; expected ['lookup_order', 'check_refund_policy'], called ['lookup_order', 'check_refund_policy']. See more details above.
+WRONG-ARGUMENT ARGUMENT VERDICT 1: no (The tool call arguments do not use the order id from the user request.)
+WRONG-ARGUMENT ARGUMENT VERDICT 2: no (The tool call arguments do not use the order id from the user request.)
+WRONG-ARGUMENT ARGUMENT CORRECTNESS: 0.0000
+WRONG-ARGUMENT ARGUMENT CORRECTNESS PASS: False
+WRONG-ARGUMENT PLAN ADHERENCE: 0.5000
+WRONG-ARGUMENT PLAN ADHERENCE PASS: False
+WRONG-ARGUMENT PLAN ADHERENCE REASON: The planned tools run in order, but the arguments use a different order id than plan steps 1 and 2 name.

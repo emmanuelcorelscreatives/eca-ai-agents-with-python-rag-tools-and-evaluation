@@ -1,0 +1,104 @@
+{
+  "master_duration": 793.811,
+  "short_duration": 21.28,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the agent cancelled the order",
+      "start": 0.0,
+      "end": 29.433,
+      "duration": 29.433
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 29.433,
+      "end": 76.472,
+      "duration": 47.039
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: four recorded trajectories",
+      "start": 76.472,
+      "end": 188.451,
+      "duration": 111.98
+    },
+    {
+      "id": "s04",
+      "title": "The route, the stops, and the order of the stops",
+      "start": 188.451,
+      "end": 245.731,
+      "duration": 57.279
+    },
+    {
+      "id": "s05",
+      "title": "Design of the DeepEval trajectory tests",
+      "start": 245.731,
+      "end": 298.517,
+      "duration": 52.786
+    },
+    {
+      "id": "s06",
+      "title": "Building the test case and the trace, line by line",
+      "start": 298.517,
+      "end": 362.823,
+      "duration": 64.306
+    },
+    {
+      "id": "s07",
+      "title": "Tool, argument, and plan metrics, line by line",
+      "start": 362.823,
+      "end": 449.542,
+      "duration": 86.719
+    },
+    {
+      "id": "s08",
+      "title": "The aligned trajectory passes every check",
+      "start": 449.542,
+      "end": 506.821,
+      "duration": 57.279
+    },
+    {
+      "id": "s09",
+      "title": "Wrong argument and wrong order",
+      "start": 506.821,
+      "end": 592.574,
+      "duration": 85.753
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "start": 592.574,
+      "end": 607.613,
+      "duration": 15.039
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks and the test file",
+      "start": 607.613,
+      "end": 685.999,
+      "duration": 78.386
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 685.999,
+      "end": 741.998,
+      "duration": 55.999
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 741.998,
+      "end": 784.231,
+      "duration": 42.233
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 784.231,
+      "end": 793.811,
+      "duration": 9.58
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 39: DeepEval Agent Trajectory and Plan Adherence",
+  "description": "Lesson 39 of AI Agents with Python 2027 continues Stage 9, Evaluation, Tracing & Reliability Engineering. It builds DeepEval trajectory tests for tool choice, arguments, and plan adherence.\n\nA customer asks for a refund on order A-1042. The plan is to look up that order, then check the refund policy. The agent looks up the order and then calls cancel order. Tool choice is 0.5000, and plan adherence is 0.2500. Four recorded trajectories are scored: aligned, wrong tool, wrong argument, and wrong order. The aligned trajectory scores 1.0000 on every check. The reversed plan still scores 1.0000 on tool choice, and plan adherence is 0.0000. Six pytest tests passed.\n\nChapters:\n0:00 Cold open: the agent cancelled the order\n0:29 Welcome and where this lesson sits\n1:16 Failure first: four recorded trajectories\n3:08 The route, the stops, and the order of the stops\n4:05 Design of the DeepEval trajectory tests\n4:58 Building the test case and the trace, line by line\n6:02 Tool, argument, and plan metrics, line by line\n7:29 The aligned trajectory passes every check\n8:26 Wrong argument and wrong order\n9:52 Pause and predict the pytest result\n10:07 Pytest locks and the test file\n11:25 Production reality check\n12:21 Recap\n13:04 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "deepeval",
+    "agent trajectory",
+    "tool correctness",
+    "plan adherence",
+    "pytest",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson39.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the agent cancelled the order"
+    },
+    {
+      "start": "0:29",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:16",
+      "title": "Failure first: four recorded trajectories"
+    },
+    {
+      "start": "3:08",
+      "title": "The route, the stops, and the order of the stops"
+    },
+    {
+      "start": "4:05",
+      "title": "Design of the DeepEval trajectory tests"
+    },
+    {
+      "start": "4:58",
+      "title": "Building the test case and the trace, line by line"
+    },
+    {
+      "start": "6:02",
+      "title": "Tool, argument, and plan metrics, line by line"
+    },
+    {
+      "start": "7:29",
+      "title": "The aligned trajectory passes every check"
+    },
+    {
+      "start": "8:26",
+      "title": "Wrong argument and wrong order"
+    },
+    {
+      "start": "9:52",
+      "title": "Pause and predict the pytest result"
+    },
+    {
+      "start": "10:07",
+      "title": "Pytest locks and the test file"
+    },
+    {
+      "start": "11:25",
+      "title": "Production reality check"
+    },
+    {
+      "start": "12:21",
+      "title": "Recap"
+    },
+    {
+      "start": "13:04",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Would you trust an agent whose final answer sounds right but whose tool calls left the plan? Share which score you would check first: tool choice, arguments, or plan adherence."
+}

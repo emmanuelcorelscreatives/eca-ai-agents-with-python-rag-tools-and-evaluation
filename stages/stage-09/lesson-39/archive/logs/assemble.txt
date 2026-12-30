@@ -1,0 +1,444 @@
+  b01a  [   0.000 ->   15.160] want=455 have=455 cue='a customer asks' @ 0.0 delta=0.000
+  b01b  [  15.160 ->   29.260] want=423 have=423 cue='the final sentence' @ 15.16 delta=0.000
+  b02   [  29.260 ->   76.420] want=1415 have=1415 cue='welcome back i' @ 29.26 delta=0.000
+  b03a  [  76.420 ->   94.400] want=539 have=539 cue='start with the' @ 76.42 delta=0.000
+  b03b  [  94.400 ->  114.420] want=601 have=601 cue='the task is' @ 94.4 delta=0.000
+  b03c  [ 114.420 ->  133.700] want=578 have=578 cue='then check refund' @ 114.42 delta=0.000
+  b03d  [ 133.700 ->  146.560] want=386 have=386 cue='the wrong argument' @ 133.61 delta=0.090
+  b03e  [ 146.560 ->  164.960] want=552 have=552 cue='now run the' @ 146.56 delta=0.000
+  b03f  [ 164.960 ->  188.420] want=704 have=704 cue='tool choice is' @ 164.96 delta=0.000
+  b04   [ 188.420 ->  245.740] want=1719 have=1719 cue='think of a' @ 188.38 delta=0.040
+  b05   [ 245.740 ->  298.560] want=1585 have=1585 cue='the design has' @ 245.74 delta=0.000
+  b06a  [ 298.560 ->  318.840] want=608 have=608 cue='open cases py' @ 298.56 delta=0.000
+  b06b  [ 318.840 ->  339.380] want=616 have=616 cue='line 36 defines' @ 318.84 delta=0.000
+  b06c  [ 339.380 ->  362.760] want=702 have=702 cue='lines 46 through' @ 339.38 delta=0.000
+  b07a  [ 362.760 ->  385.560] want=684 have=684 cue='open evaluate py' @ 362.76 delta=0.000
+  b07b  [ 385.560 ->  407.380] want=654 have=654 cue='line 40 creates' @ 385.56 delta=0.000
+  b07c  [ 407.380 ->  430.940] want=707 have=707 cue='lines 48 through' @ 407.3 delta=0.080
+  b07d  [ 430.940 ->  449.580] want=559 have=559 cue='line 61 through' @ 430.94 delta=0.000
+  b08a  [ 449.580 ->  472.680] want=693 have=693 cue='run the aligned' @ 449.58 delta=0.000
+  b08b  [ 472.680 ->  494.680] want=660 have=660 cue='tool choice is' @ 472.68 delta=0.000
+  b08c  [ 494.680 ->  506.780] want=363 have=363 cue='the reason says' @ 494.68 delta=0.000
+  b09a  [ 506.780 ->  526.620] want=596 have=596 cue='run the wrong' @ 506.7 delta=0.080
+  b09b  [ 526.620 ->  550.400] want=713 have=713 cue='tool arguments and' @ 526.62 delta=0.000
+  b09c  [ 550.400 ->  568.100] want=531 have=531 cue='now run the' @ 550.4 delta=0.000
+  b09d  [ 568.100 ->  582.420] want=430 have=430 cue='tool arguments and' @ 568.1 delta=0.000
+  b09e  [ 582.420 ->  592.460] want=301 have=301 cue='plan adherence is' @ 582.42 delta=0.000
+  b10   [ 592.460 ->  607.740] want=458 have=458 cue='pause and predict' @ 592.46 delta=0.000
+  b11a  [ 607.740 ->  626.500] want=563 have=563 cue='run pytest the' @ 607.74 delta=0.000
+  b11b  [ 626.500 ->  647.240] want=622 have=622 cue='the second test' @ 626.5 delta=0.000
+  b11c  [ 647.240 ->  667.720] want=615 have=615 cue='the fourth test' @ 647.12 delta=0.120
+  b11d  [ 667.720 ->  685.960] want=547 have=547 cue='keeps argument correctness' @ 667.72 delta=0.000
+  b12   [ 685.960 ->  741.920] want=1679 have=1679 cue='production reality check' @ 685.96 delta=0.000
+  b13   [ 741.920 ->  784.200] want=1268 have=1268 cue='recap the lesson' @ 741.92 delta=0.000
+  b14   [ 784.200 ->  793.811] want=288 have=288 cue='thanks for learning' @ 784.2 delta=0.000
+[assemble_timeline_4k] hard cuts: copied=23758 frames, encoded=56 frames, act-break crossfades=4
+[assemble_timeline_4k] mixed 3 sparse subtle transition SFX cues
+ASSEMBLY SECONDS: 57.4
+ASSEMBLE REPORT: {
+  "schema": "eca_locked_timeline_v1",
+  "fps": 30,
+  "xfade_dur": 0.45,
+  "xfade_frames": 14,
+  "chunk_size": 16,
+  "audio_path": "/workspace/ai-agents-2027/lesson39/audio/lesson39_master.wav",
+  "audio_dur": 793.8107,
+  "transition_sfx_count": 3,
+  "output": "/workspace/ai-agents-2027/lesson39/lesson39_4k.mp4",
+  "master": null,
+  "total_frames": 23814,
+  "chunks": [
+    {
+      "chunk": 0,
+      "first_beat": 0,
+      "last_beat": 15,
+      "start": 0.0,
+      "end": 407.3667,
+      "frames": 12221
+    },
+    {
+      "chunk": 1,
+      "first_beat": 16,
+      "last_beat": 31,
+      "start": 407.3667,
+      "end": 741.9333,
+      "frames": 10037
+    },
+    {
+      "chunk": 2,
+      "first_beat": 32,
+      "last_beat": 33,
+      "start": 741.9333,
+      "end": 793.8,
+      "frames": 1556
+    }
+  ],
+  "beats": [
+    {
+      "idx": 0,
+      "start": 0.0,
+      "end": 15.16,
+      "frame_start": 0,
+      "frame_end": 455,
+      "placed_start": 0.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b01a.mp4",
+      "cue_phrase": "a customer asks"
+    },
+    {
+      "idx": 1,
+      "start": 15.16,
+      "end": 29.26,
+      "frame_start": 455,
+      "frame_end": 878,
+      "placed_start": 15.1667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b01b.mp4",
+      "cue_phrase": "the final sentence"
+    },
+    {
+      "idx": 2,
+      "start": 29.26,
+      "end": 76.42,
+      "frame_start": 878,
+      "frame_end": 2293,
+      "placed_start": 29.2667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b02.mp4",
+      "cue_phrase": "welcome back i"
+    },
+    {
+      "idx": 3,
+      "start": 76.42,
+      "end": 94.4,
+      "frame_start": 2293,
+      "frame_end": 2832,
+      "placed_start": 76.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b03a.mp4",
+      "cue_phrase": "start with the"
+    },
+    {
+      "idx": 4,
+      "start": 94.4,
+      "end": 114.42,
+      "frame_start": 2832,
+      "frame_end": 3433,
+      "placed_start": 94.4,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b03b.mp4",
+      "cue_phrase": "the task is"
+    },
+    {
+      "idx": 5,
+      "start": 114.42,
+      "end": 133.7,
+      "frame_start": 3433,
+      "frame_end": 4011,
+      "placed_start": 114.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b03c.mp4",
+      "cue_phrase": "then check refund"
+    },
+    {
+      "idx": 6,
+      "start": 133.7,
+      "end": 146.56,
+      "frame_start": 4011,
+      "frame_end": 4397,
+      "placed_start": 133.7,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b03d.mp4",
+      "cue_phrase": "the wrong argument"
+    },
+    {
+      "idx": 7,
+      "start": 146.56,
+      "end": 164.96,
+      "frame_start": 4397,
+      "frame_end": 4949,
+      "placed_start": 146.5667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b03e.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 8,
+      "start": 164.96,
+      "end": 188.42,
+      "frame_start": 4949,
+      "frame_end": 5653,
+      "placed_start": 164.9667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b03f.mp4",
+      "cue_phrase": "tool choice is"
+    },
+    {
+      "idx": 9,
+      "start": 188.42,
+      "end": 245.74,
+      "frame_start": 5653,
+      "frame_end": 7372,
+      "placed_start": 188.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b04.mp4",
+      "cue_phrase": "think of a"
+    },
+    {
+      "idx": 10,
+      "start": 245.74,
+      "end": 298.56,
+      "frame_start": 7372,
+      "frame_end": 8957,
+      "placed_start": 245.7333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b05.mp4",
+      "cue_phrase": "the design has"
+    },
+    {
+      "idx": 11,
+      "start": 298.56,
+      "end": 318.84,
+      "frame_start": 8957,
+      "frame_end": 9565,
+      "placed_start": 298.5667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b06a.mp4",
+      "cue_phrase": "open cases py"
+    },
+    {
+      "idx": 12,
+      "start": 318.84,
+      "end": 339.38,
+      "frame_start": 9565,
+      "frame_end": 10181,
+      "placed_start": 318.8333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b06b.mp4",
+      "cue_phrase": "line 36 defines"
+    },
+    {
+      "idx": 13,
+      "start": 339.38,
+      "end": 362.76,
+      "frame_start": 10181,
+      "frame_end": 10883,
+      "placed_start": 339.3667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b06c.mp4",
+      "cue_phrase": "lines 46 through"
+    },
+    {
+      "idx": 14,
+      "start": 362.76,
+      "end": 385.56,
+      "frame_start": 10883,
+      "frame_end": 11567,
+      "placed_start": 362.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b07a.mp4",
+      "cue_phrase": "open evaluate py"
+    },
+    {
+      "idx": 15,
+      "start": 385.56,
+      "end": 407.38,
+      "frame_start": 11567,
+      "frame_end": 12221,
+      "placed_start": 385.5667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b07b.mp4",
+      "cue_phrase": "line 40 creates"
+    },
+    {
+      "idx": 16,
+      "start": 407.38,
+      "end": 430.94,
+      "frame_start": 12221,
+      "frame_end": 12928,
+      "placed_start": 407.3667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b07c.mp4",
+      "cue_phrase": "lines 48 through"
+    },
+    {
+      "idx": 17,
+      "start": 430.94,
+      "end": 449.58,
+      "frame_start": 12928,
+      "frame_end": 13487,
+      "placed_start": 430.9333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b07d.mp4",
+      "cue_phrase": "line 61 through"
+    },
+    {
+      "idx": 18,
+      "start": 449.58,
+      "end": 472.68,
+      "frame_start": 13487,
+      "frame_end": 14180,
+      "placed_start": 449.5667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b08a.mp4",
+      "cue_phrase": "run the aligned"
+    },
+    {
+      "idx": 19,
+      "start": 472.68,
+      "end": 494.68,
+      "frame_start": 14180,
+      "frame_end": 14840,
+      "placed_start": 472.6667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b08b.mp4",
+      "cue_phrase": "tool choice is"
+    },
+    {
+      "idx": 20,
+      "start": 494.68,
+      "end": 506.78,
+      "frame_start": 14840,
+      "frame_end": 15203,
+      "placed_start": 494.6667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b08c.mp4",
+      "cue_phrase": "the reason says"
+    },
+    {
+      "idx": 21,
+      "start": 506.78,
+      "end": 526.62,
+      "frame_start": 15203,
+      "frame_end": 15799,
+      "placed_start": 506.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b09a.mp4",
+      "cue_phrase": "run the wrong"
+    },
+    {
+      "idx": 22,
+      "start": 526.62,
+      "end": 550.4,
+      "frame_start": 15799,
+      "frame_end": 16512,
+      "placed_start": 526.6333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b09b.mp4",
+      "cue_phrase": "tool arguments and"
+    },
+    {
+      "idx": 23,
+      "start": 550.4,
+      "end": 568.1,
+      "frame_start": 16512,
+      "frame_end": 17043,
+      "placed_start": 550.4,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b09c.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 24,
+      "start": 568.1,
+      "end": 582.42,
+      "frame_start": 17043,
+      "frame_end": 17473,
+      "placed_start": 568.1,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b09d.mp4",
+      "cue_phrase": "tool arguments and"
+    },
+    {
+      "idx": 25,
+      "start": 582.42,
+      "end": 592.46,
+      "frame_start": 17473,
+      "frame_end": 17774,
+      "placed_start": 582.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b09e.mp4",
+      "cue_phrase": "plan adherence is"
+    },
+    {
+      "idx": 26,
+      "start": 592.46,
+      "end": 607.74,
+      "frame_start": 17774,
+      "frame_end": 18232,
+      "placed_start": 592.4667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b10.mp4",
+      "cue_phrase": "pause and predict"
+    },
+    {
+      "idx": 27,
+      "start": 607.74,
+      "end": 626.5,
+      "frame_start": 18232,
+      "frame_end": 18795,
+      "placed_start": 607.7333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b11a.mp4",
+      "cue_phrase": "run pytest the"
+    },
+    {
+      "idx": 28,
+      "start": 626.5,
+      "end": 647.24,
+      "frame_start": 18795,
+      "frame_end": 19417,
+      "placed_start": 626.5,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b11b.mp4",
+      "cue_phrase": "the second test"
+    },
+    {
+      "idx": 29,
+      "start": 647.24,
+      "end": 667.72,
+      "frame_start": 19417,
+      "frame_end": 20032,
+      "placed_start": 647.2333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b11c.mp4",
+      "cue_phrase": "the fourth test"
+    },
+    {
+      "idx": 30,
+      "start": 667.72,
+      "end": 685.96,
+      "frame_start": 20032,
+      "frame_end": 20579,
+      "placed_start": 667.7333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b11d.mp4",
+      "cue_phrase": "keeps argument correctness"
+    },
+    {
+      "idx": 31,
+      "start": 685.96,
+      "end": 741.92,
+      "frame_start": 20579,
+      "frame_end": 22258,
+      "placed_start": 685.9667,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b12.mp4",
+      "cue_phrase": "production reality check"
+    },
+    {
+      "idx": 32,
+      "start": 741.92,
+      "end": 784.2,
+      "frame_start": 22258,
+      "frame_end": 23526,
+      "placed_start": 741.9333,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b13.mp4",
+      "cue_phrase": "recap the lesson"
+    },
+    {
+      "idx": 33,
+      "start": 784.2,
+      "end": 793.811,
+      "frame_start": 23526,
+      "frame_end": 23814,
+      "placed_start": 784.2,
+      "clip_path": "/workspace/ai-agents-2027/lesson39/scenes/b14.mp4",
+      "cue_phrase": "thanks for learning"
+    }
+  ],
+  "assembly_mode": "hard_cut_stream_copy",
+  "act_break_indices": [
+    2,
+    6,
+    14,
+    15
+  ],
+  "assembly_stats": {
+    "copied_beats": 30,
+    "losslessly_trimmed_beats": 0,
+    "normalized_beats": 0,
+    "encoded_frames": 56,
+    "copied_frames": 23758
+  },
+  "timeline_path": "/workspace/ai-agents-2027/lesson39/lesson39_4k.timeline.json"
+}
+VERIFY REPORT: {
+  "video": "/workspace/ai-agents-2027/lesson39/lesson39_4k.mp4",
+  "beats": 34,
+  "video_dur": 793.8,
+  "max_placement_drift_s": 0.0133,
+  "pixel_checkpoints_checked": 34,
+  "pixel_checkpoint_mismatches": 0,
+  "errors": [],
+  "status": "PASS"
+}
+4K MASTER ASSEMBLED & VERIFIED: /workspace/ai-agents-2027/lesson39/lesson39_4k.mp4

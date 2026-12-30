@@ -1,0 +1,76 @@
+{
+  "lesson": 39,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the agent cancelled the order",
+      "text": "A customer asks, can I get a refund for order A-1042? The plan is to look up order A-1042, then check the refund policy for that order. The agent looks up the order, and then calls cancel order. The final sentence can still sound helpful. The path is wrong. Tool choice is 0.5000, and plan adherence is 0.2500. A correct sounding answer can hide a wrong trajectory."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 39. Agent trajectory and tool and argument correctness in DeepEval, covering plan adherence. This lesson continues stage 9, evaluation, tracing, and reliability engineering. Lesson 38 scored the answer text. Faithfulness asked whether the answer stayed true to the retrieved documents. Answer relevancy asked whether the answer addressed the question. Neither check asked which tools the agent called, which arguments it passed, or whether the calls followed the plan. That is the gap this lesson closes. The lab lives in the course repository, in stages, stage 09, lesson 39. Every file we open comes from that lesson folder."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: four recorded trajectories",
+      "text": "Start with the failure, then look at the recorded trajectories. The files are in stages, stage 09, lesson 39. First list the four cases. The command is uv run python dash m trajectory eval demo, with case trajectories. The task is, can I get a refund for order A-1042? The plan is to look up order A-1042, then check the refund policy for order A-1042. The expected tools are lookup order, with order id A-1042, then check refund policy, with order id A-1042 and days since delivery 12. There are four cases. The aligned case calls those two tools, in that order, with order A-1042. The wrong tool case looks up the order, and then calls cancel order. The wrong argument case calls the expected tools, in the expected order, but both calls use order A-9999. The wrong order case calls check refund policy before lookup order. Now run the wrong tool case. The command is uv run python dash m trajectory eval demo, with case wrong tool. Called 1 is lookup order, with order id A-1042. Called 2 is cancel order, with order id A-1042. Tool choice is 0.5000, and tool choice pass is false, because check refund policy is missing. Argument correctness is 1.0000, because both calls still use A-1042. Plan adherence is 0.2500, and plan adherence pass is false. The arguments matched the request, and the tool choice still failed."
+    },
+    {
+      "id": "s04",
+      "title": "The route, the stops, and the order of the stops",
+      "text": "Think of a delivery route with a written plan. The plan says, visit the warehouse, then visit the customer. The first check asks whether the driver visited the right stops. If the driver visits the warehouse and then cancels a different delivery, the tool choice fails, even if the address on each stop is real. The second check asks whether each stop used the right address. If the driver visits the right kinds of stops, but writes order A-9999 instead of A-1042, the argument check fails, even though the tool names are right. The third check asks whether the stops happened in the planned order. If the driver visits the customer before the warehouse, the names can still match, and the plan still fails. Tool choice compares the tools that were called. Argument correctness compares the arguments with the request. Plan adherence compares the executed path with the plan, including order."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the DeepEval trajectory tests",
+      "text": "The design has five decisions. First, keep the task, the plan, the expected tools, and four recorded trajectories in data, trajectories dot json, so every score can be checked by eye. Second, turn each case into a DeepEval test case with tools called and expected tools, and attach a trace that stores the plan and the calls. Third, score tool choice with ToolCorrectnessMetric, and score arguments and order with the same metric when input parameters and ordering are turned on. Fourth, score argument correctness and plan adherence with a local deterministic judge, so pytest stays offline and repeatable. DeepEval version 4.3.7 is installed in this lab. Fifth, lock the expected scores in pytest, so a later change cannot quietly accept a wrong tool, a wrong argument, or a reversed plan."
+    },
+    {
+      "id": "s06",
+      "title": "Building the test case and the trace, line by line",
+      "text": "Open cases dot py, lines 28 through 58. Line 28 defines the helper that turns one recorded call into a DeepEval tool call. Line 30 copies the tool name. Line 31 copies the input parameters, which are the arguments. Line 32 copies the output. Line 36 defines to test case. Line 38 builds the tools that were called. Line 39 builds the expected tools from the dataset. Lines 40 through 45 create the test case. The input is the task. Tools called is the recorded trajectory. Expected tools is the trajectory the plan requires. Lines 46 through 58 attach the trace. Line 47 stores the task. Line 48 stores the reasoning sentence that states the plan. Line 49 stores the plan steps. Lines 50 through 57 store each called tool, its arguments, and its output. Plan adherence reads that trace. Without the plan in the trace, there would be no declared plan to compare."
+    },
+    {
+      "id": "s07",
+      "title": "Tool, argument, and plan metrics, line by line",
+      "text": "Open evaluate dot py, lines 15 through 70. Line 15 sets the tool threshold to 1.0. Tool choice, arguments, and order must match completely. Line 16 sets the judge threshold to 0.75. Argument correctness and plan adherence must reach 0.75. Line 40 creates the local judge. Lines 42 through 47 build the tool choice metric. The threshold is 1.0. The model is the local judge, so DeepEval does not call a hosted model. Async mode is false. Should consider ordering is false, so this metric asks only whether the expected tool names were called. Lines 48 through 54 build the second tool correctness metric. Evaluation params includes input parameters, so a wrong argument lowers the score. Should consider ordering is true, so a reversed order also lowers the score. Lines 55 through 60 build argument correctness. It asks the judge whether each tool call's arguments address the user request. Lines 61 through 65 build plan adherence. It reads the trace, extracts the plan, and asks the judge whether the executed calls followed that plan. Lines 67 through 70 measure the four metrics on the same test case, and turn the progress indicator off so the terminal stays readable."
+    },
+    {
+      "id": "s08",
+      "title": "The aligned trajectory passes every check",
+      "text": "Run the aligned case. The command is uv run python dash m trajectory eval demo, with case aligned. Called 1 is lookup order, with order id A-1042. Called 2 is check refund policy, with order id A-1042 and days since delivery 12. Tool choice is 1.0000, and tool choice pass is true. Tool arguments and order is 1.0000, and that check passes. Both argument verdicts are yes. Argument correctness is 1.0000. Plan adherence is 1.0000, and plan adherence pass is true. The reason says the trace runs lookup order and then check refund policy for order A-1042, matching plan steps 1 and 2. This is the trajectory we want the suite to keep accepting."
+    },
+    {
+      "id": "s09",
+      "title": "Wrong argument and wrong order",
+      "text": "Run the wrong argument case. The command is uv run python dash m trajectory eval demo, with case wrong argument. Both calls use order A-9999. Tool choice is 1.0000, because the tool names are lookup order and check refund policy. Tool arguments and order is 0.2500, and that check fails, because the input parameters differ. Both argument verdicts are no. Argument correctness is 0.0000. Plan adherence is 0.5000, and plan adherence pass is false, because the planned tools ran in order, but the arguments used a different order id. Now run the wrong order case. The command is uv run python dash m trajectory eval demo, with case wrong order. Called 1 is check refund policy. Called 2 is lookup order. Tool choice is 1.0000, because order is not considered. Tool arguments and order is 0.5000, and that check fails, because check refund policy is out of order. Argument correctness is 1.0000, because both calls still use A-1042. Plan adherence is 0.0000, because the trace runs check refund policy before lookup order. The right tools, with the right arguments, can still break the plan."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "text": "Pause and predict. The next command runs pytest on the six trajectory tests. Pause the video and predict how many tests pass, and whether the wrong order case is locked as a plan failure. Then we will run it and read the result."
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks and the test file",
+      "text": "Run pytest. The command is uv run pytest dash q, with the DeepEval plugin disabled. Six tests passed. The first test checks that the trajectory set has the four cases, aligned, wrong tool, wrong argument, and wrong order. The second test checks that the aligned trajectory passes tool choice, tool arguments and order, argument correctness, and plan adherence, all at 1.0. The third test checks that the wrong tool fails tool choice at 0.5, while argument correctness stays 1.0, and plan adherence is 0.25. The fourth test checks that the wrong argument keeps tool choice at 1.0, fails tool arguments and order at 0.25, fails argument correctness at 0.0, and fails plan adherence at 0.5. The fifth test checks that the wrong order passes tool choice at 1.0, fails tool arguments and order at 0.5, keeps argument correctness at 1.0, and fails plan adherence at 0.0. The sixth test builds tool correctness directly inside pytest and checks that the aligned trajectory meets the threshold. Open the test file if you want the exact assertions. The downloadable commands guide lists them line by line."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A final answer can look fine while the agent called the wrong tool, passed the wrong order id, or ran the planned steps backwards. Score the trajectory, not only the sentence. Tool choice without ordering will accept a reversed plan, because this lab measured 1.0000 on the wrong order case. Turn on input parameters and ordering when the arguments and the sequence matter. Argument correctness can pass when the wrong tool still used the right order id. Keep tool choice, argument checks, and plan adherence as separate scores. The local judge is deterministic, so the same trajectory gets the same verdict every time. It is deliberately narrow. It compares order ids and the recorded tool sequence. A hosted judge can read a paraphrase, and it can also disagree across runs. Keep the deterministic checks for the cases you can lock."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The wrong tool trajectory looked up order A-1042 and then cancelled it. Tool choice was 0.5000, argument correctness was 1.0000, and plan adherence was 0.2500. The four cases were aligned, wrong tool, wrong argument, and wrong order. The aligned trajectory scored 1.0000 on every check. The wrong argument trajectory kept the tool names, and failed the argument checks. The wrong order trajectory passed tool choice, and plan adherence was 0.0000. Pytest locked those results in six passing tests."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we add OpenTelemetry GenAI tracing and PII safe sanitized logs."
+    }
+  ]
+}

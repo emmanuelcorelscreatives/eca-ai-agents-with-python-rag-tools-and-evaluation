@@ -1,0 +1,15 @@
+{
+  "title": "Agent Cancelled the Order? Score the Trajectory with DeepEval (2027)",
+  "description": "The agent looked up order A-1042, then cancelled it. Tool choice was one half, and plan adherence was one quarter. DeepEval scored tool choice, arguments, and plan adherence. The aligned trajectory passed every check. The reversed plan passed tool choice, and plan adherence was zero.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #deepeval #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "deepeval",
+    "trajectory"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you trust an agent whose final answer sounds right but whose tool calls left the plan?"
+}

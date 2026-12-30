@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 48,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 39: Agent Trajectory Tests",
+      "accent": "Trajectory",
+      "accent_color": "cyan",
+      "subtitle": "Tool choice, arguments, and plan adherence"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:receipt",
+      "color": "cyan",
+      "label": "Lesson 38",
+      "sublabel": "Faithfulness scored the answer",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 600,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:route",
+      "color": "orange",
+      "label": "Trajectory",
+      "sublabel": "Score the path the agent took",
+      "t_in": 8.0,
+      "x": 1000,
+      "y": 360,
+      "w": 600,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:wrench",
+      "color": "green",
+      "label": "Tool Choice",
+      "sublabel": "Which tools were called",
+      "t_in": 18.0,
+      "x": 1570,
+      "y": 360,
+      "w": 500,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:list",
+      "color": "cyan",
+      "label": "Arguments",
+      "sublabel": "Which order id was passed",
+      "t_in": 28.0,
+      "x": 620,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:git-branch",
+      "color": "orange",
+      "label": "Plan Adherence",
+      "sublabel": "Did the path follow the plan",
+      "t_in": 36.0,
+      "x": 1320,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.0
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 28.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 36.2
+    }
+  ]
+}
