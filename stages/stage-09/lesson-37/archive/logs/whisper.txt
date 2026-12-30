@@ -1,0 +1,19 @@
+Master WAV: 650.398s | Short WAV: 23.213s
+  s01: 0.00s -> 45.11s (45.11s) | Cold open: the password query returned an invoice
+  s02: 45.11s -> 99.83s (54.72s) | Welcome and where this lesson sits
+  s03: 99.83s -> 158.70s (58.87s) | Failure first: the naive ranking ignores the query
+  s04: 158.70s -> 203.80s (45.11s) | The marked answer sheet
+  s05: 203.80s -> 242.20s (38.39s) | Design of the golden dataset and metric report
+  s06: 242.20s -> 315.46s (73.27s) | Metric code, line by line
+  s07: 315.46s -> 373.68s (58.22s) | Retriever code, line by line
+  s08: 373.68s -> 424.22s (50.54s) | The lexical ranking finds the password document
+  s09: 424.22s -> 475.73s (51.51s) | Two relevant documents and the full reports
+  s10: 475.73s -> 491.39s (15.67s) | Pause and predict the lexical report
+  s11: 491.39s -> 546.43s (55.03s) | Lexical report and the pytest checks
+  s12: 546.43s -> 594.75s (48.32s) | Production reality check
+  s13: 594.75s -> 638.26s (43.51s) | Recap
+  s14: 638.26s -> 650.40s (12.14s) | Outro
+Wrote lesson37.srt & lesson37.vtt (171 cues)
+[POST-WHISPER QA] 4K Master: segments=171, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+[POST-WHISPER QA] Short: segments=6, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+SRT Emmanuel Corels count: 1

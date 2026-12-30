@@ -1,0 +1,185 @@
+===== c01.cmd: uv run python -m retrieval_metrics.demo --case golden =====
+GOLDEN DATASET CASES: 4
+GOLDEN q-password: query=reset forgotten password relevant=reset-password
+GOLDEN q-refund: query=refund unused purchase relevant=refund-policy
+GOLDEN q-shipping: query=late package tracking relevant=shipping-delay
+GOLDEN q-lock: query=account lock failed sign in relevant=account-lock,reset-password
+
+===== c02.cmd: uv run python -m retrieval_metrics.demo --case naive-q-password =====
+Q PASSWORD NAIVE QUERY: reset forgotten password
+Q PASSWORD NAIVE RELEVANT: reset-password
+Q PASSWORD NAIVE TOP 3: invoice-copy, vpn-access, refund-policy
+Q PASSWORD NAIVE RECALL@3: 0.0000
+Q PASSWORD NAIVE MRR: 0.1667
+Q PASSWORD NAIVE CONTEXT PRECISION: 0.0000
+Q PASSWORD NAIVE CONTEXT RECALL: 0.0000
+
+===== c03.cmd: uv run python -m retrieval_metrics.demo --case lexical-q-password =====
+Q PASSWORD LEXICAL QUERY: reset forgotten password
+Q PASSWORD LEXICAL RELEVANT: reset-password
+Q PASSWORD LEXICAL TOP 3: reset-password, account-lock, invoice-copy
+Q PASSWORD LEXICAL RECALL@3: 1.0000
+Q PASSWORD LEXICAL MRR: 1.0000
+Q PASSWORD LEXICAL CONTEXT PRECISION: 1.0000
+Q PASSWORD LEXICAL CONTEXT RECALL: 1.0000
+
+===== c04.cmd: nl -ba src/retrieval_metrics/metrics.py | sed -n '12,42p' =====
+    12	def recall_at_k(ranked: list[str], relevant: list[str], k: int) -> float:
+    13	    if not relevant:
+    14	        return 0.0
+    15	    hits = set(ranked[:k]) & set(relevant)
+    16	    return len(hits) / len(relevant)
+    17	
+    18	
+    19	def reciprocal_rank(ranked: list[str], relevant: list[str]) -> float:
+    20	    relevant_set = set(relevant)
+    21	    for index, doc_id in enumerate(ranked, start=1):
+    22	        if doc_id in relevant_set:
+    23	            return 1.0 / index
+    24	    return 0.0
+    25	
+    26	
+    27	def context_precision(ranked: list[str], relevant: list[str], k: int) -> float:
+    28	    relevant_set = set(relevant)
+    29	    top = ranked[:k]
+    30	    hits = 0
+    31	    precision_sum = 0.0
+    32	    for index, doc_id in enumerate(top, start=1):
+    33	        if doc_id in relevant_set:
+    34	            hits += 1
+    35	            precision_sum += hits / index
+    36	    if hits == 0:
+    37	        return 0.0
+    38	    return precision_sum / hits
+    39	
+    40	
+    41	def context_recall(ranked: list[str], relevant: list[str], k: int) -> float:
+    42	    return recall_at_k(ranked, relevant, k)
+
+===== c05.cmd: nl -ba src/retrieval_metrics/retrievers.py | sed -n '18,44p' =====
+    18	NAIVE_ORDER = [
+    19	    "invoice-copy",
+    20	    "vpn-access",
+    21	    "refund-policy",
+    22	    "shipping-delay",
+    23	    "account-lock",
+    24	    "reset-password",
+    25	]
+    26	
+    27	
+    28	def tokenize(text: str) -> set[str]:
+    29	    return {token for token in re.findall(r"[a-z0-9]+", text.lower()) if len(token) > 2}
+    30	
+    31	
+    32	def naive_rank(query: str) -> list[str]:
+    33	    del query
+    34	    return list(NAIVE_ORDER)
+    35	
+    36	
+    37	def lexical_rank(query: str) -> list[str]:
+    38	    query_terms = tokenize(query)
+    39	    scored = []
+    40	    for doc in CORPUS:
+    41	        overlap = len(query_terms & tokenize(doc["text"] + " " + doc["id"].replace("-", " ")))
+    42	        scored.append((-overlap, doc["id"]))
+    43	    scored.sort()
+    44	    return [doc_id for _, doc_id in scored]
+
+===== c06.cmd: uv run python -m retrieval_metrics.demo --case naive-q-refund =====
+Q REFUND NAIVE QUERY: refund unused purchase
+Q REFUND NAIVE RELEVANT: refund-policy
+Q REFUND NAIVE TOP 3: invoice-copy, vpn-access, refund-policy
+Q REFUND NAIVE RECALL@3: 1.0000
+Q REFUND NAIVE MRR: 0.3333
+Q REFUND NAIVE CONTEXT PRECISION: 0.3333
+Q REFUND NAIVE CONTEXT RECALL: 1.0000
+
+===== c07.cmd: uv run python -m retrieval_metrics.demo --case lexical-q-refund =====
+Q REFUND LEXICAL QUERY: refund unused purchase
+Q REFUND LEXICAL RELEVANT: refund-policy
+Q REFUND LEXICAL TOP 3: refund-policy, invoice-copy, account-lock
+Q REFUND LEXICAL RECALL@3: 1.0000
+Q REFUND LEXICAL MRR: 1.0000
+Q REFUND LEXICAL CONTEXT PRECISION: 1.0000
+Q REFUND LEXICAL CONTEXT RECALL: 1.0000
+
+===== c08.cmd: uv run python -m retrieval_metrics.demo --case naive-q-lock =====
+Q LOCK NAIVE QUERY: account lock failed sign in
+Q LOCK NAIVE RELEVANT: account-lock, reset-password
+Q LOCK NAIVE TOP 3: invoice-copy, vpn-access, refund-policy
+Q LOCK NAIVE RECALL@3: 0.0000
+Q LOCK NAIVE MRR: 0.2000
+Q LOCK NAIVE CONTEXT PRECISION: 0.0000
+Q LOCK NAIVE CONTEXT RECALL: 0.0000
+
+===== c09.cmd: uv run python -m retrieval_metrics.demo --case lexical-q-lock =====
+Q LOCK LEXICAL QUERY: account lock failed sign in
+Q LOCK LEXICAL RELEVANT: account-lock, reset-password
+Q LOCK LEXICAL TOP 3: account-lock, reset-password, invoice-copy
+Q LOCK LEXICAL RECALL@3: 1.0000
+Q LOCK LEXICAL MRR: 1.0000
+Q LOCK LEXICAL CONTEXT PRECISION: 1.0000
+Q LOCK LEXICAL CONTEXT RECALL: 1.0000
+
+===== c10.cmd: uv run python -m retrieval_metrics.demo --case naive-report =====
+REPORT MODE: naive
+REPORT K: 3
+CASE q-password: top3=invoice-copy,vpn-access,refund-policy recall@3=0.0000 mrr=0.1667 context_precision=0.0000 context_recall=0.0000
+CASE q-refund: top3=invoice-copy,vpn-access,refund-policy recall@3=1.0000 mrr=0.3333 context_precision=0.3333 context_recall=1.0000
+CASE q-shipping: top3=invoice-copy,vpn-access,refund-policy recall@3=0.0000 mrr=0.2500 context_precision=0.0000 context_recall=0.0000
+CASE q-lock: top3=invoice-copy,vpn-access,refund-policy recall@3=0.0000 mrr=0.2000 context_precision=0.0000 context_recall=0.0000
+MEAN recall@3=0.2500 mrr=0.2375 context_precision=0.0833 context_recall=0.2500
+
+===== c11.cmd: uv run python -m retrieval_metrics.demo --case lexical-report =====
+REPORT MODE: lexical
+REPORT K: 3
+CASE q-password: top3=reset-password,account-lock,invoice-copy recall@3=1.0000 mrr=1.0000 context_precision=1.0000 context_recall=1.0000
+CASE q-refund: top3=refund-policy,invoice-copy,account-lock recall@3=1.0000 mrr=1.0000 context_precision=1.0000 context_recall=1.0000
+CASE q-shipping: top3=shipping-delay,account-lock,invoice-copy recall@3=1.0000 mrr=1.0000 context_precision=1.0000 context_recall=1.0000
+CASE q-lock: top3=account-lock,reset-password,invoice-copy recall@3=1.0000 mrr=1.0000 context_precision=1.0000 context_recall=1.0000
+MEAN recall@3=1.0000 mrr=1.0000 context_precision=1.0000 context_recall=1.0000
+
+===== c12.cmd: uv run pytest -q =====
+.....                                                                    [100%]
+5 passed in 0.01s
+
+===== c13.cmd: nl -ba data/golden.json =====
+     1	{
+     2	  "cases": [
+     3	    {"id": "q-password", "query": "reset forgotten password", "relevant": ["reset-password"]},
+     4	    {"id": "q-refund", "query": "refund unused purchase", "relevant": ["refund-policy"]},
+     5	    {"id": "q-shipping", "query": "late package tracking", "relevant": ["shipping-delay"]},
+     6	    {"id": "q-lock", "query": "account lock failed sign in", "relevant": ["account-lock", "reset-password"]}
+     7	  ]
+     8	}
+
+===== c14.cmd: nl -ba data/corpus.json =====
+     1	{
+     2	  "documents": [
+     3	    {"id": "reset-password", "text": "Reset a forgotten password from the sign in page. A reset link is emailed to the account owner."},
+     4	    {"id": "refund-policy", "text": "Refunds are available within 30 days of purchase if the item is unused."},
+     5	    {"id": "shipping-delay", "text": "A late package can be traced with the tracking number. Delivery delays are reviewed after 5 days."},
+     6	    {"id": "account-lock", "text": "An account lock happens after 5 failed sign in attempts. Unlock it with the emailed code."},
+     7	    {"id": "invoice-copy", "text": "Download an invoice copy from billing history. The invoice lists the purchase date."},
+     8	    {"id": "vpn-access", "text": "VPN access requires a device certificate from IT before the laptop can join the office network."}
+     9	  ]
+    10	}
+
+===== c15.cmd: uv run python -m retrieval_metrics.demo --case naive-q-shipping =====
+Q SHIPPING NAIVE QUERY: late package tracking
+Q SHIPPING NAIVE RELEVANT: shipping-delay
+Q SHIPPING NAIVE TOP 3: invoice-copy, vpn-access, refund-policy
+Q SHIPPING NAIVE RECALL@3: 0.0000
+Q SHIPPING NAIVE MRR: 0.2500
+Q SHIPPING NAIVE CONTEXT PRECISION: 0.0000
+Q SHIPPING NAIVE CONTEXT RECALL: 0.0000
+
+===== c16.cmd: uv run python -m retrieval_metrics.demo --case lexical-q-shipping =====
+Q SHIPPING LEXICAL QUERY: late package tracking
+Q SHIPPING LEXICAL RELEVANT: shipping-delay
+Q SHIPPING LEXICAL TOP 3: shipping-delay, account-lock, invoice-copy
+Q SHIPPING LEXICAL RECALL@3: 1.0000
+Q SHIPPING LEXICAL MRR: 1.0000
+Q SHIPPING LEXICAL CONTEXT PRECISION: 1.0000
+Q SHIPPING LEXICAL CONTEXT RECALL: 1.0000
+

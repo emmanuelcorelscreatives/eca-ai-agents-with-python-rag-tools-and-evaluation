@@ -1,0 +1,470 @@
+{
+  "text": " The naive retriever ignored the password query and returned an invoice. Recall a 3 was 0. The golden data set labeled the documents that should be retrieved. The lexical retriever put reset password first. The lexical reports code 1.000 on recall a 3, mr context precision and context recall.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 3.72,
+      "text": "The naive retriever ignored the password query and returned an invoice.",
+      "tokens": [
+        50363,
+        383,
+        24354,
+        37715,
+        964,
+        9514,
+        262,
+        9206,
+        12405,
+        290,
+        4504,
+        281,
+        45458,
+        13,
+        50597
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.36505714416503904,
+      "compression_ratio": 1.6497175141242937,
+      "no_speech_prob": 0.02073444426059723,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.868215799331665
+        },
+        {
+          "word": " naive",
+          "start": 0.36,
+          "end": 0.62,
+          "probability": 0.559750497341156
+        },
+        {
+          "word": " retriever",
+          "start": 0.62,
+          "end": 1.22,
+          "probability": 0.7836747467517853
+        },
+        {
+          "word": " ignored",
+          "start": 1.22,
+          "end": 1.46,
+          "probability": 0.9794776439666748
+        },
+        {
+          "word": " the",
+          "start": 1.46,
+          "end": 1.78,
+          "probability": 0.9819198250770569
+        },
+        {
+          "word": " password",
+          "start": 1.78,
+          "end": 2.08,
+          "probability": 0.9639516472816467
+        },
+        {
+          "word": " query",
+          "start": 2.08,
+          "end": 2.46,
+          "probability": 0.9979333877563477
+        },
+        {
+          "word": " and",
+          "start": 2.46,
+          "end": 2.98,
+          "probability": 0.9636825323104858
+        },
+        {
+          "word": " returned",
+          "start": 2.98,
+          "end": 3.24,
+          "probability": 0.9920545816421509
+        },
+        {
+          "word": " an",
+          "start": 3.24,
+          "end": 3.42,
+          "probability": 0.9948781728744507
+        },
+        {
+          "word": " invoice.",
+          "start": 3.42,
+          "end": 3.72,
+          "probability": 0.9970596432685852
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 5.06,
+      "end": 5.94,
+      "text": "Recall a 3 was 0.",
+      "tokens": [
+        50597,
+        44536,
+        257,
+        513,
+        373,
+        657,
+        13,
+        50707
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.36505714416503904,
+      "compression_ratio": 1.6497175141242937,
+      "no_speech_prob": 0.02073444426059723,
+      "words": [
+        {
+          "word": " Recall",
+          "start": 5.06,
+          "end": 5.06,
+          "probability": 0.78350830078125
+        },
+        {
+          "word": " a",
+          "start": 5.06,
+          "end": 5.2,
+          "probability": 0.17072321474552155
+        },
+        {
+          "word": " 3",
+          "start": 5.2,
+          "end": 5.4,
+          "probability": 0.6846083998680115
+        },
+        {
+          "word": " was",
+          "start": 5.4,
+          "end": 5.62,
+          "probability": 0.9915890097618103
+        },
+        {
+          "word": " 0.",
+          "start": 5.62,
+          "end": 5.94,
+          "probability": 0.7657171487808228
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 6.86,
+      "end": 9.8,
+      "text": "The golden data set labeled the documents that should be retrieved.",
+      "tokens": [
+        50707,
+        383,
+        10861,
+        1366,
+        900,
+        15494,
+        262,
+        4963,
+        326,
+        815,
+        307,
+        29517,
+        13,
+        50903
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.36505714416503904,
+      "compression_ratio": 1.6497175141242937,
+      "no_speech_prob": 0.02073444426059723,
+      "words": [
+        {
+          "word": " The",
+          "start": 6.86,
+          "end": 7.06,
+          "probability": 0.9762622117996216
+        },
+        {
+          "word": " golden",
+          "start": 7.06,
+          "end": 7.28,
+          "probability": 0.63670814037323
+        },
+        {
+          "word": " data",
+          "start": 7.28,
+          "end": 7.58,
+          "probability": 0.6652541756629944
+        },
+        {
+          "word": " set",
+          "start": 7.58,
+          "end": 7.92,
+          "probability": 0.9594631195068359
+        },
+        {
+          "word": " labeled",
+          "start": 7.92,
+          "end": 8.22,
+          "probability": 0.8435159921646118
+        },
+        {
+          "word": " the",
+          "start": 8.22,
+          "end": 8.46,
+          "probability": 0.851582407951355
+        },
+        {
+          "word": " documents",
+          "start": 8.46,
+          "end": 8.76,
+          "probability": 0.9533710479736328
+        },
+        {
+          "word": " that",
+          "start": 8.76,
+          "end": 9.12,
+          "probability": 0.9935773015022278
+        },
+        {
+          "word": " should",
+          "start": 9.12,
+          "end": 9.34,
+          "probability": 0.9992355108261108
+        },
+        {
+          "word": " be",
+          "start": 9.34,
+          "end": 9.54,
+          "probability": 0.9992836117744446
+        },
+        {
+          "word": " retrieved.",
+          "start": 9.54,
+          "end": 9.8,
+          "probability": 0.9944116473197937
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 11.0,
+      "end": 13.46,
+      "text": "The lexical retriever put reset password first.",
+      "tokens": [
+        50903,
+        383,
+        31191,
+        605,
+        37715,
+        964,
+        1234,
+        13259,
+        9206,
+        717,
+        13,
+        51079
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.36505714416503904,
+      "compression_ratio": 1.6497175141242937,
+      "no_speech_prob": 0.02073444426059723,
+      "words": [
+        {
+          "word": " The",
+          "start": 11.0,
+          "end": 11.0,
+          "probability": 0.9905000329017639
+        },
+        {
+          "word": " lexical",
+          "start": 11.0,
+          "end": 11.42,
+          "probability": 0.85445436835289
+        },
+        {
+          "word": " retriever",
+          "start": 11.42,
+          "end": 12.02,
+          "probability": 0.9855676293373108
+        },
+        {
+          "word": " put",
+          "start": 12.02,
+          "end": 12.26,
+          "probability": 0.9859776496887207
+        },
+        {
+          "word": " reset",
+          "start": 12.26,
+          "end": 12.56,
+          "probability": 0.9271251559257507
+        },
+        {
+          "word": " password",
+          "start": 12.56,
+          "end": 12.94,
+          "probability": 0.9533603191375732
+        },
+        {
+          "word": " first.",
+          "start": 12.94,
+          "end": 13.46,
+          "probability": 0.9571744799613953
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 14.48,
+      "end": 18.4,
+      "text": "The lexical reports code 1.000 on recall a 3,",
+      "tokens": [
+        51079,
+        383,
+        31191,
+        605,
+        3136,
+        2438,
+        352,
+        13,
+        830,
+        319,
+        10014,
+        257,
+        513,
+        11,
+        51311
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.36505714416503904,
+      "compression_ratio": 1.6497175141242937,
+      "no_speech_prob": 0.02073444426059723,
+      "words": [
+        {
+          "word": " The",
+          "start": 14.48,
+          "end": 14.5,
+          "probability": 0.9898327589035034
+        },
+        {
+          "word": " lexical",
+          "start": 14.5,
+          "end": 14.92,
+          "probability": 0.9956417679786682
+        },
+        {
+          "word": " reports",
+          "start": 14.92,
+          "end": 15.26,
+          "probability": 0.9664512276649475
+        },
+        {
+          "word": " code",
+          "start": 15.26,
+          "end": 15.62,
+          "probability": 0.378213495016098
+        },
+        {
+          "word": " 1",
+          "start": 15.62,
+          "end": 15.96,
+          "probability": 0.9202415347099304
+        },
+        {
+          "word": ".000",
+          "start": 15.96,
+          "end": 16.56,
+          "probability": 0.6492237597703934
+        },
+        {
+          "word": " on",
+          "start": 16.56,
+          "end": 17.7,
+          "probability": 0.3970291316509247
+        },
+        {
+          "word": " recall",
+          "start": 17.7,
+          "end": 17.96,
+          "probability": 0.9254879355430603
+        },
+        {
+          "word": " a",
+          "start": 17.96,
+          "end": 18.18,
+          "probability": 0.7121274471282959
+        },
+        {
+          "word": " 3,",
+          "start": 18.18,
+          "end": 18.4,
+          "probability": 0.9785575270652771
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 18.94,
+      "end": 22.42,
+      "text": "mr context precision and context recall.",
+      "tokens": [
+        51311,
+        285,
+        81,
+        4732,
+        15440,
+        290,
+        4732,
+        10014,
+        13,
+        51519
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.36505714416503904,
+      "compression_ratio": 1.6497175141242937,
+      "no_speech_prob": 0.02073444426059723,
+      "words": [
+        {
+          "word": " mr",
+          "start": 18.94,
+          "end": 19.54,
+          "probability": 0.38252609968185425
+        },
+        {
+          "word": " context",
+          "start": 19.54,
+          "end": 20.44,
+          "probability": 0.4042958915233612
+        },
+        {
+          "word": " precision",
+          "start": 20.44,
+          "end": 20.88,
+          "probability": 0.9538434743881226
+        },
+        {
+          "word": " and",
+          "start": 20.88,
+          "end": 21.76,
+          "probability": 0.7182639241218567
+        },
+        {
+          "word": " context",
+          "start": 21.76,
+          "end": 22.12,
+          "probability": 0.9904571175575256
+        },
+        {
+          "word": " recall.",
+          "start": 22.12,
+          "end": 22.42,
+          "probability": 0.9716833829879761
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

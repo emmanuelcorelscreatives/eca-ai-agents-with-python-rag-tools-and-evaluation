@@ -1,0 +1,705 @@
+1
+00:00:00,000 --> 00:00:02,960
+A help desk user asks how to reset a forgotten password.
+
+2
+00:00:04,060 --> 00:00:06,380
+The retriever should return the reset password document.
+
+3
+00:00:07,300 --> 00:00:13,200
+Instead, the naive retriever returns invoice copy, VPN access, and refund policy.
+
+4
+00:00:14,180 --> 00:00:16,080
+The relevant document is not in the top three.
+
+5
+00:00:17,020 --> 00:00:19,980
+Recall at 3 is 0.0000.
+
+6
+00:00:20,420 --> 00:00:23,500
+Context precision is 0.0000.
+
+7
+00:00:23,500 --> 00:00:26,840
+Context recall is 0.0000.
+
+8
+00:00:26,840 --> 00:00:33,240
+The mean reciprocal rank is 0.1667, because the reset password document is sixth in
+the fixed order.
+
+9
+00:00:34,040 --> 00:00:37,600
+A retrieval system can look busy and still miss the page the user needed.
+
+10
+00:00:38,280 --> 00:00:43,140
+This lesson builds a golden dataset and a retrieval metric report, so that miss
+
+11
+00:00:43,140 --> 00:00:44,460
+becomes a number we can compare.
+
+12
+00:00:45,040 --> 00:00:45,660
+Welcome back.
+
+13
+00:00:46,300 --> 00:00:49,160
+I am Emmanuel Corels, and this is lesson 37.
+
+14
+00:00:50,060 --> 00:00:52,380
+Golden datasets and retrieval metrics:
+
+15
+00:00:52,380 --> 00:00:58,520
+recall at k, mean reciprocal rank, context precision, and context recall.
+
+16
+00:00:59,360 --> 00:01:04,980
+This is the first lesson of stage 9, evaluation, tracing, and reliability
+engineering.
+
+17
+00:01:06,000 --> 00:01:11,400
+Lesson 36 locked four security findings with a Promptfoo suite and pytest.
+
+18
+00:01:12,340 --> 00:01:14,060
+Stage 9 asks a different question.
+
+19
+00:01:14,880 --> 00:01:19,560
+When retrieval changes, how do we measure whether the right documents still come
+back.
+
+20
+00:01:20,180 --> 00:01:21,740
+The lab lives in stages,
+
+21
+00:01:22,420 --> 00:01:25,840
+stage 09, lesson 37, in the course repository.
+
+22
+00:01:26,840 --> 00:01:29,300
+It is local, deterministic, and offline.
+
+23
+00:01:30,340 --> 00:01:31,740
+No model API is called.
+
+24
+00:01:32,560 --> 00:01:38,860
+The files are data corpus dot json, data golden dot json, and the Python package
+retrieval metrics.
+
+25
+00:01:39,700 --> 00:01:40,640
+Start with the failure.
+
+26
+00:01:41,760 --> 00:01:43,580
+First show the golden dataset.
+
+27
+00:01:43,580 --> 00:01:50,920
+The command is uv run python dash m retrieval metrics demo, with case golden.
+
+28
+00:01:51,900 --> 00:01:53,100
+There are four cases.
+
+29
+00:01:54,100 --> 00:01:59,680
+The password query is reset forgotten password, and the relevant document is reset
+password.
+
+30
+00:02:00,960 --> 00:02:06,440
+The refund query is refund unused purchase, and the relevant document is refund
+policy.
+
+31
+00:02:06,440 --> 00:02:12,520
+The shipping query is late package tracking, and the relevant document is shipping
+delay.
+
+32
+00:02:13,680 --> 00:02:19,300
+The lock query is account lock failed sign in, and it has two relevant documents,
+account
+
+33
+00:02:19,300 --> 00:02:20,880
+lock and reset password.
+
+34
+00:02:21,800 --> 00:02:23,820
+Now run the naive password case.
+
+35
+00:02:24,740 --> 00:02:29,020
+The top three are invoice copy, VPN access, and refund policy.
+
+36
+00:02:30,040 --> 00:02:32,580
+Recall at 3 is 0.0000.
+
+37
+00:02:33,020 --> 00:02:35,260
+The naive retriever does not read the query.
+
+38
+00:02:35,260 --> 00:02:37,940
+It always returns the same popularity order.
+
+39
+00:02:38,720 --> 00:02:41,180
+Think of a marked answer sheet from a classroom exam.
+
+40
+00:02:42,120 --> 00:02:45,700
+The teacher keeps a golden sheet that lists the correct answer for each question.
+
+41
+00:02:46,600 --> 00:02:49,420
+A student paper is not graded by how confident it looks.
+
+42
+00:02:50,140 --> 00:02:52,680
+It is graded by comparing each answer with that sheet.
+
+43
+00:02:53,580 --> 00:02:58,800
+If the student writes the invoice answer for a password question, the mark is zero,
+even if
+
+44
+00:02:58,800 --> 00:02:59,820
+the handwriting is neat.
+
+45
+00:03:00,520 --> 00:03:04,420
+Recall at k asks whether the correct answers appear in the first k results.
+
+46
+00:03:05,300 --> 00:03:08,820
+Mean reciprocal rank asks how soon the first correct answer appears.
+
+47
+00:03:09,620 --> 00:03:14,120
+Context precision asks whether the correct answers are near the top, not buried
+under
+
+48
+00:03:14,120 --> 00:03:15,060
+unrelated pages.
+
+49
+00:03:15,820 --> 00:03:18,900
+Context recall asks what share of the correct answers were found.
+
+50
+00:03:19,680 --> 00:03:21,300
+The golden dataset is the marked sheet.
+
+51
+00:03:22,000 --> 00:03:23,260
+The metric report is the grade.
+
+52
+00:03:23,820 --> 00:03:25,100
+The design has five decisions.
+
+53
+00:03:26,100 --> 00:03:31,840
+First, keep a small corpus of six help desk documents, so every ranking can be
+checked by
+
+54
+00:03:31,840 --> 00:03:32,060
+eye.
+
+55
+00:03:32,800 --> 00:03:36,800
+Second, label four queries with the document ids that should be retrieved.
+
+56
+00:03:37,800 --> 00:03:41,440
+Third, keep the naive retriever, so the failure stays visible.
+
+57
+00:03:42,400 --> 00:03:46,880
+Fourth, add a lexical retriever that scores documents by query word overlap.
+
+58
+00:03:47,940 --> 00:03:53,960
+Fifth, compute recall at 3, mean reciprocal rank, context precision, and context
+recall
+
+59
+00:03:53,960 --> 00:03:56,900
+for each query, then average them into one report.
+
+60
+00:03:57,580 --> 00:04:01,220
+K is 3, because the agent only reads the first three retrieved documents.
+
+61
+00:04:02,220 --> 00:04:05,400
+Open metrics.py, lines 12 through 42.
+
+62
+00:04:06,340 --> 00:04:12,840
+Line 12 defines recall at k. Line 15 takes the first k ranked ids and keeps the ones
+that
+
+63
+00:04:12,840 --> 00:04:14,260
+are also in the relevant list.
+
+64
+00:04:15,040 --> 00:04:18,520
+Line 16 divides that hit count by the number of relevant ids.
+
+65
+00:04:19,520 --> 00:04:23,060
+If one relevant document is missing from the top k, recall falls.
+
+66
+00:04:24,020 --> 00:04:26,120
+Line 19 defines reciprocal rank.
+
+67
+00:04:26,820 --> 00:04:30,500
+Lines 21 through 23 walk the ranked list from rank 1.
+
+68
+00:04:31,140 --> 00:04:34,260
+The first relevant document returns 1 divided by its rank.
+
+69
+00:04:35,060 --> 00:04:36,540
+If it is first, the score is 1.
+
+70
+00:04:37,000 --> 00:04:41,820
+If it is sixth, the score is 1 divided by 6, which is 0.1667.
+
+71
+00:04:42,540 --> 00:04:44,780
+Line 27 defines context precision.
+
+72
+00:04:45,420 --> 00:04:48,400
+Lines 32 through 35 walk the top k.
+
+73
+00:04:48,980 --> 00:04:53,460
+When a document is relevant, the function adds the precision at that rank, which is
+the
+
+74
+00:04:53,460 --> 00:04:55,980
+number of relevant hits so far divided by the rank.
+
+75
+00:04:56,660 --> 00:04:59,400
+Line 38 divides that sum by the number of hits.
+
+76
+00:05:00,160 --> 00:05:02,700
+An early relevant hit scores higher than a late one.
+
+77
+00:05:03,620 --> 00:05:05,400
+Line 41 defines context recall.
+
+78
+00:05:06,400 --> 00:05:11,720
+Line 42 returns recall at k, because context recall asks the same question for the
+retrieved
+
+79
+00:05:11,720 --> 00:05:12,080
+window:
+
+80
+00:05:12,080 --> 00:05:14,820
+what share of the relevant documents were retrieved.
+
+81
+00:05:15,520 --> 00:05:16,960
+Open retrievers.py,
+
+82
+00:05:17,620 --> 00:05:19,320
+lines 18 through 44.
+
+83
+00:05:20,020 --> 00:05:23,380
+Lines 18 through 25 set the naive order.
+
+84
+00:05:24,180 --> 00:05:28,980
+Invoice copy is first, then VPN access, then refund policy.
+
+85
+00:05:29,820 --> 00:05:32,620
+Lines 32 through 34 define naive rank.
+
+86
+00:05:33,640 --> 00:05:37,280
+Line 33 deletes the query, so the query cannot change the order.
+
+87
+00:05:38,280 --> 00:05:40,020
+Line 34 returns that fixed list.
+
+88
+00:05:40,020 --> 00:05:43,000
+That is why the password query returned an invoice.
+
+89
+00:05:43,820 --> 00:05:46,680
+Lines 37 through 44 define lexical rank.
+
+90
+00:05:47,280 --> 00:05:51,420
+Line 38 tokenizes the query and drops words of two letters or fewer.
+
+91
+00:05:52,180 --> 00:05:57,160
+Line 41 counts how many query words appear in the document text and in the document
+id.
+
+92
+00:05:58,060 --> 00:06:03,900
+Line 42 stores the negative overlap, so a higher overlap sorts first, and the
+document id breaks
+
+93
+00:06:03,900 --> 00:06:04,160
+ties.
+
+94
+00:06:05,060 --> 00:06:05,920
+Line 43 sorts.
+
+95
+00:06:06,660 --> 00:06:08,520
+Line 44 returns the ranked ids.
+
+96
+00:06:09,160 --> 00:06:10,920
+The lexical retriever reads the query.
+
+97
+00:06:11,600 --> 00:06:12,920
+The naive retriever does not.
+
+98
+00:06:13,540 --> 00:06:15,340
+Run the lexical password case.
+
+99
+00:06:16,040 --> 00:06:19,840
+The top three are reset password, account lock, and invoice copy.
+
+100
+00:06:20,740 --> 00:06:22,920
+Recall at 3 is 1.0000.
+
+101
+00:06:24,260 --> 00:06:28,860
+MRR is 1.0000, because the relevant document is first.
+
+102
+00:06:29,760 --> 00:06:33,620
+Context precision is 1.0000.
+
+103
+00:06:33,620 --> 00:06:35,940
+Context recall is 1.0000.
+
+104
+00:06:36,580 --> 00:06:38,080
+Now compare the refund query.
+
+105
+00:06:38,720 --> 00:06:44,140
+The naive top three still start with invoice copy and VPN access, but refund policy
+is third.
+
+106
+00:06:44,860 --> 00:06:47,580
+Recall at 3 is 1.0000,
+
+107
+00:06:47,740 --> 00:06:52,920
+yet MRR is 0.3333 and context precision is 0.3333.
+
+108
+00:06:53,960 --> 00:06:56,920
+Recall alone would hide that the relevant document was late.
+
+109
+00:06:57,700 --> 00:07:04,540
+The lexical refund case puts refund policy first, and all four metrics are 1.0000.
+The
+
+110
+00:07:04,540 --> 00:07:06,220
+lock query has two relevant documents.
+
+111
+00:07:07,220 --> 00:07:12,040
+The naive top three are invoice copy, VPN access, and refund policy.
+
+112
+00:07:12,800 --> 00:07:15,460
+Recall at 3 is 0.0000.
+
+113
+00:07:16,220 --> 00:07:21,180
+MRR is 0.2000, because account lock is fifth in the fixed order.
+
+114
+00:07:22,020 --> 00:07:26,080
+The lexical lock case returns account lock first and reset password second.
+
+115
+00:07:26,900 --> 00:07:33,300
+Both relevant documents are in the top three, so recall at 3 and context recall are
+1.0000.
+
+116
+00:07:33,940 --> 00:07:35,300
+Now open the naive report.
+
+117
+00:07:36,020 --> 00:07:39,740
+The command is uv run python dash m retrieval metrics demo,
+
+118
+00:07:40,500 --> 00:07:44,800
+with case naive report. The mean recall at 3 is 0.2500.
+
+119
+00:07:45,520 --> 00:07:47,800
+The mean MRR is 0.2375.
+
+120
+00:07:48,840 --> 00:07:51,440
+The mean context precision is 0.0833.
+
+121
+00:07:52,240 --> 00:07:54,780
+The mean context recall is 0.2500.
+
+122
+00:07:55,460 --> 00:07:56,520
+Pause and predict.
+
+123
+00:07:57,320 --> 00:08:00,900
+The next command runs the lexical report on the same four golden queries.
+
+124
+00:08:01,600 --> 00:08:07,320
+Pause the video and predict the mean recall at 3, and whether context precision will
+match recall.
+
+125
+00:08:08,140 --> 00:08:10,420
+Then we will run it and compare the two reports.
+
+126
+00:08:11,260 --> 00:08:12,580
+Run the lexical report.
+
+127
+00:08:13,340 --> 00:08:17,920
+The command is uv run python dash m retrieval metrics demo,
+
+128
+00:08:18,680 --> 00:08:23,380
+with case lexical report. Every case has recall at 3 equal to 1.0000.
+
+129
+00:08:24,840 --> 00:08:27,860
+The mean recall at 3 is 1.0000.
+
+130
+00:08:28,420 --> 00:08:31,820
+The mean MRR is 1.0000.
+
+131
+00:08:31,820 --> 00:08:35,020
+The mean context precision is 1.0000.
+
+132
+00:08:35,600 --> 00:08:38,540
+The mean context recall is 1.0000.
+
+133
+00:08:38,920 --> 00:08:42,520
+The lexical retriever beats the naive retriever on all four averages.
+
+134
+00:08:43,520 --> 00:08:44,200
+Now run pytest.
+
+135
+00:08:44,780 --> 00:08:45,640
+Five tests passed.
+
+136
+00:08:46,420 --> 00:08:49,820
+The first test confirms the naive password ranking misses reset password.
+
+137
+00:08:50,580 --> 00:08:54,060
+The second test confirms the lexical ranking puts reset password first.
+
+138
+00:08:54,060 --> 00:08:58,340
+The third test confirms context precision rewards an early relevant hit.
+
+139
+00:08:58,960 --> 00:09:01,960
+The fourth test confirms the lexical report beats the naive report.
+
+140
+00:09:02,640 --> 00:09:05,680
+The fifth test confirms the golden dataset has four labeled queries.
+
+141
+00:09:06,400 --> 00:09:07,660
+Production reality check.
+
+142
+00:09:08,600 --> 00:09:10,980
+A golden dataset is only as good as its labels.
+
+143
+00:09:12,000 --> 00:09:14,220
+If a relevant document is missing from the label,
+
+144
+00:09:14,880 --> 00:09:17,160
+recall will punish a retriever that found it,
+
+145
+00:09:17,640 --> 00:09:20,540
+or reward a retriever that missed a document nobody labeled.
+
+146
+00:09:21,660 --> 00:09:23,260
+Keep the dataset small enough to review,
+
+147
+00:09:24,060 --> 00:09:26,040
+and add a case when a real miss is found.
+
+148
+00:09:26,840 --> 00:09:30,580
+Recall at k does not say whether the relevant document was first or third.
+
+149
+00:09:31,300 --> 00:09:34,160
+Read MRR and context precision beside it.
+
+150
+00:09:34,860 --> 00:09:39,300
+Context recall can look perfect while the top results are crowded with unrelated
+pages,
+
+151
+00:09:40,240 --> 00:09:41,700
+so read context precision too.
+
+152
+00:09:42,540 --> 00:09:45,340
+In production, store the report with the retriever version,
+
+153
+00:09:45,980 --> 00:09:48,840
+and fail the build when a metric drops below the agreed floor.
+
+154
+00:09:49,620 --> 00:09:53,060
+A perfect score on four queries does not prove the retriever will handle
+
+155
+00:09:53,060 --> 00:09:54,040
+every new question.
+
+156
+00:09:54,780 --> 00:09:55,620
+Recap the lesson.
+
+157
+00:09:56,560 --> 00:10:00,300
+The naive retriever ignored the password query and returned invoice copy,
+
+158
+00:10:00,900 --> 00:10:03,180
+VPN access, and refund policy.
+
+159
+00:10:03,980 --> 00:10:06,220
+Recall at 3 was 0.0000.
+
+160
+00:10:07,520 --> 00:10:11,380
+The golden dataset labeled four queries with the documents that should be retrieved.
+
+161
+00:10:12,200 --> 00:10:15,180
+Recall at k counted relevant documents in the top k.
+
+162
+00:10:15,880 --> 00:10:19,660
+Mean reciprocal rank scored how soon the first relevant document appeared.
+
+163
+00:10:20,380 --> 00:10:23,520
+Context precision rewarded relevant documents near the top.
+
+164
+00:10:24,080 --> 00:10:27,580
+Context recall measured the share of relevant documents that were retrieved.
+
+165
+00:10:28,440 --> 00:10:30,900
+The lexical retriever ranked by query word overlap.
+
+166
+00:10:31,560 --> 00:10:35,700
+Its report averaged 1.0000 on all four metrics.
+
+167
+00:10:36,540 --> 00:10:37,400
+Five tests passed.
+
+168
+00:10:38,180 --> 00:10:40,000
+Thanks for learning with us at the academy.
+
+169
+00:10:40,700 --> 00:10:41,720
+Stage 9 has begun.
+
+170
+00:10:42,540 --> 00:10:46,900
+In the next lesson, we evaluate answers in pytest with DeepEval,
+
+171
+00:10:46,900 --> 00:10:49,700
+including faithfulness and answer relevancy.

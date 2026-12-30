@@ -1,0 +1,282 @@
+  b01a  [   0.000 ->   22.340] want=670 have=670 cue='a helpdesk user' @ 0.0 delta=0.000
+  b01b  [  22.340 ->   45.040] want=681 have=681 cue='000 context recall' @ 22.34 delta=0.000
+  b02   [  45.040 ->   99.700] want=1640 have=1640 cue='welcome back i' @ 45.04 delta=0.000
+  b03a  [  99.700 ->  141.800] want=1263 have=1263 cue='start with the' @ 99.7 delta=0.000
+  b03b  [ 141.800 ->  158.720] want=508 have=508 cue='now run the' @ 141.8 delta=0.000
+  b04   [ 158.720 ->  203.820] want=1353 have=1353 cue='think of a' @ 158.72 delta=0.000
+  b05   [ 203.820 ->  242.220] want=1152 have=1152 cue='the design has' @ 203.82 delta=0.000
+  b06a  [ 242.220 ->  280.000] want=1133 have=1133 cue='open metrics py' @ 242.22 delta=0.000
+  b06b  [ 280.000 ->  315.520] want=1066 have=1066 cue='which is 0' @ 280.12 delta=0.120
+  b07a  [ 315.520 ->  373.540] want=1740 have=1740 cue='open retrievers py' @ 315.52 delta=0.000
+  b08a  [ 373.540 ->  396.580] want=691 have=691 cue='run the lexical' @ 373.54 delta=0.000
+  b08b  [ 396.580 ->  424.540] want=839 have=839 cue='now compare the' @ 396.58 delta=0.000
+  b09a  [ 424.540 ->  453.870] want=880 have=880 cue='top query has' @ 424.54 delta=0.000
+  b09b  [ 453.870 ->  475.460] want=648 have=648 cue='now open the' @ 453.87 delta=0.000
+  b10   [ 475.460 ->  491.260] want=474 have=474 cue='pause and predict' @ 475.46 delta=0.000
+  b11a  [ 491.260 ->  523.520] want=968 have=968 cue='run the lexical' @ 491.26 delta=0.000
+  b11b  [ 523.520 ->  546.400] want=686 have=686 cue='now run pytest' @ 523.52 delta=0.000
+  b12   [ 546.400 ->  594.780] want=1451 have=1451 cue='production reality check' @ 546.4 delta=0.000
+  b13   [ 594.780 ->  638.180] want=1302 have=1302 cue='recap the lesson' @ 594.78 delta=0.000
+  b14   [ 638.180 ->  650.398] want=367 have=367 cue='thanks for learning' @ 638.18 delta=0.000
+[assemble_timeline_4k] hard cuts: copied=19456 frames, encoded=56 frames, act-break crossfades=4
+[assemble_timeline_4k] mixed 3 sparse subtle transition SFX cues
+ASSEMBLY SECONDS: 52.7
+ASSEMBLE REPORT: {
+  "schema": "eca_locked_timeline_v1",
+  "fps": 30,
+  "xfade_dur": 0.45,
+  "xfade_frames": 14,
+  "chunk_size": 16,
+  "audio_path": "/workspace/ai-agents-2027/lesson37/audio/lesson37_master.wav",
+  "audio_dur": 650.3985,
+  "transition_sfx_count": 3,
+  "output": "/workspace/ai-agents-2027/lesson37/lesson37_4k.mp4",
+  "master": null,
+  "total_frames": 19512,
+  "chunks": [
+    {
+      "chunk": 0,
+      "first_beat": 0,
+      "last_beat": 15,
+      "start": 0.0,
+      "end": 523.5333,
+      "frames": 15706
+    },
+    {
+      "chunk": 1,
+      "first_beat": 16,
+      "last_beat": 19,
+      "start": 523.5333,
+      "end": 650.4,
+      "frames": 3806
+    }
+  ],
+  "beats": [
+    {
+      "idx": 0,
+      "start": 0.0,
+      "end": 22.34,
+      "frame_start": 0,
+      "frame_end": 670,
+      "placed_start": 0.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b01a.mp4",
+      "cue_phrase": "a helpdesk user"
+    },
+    {
+      "idx": 1,
+      "start": 22.34,
+      "end": 45.04,
+      "frame_start": 670,
+      "frame_end": 1351,
+      "placed_start": 22.3333,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b01b.mp4",
+      "cue_phrase": "000 context recall"
+    },
+    {
+      "idx": 2,
+      "start": 45.04,
+      "end": 99.7,
+      "frame_start": 1351,
+      "frame_end": 2991,
+      "placed_start": 45.0333,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b02.mp4",
+      "cue_phrase": "welcome back i"
+    },
+    {
+      "idx": 3,
+      "start": 99.7,
+      "end": 141.8,
+      "frame_start": 2991,
+      "frame_end": 4254,
+      "placed_start": 99.7,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b03a.mp4",
+      "cue_phrase": "start with the"
+    },
+    {
+      "idx": 4,
+      "start": 141.8,
+      "end": 158.72,
+      "frame_start": 4254,
+      "frame_end": 4762,
+      "placed_start": 141.8,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b03b.mp4",
+      "cue_phrase": "now run the"
+    },
+    {
+      "idx": 5,
+      "start": 158.72,
+      "end": 203.82,
+      "frame_start": 4762,
+      "frame_end": 6115,
+      "placed_start": 158.7333,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b04.mp4",
+      "cue_phrase": "think of a"
+    },
+    {
+      "idx": 6,
+      "start": 203.82,
+      "end": 242.22,
+      "frame_start": 6115,
+      "frame_end": 7267,
+      "placed_start": 203.8333,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b05.mp4",
+      "cue_phrase": "the design has"
+    },
+    {
+      "idx": 7,
+      "start": 242.22,
+      "end": 280.0,
+      "frame_start": 7267,
+      "frame_end": 8400,
+      "placed_start": 242.2333,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b06a.mp4",
+      "cue_phrase": "open metrics py"
+    },
+    {
+      "idx": 8,
+      "start": 280.0,
+      "end": 315.52,
+      "frame_start": 8400,
+      "frame_end": 9466,
+      "placed_start": 280.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b06b.mp4",
+      "cue_phrase": "which is 0"
+    },
+    {
+      "idx": 9,
+      "start": 315.52,
+      "end": 373.54,
+      "frame_start": 9466,
+      "frame_end": 11206,
+      "placed_start": 315.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b07a.mp4",
+      "cue_phrase": "open retrievers py"
+    },
+    {
+      "idx": 10,
+      "start": 373.54,
+      "end": 396.58,
+      "frame_start": 11206,
+      "frame_end": 11897,
+      "placed_start": 373.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b08a.mp4",
+      "cue_phrase": "run the lexical"
+    },
+    {
+      "idx": 11,
+      "start": 396.58,
+      "end": 424.54,
+      "frame_start": 11897,
+      "frame_end": 12736,
+      "placed_start": 396.5667,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b08b.mp4",
+      "cue_phrase": "now compare the"
+    },
+    {
+      "idx": 12,
+      "start": 424.54,
+      "end": 453.87,
+      "frame_start": 12736,
+      "frame_end": 13616,
+      "placed_start": 424.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b09a.mp4",
+      "cue_phrase": "top query has"
+    },
+    {
+      "idx": 13,
+      "start": 453.87,
+      "end": 475.46,
+      "frame_start": 13616,
+      "frame_end": 14264,
+      "placed_start": 453.8667,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b09b.mp4",
+      "cue_phrase": "now open the"
+    },
+    {
+      "idx": 14,
+      "start": 475.46,
+      "end": 491.26,
+      "frame_start": 14264,
+      "frame_end": 14738,
+      "placed_start": 475.4667,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b10.mp4",
+      "cue_phrase": "pause and predict"
+    },
+    {
+      "idx": 15,
+      "start": 491.26,
+      "end": 523.52,
+      "frame_start": 14738,
+      "frame_end": 15706,
+      "placed_start": 491.2667,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b11a.mp4",
+      "cue_phrase": "run the lexical"
+    },
+    {
+      "idx": 16,
+      "start": 523.52,
+      "end": 546.4,
+      "frame_start": 15706,
+      "frame_end": 16392,
+      "placed_start": 523.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b11b.mp4",
+      "cue_phrase": "now run pytest"
+    },
+    {
+      "idx": 17,
+      "start": 546.4,
+      "end": 594.78,
+      "frame_start": 16392,
+      "frame_end": 17843,
+      "placed_start": 546.4,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b12.mp4",
+      "cue_phrase": "production reality check"
+    },
+    {
+      "idx": 18,
+      "start": 594.78,
+      "end": 638.18,
+      "frame_start": 17843,
+      "frame_end": 19145,
+      "placed_start": 594.7667,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b13.mp4",
+      "cue_phrase": "recap the lesson"
+    },
+    {
+      "idx": 19,
+      "start": 638.18,
+      "end": 650.398,
+      "frame_start": 19145,
+      "frame_end": 19512,
+      "placed_start": 638.1667,
+      "clip_path": "/workspace/ai-agents-2027/lesson37/scenes/b14.mp4",
+      "cue_phrase": "thanks for learning"
+    }
+  ],
+  "assembly_mode": "hard_cut_stream_copy",
+  "act_break_indices": [
+    2,
+    6,
+    14,
+    15
+  ],
+  "assembly_stats": {
+    "copied_beats": 16,
+    "losslessly_trimmed_beats": 0,
+    "normalized_beats": 0,
+    "encoded_frames": 56,
+    "copied_frames": 19456
+  },
+  "timeline_path": "/workspace/ai-agents-2027/lesson37/lesson37_4k.timeline.json"
+}
+VERIFY REPORT: {
+  "video": "/workspace/ai-agents-2027/lesson37/lesson37_4k.mp4",
+  "beats": 20,
+  "video_dur": 650.4,
+  "max_placement_drift_s": 0.0133,
+  "pixel_checkpoints_checked": 20,
+  "pixel_checkpoint_mismatches": 0,
+  "errors": [],
+  "status": "PASS"
+}
+4K MASTER ASSEMBLED & VERIFIED: /workspace/ai-agents-2027/lesson37/lesson37_4k.mp4

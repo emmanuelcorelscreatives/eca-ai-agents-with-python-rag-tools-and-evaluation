@@ -1,0 +1,1 @@
+The naive retriever ignored the password query and returned an invoice. Recall at 3 was zero. The golden dataset labeled the documents that should be retrieved. The lexical retriever put reset password first. The lexical report scored 1.0000 on recall at 3, MRR, context precision, and context recall.

@@ -1,0 +1,104 @@
+{
+  "master_duration": 650.398,
+  "short_duration": 23.213,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the password query returned an invoice",
+      "start": 0.0,
+      "end": 45.106,
+      "duration": 45.106
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 45.106,
+      "end": 99.825,
+      "duration": 54.719
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive ranking ignores the query",
+      "start": 99.825,
+      "end": 158.698,
+      "duration": 58.873
+    },
+    {
+      "id": "s04",
+      "title": "The marked answer sheet",
+      "start": 158.698,
+      "end": 203.804,
+      "duration": 45.106
+    },
+    {
+      "id": "s05",
+      "title": "Design of the golden dataset and metric report",
+      "start": 203.804,
+      "end": 242.197,
+      "duration": 38.393
+    },
+    {
+      "id": "s06",
+      "title": "Metric code, line by line",
+      "start": 242.197,
+      "end": 315.463,
+      "duration": 73.266
+    },
+    {
+      "id": "s07",
+      "title": "Retriever code, line by line",
+      "start": 315.463,
+      "end": 373.683,
+      "duration": 58.22
+    },
+    {
+      "id": "s08",
+      "title": "The lexical ranking finds the password document",
+      "start": 373.683,
+      "end": 424.222,
+      "duration": 50.54
+    },
+    {
+      "id": "s09",
+      "title": "Two relevant documents and the full reports",
+      "start": 424.222,
+      "end": 475.728,
+      "duration": 51.506
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the lexical report",
+      "start": 475.728,
+      "end": 491.394,
+      "duration": 15.666
+    },
+    {
+      "id": "s11",
+      "title": "Lexical report and the pytest checks",
+      "start": 491.394,
+      "end": 546.427,
+      "duration": 55.033
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 546.427,
+      "end": 594.746,
+      "duration": 48.319
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 594.746,
+      "end": 638.259,
+      "duration": 43.513
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 638.259,
+      "end": 650.398,
+      "duration": 12.14
+    }
+  ]
+}

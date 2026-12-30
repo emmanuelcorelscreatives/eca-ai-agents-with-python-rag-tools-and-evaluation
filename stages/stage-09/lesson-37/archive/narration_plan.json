@@ -1,0 +1,76 @@
+{
+  "lesson": 37,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the password query returned an invoice",
+      "text": "A help desk user asks how to reset a forgotten password. The retriever should return the reset password document. Instead, the naive retriever returns invoice copy, VPN access, and refund policy. The relevant document is not in the top three. Recall at 3 is 0.0000. Context precision is 0.0000. Context recall is 0.0000. The mean reciprocal rank is 0.1667, because the reset password document is sixth in the fixed order. A retrieval system can look busy and still miss the page the user needed. This lesson builds a golden dataset and a retrieval metric report, so that miss becomes a number we can compare."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 37. Golden datasets and retrieval metrics: recall at k, mean reciprocal rank, context precision, and context recall. This is the first lesson of stage 9, evaluation, tracing, and reliability engineering. Lesson 36 locked four security findings with a Promptfoo suite and pytest. Stage 9 asks a different question. When retrieval changes, how do we measure whether the right documents still come back. The lab lives in stages, stage 09, lesson 37, in the course repository. It is local, deterministic, and offline. No model API is called. The files are data corpus dot json, data golden dot json, and the Python package retrieval metrics."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive ranking ignores the query",
+      "text": "Start with the failure. First show the golden dataset. The command is uv run python dash m retrieval metrics demo, with case golden. There are four cases. The password query is reset forgotten password, and the relevant document is reset password. The refund query is refund unused purchase, and the relevant document is refund policy. The shipping query is late package tracking, and the relevant document is shipping delay. The lock query is account lock failed sign in, and it has two relevant documents, account lock and reset password. Now run the naive password case. The top three are invoice copy, VPN access, and refund policy. Recall at 3 is 0.0000. The naive retriever does not read the query. It always returns the same popularity order."
+    },
+    {
+      "id": "s04",
+      "title": "The marked answer sheet",
+      "text": "Think of a marked answer sheet from a classroom exam. The teacher keeps a golden sheet that lists the correct answer for each question. A student paper is not graded by how confident it looks. It is graded by comparing each answer with that sheet. If the student writes the invoice answer for a password question, the mark is zero, even if the handwriting is neat. Recall at k asks whether the correct answers appear in the first k results. Mean reciprocal rank asks how soon the first correct answer appears. Context precision asks whether the correct answers are near the top, not buried under unrelated pages. Context recall asks what share of the correct answers were found. The golden dataset is the marked sheet. The metric report is the grade."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the golden dataset and metric report",
+      "text": "The design has five decisions. First, keep a small corpus of six help desk documents, so every ranking can be checked by eye. Second, label four queries with the document ids that should be retrieved. Third, keep the naive retriever, so the failure stays visible. Fourth, add a lexical retriever that scores documents by query word overlap. Fifth, compute recall at 3, mean reciprocal rank, context precision, and context recall for each query, then average them into one report. K is 3, because the agent only reads the first three retrieved documents."
+    },
+    {
+      "id": "s06",
+      "title": "Metric code, line by line",
+      "text": "Open metrics.py, lines 12 through 42. Line 12 defines recall at k. Line 15 takes the first k ranked ids and keeps the ones that are also in the relevant list. Line 16 divides that hit count by the number of relevant ids. If one relevant document is missing from the top k, recall falls. Line 19 defines reciprocal rank. Lines 21 through 23 walk the ranked list from rank 1. The first relevant document returns 1 divided by its rank. If it is first, the score is 1. If it is sixth, the score is 1 divided by 6, which is 0.1667. Line 27 defines context precision. Lines 32 through 35 walk the top k. When a document is relevant, the function adds the precision at that rank, which is the number of relevant hits so far divided by the rank. Line 38 divides that sum by the number of hits. An early relevant hit scores higher than a late one. Line 41 defines context recall. Line 42 returns recall at k, because context recall asks the same question for the retrieved window: what share of the relevant documents were retrieved."
+    },
+    {
+      "id": "s07",
+      "title": "Retriever code, line by line",
+      "text": "Open retrievers.py, lines 18 through 44. Lines 18 through 25 set the naive order. Invoice copy is first, then VPN access, then refund policy. Lines 32 through 34 define naive rank. Line 33 deletes the query, so the query cannot change the order. Line 34 returns that fixed list. That is why the password query returned an invoice. Lines 37 through 44 define lexical rank. Line 38 tokenizes the query and drops words of two letters or fewer. Line 41 counts how many query words appear in the document text and in the document id. Line 42 stores the negative overlap, so a higher overlap sorts first, and the document id breaks ties. Line 43 sorts. Line 44 returns the ranked ids. The lexical retriever reads the query. The naive retriever does not."
+    },
+    {
+      "id": "s08",
+      "title": "The lexical ranking finds the password document",
+      "text": "Run the lexical password case. The top three are reset password, account lock, and invoice copy. Recall at 3 is 1.0000. MRR is 1.0000, because the relevant document is first. Context precision is 1.0000. Context recall is 1.0000. Now compare the refund query. The naive top three still start with invoice copy and VPN access, but refund policy is third. Recall at 3 is 1.0000, yet MRR is 0.3333 and context precision is 0.3333. Recall alone would hide that the relevant document was late. The lexical refund case puts refund policy first, and all four metrics are 1.0000."
+    },
+    {
+      "id": "s09",
+      "title": "Two relevant documents and the full reports",
+      "text": "The lock query has two relevant documents. The naive top three are invoice copy, VPN access, and refund policy. Recall at 3 is 0.0000. MRR is 0.2000, because account lock is fifth in the fixed order. The lexical lock case returns account lock first and reset password second. Both relevant documents are in the top three, so recall at 3 and context recall are 1.0000. Now open the naive report. The command is uv run python dash m retrieval metrics demo, with case naive report. The mean recall at 3 is 0.2500. The mean MRR is 0.2375. The mean context precision is 0.0833. The mean context recall is 0.2500."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the lexical report",
+      "text": "Pause and predict. The next command runs the lexical report on the same four golden queries. Pause the video and predict the mean recall at 3, and whether context precision will match recall. Then we will run it and compare the two reports."
+    },
+    {
+      "id": "s11",
+      "title": "Lexical report and the pytest checks",
+      "text": "Run the lexical report. The command is uv run python dash m retrieval metrics demo, with case lexical report. Every case has recall at 3 equal to 1.0000. The mean recall at 3 is 1.0000. The mean MRR is 1.0000. The mean context precision is 1.0000. The mean context recall is 1.0000. The lexical retriever beats the naive retriever on all four averages. Now run pytest. Five tests passed. The first test confirms the naive password ranking misses reset password. The second test confirms the lexical ranking puts reset password first. The third test confirms context precision rewards an early relevant hit. The fourth test confirms the lexical report beats the naive report. The fifth test confirms the golden dataset has four labeled queries."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A golden dataset is only as good as its labels. If a relevant document is missing from the label, recall will punish a retriever that found it, or reward a retriever that missed a document nobody labeled. Keep the dataset small enough to review, and add a case when a real miss is found. Recall at k does not say whether the relevant document was first or third. Read MRR and context precision beside it. Context recall can look perfect while the top results are crowded with unrelated pages, so read context precision too. In production, store the report with the retriever version, and fail the build when a metric drops below the agreed floor. A perfect score on four queries does not prove the retriever will handle every new question."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The naive retriever ignored the password query and returned invoice copy, VPN access, and refund policy. Recall at 3 was 0.0000. The golden dataset labeled four queries with the documents that should be retrieved. Recall at k counted relevant documents in the top k. Mean reciprocal rank scored how soon the first relevant document appeared. Context precision rewarded relevant documents near the top. Context recall measured the share of relevant documents that were retrieved. The lexical retriever ranked by query word overlap. Its report averaged 1.0000 on all four metrics. Five tests passed."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. Stage 9 has begun. In the next lesson, we evaluate answers in pytest with DeepEval, including faithfulness and answer relevancy."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "lesson": 37,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 — Lesson 37: Golden Datasets and Retrieval Metrics",
+    "url": "https://youtu.be/caNKxdf76Ik",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "uploaded"
+  },
+  "youtube_short": {
+    "title": "Password Query Returned an Invoice? Score Retrieval with a Golden Dataset (2027)",
+    "url": "https://youtube.com/shorts/iiyyzYXQ3Es",
+    "visibility": "public",
+    "custom_thumbnail": "uploaded"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 9,
+    "section_title": "Stage 9: Evaluation, Tracing & Reliability Engineering (2027)",
+    "lecture": 37,
+    "title": "Lesson 37: Golden Datasets and Retrieval Metrics (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_37_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Section 9 created. Udemy Lecture 37 added (video processing). Lecture 1 commands PDF refreshed."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

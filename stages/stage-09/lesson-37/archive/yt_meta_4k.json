@@ -1,0 +1,78 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 37: Golden Datasets and Retrieval Metrics",
+  "description": "Lesson 37 of AI Agents with Python 2027: RAG, Tools & Evaluation opens Stage 9, Evaluation, Tracing & Reliability Engineering. It builds a local, deterministic, offline golden dataset and a retrieval metric report.\n\nThe password query is reset forgotten password. The naive retriever ignores the query and returns invoice-copy, vpn-access, and refund-policy. Recall at 3 is 0.0000. The golden dataset labels four queries with the documents that should be retrieved. Recall at K, MRR, context precision, and context recall score the ranking. The lexical retriever ranks by query-word overlap. Its report averages 1.0000 on all four metrics, and five tests passed.\n\nChapters:\n0:00 Cold open: the password query returned an invoice\n0:45 Welcome and where this lesson sits\n1:39 Failure first: the naive ranking ignores the query\n2:38 The marked answer sheet\n3:23 Design of the golden dataset and metric report\n4:02 Metric code, line by line\n5:15 Retriever code, line by line\n6:13 The lexical ranking finds the password document\n7:04 Two relevant documents and the full reports\n7:55 Pause and predict the lexical report\n8:11 Lexical report and the pytest checks\n9:06 Production reality check\n9:54 Recap\n10:38 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "golden dataset",
+    "recall at k",
+    "mrr",
+    "retrieval metrics",
+    "rag evaluation",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson37.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the password query returned an invoice"
+    },
+    {
+      "start": "0:45",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:39",
+      "title": "Failure first: the naive ranking ignores the query"
+    },
+    {
+      "start": "2:38",
+      "title": "The marked answer sheet"
+    },
+    {
+      "start": "3:23",
+      "title": "Design of the golden dataset and metric report"
+    },
+    {
+      "start": "4:02",
+      "title": "Metric code, line by line"
+    },
+    {
+      "start": "5:15",
+      "title": "Retriever code, line by line"
+    },
+    {
+      "start": "6:13",
+      "title": "The lexical ranking finds the password document"
+    },
+    {
+      "start": "7:04",
+      "title": "Two relevant documents and the full reports"
+    },
+    {
+      "start": "7:55",
+      "title": "Pause and predict the lexical report"
+    },
+    {
+      "start": "8:11",
+      "title": "Lexical report and the pytest checks"
+    },
+    {
+      "start": "9:06",
+      "title": "Production reality check"
+    },
+    {
+      "start": "9:54",
+      "title": "Recap"
+    },
+    {
+      "start": "10:38",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Which retrieval metric would you watch first: Recall at K, MRR, context precision, or context recall? Share the golden query you would add when a retriever misses the right document."
+}

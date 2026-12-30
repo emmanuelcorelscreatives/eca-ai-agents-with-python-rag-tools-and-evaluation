@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 42,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Golden Dataset and Metric Report",
+      "accent": "Metric",
+      "accent_color": "cyan",
+      "subtitle": "Label the queries, then score the ranking"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:database",
+      "color": "cyan",
+      "label": "Six Documents",
+      "sublabel": "Help desk corpus",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:clipboard-list",
+      "color": "orange",
+      "label": "Four Queries",
+      "sublabel": "Labeled relevant ids",
+      "t_in": 6,
+      "x": 960,
+      "y": 360,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:search",
+      "color": "green",
+      "label": "Two Retrievers",
+      "sublabel": "Naive and lexical",
+      "t_in": 12,
+      "x": 1540,
+      "y": 360,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:chart-column",
+      "color": "cyan",
+      "label": "Four Metrics",
+      "sublabel": "Recall, MRR, precision, recall",
+      "t_in": 20,
+      "x": 670,
+      "y": 760,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:file-check",
+      "color": "orange",
+      "label": "One Report",
+      "sublabel": "Averages at K 3",
+      "t_in": 28,
+      "x": 1250,
+      "y": 760,
+      "w": 560,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 12.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "green",
+      "t_in": 20.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 28.2
+    }
+  ]
+}

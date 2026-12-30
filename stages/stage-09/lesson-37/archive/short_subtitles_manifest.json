@@ -1,0 +1,740 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The naive retriever ignored the password query and returned an invoice. Recall at 3 was zero. The golden dataset labeled the documents that should be retrieved. The lexical retriever put reset password first. The lexical report scored 1.0000 on recall at 3, MRR, context precision, and context recall.",
+  "audio_path": "/workspace/ai-agents-2027/lesson37/audio/lesson37_short.wav",
+  "audio_duration": 23.213,
+  "ass_path": "/workspace/ai-agents-2027/lesson37/short_l37.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson37/short_l37.srt",
+  "alignment_stats": {
+    "total_auth_words": 48,
+    "exact_matches": 42,
+    "bracketed_matches": 6,
+    "interpolated": 0,
+    "exact_ratio": 0.875,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 0.36,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "retriever",
+      "start": 0.64,
+      "end": 1.22,
+      "match": "exact"
+    },
+    {
+      "word": "ignored",
+      "start": 1.22,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.46,
+      "end": 1.78,
+      "match": "exact"
+    },
+    {
+      "word": "password",
+      "start": 1.78,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "query",
+      "start": 2.1,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.46,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "returned",
+      "start": 2.98,
+      "end": 3.24,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 3.24,
+      "end": 3.42,
+      "match": "exact"
+    },
+    {
+      "word": "invoice.",
+      "start": 3.42,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "Recall",
+      "start": 5.06,
+      "end": 5.1,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 5.1,
+      "end": 5.2,
+      "match": "bracketed"
+    },
+    {
+      "word": "3",
+      "start": 5.2,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 5.4,
+      "end": 5.62,
+      "match": "exact"
+    },
+    {
+      "word": "zero.",
+      "start": 5.62,
+      "end": 5.94,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 6.86,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "golden",
+      "start": 7.06,
+      "end": 7.28,
+      "match": "exact"
+    },
+    {
+      "word": "dataset",
+      "start": 7.28,
+      "end": 7.92,
+      "match": "bracketed"
+    },
+    {
+      "word": "labeled",
+      "start": 7.92,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 8.22,
+      "end": 8.46,
+      "match": "exact"
+    },
+    {
+      "word": "documents",
+      "start": 8.46,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 8.76,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "should",
+      "start": 9.12,
+      "end": 9.34,
+      "match": "exact"
+    },
+    {
+      "word": "be",
+      "start": 9.34,
+      "end": 9.54,
+      "match": "exact"
+    },
+    {
+      "word": "retrieved.",
+      "start": 9.54,
+      "end": 9.8,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 11.0,
+      "end": 11.04,
+      "match": "exact"
+    },
+    {
+      "word": "lexical",
+      "start": 11.04,
+      "end": 11.42,
+      "match": "exact"
+    },
+    {
+      "word": "retriever",
+      "start": 11.42,
+      "end": 12.02,
+      "match": "exact"
+    },
+    {
+      "word": "put",
+      "start": 12.02,
+      "end": 12.26,
+      "match": "exact"
+    },
+    {
+      "word": "reset",
+      "start": 12.26,
+      "end": 12.56,
+      "match": "exact"
+    },
+    {
+      "word": "password",
+      "start": 12.56,
+      "end": 12.94,
+      "match": "exact"
+    },
+    {
+      "word": "first.",
+      "start": 12.94,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 14.48,
+      "end": 14.52,
+      "match": "exact"
+    },
+    {
+      "word": "lexical",
+      "start": 14.5,
+      "end": 14.92,
+      "match": "exact"
+    },
+    {
+      "word": "report",
+      "start": 14.92,
+      "end": 15.591,
+      "match": "bracketed"
+    },
+    {
+      "word": "scored",
+      "start": 15.591,
+      "end": 16.261,
+      "match": "bracketed"
+    },
+    {
+      "word": "1.0000",
+      "start": 16.261,
+      "end": 16.82,
+      "match": "bracketed"
+    },
+    {
+      "word": "on",
+      "start": 16.82,
+      "end": 17.7,
+      "match": "exact"
+    },
+    {
+      "word": "recall",
+      "start": 17.7,
+      "end": 17.96,
+      "match": "exact"
+    },
+    {
+      "word": "at",
+      "start": 17.96,
+      "end": 18.18,
+      "match": "bracketed"
+    },
+    {
+      "word": "3,",
+      "start": 18.18,
+      "end": 18.4,
+      "match": "exact"
+    },
+    {
+      "word": "MRR,",
+      "start": 19.16,
+      "end": 19.8,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 20.34,
+      "end": 20.46,
+      "match": "exact"
+    },
+    {
+      "word": "precision,",
+      "start": 20.46,
+      "end": 20.86,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 21.74,
+      "end": 21.78,
+      "match": "exact"
+    },
+    {
+      "word": "context",
+      "start": 21.78,
+      "end": 22.14,
+      "match": "exact"
+    },
+    {
+      "word": "recall.",
+      "start": 22.14,
+      "end": 22.4,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.22,
+      "text": "The naive retriever",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.36,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 0.36,
+          "end": 0.64,
+          "match": "exact"
+        },
+        {
+          "word": "retriever",
+          "start": 0.64,
+          "end": 1.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.22,
+      "end": 2.1,
+      "text": "ignored the password",
+      "words": [
+        {
+          "word": "ignored",
+          "start": 1.22,
+          "end": 1.46,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 1.46,
+          "end": 1.78,
+          "match": "exact"
+        },
+        {
+          "word": "password",
+          "start": 1.78,
+          "end": 2.1,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.1,
+      "end": 3.42,
+      "text": "query and returned an",
+      "words": [
+        {
+          "word": "query",
+          "start": 2.1,
+          "end": 2.46,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 2.46,
+          "end": 2.98,
+          "match": "exact"
+        },
+        {
+          "word": "returned",
+          "start": 2.98,
+          "end": 3.24,
+          "match": "exact"
+        },
+        {
+          "word": "an",
+          "start": 3.24,
+          "end": 3.42,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.42,
+      "end": 3.72,
+      "text": "invoice.",
+      "words": [
+        {
+          "word": "invoice.",
+          "start": 3.42,
+          "end": 3.72,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.06,
+      "end": 5.94,
+      "text": "Recall at 3 was zero.",
+      "words": [
+        {
+          "word": "Recall",
+          "start": 5.06,
+          "end": 5.1,
+          "match": "exact"
+        },
+        {
+          "word": "at",
+          "start": 5.1,
+          "end": 5.2,
+          "match": "bracketed"
+        },
+        {
+          "word": "3",
+          "start": 5.2,
+          "end": 5.4,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 5.4,
+          "end": 5.62,
+          "match": "exact"
+        },
+        {
+          "word": "zero.",
+          "start": 5.62,
+          "end": 5.94,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.86,
+      "end": 7.92,
+      "text": "The golden dataset",
+      "words": [
+        {
+          "word": "The",
+          "start": 6.86,
+          "end": 7.06,
+          "match": "exact"
+        },
+        {
+          "word": "golden",
+          "start": 7.06,
+          "end": 7.28,
+          "match": "exact"
+        },
+        {
+          "word": "dataset",
+          "start": 7.28,
+          "end": 7.92,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.92,
+      "end": 8.76,
+      "text": "labeled the documents",
+      "words": [
+        {
+          "word": "labeled",
+          "start": 7.92,
+          "end": 8.22,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 8.22,
+          "end": 8.46,
+          "match": "exact"
+        },
+        {
+          "word": "documents",
+          "start": 8.46,
+          "end": 8.76,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 8.76,
+      "end": 9.54,
+      "text": "that should be",
+      "words": [
+        {
+          "word": "that",
+          "start": 8.76,
+          "end": 9.12,
+          "match": "exact"
+        },
+        {
+          "word": "should",
+          "start": 9.12,
+          "end": 9.34,
+          "match": "exact"
+        },
+        {
+          "word": "be",
+          "start": 9.34,
+          "end": 9.54,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 9.54,
+      "end": 9.8,
+      "text": "retrieved.",
+      "words": [
+        {
+          "word": "retrieved.",
+          "start": 9.54,
+          "end": 9.8,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 11.0,
+      "end": 12.02,
+      "text": "The lexical retriever",
+      "words": [
+        {
+          "word": "The",
+          "start": 11.0,
+          "end": 11.04,
+          "match": "exact"
+        },
+        {
+          "word": "lexical",
+          "start": 11.04,
+          "end": 11.42,
+          "match": "exact"
+        },
+        {
+          "word": "retriever",
+          "start": 11.42,
+          "end": 12.02,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 12.02,
+      "end": 12.94,
+      "text": "put reset password",
+      "words": [
+        {
+          "word": "put",
+          "start": 12.02,
+          "end": 12.26,
+          "match": "exact"
+        },
+        {
+          "word": "reset",
+          "start": 12.26,
+          "end": 12.56,
+          "match": "exact"
+        },
+        {
+          "word": "password",
+          "start": 12.56,
+          "end": 12.94,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 12.94,
+      "end": 13.46,
+      "text": "first.",
+      "words": [
+        {
+          "word": "first.",
+          "start": 12.94,
+          "end": 13.46,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 14.48,
+      "end": 15.591,
+      "text": "The lexical report",
+      "words": [
+        {
+          "word": "The",
+          "start": 14.48,
+          "end": 14.52,
+          "match": "exact"
+        },
+        {
+          "word": "lexical",
+          "start": 14.5,
+          "end": 14.92,
+          "match": "exact"
+        },
+        {
+          "word": "report",
+          "start": 14.92,
+          "end": 15.591,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 15.591,
+      "end": 17.96,
+      "text": "scored 1.0000 on recall",
+      "words": [
+        {
+          "word": "scored",
+          "start": 15.591,
+          "end": 16.261,
+          "match": "bracketed"
+        },
+        {
+          "word": "1.0000",
+          "start": 16.261,
+          "end": 16.82,
+          "match": "bracketed"
+        },
+        {
+          "word": "on",
+          "start": 16.82,
+          "end": 17.7,
+          "match": "exact"
+        },
+        {
+          "word": "recall",
+          "start": 17.7,
+          "end": 17.96,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 17.96,
+      "end": 18.4,
+      "text": "at 3,",
+      "words": [
+        {
+          "word": "at",
+          "start": 17.96,
+          "end": 18.18,
+          "match": "bracketed"
+        },
+        {
+          "word": "3,",
+          "start": 18.18,
+          "end": 18.4,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 19.16,
+      "end": 19.8,
+      "text": "MRR,",
+      "words": [
+        {
+          "word": "MRR,",
+          "start": 19.16,
+          "end": 19.8,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 20.34,
+      "end": 20.86,
+      "text": "context precision,",
+      "words": [
+        {
+          "word": "context",
+          "start": 20.34,
+          "end": 20.46,
+          "match": "exact"
+        },
+        {
+          "word": "precision,",
+          "start": 20.46,
+          "end": 20.86,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "start": 21.74,
+      "end": 22.4,
+      "text": "and context recall.",
+      "words": [
+        {
+          "word": "and",
+          "start": 21.74,
+          "end": 21.78,
+          "match": "exact"
+        },
+        {
+          "word": "context",
+          "start": 21.78,
+          "end": 22.14,
+          "match": "exact"
+        },
+        {
+          "word": "recall.",
+          "start": 22.14,
+          "end": 22.4,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

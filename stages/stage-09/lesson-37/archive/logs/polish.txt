@@ -1,0 +1,5 @@
+cues 171 script words 1523 caption words 1523
+Emmanuel Corels 1 empty cues 0
+similarity 1.0
+VALIDATE /workspace/ai-agents-2027/lesson37/lesson37.srt: cues=171 issues=[]
+VALIDATE /workspace/ai-agents-2027/lesson37/lesson37.vtt: cues=171 issues=[]

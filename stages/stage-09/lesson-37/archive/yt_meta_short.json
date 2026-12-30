@@ -1,0 +1,15 @@
+{
+  "title": "Password Query Returned an Invoice? Score Retrieval with a Golden Dataset (2027)",
+  "description": "The naive retriever ignored the password query and returned an invoice. Recall at 3 was zero. The golden dataset labeled the documents that should be retrieved. The lexical retriever put reset password first. The lexical report scored 1.0000 on recall at 3, MRR, context precision, and context recall.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "retrieval metrics",
+    "golden dataset"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you trust Recall at K if the relevant document was third instead of first?"
+}

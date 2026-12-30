@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 52,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Production",
+      "accent_color": "cyan",
+      "subtitle": "Keep the labels honest and read every metric"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:clipboard-check",
+      "color": "cyan",
+      "label": "Review Labels",
+      "sublabel": "A missing label skews recall",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:list-ordered",
+      "color": "orange",
+      "label": "Read Rank Too",
+      "sublabel": "Recall can hide a late hit",
+      "t_in": 8,
+      "x": 1490,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:chart-column",
+      "color": "green",
+      "label": "Store the Report",
+      "sublabel": "Pin it to the retriever version",
+      "t_in": 16,
+      "x": 430,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "Fail on a Drop",
+      "sublabel": "Gate the agreed floor",
+      "t_in": 24,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 24.2
+    }
+  ]
+}

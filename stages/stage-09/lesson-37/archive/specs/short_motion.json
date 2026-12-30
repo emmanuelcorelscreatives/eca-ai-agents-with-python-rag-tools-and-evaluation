@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 24,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Score the Retrieved Documents",
+      "accent": "Score",
+      "accent_color": "cyan",
+      "subtitle": "Golden dataset and retrieval metrics"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:search",
+      "color": "orange",
+      "label": "Naive Retriever",
+      "sublabel": "Password query missed",
+      "t_in": -1,
+      "x": 560,
+      "y": 520,
+      "w": 620,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:chart-column",
+      "color": "cyan",
+      "label": "Metric Report",
+      "sublabel": "Lexical report is 1.0000",
+      "t_in": 6,
+      "x": 1360,
+      "y": 520,
+      "w": 620,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}
