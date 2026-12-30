@@ -1,0 +1,36 @@
+{
+  "lesson": 29,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 29: LangGraph State Graphs",
+    "url": "https://youtu.be/EjyYKo1BmRc",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "pending backfill after YouTube 24h custom thumbnail quota resets"
+  },
+  "youtube_short": {
+    "title": "Unknown Topic Still Answered? Let the State Graph Choose Missing (2027)",
+    "url": "https://youtube.com/shorts/qne0ovoHTug",
+    "visibility": "public",
+    "custom_thumbnail": "pending backfill after YouTube 24h custom thumbnail quota resets"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 7,
+    "section_title": "Stage 7: Production Agent Frameworks, Durable State & Human-in-the-Loop (2027)",
+    "lecture": 29,
+    "title": "Lesson 29: LangGraph State Graphs, Nodes & Conditional Edges (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_29_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Lecture 29 added in Section 7. Lecture 1 commands PDF refreshed."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

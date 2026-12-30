@@ -1,0 +1,892 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The straight-line flow sent the unknown topic vpn to the answer step, and the naive answer was answered: not found. The state graph looked up printer and took the answer node. The same graph looked up vpn, found no article, and took the missing node. The unknown path was lookup, then missing. A missing article is not an answered ticket.",
+  "audio_path": "/workspace/ai-agents-2027/lesson29/audio/lesson29_short.wav",
+  "audio_duration": 21.933,
+  "ass_path": "/workspace/ai-agents-2027/lesson29/short_l29.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson29/short_l29.srt",
+  "alignment_stats": {
+    "total_auth_words": 60,
+    "exact_matches": 59,
+    "bracketed_matches": 1,
+    "interpolated": 0,
+    "exact_ratio": 0.9833,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "straight-line",
+      "start": 0.36,
+      "end": 0.86,
+      "match": "exact"
+    },
+    {
+      "word": "flow",
+      "start": 0.86,
+      "end": 1.14,
+      "match": "exact"
+    },
+    {
+      "word": "sent",
+      "start": 1.14,
+      "end": 1.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.48,
+      "end": 1.68,
+      "match": "exact"
+    },
+    {
+      "word": "unknown",
+      "start": 1.68,
+      "end": 1.8,
+      "match": "exact"
+    },
+    {
+      "word": "topic",
+      "start": 1.8,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "vpn",
+      "start": 2.32,
+      "end": 2.58,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 2.58,
+      "end": 3.06,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 3.06,
+      "end": 3.18,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 3.18,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "step,",
+      "start": 3.38,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 4.4,
+      "end": 4.5,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.5,
+      "end": 4.6,
+      "match": "exact"
+    },
+    {
+      "word": "naive",
+      "start": 4.6,
+      "end": 4.8,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 4.8,
+      "end": 5.18,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 5.18,
+      "end": 5.42,
+      "match": "exact"
+    },
+    {
+      "word": "answered:",
+      "start": 5.42,
+      "end": 5.82,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 6.46,
+      "end": 6.5,
+      "match": "exact"
+    },
+    {
+      "word": "found.",
+      "start": 6.5,
+      "end": 6.76,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 7.6,
+      "end": 7.74,
+      "match": "exact"
+    },
+    {
+      "word": "state",
+      "start": 7.74,
+      "end": 7.94,
+      "match": "exact"
+    },
+    {
+      "word": "graph",
+      "start": 7.94,
+      "end": 8.22,
+      "match": "exact"
+    },
+    {
+      "word": "looked",
+      "start": 8.22,
+      "end": 8.54,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 8.54,
+      "end": 8.76,
+      "match": "exact"
+    },
+    {
+      "word": "printer",
+      "start": 8.76,
+      "end": 8.98,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 8.98,
+      "end": 9.62,
+      "match": "exact"
+    },
+    {
+      "word": "took",
+      "start": 9.62,
+      "end": 9.78,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.78,
+      "end": 9.94,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 9.94,
+      "end": 10.18,
+      "match": "exact"
+    },
+    {
+      "word": "node.",
+      "start": 10.18,
+      "end": 10.46,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 11.26,
+      "end": 11.34,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 11.34,
+      "end": 11.52,
+      "match": "exact"
+    },
+    {
+      "word": "graph",
+      "start": 11.52,
+      "end": 11.78,
+      "match": "exact"
+    },
+    {
+      "word": "looked",
+      "start": 11.78,
+      "end": 12.08,
+      "match": "exact"
+    },
+    {
+      "word": "up",
+      "start": 12.08,
+      "end": 12.28,
+      "match": "exact"
+    },
+    {
+      "word": "vpn,",
+      "start": 12.28,
+      "end": 12.48,
+      "match": "exact"
+    },
+    {
+      "word": "found",
+      "start": 13.14,
+      "end": 13.46,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 13.46,
+      "end": 13.66,
+      "match": "exact"
+    },
+    {
+      "word": "article,",
+      "start": 13.66,
+      "end": 13.86,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.58,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "took",
+      "start": 14.7,
+      "end": 14.88,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.88,
+      "end": 15.02,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 15.02,
+      "end": 15.2,
+      "match": "exact"
+    },
+    {
+      "word": "node.",
+      "start": 15.2,
+      "end": 15.54,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 16.22,
+      "end": 16.3,
+      "match": "exact"
+    },
+    {
+      "word": "unknown",
+      "start": 16.3,
+      "end": 16.42,
+      "match": "exact"
+    },
+    {
+      "word": "path",
+      "start": 16.42,
+      "end": 16.86,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 16.86,
+      "end": 17.14,
+      "match": "exact"
+    },
+    {
+      "word": "lookup,",
+      "start": 17.14,
+      "end": 17.54,
+      "match": "bracketed"
+    },
+    {
+      "word": "then",
+      "start": 17.96,
+      "end": 18.04,
+      "match": "exact"
+    },
+    {
+      "word": "missing.",
+      "start": 18.04,
+      "end": 18.24,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 18.24,
+      "end": 19.26,
+      "match": "exact"
+    },
+    {
+      "word": "missing",
+      "start": 19.26,
+      "end": 19.42,
+      "match": "exact"
+    },
+    {
+      "word": "article",
+      "start": 19.42,
+      "end": 19.76,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 19.76,
+      "end": 20.1,
+      "match": "exact"
+    },
+    {
+      "word": "not",
+      "start": 20.1,
+      "end": 20.22,
+      "match": "exact"
+    },
+    {
+      "word": "an",
+      "start": 20.22,
+      "end": 20.4,
+      "match": "exact"
+    },
+    {
+      "word": "answered",
+      "start": 20.4,
+      "end": 20.64,
+      "match": "exact"
+    },
+    {
+      "word": "ticket.",
+      "start": 20.64,
+      "end": 21.1,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.14,
+      "text": "The straight-line flow",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.36,
+          "match": "exact"
+        },
+        {
+          "word": "straight-line",
+          "start": 0.36,
+          "end": 0.86,
+          "match": "exact"
+        },
+        {
+          "word": "flow",
+          "start": 0.86,
+          "end": 1.14,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.14,
+      "end": 2.32,
+      "text": "sent the unknown topic",
+      "words": [
+        {
+          "word": "sent",
+          "start": 1.14,
+          "end": 1.48,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 1.48,
+          "end": 1.68,
+          "match": "exact"
+        },
+        {
+          "word": "unknown",
+          "start": 1.68,
+          "end": 1.8,
+          "match": "exact"
+        },
+        {
+          "word": "topic",
+          "start": 1.8,
+          "end": 2.32,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.32,
+      "end": 3.72,
+      "text": "vpn to the answer step,",
+      "words": [
+        {
+          "word": "vpn",
+          "start": 2.32,
+          "end": 2.58,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 2.58,
+          "end": 3.06,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 3.06,
+          "end": 3.18,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 3.18,
+          "end": 3.38,
+          "match": "exact"
+        },
+        {
+          "word": "step,",
+          "start": 3.38,
+          "end": 3.72,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 4.4,
+      "end": 5.42,
+      "text": "and the naive answer was",
+      "words": [
+        {
+          "word": "and",
+          "start": 4.4,
+          "end": 4.5,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 4.5,
+          "end": 4.6,
+          "match": "exact"
+        },
+        {
+          "word": "naive",
+          "start": 4.6,
+          "end": 4.8,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 4.8,
+          "end": 5.18,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 5.18,
+          "end": 5.42,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.42,
+      "end": 5.82,
+      "text": "answered:",
+      "words": [
+        {
+          "word": "answered:",
+          "start": 5.42,
+          "end": 5.82,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.46,
+      "end": 6.76,
+      "text": "not found.",
+      "words": [
+        {
+          "word": "not",
+          "start": 6.46,
+          "end": 6.5,
+          "match": "exact"
+        },
+        {
+          "word": "found.",
+          "start": 6.5,
+          "end": 6.76,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.6,
+      "end": 8.54,
+      "text": "The state graph looked",
+      "words": [
+        {
+          "word": "The",
+          "start": 7.6,
+          "end": 7.74,
+          "match": "exact"
+        },
+        {
+          "word": "state",
+          "start": 7.74,
+          "end": 7.94,
+          "match": "exact"
+        },
+        {
+          "word": "graph",
+          "start": 7.94,
+          "end": 8.22,
+          "match": "exact"
+        },
+        {
+          "word": "looked",
+          "start": 8.22,
+          "end": 8.54,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 8.54,
+      "end": 9.94,
+      "text": "up printer and took the",
+      "words": [
+        {
+          "word": "up",
+          "start": 8.54,
+          "end": 8.76,
+          "match": "exact"
+        },
+        {
+          "word": "printer",
+          "start": 8.76,
+          "end": 8.98,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 8.98,
+          "end": 9.62,
+          "match": "exact"
+        },
+        {
+          "word": "took",
+          "start": 9.62,
+          "end": 9.78,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 9.78,
+          "end": 9.94,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 9.94,
+      "end": 10.46,
+      "text": "answer node.",
+      "words": [
+        {
+          "word": "answer",
+          "start": 9.94,
+          "end": 10.18,
+          "match": "exact"
+        },
+        {
+          "word": "node.",
+          "start": 10.18,
+          "end": 10.46,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 11.26,
+      "end": 12.28,
+      "text": "The same graph looked up",
+      "words": [
+        {
+          "word": "The",
+          "start": 11.26,
+          "end": 11.34,
+          "match": "exact"
+        },
+        {
+          "word": "same",
+          "start": 11.34,
+          "end": 11.52,
+          "match": "exact"
+        },
+        {
+          "word": "graph",
+          "start": 11.52,
+          "end": 11.78,
+          "match": "exact"
+        },
+        {
+          "word": "looked",
+          "start": 11.78,
+          "end": 12.08,
+          "match": "exact"
+        },
+        {
+          "word": "up",
+          "start": 12.08,
+          "end": 12.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 12.28,
+      "end": 12.48,
+      "text": "vpn,",
+      "words": [
+        {
+          "word": "vpn,",
+          "start": 12.28,
+          "end": 12.48,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 13.14,
+      "end": 13.86,
+      "text": "found no article,",
+      "words": [
+        {
+          "word": "found",
+          "start": 13.14,
+          "end": 13.46,
+          "match": "exact"
+        },
+        {
+          "word": "no",
+          "start": 13.46,
+          "end": 13.66,
+          "match": "exact"
+        },
+        {
+          "word": "article,",
+          "start": 13.66,
+          "end": 13.86,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 14.58,
+      "end": 15.2,
+      "text": "and took the missing",
+      "words": [
+        {
+          "word": "and",
+          "start": 14.58,
+          "end": 14.7,
+          "match": "exact"
+        },
+        {
+          "word": "took",
+          "start": 14.7,
+          "end": 14.88,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 14.88,
+          "end": 15.02,
+          "match": "exact"
+        },
+        {
+          "word": "missing",
+          "start": 15.02,
+          "end": 15.2,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 15.2,
+      "end": 15.54,
+      "text": "node.",
+      "words": [
+        {
+          "word": "node.",
+          "start": 15.2,
+          "end": 15.54,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 16.22,
+      "end": 17.14,
+      "text": "The unknown path was",
+      "words": [
+        {
+          "word": "The",
+          "start": 16.22,
+          "end": 16.3,
+          "match": "exact"
+        },
+        {
+          "word": "unknown",
+          "start": 16.3,
+          "end": 16.42,
+          "match": "exact"
+        },
+        {
+          "word": "path",
+          "start": 16.42,
+          "end": 16.86,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 16.86,
+          "end": 17.14,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 17.14,
+      "end": 17.54,
+      "text": "lookup,",
+      "words": [
+        {
+          "word": "lookup,",
+          "start": 17.14,
+          "end": 17.54,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 17.96,
+      "end": 18.24,
+      "text": "then missing.",
+      "words": [
+        {
+          "word": "then",
+          "start": 17.96,
+          "end": 18.04,
+          "match": "exact"
+        },
+        {
+          "word": "missing.",
+          "start": 18.04,
+          "end": 18.24,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "start": 19.18,
+      "end": 20.22,
+      "text": "A missing article is not",
+      "words": [
+        {
+          "word": "A",
+          "start": 19.18,
+          "end": 19.26,
+          "match": "exact"
+        },
+        {
+          "word": "missing",
+          "start": 19.26,
+          "end": 19.42,
+          "match": "exact"
+        },
+        {
+          "word": "article",
+          "start": 19.42,
+          "end": 19.76,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 19.76,
+          "end": 20.1,
+          "match": "exact"
+        },
+        {
+          "word": "not",
+          "start": 20.1,
+          "end": 20.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "start": 20.22,
+      "end": 21.1,
+      "text": "an answered ticket.",
+      "words": [
+        {
+          "word": "an",
+          "start": 20.22,
+          "end": 20.4,
+          "match": "exact"
+        },
+        {
+          "word": "answered",
+          "start": 20.4,
+          "end": 20.64,
+          "match": "exact"
+        },
+        {
+          "word": "ticket.",
+          "start": 20.64,
+          "end": 21.1,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

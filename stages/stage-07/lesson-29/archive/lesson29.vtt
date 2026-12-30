@@ -1,0 +1,668 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.740
+An unknown topic, vpn, reaches the help desk, and the straight-line flow still takes
+the
+
+2
+00:00:05.740 --> 00:00:06.340
+answer step.
+
+3
+00:00:07.220 --> 00:00:08.620
+The naive article is not found.
+
+4
+00:00:09.340 --> 00:00:10.520
+The naive route is answer.
+
+5
+00:00:11.300 --> 00:00:13.520
+The naive answer is answered: not found.
+
+6
+00:00:14.280 --> 00:00:16.280
+The naive path is lookup, then answer.
+
+7
+00:00:17.100 --> 00:00:20.700
+A flow with only one next step cannot send a missing article somewhere else.
+
+8
+00:00:21.440 --> 00:00:22.000
+Welcome back.
+
+9
+00:00:22.900 --> 00:00:26.060
+I am Emmanuel Corels, and this is Lesson 29,
+
+10
+00:00:27.060 --> 00:00:28.780
+stateful workflows with LangGraph,
+
+11
+00:00:29.480 --> 00:00:32.680
+directed state graphs, nodes, and conditional edges.
+
+12
+00:00:33.700 --> 00:00:35.640
+This is the third lesson of Stage 7,
+
+13
+00:00:36.140 --> 00:00:40.020
+production agent frameworks, durable state, and human in the loop.
+
+14
+00:00:40.820 --> 00:00:44.740
+Lesson 28 held a write until a reviewer approved or denied it.
+
+15
+00:00:45.520 --> 00:00:47.720
+That decision happened outside the agent run.
+
+16
+00:00:48.360 --> 00:00:53.200
+This lesson keeps the help-desk state inside a graph, and lets the graph choose the
+next node.
+
+17
+00:00:53.200 --> 00:00:58.160
+A state graph is a set of named steps, called nodes, joined by edges.
+
+18
+00:00:59.020 --> 00:01:01.860
+A conditional edge chooses the next node from the current state.
+
+19
+00:01:02.600 --> 00:01:06.120
+The lab lives in stages, stage 07, lesson 29.
+
+20
+00:01:06.920 --> 00:01:09.660
+It installs langgraph version 1.3.6.
+
+21
+00:01:10.260 --> 00:01:15.820
+The files are naive dot py, graph dot py, knowledge dot py, and demo dot py.
+
+22
+00:01:16.720 --> 00:01:17.660
+Start with the failure.
+
+23
+00:01:18.380 --> 00:01:24.220
+The command is uv run python dash m helpdesk graph demo, with case naive.
+
+24
+00:01:25.400 --> 00:01:26.820
+The naive flow looks up vpn.
+
+25
+00:01:28.080 --> 00:01:29.460
+The lookup returns not found.
+
+26
+00:01:30.340 --> 00:01:34.420
+The function still sets route to answer, and it still builds the answer step.
+
+27
+00:01:35.320 --> 00:01:36.480
+The naive topic is vpn.
+
+28
+00:01:37.560 --> 00:01:39.020
+The naive article is not found.
+
+29
+00:01:39.900 --> 00:01:40.980
+The naive route is answer.
+
+30
+00:01:41.840 --> 00:01:44.200
+The naive answer is answered: not found.
+
+31
+00:01:44.840 --> 00:01:47.220
+The naive path is lookup, then answer.
+
+32
+00:01:47.940 --> 00:01:51.140
+The naive result says the unknown topic still took the answer step.
+
+33
+00:01:51.840 --> 00:01:54.660
+The missing article was treated as if it were a normal answer.
+
+34
+00:01:55.280 --> 00:01:58.000
+Nothing in that straight line could choose a different next step.
+
+35
+00:01:58.680 --> 00:02:00.940
+Think of a railway junction after a platform.
+
+36
+00:02:01.960 --> 00:02:05.880
+The train arrives at the platform, and a signaller reads the destination board.
+
+37
+00:02:06.700 --> 00:02:11.240
+If the board names a known stop, the switch sends the train onto the answer track.
+
+38
+00:02:11.880 --> 00:02:16.400
+If the board names an unknown stop, the switch sends the train onto the missing
+track.
+
+39
+00:02:17.160 --> 00:02:18.620
+The platform is the lookup node.
+
+40
+00:02:19.280 --> 00:02:21.520
+The destination board is the article in the state.
+
+41
+00:02:22.200 --> 00:02:23.700
+The switch is the conditional edge.
+
+42
+00:02:24.440 --> 00:02:25.940
+The answer track is the answer node.
+
+43
+00:02:26.580 --> 00:02:28.080
+The missing track is the missing node.
+
+44
+00:02:28.720 --> 00:02:30.520
+The end of either track is END.
+
+45
+00:02:31.020 --> 00:02:32.280
+The design has five decisions.
+
+46
+00:02:33.180 --> 00:02:36.520
+First, HelpDeskState is a TypedDict with topic,
+
+47
+00:02:37.140 --> 00:02:39.780
+article, route, answer, and path.
+
+48
+00:02:40.340 --> 00:02:44.000
+Every node reads that state and returns only the fields it changes.
+
+49
+00:02:44.740 --> 00:02:46.720
+Second, lookup is a node.
+
+50
+00:02:47.460 --> 00:02:49.200
+It reads the topic and writes the article.
+
+51
+00:02:50.040 --> 00:02:52.520
+Third, route after lookup is the router.
+
+52
+00:02:53.380 --> 00:02:55.760
+If the article is not found, it returns missing.
+
+53
+00:02:56.600 --> 00:02:57.960
+Otherwise it returns answer.
+
+54
+00:02:58.960 --> 00:03:05.120
+Fourth, add conditional edges connects lookup to answer or missing, using that
+router and a path map.
+
+55
+00:03:05.920 --> 00:03:09.020
+Fifth, answer and missing both connect to END,
+
+56
+00:03:09.020 --> 00:03:12.640
+and compile turns the builder into a graph that invoke can run.
+
+57
+00:03:13.340 --> 00:03:14.080
+The lab is offline.
+
+58
+00:03:15.000 --> 00:03:16.240
+No model provider is called.
+
+59
+00:03:16.820 --> 00:03:17.940
+Open naive dot py.
+
+60
+00:03:18.820 --> 00:03:20.660
+Line 6 defines naive flow.
+
+61
+00:03:21.540 --> 00:03:23.780
+Line 7 calls lookup article with the topic.
+
+62
+00:03:24.560 --> 00:03:26.880
+Lines 8 through 14 return the state.
+
+63
+00:03:27.820 --> 00:03:30.600
+Line 11 sets route to answer, with no check.
+
+64
+00:03:31.460 --> 00:03:34.220
+Line 12 builds answered, followed by the article,
+
+65
+00:03:34.220 --> 00:03:36.340
+even when the article is not found.
+
+66
+00:03:37.100 --> 00:03:39.740
+Line 13 records the path lookup, then answer.
+
+67
+00:03:40.440 --> 00:03:41.820
+Now open knowledge dot py.
+
+68
+00:03:42.700 --> 00:03:46.160
+Lines 3 through 6 store the printer article and the guest article.
+
+69
+00:03:46.820 --> 00:03:49.000
+Lines 9 and 10 define lookup article.
+
+70
+00:03:49.740 --> 00:03:53.260
+Line 10 returns the article, or not found when the topic is absent.
+
+71
+00:03:54.200 --> 00:03:58.340
+The naive flow uses that result, and then ignores it when it chooses the next step.
+
+72
+00:03:58.960 --> 00:04:02.040
+Open graph dot py, lines 1 through 32.
+
+73
+00:04:03.000 --> 00:04:06.860
+Line 5 imports END, START, and StateGraph.
+
+74
+00:04:07.660 --> 00:04:10.540
+Lines 10 through 15 define HelpDeskState.
+
+75
+00:04:11.320 --> 00:04:15.640
+The fields are topic, article, route, answer, and path.
+
+76
+00:04:16.380 --> 00:04:18.640
+Lines 18 through 20 define lookup.
+
+77
+00:04:19.500 --> 00:04:21.820
+Line 19 looks up the topic from the state.
+
+78
+00:04:22.660 --> 00:04:26.040
+Line 20 returns the article, and appends lookup to the path.
+
+79
+00:04:26.900 --> 00:04:29.780
+Lines 23 through 26 define route after lookup.
+
+80
+00:04:30.580 --> 00:04:33.320
+Line 24 checks whether the article is not found.
+
+81
+00:04:34.140 --> 00:04:35.440
+Line 25 returns missing.
+
+82
+00:04:36.380 --> 00:04:37.660
+Line 26 returns answer.
+
+83
+00:04:38.500 --> 00:04:39.660
+The router returns a name.
+
+84
+00:04:40.240 --> 00:04:41.720
+It does not run the next node itself.
+
+85
+00:04:42.480 --> 00:04:46.920
+Lines 29 through 32 begin the answer node, which records route answer.
+
+86
+00:04:47.580 --> 00:04:49.520
+Now lines 33 through 62.
+
+87
+00:04:50.920 --> 00:04:52.920
+Line 33 appends answer to the path.
+
+88
+00:04:53.980 --> 00:04:56.300
+Lines 37 through 42 define missing.
+
+89
+00:04:57.580 --> 00:04:59.340
+Line 39 sets route to missing.
+
+90
+00:05:00.340 --> 00:05:02.860
+Line 40 returns no article for the topic.
+
+91
+00:05:03.720 --> 00:05:05.980
+Line 41 appends missing to the path.
+
+92
+00:05:06.980 --> 00:05:09.520
+Lines 45 through 58 build the graph.
+
+93
+00:05:10.380 --> 00:05:13.360
+Line 46 creates StateGraph with HelpDeskState.
+
+94
+00:05:14.000 --> 00:05:18.520
+Lines 47 through 49 add the lookup, answer, and missing nodes.
+
+95
+00:05:19.360 --> 00:05:21.960
+Line 50 adds an edge from START to lookup.
+
+96
+00:05:23.040 --> 00:05:26.860
+Lines 51 through 55 call add conditional edges from lookup,
+
+97
+00:05:26.860 --> 00:05:32.000
+with route after lookup, and a path map from answer to answer and from missing to
+missing.
+
+98
+00:05:32.960 --> 00:05:37.180
+Lines 56 and 57 add edges from answer and missing to END.
+
+99
+00:05:37.960 --> 00:05:40.340
+Line 58 returns builder dot compile.
+
+100
+00:05:40.820 --> 00:05:43.200
+Compile checks the graph and prepares invoke.
+
+101
+00:05:43.840 --> 00:05:45.100
+Run the printer case.
+
+102
+00:05:45.980 --> 00:05:51.880
+The command is uv run python dash m helpdesk graph demo, with case printer.
+
+103
+00:05:52.900 --> 00:05:55.340
+The graph starts at START and enters lookup.
+
+104
+00:05:55.340 --> 00:05:57.740
+Lookup finds the printer article.
+
+105
+00:05:58.660 --> 00:05:59.860
+The router returns answer,
+
+106
+00:06:00.680 --> 00:06:03.080
+so the conditional edge enters the answer node.
+
+107
+00:06:03.840 --> 00:06:05.000
+The graph topic is printer.
+
+108
+00:06:05.840 --> 00:06:07.780
+The graph article is the printer sentence.
+
+109
+00:06:08.640 --> 00:06:09.760
+The graph route is answer.
+
+110
+00:06:10.600 --> 00:06:13.820
+The graph answer is answered, followed by the printer sentence.
+
+111
+00:06:14.600 --> 00:06:16.720
+The graph path is lookup, then answer.
+
+112
+00:06:17.440 --> 00:06:19.900
+The graph result says printer took the answer step.
+
+113
+00:06:20.600 --> 00:06:22.400
+The known topic followed the answer track.
+
+114
+00:06:22.880 --> 00:06:23.700
+Pause and predict.
+
+115
+00:06:24.500 --> 00:06:27.280
+The next run uses the same graph with topic vpn.
+
+116
+00:06:28.380 --> 00:06:30.000
+Lookup will return not found.
+
+117
+00:06:30.800 --> 00:06:34.180
+Pause the video and predict which node the conditional edge chooses,
+
+118
+00:06:34.820 --> 00:06:36.200
+and what the graph path becomes.
+
+119
+00:06:36.980 --> 00:06:40.240
+Then we will run the unknown case, and then print the graph edges.
+
+120
+00:06:41.020 --> 00:06:42.240
+Run the unknown case.
+
+121
+00:06:43.080 --> 00:06:49.360
+The command is uv run python dash m helpdesk graph demo, with case unknown.
+
+122
+00:06:49.360 --> 00:06:51.740
+The graph topic is vpn.
+
+123
+00:06:52.820 --> 00:06:54.140
+The graph article is not found.
+
+124
+00:06:54.920 --> 00:06:55.940
+The graph route is missing.
+
+125
+00:06:56.640 --> 00:06:58.640
+The graph answer is no article for vpn.
+
+126
+00:06:59.600 --> 00:07:01.640
+The graph path is lookup, then missing.
+
+127
+00:07:02.560 --> 00:07:05.360
+The graph result says the unknown topic took the missing step.
+
+128
+00:07:06.080 --> 00:07:09.680
+The same graph chose the other track because the article was not found.
+
+129
+00:07:10.620 --> 00:07:11.680
+Next, print the graph.
+
+130
+00:07:12.500 --> 00:07:15.880
+The nodes are end, start, answer, lookup, and missing.
+
+131
+00:07:17.060 --> 00:07:18.800
+Start goes to lookup on a direct edge.
+
+132
+00:07:19.360 --> 00:07:22.160
+Lookup goes to answer and to missing on conditional edges.
+
+133
+00:07:22.980 --> 00:07:25.160
+Answer and missing go to end on direct edges.
+
+134
+00:07:25.880 --> 00:07:27.460
+Finally, run pytest.
+
+135
+00:07:27.980 --> 00:07:28.900
+Five tests passed.
+
+136
+00:07:29.560 --> 00:07:30.720
+Production reality check.
+
+137
+00:07:31.520 --> 00:07:33.980
+This lab keeps state in memory for one invoke.
+
+138
+00:07:34.900 --> 00:07:38.480
+A production workflow can pause, crash, or wait for a person,
+
+139
+00:07:39.280 --> 00:07:41.460
+so the state must be saved by a checkpointer.
+
+140
+00:07:42.200 --> 00:07:43.140
+That is the next lesson.
+
+141
+00:07:44.160 --> 00:07:45.860
+Keep the router small and deterministic.
+
+142
+00:07:46.420 --> 00:07:51.460
+If the router reads a field that a node did not write, the edge can choose the wrong
+track.
+
+143
+00:07:52.160 --> 00:07:55.620
+Record the path, because the path shows which nodes actually ran.
+
+144
+00:07:56.340 --> 00:07:59.040
+Do not treat a missing article as an answered ticket.
+
+145
+00:07:59.820 --> 00:08:03.740
+The unknown case ended with route missing, and its path ended at missing.
+
+146
+00:08:04.740 --> 00:08:06.200
+A graph makes the branch visible.
+
+147
+00:08:06.840 --> 00:08:08.260
+It does not make the article true.
+
+148
+00:08:08.840 --> 00:08:09.680
+Recap the lesson.
+
+149
+00:08:10.520 --> 00:08:13.020
+The naive flow sent vpn to the answer step,
+
+150
+00:08:13.860 --> 00:08:15.400
+and the naive answer was answered:
+
+151
+00:08:15.860 --> 00:08:16.420
+not found.
+
+152
+00:08:17.420 --> 00:08:18.880
+The railway junction is the picture:
+
+153
+00:08:19.580 --> 00:08:24.920
+the platform looks up the board, and the switch sends the train to the answer track
+or the missing track.
+
+154
+00:08:25.600 --> 00:08:27.240
+HelpDeskState holds topic,
+
+155
+00:08:27.780 --> 00:08:30.120
+article, route, answer, and path.
+
+156
+00:08:30.720 --> 00:08:34.140
+Route after lookup returns missing when the article is not found,
+
+157
+00:08:34.760 --> 00:08:35.400
+and answer otherwise.
+
+158
+00:08:36.480 --> 00:08:40.460
+The printer case ended with route answer, and path lookup, then answer.
+
+159
+00:08:41.320 --> 00:08:45.160
+The unknown case ended with route missing, and path lookup, then missing.
+
+160
+00:08:45.860 --> 00:08:48.920
+The compiled graph has direct edges and conditional edges.
+
+161
+00:08:49.840 --> 00:08:50.480
+Five tests passed.
+
+162
+00:08:51.240 --> 00:08:53.660
+The next lesson adds checkpoints and crash recovery.
+
+163
+00:08:54.660 --> 00:08:56.280
+Thanks for learning with us at the academy.
+
+164
+00:08:57.080 --> 00:09:01.020
+In the next lesson, we continue Stage 7 with LangGraph checkpointing,
+
+165
+00:09:01.820 --> 00:09:04.480
+saving state so a workflow can resume after a crash.

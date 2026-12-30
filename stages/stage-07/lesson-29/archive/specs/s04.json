@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 34,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "The Railway Junction",
+      "accent": "Railway",
+      "accent_color": "cyan",
+      "subtitle": "The platform reads the board, and the switch chooses a track"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:train-front",
+      "color": "cyan",
+      "label": "Platform",
+      "sublabel": "The lookup node",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:clipboard-list",
+      "color": "orange",
+      "label": "Destination Board",
+      "sublabel": "The article in the state",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:circle-check",
+      "color": "green",
+      "label": "Answer Track",
+      "sublabel": "A known stop takes this track",
+      "t_in": 8.0,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:circle-x",
+      "color": "orange",
+      "label": "Missing Track",
+      "sublabel": "An unknown stop takes this track",
+      "t_in": 13.2,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 3.3
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 8.2
+    },
+    {
+      "from": "b",
+      "to": "d",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 13.4
+    }
+  ]
+}

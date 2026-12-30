@@ -1,0 +1,76 @@
+{
+  "lesson": 29,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the unknown topic still took the answer step",
+      "text": "An unknown topic, vpn, reaches the help desk, and the straight-line flow still takes the answer step. The naive article is not found. The naive route is answer. The naive answer is answered: not found. The naive path is lookup, then answer. A flow with only one next step cannot send a missing article somewhere else."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 29, stateful workflows with LangGraph, directed state graphs, nodes, and conditional edges. This is the third lesson of Stage 7, production agent frameworks, durable state, and human in the loop. Lesson 28 held a write until a reviewer approved or denied it. That decision happened outside the agent run. This lesson keeps the help-desk state inside a graph, and lets the graph choose the next node. A state graph is a set of named steps, called nodes, joined by edges. A conditional edge chooses the next node from the current state. The lab lives in stages, stage 07, lesson 29. It installs langgraph version 1.3.6. The files are naive dot py, graph dot py, knowledge dot py, and demo dot py."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the straight-line flow",
+      "text": "Start with the failure. The command is uv run python dash m helpdesk graph demo, with case naive. The naive flow looks up vpn. The lookup returns not found. The function still sets route to answer, and it still builds the answer step. The naive topic is vpn. The naive article is not found. The naive route is answer. The naive answer is answered: not found. The naive path is lookup, then answer. The naive result says the unknown topic still took the answer step. The missing article was treated as if it were a normal answer. Nothing in that straight line could choose a different next step."
+    },
+    {
+      "id": "s04",
+      "title": "The railway junction after the platform",
+      "text": "Think of a railway junction after a platform. The train arrives at the platform, and a signaller reads the destination board. If the board names a known stop, the switch sends the train onto the answer track. If the board names an unknown stop, the switch sends the train onto the missing track. The platform is the lookup node. The destination board is the article in the state. The switch is the conditional edge. The answer track is the answer node. The missing track is the missing node. The end of either track is END."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the directed state graph",
+      "text": "The design has five decisions. First, HelpDeskState is a TypedDict with topic, article, route, answer, and path. Every node reads that state and returns only the fields it changes. Second, lookup is a node. It reads the topic and writes the article. Third, route after lookup is the router. If the article is not found, it returns missing. Otherwise it returns answer. Fourth, add conditional edges connects lookup to answer or missing, using that router and a path map. Fifth, answer and missing both connect to END, and compile turns the builder into a graph that invoke can run. The lab is offline. No model provider is called."
+    },
+    {
+      "id": "s06",
+      "title": "The naive flow and the article lookup, line by line",
+      "text": "Open naive dot py. Line 6 defines naive flow. Line 7 calls lookup article with the topic. Lines 8 through 14 return the state. Line 11 sets route to answer, with no check. Line 12 builds answered, followed by the article, even when the article is not found. Line 13 records the path lookup, then answer. Now open knowledge dot py. Lines 3 through 6 store the printer article and the guest article. Lines 9 and 10 define lookup article. Line 10 returns the article, or not found when the topic is absent. The naive flow uses that result, and then ignores it when it chooses the next step."
+    },
+    {
+      "id": "s07",
+      "title": "State, lookup, and the router, line by line",
+      "text": "Open graph dot py, lines 1 through 32. Line 5 imports END, START, and StateGraph. Lines 10 through 15 define HelpDeskState. The fields are topic, article, route, answer, and path. Lines 18 through 20 define lookup. Line 19 looks up the topic from the state. Line 20 returns the article, and appends lookup to the path. Lines 23 through 26 define route after lookup. Line 24 checks whether the article is not found. Line 25 returns missing. Line 26 returns answer. The router returns a name. It does not run the next node itself. Lines 29 through 32 begin the answer node, which records route answer."
+    },
+    {
+      "id": "s08",
+      "title": "Nodes, conditional edges, and compile, line by line",
+      "text": "Now lines 33 through 62. Line 33 appends answer to the path. Lines 37 through 42 define missing. Line 39 sets route to missing. Line 40 returns no article for the topic. Line 41 appends missing to the path. Lines 45 through 58 build the graph. Line 46 creates StateGraph with HelpDeskState. Lines 47 through 49 add the lookup, answer, and missing nodes. Line 50 adds an edge from START to lookup. Lines 51 through 55 call add conditional edges from lookup, with route after lookup, and a path map from answer to answer and from missing to missing. Lines 56 and 57 add edges from answer and missing to END. Line 58 returns builder dot compile. Compile checks the graph and prepares invoke."
+    },
+    {
+      "id": "s09",
+      "title": "A known topic takes the answer node",
+      "text": "Run the printer case. The command is uv run python dash m helpdesk graph demo, with case printer. The graph starts at START and enters lookup. Lookup finds the printer article. The router returns answer, so the conditional edge enters the answer node. The graph topic is printer. The graph article is the printer sentence. The graph route is answer. The graph answer is answered, followed by the printer sentence. The graph path is lookup, then answer. The graph result says printer took the answer step. The known topic followed the answer track."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the unknown topic",
+      "text": "Pause and predict. The next run uses the same graph with topic vpn. Lookup will return not found. Pause the video and predict which node the conditional edge chooses, and what the graph path becomes. Then we will run the unknown case, and then print the graph edges."
+    },
+    {
+      "id": "s11",
+      "title": "Unknown topic, graph edges, and tests",
+      "text": "Run the unknown case. The command is uv run python dash m helpdesk graph demo, with case unknown. The graph topic is vpn. The graph article is not found. The graph route is missing. The graph answer is no article for vpn. The graph path is lookup, then missing. The graph result says the unknown topic took the missing step. The same graph chose the other track because the article was not found. Next, print the graph. The nodes are end, start, answer, lookup, and missing. Start goes to lookup on a direct edge. Lookup goes to answer and to missing on conditional edges. Answer and missing go to end on direct edges. Finally, run pytest. Five tests passed."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. This lab keeps state in memory for one invoke. A production workflow can pause, crash, or wait for a person, so the state must be saved by a checkpointer. That is the next lesson. Keep the router small and deterministic. If the router reads a field that a node did not write, the edge can choose the wrong track. Record the path, because the path shows which nodes actually ran. Do not treat a missing article as an answered ticket. The unknown case ended with route missing, and its path ended at missing. A graph makes the branch visible. It does not make the article true."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The naive flow sent vpn to the answer step, and the naive answer was answered: not found. The railway junction is the picture: the platform looks up the board, and the switch sends the train to the answer track or the missing track. HelpDeskState holds topic, article, route, answer, and path. Route after lookup returns missing when the article is not found, and answer otherwise. The printer case ended with route answer, and path lookup, then answer. The unknown case ended with route missing, and path lookup, then missing. The compiled graph has direct edges and conditional edges. Five tests passed. The next lesson adds checkpoints and crash recovery."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we continue Stage 7 with LangGraph checkpointing, saving state so a workflow can resume after a crash."
+    }
+  ]
+}

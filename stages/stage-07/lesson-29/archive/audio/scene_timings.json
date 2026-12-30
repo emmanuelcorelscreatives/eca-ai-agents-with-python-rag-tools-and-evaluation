@@ -1,0 +1,104 @@
+{
+  "master_duration": 545.177,
+  "short_duration": 21.933,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the unknown topic still took the answer step",
+      "start": 0.0,
+      "end": 21.439,
+      "duration": 21.439
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 21.439,
+      "end": 76.785,
+      "duration": 55.346
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the straight-line flow",
+      "start": 76.785,
+      "end": 118.705,
+      "duration": 41.919
+    },
+    {
+      "id": "s04",
+      "title": "The railway junction after the platform",
+      "start": 118.705,
+      "end": 151.011,
+      "duration": 32.306
+    },
+    {
+      "id": "s05",
+      "title": "Design of the directed state graph",
+      "start": 151.011,
+      "end": 196.77,
+      "duration": 45.759
+    },
+    {
+      "id": "s06",
+      "title": "The naive flow and the article lookup, line by line",
+      "start": 196.77,
+      "end": 239.002,
+      "duration": 42.233
+    },
+    {
+      "id": "s07",
+      "title": "State, lookup, and the router, line by line",
+      "start": 239.002,
+      "end": 287.635,
+      "duration": 48.633
+    },
+    {
+      "id": "s08",
+      "title": "Nodes, conditional edges, and compile, line by line",
+      "start": 287.635,
+      "end": 343.948,
+      "duration": 56.313
+    },
+    {
+      "id": "s09",
+      "title": "A known topic takes the answer node",
+      "start": 343.948,
+      "end": 382.967,
+      "duration": 39.02
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the unknown topic",
+      "start": 382.967,
+      "end": 401.194,
+      "duration": 18.226
+    },
+    {
+      "id": "s11",
+      "title": "Unknown topic, graph edges, and tests",
+      "start": 401.194,
+      "end": 449.513,
+      "duration": 48.319
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 449.513,
+      "end": 488.872,
+      "duration": 39.359
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 488.872,
+      "end": 534.631,
+      "duration": 45.759
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 534.631,
+      "end": 545.177,
+      "duration": 10.546
+    }
+  ]
+}

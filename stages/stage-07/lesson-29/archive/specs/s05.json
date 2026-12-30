@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 47,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Directed State Graph Design",
+      "accent": "Graph",
+      "accent_color": "cyan",
+      "subtitle": "State, nodes, a router, conditional edges, and END"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:form",
+      "color": "cyan",
+      "label": "1. HelpDeskState",
+      "sublabel": "topic, article, route, answer, path",
+      "t_in": -1,
+      "x": 360,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:search",
+      "color": "orange",
+      "label": "2. Lookup Node",
+      "sublabel": "Reads the topic and writes the article",
+      "t_in": -1,
+      "x": 960,
+      "y": 380,
+      "w": 520,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:split",
+      "color": "green",
+      "label": "3. Route After Lookup",
+      "sublabel": "missing if not found, else answer",
+      "t_in": 19.0,
+      "x": 1540,
+      "y": 380,
+      "w": 540,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:git-branch",
+      "color": "cyan",
+      "label": "4. Conditional Edges",
+      "sublabel": "lookup to answer or missing",
+      "t_in": 27.9,
+      "x": 620,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:flag",
+      "color": "orange",
+      "label": "5. Compile and END",
+      "sublabel": "Both branches end, then invoke",
+      "t_in": 34.8,
+      "x": 1320,
+      "y": 760,
+      "w": 640,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 13.7
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 19.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 28.1
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 35.0
+    }
+  ]
+}

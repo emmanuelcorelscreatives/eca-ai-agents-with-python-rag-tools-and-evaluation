@@ -1,0 +1,535 @@
+{
+  "text": " The straight line flow sent the unknown topic VPN to the answer step, and the naive answer was answered, not found. The state graph looked up printer and took the answer node. The same graph looked up VPN, found no article, and took the missing node. The unknown path was look up, then missing. A missing article is not an answer ticket.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 6.76,
+      "text": "The straight line flow sent the unknown topic VPN to the answer step, and the naive answer was answered, not found.",
+      "tokens": [
+        50363,
+        383,
+        3892,
+        1627,
+        5202,
+        1908,
+        262,
+        6439,
+        7243,
+        21669,
+        284,
+        262,
+        3280,
+        2239,
+        11,
+        290,
+        262,
+        24354,
+        3280,
+        373,
+        9373,
+        11,
+        407,
+        1043,
+        13,
+        50738
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21002236331801816,
+      "compression_ratio": 1.8722222222222222,
+      "no_speech_prob": 0.012484066188335419,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.8539407849311829
+        },
+        {
+          "word": " straight",
+          "start": 0.36,
+          "end": 0.6,
+          "probability": 0.5521332025527954
+        },
+        {
+          "word": " line",
+          "start": 0.6,
+          "end": 0.86,
+          "probability": 0.8316363096237183
+        },
+        {
+          "word": " flow",
+          "start": 0.86,
+          "end": 1.14,
+          "probability": 0.6291434168815613
+        },
+        {
+          "word": " sent",
+          "start": 1.14,
+          "end": 1.48,
+          "probability": 0.9068850874900818
+        },
+        {
+          "word": " the",
+          "start": 1.48,
+          "end": 1.68,
+          "probability": 0.9928709864616394
+        },
+        {
+          "word": " unknown",
+          "start": 1.68,
+          "end": 1.8,
+          "probability": 0.8808348774909973
+        },
+        {
+          "word": " topic",
+          "start": 1.8,
+          "end": 2.32,
+          "probability": 0.9048026204109192
+        },
+        {
+          "word": " VPN",
+          "start": 2.32,
+          "end": 2.58,
+          "probability": 0.9480993747711182
+        },
+        {
+          "word": " to",
+          "start": 2.58,
+          "end": 3.06,
+          "probability": 0.991628885269165
+        },
+        {
+          "word": " the",
+          "start": 3.06,
+          "end": 3.18,
+          "probability": 0.9935020804405212
+        },
+        {
+          "word": " answer",
+          "start": 3.18,
+          "end": 3.38,
+          "probability": 0.8471029996871948
+        },
+        {
+          "word": " step,",
+          "start": 3.38,
+          "end": 3.72,
+          "probability": 0.9536386728286743
+        },
+        {
+          "word": " and",
+          "start": 4.4,
+          "end": 4.5,
+          "probability": 0.9840695261955261
+        },
+        {
+          "word": " the",
+          "start": 4.5,
+          "end": 4.6,
+          "probability": 0.7647481560707092
+        },
+        {
+          "word": " naive",
+          "start": 4.6,
+          "end": 4.8,
+          "probability": 0.9302785396575928
+        },
+        {
+          "word": " answer",
+          "start": 4.8,
+          "end": 5.18,
+          "probability": 0.9947342872619629
+        },
+        {
+          "word": " was",
+          "start": 5.18,
+          "end": 5.42,
+          "probability": 0.9837763905525208
+        },
+        {
+          "word": " answered,",
+          "start": 5.42,
+          "end": 5.82,
+          "probability": 0.9976884126663208
+        },
+        {
+          "word": " not",
+          "start": 6.46,
+          "end": 6.5,
+          "probability": 0.9429991245269775
+        },
+        {
+          "word": " found.",
+          "start": 6.5,
+          "end": 6.76,
+          "probability": 0.9958794116973877
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.6,
+      "end": 10.46,
+      "text": "The state graph looked up printer and took the answer node.",
+      "tokens": [
+        50738,
+        383,
+        1181,
+        4823,
+        3114,
+        510,
+        20632,
+        290,
+        1718,
+        262,
+        3280,
+        10139,
+        13,
+        50918
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21002236331801816,
+      "compression_ratio": 1.8722222222222222,
+      "no_speech_prob": 0.012484066188335419,
+      "words": [
+        {
+          "word": " The",
+          "start": 7.6,
+          "end": 7.74,
+          "probability": 0.9864360690116882
+        },
+        {
+          "word": " state",
+          "start": 7.74,
+          "end": 7.94,
+          "probability": 0.8057330846786499
+        },
+        {
+          "word": " graph",
+          "start": 7.94,
+          "end": 8.22,
+          "probability": 0.9846071600914001
+        },
+        {
+          "word": " looked",
+          "start": 8.22,
+          "end": 8.54,
+          "probability": 0.9930262565612793
+        },
+        {
+          "word": " up",
+          "start": 8.54,
+          "end": 8.76,
+          "probability": 0.5780895352363586
+        },
+        {
+          "word": " printer",
+          "start": 8.76,
+          "end": 8.98,
+          "probability": 0.8939242362976074
+        },
+        {
+          "word": " and",
+          "start": 8.98,
+          "end": 9.62,
+          "probability": 0.8725615739822388
+        },
+        {
+          "word": " took",
+          "start": 9.62,
+          "end": 9.78,
+          "probability": 0.994521975517273
+        },
+        {
+          "word": " the",
+          "start": 9.78,
+          "end": 9.94,
+          "probability": 0.9880111813545227
+        },
+        {
+          "word": " answer",
+          "start": 9.94,
+          "end": 10.18,
+          "probability": 0.9915664792060852
+        },
+        {
+          "word": " node.",
+          "start": 10.18,
+          "end": 10.46,
+          "probability": 0.9843413233757019
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.26,
+      "end": 15.54,
+      "text": "The same graph looked up VPN, found no article, and took the missing node.",
+      "tokens": [
+        50918,
+        383,
+        976,
+        4823,
+        3114,
+        510,
+        21669,
+        11,
+        1043,
+        645,
+        2708,
+        11,
+        290,
+        1718,
+        262,
+        4814,
+        10139,
+        13,
+        51168
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21002236331801816,
+      "compression_ratio": 1.8722222222222222,
+      "no_speech_prob": 0.012484066188335419,
+      "words": [
+        {
+          "word": " The",
+          "start": 11.26,
+          "end": 11.34,
+          "probability": 0.9923998713493347
+        },
+        {
+          "word": " same",
+          "start": 11.34,
+          "end": 11.52,
+          "probability": 0.9971389770507812
+        },
+        {
+          "word": " graph",
+          "start": 11.52,
+          "end": 11.78,
+          "probability": 0.9989909529685974
+        },
+        {
+          "word": " looked",
+          "start": 11.78,
+          "end": 12.08,
+          "probability": 0.9853196144104004
+        },
+        {
+          "word": " up",
+          "start": 12.08,
+          "end": 12.28,
+          "probability": 0.9665210247039795
+        },
+        {
+          "word": " VPN,",
+          "start": 12.28,
+          "end": 12.48,
+          "probability": 0.9974345564842224
+        },
+        {
+          "word": " found",
+          "start": 13.14,
+          "end": 13.46,
+          "probability": 0.9977259039878845
+        },
+        {
+          "word": " no",
+          "start": 13.46,
+          "end": 13.64,
+          "probability": 0.9598426222801208
+        },
+        {
+          "word": " article,",
+          "start": 13.64,
+          "end": 13.86,
+          "probability": 0.9057236909866333
+        },
+        {
+          "word": " and",
+          "start": 14.58,
+          "end": 14.7,
+          "probability": 0.9980973601341248
+        },
+        {
+          "word": " took",
+          "start": 14.7,
+          "end": 14.88,
+          "probability": 0.9959742426872253
+        },
+        {
+          "word": " the",
+          "start": 14.88,
+          "end": 15.02,
+          "probability": 0.9968208074569702
+        },
+        {
+          "word": " missing",
+          "start": 15.02,
+          "end": 15.2,
+          "probability": 0.8373883962631226
+        },
+        {
+          "word": " node.",
+          "start": 15.2,
+          "end": 15.54,
+          "probability": 0.9968085885047913
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 16.22,
+      "end": 18.24,
+      "text": "The unknown path was look up, then missing.",
+      "tokens": [
+        51168,
+        383,
+        6439,
+        3108,
+        373,
+        804,
+        510,
+        11,
+        788,
+        4814,
+        13,
+        51313
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21002236331801816,
+      "compression_ratio": 1.8722222222222222,
+      "no_speech_prob": 0.012484066188335419,
+      "words": [
+        {
+          "word": " The",
+          "start": 16.22,
+          "end": 16.3,
+          "probability": 0.990225613117218
+        },
+        {
+          "word": " unknown",
+          "start": 16.3,
+          "end": 16.42,
+          "probability": 0.9961029291152954
+        },
+        {
+          "word": " path",
+          "start": 16.42,
+          "end": 16.86,
+          "probability": 0.9232311248779297
+        },
+        {
+          "word": " was",
+          "start": 16.86,
+          "end": 17.14,
+          "probability": 0.9935848116874695
+        },
+        {
+          "word": " look",
+          "start": 17.14,
+          "end": 17.36,
+          "probability": 0.5468660593032837
+        },
+        {
+          "word": " up,",
+          "start": 17.36,
+          "end": 17.54,
+          "probability": 0.6777101159095764
+        },
+        {
+          "word": " then",
+          "start": 17.96,
+          "end": 18.04,
+          "probability": 0.9765541553497314
+        },
+        {
+          "word": " missing.",
+          "start": 18.04,
+          "end": 18.24,
+          "probability": 0.990898072719574
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 19.18,
+      "end": 20.96,
+      "text": "A missing article is not an answer ticket.",
+      "tokens": [
+        51313,
+        317,
+        4814,
+        2708,
+        318,
+        407,
+        281,
+        3280,
+        7846,
+        13,
+        51438
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.21002236331801816,
+      "compression_ratio": 1.8722222222222222,
+      "no_speech_prob": 0.012484066188335419,
+      "words": [
+        {
+          "word": " A",
+          "start": 19.18,
+          "end": 19.26,
+          "probability": 0.9383511543273926
+        },
+        {
+          "word": " missing",
+          "start": 19.26,
+          "end": 19.44,
+          "probability": 0.9886541366577148
+        },
+        {
+          "word": " article",
+          "start": 19.44,
+          "end": 19.78,
+          "probability": 0.9932374954223633
+        },
+        {
+          "word": " is",
+          "start": 19.78,
+          "end": 20.1,
+          "probability": 0.9975090026855469
+        },
+        {
+          "word": " not",
+          "start": 20.1,
+          "end": 20.24,
+          "probability": 0.998964786529541
+        },
+        {
+          "word": " an",
+          "start": 20.24,
+          "end": 20.4,
+          "probability": 0.9896440505981445
+        },
+        {
+          "word": " answer",
+          "start": 20.4,
+          "end": 20.66,
+          "probability": 0.6208027005195618
+        },
+        {
+          "word": " ticket.",
+          "start": 20.66,
+          "end": 20.96,
+          "probability": 0.9920673370361328
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

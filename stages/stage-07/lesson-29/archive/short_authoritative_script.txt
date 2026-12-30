@@ -1,0 +1,1 @@
+The straight-line flow sent the unknown topic vpn to the answer step, and the naive answer was answered: not found. The state graph looked up printer and took the answer node. The same graph looked up vpn, found no article, and took the missing node. The unknown path was lookup, then missing. A missing article is not an answered ticket.

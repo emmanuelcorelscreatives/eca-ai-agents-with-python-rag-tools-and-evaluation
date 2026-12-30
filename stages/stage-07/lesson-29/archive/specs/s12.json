@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 41,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Reality",
+      "accent_color": "cyan",
+      "subtitle": "A visible branch is not a saved workflow"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:memory-stick",
+      "color": "cyan",
+      "label": "State in Memory",
+      "sublabel": "One invoke keeps state here",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:database",
+      "color": "orange",
+      "label": "Checkpointer Next",
+      "sublabel": "Save state across a crash",
+      "t_in": -1,
+      "x": 1490,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:split",
+      "color": "green",
+      "label": "Small Router",
+      "sublabel": "Read only a field a node wrote",
+      "t_in": 14.6,
+      "x": 430,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:file-text",
+      "color": "cyan",
+      "label": "Record the Path",
+      "sublabel": "Missing is not an answered ticket",
+      "t_in": 22.6,
+      "x": 1490,
+      "y": 760,
+      "w": 660,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 5.3
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "green",
+      "t_in": 14.8
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 22.8
+    }
+  ]
+}
