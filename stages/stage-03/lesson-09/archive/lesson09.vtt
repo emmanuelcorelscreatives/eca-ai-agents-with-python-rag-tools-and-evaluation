@@ -1,0 +1,586 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.500
+Six help desk documents sit in one folder, and the inventory marks every one of them
+current
+
+2
+00:00:05.500 --> 00:00:11.380
+and visible to employees. One of those files is the 2024 VPN setup guide,
+
+3
+00:00:12.000 --> 00:00:18.280
+which was superseded by the 2027 VPN policy. Another is an office network note that
+says
+
+4
+00:00:18.280 --> 00:00:23.280
+standard employees may skip multi-factor authentication, while the current policy
+says
+
+5
+00:00:23.280 --> 00:00:31.640
+multi-factor authentication is required. A third is an HR note restricted to HR. A
+fourth is a printer draft with no status,
+
+6
+00:00:32.320 --> 00:00:38.060
+no effective date, and no access label. If retrieval trusts this inventory, a stale
+instruction,
+
+7
+00:00:38.880 --> 00:00:43.880
+a conflicting note, a restricted note, and an unlabeled draft can all be treated as
+current
+
+8
+00:00:43.880 --> 00:00:49.480
+employee guidance. The folder listing is not a governance decision. This lesson
+builds an
+
+9
+00:00:49.480 --> 00:00:54.940
+inventory that records status, effective date, and access, and that holds back a
+document until
+
+10
+00:00:54.940 --> 00:01:02.000
+those labels say it may be used. Welcome back to AI Agents with Python 2027, RAG,
+Tools and
+
+11
+00:01:02.000 --> 00:01:08.980
+Evaluation. I'm Emmanuel Corels, and this is Lesson 9: corpus governance,
+inventorying messy
+
+12
+00:01:08.980 --> 00:01:15.520
+documents, stale policies, conflicts, and access-control metadata. This lesson
+starts
+
+13
+00:01:15.520 --> 00:01:22.180
+Stage 3, Document Governance, Ingestion and Chunking. Stage 2 taught the model
+boundary:
+
+14
+00:01:22.660 --> 00:01:29.160
+clients, replay fixtures, strict schemas, and retries that separate valid JSON from
+true content.
+
+15
+00:01:30.160 --> 00:01:35.980
+Stage 3 turns to the documents those answers cite. Today you will build a corpus
+inventory in the
+
+16
+00:01:35.980 --> 00:01:43.320
+Lesson 9 folder, stages stage 03 lesson 09, package corpus inventory. The documents
+are the synthetic ExampleCorp
+
+17
+00:01:43.320 --> 00:01:49.780
+help desk files from the Stage 1 corpus sample, stored in the corpus folder, plus
+one draft note
+
+18
+00:01:49.780 --> 00:01:56.000
+with missing metadata. By the end, the inventory records status, effective date, and
+access for
+
+19
+00:01:56.000 --> 00:02:00.440
+each document, and only a current employee document is eligible for employee
+retrieval.
+
+20
+00:02:01.200 --> 00:02:08.640
+Start with the failure. The file naive/naive_inventory.py is the failure first
+example
+
+21
+00:02:08.640 --> 00:02:15.320
+in the Lesson 9 folder of the course repository. Open it. The script lists every
+markdown file
+
+22
+00:02:15.320 --> 00:02:22.120
+in corpus. For each file it prints NAIVE INCLUDE, then the file name, then status
+current and access
+
+23
+00:02:22.120 --> 00:02:28.320
+employee. It never opens the file, so it never reads the status, the effective date,
+or the access
+
+24
+00:02:28.320 --> 00:02:35.640
+label written in the header. Run the naive inventory. It prints files: 6. It
+includes HR-NOTE-RESTRICTED.md,
+
+25
+00:02:35.640 --> 00:02:46.640
+MFA-NOTE-2025.md, PRINTER-NOTE-DRAFT.md, VPN-GUIDE-2024.md, VPN-POLICY-2027.md,
+
+26
+00:02:46.640 --> 00:02:55.380
+and WIFI-GUIDE-2027.md, and every line says status current and access employee.
+
+27
+00:02:56.080 --> 00:03:01.300
+The last line says NAIVE RESULT: every document is treated as current and
+employee-visible.
+
+28
+00:03:01.800 --> 00:03:06.620
+The failure is not that the files are missing. The failure is that the inventory
+ignores the
+
+29
+00:03:06.620 --> 00:03:12.320
+labels that decide whether a file is safe to use. Think of a library shelf where
+every book has a
+
+30
+00:03:12.320 --> 00:03:17.860
+card in the front cover. The card says whether the book is the current edition,
+whether a newer
+
+31
+00:03:17.860 --> 00:03:24.240
+edition replaced it, when it took effect, and who may borrow it. A clerk who only
+counts the books
+
+32
+00:03:24.240 --> 00:03:30.380
+on the shelf will hand out an old edition, a withdrawn note, and a staff-only
+volume, because
+
+33
+00:03:30.380 --> 00:03:36.060
+all of them are physically present. The card is the governance record. Status says
+whether the
+
+34
+00:03:36.060 --> 00:03:42.040
+document is current, superseded, or conflicting. The effective date says when that
+status began.
+
+35
+00:03:42.880 --> 00:03:47.160
+The access label says who may see it. A missing card is not permission to guess.
+
+36
+00:03:47.840 --> 00:03:52.080
+The inventory has to read the card, and it has to hold the book back when the card
+is missing
+
+37
+00:03:52.640 --> 00:04:00.360
+or when the card says the book is not for this reader. Here is the design. Each
+
+38
+00:04:00.360 --> 00:04:08.280
+corpus document starts with a metadata header between two lines of three dashes. The
+header stores doc id, title, version, effective date, status,
+
+39
+00:04:09.000 --> 00:04:15.560
+superseded by, and access. The parser reads that header into a dictionary. The
+inventory then
+
+40
+00:04:15.560 --> 00:04:24.220
+checks the required fields: doc id, title, version, effective date, status, and
+access. If any of
+
+41
+00:04:24.220 --> 00:04:30.220
+those is empty, the document is held back and the missing fields are named. If
+status is superseded,
+
+42
+00:04:30.360 --> 00:04:36.460
+the document is held back and the replacement is named. If status is conflicting,
+the document
+
+43
+00:04:36.460 --> 00:04:43.080
+is held back because it disagrees with a current policy. If access is hr, the
+document is held
+
+44
+00:04:43.080 --> 00:04:48.360
+back from employee retrieval. A document is eligible only when none of those reasons
+apply,
+
+45
+00:04:49.000 --> 00:04:54.480
+the status is current, and the access is employee. The inventory does not delete the
+held-back files.
+
+46
+00:04:54.980 --> 00:04:59.680
+It records why they are held, so a later review can see the stale policy, the
+conflict,
+
+47
+00:04:59.680 --> 00:05:07.140
+the restriction, and the missing labels. Open src/corpus_inventory/parse.py,
+
+48
+00:05:07.840 --> 00:05:15.660
+lines 1 to 27. REQUIRED lists the six fields the inventory needs: doc id, title,
+version,
+
+49
+00:05:16.460 --> 00:05:23.120
+effective date, status, and access. parse document reads one file. If the text does
+not start with
+
+50
+00:05:23.120 --> 00:05:28.940
+three dashes, there is no header, and the whole text is treated as the body.
+Otherwise the text
+
+51
+00:05:28.940 --> 00:05:34.620
+is split on the dash lines. The middle part is the header, and the rest is the body.
+Each header
+
+52
+00:05:34.620 --> 00:05:40.100
+line is split on the first colon. The key is stripped, and the value is stripped, so
+an empty
+
+53
+00:05:40.100 --> 00:05:45.760
+value stays empty instead of becoming a guessed label. load corpus sorts the
+markdown files and
+
+54
+00:05:45.760 --> 00:05:51.540
+parses each one. Sorting makes the inventory order stable, which matters when you
+compare one run with
+
+55
+00:05:51.540 --> 00:05:56.880
+the next. The parser does not decide eligibility. It only reports what the header
+actually says,
+
+56
+00:05:56.880 --> 00:06:03.900
+including blanks. Now open src/corpus_inventory/inventory.py,
+
+57
+00:06:04.800 --> 00:06:10.580
+lines 8 to 35. missing fields returns each required field whose value is empty.
+
+58
+00:06:11.280 --> 00:06:18.300
+classify starts from that list. If status is empty, status becomes the word missing.
+If access is
+
+59
+00:06:18.300 --> 00:06:25.120
+empty, access becomes the word missing. The reasons list starts empty. Missing
+fields add one reason
+
+60
+00:06:25.120 --> 00:06:30.860
+that names them. A superseded status adds superseded by, followed by the replacement
+id.
+
+61
+00:06:31.700 --> 00:06:37.660
+A conflicting status adds conflicts with a current policy. An hr access label adds
+restricted to
+
+62
+00:06:37.660 --> 00:06:45.080
+hr. Line 25 is the eligibility rule. eligible is true only when reasons is empty,
+status is current,
+
+63
+00:06:45.740 --> 00:06:51.620
+and access is employee. That is why a current HR note is still held back: its status
+is current,
+
+64
+00:06:51.620 --> 00:06:58.300
+but its access is not employee. The returned row keeps doc id, file, status,
+effective date,
+
+65
+00:06:58.720 --> 00:07:04.940
+access, superseded by, the eligibility flag, and the reasons. Holding a document
+back keeps the
+
+66
+00:07:04.940 --> 00:07:10.940
+reason visible. Run the governed inventory with uv run python -m
+corpus_inventory.demo
+
+67
+00:07:10.940 --> 00:07:19.520
+--view all. It prints documents: 6. HR-NOTE-RESTRICTED is HOLD. Its status
+
+68
+00:07:19.520 --> 00:07:27.560
+is current, its effective date is 2027-02-01, and its access is hr, so the reason is
+
+69
+00:07:27.560 --> 00:07:35.080
+restricted to hr. MFA-NOTE-2025 is HOLD. Its status is conflicting, and the reason
+is
+
+70
+00:07:35.080 --> 00:07:41.280
+conflicts with a current policy. PRINTER-NOTE-DRAFT is HOLD. Its status, effective
+date,
+
+71
+00:07:41.520 --> 00:07:48.180
+and access are missing, and the reason names missing effective_date, status, access.
+VPN-GUIDE-2024
+
+72
+00:07:48.180 --> 00:07:55.200
+is HOLD. Its status is superseded, its effective date is 2024-02-12,
+
+73
+00:07:55.660 --> 00:08:02.700
+and the reason is superseded by VPN-POLICY-2027. VPN-POLICY-2027 is ELIGIBLE,
+
+74
+00:08:03.480 --> 00:08:11.560
+status current, effective date 2027-01-08, access employee. WIFI-GUIDE-2027
+
+75
+00:08:11.560 --> 00:08:19.780
+is ELIGIBLE, status current, effective date 2027-01-15, access employee. The summary
+says
+
+76
+00:08:19.780 --> 00:08:26.840
+eligible for employee retrieval: 2, and held back: 4. The naive inventory included
+all 6. The governed
+
+77
+00:08:26.840 --> 00:08:36.000
+inventory keeps 2. Run the stale view, --view stale. One document is listed.
+VPN-GUIDE-2024 is HOLD,
+
+78
+00:08:36.640 --> 00:08:45.840
+status superseded, effective date 2024-02-12, superseded by VPN-POLICY-2027.
+
+79
+00:08:46.640 --> 00:08:51.940
+The 2024 guide says split tunneling is allowed and multi-factor authentication is
+optional.
+
+80
+00:08:52.840 --> 00:08:58.300
+The 2027 policy says split tunneling is disabled and multi-factor authentication is
+required.
+
+81
+00:08:59.360 --> 00:09:02.680
+Keeping the old guide as current would let retrieval quote the replaced rule.
+
+82
+00:09:03.400 --> 00:09:10.000
+Next run the conflict view, --view conflicts. The first line says CONFLICT:
+MFA-NOTE-2025
+
+83
+00:09:10.600 --> 00:09:19.680
+disagrees with VPN-POLICY-2027. Then MFA-NOTE-2025 is HOLD, status conflicting,
+effective date
+
+84
+00:09:19.680 --> 00:09:26.360
+2025-06-01. The note says standard employees may skip MFA on trusted office
+networks.
+
+85
+00:09:27.160 --> 00:09:32.620
+The current policy requires MFA for every VPN connection. A conflict is not resolved
+by
+
+86
+00:09:32.620 --> 00:09:37.840
+picking whichever file was read last. The inventory holds the conflicting note and
+records the pair.
+
+87
+00:09:38.460 --> 00:09:45.480
+Here is a pause and predict. The next view is the restricted view.
+HR-NOTE-RESTRICTED has status
+
+88
+00:09:45.480 --> 00:09:55.220
+current and effective date 2027-02-01, and its access is hr. Pause the video and
+predict whether
+
+89
+00:09:55.220 --> 00:09:59.160
+a current status is enough to make that note eligible for employee retrieval.
+
+90
+00:09:59.880 --> 00:10:09.780
+Run --view restricted. HR-NOTE-RESTRICTED is HOLD. Status is current, effective date
+is 2027-02-01,
+
+91
+00:10:11.160 --> 00:10:25.200
+and access is hr. The reason is restricted to hr. A current status does not override
+the
+
+92
+00:10:25.200 --> 00:10:34.440
+access label. The note can stay in the corpus for an HR workflow, and it stays out
+of employee retrieval. Run --view missing. PRINTER-NOTE-DRAFT is HOLD. Status is
+missing, effective date is
+
+93
+00:10:34.440 --> 00:10:41.820
+missing, and access is missing. The reason is missing effective_date, status,
+access. An unlabeled
+
+94
+00:10:41.820 --> 00:10:49.340
+draft is not treated as current. Run --view eligible. Two documents remain.
+VPN-POLICY-2027
+
+95
+00:10:49.340 --> 00:11:01.180
+is ELIGIBLE, effective date 2027-01-08. WIFI-GUIDE-2027 is ELIGIBLE, effective date
+
+96
+00:11:01.180 --> 00:11:08.160
+2027-01-15. Both are current and employee accessible, and neither has a hold reason.
+
+97
+00:11:08.700 --> 00:11:15.900
+Run the tests with pytest in verbose mode. Ten checks pass. The corpus test expects
+six documents.
+
+98
+00:11:16.700 --> 00:11:24.240
+The header test expects VPN-POLICY-2027 to keep status current, effective date
+
+99
+00:11:24.780 --> 00:11:35.820
+2027-01-08, and access employee. The superseded test expects VPN-GUIDE-2024 to be
+held back,
+
+100
+00:11:35.820 --> 00:11:45.640
+with the reason superseded by VPN-POLICY-2027. The conflict test expects
+MFA-NOTE-2025
+
+101
+00:11:45.640 --> 00:11:55.740
+to be held back, and the pair test expects MFA-NOTE-2025 disagrees with
+VPN-POLICY-2027.
+
+102
+00:11:55.740 --> 00:12:02.480
+The HR test expects access hr and not eligible. The missing metadata test expects
+the printer draft
+
+103
+00:12:02.480 --> 00:12:09.360
+to be held back, with missing effective_date, status, access. The eligible test
+expects exactly VPN-POLICY-2027 and
+
+104
+00:12:09.360 --> 00:12:15.660
+WIFI-GUIDE-2027. These checks lock the governance rules, so a later change cannot
+quietly mark a held-back
+
+105
+00:12:15.660 --> 00:12:21.760
+document eligible. Production reality check. An inventory is only as reliable as the
+metadata
+
+106
+00:12:21.760 --> 00:12:27.060
+people maintain. A document can be labeled current after its replacement was
+published,
+
+107
+00:12:27.600 --> 00:12:32.160
+and a restricted note can be copied into an employee folder without its access
+label.
+
+108
+00:12:33.000 --> 00:12:37.620
+Review the inventory when a policy changes, and keep the held-back reasons in the
+record
+
+109
+00:12:37.620 --> 00:12:43.380
+instead of deleting the old file. Access labels are not a substitute for enforcement
+at retrieval
+
+110
+00:12:43.380 --> 00:12:49.480
+time. The inventory says who may see a document. The retrieval path still has to
+honor that label.
+
+111
+00:12:50.220 --> 00:12:54.880
+Conflicts need an owner who decides which source wins. Until that decision is
+recorded,
+
+112
+00:12:55.560 --> 00:13:01.300
+the conflicting note stays held back. Let us recap. We opened with a naive inventory
+that
+
+113
+00:13:01.300 --> 00:13:06.780
+marked all six documents current and employee-visible. The library card picture
+separated
+
+114
+00:13:06.780 --> 00:13:13.060
+counting the shelf from reading status, effective date, and access. The parser reads
+the header
+
+115
+00:13:13.060 --> 00:13:19.940
+and keeps empty values empty. The eligibility rule holds back missing metadata,
+superseded documents,
+
+116
+00:13:20.920 --> 00:13:26.320
+conflicting notes, and HR restricted notes. The governed inventory holds back 4
+documents
+
+117
+00:13:26.320 --> 00:13:36.640
+and leaves 2 eligible: VPN-POLICY-2027 and WIFI-GUIDE-2027. The stale view names
+VPN-GUIDE-2024
+
+118
+00:13:36.640 --> 00:13:45.960
+as superseded by VPN-POLICY-2027. The conflict view records that MFA-NOTE-2025
+
+119
+00:13:45.960 --> 00:13:54.560
+disagrees with VPN-POLICY-2027. A current HR note is still restricted. Ten tests
+lock those outcomes.
+
+120
+00:13:55.360 --> 00:14:00.800
+Thanks for learning with us at the Academy. In the next lesson, we extract text from
+PDF,
+
+121
+00:14:00.800 --> 00:14:06.740
+Markdown, HTML, and tables while preserving headings and provenance.

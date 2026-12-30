@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:01,100
+The inventory marked
+
+2
+00:00:01,100 --> 00:00:02,580
+every help desk document
+
+3
+00:00:02,580 --> 00:00:04,000
+current and visible to
+
+4
+00:00:04,000 --> 00:00:04,440
+employees,
+
+5
+00:00:05,360 --> 00:00:06,200
+including a superseded
+
+6
+00:00:06,200 --> 00:00:07,040
+VPN guide,
+
+7
+00:00:07,680 --> 00:00:09,000
+a conflicting MFA note,
+
+8
+00:00:09,600 --> 00:00:10,520
+and a restricted HR
+
+9
+00:00:10,520 --> 00:00:10,920
+note.
+
+10
+00:00:11,800 --> 00:00:12,720
+The governed inventory
+
+11
+00:00:12,720 --> 00:00:13,380
+reads status,
+
+12
+00:00:14,280 --> 00:00:14,680
+effective date,
+
+13
+00:00:14,680 --> 00:00:15,400
+and access.
+
+14
+00:00:16,000 --> 00:00:16,800
+It holds back four
+
+15
+00:00:16,800 --> 00:00:18,060
+documents and leaves two
+
+16
+00:00:18,060 --> 00:00:18,780
+current employee
+
+17
+00:00:18,780 --> 00:00:19,560
+documents eligible.

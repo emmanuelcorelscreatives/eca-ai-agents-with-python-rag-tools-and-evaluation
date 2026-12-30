@@ -1,0 +1,96 @@
+{
+  "lesson": 9,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: every document marked current",
+      "visual": "live terminal naive inventory",
+      "text": "Six help desk documents sit in one folder, and the inventory marks every one of them current and visible to employees. One of those files is the 2024 VPN setup guide, which was superseded by the 2027 VPN policy. Another is an office network note that says standard employees may skip multi-factor authentication, while the current policy says multi-factor authentication is required. A third is an HR note restricted to HR. A fourth is a printer draft with no status, no effective date, and no access label. If retrieval trusts this inventory, a stale instruction, a conflicting note, a restricted note, and an unlabeled draft can all be treated as current employee guidance. The folder listing is not a governance decision. This lesson builds an inventory that records status, effective date, and access, and that holds back a document until those labels say it may be used."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "visual": "welcome motion",
+      "text": "Welcome back to AI Agents with Python 2027, RAG, Tools and Evaluation. I'm Emmanuel Corels, and this is Lesson 9: corpus governance, inventorying messy documents, stale policies, conflicts, and access-control metadata. This lesson starts Stage 3, Document Governance, Ingestion and Chunking. Stage 2 taught the model boundary: clients, replay fixtures, strict schemas, and retries that separate valid JSON from true content. Stage 3 turns to the documents those answers cite. Today you will build a corpus inventory in the Lesson 9 folder, stages stage 03 lesson 09, package corpus inventory. The documents are the synthetic ExampleCorp help desk files from the Stage 1 corpus sample, stored in the corpus folder, plus one draft note with missing metadata. By the end, the inventory records status, effective date, and access for each document, and only a current employee document is eligible for employee retrieval."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive inventory",
+      "visual": "live terminal naive listing",
+      "text": "Start with the failure. The file naive/naive_inventory.py is the failure first example in the Lesson 9 folder of the course repository. Open it. The script lists every markdown file in corpus. For each file it prints NAIVE INCLUDE, then the file name, then status current and access employee. It never opens the file, so it never reads the status, the effective date, or the access label written in the header. Run the naive inventory. It prints files: 6. It includes HR-NOTE-RESTRICTED.md, MFA-NOTE-2025.md, PRINTER-NOTE-DRAFT.md, VPN-GUIDE-2024.md, VPN-POLICY-2027.md, and WIFI-GUIDE-2027.md, and every line says status current and access employee. The last line says NAIVE RESULT: every document is treated as current and employee-visible. The failure is not that the files are missing. The failure is that the inventory ignores the labels that decide whether a file is safe to use."
+    },
+    {
+      "id": "s04",
+      "title": "The library shelf analogy",
+      "visual": "analogy motion",
+      "text": "Think of a library shelf where every book has a card in the front cover. The card says whether the book is the current edition, whether a newer edition replaced it, when it took effect, and who may borrow it. A clerk who only counts the books on the shelf will hand out an old edition, a withdrawn note, and a staff-only volume, because all of them are physically present. The card is the governance record. Status says whether the document is current, superseded, or conflicting. The effective date says when that status began. The access label says who may see it. A missing card is not permission to guess. The inventory has to read the card, and it has to hold the book back when the card is missing or when the card says the book is not for this reader."
+    },
+    {
+      "id": "s05",
+      "title": "Design: read the header, then decide eligibility",
+      "visual": "design motion",
+      "text": "Here is the design. Each corpus document starts with a metadata header between two lines of three dashes. The header stores doc id, title, version, effective date, status, superseded by, and access. The parser reads that header into a dictionary. The inventory then checks the required fields: doc id, title, version, effective date, status, and access. If any of those is empty, the document is held back and the missing fields are named. If status is superseded, the document is held back and the replacement is named. If status is conflicting, the document is held back because it disagrees with a current policy. If access is hr, the document is held back from employee retrieval. A document is eligible only when none of those reasons apply, the status is current, and the access is employee. The inventory does not delete the held-back files. It records why they are held, so a later review can see the stale policy, the conflict, the restriction, and the missing labels."
+    },
+    {
+      "id": "s06",
+      "title": "Reading the header, line by line",
+      "visual": "live terminal parse listing",
+      "text": "Open src/corpus_inventory/parse.py, lines 1 to 27. REQUIRED lists the six fields the inventory needs: doc id, title, version, effective date, status, and access. parse document reads one file. If the text does not start with three dashes, there is no header, and the whole text is treated as the body. Otherwise the text is split on the dash lines. The middle part is the header, and the rest is the body. Each header line is split on the first colon. The key is stripped, and the value is stripped, so an empty value stays empty instead of becoming a guessed label. load corpus sorts the markdown files and parses each one. Sorting makes the inventory order stable, which matters when you compare one run with the next. The parser does not decide eligibility. It only reports what the header actually says, including blanks."
+    },
+    {
+      "id": "s07",
+      "title": "Eligibility rules, line by line",
+      "visual": "live terminal inventory listing",
+      "text": "Now open src/corpus_inventory/inventory.py, lines 8 to 35. missing fields returns each required field whose value is empty. classify starts from that list. If status is empty, status becomes the word missing. If access is empty, access becomes the word missing. The reasons list starts empty. Missing fields add one reason that names them. A superseded status adds superseded by, followed by the replacement id. A conflicting status adds conflicts with a current policy. An hr access label adds restricted to hr. Line 25 is the eligibility rule. eligible is true only when reasons is empty, status is current, and access is employee. That is why a current HR note is still held back: its status is current, but its access is not employee. The returned row keeps doc id, file, status, effective date, access, superseded by, the eligibility flag, and the reasons. Holding a document back keeps the reason visible."
+    },
+    {
+      "id": "s08",
+      "title": "The governed inventory",
+      "visual": "live terminal full inventory",
+      "text": "Run the governed inventory with uv run python -m corpus_inventory.demo --view all. It prints documents: 6. HR-NOTE-RESTRICTED is HOLD. Its status is current, its effective date is 2027-02-01, and its access is hr, so the reason is restricted to hr. MFA-NOTE-2025 is HOLD. Its status is conflicting, and the reason is conflicts with a current policy. PRINTER-NOTE-DRAFT is HOLD. Its status, effective date, and access are missing, and the reason names missing effective_date, status, access. VPN-GUIDE-2024 is HOLD. Its status is superseded, its effective date is 2024-02-12, and the reason is superseded by VPN-POLICY-2027. VPN-POLICY-2027 is ELIGIBLE, status current, effective date 2027-01-08, access employee. WIFI-GUIDE-2027 is ELIGIBLE, status current, effective date 2027-01-15, access employee. The summary says eligible for employee retrieval: 2, and held back: 4. The naive inventory included all 6. The governed inventory keeps 2."
+    },
+    {
+      "id": "s09",
+      "title": "Stale policy and conflict",
+      "visual": "live terminal stale and conflict views",
+      "text": "Run the stale view, --view stale. One document is listed. VPN-GUIDE-2024 is HOLD, status superseded, effective date 2024-02-12, superseded by VPN-POLICY-2027. The 2024 guide says split tunneling is allowed and multi-factor authentication is optional. The 2027 policy says split tunneling is disabled and multi-factor authentication is required. Keeping the old guide as current would let retrieval quote the replaced rule. Next run the conflict view, --view conflicts. The first line says CONFLICT: MFA-NOTE-2025 disagrees with VPN-POLICY-2027. Then MFA-NOTE-2025 is HOLD, status conflicting, effective date 2025-06-01. The note says standard employees may skip MFA on trusted office networks. The current policy requires MFA for every VPN connection. A conflict is not resolved by picking whichever file was read last. The inventory holds the conflicting note and records the pair."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "visual": "pause banner",
+      "text": "Here is a pause and predict. The next view is the restricted view. HR-NOTE-RESTRICTED has status current and effective date 2027-02-01, and its access is hr. Pause the video and predict whether a current status is enough to make that note eligible for employee retrieval."
+    },
+    {
+      "id": "s11",
+      "title": "Restricted, missing, and eligible views",
+      "visual": "live terminal restricted missing eligible",
+      "text": "Run --view restricted. HR-NOTE-RESTRICTED is HOLD. Status is current, effective date is 2027-02-01, and access is hr. The reason is restricted to hr. A current status does not override the access label. The note can stay in the corpus for an HR workflow, and it stays out of employee retrieval. Run --view missing. PRINTER-NOTE-DRAFT is HOLD. Status is missing, effective date is missing, and access is missing. The reason is missing effective_date, status, access. An unlabeled draft is not treated as current. Run --view eligible. Two documents remain. VPN-POLICY-2027 is ELIGIBLE, effective date 2027-01-08. WIFI-GUIDE-2027 is ELIGIBLE, effective date 2027-01-15. Both are current and employee accessible, and neither has a hold reason."
+    },
+    {
+      "id": "s12",
+      "title": "pytest: 10 offline checks",
+      "visual": "live terminal pytest",
+      "text": "Run the tests with pytest in verbose mode. Ten checks pass. The corpus test expects six documents. The header test expects VPN-POLICY-2027 to keep status current, effective date 2027-01-08, and access employee. The superseded test expects VPN-GUIDE-2024 to be held back, with the reason superseded by VPN-POLICY-2027. The conflict test expects MFA-NOTE-2025 to be held back, and the pair test expects MFA-NOTE-2025 disagrees with VPN-POLICY-2027. The HR test expects access hr and not eligible. The missing metadata test expects the printer draft to be held back, with missing effective_date, status, access. The eligible test expects exactly VPN-POLICY-2027 and WIFI-GUIDE-2027. These checks lock the governance rules, so a later change cannot quietly mark a held-back document eligible."
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "visual": "production motion",
+      "text": "Production reality check. An inventory is only as reliable as the metadata people maintain. A document can be labeled current after its replacement was published, and a restricted note can be copied into an employee folder without its access label. Review the inventory when a policy changes, and keep the held-back reasons in the record instead of deleting the old file. Access labels are not a substitute for enforcement at retrieval time. The inventory says who may see a document. The retrieval path still has to honor that label. Conflicts need an owner who decides which source wins. Until that decision is recorded, the conflicting note stays held back."
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "visual": "recap montage",
+      "text": "Let us recap. We opened with a naive inventory that marked all six documents current and employee-visible. The library card picture separated counting the shelf from reading status, effective date, and access. The parser reads the header and keeps empty values empty. The eligibility rule holds back missing metadata, superseded documents, conflicting notes, and HR restricted notes. The governed inventory holds back 4 documents and leaves 2 eligible: VPN-POLICY-2027 and WIFI-GUIDE-2027. The stale view names VPN-GUIDE-2024 as superseded by VPN-POLICY-2027. The conflict view records that MFA-NOTE-2025 disagrees with VPN-POLICY-2027. A current HR note is still restricted. Ten tests lock those outcomes."
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "visual": "official outro",
+      "text": "Thanks for learning with us at the Academy. In the next lesson, we extract text from PDF, Markdown, HTML, and tables while preserving headings and provenance."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "lesson": 9,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 \u2014 Lesson 9: Corpus Governance & Access Metadata",
+    "url": "https://youtu.be/ZWhInuuVY9k",
+    "visibility": "members"
+  },
+  "youtube_short": {
+    "title": "Every Document Marked Current? Read Status and Access (2027)",
+    "url": "https://youtube.com/shorts/4FwTfs3aZm8",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 3,
+    "section_title": "Stage 3: Document Governance, Ingestion & Chunking (2027)",
+    "lecture": 9,
+    "title": "Lesson 9: Corpus Governance, Stale Policies & Access Labels (2027)",
+    "resources": [
+      "Lesson_09_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "Keep lesson09 until processing is confirmed"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

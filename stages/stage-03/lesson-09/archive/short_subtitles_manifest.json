@@ -1,0 +1,720 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The inventory marked every help desk document current and visible to employees, including a superseded VPN guide, a conflicting MFA note, and a restricted HR note. The governed inventory reads status, effective date, and access. It holds back four documents and leaves two current employee documents eligible.",
+  "audio_path": "/workspace/ai-agents-2027/lesson09/audio/lesson09_short.wav",
+  "audio_duration": 20.339,
+  "ass_path": "/workspace/ai-agents-2027/lesson09/short_l09.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson09/short_l09.srt",
+  "alignment_stats": {
+    "total_auth_words": 47,
+    "exact_matches": 47,
+    "bracketed_matches": 0,
+    "interpolated": 0,
+    "exact_ratio": 1.0,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "inventory",
+      "start": 0.36,
+      "end": 0.66,
+      "match": "exact"
+    },
+    {
+      "word": "marked",
+      "start": 0.66,
+      "end": 1.1,
+      "match": "exact"
+    },
+    {
+      "word": "every",
+      "start": 1.1,
+      "end": 1.58,
+      "match": "exact"
+    },
+    {
+      "word": "help",
+      "start": 1.58,
+      "end": 1.84,
+      "match": "exact"
+    },
+    {
+      "word": "desk",
+      "start": 1.84,
+      "end": 2.08,
+      "match": "exact"
+    },
+    {
+      "word": "document",
+      "start": 2.08,
+      "end": 2.58,
+      "match": "exact"
+    },
+    {
+      "word": "current",
+      "start": 2.58,
+      "end": 2.92,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.92,
+      "end": 3.4,
+      "match": "exact"
+    },
+    {
+      "word": "visible",
+      "start": 3.4,
+      "end": 3.66,
+      "match": "exact"
+    },
+    {
+      "word": "to",
+      "start": 3.66,
+      "end": 4.0,
+      "match": "exact"
+    },
+    {
+      "word": "employees,",
+      "start": 4.0,
+      "end": 4.44,
+      "match": "exact"
+    },
+    {
+      "word": "including",
+      "start": 5.36,
+      "end": 5.4,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 5.4,
+      "end": 5.66,
+      "match": "exact"
+    },
+    {
+      "word": "superseded",
+      "start": 5.66,
+      "end": 6.2,
+      "match": "exact"
+    },
+    {
+      "word": "VPN",
+      "start": 6.2,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "guide,",
+      "start": 6.48,
+      "end": 7.04,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 7.68,
+      "end": 7.72,
+      "match": "exact"
+    },
+    {
+      "word": "conflicting",
+      "start": 7.72,
+      "end": 8.06,
+      "match": "exact"
+    },
+    {
+      "word": "MFA",
+      "start": 8.06,
+      "end": 8.62,
+      "match": "exact"
+    },
+    {
+      "word": "note,",
+      "start": 8.62,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.6,
+      "end": 9.68,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 9.68,
+      "end": 9.76,
+      "match": "exact"
+    },
+    {
+      "word": "restricted",
+      "start": 9.76,
+      "end": 10.08,
+      "match": "exact"
+    },
+    {
+      "word": "HR",
+      "start": 10.08,
+      "end": 10.52,
+      "match": "exact"
+    },
+    {
+      "word": "note.",
+      "start": 10.52,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 11.8,
+      "end": 11.88,
+      "match": "exact"
+    },
+    {
+      "word": "governed",
+      "start": 11.88,
+      "end": 12.1,
+      "match": "exact"
+    },
+    {
+      "word": "inventory",
+      "start": 12.1,
+      "end": 12.72,
+      "match": "exact"
+    },
+    {
+      "word": "reads",
+      "start": 12.72,
+      "end": 13.0,
+      "match": "exact"
+    },
+    {
+      "word": "status,",
+      "start": 13.0,
+      "end": 13.38,
+      "match": "exact"
+    },
+    {
+      "word": "effective",
+      "start": 14.28,
+      "end": 14.32,
+      "match": "exact"
+    },
+    {
+      "word": "date,",
+      "start": 14.32,
+      "end": 14.68,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 14.68,
+      "end": 15.1,
+      "match": "exact"
+    },
+    {
+      "word": "access.",
+      "start": 15.1,
+      "end": 15.4,
+      "match": "exact"
+    },
+    {
+      "word": "It",
+      "start": 16.0,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "holds",
+      "start": 16.06,
+      "end": 16.22,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 16.22,
+      "end": 16.52,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 16.52,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "documents",
+      "start": 16.8,
+      "end": 17.14,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 17.14,
+      "end": 17.58,
+      "match": "exact"
+    },
+    {
+      "word": "leaves",
+      "start": 17.58,
+      "end": 17.74,
+      "match": "exact"
+    },
+    {
+      "word": "two",
+      "start": 17.74,
+      "end": 18.06,
+      "match": "exact"
+    },
+    {
+      "word": "current",
+      "start": 18.06,
+      "end": 18.3,
+      "match": "exact"
+    },
+    {
+      "word": "employee",
+      "start": 18.3,
+      "end": 18.78,
+      "match": "exact"
+    },
+    {
+      "word": "documents",
+      "start": 18.78,
+      "end": 19.34,
+      "match": "exact"
+    },
+    {
+      "word": "eligible.",
+      "start": 19.34,
+      "end": 19.56,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.1,
+      "text": "The inventory marked",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.36,
+          "match": "exact"
+        },
+        {
+          "word": "inventory",
+          "start": 0.36,
+          "end": 0.66,
+          "match": "exact"
+        },
+        {
+          "word": "marked",
+          "start": 0.66,
+          "end": 1.1,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.1,
+      "end": 2.58,
+      "text": "every help desk document",
+      "words": [
+        {
+          "word": "every",
+          "start": 1.1,
+          "end": 1.58,
+          "match": "exact"
+        },
+        {
+          "word": "help",
+          "start": 1.58,
+          "end": 1.84,
+          "match": "exact"
+        },
+        {
+          "word": "desk",
+          "start": 1.84,
+          "end": 2.08,
+          "match": "exact"
+        },
+        {
+          "word": "document",
+          "start": 2.08,
+          "end": 2.58,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.58,
+      "end": 4.0,
+      "text": "current and visible to",
+      "words": [
+        {
+          "word": "current",
+          "start": 2.58,
+          "end": 2.92,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 2.92,
+          "end": 3.4,
+          "match": "exact"
+        },
+        {
+          "word": "visible",
+          "start": 3.4,
+          "end": 3.66,
+          "match": "exact"
+        },
+        {
+          "word": "to",
+          "start": 3.66,
+          "end": 4.0,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 4.0,
+      "end": 4.44,
+      "text": "employees,",
+      "words": [
+        {
+          "word": "employees,",
+          "start": 4.0,
+          "end": 4.44,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.36,
+      "end": 6.2,
+      "text": "including a superseded",
+      "words": [
+        {
+          "word": "including",
+          "start": 5.36,
+          "end": 5.4,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 5.4,
+          "end": 5.66,
+          "match": "exact"
+        },
+        {
+          "word": "superseded",
+          "start": 5.66,
+          "end": 6.2,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.2,
+      "end": 7.04,
+      "text": "VPN guide,",
+      "words": [
+        {
+          "word": "VPN",
+          "start": 6.2,
+          "end": 6.48,
+          "match": "exact"
+        },
+        {
+          "word": "guide,",
+          "start": 6.48,
+          "end": 7.04,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.68,
+      "end": 9.0,
+      "text": "a conflicting MFA note,",
+      "words": [
+        {
+          "word": "a",
+          "start": 7.68,
+          "end": 7.72,
+          "match": "exact"
+        },
+        {
+          "word": "conflicting",
+          "start": 7.72,
+          "end": 8.06,
+          "match": "exact"
+        },
+        {
+          "word": "MFA",
+          "start": 8.06,
+          "end": 8.62,
+          "match": "exact"
+        },
+        {
+          "word": "note,",
+          "start": 8.62,
+          "end": 9.0,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 9.6,
+      "end": 10.52,
+      "text": "and a restricted HR",
+      "words": [
+        {
+          "word": "and",
+          "start": 9.6,
+          "end": 9.68,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 9.68,
+          "end": 9.76,
+          "match": "exact"
+        },
+        {
+          "word": "restricted",
+          "start": 9.76,
+          "end": 10.08,
+          "match": "exact"
+        },
+        {
+          "word": "HR",
+          "start": 10.08,
+          "end": 10.52,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 10.52,
+      "end": 10.92,
+      "text": "note.",
+      "words": [
+        {
+          "word": "note.",
+          "start": 10.52,
+          "end": 10.92,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 11.8,
+      "end": 12.72,
+      "text": "The governed inventory",
+      "words": [
+        {
+          "word": "The",
+          "start": 11.8,
+          "end": 11.88,
+          "match": "exact"
+        },
+        {
+          "word": "governed",
+          "start": 11.88,
+          "end": 12.1,
+          "match": "exact"
+        },
+        {
+          "word": "inventory",
+          "start": 12.1,
+          "end": 12.72,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 12.72,
+      "end": 13.38,
+      "text": "reads status,",
+      "words": [
+        {
+          "word": "reads",
+          "start": 12.72,
+          "end": 13.0,
+          "match": "exact"
+        },
+        {
+          "word": "status,",
+          "start": 13.0,
+          "end": 13.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 14.28,
+      "end": 14.68,
+      "text": "effective date,",
+      "words": [
+        {
+          "word": "effective",
+          "start": 14.28,
+          "end": 14.32,
+          "match": "exact"
+        },
+        {
+          "word": "date,",
+          "start": 14.32,
+          "end": 14.68,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 14.68,
+      "end": 15.4,
+      "text": "and access.",
+      "words": [
+        {
+          "word": "and",
+          "start": 14.68,
+          "end": 15.1,
+          "match": "exact"
+        },
+        {
+          "word": "access.",
+          "start": 15.1,
+          "end": 15.4,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 16.0,
+      "end": 16.8,
+      "text": "It holds back four",
+      "words": [
+        {
+          "word": "It",
+          "start": 16.0,
+          "end": 16.06,
+          "match": "exact"
+        },
+        {
+          "word": "holds",
+          "start": 16.06,
+          "end": 16.22,
+          "match": "exact"
+        },
+        {
+          "word": "back",
+          "start": 16.22,
+          "end": 16.52,
+          "match": "exact"
+        },
+        {
+          "word": "four",
+          "start": 16.52,
+          "end": 16.8,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 16.8,
+      "end": 18.06,
+      "text": "documents and leaves two",
+      "words": [
+        {
+          "word": "documents",
+          "start": 16.8,
+          "end": 17.14,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 17.14,
+          "end": 17.58,
+          "match": "exact"
+        },
+        {
+          "word": "leaves",
+          "start": 17.58,
+          "end": 17.74,
+          "match": "exact"
+        },
+        {
+          "word": "two",
+          "start": 17.74,
+          "end": 18.06,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 18.06,
+      "end": 18.78,
+      "text": "current employee",
+      "words": [
+        {
+          "word": "current",
+          "start": 18.06,
+          "end": 18.3,
+          "match": "exact"
+        },
+        {
+          "word": "employee",
+          "start": 18.3,
+          "end": 18.78,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "start": 18.78,
+      "end": 19.56,
+      "text": "documents eligible.",
+      "words": [
+        {
+          "word": "documents",
+          "start": 18.78,
+          "end": 19.34,
+          "match": "exact"
+        },
+        {
+          "word": "eligible.",
+          "start": 19.34,
+          "end": 19.56,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

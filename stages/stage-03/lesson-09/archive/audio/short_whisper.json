@@ -1,0 +1,377 @@
+{
+  "text": " The inventory marked every help desk document current and visible to employees, including a superseded VPN guide, a conflicting MFA note and a restricted HR note. The governed inventory reads status, effective date and access. It holds back four documents and leaves two current employee documents eligible.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 10.94,
+      "text": "The inventory marked every help desk document current and visible to employees, including a superseded VPN guide, a conflicting MFA note and a restricted HR note.",
+      "tokens": [
+        50363,
+        383,
+        13184,
+        7498,
+        790,
+        1037,
+        6915,
+        3188,
+        1459,
+        290,
+        7424,
+        284,
+        4409,
+        11,
+        1390,
+        257,
+        22754,
+        15395,
+        21669,
+        5698,
+        11,
+        257,
+        24916,
+        337,
+        7708,
+        3465,
+        290,
+        257,
+        10770,
+        15172,
+        3465,
+        13,
+        50938
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19715523719787598,
+      "compression_ratio": 1.535,
+      "no_speech_prob": 0.007070368155837059,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.9397140145301819
+        },
+        {
+          "word": " inventory",
+          "start": 0.36,
+          "end": 0.66,
+          "probability": 0.942805826663971
+        },
+        {
+          "word": " marked",
+          "start": 0.66,
+          "end": 1.1,
+          "probability": 0.7215375304222107
+        },
+        {
+          "word": " every",
+          "start": 1.1,
+          "end": 1.58,
+          "probability": 0.876781165599823
+        },
+        {
+          "word": " help",
+          "start": 1.58,
+          "end": 1.84,
+          "probability": 0.6201633810997009
+        },
+        {
+          "word": " desk",
+          "start": 1.84,
+          "end": 2.08,
+          "probability": 0.7114306092262268
+        },
+        {
+          "word": " document",
+          "start": 2.08,
+          "end": 2.58,
+          "probability": 0.9827698469161987
+        },
+        {
+          "word": " current",
+          "start": 2.58,
+          "end": 2.92,
+          "probability": 0.9361928105354309
+        },
+        {
+          "word": " and",
+          "start": 2.92,
+          "end": 3.4,
+          "probability": 0.9734706878662109
+        },
+        {
+          "word": " visible",
+          "start": 3.4,
+          "end": 3.66,
+          "probability": 0.9976112842559814
+        },
+        {
+          "word": " to",
+          "start": 3.66,
+          "end": 4.0,
+          "probability": 0.9985741376876831
+        },
+        {
+          "word": " employees,",
+          "start": 4.0,
+          "end": 4.44,
+          "probability": 0.9885696768760681
+        },
+        {
+          "word": " including",
+          "start": 5.36,
+          "end": 5.38,
+          "probability": 0.9970635771751404
+        },
+        {
+          "word": " a",
+          "start": 5.38,
+          "end": 5.66,
+          "probability": 0.970811665058136
+        },
+        {
+          "word": " superseded",
+          "start": 5.66,
+          "end": 6.2,
+          "probability": 0.935426265001297
+        },
+        {
+          "word": " VPN",
+          "start": 6.2,
+          "end": 6.48,
+          "probability": 0.9852324724197388
+        },
+        {
+          "word": " guide,",
+          "start": 6.48,
+          "end": 7.04,
+          "probability": 0.938867449760437
+        },
+        {
+          "word": " a",
+          "start": 7.68,
+          "end": 7.68,
+          "probability": 0.9854405522346497
+        },
+        {
+          "word": " conflicting",
+          "start": 7.68,
+          "end": 8.08,
+          "probability": 0.9984958171844482
+        },
+        {
+          "word": " MFA",
+          "start": 8.08,
+          "end": 8.62,
+          "probability": 0.9805548191070557
+        },
+        {
+          "word": " note",
+          "start": 8.62,
+          "end": 9.0,
+          "probability": 0.8492096662521362
+        },
+        {
+          "word": " and",
+          "start": 9.0,
+          "end": 9.66,
+          "probability": 0.5558285117149353
+        },
+        {
+          "word": " a",
+          "start": 9.66,
+          "end": 9.76,
+          "probability": 0.9778944253921509
+        },
+        {
+          "word": " restricted",
+          "start": 9.76,
+          "end": 10.06,
+          "probability": 0.9927008152008057
+        },
+        {
+          "word": " HR",
+          "start": 10.06,
+          "end": 10.52,
+          "probability": 0.9835274815559387
+        },
+        {
+          "word": " note.",
+          "start": 10.52,
+          "end": 10.94,
+          "probability": 0.9755697250366211
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 11.78,
+      "end": 19.56,
+      "text": "The governed inventory reads status, effective date and access. It holds back four documents and leaves two current employee documents eligible.",
+      "tokens": [
+        50938,
+        383,
+        21825,
+        13184,
+        9743,
+        3722,
+        11,
+        4050,
+        3128,
+        290,
+        1895,
+        13,
+        632,
+        6622,
+        736,
+        1440,
+        4963,
+        290,
+        5667,
+        734,
+        1459,
+        6538,
+        4963,
+        8867,
+        13,
+        51363
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19715523719787598,
+      "compression_ratio": 1.535,
+      "no_speech_prob": 0.007070368155837059,
+      "words": [
+        {
+          "word": " The",
+          "start": 11.78,
+          "end": 11.88,
+          "probability": 0.9912707805633545
+        },
+        {
+          "word": " governed",
+          "start": 11.88,
+          "end": 12.1,
+          "probability": 0.9016921520233154
+        },
+        {
+          "word": " inventory",
+          "start": 12.1,
+          "end": 12.7,
+          "probability": 0.978578507900238
+        },
+        {
+          "word": " reads",
+          "start": 12.7,
+          "end": 13.0,
+          "probability": 0.8719979524612427
+        },
+        {
+          "word": " status,",
+          "start": 13.0,
+          "end": 13.38,
+          "probability": 0.9142937660217285
+        },
+        {
+          "word": " effective",
+          "start": 14.26,
+          "end": 14.26,
+          "probability": 0.9823408126831055
+        },
+        {
+          "word": " date",
+          "start": 14.26,
+          "end": 14.68,
+          "probability": 0.9728701710700989
+        },
+        {
+          "word": " and",
+          "start": 14.68,
+          "end": 15.12,
+          "probability": 0.8451820015907288
+        },
+        {
+          "word": " access.",
+          "start": 15.12,
+          "end": 15.4,
+          "probability": 0.9941638112068176
+        },
+        {
+          "word": " It",
+          "start": 16.02,
+          "end": 16.06,
+          "probability": 0.9905933737754822
+        },
+        {
+          "word": " holds",
+          "start": 16.06,
+          "end": 16.22,
+          "probability": 0.9947212934494019
+        },
+        {
+          "word": " back",
+          "start": 16.22,
+          "end": 16.52,
+          "probability": 0.991612434387207
+        },
+        {
+          "word": " four",
+          "start": 16.52,
+          "end": 16.8,
+          "probability": 0.7662578821182251
+        },
+        {
+          "word": " documents",
+          "start": 16.8,
+          "end": 17.14,
+          "probability": 0.9985878467559814
+        },
+        {
+          "word": " and",
+          "start": 17.14,
+          "end": 17.6,
+          "probability": 0.9812852144241333
+        },
+        {
+          "word": " leaves",
+          "start": 17.6,
+          "end": 17.74,
+          "probability": 0.9730657339096069
+        },
+        {
+          "word": " two",
+          "start": 17.74,
+          "end": 18.06,
+          "probability": 0.9936648607254028
+        },
+        {
+          "word": " current",
+          "start": 18.06,
+          "end": 18.3,
+          "probability": 0.9596450924873352
+        },
+        {
+          "word": " employee",
+          "start": 18.3,
+          "end": 18.78,
+          "probability": 0.9764494895935059
+        },
+        {
+          "word": " documents",
+          "start": 18.78,
+          "end": 19.32,
+          "probability": 0.9972098469734192
+        },
+        {
+          "word": " eligible.",
+          "start": 19.32,
+          "end": 19.56,
+          "probability": 0.9868946075439453
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

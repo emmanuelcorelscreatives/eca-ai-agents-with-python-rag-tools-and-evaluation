@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 48,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Library Shelf Is Not a Governance Decision",
+   "accent": "Governance",
+   "accent_color": "cyan",
+   "subtitle": "The card in the cover says status, date, and who may borrow"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "shelf",
+   "icon": "lucide:library",
+   "color": "cyan",
+   "label": "Library Shelf",
+   "sublabel": "Every book is physically present",
+   "t_in": -1,
+   "x": 960,
+   "y": 330,
+   "w": 720,
+   "h": 180
+  },
+  {
+   "id": "old",
+   "icon": "lucide:file-clock",
+   "color": "orange",
+   "label": "Old Edition",
+   "sublabel": "Superseded, still on the shelf",
+   "t_in": 8,
+   "x": 360,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "staff",
+   "icon": "lucide:lock",
+   "color": "red",
+   "label": "Staff Only",
+   "sublabel": "Present, but not for this reader",
+   "t_in": 18,
+   "x": 1000,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "blank",
+   "icon": "lucide:file-question",
+   "color": "orange",
+   "label": "Missing Card",
+   "sublabel": "Not permission to guess",
+   "t_in": 28,
+   "x": 1640,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "shelf",
+   "to": "old",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 8.2
+  },
+  {
+   "from": "shelf",
+   "to": "staff",
+   "type": "straight",
+   "color": "red",
+   "t_in": 18.2
+  },
+  {
+   "from": "shelf",
+   "to": "blank",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 28.2
+  }
+ ]
+}

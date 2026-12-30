@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 66,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 9: Corpus Governance",
+   "accent": "Governance",
+   "accent_color": "cyan",
+   "subtitle": "Status, effective date, and access decide what retrieval may use"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l8",
+   "icon": "lucide:refresh-cw",
+   "color": "cyan",
+   "label": "Lesson 8 Model Boundary",
+   "sublabel": "Valid JSON is not always true",
+   "t_in": -1,
+   "x": 520,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "l9",
+   "icon": "lucide:library",
+   "color": "orange",
+   "label": "Lesson 9 Corpus Inventory",
+   "sublabel": "Stage 3 starts here",
+   "t_in": 8,
+   "x": 1420,
+   "y": 340,
+   "w": 720,
+   "h": 180
+  },
+  {
+   "id": "st",
+   "icon": "lucide:file-clock",
+   "color": "orange",
+   "label": "Status",
+   "sublabel": "Current, superseded, conflicting",
+   "t_in": 18,
+   "x": 360,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "dt",
+   "icon": "lucide:calendar",
+   "color": "cyan",
+   "label": "Effective Date",
+   "sublabel": "When that status began",
+   "t_in": 28,
+   "x": 1000,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  },
+  {
+   "id": "ac",
+   "icon": "lucide:lock",
+   "color": "red",
+   "label": "Access Label",
+   "sublabel": "Who may see the document",
+   "t_in": 38,
+   "x": 1640,
+   "y": 760,
+   "w": 560,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "l8",
+   "to": "l9",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 8.2
+  },
+  {
+   "from": "l9",
+   "to": "st",
+   "type": "curve",
+   "color": "orange",
+   "t_in": 18.2
+  },
+  {
+   "from": "l9",
+   "to": "dt",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 28.2
+  },
+  {
+   "from": "l9",
+   "to": "ac",
+   "type": "curve",
+   "color": "red",
+   "t_in": 38.2
+  }
+ ]
+}

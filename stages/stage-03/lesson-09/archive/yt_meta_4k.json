@@ -1,0 +1,19 @@
+{
+  "title": "AI Agents with Python 2027 \u2014 Lesson 9: Corpus Governance & Access Metadata",
+  "description": "Lesson 9 of AI Agents with Python 2027: RAG, Tools & Evaluation starts Stage 3, Document Governance, Ingestion and Chunking. It inventories messy help-desk documents, stale policies, conflicts, and access-control metadata. A naive inventory marks every file current and employee-visible. The governed inventory reads status, effective date, and access, holds back superseded, conflicting, restricted, and incomplete documents, and leaves two current employee documents eligible.\n\nChapters:\n0:00 Cold open: every document marked current\n0:57 Welcome and what you will build\n2:01 Failure first: the naive inventory\n3:09 The library shelf analogy\n3:55 Design: read the header, then decide eligibility\n5:02 Reading the header, line by line\n5:58 Eligibility rules, line by line\n7:06 The governed inventory\n8:28 Stale policy and conflict\n9:38 Pause and predict\n9:59 Restricted, missing, and eligible views\n11:08 pytest: 10 offline checks\n12:17 Production reality check\n12:57 Recap\n13:55 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.",
+  "tags": [
+    "ai agents with python 2027",
+    "corpus governance",
+    "rag",
+    "access control",
+    "python",
+    "pytest",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson09.srt",
+  "pinned_comment": "Have you ever retrieved a stale policy, a conflicting note, or a restricted document because the folder listing treated every file as current? Share how you inventory document status and access."
+}

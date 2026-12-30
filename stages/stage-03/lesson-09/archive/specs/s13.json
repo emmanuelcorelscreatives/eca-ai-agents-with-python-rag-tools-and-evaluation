@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 44,
+ "auto_sfx": true,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Reality",
+   "accent_color": "cyan",
+   "subtitle": "An inventory is only as reliable as the metadata people maintain"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rev",
+   "icon": "lucide:refresh-cw",
+   "color": "cyan",
+   "label": "Review on Change",
+   "sublabel": "A current label can go stale",
+   "t_in": -1,
+   "x": 400,
+   "y": 400,
+   "w": 620,
+   "h": 190
+  },
+  {
+   "id": "keep",
+   "icon": "lucide:scroll-text",
+   "color": "orange",
+   "label": "Keep the Reasons",
+   "sublabel": "Do not delete the old file",
+   "t_in": 10,
+   "x": 1280,
+   "y": 400,
+   "w": 640,
+   "h": 190
+  },
+  {
+   "id": "enf",
+   "icon": "lucide:lock",
+   "color": "red",
+   "label": "Enforce at Retrieval",
+   "sublabel": "A label is not enforcement",
+   "t_in": 20,
+   "x": 400,
+   "y": 820,
+   "w": 640,
+   "h": 190
+  },
+  {
+   "id": "own",
+   "icon": "lucide:user-check",
+   "color": "green",
+   "label": "Conflict Needs an Owner",
+   "sublabel": "Hold the note until decided",
+   "t_in": 30,
+   "x": 1280,
+   "y": 820,
+   "w": 680,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "rev",
+   "to": "keep",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 10.2
+  },
+  {
+   "from": "rev",
+   "to": "enf",
+   "type": "straight",
+   "color": "red",
+   "t_in": 20.2
+  },
+  {
+   "from": "keep",
+   "to": "own",
+   "type": "curve",
+   "color": "green",
+   "t_in": 30.2
+  }
+ ]
+}

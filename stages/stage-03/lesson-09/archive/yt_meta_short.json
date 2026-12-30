@@ -1,0 +1,15 @@
+{
+  "title": "Every Document Marked Current? Read Status and Access (2027)",
+  "description": "The inventory marked every help desk document current and visible to employees, including a superseded VPN guide, a conflicting MFA note, and a restricted HR note. The governed inventory reads status, effective date, and access. It holds back four documents and leaves two current employee documents eligible.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #rag #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rag",
+    "corpus governance"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Does your document inventory check status, effective date, and access before retrieval? Tell us below."
+}

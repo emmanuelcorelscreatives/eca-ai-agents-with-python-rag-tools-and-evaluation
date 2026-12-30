@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 9 Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 10mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9pt; color: #111827; line-height: 1.28; }
+h1 { font-size: 16pt; color: #0b3b8c; margin: 0 0 2px; }
+.sub { color: #475569; margin-bottom: 8px; }
+h2 { font-size: 12pt; color: #0f4c81; margin: 7px 0 3px; border-bottom: 1.5px solid #cbd5e1; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+code, pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
+pre { background: #f6f8fb; border: 1px solid #d6dee8; border-radius: 5px; padding: 6px 8px; margin: 4px 0; }
+</style></head><body>
+<h1>Lesson 9 Cheat Sheet: Corpus Governance, Stale Policies, Conflicts &amp; Access Labels</h1>
+<div class="sub">AI Agents with Python 2027: RAG, Tools &amp; Evaluation · Emmanuel Corels Academy · Stage 3, Lesson 9</div>
+
+<h2>Library card: read the labels</h2>
+<table>
+<tr><th>Label</th><th>Meaning</th><th>Inventory action</th></tr>
+<tr><td>Status</td><td>Current, superseded, or conflicting</td><td>Hold back superseded and conflicting documents, and name the reason.</td></tr>
+<tr><td>Effective date</td><td>When that status began</td><td>A missing date is recorded as missing, not guessed.</td></tr>
+<tr><td>Access</td><td>Who may see the document</td><td>An <code>hr</code> label is held back from employee retrieval.</td></tr>
+</table>
+
+<h2>Commands</h2>
+<pre>cd stages/stage-03/lesson-09
+uv sync
+uv run python naive/naive_inventory.py
+uv run python -m corpus_inventory.demo --view all
+uv run python -m corpus_inventory.demo --view stale
+uv run python -m corpus_inventory.demo --view conflicts
+uv run python -m corpus_inventory.demo --view restricted
+uv run python -m corpus_inventory.demo --view missing
+uv run python -m corpus_inventory.demo --view eligible
+uv run pytest -v</pre>
+
+<h2>What the demos print</h2>
+<table>
+<tr><th>View</th><th>Result</th></tr>
+<tr><td>Naive inventory</td><td>All 6 files: <code>NAIVE INCLUDE</code> with <code>status=current access=employee</code></td></tr>
+<tr><td>All</td><td><code>eligible for employee retrieval: 2</code> and <code>held back: 4</code></td></tr>
+<tr><td>Stale</td><td><code>HOLD VPN-GUIDE-2024</code>: superseded by VPN-POLICY-2027</td></tr>
+<tr><td>Conflicts</td><td><code>CONFLICT: MFA-NOTE-2025 disagrees with VPN-POLICY-2027</code></td></tr>
+<tr><td>Restricted</td><td><code>HOLD HR-NOTE-RESTRICTED</code>: restricted to hr</td></tr>
+<tr><td>Missing</td><td><code>HOLD PRINTER-NOTE-DRAFT</code>: missing effective_date, status, access</td></tr>
+<tr><td>Eligible</td><td><code>VPN-POLICY-2027</code> and <code>WIFI-GUIDE-2027</code></td></tr>
+<tr><td>pytest</td><td><code>10 passed</code></td></tr>
+</table>
+
+<h2>Eligibility rule</h2>
+<p>A document is eligible only when no hold reason applies, status is <code>current</code>, and access is <code>employee</code>. Held-back files stay in the corpus, with the reason recorded.</p>
+
+<h2>Production note</h2>
+<p>Review the inventory when a policy changes. Keep held-back reasons instead of deleting the old file. An access label is not enforcement at retrieval time. A conflict stays held back until an owner records which source wins.</p>
+</body></html>

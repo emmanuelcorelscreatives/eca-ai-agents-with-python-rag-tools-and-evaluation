@@ -1,0 +1,111 @@
+{
+  "master_duration": 847.537,
+  "short_duration": 20.339,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: every document marked current",
+      "start": 0.0,
+      "end": 57.279,
+      "duration": 57.279
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and what you will build",
+      "start": 57.279,
+      "end": 121.272,
+      "duration": 63.993
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the naive inventory",
+      "start": 121.272,
+      "end": 189.731,
+      "duration": 68.46
+    },
+    {
+      "id": "s04",
+      "title": "The library shelf analogy",
+      "start": 189.731,
+      "end": 235.491,
+      "duration": 45.759
+    },
+    {
+      "id": "s05",
+      "title": "Design: read the header, then decide eligibility",
+      "start": 235.491,
+      "end": 302.67,
+      "duration": 67.18
+    },
+    {
+      "id": "s06",
+      "title": "Reading the header, line by line",
+      "start": 302.67,
+      "end": 358.669,
+      "duration": 55.999
+    },
+    {
+      "id": "s07",
+      "title": "Eligibility rules, line by line",
+      "start": 358.669,
+      "end": 426.189,
+      "duration": 67.519
+    },
+    {
+      "id": "s08",
+      "title": "The governed inventory",
+      "start": 426.189,
+      "end": 508.728,
+      "duration": 82.54
+    },
+    {
+      "id": "s09",
+      "title": "Stale policy and conflict",
+      "start": 508.728,
+      "end": 578.468,
+      "duration": 69.74
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict",
+      "start": 578.468,
+      "end": 599.907,
+      "duration": 21.439
+    },
+    {
+      "id": "s11",
+      "title": "Restricted, missing, and eligible views",
+      "start": 599.907,
+      "end": 668.706,
+      "duration": 68.799
+    },
+    {
+      "id": "s12",
+      "title": "pytest: 10 offline checks",
+      "start": 668.706,
+      "end": 737.166,
+      "duration": 68.46
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "start": 737.166,
+      "end": 777.805,
+      "duration": 40.639
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "start": 777.805,
+      "end": 835.398,
+      "duration": 57.593
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "start": 835.398,
+      "end": 847.537,
+      "duration": 12.14
+    }
+  ]
+}

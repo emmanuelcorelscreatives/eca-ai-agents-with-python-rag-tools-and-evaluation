@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8 and 9. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -23,6 +23,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 7: Strict Structured Outputs with Pydantic v2: Designing Answer, Citation & Ticket Schemas](#lesson-7-strict-structured-outputs-with-pydantic-v2-designing-answer-citation--ticket-schemas)
 - [Lesson 8: Handling Refusals, Truncation, Validation Retries & Separating Valid JSON from True Content](#lesson-8-handling-refusals-truncation-validation-retries--separating-valid-json-from-true-content)
 - [Lesson 9: Corpus Governance: Inventorying Messy Docs, Stale Policies, Conflicts & Access-Control Metadata](#lesson-9-corpus-governance-inventorying-messy-docs-stale-policies-conflicts--access-control-metadata)
+- [Lesson 10: Clean Extraction from PDF, Markdown, HTML & Tables While Preserving Headings & Provenance](#lesson-10-clean-extraction-from-pdf-markdown-html--tables-while-preserving-headings--provenance)
 
 ## Environment Setup
 
@@ -3867,3 +3868,365 @@ tests/test_inventory.py::test_wifi_guide_is_eligible PASSED              [100%]
 | PRINTER-NOTE-DRAFT | Included as current and employee-visible | Held back: missing effective_date, status, access |
 | VPN-POLICY-2027 | Included | Eligible: current employee document |
 | WIFI-GUIDE-2027 | Included | Eligible: current employee document |
+
+## Lesson 10: Clean Extraction from PDF, Markdown, HTML & Tables While Preserving Headings & Provenance
+
+Folder: `stages/stage-03/lesson-10/`
+
+Lesson 9 inventoried the corpus and held back stale, conflicting, restricted, and unlabeled documents. This lesson extracts the documents that remain. The naive extractor flattens markdown, HTML, PDF, and table sources into plain lines and drops the heading path and the source location. The governed extractors return blocks. Each block keeps the source file, the kind, the heading path, the line or page, and the text.
+
+### Setup
+
+```bash
+cd stages/stage-03/lesson-10
+uv sync
+```
+
+### Failure first: the naive extractor
+
+```python
+  1  """Failure-first extraction: flatten every source into plain lines and drop headings and locations."""
+  2  
+  3  import re
+  4  import subprocess
+  5  from pathlib import Path
+  6  
+  7  SOURCES = Path("sources")
+  8  
+  9  
+ 10  def flatten(text: str) -> list[str]:
+ 11      text = re.sub(r"<[^>]+>", " ", text)
+ 12      lines = []
+ 13      for raw in text.splitlines():
+ 14          line = raw.strip().lstrip("#").strip()
+ 15          if not line or set(line) <= {"|", "-", ":", " "}:
+ 16              continue
+ 17          line = line.replace("|", " ")
+ 18          line = re.sub(r"\s+", " ", line).strip()
+ 19          if line:
+ 20              lines.append(line)
+ 21      return lines
+ 22  
+ 23  
+ 24  def main() -> None:
+ 25      files = sorted(p for p in SOURCES.iterdir() if p.suffix in {".md", ".html", ".pdf"})
+ 26      print(f"files: {len(files)}")
+ 27      for path in files:
+ 28          if path.suffix == ".pdf":
+ 29              text = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], text=True)
+ 30          else:
+ 31              text = path.read_text(encoding="utf-8")
+ 32          lines = flatten(text)
+ 33          print(f"NAIVE {path.name}: {len(lines)} lines, headings dropped, source locations dropped")
+ 34          for line in lines:
+ 35              print(f"  {line}")
+ 36      print("NAIVE RESULT: extracted text has no heading path and no source location")
+ 37  
+ 38  
+ 39  if __name__ == "__main__":
+ 40      main()
+```
+
+The naive script reads every markdown, HTML, and PDF file in `sources`. For a PDF it calls `pdftotext`. Then `flatten` removes HTML tags, strips leading hash marks, and drops table pipes. It prints each remaining line and says that headings and source locations were dropped.
+
+```bash
+uv run python naive/naive_extract.py
+ls sources
+```
+
+```text
+files: 4
+NAIVE printer-queue.md: 6 lines, headings dropped, source locations dropped
+  Printer Queue Guide
+  Use this table when a print job does not leave the queue.
+  Queue Actions
+  Symptom Action
+  Queued job Cancel that job
+  Stuck spooler Restart the print spooler
+NAIVE vpn-client-handbook.pdf: 7 lines, headings dropped, source locations dropped
+  VPN Client Handbook
+  Install the current VPN client before the first connection.
+  Install
+  Download the signed client from the internal software catalog.
+  Connect
+  Open the client, choose vpn.examplecorp.local, and approve the multi-factor
+  prompt.
+NAIVE vpn-policy.md: 6 lines, headings dropped, source locations dropped
+  VPN Policy 2027
+  Employees connect through the VPN gateway.
+  Split Tunneling
+  Split tunneling is disabled for every VPN connection.
+  Multi-Factor Authentication
+  Multi-factor authentication is required for every VPN connection.
+NAIVE wifi-guide.html: 6 lines, headings dropped, source locations dropped
+  WiFi Guide 2027
+  Connect to the office wireless network with your employee account.
+  Office Network
+  The office network requires the employee password and device certificate.
+  Guest Network
+  The guest network is for visitors and does not reach internal systems.
+NAIVE RESULT: extracted text has no heading path and no source location
+```
+
+Four files are extracted. The printer table becomes `Symptom Action`, then `Queued job Cancel that job`. The PDF sentence is split after `multi-factor`. The last line says the extracted text has no heading path and no source location.
+
+### What a block stores
+
+```python
+ 11  def _block(source, kind, heading_path, location, text):
+ 12      return {
+ 13          "source": source,
+ 14          "kind": kind,
+ 15          "heading_path": heading_path,
+ 16          "location": location,
+ 17          "text": text,
+ 18      }
+```
+
+`_block` returns one dictionary. `source` is the file name. `kind` is `heading`, `paragraph`, or `table`. `heading_path` joins the headings above the block with ` > `. `location` is a line number, a line range, or a page number. `text` is the extracted passage.
+
+### Markdown extraction, line by line
+
+```python
+ 21  def extract_markdown(path: Path) -> list[dict]:
+ 22      blocks = []
+ 23      headings = []
+ 24      lines = path.read_text(encoding="utf-8").splitlines()
+ 25      i = 0
+ 26      while i < len(lines):
+ 27          line = lines[i]
+ 28          stripped = line.strip()
+ 29          if stripped.startswith("|"):
+ 30              start = i + 1
+ 31              rows = []
+ 32              while i < len(lines) and lines[i].strip().startswith("|"):
+ 33                  cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+ 34                  if not all(set(c) <= {"-", ":", " "} for c in cells):
+ 35                      rows.append(cells)
+ 36                  i += 1
+ 37              end = i
+ 38              header = rows[0]
+ 39              for offset, row in enumerate(rows[1:], start=1):
+ 40                  pairs = "; ".join(f"{h}={v}" for h, v in zip(header, row))
+ 41                  blocks.append(_block(
+ 42                      path.name, "table", " > ".join(headings), f"lines {start}-{end}", pairs
+ 43                  ))
+ 44              continue
+ 45          match = re.match(r"^(#{1,6})\s+(.*)", stripped)
+ 46          if match:
+ 47              level = len(match.group(1))
+ 48              title = match.group(2).strip()
+ 49              headings = headings[: level - 1] + [title]
+ 50              blocks.append(_block(path.name, "heading", " > ".join(headings), f"line {i + 1}", title))
+ 51          elif stripped:
+ 52              blocks.append(_block(path.name, "paragraph", " > ".join(headings), f"line {i + 1}", stripped))
+ 53          i += 1
+ 54      return blocks
+```
+
+`extract_markdown` starts with an empty block list and an empty heading list. It reads the file into lines and walks them with an index. If a line starts with a pipe, the extractor treats it as a table. It records the start line, collects the rows, and skips the separator row made of dashes. The first kept row is the header. Each later row becomes `column=value` pairs, joined by semicolons. The location is `lines start-end`.
+
+If a line starts with hash marks, the number of hash marks is the level. The heading list is cut to the parent headings and the new title is appended. That is how `Split Tunneling` becomes `VPN Policy 2027 > Split Tunneling`. A normal non-empty line is a paragraph under the current heading path, and its location is `line`, then the line number.
+
+### HTML extraction, line by line
+
+```python
+ 57  class _HtmlBlocks(HTMLParser):
+ 58      def __init__(self, source: str):
+ 59          super().__init__()
+ 60          self.source = source
+ 61          self.headings = []
+ 62          self.blocks = []
+ 63          self._tag = None
+ 64          self._buf = []
+ 65          self._start_line = None
+ 66  
+ 67      def handle_starttag(self, tag, attrs):
+ 68          if tag in {"h1", "h2", "h3", "p", "td", "th"}:
+ 69              self._tag = tag
+ 70              self._buf = []
+ 71              self._start_line = self.getpos()[0]
+ 72  
+ 73      def handle_data(self, data):
+ 74          if self._tag:
+ 75              self._buf.append(data)
+ 76  
+ 77      def handle_endtag(self, tag):
+ 78          if tag != self._tag:
+ 79              return
+ 80          text = re.sub(r"\s+", " ", "".join(self._buf)).strip()
+ 81          location = f"line {self._start_line}"
+ 82          if tag in {"h1", "h2", "h3"} and text:
+ 83              level = int(tag[1])
+ 84              self.headings = self.headings[: level - 1] + [text]
+ 85              self.blocks.append(_block(self.source, "heading", " > ".join(self.headings), location, text))
+ 86          elif tag == "p" and text:
+ 87              self.blocks.append(_block(self.source, "paragraph", " > ".join(self.headings), location, text))
+ 88          self._tag = None
+ 89          self._buf = []
+ 90  
+ 91  
+ 92  def extract_html(path: Path) -> list[dict]:
+ 93      parser = _HtmlBlocks(path.name)
+ 94      parser.feed(path.read_text(encoding="utf-8"))
+ 95      return parser.blocks
+```
+
+HTML uses the standard library parser. When an `h1`, `h2`, `h3`, or `p` tag starts, the parser remembers the tag and the line where it started. When that tag ends, the text is collapsed to single spaces. A heading updates the heading path the same way markdown does, using the number in the tag. A paragraph keeps the current heading path. The location is `line`, then the line where the tag started.
+
+### PDF extraction, line by line
+
+```python
+ 98  def extract_pdf(path: Path) -> list[dict]:
+ 99      text = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], text=True)
+100      pages = text.split("\f")
+101      blocks = []
+102      headings = []
+103      known_headings = {"VPN Client Handbook": 1, "Install": 2, "Connect": 2}
+104      for page_no, page in enumerate(pages, start=1):
+105          pending = None
+106          for raw in page.splitlines():
+107              line = raw.strip()
+108              if not line:
+109                  continue
+110              if line in known_headings:
+111                  if pending:
+112                      blocks.append(pending)
+113                      pending = None
+114                  level = known_headings[line]
+115                  headings = headings[: level - 1] + [line]
+116                  blocks.append(_block(path.name, "heading", " > ".join(headings), f"page {page_no}", line))
+117                  continue
+118              if pending and not pending["text"].endswith((".", ":", "?", "!")):
+119                  pending["text"] = pending["text"] + " " + line
+120              else:
+121                  if pending:
+122                      blocks.append(pending)
+123                  pending = _block(path.name, "paragraph", " > ".join(headings), f"page {page_no}", line)
+124          if pending:
+125              blocks.append(pending)
+126      return blocks
+```
+
+PDF extraction runs `pdftotext` with `-layout`, then splits the text on the form feed, which is the page break. Page numbers start at 1. The handbook headings are `VPN Client Handbook`, `Install`, and `Connect`. A heading updates the path and records `page`, then the page number. If a paragraph does not end with a period, colon, question mark, or exclamation mark, the next line is joined to it. That joins `approved the multi-factor` and `prompt.` into one sentence on page 2.
+
+### Governed extraction views
+
+```bash
+uv run python -m doc_extract.demo --view all
+uv run python -m doc_extract.demo --view markdown
+uv run python -m doc_extract.demo --view html
+uv run python -m doc_extract.demo --view pdf
+uv run python -m doc_extract.demo --view table
+uv run pytest -v
+```
+
+```text
+blocks: 23
+HEADING printer-queue.md | heading=Printer Queue Guide | line 1 | Printer Queue Guide
+PARAGRAPH printer-queue.md | heading=Printer Queue Guide | line 3 | Use this table when a print job does not leave the queue.
+HEADING printer-queue.md | heading=Printer Queue Guide > Queue Actions | line 5 | Queue Actions
+TABLE printer-queue.md | heading=Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Queued job; Action=Cancel that job
+TABLE printer-queue.md | heading=Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Stuck spooler; Action=Restart the print spooler
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook | page 1 | VPN Client Handbook
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook | page 1 | Install the current VPN client before the first connection.
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook > Install | page 1 | Install
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook > Install | page 1 | Download the signed client from the internal software catalog.
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook > Connect | page 2 | Connect
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook > Connect | page 2 | Open the client, choose vpn.examplecorp.local, and approve the multi-factor prompt.
+HEADING vpn-policy.md | heading=VPN Policy 2027 | line 1 | VPN Policy 2027
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 | line 3 | Employees connect through the VPN gateway.
+HEADING vpn-policy.md | heading=VPN Policy 2027 > Split Tunneling | line 5 | Split Tunneling
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 > Split Tunneling | line 7 | Split tunneling is disabled for every VPN connection.
+HEADING vpn-policy.md | heading=VPN Policy 2027 > Multi-Factor Authentication | line 9 | Multi-Factor Authentication
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 > Multi-Factor Authentication | line 11 | Multi-factor authentication is required for every VPN connection.
+HEADING wifi-guide.html | heading=WiFi Guide 2027 | line 4 | WiFi Guide 2027
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 | line 5 | Connect to the office wireless network with your employee account.
+HEADING wifi-guide.html | heading=WiFi Guide 2027 > Office Network | line 6 | Office Network
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 > Office Network | line 7 | The office network requires the employee password and device certificate.
+HEADING wifi-guide.html | heading=WiFi Guide 2027 > Guest Network | line 8 | Guest Network
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 > Guest Network | line 9 | The guest network is for visitors and does not reach internal systems.
+```
+
+The full extraction prints 23 blocks. Every block names its source, its heading path, and its location.
+
+```text
+blocks: 9
+HEADING printer-queue.md | heading=Printer Queue Guide | line 1 | Printer Queue Guide
+PARAGRAPH printer-queue.md | heading=Printer Queue Guide | line 3 | Use this table when a print job does not leave the queue.
+HEADING printer-queue.md | heading=Printer Queue Guide > Queue Actions | line 5 | Queue Actions
+HEADING vpn-policy.md | heading=VPN Policy 2027 | line 1 | VPN Policy 2027
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 | line 3 | Employees connect through the VPN gateway.
+HEADING vpn-policy.md | heading=VPN Policy 2027 > Split Tunneling | line 5 | Split Tunneling
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 > Split Tunneling | line 7 | Split tunneling is disabled for every VPN connection.
+HEADING vpn-policy.md | heading=VPN Policy 2027 > Multi-Factor Authentication | line 9 | Multi-Factor Authentication
+PARAGRAPH vpn-policy.md | heading=VPN Policy 2027 > Multi-Factor Authentication | line 11 | Multi-factor authentication is required for every VPN connection.
+```
+
+The markdown view keeps the printer guide headings and paragraphs, and it leaves table rows for the table view. `vpn-policy.md` keeps line 7 for the split tunneling sentence, under `VPN Policy 2027 > Split Tunneling`.
+
+```text
+blocks: 6
+HEADING wifi-guide.html | heading=WiFi Guide 2027 | line 4 | WiFi Guide 2027
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 | line 5 | Connect to the office wireless network with your employee account.
+HEADING wifi-guide.html | heading=WiFi Guide 2027 > Office Network | line 6 | Office Network
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 > Office Network | line 7 | The office network requires the employee password and device certificate.
+HEADING wifi-guide.html | heading=WiFi Guide 2027 > Guest Network | line 8 | Guest Network
+PARAGRAPH wifi-guide.html | heading=WiFi Guide 2027 > Guest Network | line 9 | The guest network is for visitors and does not reach internal systems.
+```
+
+`wifi-guide.html` keeps line 9 for the guest network sentence, under `WiFi Guide 2027 > Guest Network`. The HTML tags are gone from the text, but the heading path and the line remain.
+
+```text
+blocks: 6
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook | page 1 | VPN Client Handbook
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook | page 1 | Install the current VPN client before the first connection.
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook > Install | page 1 | Install
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook > Install | page 1 | Download the signed client from the internal software catalog.
+HEADING vpn-client-handbook.pdf | heading=VPN Client Handbook > Connect | page 2 | Connect
+PARAGRAPH vpn-client-handbook.pdf | heading=VPN Client Handbook > Connect | page 2 | Open the client, choose vpn.examplecorp.local, and approve the multi-factor prompt.
+```
+
+`vpn-client-handbook.pdf` keeps page 1 for install and page 2 for connect. The connection sentence is on page 2, and it is one sentence again.
+
+```text
+blocks: 2
+TABLE printer-queue.md | heading=Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Queued job; Action=Cancel that job
+TABLE printer-queue.md | heading=Printer Queue Guide > Queue Actions | lines 7-10 | Symptom=Stuck spooler; Action=Restart the print spooler
+```
+
+Both table rows are under `Printer Queue Guide > Queue Actions`, and both locations are `lines 7-10`. The column names stay attached to the values.
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-03/lesson-10/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-03/lesson-10
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_extract.py::test_four_sources_are_present PASSED              [ 10%]
+tests/test_extract.py::test_markdown_keeps_heading_path_and_line PASSED  [ 20%]
+tests/test_extract.py::test_markdown_mfa_heading_path PASSED             [ 30%]
+tests/test_extract.py::test_html_keeps_heading_path_and_line PASSED      [ 40%]
+tests/test_extract.py::test_pdf_keeps_page_and_heading_path PASSED       [ 50%]
+tests/test_extract.py::test_pdf_page_one_install_section PASSED          [ 60%]
+tests/test_extract.py::test_table_rows_keep_columns_and_heading PASSED   [ 70%]
+tests/test_extract.py::test_every_block_has_heading_and_location PASSED  [ 80%]
+tests/test_extract.py::test_all_view_has_twenty_three_blocks PASSED      [ 90%]
+tests/test_extract.py::test_sources_name_the_file PASSED                 [100%]
+
+============================== 10 passed in 0.13s ==============================
+```
+
+Ten checks pass. They lock the heading path and the source location, so a later change cannot quietly flatten them away.
+
+### Naive extraction vs. governed extraction
+
+| Source | Naive extractor | Governed extractor |
+|---|---|---|
+| vpn-policy.md | Plain lines, headings dropped | Split tunneling sentence keeps `VPN Policy 2027 > Split Tunneling` and line 7 |
+| wifi-guide.html | Tags stripped, headings dropped | Guest network sentence keeps `WiFi Guide 2027 > Guest Network` and line 9 |
+| vpn-client-handbook.pdf | Sentence split after multi-factor, page dropped | Connection sentence rejoined and kept on page 2 |
+| printer-queue.md | Column names separated from values | Each row keeps `symptom=...; action=...` and lines 7-10 |

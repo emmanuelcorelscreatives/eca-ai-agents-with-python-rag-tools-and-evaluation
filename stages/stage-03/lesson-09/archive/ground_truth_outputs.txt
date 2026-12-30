@@ -1,0 +1,219 @@
+===== c01 =====
+$ uv run python naive/naive_inventory.py
+files: 6
+NAIVE INCLUDE HR-NOTE-RESTRICTED.md: status=current access=employee
+NAIVE INCLUDE MFA-NOTE-2025.md: status=current access=employee
+NAIVE INCLUDE PRINTER-NOTE-DRAFT.md: status=current access=employee
+NAIVE INCLUDE VPN-GUIDE-2024.md: status=current access=employee
+NAIVE INCLUDE VPN-POLICY-2027.md: status=current access=employee
+NAIVE INCLUDE WIFI-GUIDE-2027.md: status=current access=employee
+NAIVE RESULT: every document is treated as current and employee-visible
+
+===== c02 =====
+$ ls corpus
+HR-NOTE-RESTRICTED.md
+MFA-NOTE-2025.md
+PRINTER-NOTE-DRAFT.md
+VPN-GUIDE-2024.md
+VPN-POLICY-2027.md
+WIFI-GUIDE-2027.md
+
+===== c03 =====
+$ nl -ba naive/naive_inventory.py
+     1	"""Failure-first inventory: every file is treated as current and visible to employees."""
+     2	
+     3	from pathlib import Path
+     4	
+     5	CORPUS = Path("corpus")
+     6	
+     7	
+     8	def main() -> None:
+     9	    files = sorted(CORPUS.glob("*.md"))
+    10	    print(f"files: {len(files)}")
+    11	    for path in files:
+    12	        print(f"NAIVE INCLUDE {path.name}: status=current access=employee")
+    13	    print("NAIVE RESULT: every document is treated as current and employee-visible")
+    14	
+    15	
+    16	if __name__ == "__main__":
+    17	    main()
+
+===== c04 =====
+$ nl -ba corpus/VPN-GUIDE-2024.md
+     1	---
+     2	doc_id: VPN-GUIDE-2024
+     3	title: VPN Setup Guide (2024 edition)
+     4	version: 2024.1
+     5	effective_date: 2024-02-12
+     6	status: superseded
+     7	superseded_by: VPN-POLICY-2027
+     8	access: employee
+     9	---
+    10	
+    11	To connect to the company VPN, install the legacy VPN client and connect to vpn.examplecorp.local. Split tunneling is allowed on the VPN. Multi-factor authentication is optional for VPN connections.
+
+===== c05 =====
+$ nl -ba src/corpus_inventory/parse.py | sed -n "1,27p"
+     1	"""Read the metadata header at the top of each corpus document."""
+     2	
+     3	from pathlib import Path
+     4	
+     5	CORPUS = Path("corpus")
+     6	REQUIRED = ("doc_id", "title", "version", "effective_date", "status", "access")
+     7	
+     8	
+     9	def parse_document(path: Path) -> dict:
+    10	    text = path.read_text(encoding="utf-8")
+    11	    meta = {"file": path.name}
+    12	    if not text.startswith("---"):
+    13	        meta["body"] = text
+    14	        return meta
+    15	    parts = text.split("---", 2)
+    16	    header = parts[1]
+    17	    meta["body"] = parts[2].strip() if len(parts) > 2 else ""
+    18	    for line in header.splitlines():
+    19	        if ":" not in line:
+    20	            continue
+    21	        key, value = line.split(":", 1)
+    22	        meta[key.strip()] = value.strip()
+    23	    return meta
+    24	
+    25	
+    26	def load_corpus(folder: Path = CORPUS) -> list[dict]:
+    27	    return [parse_document(path) for path in sorted(folder.glob("*.md"))]
+
+===== c06 =====
+$ nl -ba src/corpus_inventory/inventory.py | sed -n "8,35p"
+     8	def missing_fields(doc: dict) -> list[str]:
+     9	    return [field for field in REQUIRED if not doc.get(field)]
+    10	
+    11	
+    12	def classify(doc: dict) -> dict:
+    13	    missing = missing_fields(doc)
+    14	    status = doc.get("status") or "missing"
+    15	    access = doc.get("access") or "missing"
+    16	    reasons = []
+    17	    if missing:
+    18	        reasons.append("missing " + ", ".join(missing))
+    19	    if status == "superseded":
+    20	        reasons.append(f"superseded by {doc.get('superseded_by') or 'unknown'}")
+    21	    if status == "conflicting":
+    22	        reasons.append("conflicts with a current policy")
+    23	    if access == "hr":
+    24	        reasons.append("restricted to hr")
+    25	    eligible = not reasons and status == "current" and access == "employee"
+    26	    return {
+    27	        "doc_id": doc.get("doc_id") or doc["file"],
+    28	        "file": doc["file"],
+    29	        "status": status,
+    30	        "effective_date": doc.get("effective_date") or "missing",
+    31	        "access": access,
+    32	        "superseded_by": doc.get("superseded_by") or "",
+    33	        "eligible_for_employee": eligible,
+    34	        "reasons": reasons,
+    35	    }
+
+===== c07 =====
+$ uv run python -m corpus_inventory.demo --view all
+documents: 6
+HOLD HR-NOTE-RESTRICTED: status=current effective_date=2027-02-01 access=hr | restricted to hr
+HOLD MFA-NOTE-2025: status=conflicting effective_date=2025-06-01 access=employee | conflicts with a current policy
+HOLD PRINTER-NOTE-DRAFT: status=missing effective_date=missing access=missing | missing effective_date, status, access
+HOLD VPN-GUIDE-2024: status=superseded effective_date=2024-02-12 access=employee | superseded by VPN-POLICY-2027
+ELIGIBLE VPN-POLICY-2027: status=current effective_date=2027-01-08 access=employee | current employee document
+ELIGIBLE WIFI-GUIDE-2027: status=current effective_date=2027-01-15 access=employee | current employee document
+eligible for employee retrieval: 2
+held back: 4
+
+===== c08 =====
+$ uv run python -m corpus_inventory.demo --view stale
+documents: 1
+HOLD VPN-GUIDE-2024: status=superseded effective_date=2024-02-12 access=employee | superseded by VPN-POLICY-2027
+
+===== c09 =====
+$ uv run python -m corpus_inventory.demo --view conflicts
+CONFLICT: MFA-NOTE-2025 disagrees with VPN-POLICY-2027
+documents: 1
+HOLD MFA-NOTE-2025: status=conflicting effective_date=2025-06-01 access=employee | conflicts with a current policy
+
+===== c10 =====
+$ uv run python -m corpus_inventory.demo --view restricted
+documents: 1
+HOLD HR-NOTE-RESTRICTED: status=current effective_date=2027-02-01 access=hr | restricted to hr
+
+===== c11 =====
+$ uv run python -m corpus_inventory.demo --view missing
+documents: 1
+HOLD PRINTER-NOTE-DRAFT: status=missing effective_date=missing access=missing | missing effective_date, status, access
+
+===== c12 =====
+$ uv run python -m corpus_inventory.demo --view eligible
+documents: 2
+ELIGIBLE VPN-POLICY-2027: status=current effective_date=2027-01-08 access=employee | current employee document
+ELIGIBLE WIFI-GUIDE-2027: status=current effective_date=2027-01-15 access=employee | current employee document
+
+===== c13 =====
+$ uv run pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/ai-agents-2027/repo/stages/stage-03/lesson-09/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/ai-agents-2027/repo/stages/stage-03/lesson-09
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 10 items
+
+tests/test_inventory.py::test_corpus_has_six_documents PASSED            [ 10%]
+tests/test_inventory.py::test_header_keeps_status_date_and_access PASSED [ 20%]
+tests/test_inventory.py::test_superseded_guide_is_held_back PASSED       [ 30%]
+tests/test_inventory.py::test_conflicting_note_is_held_back PASSED       [ 40%]
+tests/test_inventory.py::test_conflict_pair_is_recorded PASSED           [ 50%]
+tests/test_inventory.py::test_hr_note_is_restricted PASSED               [ 60%]
+tests/test_inventory.py::test_missing_metadata_is_held_back PASSED       [ 70%]
+tests/test_inventory.py::test_only_two_documents_are_eligible_for_employees PASSED [ 80%]
+tests/test_inventory.py::test_current_employee_policy_is_eligible PASSED [ 90%]
+tests/test_inventory.py::test_wifi_guide_is_eligible PASSED              [100%]
+
+============================== 10 passed in 0.02s ==============================
+
+===== c14 =====
+$ nl -ba corpus/MFA-NOTE-2025.md
+     1	---
+     2	doc_id: MFA-NOTE-2025
+     3	title: Office Network MFA Note (2025)
+     4	version: 2025.2
+     5	effective_date: 2025-06-01
+     6	status: conflicting
+     7	superseded_by: 
+     8	access: employee
+     9	---
+    10	
+    11	Multi-factor authentication is required only for administrators. Standard employees may skip MFA on trusted office networks, including when they connect to the VPN from the office.
+
+===== c15 =====
+$ nl -ba corpus/HR-NOTE-RESTRICTED.md
+     1	---
+     2	doc_id: HR-NOTE-RESTRICTED
+     3	title: HR Restricted Note: Contractor VPN Exceptions
+     4	version: 2027.1
+     5	effective_date: 2027-02-01
+     6	status: current
+     7	superseded_by: 
+     8	access: hr
+     9	---
+    10	
+    11	Restricted HR note: contractor VPN exceptions are approved only by HR under case HR-4419. Do not share this note with general employees.
+
+===== c16 =====
+$ nl -ba corpus/PRINTER-NOTE-DRAFT.md
+     1	---
+     2	doc_id: PRINTER-NOTE-DRAFT
+     3	title: Printer Queue Note
+     4	version: draft
+     5	effective_date:
+     6	status:
+     7	superseded_by:
+     8	access:
+     9	---
+    10	
+    11	If a print job stays queued, cancel that job and restart the print spooler.
+

@@ -15,6 +15,7 @@ The 2027 rebuild plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md): 10 stages,
 - [Stage 2, Lesson 7: Strict Structured Outputs with Pydantic v2: Designing Answer, Citation & Ticket Schemas](stages/stage-02/lesson-07/README.md) — validated answer, citation and ticket models, and [Lesson 7 cheat sheet](stages/stage-02/lesson-07/Lesson_07_Cheat_Sheet.pdf)
 - [Stage 2, Lesson 8: Handling Refusals, Truncation, Validation Retries & Separating Valid JSON from True Content](stages/stage-02/lesson-08/README.md) — retry loop that stops on refusals, retries truncation and validation failures, and rejects well-formed but wrong citations, and [Lesson 8 cheat sheet](stages/stage-02/lesson-08/Lesson_08_Cheat_Sheet.pdf)
 - [Stage 3, Lesson 9: Corpus Governance: Inventorying Messy Docs, Stale Policies, Conflicts & Access-Control Metadata](stages/stage-03/lesson-09/README.md) — corpus inventory with status, effective date and access labels, and [Lesson 9 cheat sheet](stages/stage-03/lesson-09/Lesson_09_Cheat_Sheet.pdf)
+- [Stage 3, Lesson 10: Clean Extraction from PDF, Markdown, HTML & Tables While Preserving Headings & Provenance](stages/stage-03/lesson-10/README.md) — extractors that keep the heading path and the line or page, and [Lesson 10 cheat sheet](stages/stage-03/lesson-10/Lesson_10_Cheat_Sheet.pdf)
 
 
 Emmanuel Corels Academy
