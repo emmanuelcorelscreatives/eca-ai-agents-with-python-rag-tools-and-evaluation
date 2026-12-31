@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "id": "refund-window",
+      "question": "Can I get a refund for order A-1042?",
+      "expected": "yes, within 30 days"
+    },
+    {
+      "id": "late-refund",
+      "question": "Can I get a refund after 45 days?",
+      "expected": "no, the window is 30 days"
+    },
+    {
+      "id": "shipping",
+      "question": "Is shipping refunded on order A-1042?",
+      "expected": "no, shipping is not refunded"
+    },
+    {
+      "id": "store-credit",
+      "question": "Can I choose store credit instead?",
+      "expected": "yes, store credit is allowed"
+    }
+  ],
+  "baseline": {
+    "name": "prompt-a",
+    "answers": {
+      "refund-window": "yes, within 30 days",
+      "late-refund": "no, the window is 30 days",
+      "shipping": "no, shipping is not refunded",
+      "store-credit": "yes, store credit is allowed"
+    }
+  },
+  "candidate": {
+    "name": "prompt-b",
+    "answers": {
+      "refund-window": "yes, within 30 days",
+      "late-refund": "yes, a refund is still allowed",
+      "shipping": "no, shipping is not refunded",
+      "store-credit": "yes, store credit is allowed"
+    }
+  },
+  "cached_answers": {
+    "refund-window": "yes, within 30 days"
+  }
+}

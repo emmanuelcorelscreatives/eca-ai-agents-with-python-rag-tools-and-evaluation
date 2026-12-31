@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40 and 41. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41 and 42. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -55,6 +55,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 39: Agent Trajectory & Tool/Argument Correctness in DeepEval (Plan Adherence)](#lesson-39-agent-trajectory--toolargument-correctness-in-deepeval-plan-adherence)
 - [Lesson 40: OpenTelemetry GenAI Tracing & PII-Safe Sanitized Logs](#lesson-40-opentelemetry-genai-tracing--pii-safe-sanitized-logs)
 - [Lesson 41: Latency & Token Cost Budgets and Prompt Caching](#lesson-41-latency--token-cost-budgets-and-prompt-caching)
+- [Lesson 42: CI Quality Gates, Prompt/Model A/B Regression Testing & Graceful Degradation Under API Outages](#lesson-42-ci-quality-gates-promptmodel-ab-regression-testing--graceful-degradation-under-api-outages)
 
 ## Environment Setup
 
@@ -13417,3 +13418,276 @@ Six tests passed. They lock the four run ids and the two budgets, the cold cost 
 ### Production mapping
 
 A run can pass the cost budget and still miss the latency budget. A run can pass the latency budget and still miss the cost budget. Keep the two checks separate, and require both before you call the run within budget. Prompt caching lowers the price of the shared prefix only when the prefix matches. This lab uses fixed token counts, fixed latencies, and fixed lab rates. Measure the tokens and the latency you actually observe, and compare them with the budget you wrote down.
+
+## Lesson 42: CI Quality Gates, Prompt/Model A/B Regression Testing & Graceful Degradation Under API Outages
+
+Folder: `stages/stage-09/lesson-42/`
+
+This lesson finishes Stage 9. Lesson 41 checked latency and token cost budgets. Lesson 42 compares prompt A with prompt B, blocks the candidate when it regresses, and returns a cached answer when the primary model API is unavailable.
+
+The lab is local, deterministic, and offline. The answers are recorded. No model API is called.
+
+### Baseline and candidate
+
+```bash
+cd stages/stage-09/lesson-42
+uv sync
+uv run python -m gate_lab.demo --case baseline
+uv run python -m gate_lab.demo --case candidate
+```
+
+```text
+VARIANT: prompt-a
+PASSED: 4 / 4
+SCORE: 1.00
+CASE refund-window: pass true | answer: yes, within 30 days
+CASE late-refund: pass true | answer: no, the window is 30 days
+CASE shipping: pass true | answer: no, shipping is not refunded
+CASE store-credit: pass true | answer: yes, store credit is allowed
+```
+
+Prompt A passed 4 of 4 and scored 1.00.
+
+```text
+VARIANT: prompt-b
+PASSED: 3 / 4
+SCORE: 0.75
+CASE refund-window: pass true | answer: yes, within 30 days
+CASE late-refund: pass false | answer: yes, a refund is still allowed
+CASE shipping: pass true | answer: no, shipping is not refunded
+CASE store-credit: pass true | answer: yes, store credit is allowed
+```
+
+Prompt B passed 3 of 4 and scored 0.75. Late refund fails, with the answer yes, a refund is still allowed.
+
+### Scoring a prompt, line by line
+
+```python
+  1  """Score recorded prompt answers against the expected refund answers."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  import json
+  6  from pathlib import Path
+  7  
+  8  DATA = Path(__file__).resolve().parents[2] / "data" / "eval_cases.json"
+  9  
+ 10  
+ 11  def load_cases() -> dict:
+ 12      return json.loads(DATA.read_text())
+ 13  
+ 14  
+ 15  def normalize(text: str) -> str:
+ 16      return " ".join(text.lower().split())
+ 17  
+ 18  
+ 19  def score_variant(variant: dict, cases: list[dict]) -> dict:
+ 20      rows = []
+ 21      passed = 0
+ 22      for case in cases:
+ 23          answer = variant["answers"][case["id"]]
+ 24          ok = normalize(answer) == normalize(case["expected"])
+ 25          passed += int(ok)
+ 26          rows.append({
+ 27              "id": case["id"],
+ 28              "expected": case["expected"],
+ 29              "answer": answer,
+ 30              "pass": ok,
+ 31          })
+ 32      total = len(cases)
+ 33      return {
+ 34          "name": variant["name"],
+ 35          "passed": passed,
+ 36          "total": total,
+ 37          "score": round(passed / total, 2),
+ 38          "rows": rows,
+ 39      }
+```
+
+Line 11 defines load_cases, which reads data/eval_cases.json. Line 15 defines normalize. Line 16 lowercases the text and collapses repeated spaces. Line 19 defines score_variant. Line 23 reads the variant answer for that case id. Line 24 marks the case correct only when the normalized answer equals the normalized expected answer. Line 25 adds 1 when the case passed. Line 37 rounds the score to 2 decimal places.
+
+### The regression gate, line by line
+
+```python
+  1  """Compare prompt A and prompt B, and block the candidate when it regresses."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  from gate_lab.score import load_cases, score_variant
+  6  
+  7  
+  8  def compare() -> dict:
+  9      data = load_cases()
+ 10      baseline = score_variant(data["baseline"], data["cases"])
+ 11      candidate = score_variant(data["candidate"], data["cases"])
+ 12      regressions = []
+ 13      for base_row, cand_row in zip(baseline["rows"], candidate["rows"]):
+ 14          if base_row["pass"] and not cand_row["pass"]:
+ 15              regressions.append(cand_row["id"])
+ 16      blocked = candidate["score"] < baseline["score"]
+ 17      return {
+ 18          "baseline": baseline,
+ 19          "candidate": candidate,
+ 20          "regressions": regressions,
+ 21          "blocked": blocked,
+ 22          "exit_code": 1 if blocked else 0,
+ 23      }
+```
+
+Line 8 defines compare. Line 10 scores the baseline. Line 11 scores the candidate. Line 14 checks whether the baseline passed and the candidate failed. Line 15 adds that case id to the regressions. Line 16 sets blocked when the candidate score is lower than the baseline score. Line 22 sets the exit code to 1 when blocked is true, and to 0 otherwise.
+
+### Compare and the CI gate
+
+```bash
+uv run python -m gate_lab.demo --case compare
+uv run python -m gate_lab.demo --case gate; echo EXIT:$?
+```
+
+```text
+BASELINE prompt-a: 4 / 4 score 1.00
+CANDIDATE prompt-b: 3 / 4 score 0.75
+REGRESSIONS: late-refund
+BLOCKED: true
+```
+
+```text
+BASELINE prompt-a: 4 / 4 score 1.00
+CANDIDATE prompt-b: 3 / 4 score 0.75
+REGRESSIONS: late-refund
+BLOCKED: true
+CI GATE: FAIL
+CI GATE EXIT CODE: 1
+EXIT:1
+```
+
+The regression is late-refund. The CI gate prints FAIL and exits with code 1.
+
+### API outage and the cached fallback, line by line
+
+```python
+  1  """Answer from a cached reply when the primary model API is unavailable."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  
+  6  class ApiOutage(Exception):
+  7      pass
+  8  
+  9  
+ 10  def primary_answer(case_id: str, outage: bool) -> str:
+ 11      if outage:
+ 12          raise ApiOutage("primary model API unavailable")
+ 13      return "yes, within 30 days"
+ 14  
+ 15  
+ 16  def answer_with_fallback(case_id: str, cached: dict, outage: bool) -> dict:
+ 17      try:
+ 18          answer = primary_answer(case_id, outage)
+ 19          return {"status": "ok", "source": "primary", "answer": answer}
+ 20      except ApiOutage:
+ 21          if case_id not in cached:
+ 22              return {"status": "failed", "source": "none", "answer": ""}
+ 23          return {"status": "degraded", "source": "cache", "answer": cached[case_id]}
+```
+
+Line 6 defines ApiOutage. Line 11 checks the outage flag. Line 12 raises ApiOutage. Line 16 defines answer_with_fallback. Line 20 catches ApiOutage. Line 22 returns status failed if there is no cached answer. Line 23 returns status degraded, source cache, and the cached answer.
+
+```bash
+uv run python -m gate_lab.demo --case outage; echo EXIT:$?
+uv run python -m gate_lab.demo --case fallback
+```
+
+```text
+PRIMARY API: unavailable
+ERROR: primary model API unavailable
+FALLBACK USED: false
+EXIT:1
+```
+
+```text
+PRIMARY API: unavailable
+STATUS: degraded
+SOURCE: cache
+ANSWER: yes, within 30 days
+FALLBACK USED: true
+```
+
+Without a fallback, the outage exits with code 1. With the fallback, the status is degraded, the source is cache, and the answer is yes, within 30 days.
+
+### Pytest locks
+
+```bash
+uv run pytest -q
+```
+
+```text
+......                                                                   [100%]
+6 passed in 0.03s
+```
+
+```python
+  1  from gate_lab.fallback import ApiOutage, answer_with_fallback, primary_answer
+  2  from gate_lab.gate import compare
+  3  from gate_lab.score import load_cases, score_variant
+  4  
+  5  
+  6  def test_baseline_prompt_a_passes_all_four_cases():
+  7      data = load_cases()
+  8      scored = score_variant(data["baseline"], data["cases"])
+  9      assert scored["name"] == "prompt-a"
+ 10      assert scored["passed"] == 4
+ 11      assert scored["score"] == 1.0
+ 12  
+ 13  
+ 14  def test_candidate_prompt_b_fails_the_late_refund_case():
+ 15      data = load_cases()
+ 16      scored = score_variant(data["candidate"], data["cases"])
+ 17      assert scored["name"] == "prompt-b"
+ 18      assert scored["passed"] == 3
+ 19      assert scored["score"] == 0.75
+ 20      failed = [row["id"] for row in scored["rows"] if not row["pass"]]
+ 21      assert failed == ["late-refund"]
+ 22  
+ 23  
+ 24  def test_ci_gate_blocks_the_candidate_regression():
+ 25      result = compare()
+ 26      assert result["regressions"] == ["late-refund"]
+ 27      assert result["blocked"] is True
+ 28      assert result["exit_code"] == 1
+ 29  
+ 30  
+ 31  def test_equal_scores_do_not_block():
+ 32      data = load_cases()
+ 33      same = dict(data["baseline"])
+ 34      baseline = score_variant(data["baseline"], data["cases"])
+ 35      candidate = score_variant(same, data["cases"])
+ 36      assert candidate["score"] == baseline["score"]
+ 37      assert not (candidate["score"] < baseline["score"])
+ 38  
+ 39  
+ 40  def test_primary_outage_raises_without_a_fallback():
+ 41      try:
+ 42          primary_answer("refund-window", outage=True)
+ 43      except ApiOutage as exc:
+ 44          assert str(exc) == "primary model API unavailable"
+ 45      else:
+ 46          raise AssertionError("expected ApiOutage")
+ 47  
+ 48  
+ 49  def test_fallback_returns_the_cached_answer_during_an_outage():
+ 50      data = load_cases()
+ 51      result = answer_with_fallback("refund-window", data["cached_answers"], outage=True)
+ 52      assert result["status"] == "degraded"
+ 53      assert result["source"] == "cache"
+ 54      assert result["answer"] == "yes, within 30 days"
+```
+
+Six tests passed. They lock the baseline score of 1.0, the candidate score of 0.75, the late-refund regression, the exit code 1, equal scores that do not block, the outage error, and the cached fallback.
+
+### Stage 9 mini-challenge
+
+The challenge is in `challenge/README.md`, and the solution is in `solution/README.md`. Add a damaged-item case that prompt B answers incorrectly, and confirm that the gate still fails.
+
+### Production mapping
+
+A candidate can keep most answers correct and still regress one important case. Compare the candidate with the baseline on the same cases, and block the change when the score drops. A fallback keeps a cached answer available during an outage, but that answer is degraded.
