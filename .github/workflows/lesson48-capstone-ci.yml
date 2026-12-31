@@ -1,0 +1,36 @@
+name: Lesson 48 Capstone CI (DeepEval + Promptfoo + Pytest)
+
+on:
+  push:
+    paths:
+      - "stages/stage-10/lesson-48/**"
+  pull_request:
+    paths:
+      - "stages/stage-10/lesson-48/**"
+
+jobs:
+  capstone-release-gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: stages/stage-10/lesson-48
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Python dependencies
+        run: uv sync
+      - name: Run unit & release-gate tests
+        run: uv run pytest -q
+      - name: Run real DeepEval deterministic suite
+        env:
+          DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+        run: uv run deepeval test run tests/test_deepeval_suite.py
+      - name: Run real Promptfoo red-team & regression suite
+        env:
+          PROMPTFOO_DISABLE_TELEMETRY: "1"
+        run: npx --yes promptfoo@0.128.0 eval --no-cache
+      - name: Verify unified CI GO/NO-GO release gate
+        run: uv run python -m capstone_pilot.demo --case runbook

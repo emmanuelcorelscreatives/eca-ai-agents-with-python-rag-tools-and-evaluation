@@ -14494,15 +14494,16 @@ uv run pytest -q
 
 ## Lesson 48: Capstone Part 3 — Full DeepEval + Promptfoo CI Suite, OpenTelemetry Traces & Pilot Runbook (2027)
 
-**Lab folder:** `stages/stage-10/lesson-48/` (package `capstone_pilot`)
+**Lab folder:** `stages/stage-10/lesson-48/` (package `capstone_pilot`)  
+**CI workflow:** `.github/workflows/lesson48-capstone-ci.yml`
 
 ### Commands
 ```bash
 cd stages/stage-10/lesson-48
 uv sync
 uv run python -m capstone_pilot.naive
-uv run python -m capstone_pilot.demo --case eval
-uv run python -m capstone_pilot.demo --case promptfoo
+DEEPEVAL_TELEMETRY_OPT_OUT=YES uv run deepeval test run tests/test_deepeval_suite.py
+PROMPTFOO_DISABLE_TELEMETRY=1 npx --yes promptfoo@0.128.0 eval --no-cache
 uv run python -m capstone_pilot.demo --case trace
 uv run python -m capstone_pilot.demo --case runbook
 uv run pytest -q
@@ -14510,7 +14511,7 @@ uv run pytest -q
 
 ### Line-by-Line Explanation
 - **`src/capstone_pilot/telemetry.py`:** Uses real `opentelemetry-api` and `opentelemetry-sdk` (`TracerProvider`, `SimpleSpanProcessor`, `InMemorySpanExporter`). Runs `scrub_pii()` before setting span attributes so customer emails become `[REDACTED_EMAIL]`. Short-circuits prompt-injection inputs at `guard.input` so `mcp.search_kb` and `hitl.check` never execute.
-- **`src/capstone_pilot/eval_suite.py`:** Runs three golden `EvalCase` scenarios (`E1` damaged laptop `ORD-8821`, `E2` 30-day refund window, `E3` damaged monitor `ORD-9150`) and verifies citation presence, expected `ticket_action`, and inline `[POL-...]` grounding against `min_score = 0.90`.
-- **`promptfooconfig.yaml` & `src/capstone_pilot/promptfoo_runner.py`:** Declarative YAML red-team and regression suite asserting prompt-injection blocking, HITL approval on damaged hardware, and zero raw PII in exported OpenTelemetry spans.
-- **`PILOT_RUNBOOK.md` & `src/capstone_pilot/ci_gate.py`:** Locks Go / No-Go release gates, pilot scope (<= 25 opt-in users), and rollback triggers, returning `decision: "GO"` only when DeepEval, Promptfoo, OpenTelemetry, and the runbook all pass.
-- **`tests/test_capstone_pilot.py`:** 6 deterministic pytest checks locking all four release pillars.
+- **`src/capstone_pilot/eval_suite.py` & `tests/test_deepeval_suite.py`:** Uses real `deepeval==4.3.7` (`LLMTestCase`, `assert_test`, and offline deterministic `BaseMetric` subclasses `CitationGroundingMetric` and `TicketActionMetric`) so CI stays fast, repeatable, and requires no paid LLM judge model.
+- **`promptfooconfig.yaml` & `src/capstone_pilot/promptfoo_provider.py`:** Real `promptfoo@0.128.0` config invoking our local `exec:uv run python -m capstone_pilot.promptfoo_provider` with `contains`, `not-contains`, and `javascript` offline assertions blocking prompt injection, enforcing HITL approval on damaged hardware, and proving zero raw PII appears in OpenTelemetry spans.
+- **`PILOT_RUNBOOK.md`, `src/capstone_pilot/ci_gate.py` & `.github/workflows/lesson48-capstone-ci.yml`:** Locks Go / No-Go release gates, pilot scope (<= 25 opt-in users), rollback triggers, and automated GitHub Actions CI running `pytest`, `deepeval test run`, and `npx --yes promptfoo@0.128.0 eval --no-cache`.
+- **`tests/test_capstone_pilot.py` & `tests/test_deepeval_suite.py`:** 9 passing pytest checks locking all four production release pillars.

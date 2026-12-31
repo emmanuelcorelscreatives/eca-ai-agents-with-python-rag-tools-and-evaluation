@@ -1,9 +1,10 @@
 [project]
 name = "capstone-pilot"
 version = "0.1.0"
-description = "Lesson 48: Capstone Part 3 - DeepEval + Promptfoo CI Suite, OpenTelemetry Traces & Pilot Runbook"
+description = "Lesson 48: Capstone Part 3 - Real DeepEval + Promptfoo CI Suite, OpenTelemetry Traces & Pilot Runbook"
 requires-python = ">=3.11"
 dependencies = [
+    "deepeval==4.3.7",
     "opentelemetry-api>=1.28.0",
     "opentelemetry-sdk>=1.28.0",
     "pydantic>=2.9.0",
