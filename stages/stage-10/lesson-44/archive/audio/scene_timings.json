@@ -1,0 +1,118 @@
+{
+  "master_duration": 690.403,
+  "short_duration": 20.653,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: four requests, and nothing said no",
+      "start": 0.0,
+      "end": 25.906,
+      "duration": 25.906
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 25.906,
+      "end": 87.025,
+      "duration": 61.119
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the unprotected burst",
+      "start": 87.025,
+      "end": 120.611,
+      "duration": 33.586
+    },
+    {
+      "id": "s04",
+      "title": "A ticket window and a fuse box",
+      "start": 120.611,
+      "end": 162.531,
+      "duration": 41.919
+    },
+    {
+      "id": "s05",
+      "title": "Design of the runtime guards",
+      "start": 162.531,
+      "end": 202.83,
+      "duration": 40.3
+    },
+    {
+      "id": "s06",
+      "title": "The token bucket, line by line",
+      "start": 202.83,
+      "end": 254.989,
+      "duration": 52.159
+    },
+    {
+      "id": "s07",
+      "title": "The circuit breaker, line by line",
+      "start": 254.989,
+      "end": 306.182,
+      "duration": 51.193
+    },
+    {
+      "id": "s08",
+      "title": "Retries, backoff, and jitter, line by line",
+      "start": 306.182,
+      "end": 363.461,
+      "duration": 57.279
+    },
+    {
+      "id": "s09",
+      "title": "The protected ask route, line by line",
+      "start": 363.461,
+      "end": 423.927,
+      "duration": 60.466
+    },
+    {
+      "id": "s10",
+      "title": "Rate limits and a separate tenant bucket",
+      "start": 423.927,
+      "end": 471.28,
+      "duration": 47.353
+    },
+    {
+      "id": "s11",
+      "title": "Open circuit, half-open probe, and retry",
+      "start": 471.28,
+      "end": 540.079,
+      "duration": 68.799
+    },
+    {
+      "id": "s12",
+      "title": "Pause and predict the pytest result",
+      "start": 540.079,
+      "end": 557.025,
+      "duration": 16.946
+    },
+    {
+      "id": "s13",
+      "title": "Pytest locks the runtime guards",
+      "start": 557.025,
+      "end": 606.938,
+      "duration": 49.913
+    },
+    {
+      "id": "s14",
+      "title": "Production reality check",
+      "start": 606.938,
+      "end": 645.644,
+      "duration": 38.706
+    },
+    {
+      "id": "s15",
+      "title": "Recap",
+      "start": 645.644,
+      "end": 682.104,
+      "duration": 36.46
+    },
+    {
+      "id": "s16",
+      "title": "Outro",
+      "start": 682.104,
+      "end": 690.403,
+      "duration": 8.3
+    }
+  ]
+}

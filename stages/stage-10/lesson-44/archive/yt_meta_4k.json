@@ -1,0 +1,84 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 44: Rate Limits, Circuit Breakers & Graceful Degradation",
+  "description": "Lesson 44 of AI Agents with Python 2027 continues Stage 10, Restricted Pilot Deployment & End-to-End Capstone. It adds runtime rate limits, circuit breakers, retries, and fallback responses inside the FastAPI service.\n\nFour unprotected requests return status 200. Alpha request 3 returns status 429. Beta still returns status 200. Two failed requests open the circuit, and the blocked request returns please try again shortly with attempts 0. After the cooldown, a half-open probe closes the circuit. The flaky request succeeds on attempt 2 after a delay of 0.25. Six pytest tests passed.\n\nChapters:\n0:00 Cold open: four requests, and nothing said no\n0:25 Welcome and where this lesson sits\n1:27 Failure first: the unprotected burst\n2:00 A ticket window and a fuse box\n2:42 Design of the runtime guards\n3:22 The token bucket, line by line\n4:14 The circuit breaker, line by line\n5:06 Retries, backoff, and jitter, line by line\n6:03 The protected ask route, line by line\n7:03 Rate limits and a separate tenant bucket\n7:51 Open circuit, half-open probe, and retry\n9:00 Pause and predict the pytest result\n9:17 Pytest locks the runtime guards\n10:06 Production reality check\n10:45 Recap\n11:22 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "rate limits",
+    "circuit breaker",
+    "retry backoff",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson44.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: four requests, and nothing said no"
+    },
+    {
+      "start": "0:25",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:27",
+      "title": "Failure first: the unprotected burst"
+    },
+    {
+      "start": "2:00",
+      "title": "A ticket window and a fuse box"
+    },
+    {
+      "start": "2:42",
+      "title": "Design of the runtime guards"
+    },
+    {
+      "start": "3:22",
+      "title": "The token bucket, line by line"
+    },
+    {
+      "start": "4:14",
+      "title": "The circuit breaker, line by line"
+    },
+    {
+      "start": "5:06",
+      "title": "Retries, backoff, and jitter, line by line"
+    },
+    {
+      "start": "6:03",
+      "title": "The protected ask route, line by line"
+    },
+    {
+      "start": "7:03",
+      "title": "Rate limits and a separate tenant bucket"
+    },
+    {
+      "start": "7:51",
+      "title": "Open circuit, half-open probe, and retry"
+    },
+    {
+      "start": "9:00",
+      "title": "Pause and predict the pytest result"
+    },
+    {
+      "start": "9:17",
+      "title": "Pytest locks the runtime guards"
+    },
+    {
+      "start": "10:06",
+      "title": "Production reality check"
+    },
+    {
+      "start": "10:45",
+      "title": "Recap"
+    },
+    {
+      "start": "11:22",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Would you let one tenant spend every model call while a failing dependency keeps getting retried? Share how your service rate-limits and opens the circuit."
+}

@@ -1,0 +1,4 @@
+b10c using display :92
+output 0: size(3840, 2160) pos(0, 0)
+b10c window 3408x2200 at 216,-20 frames=405
+recorded b10c live frames=405

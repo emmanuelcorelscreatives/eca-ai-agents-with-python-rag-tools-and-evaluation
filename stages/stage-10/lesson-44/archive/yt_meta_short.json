@@ -1,0 +1,15 @@
+{
+  "title": "Nothing Said No? Rate Limits and Circuit Breakers for Agents (2027)",
+  "description": "Four refund requests returned status 200, and nothing said no. The third request from alpha returned status 429. Beta still received the refund answer. Two failed requests opened the circuit, and the fallback said please try again shortly. After the cooldown, a probe closed the circuit.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #ratelimits #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "rate limits",
+    "circuit breaker"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you let a burst keep calling a failing model?"
+}

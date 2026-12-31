@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 40,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Five Runtime Guards",
+      "accent": "Design",
+      "accent_color": "cyan",
+      "subtitle": "Tenant limits, breaker states, retries, and fallback"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:ticket",
+      "color": "cyan",
+      "label": "1. Token Bucket",
+      "sublabel": "Capacity 2, refill 1 per second",
+      "t_in": -1,
+      "x": 380,
+      "y": 380,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:ban",
+      "color": "orange",
+      "label": "2. Status 429",
+      "sublabel": "Only the empty tenant waits",
+      "t_in": 8.0,
+      "x": 1080,
+      "y": 380,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:shield-check",
+      "color": "green",
+      "label": "3. Open Circuit",
+      "sublabel": "Two failed requests",
+      "t_in": 16.0,
+      "x": 1660,
+      "y": 380,
+      "w": 600,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:timer",
+      "color": "cyan",
+      "label": "4. Backoff",
+      "sublabel": "0.25 then 0.43 seconds",
+      "t_in": 24.0,
+      "x": 640,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:life-buoy",
+      "color": "orange",
+      "label": "5. Fallback",
+      "sublabel": "Please try again shortly",
+      "t_in": 32.0,
+      "x": 1360,
+      "y": 760,
+      "w": 720,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 24.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 32.2
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "text": " 4 refund requests returned status 200 and nothing said no. The third request from Alpha returns status 429. Beta still received the refund answer. Two failed requests opened the circuit and the fallback said please try again shortly. After the cooldown, a probe closed the circuit.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 4.42,
+      "text": "4 refund requests returned status 200 and nothing said no.",
+      "tokens": [
+        50363,
+        604,
+        12929,
+        7007,
+        4504,
+        3722,
+        939,
+        290,
+        2147,
+        531,
+        645,
+        13,
+        50607
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3572847545146942,
+      "compression_ratio": 1.5875706214689265,
+      "no_speech_prob": 0.010914980433881283,
+      "words": [
+        {
+          "word": " 4",
+          "start": 0.0,
+          "end": 0.5,
+          "probability": 0.31909841299057007
+        },
+        {
+          "word": " refund",
+          "start": 0.5,
+          "end": 0.72,
+          "probability": 0.7666682600975037
+        },
+        {
+          "word": " requests",
+          "start": 0.72,
+          "end": 1.3,
+          "probability": 0.5382140278816223
+        },
+        {
+          "word": " returned",
+          "start": 1.3,
+          "end": 1.66,
+          "probability": 0.8335679769515991
+        },
+        {
+          "word": " status",
+          "start": 1.66,
+          "end": 2.1,
+          "probability": 0.8002883195877075
+        },
+        {
+          "word": " 200",
+          "start": 2.1,
+          "end": 2.58,
+          "probability": 0.9581305384635925
+        },
+        {
+          "word": " and",
+          "start": 2.58,
+          "end": 3.58,
+          "probability": 0.764030933380127
+        },
+        {
+          "word": " nothing",
+          "start": 3.58,
+          "end": 3.84,
+          "probability": 0.9467853307723999
+        },
+        {
+          "word": " said",
+          "start": 3.84,
+          "end": 4.12,
+          "probability": 0.9965274930000305
+        },
+        {
+          "word": " no.",
+          "start": 4.12,
+          "end": 4.42,
+          "probability": 0.8889169692993164
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 5.36,
+      "end": 8.02,
+      "text": "The third request from Alpha returns status 429.",
+      "tokens": [
+        50607,
+        383,
+        2368,
+        2581,
+        422,
+        12995,
+        5860,
+        3722,
+        42313,
+        13,
+        50803
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3572847545146942,
+      "compression_ratio": 1.5875706214689265,
+      "no_speech_prob": 0.010914980433881283,
+      "words": [
+        {
+          "word": " The",
+          "start": 5.36,
+          "end": 5.36,
+          "probability": 0.9468390941619873
+        },
+        {
+          "word": " third",
+          "start": 5.36,
+          "end": 5.58,
+          "probability": 0.6056072115898132
+        },
+        {
+          "word": " request",
+          "start": 5.58,
+          "end": 5.94,
+          "probability": 0.9552584886550903
+        },
+        {
+          "word": " from",
+          "start": 5.94,
+          "end": 6.28,
+          "probability": 0.9948809146881104
+        },
+        {
+          "word": " Alpha",
+          "start": 6.28,
+          "end": 6.56,
+          "probability": 0.5138344168663025
+        },
+        {
+          "word": " returns",
+          "start": 6.56,
+          "end": 6.88,
+          "probability": 0.5405148863792419
+        },
+        {
+          "word": " status",
+          "start": 6.88,
+          "end": 7.42,
+          "probability": 0.9766196608543396
+        },
+        {
+          "word": " 429.",
+          "start": 7.42,
+          "end": 8.02,
+          "probability": 0.7813540697097778
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 9.12,
+      "end": 11.04,
+      "text": "Beta still received the refund answer.",
+      "tokens": [
+        50803,
+        17993,
+        991,
+        2722,
+        262,
+        12929,
+        3280,
+        13,
+        50943
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3572847545146942,
+      "compression_ratio": 1.5875706214689265,
+      "no_speech_prob": 0.010914980433881283,
+      "words": [
+        {
+          "word": " Beta",
+          "start": 9.12,
+          "end": 9.4,
+          "probability": 0.8747177720069885
+        },
+        {
+          "word": " still",
+          "start": 9.4,
+          "end": 9.82,
+          "probability": 0.9791916012763977
+        },
+        {
+          "word": " received",
+          "start": 9.82,
+          "end": 10.04,
+          "probability": 0.8334790468215942
+        },
+        {
+          "word": " the",
+          "start": 10.04,
+          "end": 10.34,
+          "probability": 0.8322688937187195
+        },
+        {
+          "word": " refund",
+          "start": 10.34,
+          "end": 10.48,
+          "probability": 0.9939257502555847
+        },
+        {
+          "word": " answer.",
+          "start": 10.48,
+          "end": 11.04,
+          "probability": 0.9940440058708191
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 12.14,
+      "end": 16.54,
+      "text": "Two failed requests opened the circuit and the fallback said please try again shortly.",
+      "tokens": [
+        50943,
+        4930,
+        4054,
+        7007,
+        4721,
+        262,
+        10349,
+        290,
+        262,
+        2121,
+        1891,
+        531,
+        3387,
+        1949,
+        757,
+        8972,
+        13,
+        51223
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3572847545146942,
+      "compression_ratio": 1.5875706214689265,
+      "no_speech_prob": 0.010914980433881283,
+      "words": [
+        {
+          "word": " Two",
+          "start": 12.14,
+          "end": 12.14,
+          "probability": 0.6047160029411316
+        },
+        {
+          "word": " failed",
+          "start": 12.14,
+          "end": 12.42,
+          "probability": 0.9507574439048767
+        },
+        {
+          "word": " requests",
+          "start": 12.42,
+          "end": 12.76,
+          "probability": 0.9887400269508362
+        },
+        {
+          "word": " opened",
+          "start": 12.76,
+          "end": 13.3,
+          "probability": 0.8709573149681091
+        },
+        {
+          "word": " the",
+          "start": 13.3,
+          "end": 13.48,
+          "probability": 0.9626628160476685
+        },
+        {
+          "word": " circuit",
+          "start": 13.48,
+          "end": 13.74,
+          "probability": 0.9607248306274414
+        },
+        {
+          "word": " and",
+          "start": 13.74,
+          "end": 14.52,
+          "probability": 0.7843648791313171
+        },
+        {
+          "word": " the",
+          "start": 14.52,
+          "end": 14.64,
+          "probability": 0.9550303220748901
+        },
+        {
+          "word": " fallback",
+          "start": 14.64,
+          "end": 15.02,
+          "probability": 0.8462342619895935
+        },
+        {
+          "word": " said",
+          "start": 15.02,
+          "end": 15.34,
+          "probability": 0.9949594736099243
+        },
+        {
+          "word": " please",
+          "start": 15.34,
+          "end": 15.64,
+          "probability": 0.6564182043075562
+        },
+        {
+          "word": " try",
+          "start": 15.64,
+          "end": 15.9,
+          "probability": 0.9938312768936157
+        },
+        {
+          "word": " again",
+          "start": 15.9,
+          "end": 16.18,
+          "probability": 0.9958674907684326
+        },
+        {
+          "word": " shortly.",
+          "start": 16.18,
+          "end": 16.54,
+          "probability": 0.9907971620559692
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 17.66,
+      "end": 19.92,
+      "text": "After the cooldown, a probe closed the circuit.",
+      "tokens": [
+        51223,
+        2293,
+        262,
+        20869,
+        11,
+        257,
+        12774,
+        4838,
+        262,
+        10349,
+        13,
+        51383
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3572847545146942,
+      "compression_ratio": 1.5875706214689265,
+      "no_speech_prob": 0.010914980433881283,
+      "words": [
+        {
+          "word": " After",
+          "start": 17.66,
+          "end": 17.7,
+          "probability": 0.9952580332756042
+        },
+        {
+          "word": " the",
+          "start": 17.7,
+          "end": 17.94,
+          "probability": 0.9927847385406494
+        },
+        {
+          "word": " cooldown,",
+          "start": 17.94,
+          "end": 18.28,
+          "probability": 0.7800952196121216
+        },
+        {
+          "word": " a",
+          "start": 18.86,
+          "end": 18.86,
+          "probability": 0.9780547022819519
+        },
+        {
+          "word": " probe",
+          "start": 18.86,
+          "end": 19.1,
+          "probability": 0.968489408493042
+        },
+        {
+          "word": " closed",
+          "start": 19.1,
+          "end": 19.38,
+          "probability": 0.9957860112190247
+        },
+        {
+          "word": " the",
+          "start": 19.38,
+          "end": 19.64,
+          "probability": 0.9964007139205933
+        },
+        {
+          "word": " circuit.",
+          "start": 19.64,
+          "end": 19.92,
+          "probability": 0.9973292350769043
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

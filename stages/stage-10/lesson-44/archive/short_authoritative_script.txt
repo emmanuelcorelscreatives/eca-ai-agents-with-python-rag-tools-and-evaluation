@@ -1,0 +1,1 @@
+Four refund requests returned status 200, and nothing said no. The third request from alpha returned status 429. Beta still received the refund answer. Two failed requests opened the circuit, and the fallback said please try again shortly. After the cooldown, a probe closed the circuit.

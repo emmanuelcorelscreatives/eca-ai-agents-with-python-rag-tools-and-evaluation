@@ -48,6 +48,7 @@
 | Lesson 41 | Lesson 41: Latency & Token Cost Budgets and Prompt Caching (2027) | https://youtu.be/hCqhm2uaUYg (Members-only; custom thumbnails uploaded) | https://youtube.com/shorts/soK0O7G2PX0 (Public; custom thumbnails uploaded) | Section 9 / Lecture 41, end of Section 9 (processing; with Lesson_41_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 42 | Lesson 42: CI Quality Gates, A/B Regression & API Fallback (2027) | https://youtu.be/ZBIzuq25170 (Members-only; custom thumbnails uploaded) | https://youtube.com/shorts/A6nIe55uUmc (Public; custom thumbnails uploaded) | Section 9 / Lecture 42, end of Section 9 (processing; with Lesson_42_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 43 | Lesson 43: Typed FastAPI Streaming Service with Health Checks (2027) | https://youtu.be/FU10OZU6_vs (Members-only; custom thumbnails uploaded) | https://youtube.com/shorts/DXJCmEU1zng (Public; custom thumbnails uploaded) | Section 10 / Lecture 43, Section 10 created (processing; with Lesson_43_Cheat_Sheet.pdf + GitHub external resource + captions) |
+| Lesson 44 | Rate Limiting, Circuit Breakers & Retry Policies in Python (2027) | https://youtu.be/j5ZeezA7r2E (Members-only; custom thumbnails uploaded) | https://youtube.com/shorts/bcTU4Dtpp5A (Public; custom thumbnails uploaded) | Section 10 / Lecture 44 (processing; source 11:30; with Lesson_44_Cheat_Sheet.pdf + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
@@ -91,3 +92,4 @@
 - **Lesson 41 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson41 until its processing is confirmed. Udemy Lecture 41 added at end of Section 9 (video processing). Lecture 1 commands PDF refreshed.
 - **Lesson 42 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson42 until its processing is confirmed. Udemy Lecture 42 added at end of Section 9 (video processing). Stage 9 complete.
 - **Lesson 43 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson43 until its processing is confirmed. Udemy Section 10 created with Lecture 43 (processing).
+- **Lesson 44 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson44 until its processing is confirmed. Udemy Lecture 44 added in Section 10 (processing; source 11:30).

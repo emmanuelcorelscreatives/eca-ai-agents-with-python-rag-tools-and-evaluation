@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 42,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "A Ticket Window and a Fuse Box",
+      "accent": "Tokens",
+      "accent_color": "cyan",
+      "subtitle": "Separate stacks, and a fuse that can open"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:ticket",
+      "color": "cyan",
+      "label": "Ticket Window",
+      "sublabel": "Each tenant has tokens",
+      "t_in": -1,
+      "x": 400,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:ban",
+      "color": "orange",
+      "label": "Empty Stack",
+      "sublabel": "That tenant waits",
+      "t_in": 8.0,
+      "x": 1160,
+      "y": 360,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:users",
+      "color": "green",
+      "label": "Other Tenant",
+      "sublabel": "Its own tokens remain",
+      "t_in": 14.0,
+      "x": 1680,
+      "y": 360,
+      "w": 600,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:zap",
+      "color": "orange",
+      "label": "Fuse Box",
+      "sublabel": "Open stops the broken call",
+      "t_in": 22.0,
+      "x": 700,
+      "y": 760,
+      "w": 720,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:activity",
+      "color": "cyan",
+      "label": "Half-Open Probe",
+      "sublabel": "One trial can close it",
+      "t_in": 32.0,
+      "x": 1460,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 14.2
+    },
+    {
+      "from": "b",
+      "to": "d",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 22.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 32.2
+    }
+  ]
+}

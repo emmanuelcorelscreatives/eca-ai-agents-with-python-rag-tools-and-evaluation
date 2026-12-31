@@ -1,0 +1,4 @@
+REQUEST FILE: data/request.json
+CONVERSATION: conv-refund-1042
+ORDER: A-1042
+USER MESSAGE: Can I get a refund for order A-1042? Email me at ada.lovelace@example.com or call +234 801 234 5678. The card on file is 4111 1111 1111 1111.

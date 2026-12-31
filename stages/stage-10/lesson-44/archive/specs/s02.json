@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 61,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 44: Rate Limits and Circuit Breakers",
+      "accent": "Limits",
+      "accent_color": "cyan",
+      "subtitle": "Runtime protection around model and tool calls"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:server",
+      "color": "cyan",
+      "label": "Lesson 43",
+      "sublabel": "Typed FastAPI service",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 620,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:ticket",
+      "color": "orange",
+      "label": "Token Bucket",
+      "sublabel": "One bucket for each tenant",
+      "t_in": 10.0,
+      "x": 1040,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:shield-check",
+      "color": "green",
+      "label": "Circuit Breaker",
+      "sublabel": "Closed, open, and half-open",
+      "t_in": 20.0,
+      "x": 1620,
+      "y": 360,
+      "w": 620,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:timer",
+      "color": "cyan",
+      "label": "Backoff and Jitter",
+      "sublabel": "Retry a brief model error",
+      "t_in": 32.0,
+      "x": 640,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:life-buoy",
+      "color": "orange",
+      "label": "Fallback",
+      "sublabel": "Please try again shortly",
+      "t_in": 44.0,
+      "x": 1360,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 10.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 20.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 32.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 44.2
+    }
+  ]
+}

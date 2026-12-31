@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 44 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 20px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 44 Cheat Sheet: Rate Limits and Circuit Breakers</h1>
+<p>AI Agents with Python 2027. Stage 10. Runtime protection inside the FastAPI service.</p>
+<h2>The gap</h2>
+<p>Four unprotected requests return status 200. Rate limit, circuit breaker, and fallback are none.</p>
+<h2>Protected results</h2>
+<table>
+<tr><th>Case</th><th>Result</th></tr>
+<tr><td>Alpha request 3</td><td>STATUS: 429. SOURCE: rate-limit.</td></tr>
+<tr><td>Beta after alpha is limited</td><td>STATUS: 200. SOURCE: refund-agent.</td></tr>
+<tr><td>Two failed requests</td><td>CIRCUIT: open. Fallback: please try again shortly.</td></tr>
+<tr><td>Blocked request</td><td>ATTEMPTS: 0. CIRCUIT: open.</td></tr>
+<tr><td>Probe after cooldown</td><td>PROBE DECISION: probe. CIRCUIT: closed.</td></tr>
+<tr><td>Flaky request</td><td>ATTEMPTS: 2. DELAYS: [0.25].</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-10/lesson-44</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m pilot_guard.naive</code><br>
+<code>uv run python -m pilot_guard.demo --case rate</code><br>
+<code>uv run python -m pilot_guard.demo --case tenant</code><br>
+<code>uv run python -m pilot_guard.demo --case breaker</code><br>
+<code>uv run python -m pilot_guard.demo --case halfopen</code><br>
+<code>uv run python -m pilot_guard.demo --case retry</code><br>
+<code>uv run pytest -q</code></p>
+<p>Six tests passed.</p>
+</body></html>

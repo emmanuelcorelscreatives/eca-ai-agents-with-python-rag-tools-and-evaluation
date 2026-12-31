@@ -1,0 +1,21 @@
+Master WAV: 690.403s | Short WAV: 20.653s
+  s01: 0.00s -> 25.91s (25.91s) | Cold open: four requests, and nothing said no
+  s02: 25.91s -> 87.03s (61.12s) | Welcome and where this lesson sits
+  s03: 87.03s -> 120.61s (33.59s) | Failure first: the unprotected burst
+  s04: 120.61s -> 162.53s (41.92s) | A ticket window and a fuse box
+  s05: 162.53s -> 202.83s (40.30s) | Design of the runtime guards
+  s06: 202.83s -> 254.99s (52.16s) | The token bucket, line by line
+  s07: 254.99s -> 306.18s (51.19s) | The circuit breaker, line by line
+  s08: 306.18s -> 363.46s (57.28s) | Retries, backoff, and jitter, line by line
+  s09: 363.46s -> 423.93s (60.47s) | The protected ask route, line by line
+  s10: 423.93s -> 471.28s (47.35s) | Rate limits and a separate tenant bucket
+  s11: 471.28s -> 540.08s (68.80s) | Open circuit, half-open probe, and retry
+  s12: 540.08s -> 557.02s (16.95s) | Pause and predict the pytest result
+  s13: 557.02s -> 606.94s (49.91s) | Pytest locks the runtime guards
+  s14: 606.94s -> 645.64s (38.71s) | Production reality check
+  s15: 645.64s -> 682.10s (36.46s) | Recap
+  s16: 682.10s -> 690.40s (8.30s) | Outro
+Wrote lesson44.srt & lesson44.vtt (197 cues)
+[POST-WHISPER QA] 4K Master: segments=197, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+[POST-WHISPER QA] Short: segments=5, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+SRT Emmanuel Corels count: 1

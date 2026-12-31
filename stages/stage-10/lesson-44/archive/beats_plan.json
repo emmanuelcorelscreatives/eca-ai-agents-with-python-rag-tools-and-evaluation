@@ -1,0 +1,434 @@
+{
+ "beats": [
+  {
+   "id": "b01a",
+   "start": 0.0,
+   "end": 14.28,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c01"
+    ]
+   ]
+  },
+  {
+   "id": "b01b",
+   "start": 14.28,
+   "end": 25.906,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c01"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "start": 25.906,
+   "end": 87.025,
+   "kind": "motion",
+   "spec": "specs/s02.json"
+  },
+  {
+   "id": "b03a",
+   "start": 87.025,
+   "end": 103.02,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c06"
+    ],
+    [
+     "run",
+     "c01",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "b03b",
+   "start": 103.02,
+   "end": 120.611,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c01"
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "start": 120.611,
+   "end": 162.531,
+   "kind": "motion",
+   "spec": "specs/s04.json"
+  },
+  {
+   "id": "b05",
+   "start": 162.531,
+   "end": 203.12,
+   "kind": "motion",
+   "spec": "specs/s05.json"
+  },
+  {
+   "id": "b06a",
+   "start": 203.12,
+   "end": 221.8,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c03"
+    ]
+   ]
+  },
+  {
+   "id": "b06b",
+   "start": 221.8,
+   "end": 238.52,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c03"
+    ]
+   ]
+  },
+  {
+   "id": "b06c",
+   "start": 238.52,
+   "end": 254.989,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c03"
+    ]
+   ]
+  },
+  {
+   "id": "b07a",
+   "start": 254.989,
+   "end": 275.92,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c04"
+    ]
+   ]
+  },
+  {
+   "id": "b07b",
+   "start": 275.92,
+   "end": 290.18,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c04"
+    ]
+   ]
+  },
+  {
+   "id": "b07c",
+   "start": 290.18,
+   "end": 306.182,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c04"
+    ]
+   ]
+  },
+  {
+   "id": "b08a",
+   "start": 306.182,
+   "end": 328.24,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c05"
+    ]
+   ]
+  },
+  {
+   "id": "b08b",
+   "start": 328.24,
+   "end": 346.68,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c05"
+    ]
+   ]
+  },
+  {
+   "id": "b08c",
+   "start": 346.68,
+   "end": 363.76,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c05"
+    ]
+   ]
+  },
+  {
+   "id": "b09a",
+   "start": 363.76,
+   "end": 381.72,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c06"
+    ]
+   ]
+  },
+  {
+   "id": "b09b",
+   "start": 381.72,
+   "end": 403.98,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c06"
+    ]
+   ]
+  },
+  {
+   "id": "b09c",
+   "start": 403.98,
+   "end": 423.927,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c06"
+    ]
+   ]
+  },
+  {
+   "id": "b10a",
+   "start": 423.927,
+   "end": 445.5,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c01"
+    ],
+    [
+     "run",
+     "c02",
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "b10b",
+   "start": 445.5,
+   "end": 457.76,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c02"
+    ],
+    [
+     "run",
+     "c07",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "b10c",
+   "start": 457.76,
+   "end": 471.28,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c07"
+    ]
+   ]
+  },
+  {
+   "id": "b11a",
+   "start": 471.28,
+   "end": 488.96,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c07"
+    ],
+    [
+     "run",
+     "c08",
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "b11b",
+   "start": 488.96,
+   "end": 501.62,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c08"
+    ]
+   ]
+  },
+  {
+   "id": "b11c",
+   "start": 501.62,
+   "end": 520.2,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c08"
+    ],
+    [
+     "run",
+     "c09",
+     2.3
+    ]
+   ]
+  },
+  {
+   "id": "b11d",
+   "start": 520.2,
+   "end": 540.079,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c09"
+    ],
+    [
+     "run",
+     "c10",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "b12",
+   "start": 540.079,
+   "end": 557.025,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c10"
+    ],
+    [
+     "banner",
+     1.2,
+     "PAUSE AND PREDICT"
+    ]
+   ]
+  },
+  {
+   "id": "b13a",
+   "start": 557.025,
+   "end": 576.42,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c10"
+    ],
+    [
+     "run",
+     "c11",
+     1.8
+    ]
+   ]
+  },
+  {
+   "id": "b13b",
+   "start": 576.42,
+   "end": 588.64,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c11"
+    ]
+   ]
+  },
+  {
+   "id": "b13c",
+   "start": 588.64,
+   "end": 606.938,
+   "kind": "terminal",
+   "events": [
+    [
+     "prime",
+     "c12"
+    ]
+   ]
+  },
+  {
+   "id": "b14",
+   "start": 606.938,
+   "end": 645.644,
+   "kind": "motion",
+   "spec": "specs/s14.json"
+  },
+  {
+   "id": "b15",
+   "start": 645.644,
+   "end": 682.104,
+   "kind": "recap",
+   "segments": [
+    [
+     "b01a",
+     2
+    ],
+    [
+     "b03a",
+     4
+    ],
+    [
+     "b04",
+     6
+    ],
+    [
+     "b10a",
+     4
+    ],
+    [
+     "b11a",
+     3
+    ],
+    [
+     "b13a",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "b16",
+   "start": 682.104,
+   "end": 690.403,
+   "kind": "outro"
+  }
+ ]
+}

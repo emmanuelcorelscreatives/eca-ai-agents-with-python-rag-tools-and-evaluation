@@ -1,0 +1,86 @@
+{
+  "lesson": 44,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: four requests, and nothing said no",
+      "text": "Four refund requests arrive from the same tenant, one after another. Each one returns status 200, and the answer is no, the window is 30 days. The answer is right. The problem is that nothing stopped the burst. Rate limit none. Circuit breaker none. Fallback none. A pilot service that answers every call will keep calling a struggling model, and one noisy tenant can crowd out everyone else."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 44. Rate limits, circuit breakers, and graceful degradation. Lesson 43 packaged the refund agent behind a typed FastAPI streaming service with health checks. That service can answer, but it does not yet protect the model or the tools behind it. This lesson adds runtime limits inside that FastAPI service. We use a token bucket for each tenant, a circuit breaker with closed, open, and half-open states, retries with backoff and jitter, and a fallback response when the circuit is open. Lesson 42 already blocked a regression in continuous integration and returned a cached answer during an outage. This lesson is different. It protects live requests while the service is running. The lab lives in the course repository, in stages, stage 10, lesson 44. Every file we open comes from that lesson folder."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the unprotected burst",
+      "text": "Start with the unprotected burst. The command is uv run python dash m pilot guard naive. Request 1, request 2, request 3, and request 4 all print status 200 and the answer no, the window is 30 days. Then the script prints rate limit none, circuit breaker none, and fallback none. Nothing counted the tenant, and nothing noticed that a dependency might be failing. The demo later calls the protected app through the FastAPI test client, so the request reaches the route without opening a network port."
+    },
+    {
+      "id": "s04",
+      "title": "A ticket window and a fuse box",
+      "text": "Think of a ticket window with a small stack of tokens. Each tenant has its own stack. A request takes one token. When the stack is empty, that tenant waits, but another tenant still has its own tokens. Over time, tokens come back, one by one. That is a token bucket. Now think of a fuse box. While the circuit is closed, current flows and the model is called. If failures pile up, the fuse opens. Later calls do not keep hitting the broken model. They get a fallback. After a cooldown, the fuse moves to half-open and lets one probe through. If the probe works, the circuit closes again."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the runtime guards",
+      "text": "The design has five decisions. First, give each tenant a token bucket with capacity 2, refilling at one token per second. Second, reject a tenant that has no token with status 429, and leave the other tenants alone. Third, keep a circuit breaker that opens after two failed requests. Fourth, retry a temporary model error with exponential backoff plus a small jitter, and stop after three attempts. Fifth, when the circuit is open, return the fallback please try again shortly, without calling the model. A manual clock keeps the refill and the cooldown deterministic in this lab."
+    },
+    {
+      "id": "s06",
+      "title": "The token bucket, line by line",
+      "text": "Open limiter.py. Line 8 defines TokenBucket. Line 13 starts the bucket full, with tokens equal to capacity. Line 16 defines allow. Line 18 measures how much time has passed. Line 19 adds the refilled tokens, but never above capacity. Line 21 checks whether at least one token remains. Line 22 spends one token and line 23 returns true. Line 24 returns false when the bucket is empty. Line 27 defines TenantLimiter. Line 32 stores one bucket per tenant. Line 35 looks up that tenant's bucket. Line 37 creates a new bucket the first time a tenant appears. Line 39 asks that bucket whether the request may proceed. Because each tenant has a separate bucket, alpha running out of tokens does not empty beta's bucket."
+    },
+    {
+      "id": "s07",
+      "title": "The circuit breaker, line by line",
+      "text": "Open breaker.py. Line 13 starts the circuit closed. Line 18 defines before call. Line 19 checks whether the state is open. Line 20 compares the clock with the time the circuit opened. If the cooldown has passed, line 21 moves the state to half-open, and line 23 returns probe. If the cooldown has not passed, line 25 returns blocked. Line 29 defines record success. Line 30 clears the failure count, and line 31 closes the circuit. Line 33 defines record failure. Line 34 checks for a failed half-open probe. Lines 35 and 36 open the circuit again. Otherwise line 38 adds one failure. Line 39 checks the threshold of two. Lines 40 and 41 open the circuit and remember when it opened."
+    },
+    {
+      "id": "s08",
+      "title": "Retries, backoff, and jitter, line by line",
+      "text": "Open retry.py. Line 5 stores two jitter values, 0.05 and 0.03. They are fixed in this lab so the printed delays stay repeatable. Line 14 defines backoff delay. Line 16 returns the base delay times two to the retry index, plus that jitter, rounded to two decimals. The first retry waits 0.2 plus 0.05, which is 0.25. The second retry waits 0.4 plus 0.03, which is 0.43. Line 19 defines call with retry, with three attempts. Line 24 returns as soon as the call succeeds. Line 27 waits only when another attempt remains. Line 28 records the delay. Line 29 raises the model error after the last attempt, and keeps the delays that were planned. The lab records those delays. It does not sleep, so the demo stays fast and deterministic."
+    },
+    {
+      "id": "s09",
+      "title": "The protected ask route, line by line",
+      "text": "Open app.py, starting at the health route. Line 34 returns status ok, service refund agent, and the current circuit state. Line 37 marks post ask. Line 39 asks the tenant limiter whether this tenant still has a token. If not, line 41 returns status 429, and line 43 says rate limit exceeded. Line 51 asks the circuit breaker what to do before the model is called. Line 52 checks for blocked. Lines 54 and 55 return please try again shortly, with source fallback, and attempts 0, because the model was not called. Line 61 calls the model through the retry helper. Line 62 catches a model error after the retries are exhausted. Line 63 records the failure. Lines 65 and 66 return the same fallback. Line 71 records success when the model answers. Line 74 returns that answer with source refund agent."
+    },
+    {
+      "id": "s10",
+      "title": "Rate limits and a separate tenant bucket",
+      "text": "Run the rate limit case. The command is uv run python dash m pilot guard demo with case rate. Alpha request 1 returns status 200. Alpha request 2 returns status 200. Alpha request 3 returns status 429, answer rate limit exceeded, source rate limit, and attempts 0. The bucket started with two tokens, so the third request had none left. Now check the other tenant. The command is uv run python dash m pilot guard demo with case tenant. Alpha request 3 status is 429. Beta request 1 returns status 200, answer no, the window is 30 days, and source refund agent. Beta was not punished for alpha's burst."
+    },
+    {
+      "id": "s11",
+      "title": "Open circuit, half-open probe, and retry",
+      "text": "Make the model fail. The command is uv run python dash m pilot guard demo with case breaker. Failing request 1 returns the fallback, circuit closed, attempts 3, delays 0.25 and 0.43. Failing request 2 returns the fallback, and the circuit is open. Blocked request 3 returns the fallback, circuit open, and attempts 0. The open circuit skipped the model. Now let the cooldown pass. The command is uv run python dash m pilot guard demo with case halfopen. Circuit after two failures is open. Probe decision is probe. The probe returns no, the window is 30 days, source refund agent, and circuit closed. Finally, a temporary error. The command is uv run python dash m pilot guard demo with case retry. The flaky request returns status 200, attempts 2, and delays 0.25. The first attempt failed, the retry waited 0.25 seconds, and the second attempt succeeded."
+    },
+    {
+      "id": "s12",
+      "title": "Pause and predict the pytest result",
+      "text": "Pause and predict the next command. It runs pytest on the six protection tests. Pause the video and predict how many tests pass, and whether beta is still allowed after alpha receives status 429. Then we will run it and read the results."
+    },
+    {
+      "id": "s13",
+      "title": "Pytest locks the runtime guards",
+      "text": "Run pytest. The command is uv run pytest dash q. Six tests passed. The first test checks that alpha's third request returns status 429 with source rate limit. The second test checks that beta still receives the refund answer after alpha is limited. The third test checks that two failed requests open the circuit, and that the blocked request has attempts 0. The fourth test checks that the half-open probe returns the refund answer and closes the circuit. The fifth test checks that a flaky model succeeds on attempt 2 after a delay of 0.25. The sixth test checks that a failed request records delays 0.25 and 0.43, and returns please try again shortly. The downloadable commands guide lists the assertions line by line."
+    },
+    {
+      "id": "s14",
+      "title": "Production reality check",
+      "text": "Production reality check. A local lab can use a manual clock and fixed jitter. A real pilot uses the real clock, and jitter should vary so many clients do not retry at the same moment. Per-tenant limits need a trusted tenant identity, not a value the caller can invent. A circuit breaker should count the failures that matter, and the cooldown should match how long the dependency usually needs to recover. The fallback should be safe to show a customer, and it should not pretend the model answered. Retries help a brief blip, but retrying a request that is already failing can make an outage worse. That is why the open circuit stops the calls."
+    },
+    {
+      "id": "s15",
+      "title": "Recap",
+      "text": "Recap the lesson. The unprotected burst returned status 200 four times, with no rate limit, no circuit breaker, and no fallback. Alpha's third request returned status 429. Beta still returned status 200. Two failed requests opened the circuit, and the blocked request returned please try again shortly with attempts 0. After the cooldown, the probe decision was probe, and the circuit closed. The flaky request succeeded on attempt 2 after a delay of 0.25. Pytest locked those results in six passing tests."
+    },
+    {
+      "id": "s16",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we route easy questions to smaller models and add budget alerts."
+    }
+  ]
+}

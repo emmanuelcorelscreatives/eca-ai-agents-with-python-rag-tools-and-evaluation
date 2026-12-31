@@ -1,0 +1,7 @@
+[cdp_capture] b04.mp4: 300/1258 frames (199.4s)
+[cdp_capture] b04.mp4: 600/1258 frames (394.3s)
+[cdp_capture] b04.mp4: 900/1258 frames (563.7s)
+[cdp_capture] b04.mp4: 1200/1258 frames (716.1s)
+[cdp_capture] retry 1 frame 1257: CDP timeout (90000ms) on Page.captureScreenshot
+[cdp_capture] b04.mp4: 1258/1258 frames (826.6s)
+rendered b04 motion frames=1258
