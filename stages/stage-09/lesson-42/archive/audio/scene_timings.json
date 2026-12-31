@@ -1,0 +1,104 @@
+{
+  "master_duration": 607.558,
+  "short_duration": 19.686,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the candidate prompt failed the late refund case",
+      "start": 0.0,
+      "end": 29.119,
+      "duration": 29.119
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 29.119,
+      "end": 77.438,
+      "duration": 48.319
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: baseline and candidate scores",
+      "start": 77.438,
+      "end": 129.258,
+      "duration": 51.82
+    },
+    {
+      "id": "s04",
+      "title": "A marked exam and a backup generator",
+      "start": 129.258,
+      "end": 170.211,
+      "duration": 40.953
+    },
+    {
+      "id": "s05",
+      "title": "Design of the CI gate and the fallback",
+      "start": 170.211,
+      "end": 214.69,
+      "duration": 44.479
+    },
+    {
+      "id": "s06",
+      "title": "Scoring a prompt, line by line",
+      "start": 214.69,
+      "end": 276.749,
+      "duration": 62.06
+    },
+    {
+      "id": "s07",
+      "title": "The regression gate, line by line",
+      "start": 276.749,
+      "end": 322.169,
+      "duration": 45.42
+    },
+    {
+      "id": "s08",
+      "title": "Compare the prompts and run the CI gate",
+      "start": 322.169,
+      "end": 365.995,
+      "duration": 43.826
+    },
+    {
+      "id": "s09",
+      "title": "API outage and the cached fallback",
+      "start": 365.995,
+      "end": 442.474,
+      "duration": 76.479
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "start": 442.474,
+      "end": 457.827,
+      "duration": 15.353
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks the gate and the fallback",
+      "start": 457.827,
+      "end": 506.146,
+      "duration": 48.319
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check and the stage challenge",
+      "start": 506.146,
+      "end": 559.246,
+      "duration": 53.1
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 559.246,
+      "end": 596.045,
+      "duration": 36.799
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 596.045,
+      "end": 607.558,
+      "duration": 11.513
+    }
+  ]
+}

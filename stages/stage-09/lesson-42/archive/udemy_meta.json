@@ -1,0 +1,9 @@
+{
+  "lecture_title": "Lesson 42: CI Quality Gates, Prompt/Model A/B Regression Testing & Graceful Degradation Under API Outages (2027)",
+  "section": "Stage 9: Evaluation, Tracing & Reliability Engineering (2027)",
+  "resources": [
+    "Lesson_42_Cheat_Sheet.pdf"
+  ],
+  "captions": "lesson42.vtt",
+  "free_preview": false
+}

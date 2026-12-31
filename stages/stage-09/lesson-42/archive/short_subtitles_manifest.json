@@ -1,0 +1,704 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The candidate prompt answered yes after 45 days, but the window is 30 days. Prompt A scored one point zero zero, and prompt B scored zero point seven five. The CI gate blocked that regression. When the model API was unavailable, the fallback returned the cached answer.",
+  "audio_path": "/workspace/ai-agents-2027/lesson42/audio/lesson42_short.wav",
+  "audio_duration": 21.2,
+  "ass_path": "/workspace/ai-agents-2027/lesson42/short_l42.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson42/short_l42.srt",
+  "alignment_stats": {
+    "total_auth_words": 47,
+    "exact_matches": 41,
+    "bracketed_matches": 6,
+    "interpolated": 0,
+    "exact_ratio": 0.8723,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "candidate",
+      "start": 0.36,
+      "end": 0.72,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 0.72,
+      "end": 1.04,
+      "match": "exact"
+    },
+    {
+      "word": "answered",
+      "start": 1.04,
+      "end": 1.42,
+      "match": "exact"
+    },
+    {
+      "word": "yes",
+      "start": 1.42,
+      "end": 2.02,
+      "match": "exact"
+    },
+    {
+      "word": "after",
+      "start": 2.02,
+      "end": 2.46,
+      "match": "exact"
+    },
+    {
+      "word": "45",
+      "start": 2.46,
+      "end": 2.94,
+      "match": "exact"
+    },
+    {
+      "word": "days,",
+      "start": 2.94,
+      "end": 3.38,
+      "match": "exact"
+    },
+    {
+      "word": "but",
+      "start": 4.16,
+      "end": 4.2,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 4.2,
+      "end": 4.3,
+      "match": "exact"
+    },
+    {
+      "word": "window",
+      "start": 4.3,
+      "end": 4.58,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 4.58,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "30",
+      "start": 4.84,
+      "end": 5.04,
+      "match": "exact"
+    },
+    {
+      "word": "days.",
+      "start": 5.04,
+      "end": 5.54,
+      "match": "exact"
+    },
+    {
+      "word": "Prompt",
+      "start": 6.28,
+      "end": 6.48,
+      "match": "exact"
+    },
+    {
+      "word": "A",
+      "start": 6.48,
+      "end": 6.84,
+      "match": "exact"
+    },
+    {
+      "word": "scored",
+      "start": 6.84,
+      "end": 7.06,
+      "match": "exact"
+    },
+    {
+      "word": "one",
+      "start": 7.06,
+      "end": 7.5,
+      "match": "exact"
+    },
+    {
+      "word": "point",
+      "start": 7.5,
+      "end": 7.738,
+      "match": "bracketed"
+    },
+    {
+      "word": "zero",
+      "start": 7.738,
+      "end": 7.929,
+      "match": "bracketed"
+    },
+    {
+      "word": "zero,",
+      "start": 7.929,
+      "end": 8.12,
+      "match": "bracketed"
+    },
+    {
+      "word": "and",
+      "start": 8.12,
+      "end": 9.02,
+      "match": "exact"
+    },
+    {
+      "word": "prompt",
+      "start": 9.02,
+      "end": 9.2,
+      "match": "exact"
+    },
+    {
+      "word": "B",
+      "start": 9.2,
+      "end": 9.56,
+      "match": "exact"
+    },
+    {
+      "word": "scored",
+      "start": 9.56,
+      "end": 9.82,
+      "match": "exact"
+    },
+    {
+      "word": "zero",
+      "start": 9.82,
+      "end": 10.28,
+      "match": "exact"
+    },
+    {
+      "word": "point",
+      "start": 10.28,
+      "end": 10.473,
+      "match": "bracketed"
+    },
+    {
+      "word": "seven",
+      "start": 10.473,
+      "end": 10.666,
+      "match": "bracketed"
+    },
+    {
+      "word": "five.",
+      "start": 10.666,
+      "end": 10.82,
+      "match": "bracketed"
+    },
+    {
+      "word": "The",
+      "start": 12.02,
+      "end": 12.06,
+      "match": "exact"
+    },
+    {
+      "word": "CI",
+      "start": 12.04,
+      "end": 12.28,
+      "match": "exact"
+    },
+    {
+      "word": "gate",
+      "start": 12.28,
+      "end": 12.66,
+      "match": "exact"
+    },
+    {
+      "word": "blocked",
+      "start": 12.66,
+      "end": 12.96,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 12.96,
+      "end": 13.24,
+      "match": "exact"
+    },
+    {
+      "word": "regression.",
+      "start": 13.24,
+      "end": 13.58,
+      "match": "exact"
+    },
+    {
+      "word": "When",
+      "start": 14.8,
+      "end": 14.96,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 14.96,
+      "end": 15.08,
+      "match": "exact"
+    },
+    {
+      "word": "model",
+      "start": 15.08,
+      "end": 15.28,
+      "match": "exact"
+    },
+    {
+      "word": "API",
+      "start": 15.28,
+      "end": 15.74,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 15.74,
+      "end": 16.1,
+      "match": "exact"
+    },
+    {
+      "word": "unavailable,",
+      "start": 16.1,
+      "end": 16.32,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 17.28,
+      "end": 17.32,
+      "match": "exact"
+    },
+    {
+      "word": "fallback",
+      "start": 17.3,
+      "end": 17.72,
+      "match": "exact"
+    },
+    {
+      "word": "returned",
+      "start": 17.72,
+      "end": 18.1,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 18.1,
+      "end": 18.3,
+      "match": "exact"
+    },
+    {
+      "word": "cached",
+      "start": 18.3,
+      "end": 18.52,
+      "match": "exact"
+    },
+    {
+      "word": "answer.",
+      "start": 18.52,
+      "end": 18.96,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.04,
+      "text": "The candidate prompt",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.36,
+          "match": "exact"
+        },
+        {
+          "word": "candidate",
+          "start": 0.36,
+          "end": 0.72,
+          "match": "exact"
+        },
+        {
+          "word": "prompt",
+          "start": 0.72,
+          "end": 1.04,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.04,
+      "end": 2.94,
+      "text": "answered yes after 45",
+      "words": [
+        {
+          "word": "answered",
+          "start": 1.04,
+          "end": 1.42,
+          "match": "exact"
+        },
+        {
+          "word": "yes",
+          "start": 1.42,
+          "end": 2.02,
+          "match": "exact"
+        },
+        {
+          "word": "after",
+          "start": 2.02,
+          "end": 2.46,
+          "match": "exact"
+        },
+        {
+          "word": "45",
+          "start": 2.46,
+          "end": 2.94,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.94,
+      "end": 3.38,
+      "text": "days,",
+      "words": [
+        {
+          "word": "days,",
+          "start": 2.94,
+          "end": 3.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 4.16,
+      "end": 5.04,
+      "text": "but the window is 30",
+      "words": [
+        {
+          "word": "but",
+          "start": 4.16,
+          "end": 4.2,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 4.2,
+          "end": 4.3,
+          "match": "exact"
+        },
+        {
+          "word": "window",
+          "start": 4.3,
+          "end": 4.58,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 4.58,
+          "end": 4.84,
+          "match": "exact"
+        },
+        {
+          "word": "30",
+          "start": 4.84,
+          "end": 5.04,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.04,
+      "end": 5.54,
+      "text": "days.",
+      "words": [
+        {
+          "word": "days.",
+          "start": 5.04,
+          "end": 5.54,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.28,
+      "end": 7.5,
+      "text": "Prompt A scored one",
+      "words": [
+        {
+          "word": "Prompt",
+          "start": 6.28,
+          "end": 6.48,
+          "match": "exact"
+        },
+        {
+          "word": "A",
+          "start": 6.48,
+          "end": 6.84,
+          "match": "exact"
+        },
+        {
+          "word": "scored",
+          "start": 6.84,
+          "end": 7.06,
+          "match": "exact"
+        },
+        {
+          "word": "one",
+          "start": 7.06,
+          "end": 7.5,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 7.5,
+      "end": 8.12,
+      "text": "point zero zero,",
+      "words": [
+        {
+          "word": "point",
+          "start": 7.5,
+          "end": 7.738,
+          "match": "bracketed"
+        },
+        {
+          "word": "zero",
+          "start": 7.738,
+          "end": 7.929,
+          "match": "bracketed"
+        },
+        {
+          "word": "zero,",
+          "start": 7.929,
+          "end": 8.12,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 8.12,
+      "end": 10.28,
+      "text": "and prompt B scored zero",
+      "words": [
+        {
+          "word": "and",
+          "start": 8.12,
+          "end": 9.02,
+          "match": "exact"
+        },
+        {
+          "word": "prompt",
+          "start": 9.02,
+          "end": 9.2,
+          "match": "exact"
+        },
+        {
+          "word": "B",
+          "start": 9.2,
+          "end": 9.56,
+          "match": "exact"
+        },
+        {
+          "word": "scored",
+          "start": 9.56,
+          "end": 9.82,
+          "match": "exact"
+        },
+        {
+          "word": "zero",
+          "start": 9.82,
+          "end": 10.28,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 10.28,
+      "end": 10.82,
+      "text": "point seven five.",
+      "words": [
+        {
+          "word": "point",
+          "start": 10.28,
+          "end": 10.473,
+          "match": "bracketed"
+        },
+        {
+          "word": "seven",
+          "start": 10.473,
+          "end": 10.666,
+          "match": "bracketed"
+        },
+        {
+          "word": "five.",
+          "start": 10.666,
+          "end": 10.82,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 12.02,
+      "end": 13.24,
+      "text": "The CI gate blocked that",
+      "words": [
+        {
+          "word": "The",
+          "start": 12.02,
+          "end": 12.06,
+          "match": "exact"
+        },
+        {
+          "word": "CI",
+          "start": 12.04,
+          "end": 12.28,
+          "match": "exact"
+        },
+        {
+          "word": "gate",
+          "start": 12.28,
+          "end": 12.66,
+          "match": "exact"
+        },
+        {
+          "word": "blocked",
+          "start": 12.66,
+          "end": 12.96,
+          "match": "exact"
+        },
+        {
+          "word": "that",
+          "start": 12.96,
+          "end": 13.24,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 13.24,
+      "end": 13.58,
+      "text": "regression.",
+      "words": [
+        {
+          "word": "regression.",
+          "start": 13.24,
+          "end": 13.58,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 14.8,
+      "end": 16.1,
+      "text": "When the model API was",
+      "words": [
+        {
+          "word": "When",
+          "start": 14.8,
+          "end": 14.96,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 14.96,
+          "end": 15.08,
+          "match": "exact"
+        },
+        {
+          "word": "model",
+          "start": 15.08,
+          "end": 15.28,
+          "match": "exact"
+        },
+        {
+          "word": "API",
+          "start": 15.28,
+          "end": 15.74,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 15.74,
+          "end": 16.1,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 16.1,
+      "end": 16.32,
+      "text": "unavailable,",
+      "words": [
+        {
+          "word": "unavailable,",
+          "start": 16.1,
+          "end": 16.32,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 17.28,
+      "end": 18.1,
+      "text": "the fallback returned",
+      "words": [
+        {
+          "word": "the",
+          "start": 17.28,
+          "end": 17.32,
+          "match": "exact"
+        },
+        {
+          "word": "fallback",
+          "start": 17.3,
+          "end": 17.72,
+          "match": "exact"
+        },
+        {
+          "word": "returned",
+          "start": 17.72,
+          "end": 18.1,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 18.1,
+      "end": 18.96,
+      "text": "the cached answer.",
+      "words": [
+        {
+          "word": "the",
+          "start": 18.1,
+          "end": 18.3,
+          "match": "exact"
+        },
+        {
+          "word": "cached",
+          "start": 18.3,
+          "end": 18.52,
+          "match": "exact"
+        },
+        {
+          "word": "answer.",
+          "start": 18.52,
+          "end": 18.96,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

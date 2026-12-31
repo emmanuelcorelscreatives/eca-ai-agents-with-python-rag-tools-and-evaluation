@@ -1,0 +1,36 @@
+{
+  "lesson": 42,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 — Lesson 42: CI Quality Gates, A/B Regression & API Fallback",
+    "url": "https://youtu.be/ZBIzuq25170",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "uploaded"
+  },
+  "youtube_short": {
+    "title": "Regression Blocked? CI Quality Gates for Prompt A/B Tests (2027)",
+    "url": "https://youtube.com/shorts/A6nIe55uUmc",
+    "visibility": "public",
+    "custom_thumbnail": "uploaded"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 9,
+    "section_title": "Stage 9: Evaluation, Tracing & Reliability Engineering (2027)",
+    "lecture": 42,
+    "title": "Lesson 42: CI Quality Gates, A/B Regression & API Fallback (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_42_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Udemy Lecture 42 added at end of Section 9 (video processing)."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

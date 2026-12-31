@@ -1,0 +1,434 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+A candidate prompt answers, can I get a refund after 45 days?
+
+2
+00:00:04.860 --> 00:00:06.920
+It says yes, a refund is still allowed.
+
+3
+00:00:07.840 --> 00:00:10.440
+The expected answer is no, the window is 30 days.
+
+4
+00:00:11.340 --> 00:00:15.700
+The baseline prompt passed 4 of 4 cases, with a score of 1.00.
+
+5
+00:00:16.600 --> 00:00:20.820
+The candidate prompt passed 3 of 4 cases, with a score of 0.75.
+
+6
+00:00:21.900 --> 00:00:26.040
+The regression is late refund. A change that looks small can ship a wrong
+
+7
+00:00:26.040 --> 00:00:32.840
+refund answer unless a gate blocks it. Welcome back. I am Emmanuel Corels, and this
+is lesson 42.
+
+8
+00:00:33.900 --> 00:00:38.900
+CI quality gates, prompt and model A B regression testing, and
+
+9
+00:00:38.900 --> 00:00:44.200
+graceful degradation under API outages. This is the final lesson of stage 9,
+
+10
+00:00:45.120 --> 00:00:51.660
+evaluation, tracing, and reliability engineering. Lesson 41 checked latency and
+token cost budgets,
+
+11
+00:00:52.220 --> 00:00:57.400
+and showed prompt caching. Those budgets do not say whether a new prompt made the
+answers worse.
+
+12
+00:00:58.280 --> 00:01:02.960
+This lesson compares prompt A with prompt B, blocks the candidate when it regresses,
+
+13
+00:01:02.960 --> 00:01:06.900
+and returns a cached answer when the primary model API is unavailable.
+
+14
+00:01:08.020 --> 00:01:13.440
+The lab lives in the course repository, in stages, stage 09, lesson 42.
+
+15
+00:01:14.240 --> 00:01:19.520
+Every file we open comes from that lesson folder. Start with the failure, then look
+at both
+
+16
+00:01:19.520 --> 00:01:26.800
+recorded prompts. The files are in stages, stage 09, lesson 42. First show the
+baseline.
+
+17
+00:01:27.740 --> 00:01:35.920
+The command is uv run python dash m gate lab demo, with case baseline. The variant
+is prompt a.
+
+18
+00:01:36.440 --> 00:01:44.500
+It passed 4 of 4. The score is 1.00. Refund window passes. Late refund passes, with
+the answer no,
+
+19
+00:01:44.500 --> 00:01:50.400
+the window is 30 days. Shipping passes. Store credit passes. Now show the candidate.
+
+20
+00:01:51.200 --> 00:01:58.680
+The command is uv run python dash m gate lab demo, with case candidate. The variant
+is prompt b.
+
+21
+00:01:59.280 --> 00:02:04.980
+It passed 3 of 4. The score is 0.75. Late refund fails, with the answer yes,
+
+22
+00:02:05.560 --> 00:02:08.520
+a refund is still allowed. The other three cases still pass.
+
+23
+00:02:09.240 --> 00:02:15.920
+Think of two marked exams. Prompt A is the exam already accepted. It scored 4 out of
+4.
+
+24
+00:02:16.580 --> 00:02:22.920
+Prompt B is the new exam. It scored 3 out of 4, because one answer changed from no
+to yes.
+
+25
+00:02:23.780 --> 00:02:28.340
+A quality gate is the examiner who refuses to replace the accepted exam with a worse
+one.
+
+26
+00:02:28.860 --> 00:02:33.540
+The gate does not care that three answers stayed correct. One regression is enough
+to block the
+
+27
+00:02:33.540 --> 00:02:39.160
+change. An API outage is like a power cut. If the main supply stops and there is no
+backup,
+
+28
+00:02:39.820 --> 00:02:43.540
+the room goes dark. A backup generator does not restore the main supply,
+
+29
+00:02:44.040 --> 00:02:49.220
+but it keeps a known answer available. The lab marks that state degraded, and the
+source is cache.
+
+30
+00:02:50.200 --> 00:02:56.240
+The design has five decisions. First, keep four refund cases, the baseline answers,
+
+31
+00:02:56.240 --> 00:03:01.960
+the candidate answers, and one cached answer in data, eval cases dot json.
+
+32
+00:03:02.620 --> 00:03:07.780
+Second, score a variant by comparing each answer with the expected answer after
+lowercasing
+
+33
+00:03:07.780 --> 00:03:14.180
+and collapsing spaces. Third, compare prompt A with prompt B. Record a regression
+
+34
+00:03:14.180 --> 00:03:20.180
+when the baseline passed a case and the candidate failed it. Fourth, block the
+candidate when its
+
+35
+00:03:20.180 --> 00:03:26.680
+score is lower than the baseline score, and exit with code 1. Fifth, when the
+primary model API is
+
+36
+00:03:26.680 --> 00:03:31.460
+unavailable, catch that outage and return the cached answer instead of stopping with
+an error.
+
+37
+00:03:32.160 --> 00:03:40.560
+Lock these results in pytest. Open score dot py. Line 11 defines load cases, which
+reads data,
+
+38
+00:03:41.440 --> 00:03:49.540
+eval cases dot json. Line 15 defines normalize. Line 16 lowercases the text and
+collapses repeated
+
+39
+00:03:49.540 --> 00:03:56.120
+spaces, so a capital letter does not fail a matching answer. Line 19 defines score
+variant.
+
+40
+00:03:56.800 --> 00:04:03.780
+Line 20 starts an empty list of rows. Line 21 starts the passed count at 0. Line 22
+loops
+
+41
+00:04:03.780 --> 00:04:10.720
+over the cases. Line 23 reads the variant answer for that case id. Line 24 marks the
+case correct
+
+42
+00:04:11.220 --> 00:04:16.940
+only when the normalized answer equals the normalized expected answer. Line 25 adds
+1
+
+43
+00:04:16.940 --> 00:04:24.180
+when the case passed. Lines 26 through 31 store the case id, the expected answer,
+the given answer,
+
+44
+00:04:24.180 --> 00:04:31.660
+and whether it passed. Line 32 counts the cases. Lines 33 through 39 return the
+name, the passed count,
+
+45
+00:04:32.100 --> 00:04:40.120
+the total, the score rounded to 2 decimal places, and the rows. Open gate dot py.
+Line 8 defines compare.
+
+46
+00:04:41.000 --> 00:04:48.440
+Line 9 loads the cases. Line 10 scores the baseline. Line 11 scores the candidate.
+Line 12 starts an
+
+47
+00:04:48.440 --> 00:04:54.980
+empty regression list. Line 13 pairs each baseline row with the candidate row for
+the same case. Line
+
+48
+00:04:54.980 --> 00:05:01.120
+14 checks whether the baseline passed and the candidate failed. Line 15 adds that
+case id to
+
+49
+00:05:01.120 --> 00:05:06.420
+the regressions. Line 16 sets blocked when the candidate score is lower than the
+baseline score.
+
+50
+00:05:07.060 --> 00:05:14.820
+Lines 17 through 23 return both scores, the regressions, blocked, and an exit code.
+Line 22 sets the exit
+
+51
+00:05:14.820 --> 00:05:20.880
+code to 1 when blocked is true, and to 0 otherwise. A lower candidate score is the
+condition that
+
+52
+00:05:20.880 --> 00:05:36.320
+blocks the change. Run the comparison. The command is uv run python dash m gate lab
+demo, with case
+
+53
+00:05:36.320 --> 00:05:59.480
+compare. Baseline prompt a is 4 of 4, score 1.00. Candidate prompt b is 3 of 4,
+score 0.75. Regressions are late refund. Blocked is true. Now run the CI gate. The
+command is uv run python dash m gate lab demo, with case gate. The same comparison
+is printed. Then CI gate fail. CI gate exit code 1. A continuous
+
+54
+00:05:59.480 --> 00:06:05.380
+integration job treats a non zero exit code as a failed check, so this regression
+cannot pass the gate.
+
+55
+00:06:05.900 --> 00:06:06.300
+Open fallback dot py.
+
+56
+00:06:06.300 --> 00:06:14.680
+Line 6 defines the error api outage. Line 10 defines primary answer. Line 11
+
+57
+00:06:14.680 --> 00:06:21.340
+checks the outage flag. Line 12 raises api outage with the message primary model API
+unavailable.
+
+58
+00:06:22.540 --> 00:06:36.280
+Line 13 returns the normal answer when there is no outage. Line 16 defines answer
+with fallback. Line 18 calls the primary answer. Line 19 returns status ok and
+source primary when that call succeeds. Line
+
+59
+00:06:37.240 --> 00:06:44.060
+20 catches api outage. Line 21 checks whether the case id is in the cache. Line 22
+returns
+
+60
+00:06:44.060 --> 00:06:50.160
+status failed if there is no cached answer. Line 23 returns status degraded, source
+cache,
+
+61
+00:06:50.160 --> 00:06:56.860
+and the cached answer. Run the outage without a fallback. The command is uv run
+python dash m
+
+62
+00:06:56.860 --> 00:07:03.500
+gate lab demo, with case outage. Primary API unavailable. Error, primary model API
+unavailable.
+
+63
+00:07:04.300 --> 00:07:10.900
+Fallback used false. The command exits with code 1. Run the fallback. The command is
+uv run python
+
+64
+00:07:10.900 --> 00:07:17.960
+dash m gate lab demo, with case fallback. Primary API unavailable. Status degraded.
+Source cache.
+
+65
+00:07:17.960 --> 00:07:24.960
+Answer, yes, within 30 days. Fallback used true. Pause and predict. The next command
+runs
+
+66
+00:07:24.960 --> 00:07:31.340
+pytest on the six gate tests. Pause the video and predict how many tests pass, and
+whether the
+
+67
+00:07:31.340 --> 00:07:37.000
+gate exit code is 1 when prompt B regresses. Then we will run it and read the
+result.
+
+68
+00:07:37.820 --> 00:07:46.080
+Run pytest. The command is uv run pytest dash q. Six tests passed. The first test
+checks that
+
+69
+00:07:46.080 --> 00:07:53.740
+baseline prompt a passes all four cases and scores 1.0. The second test checks that
+candidate prompt b
+
+70
+00:07:53.740 --> 00:08:01.140
+passes 3 cases, scores 0.75, and fails only late refund. The third test checks that
+the regression
+
+71
+00:08:01.140 --> 00:08:07.860
+list is late refund, blocked is true, and the exit code is 1. The fourth test checks
+that equal
+
+72
+00:08:07.860 --> 00:08:13.860
+scores do not block. The fifth test checks that a primary outage raises api outage
+when there
+
+73
+00:08:13.860 --> 00:08:23.720
+is no fallback. The sixth test checks that the fallback returns status degraded,
+source cache, and the
+
+74
+00:08:23.720 --> 00:08:30.860
+answer yes, within 30 days. The downloadable commands guide lists the assertions
+line by line. Production reality check. A candidate can keep most answers correct
+and
+
+75
+00:08:30.860 --> 00:08:36.020
+still regress one important case. Compare the candidate with the baseline on the
+same cases,
+
+76
+00:08:36.600 --> 00:08:42.500
+and block the change when the score drops. An exit code of 1 is what lets CI stop
+the change.
+
+77
+00:08:43.260 --> 00:08:48.060
+A fallback keeps a cached answer available during an outage, but that answer is
+degraded.
+
+78
+00:08:48.860 --> 00:08:54.940
+It is not a fresh model response, and it is only as current as the cache. This lab
+uses recorded
+
+79
+00:08:54.940 --> 00:09:01.520
+answers and a simulated outage. A real CI gate should use the evaluation set you
+trust, and a real
+
+80
+00:09:01.520 --> 00:09:06.660
+fallback should say clearly that the answer came from cache. This is the stage 9
+finale,
+
+81
+00:09:07.280 --> 00:09:12.440
+so the lesson folder also includes a challenge folder and a solution folder. The
+challenge asks
+
+82
+00:09:12.440 --> 00:09:17.800
+you to add a damaged item case that prompt B answers incorrectly, and to confirm
+that the
+
+83
+00:09:17.800 --> 00:09:25.640
+gate still fails. Recap the lesson. Prompt A passed 4 of 4 and scored 1.00. Prompt B
+passed
+
+84
+00:09:25.640 --> 00:09:32.280
+3 of 4 and scored 0.75, because late refund changed to yes, a refund is still
+allowed.
+
+85
+00:09:33.180 --> 00:09:39.820
+The regression is late refund. The CI gate printed fail and exited with code 1.
+Without a fallback,
+
+86
+00:09:39.820 --> 00:09:46.340
+the outage printed primary model API unavailable and fallback used false. With the
+fallback,
+
+87
+00:09:46.800 --> 00:09:52.080
+the status was degraded, the source was cache, and the answer was yes, within 30
+days.
+
+88
+00:09:52.860 --> 00:09:57.740
+Pytest locked those results in six passing tests. Thanks for learning with us at the
+academy.
+
+89
+00:09:58.700 --> 00:10:05.080
+Stage 9 is complete. In the next lesson, we package the agent behind a typed FastAPI
+streaming
+
+90
+00:10:05.080 --> 00:10:06.700
+service with health checks.

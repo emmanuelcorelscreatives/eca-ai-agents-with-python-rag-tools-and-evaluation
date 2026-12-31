@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.04,Default,,0,0,0,,The candidate prompt
+Dialogue: 0,0:00:01.04,0:00:02.94,Default,,0,0,0,,answered yes after 45
+Dialogue: 0,0:00:02.94,0:00:03.38,Default,,0,0,0,,days,
+Dialogue: 0,0:00:04.16,0:00:05.04,Default,,0,0,0,,but the window is 30
+Dialogue: 0,0:00:05.04,0:00:05.54,Default,,0,0,0,,days.
+Dialogue: 0,0:00:06.28,0:00:07.50,Default,,0,0,0,,Prompt A scored one
+Dialogue: 0,0:00:07.50,0:00:08.12,Default,,0,0,0,,point zero zero,
+Dialogue: 0,0:00:08.12,0:00:10.28,Default,,0,0,0,,and prompt B scored zero
+Dialogue: 0,0:00:10.28,0:00:10.82,Default,,0,0,0,,point seven five.
+Dialogue: 0,0:00:12.02,0:00:13.24,Default,,0,0,0,,The CI gate blocked that
+Dialogue: 0,0:00:13.24,0:00:13.58,Default,,0,0,0,,regression.
+Dialogue: 0,0:00:14.80,0:00:16.10,Default,,0,0,0,,When the model API was
+Dialogue: 0,0:00:16.10,0:00:16.32,Default,,0,0,0,,unavailable,
+Dialogue: 0,0:00:17.28,0:00:18.10,Default,,0,0,0,,the fallback returned
+Dialogue: 0,0:00:18.10,0:00:18.96,Default,,0,0,0,,the cached answer.

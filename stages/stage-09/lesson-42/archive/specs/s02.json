@@ -1,0 +1,107 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 52,
+ "auto_sfx": false,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Lesson 42: CI Quality Gates",
+   "accent": "Gates",
+   "accent_color": "cyan",
+   "subtitle": "A/B regression testing and graceful degradation"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:timer",
+   "color": "cyan",
+   "label": "Lesson 41",
+   "sublabel": "Latency and token cost budgets",
+   "t_in": -1,
+   "x": 380,
+   "y": 360,
+   "w": 560,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:git-compare",
+   "color": "orange",
+   "label": "Prompt A versus B",
+   "sublabel": "Same four refund cases",
+   "t_in": 8,
+   "x": 1000,
+   "y": 360,
+   "w": 640,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:shield",
+   "color": "green",
+   "label": "CI Gate",
+   "sublabel": "Block a lower score",
+   "t_in": 18,
+   "x": 1560,
+   "y": 360,
+   "w": 620,
+   "h": 180
+  },
+  {
+   "id": "d",
+   "icon": "lucide:database",
+   "color": "cyan",
+   "label": "Cached Fallback",
+   "sublabel": "Outage returns a known answer",
+   "t_in": 28,
+   "x": 620,
+   "y": 760,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "e",
+   "icon": "lucide:lock",
+   "color": "orange",
+   "label": "Pytest Lock",
+   "sublabel": "Six gate tests",
+   "t_in": 36,
+   "x": 1320,
+   "y": 760,
+   "w": 620,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 8
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "straight",
+   "color": "green",
+   "t_in": 18.2
+  },
+  {
+   "from": "c",
+   "to": "d",
+   "type": "curve",
+   "color": "cyan",
+   "t_in": 28.2
+  },
+  {
+   "from": "d",
+   "to": "e",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 36.2
+  }
+ ]
+}

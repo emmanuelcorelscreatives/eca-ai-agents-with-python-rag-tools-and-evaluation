@@ -1,0 +1,15 @@
+{
+  "title": "Regression Blocked? CI Quality Gates for Prompt A/B Tests (2027)",
+  "description": "The candidate prompt answered yes after 45 days, but the window is 30 days. Prompt A scored one point zero zero, and prompt B scored zero point seven five. The CI gate blocked that regression. When the model API was unavailable, the fallback returned the cached answer.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #qualitygates #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "ci quality gate",
+    "regression testing"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you block a prompt change that fails one important case?"
+}

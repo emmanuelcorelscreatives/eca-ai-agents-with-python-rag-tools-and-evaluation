@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 56,
+ "auto_sfx": false,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Reality",
+   "accent_color": "cyan",
+   "subtitle": "One regression is enough to block the change"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:git-compare",
+   "color": "orange",
+   "label": "One Failed Case",
+   "sublabel": "Prompt B scored 0.75",
+   "t_in": -1,
+   "x": 420,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:shield",
+   "color": "orange",
+   "label": "CI Stops the Change",
+   "sublabel": "Exit code 1",
+   "t_in": 4,
+   "x": 1480,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:database",
+   "color": "green",
+   "label": "Degraded Cache",
+   "sublabel": "Not a fresh model response",
+   "t_in": 7,
+   "x": 420,
+   "y": 760,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "d",
+   "icon": "lucide:flag",
+   "color": "cyan",
+   "label": "Stage 9 Challenge",
+   "sublabel": "Add a damaged item case",
+   "t_in": 10,
+   "x": 1480,
+   "y": 760,
+   "w": 700,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 4.2
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "curve",
+   "color": "green",
+   "t_in": 7.2
+  },
+  {
+   "from": "c",
+   "to": "d",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 10.2
+  }
+ ]
+}

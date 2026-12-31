@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 42 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 20px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 42 Cheat Sheet: CI Quality Gates and A/B Regression Testing</h1>
+<p>AI Agents with Python 2027. Stage 9 finale. Local, deterministic, and offline.</p>
+<h2>The failure</h2>
+<p>Prompt B answers the late-refund question with <code>yes, a refund is still allowed</code>. The expected answer is <code>no, the window is 30 days</code>.</p>
+<h2>A/B scores</h2>
+<table>
+<tr><th>Prompt</th><th>Passed</th><th>Score</th><th>Late refund</th></tr>
+<tr><td>prompt-a</td><td>4 / 4</td><td>1.00</td><td>pass</td></tr>
+<tr><td>prompt-b</td><td>3 / 4</td><td>0.75</td><td>fail</td></tr>
+</table>
+<p>Regression: late-refund. CI gate: FAIL. Exit code: 1.</p>
+<h2>Outage fallback</h2>
+<table>
+<tr><th>Run</th><th>Result</th></tr>
+<tr><td>Outage, no fallback</td><td>PRIMARY API: unavailable. FALLBACK USED: false. Exit code 1.</td></tr>
+<tr><td>Outage, with fallback</td><td>STATUS: degraded. SOURCE: cache. ANSWER: yes, within 30 days.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-09/lesson-42</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m gate_lab.demo --case baseline</code><br>
+<code>uv run python -m gate_lab.demo --case candidate</code><br>
+<code>uv run python -m gate_lab.demo --case compare</code><br>
+<code>uv run python -m gate_lab.demo --case gate; echo EXIT:$?</code><br>
+<code>uv run python -m gate_lab.demo --case outage; echo EXIT:$?</code><br>
+<code>uv run python -m gate_lab.demo --case fallback</code><br>
+<code>uv run pytest -q</code></p>
+<p>Six tests passed. Stage 9 mini-challenge: add a damaged-item case that prompt B answers incorrectly, and confirm the gate still fails.</p>
+</body></html>

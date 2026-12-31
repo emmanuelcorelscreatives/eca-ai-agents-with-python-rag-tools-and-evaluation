@@ -1,0 +1,4 @@
+b01b using display :92
+output 0: size(3840, 2160) pos(0, 0)
+b01b window 3408x2200 at 216,-20 frames=376
+recorded b01b live frames=376

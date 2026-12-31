@@ -1,0 +1,50 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 22,
+ "auto_sfx": false,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Regression Blocked?",
+   "accent": "Blocked",
+   "accent_color": "cyan",
+   "subtitle": "CI gate, A/B scores, and a cached fallback"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:file-x",
+   "color": "orange",
+   "label": "Prompt B",
+   "sublabel": "Score 0.75, late refund",
+   "t_in": -1,
+   "x": 520,
+   "y": 560,
+   "w": 720,
+   "h": 190
+  },
+  {
+   "id": "b",
+   "icon": "lucide:shield",
+   "color": "cyan",
+   "label": "CI Gate Fail",
+   "sublabel": "Exit code 1",
+   "t_in": 6,
+   "x": 1440,
+   "y": 560,
+   "w": 700,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 6.2
+  }
+ ]
+}

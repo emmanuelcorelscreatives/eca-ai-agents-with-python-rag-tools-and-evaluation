@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 44,
+ "auto_sfx": false,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Marked Exam and a Backup Generator",
+   "accent": "Exam",
+   "accent_color": "cyan",
+   "subtitle": "A worse score is refused, and a cache keeps an answer"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:file-check",
+   "color": "cyan",
+   "label": "Accepted Exam",
+   "sublabel": "Prompt A scored 4 out of 4",
+   "t_in": -1,
+   "x": 420,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:file-x",
+   "color": "orange",
+   "label": "New Exam",
+   "sublabel": "Prompt B scored 3 out of 4",
+   "t_in": 8,
+   "x": 1480,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:zap-off",
+   "color": "green",
+   "label": "Power Cut",
+   "sublabel": "Primary API unavailable",
+   "t_in": 18,
+   "x": 420,
+   "y": 760,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "d",
+   "icon": "lucide:battery-charging",
+   "color": "cyan",
+   "label": "Backup Generator",
+   "sublabel": "Cached answer, status degraded",
+   "t_in": 28,
+   "x": 1480,
+   "y": 760,
+   "w": 740,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 8.2
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "curve",
+   "color": "green",
+   "t_in": 18.2
+  },
+  {
+   "from": "c",
+   "to": "d",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 28.2
+  }
+ ]
+}

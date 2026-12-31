@@ -1,0 +1,384 @@
+{
+  "text": " The candidate prompt answered yes after 45 days, but the window is 30 days. Prompt A scored 1.00 and prompt B scored 0.75. The CI gate blocked that regression. When the model API was unavailable, the fallback returned the cached answer.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.54,
+      "text": "The candidate prompt answered yes after 45 days, but the window is 30 days.",
+      "tokens": [
+        50363,
+        383,
+        4540,
+        6152,
+        9373,
+        3763,
+        706,
+        4153,
+        1528,
+        11,
+        475,
+        262,
+        4324,
+        318,
+        1542,
+        1528,
+        13,
+        50663
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18282238381807922,
+      "compression_ratio": 1.3801169590643274,
+      "no_speech_prob": 0.009317985735833645,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.9197999835014343
+        },
+        {
+          "word": " candidate",
+          "start": 0.36,
+          "end": 0.72,
+          "probability": 0.9978545308113098
+        },
+        {
+          "word": " prompt",
+          "start": 0.72,
+          "end": 1.06,
+          "probability": 0.9498121738433838
+        },
+        {
+          "word": " answered",
+          "start": 1.06,
+          "end": 1.42,
+          "probability": 0.9970844388008118
+        },
+        {
+          "word": " yes",
+          "start": 1.42,
+          "end": 2.02,
+          "probability": 0.48838770389556885
+        },
+        {
+          "word": " after",
+          "start": 2.02,
+          "end": 2.46,
+          "probability": 0.9022639989852905
+        },
+        {
+          "word": " 45",
+          "start": 2.46,
+          "end": 2.94,
+          "probability": 0.9739582538604736
+        },
+        {
+          "word": " days,",
+          "start": 2.94,
+          "end": 3.38,
+          "probability": 0.9963417649269104
+        },
+        {
+          "word": " but",
+          "start": 4.16,
+          "end": 4.18,
+          "probability": 0.9848659038543701
+        },
+        {
+          "word": " the",
+          "start": 4.18,
+          "end": 4.3,
+          "probability": 0.9922467470169067
+        },
+        {
+          "word": " window",
+          "start": 4.3,
+          "end": 4.58,
+          "probability": 0.9941866397857666
+        },
+        {
+          "word": " is",
+          "start": 4.58,
+          "end": 4.84,
+          "probability": 0.9974512457847595
+        },
+        {
+          "word": " 30",
+          "start": 4.84,
+          "end": 5.04,
+          "probability": 0.985018789768219
+        },
+        {
+          "word": " days.",
+          "start": 5.04,
+          "end": 5.54,
+          "probability": 0.9915196299552917
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.28,
+      "end": 10.82,
+      "text": "Prompt A scored 1.00 and prompt B scored 0.75.",
+      "tokens": [
+        50663,
+        45965,
+        317,
+        7781,
+        352,
+        13,
+        405,
+        290,
+        6152,
+        347,
+        7781,
+        657,
+        13,
+        2425,
+        13,
+        50963
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18282238381807922,
+      "compression_ratio": 1.3801169590643274,
+      "no_speech_prob": 0.009317985735833645,
+      "words": [
+        {
+          "word": " Prompt",
+          "start": 6.28,
+          "end": 6.48,
+          "probability": 0.9410452246665955
+        },
+        {
+          "word": " A",
+          "start": 6.48,
+          "end": 6.84,
+          "probability": 0.4942128658294678
+        },
+        {
+          "word": " scored",
+          "start": 6.84,
+          "end": 7.06,
+          "probability": 0.855644702911377
+        },
+        {
+          "word": " 1",
+          "start": 7.06,
+          "end": 7.5,
+          "probability": 0.9857193827629089
+        },
+        {
+          "word": ".00",
+          "start": 7.5,
+          "end": 8.1,
+          "probability": 0.9746076464653015
+        },
+        {
+          "word": " and",
+          "start": 8.1,
+          "end": 9.02,
+          "probability": 0.8236086368560791
+        },
+        {
+          "word": " prompt",
+          "start": 9.02,
+          "end": 9.2,
+          "probability": 0.5802037119865417
+        },
+        {
+          "word": " B",
+          "start": 9.2,
+          "end": 9.56,
+          "probability": 0.9845476746559143
+        },
+        {
+          "word": " scored",
+          "start": 9.56,
+          "end": 9.82,
+          "probability": 0.9888477325439453
+        },
+        {
+          "word": " 0",
+          "start": 9.82,
+          "end": 10.28,
+          "probability": 0.9965170621871948
+        },
+        {
+          "word": ".75.",
+          "start": 10.28,
+          "end": 10.82,
+          "probability": 0.9966516494750977
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 12.02,
+      "end": 13.58,
+      "text": "The CI gate blocked that regression.",
+      "tokens": [
+        50963,
+        383,
+        14514,
+        8946,
+        10226,
+        326,
+        20683,
+        13,
+        51113
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18282238381807922,
+      "compression_ratio": 1.3801169590643274,
+      "no_speech_prob": 0.009317985735833645,
+      "words": [
+        {
+          "word": " The",
+          "start": 12.02,
+          "end": 12.04,
+          "probability": 0.985025942325592
+        },
+        {
+          "word": " CI",
+          "start": 12.04,
+          "end": 12.28,
+          "probability": 0.9354099035263062
+        },
+        {
+          "word": " gate",
+          "start": 12.28,
+          "end": 12.66,
+          "probability": 0.3897935450077057
+        },
+        {
+          "word": " blocked",
+          "start": 12.66,
+          "end": 12.96,
+          "probability": 0.9947726130485535
+        },
+        {
+          "word": " that",
+          "start": 12.96,
+          "end": 13.24,
+          "probability": 0.9946098327636719
+        },
+        {
+          "word": " regression.",
+          "start": 13.24,
+          "end": 13.58,
+          "probability": 0.9974127411842346
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 14.8,
+      "end": 18.9,
+      "text": "When the model API was unavailable, the fallback returned the cached answer.",
+      "tokens": [
+        51113,
+        1649,
+        262,
+        2746,
+        7824,
+        373,
+        23485,
+        11,
+        262,
+        2121,
+        1891,
+        4504,
+        262,
+        39986,
+        3280,
+        13,
+        51363
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18282238381807922,
+      "compression_ratio": 1.3801169590643274,
+      "no_speech_prob": 0.009317985735833645,
+      "words": [
+        {
+          "word": " When",
+          "start": 14.8,
+          "end": 14.96,
+          "probability": 0.9957120418548584
+        },
+        {
+          "word": " the",
+          "start": 14.96,
+          "end": 15.08,
+          "probability": 0.9948156476020813
+        },
+        {
+          "word": " model",
+          "start": 15.08,
+          "end": 15.26,
+          "probability": 0.8677240014076233
+        },
+        {
+          "word": " API",
+          "start": 15.26,
+          "end": 15.74,
+          "probability": 0.9846822023391724
+        },
+        {
+          "word": " was",
+          "start": 15.74,
+          "end": 16.1,
+          "probability": 0.9987595081329346
+        },
+        {
+          "word": " unavailable,",
+          "start": 16.1,
+          "end": 16.32,
+          "probability": 0.9886394739151001
+        },
+        {
+          "word": " the",
+          "start": 17.28,
+          "end": 17.3,
+          "probability": 0.9963206052780151
+        },
+        {
+          "word": " fallback",
+          "start": 17.3,
+          "end": 17.72,
+          "probability": 0.8657331168651581
+        },
+        {
+          "word": " returned",
+          "start": 17.72,
+          "end": 18.1,
+          "probability": 0.9807319045066833
+        },
+        {
+          "word": " the",
+          "start": 18.1,
+          "end": 18.3,
+          "probability": 0.8654152154922485
+        },
+        {
+          "word": " cached",
+          "start": 18.3,
+          "end": 18.5,
+          "probability": 0.9844638705253601
+        },
+        {
+          "word": " answer.",
+          "start": 18.5,
+          "end": 18.9,
+          "probability": 0.9946229457855225
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

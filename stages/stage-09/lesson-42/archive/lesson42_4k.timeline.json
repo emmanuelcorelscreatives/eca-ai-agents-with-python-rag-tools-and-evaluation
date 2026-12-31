@@ -1,0 +1,317 @@
+{
+  "schema": "eca_locked_timeline_v1",
+  "fps": 30,
+  "xfade_dur": 0.45,
+  "xfade_frames": 14,
+  "chunk_size": 16,
+  "audio_path": "/workspace/ai-agents-2027/lesson42/audio/lesson42_master.wav",
+  "audio_dur": 607.5577,
+  "transition_sfx_count": 3,
+  "output": "/workspace/ai-agents-2027/lesson42/lesson42_4k.mp4",
+  "master": null,
+  "total_frames": 18227,
+  "chunks": [
+    {
+      "chunk": 0,
+      "first_beat": 0,
+      "last_beat": 15,
+      "start": 0.0,
+      "end": 365.9,
+      "frames": 10977
+    },
+    {
+      "chunk": 1,
+      "first_beat": 16,
+      "last_beat": 26,
+      "start": 365.9,
+      "end": 607.5667,
+      "frames": 7250
+    }
+  ],
+  "beats": [
+    {
+      "idx": 0,
+      "start": 0.0,
+      "end": 16.6,
+      "frame_start": 0,
+      "frame_end": 498,
+      "placed_start": 0.0,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b01a.mp4",
+      "cue_phrase": "a candidate prompt"
+    },
+    {
+      "idx": 1,
+      "start": 16.6,
+      "end": 29.12,
+      "frame_start": 498,
+      "frame_end": 874,
+      "placed_start": 16.6,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b01b.mp4",
+      "cue_phrase": "the candidate prompt"
+    },
+    {
+      "idx": 2,
+      "start": 29.12,
+      "end": 77.44,
+      "frame_start": 874,
+      "frame_end": 2323,
+      "placed_start": 29.1333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b02.mp4",
+      "cue_phrase": "welcome back i"
+    },
+    {
+      "idx": 3,
+      "start": 77.44,
+      "end": 96.44,
+      "frame_start": 2323,
+      "frame_end": 2893,
+      "placed_start": 77.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b03a.mp4",
+      "cue_phrase": "start with the"
+    },
+    {
+      "idx": 4,
+      "start": 96.44,
+      "end": 111.2,
+      "frame_start": 2893,
+      "frame_end": 3336,
+      "placed_start": 96.4333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b03b.mp4",
+      "cue_phrase": "it passed 4"
+    },
+    {
+      "idx": 5,
+      "start": 111.2,
+      "end": 129.24,
+      "frame_start": 3336,
+      "frame_end": 3877,
+      "placed_start": 111.2,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b03c.mp4",
+      "cue_phrase": "the command is"
+    },
+    {
+      "idx": 6,
+      "start": 129.24,
+      "end": 170.2,
+      "frame_start": 3877,
+      "frame_end": 5106,
+      "placed_start": 129.2333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b04.mp4",
+      "cue_phrase": "think of two"
+    },
+    {
+      "idx": 7,
+      "start": 170.2,
+      "end": 214.69,
+      "frame_start": 5106,
+      "frame_end": 6441,
+      "placed_start": 170.2,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b05.mp4",
+      "cue_phrase": "the design has"
+    },
+    {
+      "idx": 8,
+      "start": 214.69,
+      "end": 236.8,
+      "frame_start": 6441,
+      "frame_end": 7104,
+      "placed_start": 214.7,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b06a.mp4",
+      "cue_phrase": "open score py"
+    },
+    {
+      "idx": 9,
+      "start": 236.8,
+      "end": 256.94,
+      "frame_start": 7104,
+      "frame_end": 7708,
+      "placed_start": 236.8,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b06b.mp4",
+      "cue_phrase": "line 20 starts"
+    },
+    {
+      "idx": 10,
+      "start": 256.94,
+      "end": 277.04,
+      "frame_start": 7708,
+      "frame_end": 8311,
+      "placed_start": 256.9333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b06c.mp4",
+      "cue_phrase": "when the case"
+    },
+    {
+      "idx": 11,
+      "start": 277.04,
+      "end": 294.98,
+      "frame_start": 8311,
+      "frame_end": 8849,
+      "placed_start": 277.0333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b07a.mp4",
+      "cue_phrase": "open gate py"
+    },
+    {
+      "idx": 12,
+      "start": 294.98,
+      "end": 307.06,
+      "frame_start": 8849,
+      "frame_end": 9212,
+      "placed_start": 294.9667,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b07b.mp4",
+      "cue_phrase": "14 checks whether"
+    },
+    {
+      "idx": 13,
+      "start": 307.06,
+      "end": 322.17,
+      "frame_start": 9212,
+      "frame_end": 9665,
+      "placed_start": 307.0667,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b07c.mp4",
+      "cue_phrase": "line 17 through"
+    },
+    {
+      "idx": 14,
+      "start": 322.17,
+      "end": 342.9,
+      "frame_start": 9665,
+      "frame_end": 10287,
+      "placed_start": 322.1667,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b08a.mp4",
+      "cue_phrase": "run the comparison"
+    },
+    {
+      "idx": 15,
+      "start": 342.9,
+      "end": 365.9,
+      "frame_start": 10287,
+      "frame_end": 10977,
+      "placed_start": 342.9,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b08b.mp4",
+      "cue_phrase": "gate the same"
+    },
+    {
+      "idx": 16,
+      "start": 365.9,
+      "end": 382.54,
+      "frame_start": 10977,
+      "frame_end": 11476,
+      "placed_start": 365.9,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b09a.mp4",
+      "cue_phrase": "open the command"
+    },
+    {
+      "idx": 17,
+      "start": 382.54,
+      "end": 404.06,
+      "frame_start": 11476,
+      "frame_end": 12122,
+      "placed_start": 382.5333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b09b.mp4",
+      "cue_phrase": "line 13 returns"
+    },
+    {
+      "idx": 18,
+      "start": 404.06,
+      "end": 424.3,
+      "frame_start": 12122,
+      "frame_end": 12729,
+      "placed_start": 404.0667,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b09c.mp4",
+      "cue_phrase": "status failed if"
+    },
+    {
+      "idx": 19,
+      "start": 424.3,
+      "end": 442.47,
+      "frame_start": 12729,
+      "frame_end": 13274,
+      "placed_start": 424.3,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b09d.mp4",
+      "cue_phrase": "fallback use false"
+    },
+    {
+      "idx": 20,
+      "start": 442.47,
+      "end": 457.82,
+      "frame_start": 13274,
+      "frame_end": 13735,
+      "placed_start": 442.4667,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b10.mp4",
+      "cue_phrase": "pause and predict"
+    },
+    {
+      "idx": 21,
+      "start": 457.82,
+      "end": 473.74,
+      "frame_start": 13735,
+      "frame_end": 14212,
+      "placed_start": 457.8333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b11a.mp4",
+      "cue_phrase": "run py test"
+    },
+    {
+      "idx": 22,
+      "start": 473.74,
+      "end": 493.86,
+      "frame_start": 14212,
+      "frame_end": 14816,
+      "placed_start": 473.7333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b11b.mp4",
+      "cue_phrase": "passes three cases"
+    },
+    {
+      "idx": 23,
+      "start": 493.86,
+      "end": 506.15,
+      "frame_start": 14816,
+      "frame_end": 15184,
+      "placed_start": 493.8667,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b11c.mp4",
+      "cue_phrase": "is no fallback"
+    },
+    {
+      "idx": 24,
+      "start": 506.15,
+      "end": 559.25,
+      "frame_start": 15184,
+      "frame_end": 16778,
+      "placed_start": 506.1333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b12.mp4",
+      "cue_phrase": "production reality check"
+    },
+    {
+      "idx": 25,
+      "start": 559.25,
+      "end": 596.04,
+      "frame_start": 16778,
+      "frame_end": 17881,
+      "placed_start": 559.2667,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b13.mp4",
+      "cue_phrase": "recap the lesson"
+    },
+    {
+      "idx": 26,
+      "start": 596.04,
+      "end": 607.558,
+      "frame_start": 17881,
+      "frame_end": 18227,
+      "placed_start": 596.0333,
+      "clip_path": "/workspace/ai-agents-2027/lesson42/scenes/b14.mp4",
+      "cue_phrase": "thanks for learning"
+    }
+  ],
+  "assembly_mode": "hard_cut_stream_copy",
+  "act_break_indices": [
+    2,
+    6,
+    14,
+    15
+  ],
+  "assembly_stats": {
+    "copied_beats": 23,
+    "losslessly_trimmed_beats": 0,
+    "normalized_beats": 0,
+    "encoded_frames": 56,
+    "copied_frames": 18171
+  }
+}

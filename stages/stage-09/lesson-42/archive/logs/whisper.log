@@ -1,0 +1,19 @@
+Master WAV: 607.558s | Short WAV: 19.686s
+  s01: 0.00s -> 29.12s (29.12s) | Cold open: the candidate prompt failed the late refund case
+  s02: 29.12s -> 77.44s (48.32s) | Welcome and where this lesson sits
+  s03: 77.44s -> 129.26s (51.82s) | Failure first: baseline and candidate scores
+  s04: 129.26s -> 170.21s (40.95s) | A marked exam and a backup generator
+  s05: 170.21s -> 214.69s (44.48s) | Design of the CI gate and the fallback
+  s06: 214.69s -> 276.75s (62.06s) | Scoring a prompt, line by line
+  s07: 276.75s -> 322.17s (45.42s) | The regression gate, line by line
+  s08: 322.17s -> 366.00s (43.83s) | Compare the prompts and run the CI gate
+  s09: 366.00s -> 442.47s (76.48s) | API outage and the cached fallback
+  s10: 442.47s -> 457.83s (15.35s) | Pause and predict the pytest result
+  s11: 457.83s -> 506.15s (48.32s) | Pytest locks the gate and the fallback
+  s12: 506.15s -> 559.25s (53.10s) | Production reality check and the stage challenge
+  s13: 559.25s -> 596.04s (36.80s) | Recap
+  s14: 596.04s -> 607.56s (11.51s) | Outro
+Wrote lesson42.srt & lesson42.vtt (90 cues)
+[POST-WHISPER QA] 4K Master: segments=90, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+[POST-WHISPER QA] Short: segments=4, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+SRT Emmanuel Corels count: 1

@@ -1,0 +1,76 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 42: CI Quality Gates, A/B Regression & API Fallback",
+  "description": "Lesson 42 of AI Agents with Python 2027 finishes Stage 9, Evaluation, Tracing & Reliability Engineering. It builds a CI gate that blocks regressions.\n\nPrompt A passed 4 of 4 and scored 1.00. Prompt B passed 3 of 4 and scored 0.75, because the late-refund case changed to yes, a refund is still allowed, while the window is 30 days. The regression is late-refund. The CI gate prints FAIL and exits with code 1. Without a fallback, the simulated API outage exits with code 1. With the fallback, the status is degraded, the source is cache, and the answer is yes, within 30 days. Six pytest tests passed.\n\nChapters:\n0:00 Cold open: the candidate prompt failed the late refund case\n0:29 Welcome and where this lesson sits\n1:17 Failure first: baseline and candidate scores\n2:09 A marked exam and a backup generator\n2:50 Design of the CI gate and the fallback\n3:34 Scoring a prompt, line by line\n4:36 The regression gate, line by line\n5:22 Compare the prompts and run the CI gate\n6:05 API outage and the cached fallback\n7:22 Pause and predict the pytest result\n7:37 Pytest locks the gate and the fallback\n8:26 Production reality check and the stage challenge\n9:19 Recap\n9:56 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "ci quality gate",
+    "ab regression testing",
+    "graceful degradation",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson42.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the candidate prompt failed the late refund case"
+    },
+    {
+      "start": "0:29",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:17",
+      "title": "Failure first: baseline and candidate scores"
+    },
+    {
+      "start": "2:09",
+      "title": "A marked exam and a backup generator"
+    },
+    {
+      "start": "2:50",
+      "title": "Design of the CI gate and the fallback"
+    },
+    {
+      "start": "3:34",
+      "title": "Scoring a prompt, line by line"
+    },
+    {
+      "start": "4:36",
+      "title": "The regression gate, line by line"
+    },
+    {
+      "start": "5:22",
+      "title": "Compare the prompts and run the CI gate"
+    },
+    {
+      "start": "6:05",
+      "title": "API outage and the cached fallback"
+    },
+    {
+      "start": "7:22",
+      "title": "Pause and predict the pytest result"
+    },
+    {
+      "start": "7:37",
+      "title": "Pytest locks the gate and the fallback"
+    },
+    {
+      "start": "8:26",
+      "title": "Production reality check and the stage challenge"
+    },
+    {
+      "start": "9:19",
+      "title": "Recap"
+    },
+    {
+      "start": "9:56",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Would you block a prompt change that keeps three answers correct and fails one important case? Share how your CI gate compares prompt A with prompt B."
+}
