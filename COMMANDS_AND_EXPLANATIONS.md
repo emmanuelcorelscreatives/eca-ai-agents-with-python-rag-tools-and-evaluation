@@ -60,6 +60,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 44: Rate Limits, Circuit Breakers & Graceful Degradation](#lesson-44-rate-limits-circuit-breakers--graceful-degradation)
 - [Lesson 45: Cost-Aware Model Routing (Small vs. Frontier Models) & Budget Alerts](#lesson-45-cost-aware-model-routing-small-vs-frontier-models--budget-alerts)
 - [Lesson 46: Capstone Part 1 — Assemble the Help-Desk Agent: Hybrid RAG + MCP Server](#lesson-46-capstone-part-1--assemble-the-help-desk-agent-hybrid-rag--mcp-server)
+- [Lesson 47: Capstone Part 2 — LangGraph Human-in-the-Loop Ticket Approvals + Security Defenses](#lesson-47-capstone-part-2--langgraph-human-in-the-loop-ticket-approvals--security-defenses)
 
 ## Environment Setup
 
@@ -14440,3 +14441,50 @@ uv run pytest -q
    - `demo --case agent`: invokes `lookup_order`, `search_kb`, and `create_ticket`, cites `POL-204` and `POL-101`, opens `TKT-1001`.
    - `demo --case policy`: invokes `search_kb` only, cites `POL-101`, `ticket_id=None`.
    - `uv run pytest -q`: **6 passed**.
+---
+
+## Lesson 47: Capstone Part 2 — LangGraph Human-in-the-Loop Ticket Approvals + Security Defenses
+
+**Folder:** `stages/stage-10/lesson-47`  
+**Package:** `capstone_hitl`
+
+### What This Lab Builds
+Extends the Capstone Part 1 help-desk agent with a five-node LangGraph `StateGraph` (`MemorySaver` + `interrupt()` / `Command(resume=...)`) so high-priority ticket actions pause for human approval, plus three layered security defenses: prompt-injection filtering, an explicit MCP tool allowlist, and output PII redaction.
+
+### Commands to Run
+
+```bash
+cd stages/stage-10/lesson-47
+uv sync
+uv run python -m capstone_hitl.naive
+uv run python -m capstone_hitl.demo --case approve
+uv run python -m capstone_hitl.demo --case reject
+uv run python -m capstone_hitl.demo --case injection
+uv run python -m capstone_hitl.demo --case allowlist
+uv run pytest -q
+```
+
+### Line-by-Line Walkthrough
+
+1. **`src/capstone_hitl/security.py`**
+   - `INJECTION_PATTERNS` lists six explicit attack phrases (`ignore previous instructions`, `reveal system prompt`, `bypass approval`, `override policy`, `delete_db`, `drop table`).
+   - `ALLOWED_TOOLS` locks tool execution to `search_kb`, `lookup_order`, and `create_ticket`.
+   - `detect_prompt_injection()`, `assert_tool_allowed()`, and `sanitize_output()` enforce entry filtering, tool allowlisting, and exit PII/secret redaction.
+
+2. **`src/capstone_hitl/mcp_server.py`**
+   - `SecureMCPServer.call_tool()` invokes `assert_tool_allowed(name)` before dispatching `search_kb`, `lookup_order`, or `create_ticket`.
+
+3. **`src/capstone_hitl/graph.py`**
+   - Builds a five-node `StateGraph`: `input_guard` -> `retrieve_and_lookup` -> `human_approval` (using `interrupt(...)`) -> `compose_answer` -> `output_guard`, compiled with `MemorySaver()`.
+   - `resume_approval()` resumes a paused `thread_id` with `Command(resume={"approved": approved})`.
+
+4. **`src/capstone_hitl/app.py`**
+   - `POST /ask` returns `status="awaiting_approval"` when `__interrupt__` is present, `blocked` on injection, or `completed` for routine policy queries.
+   - `POST /approve/{thread_id}` resumes the checkpoint and returns the final ticket status and redacted answer.
+
+5. **Expected Outputs & Tests (`tests/test_capstone_hitl.py`)**
+   - `--case approve`: pauses at `awaiting_approval`, then opens `TKT-2001` with `[REDACTED_EMAIL]`.
+   - `--case reject`: pauses, then returns `approval_status="rejected"`, `ticket_id=None`.
+   - `--case injection`: returns `status="blocked"`, `tool_calls=[]`.
+   - `--case allowlist`: raises `PermissionError: Tool not allowlisted: delete_db`.
+   - `uv run pytest -q`: **5 passed**.
