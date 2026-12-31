@@ -1,0 +1,19 @@
+Master WAV: 695.225s | Short WAV: 18.093s
+  s01: 0.00s -> 34.24s (34.24s) | Cold open: the slow run missed the latency budget
+  s02: 34.24s -> 77.10s (42.86s) | Welcome and where this lesson sits
+  s03: 77.10s -> 161.26s (84.16s) | Failure first: the recorded runs
+  s04: 161.26s -> 204.77s (43.51s) | A delivery deadline and a fuel budget
+  s05: 204.77s -> 257.87s (53.10s) | Design of the budget report and the prompt cache
+  s06: 257.87s -> 335.94s (78.07s) | The cost formula and the budget checks, line by line
+  s07: 335.94s -> 398.97s (63.03s) | The prompt cache, line by line
+  s08: 398.97s -> 471.27s (72.30s) | The budget report
+  s09: 471.27s -> 507.42s (36.15s) | The prompt cache lookups
+  s10: 507.42s -> 522.77s (15.35s) | Pause and predict the pytest result
+  s11: 522.77s -> 594.44s (71.67s) | Pytest locks and the test file
+  s12: 594.44s -> 639.23s (44.79s) | Production reality check
+  s13: 639.23s -> 684.02s (44.79s) | Recap
+  s14: 684.02s -> 695.23s (11.20s) | Outro
+Wrote lesson41.srt & lesson41.vtt (177 cues)
+[POST-WHISPER QA] 4K Master: segments=177, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+[POST-WHISPER QA] Short: segments=4, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+SRT Emmanuel Corels count: 1

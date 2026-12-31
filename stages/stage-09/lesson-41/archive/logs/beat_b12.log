@@ -1,0 +1,7 @@
+[cdp_capture] b12.mp4: 300/1344 frames (66.3s)
+[cdp_capture] b12.mp4: 600/1344 frames (131.6s)
+[cdp_capture] b12.mp4: 900/1344 frames (192.4s)
+[cdp_capture] b12.mp4: 1200/1344 frames (250.6s)
+[cdp_capture] retry 1 frame 1343: CDP timeout (90000ms) on Page.captureScreenshot
+[cdp_capture] b12.mp4: 1344/1344 frames (369.1s)
+rendered b12 motion frames=1344

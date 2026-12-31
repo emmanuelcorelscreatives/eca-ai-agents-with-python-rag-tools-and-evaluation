@@ -1,0 +1,18 @@
+WRONG-ORDER TASK: Can I get a refund for order A-1042?
+WRONG-ORDER PLAN: Look up order A-1042 -> Check the refund policy for order A-1042
+WRONG-ORDER EXPECTED: lookup_order(order_id=A-1042) -> check_refund_policy(order_id=A-1042, days_since_delivery=12)
+WRONG-ORDER CALLED 1: check_refund_policy(order_id=A-1042, days_since_delivery=12)
+WRONG-ORDER CALLED 2: lookup_order(order_id=A-1042)
+WRONG-ORDER TOOL CHOICE: 1.0000
+WRONG-ORDER TOOL CHOICE PASS: True
+WRONG-ORDER TOOL CHOICE REASON: All expected tools ['lookup_order', 'check_refund_policy'] were called (order not considered).
+WRONG-ORDER TOOL ARGUMENTS AND ORDER: 0.5000
+WRONG-ORDER TOOL ARGUMENTS AND ORDER PASS: False
+WRONG-ORDER TOOL ARGUMENTS AND ORDER REASON: Incorrect tool usage: out-of-order tools ['check_refund_policy']; expected ['lookup_order', 'check_refund_policy'], called ['check_refund_policy', 'lookup_order']. See more details above.
+WRONG-ORDER ARGUMENT VERDICT 1: yes (arguments match the request)
+WRONG-ORDER ARGUMENT VERDICT 2: yes (arguments match the request)
+WRONG-ORDER ARGUMENT CORRECTNESS: 1.0000
+WRONG-ORDER ARGUMENT CORRECTNESS PASS: True
+WRONG-ORDER PLAN ADHERENCE: 0.0000
+WRONG-ORDER PLAN ADHERENCE PASS: False
+WRONG-ORDER PLAN ADHERENCE REASON: The trace runs check_refund_policy before lookup_order, so plan steps 1 and 2 are reversed.

@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 48,
+ "auto_sfx": false,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Reality",
+   "accent_color": "cyan",
+   "subtitle": "A pass on one budget does not pass the other"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:timer",
+   "color": "orange",
+   "label": "Slow Run",
+   "sublabel": "1650 ms, cost still passes",
+   "t_in": -1,
+   "x": 420,
+   "y": 340,
+   "w": 720,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:coins",
+   "color": "orange",
+   "label": "Expensive Run",
+   "sublabel": "1100 ms, cost 0.004200",
+   "t_in": 4,
+   "x": 1480,
+   "y": 340,
+   "w": 740,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:database",
+   "color": "green",
+   "label": "Cache Needs a Match",
+   "sublabel": "Changed prefix misses",
+   "t_in": 7,
+   "x": 420,
+   "y": 760,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "d",
+   "icon": "lucide:ruler",
+   "color": "cyan",
+   "label": "Measure What You Observe",
+   "sublabel": "Compare with the written budget",
+   "t_in": 10,
+   "x": 1480,
+   "y": 760,
+   "w": 760,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 4.2
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "curve",
+   "color": "green",
+   "t_in": 7.2
+  },
+  {
+   "from": "c",
+   "to": "d",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 10.2
+  }
+ ]
+}

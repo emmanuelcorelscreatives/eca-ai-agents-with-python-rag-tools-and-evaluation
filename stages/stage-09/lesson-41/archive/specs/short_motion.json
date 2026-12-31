@@ -1,0 +1,50 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 22,
+ "auto_sfx": false,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Cheap but Too Slow?",
+   "accent": "Slow",
+   "accent_color": "cyan",
+   "subtitle": "Latency budget, token cost, and prompt caching"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:timer",
+   "color": "orange",
+   "label": "Slow Run",
+   "sublabel": "1650 ms misses 1200 ms",
+   "t_in": -1,
+   "x": 520,
+   "y": 560,
+   "w": 720,
+   "h": 190
+  },
+  {
+   "id": "b",
+   "icon": "lucide:database",
+   "color": "cyan",
+   "label": "Cached Warm Run",
+   "sublabel": "Cost falls to 0.000465",
+   "t_in": 6,
+   "x": 1440,
+   "y": 560,
+   "w": 720,
+   "h": 190
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 6.2
+  }
+ ]
+}

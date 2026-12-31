@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 41 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 20px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 41 Cheat Sheet: Latency &amp; Token Cost Budgets and Prompt Caching</h1>
+<p>AI Agents with Python 2027. Stage 9. Local, deterministic, and offline. Fixed lab rates: input 0.50, cached input 0.10, and output 1.50 dollars per million tokens.</p>
+<h2>The failure</h2>
+<p>The slow run takes 1650 milliseconds, above the 1200 millisecond latency budget, while its cost still passes. The expensive run finishes in 1100 milliseconds, and its cost is 0.004200 dollars, above the 0.002000 dollar cost budget.</p>
+<h2>Four recorded runs</h2>
+<table>
+<tr><th>Run</th><th>Latency</th><th>Cost USD</th><th>Result</th></tr>
+<tr><td>cold</td><td>980 / 1200 ms</td><td>0.001080 / 0.002000</td><td>Within budget</td></tr>
+<tr><td>warm</td><td>420 / 1200 ms</td><td>0.000465 / 0.002000</td><td>Within budget, 1500 cached tokens</td></tr>
+<tr><td>slow</td><td>1650 / 1200 ms</td><td>0.001110 / 0.002000</td><td>Latency fails, cost passes</td></tr>
+<tr><td>expensive</td><td>1100 / 1200 ms</td><td>0.004200 / 0.002000</td><td>Latency passes, cost fails</td></tr>
+</table>
+<h2>Prompt cache</h2>
+<table>
+<tr><th>Lookup</th><th>Hit</th></tr>
+<tr><td>First lookup, before the prefix is stored</td><td>false</td></tr>
+<tr><td>Second lookup of the same prefix</td><td>true</td></tr>
+<tr><td>Changed prefix</td><td>false</td></tr>
+</table>
+<p>Cache savings are 0.000615 dollars, the cold cost minus the warm cost. The cache key starts with d82eaa5fa10f5004.</p>
+<h2>Commands</h2>
+<p><code>cd stages/stage-09/lesson-41</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m budget_lab.demo --case runs</code><br>
+<code>uv run python -m budget_lab.demo --case report</code><br>
+<code>uv run python -m budget_lab.demo --case cache</code><br>
+<code>uv run pytest -q</code></p>
+<p>Six tests passed. A run is within budget only when both the latency check and the cost check pass.</p>
+</body></html>

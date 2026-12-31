@@ -1,0 +1,76 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 41: Latency & Token Cost Budgets and Prompt Caching",
+  "description": "Lesson 41 of AI Agents with Python 2027 continues Stage 9, Evaluation, Tracing & Reliability Engineering. It builds a cost and latency budget report and a local prompt cache.\n\nA refund agent answers a question about order A-1042. The slow recorded run takes 1650 milliseconds, above the 1200 millisecond latency budget, while its cost still passes. The expensive run finishes in 1100 milliseconds, and its token cost is 0.004200 dollars, above the 0.002000 dollar cost budget. The cold run costs 0.001080 dollars. The warm cached run costs 0.000465 dollars. Cache savings are 0.000615 dollars. The first cache lookup misses, the second lookup of the same prefix hits, and a changed prefix misses. Six pytest tests passed.\n\nChapters:\n0:00 Cold open: the slow run missed the latency budget\n0:34 Welcome and where this lesson sits\n1:17 Failure first: the recorded runs\n2:41 A delivery deadline and a fuel budget\n3:24 Design of the budget report and the prompt cache\n4:17 The cost formula and the budget checks, line by line\n5:35 The prompt cache, line by line\n6:38 The budget report\n7:51 The prompt cache lookups\n8:27 Pause and predict the pytest result\n8:42 Pytest locks and the test file\n9:54 Production reality check\n10:39 Recap\n11:24 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "latency budget",
+    "token cost",
+    "prompt caching",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson41.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the slow run missed the latency budget"
+    },
+    {
+      "start": "0:34",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:17",
+      "title": "Failure first: the recorded runs"
+    },
+    {
+      "start": "2:41",
+      "title": "A delivery deadline and a fuel budget"
+    },
+    {
+      "start": "3:24",
+      "title": "Design of the budget report and the prompt cache"
+    },
+    {
+      "start": "4:17",
+      "title": "The cost formula and the budget checks, line by line"
+    },
+    {
+      "start": "5:35",
+      "title": "The prompt cache, line by line"
+    },
+    {
+      "start": "6:38",
+      "title": "The budget report"
+    },
+    {
+      "start": "7:51",
+      "title": "The prompt cache lookups"
+    },
+    {
+      "start": "8:27",
+      "title": "Pause and predict the pytest result"
+    },
+    {
+      "start": "8:42",
+      "title": "Pytest locks and the test file"
+    },
+    {
+      "start": "9:54",
+      "title": "Production reality check"
+    },
+    {
+      "start": "10:39",
+      "title": "Recap"
+    },
+    {
+      "start": "11:24",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Would you fail a run that is cheap but slower than the latency budget? Share how you set latency and token cost limits."
+}

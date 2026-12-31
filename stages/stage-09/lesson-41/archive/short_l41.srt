@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:01,620
+The slow run took one
+
+2
+00:00:01,620 --> 00:00:02,031
+thousand six hundred
+
+3
+00:00:02,031 --> 00:00:02,420
+fifty milliseconds,
+
+4
+00:00:03,960 --> 00:00:04,980
+above the latency
+
+5
+00:00:04,980 --> 00:00:05,400
+budget.
+
+6
+00:00:06,380 --> 00:00:07,160
+The expensive run
+
+7
+00:00:07,160 --> 00:00:08,080
+finished on time,
+
+8
+00:00:08,700 --> 00:00:09,760
+and its token cost was
+
+9
+00:00:09,760 --> 00:00:10,760
+above the cost budget.
+
+10
+00:00:11,940 --> 00:00:12,900
+Prompt caching made the
+
+11
+00:00:12,900 --> 00:00:13,640
+warm run cheaper.
+
+12
+00:00:14,620 --> 00:00:15,920
+The cache hit only when
+
+13
+00:00:15,920 --> 00:00:16,980
+the shared prefix stayed
+
+14
+00:00:16,980 --> 00:00:17,420
+the same.

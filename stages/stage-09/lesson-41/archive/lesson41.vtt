@@ -1,0 +1,738 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.420
+A refund agent answers, can I get a refund for order A-1042?
+
+2
+00:00:05.500 --> 00:00:08.780
+One recorded run takes 1650 milliseconds.
+
+3
+00:00:10.000 --> 00:00:11.920
+The latency budget is 1200 milliseconds.
+
+4
+00:00:13.020 --> 00:00:15.520
+The cost of that run is still inside the cost budget.
+
+5
+00:00:16.440 --> 00:00:18.200
+A cheap answer can still be too slow.
+
+6
+00:00:19.160 --> 00:00:27.380
+Another run finishes in 1100 milliseconds, and its token cost is 0.004200 dollars,
+above
+
+7
+00:00:27.380 --> 00:00:30.760
+the cost budget of 0.002000 dollars.
+
+8
+00:00:31.340 --> 00:00:33.380
+Speed and cost have to be checked separately.
+
+9
+00:00:34.280 --> 00:00:34.860
+Welcome back.
+
+10
+00:00:35.700 --> 00:00:38.260
+I am Emmanuel Corels, and this is lesson 41.
+
+11
+00:00:39.260 --> 00:00:42.660
+Latency and token cost budgets, and prompt caching.
+
+12
+00:00:43.520 --> 00:00:45.640
+This lesson continues stage 9,
+
+13
+00:00:46.480 --> 00:00:49.140
+evaluation, tracing, and reliability engineering.
+
+14
+00:00:50.340 --> 00:00:55.920
+Lesson 40 recorded one agent run as OpenTelemetry spans, and removed personal data
+
+15
+00:00:55.920 --> 00:00:56.580
+from the logs.
+
+16
+00:00:57.460 --> 00:00:58.920
+Those traces show what happened.
+
+17
+00:00:59.560 --> 00:01:04.220
+They do not say whether the run stayed inside a latency budget, or inside a token
+cost budget.
+
+18
+00:01:05.000 --> 00:01:06.620
+That is the gap this lesson closes.
+
+19
+00:01:07.560 --> 00:01:09.220
+The lab lives in the course repository,
+
+20
+00:01:09.940 --> 00:01:12.980
+in stages, stage 09, lesson 41.
+
+21
+00:01:13.780 --> 00:01:16.280
+Every file we open comes from that lesson folder.
+
+22
+00:01:17.020 --> 00:01:19.700
+Start with the failure, then look at the recorded runs.
+
+23
+00:01:20.540 --> 00:01:24.400
+The files are in stages, stage 09, lesson 41.
+
+24
+00:01:25.120 --> 00:01:26.400
+First show the runs.
+
+25
+00:01:27.020 --> 00:01:33.600
+The command is uv run python dash m budget lab demo, with case runs.
+
+26
+00:01:34.420 --> 00:01:36.880
+The file is data, budget dot json.
+
+27
+00:01:37.660 --> 00:01:40.460
+The latency budget is 1200 milliseconds.
+
+28
+00:01:41.520 --> 00:01:45.140
+The cost budget is 0.002000 dollars.
+
+29
+00:01:45.740 --> 00:01:52.380
+The lab rates are 0.50 dollars per million input tokens, 0.10 dollars per million
+cached
+
+30
+00:01:52.380 --> 00:01:56.440
+input tokens, and 1.50 dollars per million output tokens.
+
+31
+00:01:57.140 --> 00:02:00.540
+These rates are fixed lab rates, so the report stays repeatable.
+
+32
+00:02:01.180 --> 00:02:03.340
+The shared prefix is the refund agent instruction.
+
+33
+00:02:04.160 --> 00:02:05.060
+There are four runs.
+
+34
+00:02:05.600 --> 00:02:14.000
+Cold takes 980 milliseconds, with 1800 input tokens, 0 cached tokens, and 120 output
+tokens.
+
+35
+00:02:14.000 --> 00:02:22.860
+Warm takes 420 milliseconds, with 1800 input tokens, 1500 cached tokens, and 110
+output
+
+36
+00:02:22.860 --> 00:02:23.440
+tokens.
+
+37
+00:02:23.800 --> 00:02:32.400
+Slow takes 1650 milliseconds, with 1800 input tokens, 0 cached tokens, and 140
+output tokens.
+
+38
+00:02:32.980 --> 00:02:40.100
+Expensive takes 1100 milliseconds, with 6000 input tokens, 0 cached tokens, and 800
+output
+
+39
+00:02:40.100 --> 00:02:40.560
+tokens.
+
+40
+00:02:40.560 --> 00:02:43.140
+Think of a delivery van with two limits.
+
+41
+00:02:43.900 --> 00:02:45.060
+The first limit is time.
+
+42
+00:02:45.860 --> 00:02:51.340
+The parcel must arrive within 1200 milliseconds in this lab, the way a delivery must
+arrive
+
+43
+00:02:51.340 --> 00:02:52.020
+before a deadline.
+
+44
+00:02:53.180 --> 00:02:54.540
+The second limit is fuel cost.
+
+45
+00:02:55.460 --> 00:02:58.260
+The trip must stay under 0.002000 dollars.
+
+46
+00:02:59.100 --> 00:03:02.060
+A van can arrive on time and still spend too much fuel.
+
+47
+00:03:02.680 --> 00:03:05.480
+A van can spend little fuel and still arrive late.
+
+48
+00:03:06.720 --> 00:03:08.960
+Prompt caching is like keeping a prepared route sheet.
+
+49
+00:03:08.960 --> 00:03:12.000
+The first trip writes the shared instructions down.
+
+50
+00:03:12.760 --> 00:03:17.480
+The next trip reuses that sheet, so the shared part is charged at the cheaper cached
+rate,
+
+51
+00:03:18.040 --> 00:03:19.280
+and the trip can finish sooner.
+
+52
+00:03:20.200 --> 00:03:24.100
+A changed route sheet is a different prefix, so it cannot reuse the old sheet.
+
+53
+00:03:24.780 --> 00:03:26.020
+The design has five decisions.
+
+54
+00:03:27.140 --> 00:03:33.200
+First, keep the budgets, the lab rates, the shared prefix, and four recorded runs in
+data,
+
+55
+00:03:33.940 --> 00:03:34.600
+budget dot json.
+
+56
+00:03:35.600 --> 00:03:37.760
+Second, price each run from its tokens.
+
+57
+00:03:38.500 --> 00:03:41.180
+Cached input tokens use the cheaper cached rate.
+
+58
+00:03:41.900 --> 00:03:44.380
+The rest of the input tokens use the normal input rate.
+
+59
+00:03:45.080 --> 00:03:46.840
+Output tokens use the output rate.
+
+60
+00:03:47.600 --> 00:03:54.760
+Third, compare latency with 1200 milliseconds, and compare cost with 0.002000
+dollars.
+
+61
+00:03:55.280 --> 00:03:57.940
+A run is within budget only when both checks pass.
+
+62
+00:03:58.880 --> 00:04:02.360
+Fourth, keep a local prompt cache keyed by a hash of the shared prefix.
+
+63
+00:04:02.360 --> 00:04:06.740
+The first lookup misses. The second lookup of the same prefix hits.
+
+64
+00:04:07.420 --> 00:04:08.420
+A changed prefix misses.
+
+65
+00:04:09.200 --> 00:04:14.900
+Fifth, lock the cold cost, the warm savings, the slow latency failure, the expensive
+cost
+
+66
+00:04:14.900 --> 00:04:17.260
+failure, and the cache lookups in pytest.
+
+67
+00:04:17.780 --> 00:04:19.160
+Open report dot py.
+
+68
+00:04:20.140 --> 00:04:25.540
+Line 13 defines load budget, which reads data, budget dot json.
+
+69
+00:04:26.380 --> 00:04:28.340
+Line 17 defines run cost.
+
+70
+00:04:29.360 --> 00:04:31.220
+Line 18 reads the cached tokens.
+
+71
+00:04:32.220 --> 00:04:37.760
+Line 19 subtracts the cached tokens from the input tokens, so the uncached input is
+
+72
+00:04:37.760 --> 00:04:38.240
+what remains.
+
+73
+00:04:39.040 --> 00:04:41.700
+Lines 20 through 24 add three charges.
+
+74
+00:04:42.640 --> 00:04:46.960
+The uncached input is divided by one million and multiplied by the input rate.
+
+75
+00:04:47.660 --> 00:04:52.020
+The cached tokens are divided by one million and multiplied by the cached input
+rate.
+
+76
+00:04:52.760 --> 00:04:56.800
+The output tokens are divided by one million and multiplied by the output rate.
+
+77
+00:04:56.800 --> 00:05:00.420
+Line 25 rounds the cost to 6 decimal places.
+
+78
+00:05:01.060 --> 00:05:03.080
+Line 28 defines score run.
+
+79
+00:05:03.660 --> 00:05:05.460
+Line 29 computes the cost.
+
+80
+00:05:06.040 --> 00:05:11.180
+Line 30 passes latency when the latency is less than or equal to the latency budget.
+
+81
+00:05:11.900 --> 00:05:16.500
+Line 31 passes cost when the cost is less than or equal to the cost budget.
+
+82
+00:05:17.080 --> 00:05:23.980
+Lines 32 through 44 store the run id, the latency result, the token counts, the cost
+result,
+
+83
+00:05:23.980 --> 00:05:25.100
+and within budget.
+
+84
+00:05:25.100 --> 00:05:30.920
+Line 43 sets within budget only when latency pass and cost pass are both true.
+
+85
+00:05:31.680 --> 00:05:35.360
+Line 47 defines score all, which scores every recorded run.
+
+86
+00:05:36.020 --> 00:05:37.140
+Open cache dot py.
+
+87
+00:05:38.060 --> 00:05:40.620
+Line 8 defines the class prompt cache.
+
+88
+00:05:41.820 --> 00:05:43.380
+Line 10 creates an empty store.
+
+89
+00:05:44.440 --> 00:05:45.940
+Line 12 defines key for.
+
+90
+00:05:46.780 --> 00:05:52.180
+Line 13 hashes the prefix with sha 256, and returns the hex digest.
+
+91
+00:05:52.180 --> 00:05:55.360
+The same prefix always gets the same key.
+
+92
+00:05:56.200 --> 00:05:58.080
+A changed prefix gets a different key.
+
+93
+00:05:58.820 --> 00:06:00.140
+Line 15 defines lookup.
+
+94
+00:06:01.180 --> 00:06:04.740
+Line 16 returns true only when that key is already in the store.
+
+95
+00:06:05.760 --> 00:06:06.920
+Line 18 defines store.
+
+96
+00:06:07.800 --> 00:06:09.060
+Line 19 builds the key.
+
+97
+00:06:09.860 --> 00:06:12.000
+Line 20 saves the prefix under that key.
+
+98
+00:06:12.720 --> 00:06:14.200
+Line 21 returns the key.
+
+99
+00:06:15.000 --> 00:06:18.700
+Now the cache demo in report dot py, starting at line 52.
+
+100
+00:06:19.700 --> 00:06:22.300
+Line 56 looks up the prefix before it is stored,
+
+101
+00:06:22.920 --> 00:06:23.920
+so the first lookup misses.
+
+102
+00:06:24.720 --> 00:06:26.300
+Line 57 stores the prefix.
+
+103
+00:06:26.940 --> 00:06:29.240
+Line 58 looks up the same prefix again,
+
+104
+00:06:29.820 --> 00:06:30.880
+so the second lookup hits.
+
+105
+00:06:31.440 --> 00:06:36.220
+Line 59 looks up the prefix plus different policy text, and that changed prefix
+misses,
+
+106
+00:06:36.860 --> 00:06:38.060
+because its hash is different.
+
+107
+00:06:38.880 --> 00:06:40.020
+Run the budget report.
+
+108
+00:06:40.740 --> 00:06:45.280
+The command is uv run python dash m budget lab demo,
+
+109
+00:06:45.860 --> 00:06:46.580
+with case report.
+
+110
+00:06:47.580 --> 00:06:48.260
+There are 4 runs.
+
+111
+00:06:48.880 --> 00:06:53.660
+Cold latency is 980 of 1200, and latency pass is true.
+
+112
+00:06:54.400 --> 00:07:02.500
+Cold cost is 0.001080 of 0.002000, and cost pass is true.
+
+113
+00:07:03.220 --> 00:07:04.340
+Within budget is true.
+
+114
+00:07:04.980 --> 00:07:07.140
+Warm latency is 420 of 1200.
+
+115
+00:07:07.860 --> 00:07:09.320
+Warm cached tokens are 1500.
+
+116
+00:07:10.580 --> 00:07:15.140
+Warm cost is 0.000465, and within budget is true.
+
+117
+00:07:15.140 --> 00:07:20.380
+Slow latency is 1650 of 1200, and latency pass is false.
+
+118
+00:07:20.960 --> 00:07:25.480
+Slow cost is 0.001110, and cost pass is true.
+
+119
+00:07:26.080 --> 00:07:29.160
+Within budget is false, because the latency check failed.
+
+120
+00:07:29.740 --> 00:07:34.360
+Expensive latency is 1100 of 1200, and latency pass is true.
+
+121
+00:07:35.020 --> 00:07:44.200
+Expensive cost is 0.004200 of 0.002000, and cost pass is false. Within budget is
+false, because the cost check failed.
+
+122
+00:07:44.760 --> 00:07:50.500
+Cache savings are 0.000615 dollars, which is the cold cost minus the warm cost.
+
+123
+00:07:51.080 --> 00:07:52.240
+Run the cache demo.
+
+124
+00:07:53.240 --> 00:07:57.500
+The command is uv run python dash m budget lab demo,
+
+125
+00:07:58.220 --> 00:07:58.840
+with case cache.
+
+126
+00:07:59.720 --> 00:08:02.340
+The shared prefix is the refund agent instruction.
+
+127
+00:08:03.320 --> 00:08:09.840
+The cache key starts with d82eaa5fa10f5004.
+
+128
+00:08:10.640 --> 00:08:14.440
+First lookup hit is false, because the prefix has not been stored yet.
+
+129
+00:08:15.160 --> 00:08:18.580
+Second lookup hit is true, because the same prefix was stored.
+
+130
+00:08:19.260 --> 00:08:23.300
+Changed prefix hit is false, because the changed prefix is a different key.
+
+131
+00:08:23.960 --> 00:08:26.640
+Caching helps only when the shared prefix is the same.
+
+132
+00:08:27.340 --> 00:08:28.100
+Pause and predict.
+
+133
+00:08:28.940 --> 00:08:31.540
+The next command runs pytest on the six budget tests.
+
+134
+00:08:32.260 --> 00:08:36.880
+Pause the video and predict how many tests pass, and whether the expensive run fails
+the
+
+135
+00:08:36.880 --> 00:08:39.460
+cost check while staying inside the latency budget.
+
+136
+00:08:40.380 --> 00:08:42.060
+Then we will run it and read the result.
+
+137
+00:08:42.840 --> 00:08:43.620
+Run pytest.
+
+138
+00:08:44.600 --> 00:08:47.240
+The command is uv run pytest dash q.
+
+139
+00:08:47.980 --> 00:08:49.080
+Six tests passed.
+
+140
+00:08:49.860 --> 00:08:55.720
+The first test checks that the budget file has the four runs, cold, warm, slow, and
+expensive,
+
+141
+00:08:56.480 --> 00:09:01.180
+and that the budgets are 1200 milliseconds and 0.002 dollars.
+
+142
+00:09:01.180 --> 00:09:08.260
+The second test checks that the cold run costs 0.001080 dollars and stays within
+both budgets.
+
+143
+00:09:08.980 --> 00:09:16.280
+The third test checks that the warm run has 1500 cached tokens, costs 0.000465
+dollars,
+
+144
+00:09:16.280 --> 00:09:21.640
+costs less than the cold run, takes 420 milliseconds, and stays within budget.
+
+145
+00:09:22.320 --> 00:09:27.280
+The fourth test checks that the slow run fails latency at 1650 milliseconds
+
+146
+00:09:28.000 --> 00:09:34.660
+while its cost still passes, and that the expensive run passes latency while its
+cost of 0.004200
+
+147
+00:09:35.200 --> 00:09:35.640
+dollars
+
+148
+00:09:36.080 --> 00:09:41.020
+fails. The fifth test checks that the first cache lookup misses, the second lookup
+of the same prefix hits,
+
+149
+00:09:41.020 --> 00:09:42.700
+and a changed prefix misses.
+
+150
+00:09:43.420 --> 00:09:47.720
+The sixth test checks that the cache savings are 0.000615 dollars.
+
+151
+00:09:48.240 --> 00:09:50.280
+Open the test file if you want the exact assertions.
+
+152
+00:09:51.160 --> 00:09:53.660
+The downloadable commands guide lists them line by line.
+
+153
+00:09:54.340 --> 00:09:55.700
+Production reality check.
+
+154
+00:09:56.420 --> 00:10:00.040
+A run can pass the cost budget and still miss the latency budget.
+
+155
+00:10:00.980 --> 00:10:02.040
+The slow run did that.
+
+156
+00:10:02.780 --> 00:10:06.340
+A run can pass the latency budget and still miss the cost budget.
+
+157
+00:10:07.260 --> 00:10:08.580
+The expensive run did that.
+
+158
+00:10:09.180 --> 00:10:13.600
+Keep the two checks separate, and require both before you call the run within
+budget.
+
+159
+00:10:14.380 --> 00:10:18.620
+Prompt caching lowers the price of the shared prefix, and it can lower latency,
+
+160
+00:10:19.220 --> 00:10:20.720
+but only when the prefix matches.
+
+161
+00:10:21.600 --> 00:10:26.340
+This lab uses fixed token counts, fixed latencies, and fixed lab rates.
+
+162
+00:10:27.080 --> 00:10:31.720
+A hosted provider can change its rates, and a real cache can miss when the prefix
+changes
+
+163
+00:10:31.720 --> 00:10:32.560
+by one character.
+
+164
+00:10:33.360 --> 00:10:38.460
+Measure the tokens and the latency you actually observe, and compare them with the
+budget you wrote down.
+
+165
+00:10:39.140 --> 00:10:40.080
+Recap the lesson.
+
+166
+00:10:41.020 --> 00:10:48.380
+The slow run took 1650 milliseconds, above the 1200 millisecond latency budget,
+while its cost
+
+167
+00:10:48.380 --> 00:10:49.100
+still passed.
+
+168
+00:10:49.980 --> 00:10:58.140
+The expensive run finished in 1100 milliseconds, and its cost was 0.004200 dollars,
+above the
+
+169
+00:10:58.140 --> 00:11:01.160
+0.002000 dollar cost budget.
+
+170
+00:11:01.860 --> 00:11:05.100
+The cold run cost 0.001080 dollars.
+
+171
+00:11:05.880 --> 00:11:09.640
+The warm cached run cost 0.000465 dollars.
+
+172
+00:11:10.400 --> 00:11:13.760
+The cache savings were 0.000615 dollars.
+
+173
+00:11:14.320 --> 00:11:20.080
+The first cache lookup missed, the second lookup of the same prefix hit, and a
+changed prefix missed.
+
+174
+00:11:20.960 --> 00:11:23.220
+Pytest locked those results in six passing tests.
+
+175
+00:11:23.940 --> 00:11:25.680
+Thanks for learning with us at the academy.
+
+176
+00:11:26.520 --> 00:11:32.360
+In the next lesson, we build CI quality gates, prompt and model regression tests,
+and graceful
+
+177
+00:11:32.360 --> 00:11:34.360
+degradation under API outages.

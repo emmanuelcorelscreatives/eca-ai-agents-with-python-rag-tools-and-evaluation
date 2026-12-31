@@ -1,0 +1,76 @@
+{
+  "lesson": 41,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the slow run missed the latency budget",
+      "text": "A refund agent answers, can I get a refund for order A-1042? One recorded run takes 1650 milliseconds. The latency budget is 1200 milliseconds. The cost of that run is still inside the cost budget. A cheap answer can still be too slow. Another run finishes in 1100 milliseconds, and its token cost is 0.004200 dollars, above the cost budget of 0.002000 dollars. Speed and cost have to be checked separately."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 41. Latency and token cost budgets, and prompt caching. This lesson continues stage 9, evaluation, tracing, and reliability engineering. Lesson 40 recorded one agent run as OpenTelemetry spans, and removed personal data from the logs. Those traces show what happened. They do not say whether the run stayed inside a latency budget, or inside a token cost budget. That is the gap this lesson closes. The lab lives in the course repository, in stages, stage 09, lesson 41. Every file we open comes from that lesson folder."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the recorded runs",
+      "text": "Start with the failure, then look at the recorded runs. The files are in stages, stage 09, lesson 41. First show the runs. The command is uv run python dash m budget lab demo, with case runs. The file is data, budget dot json. The latency budget is 1200 milliseconds. The cost budget is 0.002000 dollars. The lab rates are 0.50 dollars per million input tokens, 0.10 dollars per million cached input tokens, and 1.50 dollars per million output tokens. These rates are fixed lab rates, so the report stays repeatable. The shared prefix is the refund agent instruction. There are four runs. Cold takes 980 milliseconds, with 1800 input tokens, 0 cached tokens, and 120 output tokens. Warm takes 420 milliseconds, with 1800 input tokens, 1500 cached tokens, and 110 output tokens. Slow takes 1650 milliseconds, with 1800 input tokens, 0 cached tokens, and 140 output tokens. Expensive takes 1100 milliseconds, with 6000 input tokens, 0 cached tokens, and 800 output tokens."
+    },
+    {
+      "id": "s04",
+      "title": "A delivery deadline and a fuel budget",
+      "text": "Think of a delivery van with two limits. The first limit is time. The parcel must arrive within 1200 milliseconds in this lab, the way a delivery must arrive before a deadline. The second limit is fuel cost. The trip must stay under 0.002000 dollars. A van can arrive on time and still spend too much fuel. A van can spend little fuel and still arrive late. Prompt caching is like keeping a prepared route sheet. The first trip writes the shared instructions down. The next trip reuses that sheet, so the shared part is charged at the cheaper cached rate, and the trip can finish sooner. A changed route sheet is a different prefix, so it cannot reuse the old sheet."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the budget report and the prompt cache",
+      "text": "The design has five decisions. First, keep the budgets, the lab rates, the shared prefix, and four recorded runs in data, budget dot json. Second, price each run from its tokens. Cached input tokens use the cheaper cached rate. The rest of the input tokens use the normal input rate. Output tokens use the output rate. Third, compare latency with 1200 milliseconds, and compare cost with 0.002000 dollars. A run is within budget only when both checks pass. Fourth, keep a local prompt cache keyed by a hash of the shared prefix. The first lookup misses. The second lookup of the same prefix hits. A changed prefix misses. Fifth, lock the cold cost, the warm savings, the slow latency failure, the expensive cost failure, and the cache lookups in pytest."
+    },
+    {
+      "id": "s06",
+      "title": "The cost formula and the budget checks, line by line",
+      "text": "Open report dot py. Line 13 defines load budget, which reads data, budget dot json. Line 17 defines run cost. Line 18 reads the cached tokens. Line 19 subtracts the cached tokens from the input tokens, so the uncached input is what remains. Lines 20 through 24 add three charges. The uncached input is divided by one million and multiplied by the input rate. The cached tokens are divided by one million and multiplied by the cached input rate. The output tokens are divided by one million and multiplied by the output rate. Line 25 rounds the cost to 6 decimal places. Line 28 defines score run. Line 29 computes the cost. Line 30 passes latency when the latency is less than or equal to the latency budget. Line 31 passes cost when the cost is less than or equal to the cost budget. Lines 32 through 44 store the run id, the latency result, the token counts, the cost result, and within budget. Line 43 sets within budget only when latency pass and cost pass are both true. Line 47 defines score all, which scores every recorded run."
+    },
+    {
+      "id": "s07",
+      "title": "The prompt cache, line by line",
+      "text": "Open cache dot py. Line 8 defines the class prompt cache. Line 10 creates an empty store. Line 12 defines key for. Line 13 hashes the prefix with sha 256, and returns the hex digest. The same prefix always gets the same key. A changed prefix gets a different key. Line 15 defines lookup. Line 16 returns true only when that key is already in the store. Line 18 defines store. Line 19 builds the key. Line 20 saves the prefix under that key. Line 21 returns the key. Now the cache demo in report dot py, starting at line 52. Line 56 looks up the prefix before it is stored, so the first lookup misses. Line 57 stores the prefix. Line 58 looks up the same prefix again, so the second lookup hits. Line 59 looks up the prefix plus different policy text, and that changed prefix misses, because its hash is different."
+    },
+    {
+      "id": "s08",
+      "title": "The budget report",
+      "text": "Run the budget report. The command is uv run python dash m budget lab demo, with case report. There are 4 runs. Cold latency is 980 of 1200, and latency pass is true. Cold cost is 0.001080 of 0.002000, and cost pass is true. Within budget is true. Warm latency is 420 of 1200. Warm cached tokens are 1500. Warm cost is 0.000465, and within budget is true. Slow latency is 1650 of 1200, and latency pass is false. Slow cost is 0.001110, and cost pass is true. Within budget is false, because the latency check failed. Expensive latency is 1100 of 1200, and latency pass is true. Expensive cost is 0.004200 of 0.002000, and cost pass is false. Within budget is false, because the cost check failed. Cache savings are 0.000615 dollars, which is the cold cost minus the warm cost."
+    },
+    {
+      "id": "s09",
+      "title": "The prompt cache lookups",
+      "text": "Run the cache demo. The command is uv run python dash m budget lab demo, with case cache. The shared prefix is the refund agent instruction. The cache key starts with d82eaa5fa10f5004. First lookup hit is false, because the prefix has not been stored yet. Second lookup hit is true, because the same prefix was stored. Changed prefix hit is false, because the changed prefix is a different key. Caching helps only when the shared prefix is the same."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "text": "Pause and predict. The next command runs pytest on the six budget tests. Pause the video and predict how many tests pass, and whether the expensive run fails the cost check while staying inside the latency budget. Then we will run it and read the result."
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks and the test file",
+      "text": "Run pytest. The command is uv run pytest dash q. Six tests passed. The first test checks that the budget file has the four runs, cold, warm, slow, and expensive, and that the budgets are 1200 milliseconds and 0.002 dollars. The second test checks that the cold run costs 0.001080 dollars and stays within both budgets. The third test checks that the warm run has 1500 cached tokens, costs 0.000465 dollars, costs less than the cold run, takes 420 milliseconds, and stays within budget. The fourth test checks that the slow run fails latency at 1650 milliseconds while its cost still passes, and that the expensive run passes latency while its cost of 0.004200 dollars fails. The fifth test checks that the first cache lookup misses, the second lookup of the same prefix hits, and a changed prefix misses. The sixth test checks that the cache savings are 0.000615 dollars. Open the test file if you want the exact assertions. The downloadable commands guide lists them line by line."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A run can pass the cost budget and still miss the latency budget. The slow run did that. A run can pass the latency budget and still miss the cost budget. The expensive run did that. Keep the two checks separate, and require both before you call the run within budget. Prompt caching lowers the price of the shared prefix, and it can lower latency, but only when the prefix matches. This lab uses fixed token counts, fixed latencies, and fixed lab rates. A hosted provider can change its rates, and a real cache can miss when the prefix changes by one character. Measure the tokens and the latency you actually observe, and compare them with the budget you wrote down."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The slow run took 1650 milliseconds, above the 1200 millisecond latency budget, while its cost still passed. The expensive run finished in 1100 milliseconds, and its cost was 0.004200 dollars, above the 0.002000 dollar cost budget. The cold run cost 0.001080 dollars. The warm cached run cost 0.000465 dollars. The cache savings were 0.000615 dollars. The first cache lookup missed, the second lookup of the same prefix hit, and a changed prefix missed. Pytest locked those results in six passing tests."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we build CI quality gates, prompt and model regression tests, and graceful degradation under API outages."
+    }
+  ]
+}

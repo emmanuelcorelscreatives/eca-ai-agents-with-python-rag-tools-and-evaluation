@@ -1,0 +1,383 @@
+{
+  "text": " The slow run took 1,650ms, above the latency budget. The expensive run finished on time, and the stock cost was above the cost budget. Prompt caching made the warm run cheaper. The cache hit only when the shared prefix stayed the same.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.4,
+      "text": "The slow run took 1,650ms, above the latency budget.",
+      "tokens": [
+        50363,
+        383,
+        3105,
+        1057,
+        1718,
+        352,
+        11,
+        17544,
+        907,
+        11,
+        2029,
+        262,
+        24812,
+        4466,
+        13,
+        50663
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.24173000653584797,
+      "compression_ratio": 1.4596273291925466,
+      "no_speech_prob": 0.0059863911010324955,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.34,
+          "probability": 0.9388163089752197
+        },
+        {
+          "word": " slow",
+          "start": 0.34,
+          "end": 0.58,
+          "probability": 0.8413873910903931
+        },
+        {
+          "word": " run",
+          "start": 0.58,
+          "end": 0.84,
+          "probability": 0.6819323301315308
+        },
+        {
+          "word": " took",
+          "start": 0.84,
+          "end": 1.22,
+          "probability": 0.9779611825942993
+        },
+        {
+          "word": " 1",
+          "start": 1.22,
+          "end": 1.62,
+          "probability": 0.5333974957466125
+        },
+        {
+          "word": ",650ms,",
+          "start": 1.62,
+          "end": 2.42,
+          "probability": 0.8231499095757803
+        },
+        {
+          "word": " above",
+          "start": 3.96,
+          "end": 4.44,
+          "probability": 0.995918333530426
+        },
+        {
+          "word": " the",
+          "start": 4.44,
+          "end": 4.68,
+          "probability": 0.9970132112503052
+        },
+        {
+          "word": " latency",
+          "start": 4.68,
+          "end": 4.98,
+          "probability": 0.9602546691894531
+        },
+        {
+          "word": " budget.",
+          "start": 4.98,
+          "end": 5.4,
+          "probability": 0.9568634033203125
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.38,
+      "end": 10.78,
+      "text": "The expensive run finished on time, and the stock cost was above the cost budget.",
+      "tokens": [
+        50663,
+        383,
+        5789,
+        1057,
+        5201,
+        319,
+        640,
+        11,
+        290,
+        262,
+        4283,
+        1575,
+        373,
+        2029,
+        262,
+        1575,
+        4466,
+        13,
+        50913
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.24173000653584797,
+      "compression_ratio": 1.4596273291925466,
+      "no_speech_prob": 0.0059863911010324955,
+      "words": [
+        {
+          "word": " The",
+          "start": 6.38,
+          "end": 6.4,
+          "probability": 0.9928233623504639
+        },
+        {
+          "word": " expensive",
+          "start": 6.4,
+          "end": 6.72,
+          "probability": 0.9882859587669373
+        },
+        {
+          "word": " run",
+          "start": 6.72,
+          "end": 7.16,
+          "probability": 0.9979625940322876
+        },
+        {
+          "word": " finished",
+          "start": 7.16,
+          "end": 7.56,
+          "probability": 0.9863584637641907
+        },
+        {
+          "word": " on",
+          "start": 7.56,
+          "end": 7.8,
+          "probability": 0.9960830211639404
+        },
+        {
+          "word": " time,",
+          "start": 7.8,
+          "end": 8.08,
+          "probability": 0.9950182437896729
+        },
+        {
+          "word": " and",
+          "start": 8.7,
+          "end": 8.76,
+          "probability": 0.9816094040870667
+        },
+        {
+          "word": " the",
+          "start": 8.76,
+          "end": 8.82,
+          "probability": 0.5188964605331421
+        },
+        {
+          "word": " stock",
+          "start": 8.82,
+          "end": 9.06,
+          "probability": 0.5243679881095886
+        },
+        {
+          "word": " cost",
+          "start": 9.06,
+          "end": 9.24,
+          "probability": 0.2403852492570877
+        },
+        {
+          "word": " was",
+          "start": 9.24,
+          "end": 9.74,
+          "probability": 0.9864845871925354
+        },
+        {
+          "word": " above",
+          "start": 9.74,
+          "end": 10.04,
+          "probability": 0.9845393300056458
+        },
+        {
+          "word": " the",
+          "start": 10.04,
+          "end": 10.24,
+          "probability": 0.9814344644546509
+        },
+        {
+          "word": " cost",
+          "start": 10.24,
+          "end": 10.42,
+          "probability": 0.988814651966095
+        },
+        {
+          "word": " budget.",
+          "start": 10.42,
+          "end": 10.78,
+          "probability": 0.9806228876113892
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.94,
+      "end": 13.64,
+      "text": "Prompt caching made the warm run cheaper.",
+      "tokens": [
+        50913,
+        45965,
+        40918,
+        925,
+        262,
+        5814,
+        1057,
+        11721,
+        13,
+        51063
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.24173000653584797,
+      "compression_ratio": 1.4596273291925466,
+      "no_speech_prob": 0.0059863911010324955,
+      "words": [
+        {
+          "word": " Prompt",
+          "start": 11.94,
+          "end": 11.94,
+          "probability": 0.800477147102356
+        },
+        {
+          "word": " caching",
+          "start": 11.94,
+          "end": 12.22,
+          "probability": 0.7527586817741394
+        },
+        {
+          "word": " made",
+          "start": 12.22,
+          "end": 12.7,
+          "probability": 0.9873077273368835
+        },
+        {
+          "word": " the",
+          "start": 12.7,
+          "end": 12.9,
+          "probability": 0.9889757633209229
+        },
+        {
+          "word": " warm",
+          "start": 12.9,
+          "end": 13.12,
+          "probability": 0.8842301964759827
+        },
+        {
+          "word": " run",
+          "start": 13.12,
+          "end": 13.34,
+          "probability": 0.9199273586273193
+        },
+        {
+          "word": " cheaper.",
+          "start": 13.34,
+          "end": 13.64,
+          "probability": 0.9968982934951782
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 14.62,
+      "end": 17.4,
+      "text": "The cache hit only when the shared prefix stayed the same.",
+      "tokens": [
+        51063,
+        383,
+        12940,
+        2277,
+        691,
+        618,
+        262,
+        4888,
+        21231,
+        9658,
+        262,
+        976,
+        13,
+        51263
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.24173000653584797,
+      "compression_ratio": 1.4596273291925466,
+      "no_speech_prob": 0.0059863911010324955,
+      "words": [
+        {
+          "word": " The",
+          "start": 14.62,
+          "end": 14.64,
+          "probability": 0.9940912127494812
+        },
+        {
+          "word": " cache",
+          "start": 14.64,
+          "end": 14.84,
+          "probability": 0.9862179160118103
+        },
+        {
+          "word": " hit",
+          "start": 14.84,
+          "end": 15.22,
+          "probability": 0.9423643350601196
+        },
+        {
+          "word": " only",
+          "start": 15.22,
+          "end": 15.64,
+          "probability": 0.9815111756324768
+        },
+        {
+          "word": " when",
+          "start": 15.64,
+          "end": 15.92,
+          "probability": 0.9910745024681091
+        },
+        {
+          "word": " the",
+          "start": 15.92,
+          "end": 16.04,
+          "probability": 0.990029513835907
+        },
+        {
+          "word": " shared",
+          "start": 16.04,
+          "end": 16.3,
+          "probability": 0.7413864135742188
+        },
+        {
+          "word": " prefix",
+          "start": 16.3,
+          "end": 16.58,
+          "probability": 0.9931541681289673
+        },
+        {
+          "word": " stayed",
+          "start": 16.58,
+          "end": 16.98,
+          "probability": 0.9827614426612854
+        },
+        {
+          "word": " the",
+          "start": 16.98,
+          "end": 17.18,
+          "probability": 0.9847016334533691
+        },
+        {
+          "word": " same.",
+          "start": 17.18,
+          "end": 17.4,
+          "probability": 0.9995830655097961
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

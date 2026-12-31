@@ -1,0 +1,104 @@
+{
+  "master_duration": 695.225,
+  "short_duration": 18.093,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the slow run missed the latency budget",
+      "start": 0.0,
+      "end": 34.239,
+      "duration": 34.239
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 34.239,
+      "end": 77.099,
+      "duration": 42.86
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the recorded runs",
+      "start": 77.099,
+      "end": 161.258,
+      "duration": 84.159
+    },
+    {
+      "id": "s04",
+      "title": "A delivery deadline and a fuel budget",
+      "start": 161.258,
+      "end": 204.771,
+      "duration": 43.513
+    },
+    {
+      "id": "s05",
+      "title": "Design of the budget report and the prompt cache",
+      "start": 204.771,
+      "end": 257.87,
+      "duration": 53.1
+    },
+    {
+      "id": "s06",
+      "title": "The cost formula and the budget checks, line by line",
+      "start": 257.87,
+      "end": 335.943,
+      "duration": 78.073
+    },
+    {
+      "id": "s07",
+      "title": "The prompt cache, line by line",
+      "start": 335.943,
+      "end": 398.969,
+      "duration": 63.026
+    },
+    {
+      "id": "s08",
+      "title": "The budget report",
+      "start": 398.969,
+      "end": 471.269,
+      "duration": 72.3
+    },
+    {
+      "id": "s09",
+      "title": "The prompt cache lookups",
+      "start": 471.269,
+      "end": 507.415,
+      "duration": 36.146
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "start": 507.415,
+      "end": 522.767,
+      "duration": 15.353
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks and the test file",
+      "start": 522.767,
+      "end": 594.44,
+      "duration": 71.673
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 594.44,
+      "end": 639.233,
+      "duration": 44.793
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 639.233,
+      "end": 684.025,
+      "duration": 44.793
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 684.025,
+      "end": 695.225,
+      "duration": 11.199
+    }
+  ]
+}

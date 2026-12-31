@@ -1,0 +1,15 @@
+{
+  "title": "Cheap but Too Slow? Set Latency and Token Cost Budgets (2027)",
+  "description": "The slow run took one thousand six hundred fifty milliseconds, above the latency budget. The expensive run finished on time, and its token cost was above the cost budget. Prompt caching made the warm run cheaper. The cache hit only when the shared prefix stayed the same.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #promptcaching #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "prompt caching",
+    "token cost"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you fail a run that is cheap but slower than the latency budget?"
+}

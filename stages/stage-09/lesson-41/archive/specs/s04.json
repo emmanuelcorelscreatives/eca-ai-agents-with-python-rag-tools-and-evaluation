@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 48,
+ "auto_sfx": false,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Delivery Deadline and a Fuel Budget",
+   "accent": "Deadline",
+   "accent_color": "cyan",
+   "subtitle": "On time is not the same as within cost"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:clock",
+   "color": "cyan",
+   "label": "Time Limit",
+   "sublabel": "Arrive within 1200 ms",
+   "t_in": -1,
+   "x": 420,
+   "y": 340,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:fuel",
+   "color": "orange",
+   "label": "Fuel Cost",
+   "sublabel": "Stay under 0.002000 dollars",
+   "t_in": 12,
+   "x": 1480,
+   "y": 340,
+   "w": 720,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:file-text",
+   "color": "green",
+   "label": "Prepared Route Sheet",
+   "sublabel": "Shared prefix stored once",
+   "t_in": 24,
+   "x": 420,
+   "y": 760,
+   "w": 720,
+   "h": 180
+  },
+  {
+   "id": "d",
+   "icon": "lucide:repeat",
+   "color": "cyan",
+   "label": "Next Trip Reuses It",
+   "sublabel": "Cached input costs less",
+   "t_in": 36,
+   "x": 1480,
+   "y": 760,
+   "w": 700,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 12.2
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "curve",
+   "color": "green",
+   "t_in": 24.2
+  },
+  {
+   "from": "c",
+   "to": "d",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 36.2
+  }
+ ]
+}
