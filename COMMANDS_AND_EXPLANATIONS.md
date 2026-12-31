@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38 and 39. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39 and 40. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -53,6 +53,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 37: Golden Datasets & Retrieval Metrics: Recall@K, MRR, Context Precision & Context Recall](#lesson-37-golden-datasets--retrieval-metrics-recallk-mrr-context-precision--context-recall)
 - [Lesson 38: Answer Evaluation in pytest with DeepEval (Faithfulness & Answer Relevancy)](#lesson-38-answer-evaluation-in-pytest-with-deepeval-faithfulness--answer-relevancy)
 - [Lesson 39: Agent Trajectory & Tool/Argument Correctness in DeepEval (Plan Adherence)](#lesson-39-agent-trajectory--toolargument-correctness-in-deepeval-plan-adherence)
+- [Lesson 40: OpenTelemetry GenAI Tracing & PII-Safe Sanitized Logs](#lesson-40-opentelemetry-genai-tracing--pii-safe-sanitized-logs)
 
 ## Environment Setup
 
@@ -12868,3 +12869,291 @@ The tests lock the four case ids, the aligned pass, the wrong-tool failure with 
 ### Production mapping
 
 A final answer can look fine while the agent called the wrong tool, passed the wrong order id, or ran the planned steps backwards. Tool choice without ordering accepted the reversed plan at 1.0000. Turn on input parameters and ordering when arguments and sequence matter. Argument correctness can pass when the wrong tool still used the right order id. Keep tool choice, argument checks, and plan adherence as separate scores. The local judge is deterministic and narrow: it compares order ids and the recorded tool sequence.
+
+## Lesson 40: OpenTelemetry GenAI Tracing & PII-Safe Sanitized Logs
+
+Folder: `stages/stage-09/lesson-40/`
+
+This lesson continues Stage 9. Lesson 39 scored the trajectory: tool choice, arguments, and plan adherence. Lesson 40 records one agent run as OpenTelemetry GenAI spans, and it removes personal data from the log and from the stored span attributes.
+
+The lab is local, deterministic, and offline. It uses the OpenTelemetry SDK 1.46.2 and an in-memory span exporter, so no collector is required.
+
+### The request and the logs
+
+```bash
+cd stages/stage-09/lesson-40
+uv sync
+uv run python -m trace_lab.demo --case request
+uv run python -m trace_lab.demo --case logs
+```
+
+```text
+REQUEST FILE: data/request.json
+CONVERSATION: conv-refund-1042
+ORDER: A-1042
+USER MESSAGE: Can I get a refund for order A-1042? Email me at ada.lovelace@example.com or call +234 801 234 5678. The card on file is 4111 1111 1111 1111.
+```
+
+The user message asks for a refund for order A-1042. It also includes ada.lovelace@example.com, +234 801 234 5678, and 4111 1111 1111 1111.
+
+```text
+NAIVE LOG: agent log: Can I get a refund for order A-1042? Email me at ada.lovelace@example.com or call +234 801 234 5678. The card on file is 4111 1111 1111 1111.
+SANITIZED LOG: agent log: Can I get a refund for order A-1042? Email me at [REDACTED_EMAIL] or call [REDACTED_PHONE]. The card on file is [REDACTED_CARD].
+```
+
+The naive log keeps the email, the phone number, and the card number. The sanitized log replaces them with [REDACTED_EMAIL], [REDACTED_PHONE], and [REDACTED_CARD], and it keeps order A-1042.
+
+### The sanitizer, line by line
+
+```python
+  1  """Redact personal data before it is written to logs or span attributes."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  import re
+  6  
+  7  EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+  8  PHONE_RE = re.compile(r"\+\d{1,3}(?:[ -]?\d{2,4}){2,4}")
+  9  CARD_RE = re.compile(r"\b(?:\d[ -]?){13,19}\b")
+ 10  
+ 11  
+ 12  def sanitize_text(text: str) -> str:
+ 13      text = EMAIL_RE.sub("[REDACTED_EMAIL]", text)
+ 14      # Phone numbers are replaced before card numbers, because a long
+ 15      # phone number can otherwise look like a card number.
+ 16      text = PHONE_RE.sub("[REDACTED_PHONE]", text)
+ 17      text = CARD_RE.sub("[REDACTED_CARD]", text)
+ 18      return text
+```
+
+Line 7 builds the email pattern. Line 8 builds the phone pattern, which requires a leading plus sign. Line 9 builds the card pattern, which matches 13 to 19 digits with optional spaces or dashes. Line 13 replaces emails. Lines 14 and 15 explain why phones are replaced before cards: a long phone number can otherwise look like a card number. Line 16 replaces phones. Line 17 replaces cards. Line 18 returns the cleaned text. Order A-1042 is unchanged.
+
+### The traced agent spans, line by line
+
+```python
+ 25  def _span_record(span, sanitize: bool) -> dict:
+ 26      attrs = {}
+ 27      for key, value in span.attributes.items():
+ 28          if isinstance(value, str) and sanitize:
+ 29              value = sanitize_text(value)
+ 30          attrs[key] = value
+ 31      parent = span.parent.span_id if span.parent is not None else None
+ 32      return {
+ 33          "name": span.name,
+ 34          "kind": span.kind.name,
+ 35          "trace_id": format(span.context.trace_id, "032x"),
+ 36          "span_id": format(span.context.span_id, "016x"),
+ 37          "parent_span_id": format(parent, "016x") if parent is not None else None,
+ 38          "attributes": attrs,
+ 39      }
+ 40  
+ 41  
+ 42  def run_traced_agent(sanitize: bool = True) -> dict:
+ 43      request = load_request()
+ 44      exporter = InMemorySpanExporter()
+ 45      provider = TracerProvider(resource=Resource.create({"service.name": "refund-agent"}))
+ 46      provider.add_span_processor(SimpleSpanProcessor(exporter))
+ 47      tracer = provider.get_tracer("trace_lab")
+ 48  
+ 49      with tracer.start_as_current_span("invoke_agent refund-agent", kind=SpanKind.INTERNAL) as agent:
+ 50          agent.set_attribute(gen_ai.GEN_AI_OPERATION_NAME, "invoke_agent")
+ 51          agent.set_attribute(gen_ai.GEN_AI_AGENT_NAME, "refund-agent")
+ 52          agent.set_attribute(gen_ai.GEN_AI_CONVERSATION_ID, request["conversation_id"])
+ 53          agent.set_attribute(gen_ai.GEN_AI_PROVIDER_NAME, "local-mock")
+ 54  
+ 55          with tracer.start_as_current_span("chat local-mock", kind=SpanKind.CLIENT) as chat:
+ 56              chat.set_attribute(gen_ai.GEN_AI_OPERATION_NAME, "chat")
+ 57              chat.set_attribute(gen_ai.GEN_AI_PROVIDER_NAME, "local-mock")
+ 58              chat.set_attribute(gen_ai.GEN_AI_REQUEST_MODEL, "local-mock-refund")
+ 59              chat.set_attribute(gen_ai.GEN_AI_INPUT_MESSAGES, request["user_message"])
+ 60  
+ 61          with tracer.start_as_current_span("execute_tool lookup_order", kind=SpanKind.INTERNAL) as lookup:
+ 62              lookup.set_attribute(gen_ai.GEN_AI_OPERATION_NAME, "execute_tool")
+ 63              lookup.set_attribute(gen_ai.GEN_AI_TOOL_NAME, "lookup_order")
+ 64              lookup.set_attribute(gen_ai.GEN_AI_TOOL_CALL_ARGUMENTS, json.dumps({"order_id": request["order_id"]}))
+ 65              lookup.set_attribute(gen_ai.GEN_AI_TOOL_CALL_RESULT, json.dumps({"status": "delivered", "days_since_delivery": 12}))
+ 66  
+ 67          with tracer.start_as_current_span("execute_tool check_refund_policy", kind=SpanKind.INTERNAL) as policy:
+ 68              policy.set_attribute(gen_ai.GEN_AI_OPERATION_NAME, "execute_tool")
+ 69              policy.set_attribute(gen_ai.GEN_AI_TOOL_NAME, "check_refund_policy")
+ 70              policy.set_attribute(
+ 71                  gen_ai.GEN_AI_TOOL_CALL_ARGUMENTS,
+ 72                  json.dumps({"order_id": request["order_id"], "days_since_delivery": 12}),
+ 73              )
+ 74              policy.set_attribute(gen_ai.GEN_AI_TOOL_CALL_RESULT, json.dumps({"eligible": True, "window_days": 30}))
+ 75  
+ 76      spans = [_span_record(span, sanitize=sanitize) for span in exporter.get_finished_spans()]
+ 77      provider.shutdown()
+ 78      return {
+ 79          "request": request,
+ 80          "sanitize": sanitize,
+ 81          "spans": spans,
+ 82      }
+ 83  
+ 84  
+ 85  def naive_log(request: dict) -> str:
+ 86      return f"agent log: {request['user_message']}"
+ 87  
+ 88  
+ 89  def sanitized_log(request: dict) -> str:
+ 90      return f"agent log: {sanitize_text(request['user_message'])}"
+```
+
+Lines 25 through 39 copy a finished span into a record. If sanitize is true, each string attribute passes through sanitize_text. Line 44 creates an in-memory span exporter. Line 45 creates the tracer provider for service refund-agent. Line 46 exports each span when it ends. Line 49 starts the parent span invoke_agent refund-agent. Lines 50 through 53 set gen_ai.operation.name, gen_ai.agent.name, gen_ai.conversation.id, and gen_ai.provider.name. Line 55 starts the chat child span. Line 59 stores the user message in gen_ai.input.messages, which is where personal data can leak. Lines 61 through 65 record execute_tool lookup_order. Lines 67 through 74 record execute_tool check_refund_policy. Line 76 converts the finished spans and sanitizes them when requested. Line 85 writes the naive log. Line 89 writes the sanitized log.
+
+### Raw trace and sanitized trace
+
+```bash
+uv run python -m trace_lab.demo --case raw-trace
+uv run python -m trace_lab.demo --case sanitized-trace
+```
+
+```text
+RAW TRACE SPANS: 4
+SPAN chat local-mock
+  KIND: CLIENT
+  PARENT: 1f9ebd8b621fd7ed
+  gen_ai.input.messages: Can I get a refund for order A-1042? Email me at ada.lovelace@example.com or call +234 801 234 5678. The card on file is 4111 1111 1111 1111.
+  gen_ai.operation.name: chat
+  gen_ai.provider.name: local-mock
+  gen_ai.request.model: local-mock-refund
+SPAN execute_tool lookup_order
+  KIND: INTERNAL
+  PARENT: 1f9ebd8b621fd7ed
+  gen_ai.operation.name: execute_tool
+  gen_ai.tool.call.arguments: {"order_id": "A-1042"}
+  gen_ai.tool.call.result: {"status": "delivered", "days_since_delivery": 12}
+  gen_ai.tool.name: lookup_order
+SPAN execute_tool check_refund_policy
+  KIND: INTERNAL
+  PARENT: 1f9ebd8b621fd7ed
+  gen_ai.operation.name: execute_tool
+  gen_ai.tool.call.arguments: {"order_id": "A-1042", "days_since_delivery": 12}
+  gen_ai.tool.call.result: {"eligible": true, "window_days": 30}
+  gen_ai.tool.name: check_refund_policy
+SPAN invoke_agent refund-agent
+  KIND: INTERNAL
+  PARENT: none
+  gen_ai.agent.name: refund-agent
+  gen_ai.conversation.id: conv-refund-1042
+  gen_ai.operation.name: invoke_agent
+  gen_ai.provider.name: local-mock
+```
+
+The raw trace has 4 spans. The chat span still contains the email, the phone number, and the card number. The parent span is printed last because child spans finish first. Its parent is none.
+
+```text
+SANITIZED TRACE SPANS: 4
+SPAN chat local-mock
+  KIND: CLIENT
+  PARENT: 19bd60af46a0653e
+  gen_ai.input.messages: Can I get a refund for order A-1042? Email me at [REDACTED_EMAIL] or call [REDACTED_PHONE]. The card on file is [REDACTED_CARD].
+  gen_ai.operation.name: chat
+  gen_ai.provider.name: local-mock
+  gen_ai.request.model: local-mock-refund
+SPAN execute_tool lookup_order
+  KIND: INTERNAL
+  PARENT: 19bd60af46a0653e
+  gen_ai.operation.name: execute_tool
+  gen_ai.tool.call.arguments: {"order_id": "A-1042"}
+  gen_ai.tool.call.result: {"status": "delivered", "days_since_delivery": 12}
+  gen_ai.tool.name: lookup_order
+SPAN execute_tool check_refund_policy
+  KIND: INTERNAL
+  PARENT: 19bd60af46a0653e
+  gen_ai.operation.name: execute_tool
+  gen_ai.tool.call.arguments: {"order_id": "A-1042", "days_since_delivery": 12}
+  gen_ai.tool.call.result: {"eligible": true, "window_days": 30}
+  gen_ai.tool.name: check_refund_policy
+SPAN invoke_agent refund-agent
+  KIND: INTERNAL
+  PARENT: none
+  gen_ai.agent.name: refund-agent
+  gen_ai.conversation.id: conv-refund-1042
+  gen_ai.operation.name: invoke_agent
+  gen_ai.provider.name: local-mock
+```
+
+The sanitized trace still has 4 spans. The chat input is redacted. The tool names lookup_order and check_refund_policy stay. The agent span still has no parent.
+
+### Pytest locks
+
+```bash
+uv run pytest -q
+```
+
+```text
+......                                                                   [100%]
+6 passed in 0.13s
+```
+
+Six tests passed.
+
+```python
+  1  from trace_lab.sanitize import sanitize_text
+  2  from trace_lab.tracing import load_request, naive_log, run_traced_agent, sanitized_log
+  3  
+  4  
+  5  def test_request_contains_email_phone_and_card():
+  6      message = load_request()["user_message"]
+  7      assert "ada.lovelace@example.com" in message
+  8      assert "+234 801 234 5678" in message
+  9      assert "4111 1111 1111 1111" in message
+ 10  
+ 11  
+ 12  def test_naive_log_keeps_personal_data():
+ 13      line = naive_log(load_request())
+ 14      assert "ada.lovelace@example.com" in line
+ 15      assert "+234 801 234 5678" in line
+ 16      assert "4111 1111 1111 1111" in line
+ 17  
+ 18  
+ 19  def test_sanitized_log_redacts_email_phone_and_card():
+ 20      line = sanitized_log(load_request())
+ 21      assert "ada.lovelace@example.com" not in line
+ 22      assert "+234 801 234 5678" not in line
+ 23      assert "4111 1111 1111 1111" not in line
+ 24      assert "[REDACTED_EMAIL]" in line
+ 25      assert "[REDACTED_PHONE]" in line
+ 26      assert "[REDACTED_CARD]" in line
+ 27      assert "A-1042" in line
+ 28  
+ 29  
+ 30  def test_trace_has_agent_chat_and_two_tool_spans():
+ 31      spans = run_traced_agent(sanitize=True)["spans"]
+ 32      assert [span["name"] for span in spans] == [
+ 33          "chat local-mock",
+ 34          "execute_tool lookup_order",
+ 35          "execute_tool check_refund_policy",
+ 36          "invoke_agent refund-agent",
+ 37      ]
+ 38      agent = spans[-1]
+ 39      assert agent["parent_span_id"] is None
+ 40      assert all(span["parent_span_id"] == agent["span_id"] for span in spans[:-1])
+ 41      assert len({span["trace_id"] for span in spans}) == 1
+ 42  
+ 43  
+ 44  def test_raw_trace_keeps_the_email_in_the_chat_input():
+ 45      spans = run_traced_agent(sanitize=False)["spans"]
+ 46      chat = next(span for span in spans if span["name"] == "chat local-mock")
+ 47      assert "ada.lovelace@example.com" in chat["attributes"]["gen_ai.input.messages"]
+ 48  
+ 49  
+ 50  def test_sanitized_trace_redacts_the_chat_input_and_keeps_tool_names():
+ 51      spans = run_traced_agent(sanitize=True)["spans"]
+ 52      chat = next(span for span in spans if span["name"] == "chat local-mock")
+ 53      message = chat["attributes"]["gen_ai.input.messages"]
+ 54      assert "ada.lovelace@example.com" not in message
+ 55      assert "[REDACTED_EMAIL]" in message
+ 56      assert "[REDACTED_PHONE]" in message
+ 57      assert "[REDACTED_CARD]" in message
+ 58      tools = [span["attributes"].get("gen_ai.tool.name") for span in spans if span["name"].startswith("execute_tool")]
+ 59      assert tools == ["lookup_order", "check_refund_policy"]
+ 60      assert sanitize_text("order A-1042") == "order A-1042"
+```
+
+The tests lock the personal data in the request, the naive log, the sanitized log, the parent and child spans with one shared trace id, the raw chat input, and the sanitized chat input that still keeps both tool names.
+
+### Production mapping
+
+A trace ties the chat and the tool calls to one agent run, and it can copy the user message into gen_ai.input.messages. Sanitize before the log is written and before the exported span is stored. These patterns do not find every kind of personal data. A name, a street address, or a phone number without a plus sign can pass through.
