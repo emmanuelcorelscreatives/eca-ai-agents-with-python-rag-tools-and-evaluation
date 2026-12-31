@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43 and 44. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1 through 48 (2027).
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -61,6 +61,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 45: Cost-Aware Model Routing (Small vs. Frontier Models) & Budget Alerts](#lesson-45-cost-aware-model-routing-small-vs-frontier-models--budget-alerts)
 - [Lesson 46: Capstone Part 1 — Assemble the Help-Desk Agent: Hybrid RAG + MCP Server](#lesson-46-capstone-part-1--assemble-the-help-desk-agent-hybrid-rag--mcp-server)
 - [Lesson 47: Capstone Part 2 — LangGraph Human-in-the-Loop Ticket Approvals + Security Defenses](#lesson-47-capstone-part-2--langgraph-human-in-the-loop-ticket-approvals--security-defenses)
+- [Lesson 48: Capstone Part 3 — Full DeepEval + Promptfoo CI Suite, OpenTelemetry Traces & Pilot Runbook (2027)](#lesson-48-capstone-part-3--full-deepeval--promptfoo-ci-suite-opentelemetry-traces--pilot-runbook-2027)
 
 ## Environment Setup
 
