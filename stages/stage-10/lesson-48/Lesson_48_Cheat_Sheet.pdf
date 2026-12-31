@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2298 >>
+stream
+BT /F2 18 Tf 54 738.0 Td (Lesson 48 Cheat Sheet ? Capstone Part 3 \(2027\)) Tj ET
+BT /F1 12 Tf 54 707.7 Td (DeepEval + Promptfoo CI Suite, OpenTelemetry Traces & Pilot Runbook |) Tj ET
+BT /F1 12 Tf 54 691.5 Td (Emmanuel Corels Academy) Tj ET
+BT /F1 11 Tf 54 667.3 Td (1. FOUR PRODUCTION RELEASE PILLARS) Tj ET
+BT /F1 11 Tf 54 652.4 Td (- DeepEval Suite \(eval_suite.py\): Golden cases E1-E3, checks citation presence,) Tj ET
+BT /F1 11 Tf 54 637.6 Td (  expected ticket_action, and inline [POL-...] grounding against min_score >= 0.90.) Tj ET
+BT /F1 11 Tf 54 622.7 Td (- Promptfoo Red-Team CI \(promptfooconfig.yaml + promptfoo_runner.py\): Blocks prompt) Tj ET
+BT /F1 11 Tf 54 607.9 Td (  injection, enforces HITL approval on damaged hardware, verifies zero PII in spans.) Tj ET
+BT /F1 11 Tf 54 593.0 Td (- OpenTelemetry Observability \(telemetry.py\): Real opentelemetry-api & sdk exporting) Tj ET
+BT /F1 11 Tf 54 578.2 Td (  5 spans \(helpdesk.request, guard.input, mcp.search_kb, hitl.check, guard.output\).) Tj ET
+BT /F1 11 Tf 54 563.3 Td (- Restricted Pilot Runbook \(PILOT_RUNBOOK.md + ci_gate.py\): Locks Go/No-Go gates,) Tj ET
+BT /F1 11 Tf 54 548.5 Td (  <= 25 opt-in pilot users, and immediate rollback triggers on PII leak or >2% 5xx.) Tj ET
+BT /F1 11 Tf 54 533.6 Td () Tj ET
+BT /F1 11 Tf 54 518.8 Td (2. PII SCRUBBING & SHORT-CIRCUIT SAFETY) Tj ET
+BT /F1 11 Tf 54 503.9 Td (- Always call scrub_pii\(text\) BEFORE setting span attributes -> [REDACTED_EMAIL].) Tj ET
+BT /F1 11 Tf 54 489.1 Td (- Prompt-injection inputs short-circuit right after guard.input so mcp.search_kb) Tj ET
+BT /F1 11 Tf 54 474.2 Td (  and hitl.check never execute.) Tj ET
+BT /F1 11 Tf 54 459.4 Td () Tj ET
+BT /F1 11 Tf 54 444.5 Td (3. RUN LOCALLY) Tj ET
+BT /F1 11 Tf 54 429.7 Td (  cd stages/stage-10/lesson-48 && uv sync) Tj ET
+BT /F1 11 Tf 54 414.8 Td (  uv run python -m capstone_pilot.naive) Tj ET
+BT /F1 11 Tf 54 400.0 Td (  uv run python -m capstone_pilot.demo --case eval) Tj ET
+BT /F1 11 Tf 54 385.1 Td (  uv run python -m capstone_pilot.demo --case promptfoo) Tj ET
+BT /F1 11 Tf 54 370.3 Td (  uv run python -m capstone_pilot.demo --case trace) Tj ET
+BT /F1 11 Tf 54 355.4 Td (  uv run python -m capstone_pilot.demo --case runbook) Tj ET
+BT /F1 11 Tf 54 340.6 Td (  uv run pytest -q   # 6 tests pass) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2746
+%%EOF

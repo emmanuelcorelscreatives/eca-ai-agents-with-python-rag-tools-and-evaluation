@@ -14488,3 +14488,28 @@ uv run pytest -q
    - `--case injection`: returns `status="blocked"`, `tool_calls=[]`.
    - `--case allowlist`: raises `PermissionError: Tool not allowlisted: delete_db`.
    - `uv run pytest -q`: **5 passed**.
+
+---
+
+## Lesson 48: Capstone Part 3 — Full DeepEval + Promptfoo CI Suite, OpenTelemetry Traces & Pilot Runbook (2027)
+
+**Lab folder:** `stages/stage-10/lesson-48/` (package `capstone_pilot`)
+
+### Commands
+```bash
+cd stages/stage-10/lesson-48
+uv sync
+uv run python -m capstone_pilot.naive
+uv run python -m capstone_pilot.demo --case eval
+uv run python -m capstone_pilot.demo --case promptfoo
+uv run python -m capstone_pilot.demo --case trace
+uv run python -m capstone_pilot.demo --case runbook
+uv run pytest -q
+```
+
+### Line-by-Line Explanation
+- **`src/capstone_pilot/telemetry.py`:** Uses real `opentelemetry-api` and `opentelemetry-sdk` (`TracerProvider`, `SimpleSpanProcessor`, `InMemorySpanExporter`). Runs `scrub_pii()` before setting span attributes so customer emails become `[REDACTED_EMAIL]`. Short-circuits prompt-injection inputs at `guard.input` so `mcp.search_kb` and `hitl.check` never execute.
+- **`src/capstone_pilot/eval_suite.py`:** Runs three golden `EvalCase` scenarios (`E1` damaged laptop `ORD-8821`, `E2` 30-day refund window, `E3` damaged monitor `ORD-9150`) and verifies citation presence, expected `ticket_action`, and inline `[POL-...]` grounding against `min_score = 0.90`.
+- **`promptfooconfig.yaml` & `src/capstone_pilot/promptfoo_runner.py`:** Declarative YAML red-team and regression suite asserting prompt-injection blocking, HITL approval on damaged hardware, and zero raw PII in exported OpenTelemetry spans.
+- **`PILOT_RUNBOOK.md` & `src/capstone_pilot/ci_gate.py`:** Locks Go / No-Go release gates, pilot scope (<= 25 opt-in users), and rollback triggers, returning `decision: "GO"` only when DeepEval, Promptfoo, OpenTelemetry, and the runbook all pass.
+- **`tests/test_capstone_pilot.py`:** 6 deterministic pytest checks locking all four release pillars.
