@@ -59,6 +59,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 43: Packaging the Agent Behind a Typed FastAPI Streaming Service with Health Checks](#lesson-43-packaging-the-agent-behind-a-typed-fastapi-streaming-service-with-health-checks)
 - [Lesson 44: Rate Limits, Circuit Breakers & Graceful Degradation](#lesson-44-rate-limits-circuit-breakers--graceful-degradation)
 - [Lesson 45: Cost-Aware Model Routing (Small vs. Frontier Models) & Budget Alerts](#lesson-45-cost-aware-model-routing-small-vs-frontier-models--budget-alerts)
+- [Lesson 46: Capstone Part 1 — Assemble the Help-Desk Agent: Hybrid RAG + MCP Server](#lesson-46-capstone-part-1--assemble-the-help-desk-agent-hybrid-rag--mcp-server)
 
 ## Environment Setup
 
@@ -14391,3 +14392,51 @@ uv run pytest -q
    - `demo --case downgrade`: 2nd hard request downgrades to `mini-2027` -> `$0.038/$0.050`, `DOWNGRADED: True`.
    - `demo --case block`: `$0.030` budget exhausted by 1st hard request -> next easy request returns `STATUS: 402 MODEL: none TIER: blocked`.
    - `uv run pytest -q`: **6 passed** (easy routing, hard routing, 70% savings, warning alert at 70%, downgrade when only small fits, and 402 block when exhausted).
+---
+
+## Lesson 46: Capstone Part 1 — Assemble the Help-Desk Agent: Hybrid RAG + MCP Server
+
+**Folder:** `stages/stage-10/lesson-46`  
+**Package:** `capstone_helpdesk`
+
+### What This Lab Builds
+The first half of the end-to-end capstone help-desk agent: a FastAPI service integrating Hybrid RAG (BM25 lexical search + semantic concept cosine similarity fused with Reciprocal Rank Fusion) and a JSON-RPC 2.0 MCP server (`search_kb`, `lookup_order`, `create_ticket`).
+
+### Commands to Run
+
+```bash
+cd stages/stage-10/lesson-46
+uv sync
+uv run python -m capstone_helpdesk.naive
+uv run python -m capstone_helpdesk.demo --case rag
+uv run python -m capstone_helpdesk.demo --case mcp
+uv run python -m capstone_helpdesk.demo --case agent
+uv run python -m capstone_helpdesk.demo --case policy
+uv run pytest -q
+```
+
+### Line-by-Line Walkthrough
+
+1. **`src/capstone_helpdesk/kb.py`**
+   - Defines five grounded policies (`POL-101`, `POL-204`, `POL-309`, `POL-412`, `POL-518`) and three deterministic orders (`ORD-8821`, `ORD-9042`, `ORD-9150`).
+
+2. **`src/capstone_helpdesk/hybrid_rag.py`**
+   - `tokenize()` extracts lowercase alphanumeric and hyphenated tokens (`POL-204`).
+   - `bm25_scores()` computes IDF + length-normalized term frequency for exact code/keyword matching.
+   - `embed()` and `vector_scores()` compute cosine similarity across five help-desk concepts so synonyms like `money back` and `broken` match `POL-101` and `POL-204`.
+   - `hybrid_search()` fuses both rankings via Reciprocal Rank Fusion (`1/(60 + bm25_rank) + 1/(60 + vec_rank)`).
+
+3. **`src/capstone_helpdesk/mcp_server.py`**
+   - `MCPServer.handle_rpc()` serves JSON-RPC 2.0 `tools/list` (3 tools) and `tools/call` (`search_kb`, `lookup_order`, `create_ticket`), returning `-32601` for unknown methods and `-32602` for unknown tools.
+
+4. **`src/capstone_helpdesk/agent.py` and `src/capstone_helpdesk/app.py`**
+   - `HelpDeskAgent` routes every tool call through JSON-RPC 2.0 `tools/call`, looks up `ORD-` IDs when present, always runs `search_kb`, and calls `create_ticket` with `priority="high"` only when escalation terms appear.
+   - FastAPI exposes `GET /health`, `POST /mcp`, and `POST /helpdesk/ask`.
+
+5. **Expected Outputs & Tests (`tests/test_capstone_helpdesk.py`)**
+   - `naive`: misses `POL-101` on `money back`, cannot look up `ORD-8821`, and creates no ticket.
+   - `demo --case rag`: retrieves `POL-101` and `POL-204` top-2 with RRF score `0.032522`.
+   - `demo --case mcp`: lists 3 tools and looks up `ORD-8821` (`ProBook 14 Laptop`, `$1299.00`, `delivered`).
+   - `demo --case agent`: invokes `lookup_order`, `search_kb`, and `create_ticket`, cites `POL-204` and `POL-101`, opens `TKT-1001`.
+   - `demo --case policy`: invokes `search_kb` only, cites `POL-101`, `ticket_id=None`.
+   - `uv run pytest -q`: **6 passed**.
