@@ -58,6 +58,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 42: CI Quality Gates, Prompt/Model A/B Regression Testing & Graceful Degradation Under API Outages](#lesson-42-ci-quality-gates-promptmodel-ab-regression-testing--graceful-degradation-under-api-outages)
 - [Lesson 43: Packaging the Agent Behind a Typed FastAPI Streaming Service with Health Checks](#lesson-43-packaging-the-agent-behind-a-typed-fastapi-streaming-service-with-health-checks)
 - [Lesson 44: Rate Limits, Circuit Breakers & Graceful Degradation](#lesson-44-rate-limits-circuit-breakers--graceful-degradation)
+- [Lesson 45: Cost-Aware Model Routing (Small vs. Frontier Models) & Budget Alerts](#lesson-45-cost-aware-model-routing-small-vs-frontier-models--budget-alerts)
 
 ## Environment Setup
 
@@ -14336,3 +14337,57 @@ Six tests passed. They lock the rate limit, the separate tenant bucket, the open
 ### Production mapping
 
 A real pilot uses the real clock, and jitter should vary so clients do not retry together. Per-tenant limits need a trusted tenant identity. The fallback should be safe to show and should not pretend the model answered. An open circuit stops repeated calls during an outage.
+---
+
+## Lesson 45: Cost-Aware Model Routing (Small vs. Frontier Models) & Budget Alerts
+
+**Folder:** `stages/stage-10/lesson-45`  
+**Package:** `pilot_router`
+
+### What This Lab Builds
+A FastAPI pilot service that routes simple lookups to `mini-2027` (`$0.002`), reserves `frontier-2027` (`$0.030`) for long or complex dispute questions, tracks cumulative per-tenant spend with a `70%` warning alert and `100%` exceeded alert, downgrades frontier requests to `mini-2027` when only the small model fits, and returns HTTP `402` (`tier="blocked"`) once a tenant budget is exhausted.
+
+### Commands to Run
+
+```bash
+cd stages/stage-10/lesson-45
+uv sync
+uv run python -m pilot_router.naive
+uv run python -m pilot_router.demo --case route
+uv run python -m pilot_router.demo --case alert
+uv run python -m pilot_router.demo --case downgrade
+uv run python -m pilot_router.demo --case block
+uv run pytest -q
+```
+
+### Line-by-Line Walkthrough
+
+1. **`src/pilot_router/pricing.py`**
+   - Lines 5-6 define `SMALL_MODEL = "mini-2027"` and `FRONTIER_MODEL = "frontier-2027"`.
+   - Lines 8-11 map `"small"` and `"frontier"` tiers to their model names in `TIER_MODEL`.
+   - Lines 13-16 map `"small"` to `$0.002` and `"frontier"` to `$0.030` in `TIER_COST` so cost math stays explicit.
+
+2. **`src/pilot_router/classifier.py`**
+   - Line 5 lists `HARD_SIGNALS = ("dispute", "compare", "exception", "escalation", "damaged")`.
+   - Lines 8-10 define `classify_tier(question)`, lowercase the input, collapse extra whitespace, and split into words.
+   - Line 11 routes any question longer than 12 words to `"frontier"`.
+   - Lines 13-14 return `"frontier"` if any hard signal appears in the normalized text; line 15 returns `"small"` otherwise.
+
+3. **`src/pilot_router/budget.py`**
+   - Lines 8-13 define the `BudgetAlert` dataclass (`tenant_id`, `level`, `spent_usd`, `limit_usd`).
+   - Lines 16-21 define `BudgetTracker(limit_usd=0.050, warn_ratio=0.70)` with per-tenant `spent` and `alerts` stores.
+   - Lines 23-27 define `current_spend()` and `fits(tenant_id, cost)` to check whether `current + cost <= limit_usd`.
+   - Lines 29-41 define `record(tenant_id, cost)`: adds and rounds spend to 4 decimals, computes `spent / limit_usd`, marks `"exceeded"` at `>= 1.0`, `"warning"` at `>= warn_ratio`, or `"ok"`, and appends a `BudgetAlert` whenever the level is not `"ok"`.
+
+4. **`src/pilot_router/app.py`**
+   - Lines 35-40 (`POST /ask`) call `classify_tier(req.question)`, look up `TIER_COST[tier]`, and initialize `downgraded = False`.
+   - Lines 41-59 check `budget.fits(req.tenant_id, cost)`. If it does not fit, lines 42-45 downgrade a `"frontier"` request to `"small"` (`$0.002`, `downgraded = True`) when `"small"` still fits; otherwise lines 48-59 return HTTP `402` with `tier="blocked"`, `model="none"`, `cost_usd=0.0`, and `alert="exceeded"` without calling any model.
+   - Lines 61-74 run the selected model, call `budget.record(...)`, and return the typed `AskResponse`.
+
+5. **Expected Outputs & Tests (`tests/test_pilot_router.py`)**
+   - `pilot_router.naive`: all 4 requests hit `frontier-2027` -> `TOTAL SPEND: $0.120`, `ROUTER: none`, `BUDGET ALERTS: none`.
+   - `demo --case route`: 3 easy lookups hit `mini-2027` and 1 dispute hits `frontier-2027` -> `ROUTED SPEND: $0.036`, `SAVED: $0.084 (70%)`.
+   - `demo --case alert`: spend reaches `$0.036/$0.050` (72%) -> `ALERT: warning`, recorded on `GET /alerts`.
+   - `demo --case downgrade`: 2nd hard request downgrades to `mini-2027` -> `$0.038/$0.050`, `DOWNGRADED: True`.
+   - `demo --case block`: `$0.030` budget exhausted by 1st hard request -> next easy request returns `STATUS: 402 MODEL: none TIER: blocked`.
+   - `uv run pytest -q`: **6 passed** (easy routing, hard routing, 70% savings, warning alert at 70%, downgrade when only small fits, and 402 block when exhausted).
