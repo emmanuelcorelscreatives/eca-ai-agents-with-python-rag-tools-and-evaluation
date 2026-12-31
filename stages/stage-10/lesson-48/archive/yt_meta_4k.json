@@ -1,0 +1,39 @@
+{
+  "title": "Capstone Part 3: DeepEval, Promptfoo CI, OpenTelemetry & Pilot Runbook (2027) | Lesson 48",
+  "description": "In Lesson 48, the final lesson of AI Agents with Python (2027), we finish the capstone help-desk agent with real DeepEval 4.3.7 (LLMTestCase, assert_test, and offline deterministic BaseMetric subclasses), real Promptfoo 0.128.0 (local exec provider with offline contains, not-contains, and javascript assertions), OpenTelemetry traces that scrub customer email addresses, a restricted-pilot runbook with rollback triggers, and a GitHub Actions CI workflow.\n\nAll source code, pytest tests, CI workflow YAML, and the downloadable Commands & Explanations guide live in the course repository under stages/stage-10/lesson-48.\n\nChapters:\n00:00 Welcome & Final Capstone Overview\n00:41 Naive Baseline — Shipping Without Release Gates\n01:30 Pre-Flight Checklist & Flight Recorder Mental Model\n02:17 Line-by-Line: OpenTelemetry Tracer & PII Scrubbing\n03:05 Line-by-Line: Tracing Guards, MCP Retrieval & HITL\n03:59 Live OpenTelemetry Span Output & PII Verification\n04:46 Line-by-Line: Real DeepEval Deterministic Suite\n05:41 Running Real DeepEval CLI Live\n06:26 Line-by-Line: Real Promptfoo YAML Config\n07:20 Running Real Promptfoo CLI Live\n07:52 Line-by-Line: Restricted Pilot Runbook\n08:49 Line-by-Line: Unified CI Release Gate\n09:36 Running the Unified Gate, CI Workflow & Full Pytest\n10:26 Your Hands-On Challenge & Course Journey Recap\n11:15 Course Closing & Next Steps\n\nEnroll in the full course and explore more tutorials at https://www.emmanuelcorels.com\n",
+  "tags": [
+    "AI Agents",
+    "Python",
+    "2027",
+    "DeepEval",
+    "Promptfoo",
+    "OpenTelemetry",
+    "CI",
+    "Agent Evaluation",
+    "Emmanuel Corels Academy"
+  ],
+  "category_id": "27",
+  "privacy_status": "public",
+  "playlist": "AI Agents with Python (2027)",
+  "made_for_kids": false,
+  "chapters": [
+    "00:00 Welcome & Final Capstone Overview",
+    "00:41 Naive Baseline — Shipping Without Release Gates",
+    "01:30 Pre-Flight Checklist & Flight Recorder Mental Model",
+    "02:17 Line-by-Line: OpenTelemetry Tracer & PII Scrubbing",
+    "03:05 Line-by-Line: Tracing Guards, MCP Retrieval & HITL",
+    "03:59 Live OpenTelemetry Span Output & PII Verification",
+    "04:46 Line-by-Line: Real DeepEval Deterministic Suite",
+    "05:41 Running Real DeepEval CLI Live",
+    "06:26 Line-by-Line: Real Promptfoo YAML Config",
+    "07:20 Running Real Promptfoo CLI Live",
+    "07:52 Line-by-Line: Restricted Pilot Runbook",
+    "08:49 Line-by-Line: Unified CI Release Gate",
+    "09:36 Running the Unified Gate, CI Workflow & Full Pytest",
+    "10:26 Your Hands-On Challenge & Course Journey Recap",
+    "11:15 Course Closing & Next Steps"
+  ],
+  "pinned_comment": "Which release gate would stop you from launching your own AI agent pilot: evaluation scores, red-team tests, trace privacy, or a missing rollback plan? Congratulations on reaching the end of the course, and share what you plan to build next!",
+  "thumbnail": "thumb_16x9.jpg",
+  "captions": "lesson48.srt"
+}

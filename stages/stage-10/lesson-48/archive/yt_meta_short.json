@@ -1,0 +1,18 @@
+{
+  "title": "Ship AI Agents Safely: DeepEval, Promptfoo CI & OpenTelemetry Traces (2027) #shorts",
+  "description": "Never ship an AI agent to real users without release gates. Test answer quality, check prompt-injection and privacy defenses, export OpenTelemetry traces with customer emails scrubbed, and write a restricted-pilot runbook with rollback triggers.\n\nWatch the full Lesson 48 walkthrough on Emmanuel Corels Academy: https://www.youtube.com/@emmanuelcorels\n#AIAgents #Python #DeepEval #Promptfoo #OpenTelemetry #2027",
+  "tags": [
+    "AIAgents",
+    "Python",
+    "DeepEval",
+    "Promptfoo",
+    "OpenTelemetry",
+    "2027",
+    "Shorts"
+  ],
+  "category_id": "27",
+  "privacy_status": "public",
+  "made_for_kids": false,
+  "pinned_comment": "Which release gate would stop you from launching your own AI agent pilot: evaluation scores, red-team tests, trace privacy, or a missing rollback plan? Congratulations on reaching the end of the course, and share what you plan to build next!",
+  "thumbnail": "thumb_9x16.jpg"
+}

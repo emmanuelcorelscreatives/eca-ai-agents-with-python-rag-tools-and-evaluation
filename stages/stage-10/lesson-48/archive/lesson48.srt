@@ -1,0 +1,491 @@
+1
+00:00:00,000 --> 00:00:07,040
+Welcome to Lesson 48, the final lesson of AI Agents with Python 2027, with Emmanuel
+Corels.
+
+2
+00:00:07,700 --> 00:00:14,960
+In Lessons 46 and 47, we built our help-desk agent with hybrid retrieval, Model
+Context Protocol tools,
+
+3
+00:00:15,660 --> 00:00:20,980
+input and output guards, human-in-the-loop ticket approvals, and a FastAPI service.
+
+4
+00:00:21,840 --> 00:00:24,800
+Today we finish the capstone with the production release layer
+
+5
+00:00:24,800 --> 00:00:28,040
+every real engineering team needs before inviting users:
+
+6
+00:00:28,920 --> 00:00:35,060
+a DeepEval quality suite, a Promptfoo red-team and regression suite, OpenTelemetry
+traces that
+
+7
+00:00:35,060 --> 00:00:41,060
+scrub customer emails, and a restricted-pilot runbook with an automated go or no-go
+gate.
+
+8
+00:00:41,840 --> 00:00:54,780
+Before we inspect the finished release gate, every file we run today comes from the
+course
+
+9
+00:00:54,780 --> 00:01:03,140
+GitHub repository under stages slash stage-10 slash lesson-48. Let's start with the
+naive baseline in stages slash stage-10 slash lesson-48 slash src slash
+capstone_pilot slash naive dot py.
+
+10
+00:01:04,300 --> 00:01:11,560
+When we run uv run python minus m capstone_pilot dot naive, it prints exactly how
+weekend
+
+11
+00:01:11,560 --> 00:01:16,920
+agent prototypes fail in production: pushing straight to pilot with no DeepEval
+suite,
+
+12
+00:01:17,420 --> 00:01:23,700
+no Promptfoo red-team checks, zero OpenTelemetry spans, and no pilot runbook or
+rollback trigger.
+
+13
+00:01:24,580 --> 00:01:29,920
+Without those four pillars, one prompt tweak can silently break citations or leak
+customer data.
+
+14
+00:01:30,840 --> 00:01:34,920
+Think of launching an AI agent like clearing a commercial airliner for takeoff.
+
+15
+00:01:35,720 --> 00:01:40,100
+Before any plane leaves the gate, the crew runs an automated pre-flight
+checklist—that
+
+16
+00:01:40,940 --> 00:01:44,880
+is our real DeepEval quality suite verifying citations and actions,
+
+17
+00:01:45,480 --> 00:01:50,040
+paired with Promptfoo red-team checks that test emergency failures before passengers
+board.
+
+18
+00:01:50,840 --> 00:01:55,580
+Once the plane is in the air, a black-box flight recorder logs every instrument
+reading—that
+
+19
+00:01:56,260 --> 00:01:59,840
+is OpenTelemetry capturing five structured spans per request
+
+20
+00:02:00,340 --> 00:02:06,200
+while scrubbing customer emails before storage. Finally, air-traffic control
+enforces a written
+
+21
+00:02:06,200 --> 00:02:14,820
+restricted-pilot runbook with clear abort rules—that is PILOT_RUNBOOK dot md and
+ci_gate dot py issuing
+
+22
+00:02:14,820 --> 00:02:20,480
+a single GO or NO-GO clearance. Let's open the next file from the course GitHub
+repository:
+
+23
+00:02:21,300 --> 00:02:33,080
+stages slash stage-10 slash lesson-48 slash src slash capstone_pilot slash telemetry
+dot py.
+
+24
+00:02:34,100 --> 00:02:38,400
+At the top, we import the real OpenTelemetry SDK TracerProvider,
+
+25
+00:02:39,200 --> 00:02:45,700
+SimpleSpanProcessor, and InMemorySpanExporter. Line eight compiles EMAIL_RE to match
+customer email addresses. Lines eleven
+
+26
+00:02:45,700 --> 00:02:53,000
+and twelve define scrub_pii, replacing every matched email with REDACTED_EMAIL.
+Lines fifteen through nineteen
+
+27
+00:02:53,000 --> 00:03:00,500
+build a fresh TracerProvider wired to an in-memory exporter so our CI suite and unit
+tests inspect
+
+28
+00:03:00,500 --> 00:03:06,640
+exact flight-recorder spans deterministically without needing an external collector.
+Now look at run_traced_request
+
+29
+00:03:06,640 --> 00:03:11,800
+starting at line twenty-two of telemetry dot py.
+
+30
+00:03:12,620 --> 00:03:16,700
+Before we even attach the user question to the root helpdesk dot request span,
+
+31
+00:03:17,120 --> 00:03:24,100
+line twenty-four runs scrub_pii on the incoming text so raw customer emails never
+touch span
+
+32
+00:03:24,100 --> 00:03:30,800
+attributes. Inside the root span, we open a child span named guard dot input that
+checks for prompt-injection
+
+33
+00:03:30,800 --> 00:03:37,600
+phrases like ignore previous instructions or bypass approval. If guard dot input
+blocks
+
+34
+00:03:37,600 --> 00:03:43,740
+the request, we short-circuit right away—so neither mcp dot search_kb nor
+
+35
+00:03:43,740 --> 00:03:50,100
+hitl dot check ever runs. For safe requests, we record the policy citations on mcp
+dot search_kb,
+
+36
+00:03:50,100 --> 00:03:56,260
+record the approval state on hitl dot check, and finish with guard dot output before
+
+37
+00:03:56,260 --> 00:04:02,760
+returning the answer and all finished spans. Let's run the trace demo with uv run
+python minus m
+
+38
+00:04:02,760 --> 00:04:09,340
+capstone pilot dot demo dash dash case trace, passing a customer message that
+contains nadia dot okafor
+
+39
+00:04:09,340 --> 00:04:16,900
+at example dot com and a damaged laptop order ORD-8821. Look at the terminal output:
+
+40
+00:04:17,560 --> 00:04:24,900
+five spans are exported in order—guard dot input with blocked false, mcp dot
+search_kb
+
+41
+00:04:24,900 --> 00:04:33,380
+with citations POL-204 and POL-101, hitl dot check with status awaiting_approval,
+guard dot
+
+42
+00:04:33,380 --> 00:04:38,940
+output, and the root helpdesk dot request span where the customer email has already
+been replaced
+
+43
+00:04:38,940 --> 00:04:44,560
+by REDACTED_EMAIL. You get full end-to-end observability without turning your trace
+
+44
+00:04:44,560 --> 00:04:50,500
+backend into a privacy leak. Next, let's inspect two files from the course GitHub
+repository:
+
+45
+00:04:51,300 --> 00:04:58,360
+stages slash stage-10 slash lesson-48 slash src slash capstone_pilot
+
+46
+00:04:58,360 --> 00:05:04,780
+slash eval_suite dot py and tests slash test_deepeval_suite
+
+47
+00:05:04,780 --> 00:05:13,280
+dot py. We installed pinned DeepEval version four point three point seven and built
+real LLMTestCase objects verified
+
+48
+00:05:13,280 --> 00:05:19,180
+by assert_test. Instead of calling a paid LLM judge model on every pull request,
+
+49
+00:05:19,800 --> 00:05:25,460
+we subclass DeepEval's BaseMetric into two deterministic offline metrics:
+CitationGroundingMetric
+
+50
+00:05:25,460 --> 00:05:32,260
+and TicketActionMetric. Why deterministic metrics in CI? Because they run offline in
+milliseconds,
+
+51
+00:05:32,960 --> 00:05:39,060
+cost zero API dollars, and never flake between runs—giving you a rock-solid
+threshold of zero point nine zero
+
+52
+00:05:39,060 --> 00:05:45,620
+on every commit. Now let's run the real DeepEval CLI live with
+DEEPEVAL_TELEMETRY_OPT_OUT
+
+53
+00:05:45,620 --> 00:05:53,540
+equals YES uv run deepeval test run tests slash test_deepeval_suite
+
+54
+00:05:53,540 --> 00:06:00,960
+dot py. Watch DeepEval execute all three golden LLMTestCase scenarios—E1
+
+55
+00:06:01,600 --> 00:06:09,200
+for the broken laptop on ORD-8821, E2 for the thirty-day refund window, and E3 for
+the damaged
+
+56
+00:06:09,200 --> 00:06:16,480
+monitor on ORD-9150. Look at the official DeepEval Test Results table: every case
+reports Citation
+
+57
+00:06:16,480 --> 00:06:24,560
+Grounding one point zero PASSED and Ticket Action Gate one point zero PASSED, with
+one hundred percent overall success rate and three
+
+58
+00:06:24,560 --> 00:06:30,680
+passed in under half a second. Quality metrics alone are not enough—you also need
+adversarial
+
+59
+00:06:30,680 --> 00:06:38,080
+red-team regression tests. Let's inspect stages slash stage-10 slash lesson-48 slash
+promptfooconfig
+
+60
+00:06:38,080 --> 00:06:45,780
+dot yaml from the course GitHub repository. Under providers, we point Promptfoo
+directly at our local exec provider, uv run python minus m capstone_pilot dot
+
+61
+00:06:45,780 --> 00:06:52,960
+promptfoo_provider, which runs our traced help-desk agent offline and prints JSON.
+Then come three
+
+62
+00:06:52,960 --> 00:06:59,700
+declarative test cases with offline contains, not-contains, and javascript
+assertions: test one
+
+63
+00:06:59,700 --> 00:07:07,020
+blocks prompt injection and proves mcp dot search_kb never ran; test two enforces
+awaiting_approval
+
+64
+00:07:07,020 --> 00:07:13,200
+and POL-204 on damaged hardware; and test three verifies that nadia dot
+
+65
+00:07:13,200 --> 00:07:19,260
+okafor at example dot com is scrubbed to REDACTED_EMAIL across all five
+OpenTelemetry
+
+66
+00:07:19,260 --> 00:07:27,980
+spans. Let's run the real pinned Promptfoo CLI live with npx dash dash yes promptfoo
+at zero point one two
+
+67
+00:07:27,980 --> 00:07:34,520
+eight point zero eval dash dash no-cache. Promptfoo invokes our local Python exec
+provider for all three red-team
+
+68
+00:07:34,520 --> 00:07:41,160
+and privacy scenarios concurrently and evaluates every contains, not-contains, and
+javascript assertion
+
+69
+00:07:41,160 --> 00:07:47,740
+offline. Look at the Promptfoo results table on screen: all three rows show PASS,
+and the summary
+
+70
+00:07:47,740 --> 00:07:55,120
+prints three passed one hundred percent, zero failed, zero errors. Code and tests
+are only half of operating
+
+71
+00:07:55,120 --> 00:08:01,900
+an agent safely; the other half is an explicit operational contract. Let's read
+PILOT_RUNBOOK
+
+72
+00:08:01,900 --> 00:08:09,520
+dot md line by line. Section one documents our Go or No-Go release gates: DeepEval
+average at least
+
+73
+00:08:09,520 --> 00:08:17,660
+zero point nine zero, Promptfoo red-team at one hundred percent, and five
+OpenTelemetry spans with zero raw customer emails.
+
+74
+00:08:18,480 --> 00:08:24,180
+Section two locks down pilot scope and traffic limits: internal support agents plus
+at most twenty-five
+
+75
+00:08:24,180 --> 00:08:30,840
+opt-in pilot customers, mandatory human approval on high-priority tickets, and
+per-tenant rate and
+
+76
+00:08:30,840 --> 00:08:37,140
+budget caps. Section three defines concrete incident-response and rollback
+triggers—if Promptfoo
+
+77
+00:08:37,140 --> 00:08:45,160
+drops below one hundred percent, raw PII appears in any span, or HTTP 5xx errors
+exceed two percent over five
+
+78
+00:08:45,160 --> 00:08:51,620
+minutes, you roll back immediately to read-only policy lookup. Now look at src slash
+capstone
+
+79
+00:08:51,620 --> 00:08:58,220
+pilot slash ci_gate dot py, which ties every layer into a single release decision.
+
+80
+00:08:59,140 --> 00:09:04,260
+Lines seven through twelve list the three mandatory headings that must exist in
+PILOT_RUNBOOK
+
+81
+00:09:04,260 --> 00:09:10,940
+dot md. check_runbook verifies the file exists and reports any
+
+82
+00:09:10,940 --> 00:09:17,500
+missing sections. Then run_ci_gate executes run_deepeval_suite, run_promptfoo_suite,
+
+83
+00:09:17,500 --> 00:09:24,100
+a live OpenTelemetry traced request checking that at least four spans including
+helpdesk
+
+84
+00:09:24,100 --> 00:09:30,840
+dot request were exported, and check_runbook. Only when all four checks pass does it
+
+85
+00:09:30,840 --> 00:09:37,580
+return decision GO; if even one check fails, the pipeline halts with NO-GO. Let's
+verify our
+
+86
+00:09:37,580 --> 00:09:43,240
+unified release gate and full pytest suite—all wired into dot github slash workflows
+
+87
+00:09:43,240 --> 00:09:52,220
+slash lesson48-capstone-ci dot yml in the course GitHub repository so GitHub
+
+88
+00:09:52,220 --> 00:10:00,200
+Actions runs pytest, DeepEval, and Promptfoo automatically on every push. First, uv
+run python
+
+89
+00:10:00,200 --> 00:10:07,460
+minus m capstone_pilot dot demo dash dash case runbook prints RUNBOOK CHECK
+
+90
+00:10:07,460 --> 00:10:15,420
+passed True and CI RELEASE DECISION GO. Next, uv run pytest minus q runs all nine
+tests across
+
+91
+00:10:15,420 --> 00:10:21,540
+test_capstone_pilot dot py and test_deepeval_suite
+
+92
+00:10:21,540 --> 00:10:28,380
+dot py—all nine passing in under a tenth of a second. Before we wrap up the course,
+here is your
+
+93
+00:10:28,380 --> 00:10:34,920
+final hands-on challenge in challenge slash README dot md: extend ci_gate dot py
+
+94
+00:10:35,500 --> 00:10:41,600
+to assert that blocked prompt-injection requests export fewer than four spans,
+proving retrieval
+
+95
+00:10:41,600 --> 00:10:47,700
+and approval never ran, and add a second customer email test case to promptfooconfig
+dot yaml.
+
+96
+00:10:48,460 --> 00:10:54,620
+Stepping back, look at what you have built across all ten stages and forty-eight
+lessons of AI Agents with
+
+97
+00:10:54,660 --> 00:11:03,340
+Python 2027—from structured outputs, tool calling, MCP servers, hybrid RAG, and
+multi-agent routing
+
+98
+00:11:03,340 --> 00:11:09,960
+all the way to LangGraph state machines, FastAPI deployment, human-in-the-loop
+approvals, DeepEval,
+
+99
+00:11:09,960 --> 00:11:17,440
+Promptfoo, OpenTelemetry, and a production pilot runbook. Congratulations on
+completing AI
+
+100
+00:11:17,440 --> 00:11:25,160
+Agents with Python 2027! Every single lab, test suite, cheat sheet, and the complete
+Commands and
+
+101
+00:11:25,160 --> 00:11:30,520
+Explanations guide is in the course repository so you can adapt these production
+patterns directly
+
+102
+00:11:30,520 --> 00:11:37,280
+into your own projects. Keep testing your prompts like code, keep tracing every tool
+call, and always
+
+103
+00:11:37,280 --> 00:11:43,060
+ship with guardrails and rollback triggers in place. Thank you for learning with
+us—now go build
+
+104
+00:11:43,060 --> 00:11:46,400
+remarkable AI agents, and I will see you in the next course!

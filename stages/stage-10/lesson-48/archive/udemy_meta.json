@@ -1,0 +1,12 @@
+{
+  "title": "Lesson 48: Capstone Part 3 — DeepEval, Promptfoo CI, OTel & Runbook (2027)",
+  "lecture_title": "Lesson 48: Capstone Part 3 — DeepEval, Promptfoo CI, OTel & Runbook (2027)",
+  "section": "Stage 10: Restricted Pilot Deployment & End-to-End Capstone (2027)",
+  "section_number": 10,
+  "description": "Finish the capstone help-desk agent with real DeepEval 4.3.7 deterministic BaseMetric suites, real Promptfoo 0.128.0 offline red-team and regression checks, OpenTelemetry traces with email scrubbing, a unified CI release gate and GitHub Actions workflow, and a restricted-pilot runbook. Includes the final course recap, nine passing pytest tests, the Lesson 48 Cheat Sheet PDF, and the complete Commands & Explanations guide.",
+  "resources": [
+    "Lesson_48_Cheat_Sheet.pdf",
+    "AI_Agents_Python_2027_Commands_and_Explanations.pdf"
+  ],
+  "captions": "lesson48.vtt"
+}

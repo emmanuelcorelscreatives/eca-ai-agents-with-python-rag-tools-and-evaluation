@@ -1,0 +1,143 @@
+1
+00:00:00,000 --> 00:00:01,660
+Never ship an AI agent
+
+2
+00:00:01,660 --> 00:00:03,160
+to real users on vibes
+
+3
+00:00:03,160 --> 00:00:03,360
+alone.
+
+4
+00:00:04,180 --> 00:00:05,360
+In the final capstone of
+
+5
+00:00:05,360 --> 00:00:06,600
+AI Agents with Python
+
+6
+00:00:06,600 --> 00:00:07,800
+2027,
+
+7
+00:00:08,420 --> 00:00:09,500
+we lock four production
+
+8
+00:00:09,500 --> 00:00:10,860
+release gates into CI.
+
+9
+00:00:11,820 --> 00:00:12,160
+First,
+
+10
+00:00:12,620 --> 00:00:14,220
+a DeepEval golden suite
+
+11
+00:00:14,940 --> 00:00:15,520
+verifying policy
+
+12
+00:00:15,520 --> 00:00:16,140
+citations
+
+13
+00:00:17,000 --> 00:00:18,020
+and ticket actions above
+
+14
+00:00:18,020 --> 00:00:18,980
+zero point nine zero.
+
+15
+00:00:20,000 --> 00:00:20,480
+Second,
+
+16
+00:00:21,000 --> 00:00:22,240
+a Promptfoo red-team
+
+17
+00:00:22,240 --> 00:00:22,900
+YAML suite
+
+18
+00:00:23,720 --> 00:00:24,140
+blocking prompt
+
+19
+00:00:24,140 --> 00:00:24,380
+injection
+
+20
+00:00:25,240 --> 00:00:26,160
+and enforcing human
+
+21
+00:00:26,160 --> 00:00:26,520
+approval.
+
+22
+00:00:27,920 --> 00:00:29,240
+Third, OpenTelemetry
+
+23
+00:00:29,240 --> 00:00:30,120
+exporting five
+
+24
+00:00:30,120 --> 00:00:31,680
+structured spans while
+
+25
+00:00:31,680 --> 00:00:32,460
+scrubbing customer
+
+26
+00:00:32,460 --> 00:00:35,220
+emails to REDACTED_EMAIL
+
+27
+00:00:35,940 --> 00:00:36,620
+before storage.
+
+28
+00:00:37,560 --> 00:00:37,760
+Fourth,
+
+29
+00:00:38,220 --> 00:00:39,180
+a restricted-pilot
+
+30
+00:00:39,180 --> 00:00:40,700
+runbook with automatic
+
+31
+00:00:40,700 --> 00:00:41,620
+rollback triggers.
+
+32
+00:00:42,660 --> 00:00:43,760
+One command runs every
+
+33
+00:00:43,760 --> 00:00:45,200
+gate and prints GO or
+
+34
+00:00:45,200 --> 00:00:45,580
+NO-GO.
+
+35
+00:00:46,560 --> 00:00:47,500
+Grab the full course and
+
+36
+00:00:47,500 --> 00:00:48,560
+repo in the link below.
