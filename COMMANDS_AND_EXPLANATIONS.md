@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41 and 42. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42 and 43. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -56,6 +56,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 40: OpenTelemetry GenAI Tracing & PII-Safe Sanitized Logs](#lesson-40-opentelemetry-genai-tracing--pii-safe-sanitized-logs)
 - [Lesson 41: Latency & Token Cost Budgets and Prompt Caching](#lesson-41-latency--token-cost-budgets-and-prompt-caching)
 - [Lesson 42: CI Quality Gates, Prompt/Model A/B Regression Testing & Graceful Degradation Under API Outages](#lesson-42-ci-quality-gates-promptmodel-ab-regression-testing--graceful-degradation-under-api-outages)
+- [Lesson 43: Packaging the Agent Behind a Typed FastAPI Streaming Service with Health Checks](#lesson-43-packaging-the-agent-behind-a-typed-fastapi-streaming-service-with-health-checks)
 
 ## Environment Setup
 
@@ -13691,3 +13692,227 @@ The challenge is in `challenge/README.md`, and the solution is in `solution/READ
 ### Production mapping
 
 A candidate can keep most answers correct and still regress one important case. Compare the candidate with the baseline on the same cases, and block the change when the score drops. A fallback keeps a cached answer available during an outage, but that answer is degraded.
+
+## Lesson 43: Packaging the Agent Behind a Typed FastAPI Streaming Service with Health Checks
+
+Folder: `stages/stage-10/lesson-43/`
+
+This lesson opens Stage 10, Restricted Pilot Deployment & End-to-End Capstone. Lesson 42 finished Stage 9 by blocking a prompt regression. Lesson 43 puts the refund agent behind a typed FastAPI service, adds a health check, and streams the answer in chunks.
+
+The lab is local and deterministic. The demo calls the app through the FastAPI test client, so the request reaches the route without opening a network port.
+
+### The script is not a service
+
+```bash
+cd stages/stage-10/lesson-43
+uv sync
+uv run python -m pilot_api.naive
+uv run python -m pilot_api.demo --case health
+```
+
+```text
+SCRIPT ANSWER: no, the window is 30 days
+HEALTH CHECK: none
+TYPED REQUEST: none
+STREAMING: none
+```
+
+The script prints no, the window is 30 days, but health check, typed request, and streaming are none.
+
+```text
+GET /health
+STATUS: 200
+BODY: {'status': 'ok', 'service': 'refund-agent'}
+```
+
+GET /health returns status 200, status ok, and service refund-agent.
+
+### Typed models, line by line
+
+```python
+  1  """Typed request and response models for the pilot service."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  from pydantic import BaseModel, Field
+  6  
+  7  
+  8  class AskRequest(BaseModel):
+  9      question: str = Field(min_length=1)
+ 10  
+ 11  
+ 12  class AskResponse(BaseModel):
+ 13      answer: str
+ 14      source: str
+ 15  
+ 16  
+ 17  class HealthResponse(BaseModel):
+ 18      status: str
+ 19      service: str
+```
+
+Line 8 defines AskRequest. Line 9 declares question as a string, and Field(min_length=1) rejects an empty question. Line 12 defines AskResponse. Line 13 declares answer. Line 14 declares source. Line 17 defines HealthResponse. Line 18 declares status. Line 19 declares service.
+
+### FastAPI routes, line by line
+
+```python
+  1  """FastAPI app with a health check, a typed ask route, and a streaming ask route."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  from fastapi import FastAPI
+  6  from fastapi.responses import StreamingResponse
+  7  
+  8  from pilot_api.agent import answer, answer_words
+  9  from pilot_api.schemas import AskRequest, AskResponse, HealthResponse
+ 10  
+ 11  app = FastAPI(title="Refund Agent Pilot")
+ 12  
+ 13  
+ 14  @app.get("/health", response_model=HealthResponse)
+ 15  def health() -> HealthResponse:
+ 16      return HealthResponse(status="ok", service="refund-agent")
+ 17  
+ 18  
+ 19  @app.post("/ask", response_model=AskResponse)
+ 20  def ask(body: AskRequest) -> AskResponse:
+ 21      return AskResponse(answer=answer(body.question), source="refund-agent")
+ 22  
+ 23  
+ 24  @app.post("/ask/stream")
+ 25  def ask_stream(body: AskRequest) -> StreamingResponse:
+ 26      def chunks():
+ 27          for word in answer_words(body.question):
+ 28              yield word + " "
+ 29  
+ 30      return StreamingResponse(chunks(), media_type="text/plain")
+```
+
+Line 11 creates the app. Line 14 marks GET /health and sets the response model to HealthResponse. Line 16 returns status ok and service refund-agent. Line 19 marks POST /ask and sets the response model to AskResponse. Line 20 receives body as AskRequest. Line 21 returns the answer and source refund-agent. Line 24 marks POST /ask/stream. Line 27 loops over the words of the answer. Line 28 yields each word followed by a space. Line 30 returns a StreamingResponse with media type text/plain.
+
+### Validation, typed ask, and streaming
+
+```bash
+uv run python -m pilot_api.demo --case invalid
+uv run python -m pilot_api.demo --case ask
+uv run python -m pilot_api.demo --case stream
+```
+
+```text
+POST /ask
+QUESTION: empty
+STATUS: 422
+ERROR TYPE: string_too_short
+ERROR MESSAGE: String should have at least 1 character
+```
+
+An empty question returns status 422, string_too_short.
+
+```text
+POST /ask
+QUESTION: Can I get a refund after 45 days?
+STATUS: 200
+ANSWER: no, the window is 30 days
+SOURCE: refund-agent
+```
+
+The typed ask returns status 200, answer no, the window is 30 days, and source refund-agent.
+
+```text
+POST /ask/stream
+QUESTION: Can I get a refund after 45 days?
+STATUS: 200
+CONTENT TYPE: text/plain; charset=utf-8
+CHUNK 1: no,
+CHUNK 2: the
+CHUNK 3: window
+CHUNK 4: is
+CHUNK 5: 30
+CHUNK 6: days
+STREAMED: no, the window is 30 days
+```
+
+The stream returns six chunks. Joined together, they equal no, the window is 30 days.
+
+### The refund answer, line by line
+
+```python
+  1  """Deterministic refund answer used by the local pilot service."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  
+  6  def answer(question: str) -> str:
+  7      text = " ".join(question.lower().split())
+  8      if "45" in text:
+  9          return "no, the window is 30 days"
+ 10      return "yes, within 30 days"
+ 11  
+ 12  
+ 13  def answer_words(question: str) -> list[str]:
+ 14      return answer(question).split()
+```
+
+Line 6 defines answer. Line 8 checks whether 45 is in the question. Line 9 returns no, the window is 30 days. Line 10 returns yes, within 30 days. Line 13 defines answer_words. Line 14 splits the answer into words.
+
+### Pytest locks
+
+```bash
+uv run pytest -q
+```
+
+```text
+......                                                                   [100%]
+6 passed in 0.55s
+```
+
+```python
+  1  from fastapi.testclient import TestClient
+  2  
+  3  from pilot_api.app import app
+  4  
+  5  client = TestClient(app)
+  6  QUESTION = "Can I get a refund after 45 days?"
+  7  
+  8  
+  9  def test_health_reports_ok():
+ 10      response = client.get("/health")
+ 11      assert response.status_code == 200
+ 12      assert response.json() == {"status": "ok", "service": "refund-agent"}
+ 13  
+ 14  
+ 15  def test_empty_question_is_rejected():
+ 16      response = client.post("/ask", json={"question": ""})
+ 17      assert response.status_code == 422
+ 18  
+ 19  
+ 20  def test_typed_ask_returns_the_refund_window():
+ 21      response = client.post("/ask", json={"question": QUESTION})
+ 22      assert response.status_code == 200
+ 23      assert response.json() == {"answer": "no, the window is 30 days", "source": "refund-agent"}
+ 24  
+ 25  
+ 26  def test_stream_yields_the_same_answer_in_chunks():
+ 27      with client.stream("POST", "/ask/stream", json={"question": QUESTION}) as response:
+ 28          assert response.status_code == 200
+ 29          chunks = [chunk for chunk in response.iter_text() if chunk]
+ 30      assert len(chunks) > 1
+ 31      assert "".join(chunks).strip() == "no, the window is 30 days"
+ 32  
+ 33  
+ 34  def test_missing_question_is_rejected():
+ 35      response = client.post("/ask", json={})
+ 36      assert response.status_code == 422
+ 37  
+ 38  
+ 39  def test_in_window_question_returns_yes():
+ 40      response = client.post("/ask", json={"question": "Can I get a refund within 30 days?"})
+ 41      assert response.status_code == 200
+ 42      assert response.json()["answer"] == "yes, within 30 days"
+```
+
+Six tests passed. They lock the health check, the empty-question rejection, the typed answer, the streamed chunks, the missing-question rejection, and the in-window yes answer.
+
+### Production mapping
+
+A script can print the right answer and still be a poor service. A caller needs a health check, a typed request, and a response shape it can trust. Streaming lets the caller start reading before the whole answer is ready. This lab calls the routes in process. A real pilot would run the app with uvicorn and keep the streamed text equal to the typed answer.
