@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 45,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Production",
+      "accent_color": "cyan",
+      "subtitle": "Real token counts, quality gates, and shared budgets"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:cpu",
+      "color": "cyan",
+      "label": "Real Tokens",
+      "sublabel": "Compute cost from provider usage",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 740,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:shield-check",
+      "color": "green",
+      "label": "Quality Gate",
+      "sublabel": "Verify small-model accuracy first",
+      "t_in": 8.0,
+      "x": 1490,
+      "y": 360,
+      "w": 740,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:database",
+      "color": "orange",
+      "label": "Shared Store",
+      "sublabel": "Redis or DB across API workers",
+      "t_in": 18.0,
+      "x": 430,
+      "y": 760,
+      "w": 740,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:bell",
+      "color": "cyan",
+      "label": "Real Alerts",
+      "sublabel": "Slack, PagerDuty, or email",
+      "t_in": 28.0,
+      "x": 1490,
+      "y": 760,
+      "w": 720,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "green",
+      "t_in": 8.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 28.2
+    }
+  ]
+}

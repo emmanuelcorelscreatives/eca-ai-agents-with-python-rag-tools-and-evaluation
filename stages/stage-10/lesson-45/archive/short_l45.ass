@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.30,Default,,0,0,0,,Four refund questions
+Dialogue: 0,0:00:01.30,0:00:02.86,Default,,0,0,0,,cost twelve cents when
+Dialogue: 0,0:00:02.86,0:00:04.10,Default,,0,0,0,,every request hit the
+Dialogue: 0,0:00:04.10,0:00:04.70,Default,,0,0,0,,frontier model.
+Dialogue: 0,0:00:05.72,0:00:06.66,Default,,0,0,0,,Routing three easy
+Dialogue: 0,0:00:06.66,0:00:09.32,Default,,0,0,0,,lookups to mini 2027 cut
+Dialogue: 0,0:00:09.32,0:00:10.60,Default,,0,0,0,,spend to three point six
+Dialogue: 0,0:00:10.60,0:00:10.90,Default,,0,0,0,,cents,
+Dialogue: 0,0:00:11.54,0:00:12.70,Default,,0,0,0,,a 70 percent savings.
+Dialogue: 0,0:00:13.58,0:00:14.84,Default,,0,0,0,,At 70 percent of budget,
+Dialogue: 0,0:00:15.38,0:00:16.40,Default,,0,0,0,,a warning alert fired.
+Dialogue: 0,0:00:17.22,0:00:18.20,Default,,0,0,0,,When budget ran out,
+Dialogue: 0,0:00:18.54,0:00:19.24,Default,,0,0,0,,the service returned
+Dialogue: 0,0:00:19.24,0:00:20.60,Default,,0,0,0,,status 402.

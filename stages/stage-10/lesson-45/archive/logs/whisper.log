@@ -1,0 +1,20 @@
+Master WAV: 648.772s | Short WAV: 21.280s
+  s01: 0.00s -> 27.19s (27.19s) | Cold open: four questions, and every one paid frontier price
+  s02: 27.19s -> 79.97s (52.79s) | Welcome and where this lesson sits
+  s03: 79.97s -> 117.40s (37.43s) | Failure first: paying frontier price for easy lookups
+  s04: 117.40s -> 161.22s (43.83s) | A clinic triage desk and a prepaid power meter
+  s05: 161.22s -> 207.30s (46.07s) | Design of the cost-aware router
+  s06: 207.30s -> 262.96s (55.66s) | Pricing and complexity classification, line by line
+  s07: 262.96s -> 318.62s (55.66s) | The per-tenant budget tracker, line by line
+  s08: 318.62s -> 369.50s (50.88s) | The protected ask route, line by line
+  s09: 369.50s -> 418.13s (48.63s) | Running the router: 70 percent lower spend
+  s10: 418.13s -> 490.11s (71.99s) | Budget alerts, automatic downgrade, and 402 blocking
+  s11: 490.11s -> 509.62s (19.51s) | Pause and predict the pytest result
+  s12: 509.62s -> 556.01s (46.39s) | Pytest locks routing and budget guards
+  s13: 556.01s -> 600.49s (44.48s) | Production reality check
+  s14: 600.49s -> 638.23s (37.74s) | Recap
+  s15: 638.23s -> 648.77s (10.55s) | Outro
+Wrote lesson45.srt & lesson45.vtt (221 cues)
+[POST-WHISPER QA] 4K Master: segments=221, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+[POST-WHISPER QA] Short: segments=5, errors=[], metrics={'spelled_trejj_hits': 0, 'emmanuel_corels_spoken_count': 0}
+SRT Emmanuel Corels count: 1

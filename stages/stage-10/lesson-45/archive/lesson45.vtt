@@ -1,0 +1,885 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.600
+Four refund questions arrive at the pilot service.
+
+2
+00:00:03.460 --> 00:00:05.440
+Three of them are simple policy lookups,
+
+3
+00:00:05.940 --> 00:00:08.140
+and only one is a damaged-item dispute.
+
+4
+00:00:08.960 --> 00:00:12.400
+Yet every single request goes to frontier 2027
+
+5
+00:00:12.920 --> 00:00:15.460
+at three cents each, for twelve cents total.
+
+6
+00:00:16.420 --> 00:00:18.700
+Router none. Budget alerts none.
+
+7
+00:00:19.240 --> 00:00:21.860
+Sending simple lookups to your most expensive model
+
+8
+00:00:22.440 --> 00:00:24.560
+is the fastest way to burn a pilot budget
+
+9
+00:00:24.560 --> 00:00:26.420
+before real traffic even arrives.
+
+10
+00:00:27.260 --> 00:00:29.980
+Welcome back. I am Emmanuel Corels,
+
+11
+00:00:30.360 --> 00:00:31.560
+and this is lesson 45.
+
+12
+00:00:32.420 --> 00:00:34.000
+Cost-aware model routing,
+
+13
+00:00:34.480 --> 00:00:37.500
+small versus frontier models, and budget alerts.
+
+14
+00:00:38.400 --> 00:00:42.320
+In lesson 44, we protected the FastAPI pilot service
+
+15
+00:00:42.980 --> 00:00:46.720
+with per-tenant rate limits, a circuit breaker, and retries.
+
+16
+00:00:47.460 --> 00:00:49.360
+That kept the service standing under load.
+
+17
+00:00:50.060 --> 00:00:51.380
+Today we protect the budget.
+
+18
+00:00:52.080 --> 00:00:53.560
+We build a cost-aware router
+
+19
+00:00:54.120 --> 00:00:56.240
+that sends easy questions to a small model,
+
+20
+00:00:56.780 --> 00:00:58.940
+reserves the frontier model for hard disputes,
+
+21
+00:00:59.560 --> 00:01:01.680
+fires warning alerts as spend climbs,
+
+22
+00:01:02.360 --> 00:01:05.540
+downgrades hard requests when only the small model fits,
+
+23
+00:01:06.160 --> 00:01:08.260
+and blocks requests with status 402
+
+24
+00:01:08.260 --> 00:01:10.220
+once a tenant's budget is exhausted.
+
+25
+00:01:11.260 --> 00:01:12.780
+The lab lives in the course repository,
+
+26
+00:01:13.480 --> 00:01:15.940
+in stages, stage 10, lesson 45.
+
+27
+00:01:16.800 --> 00:01:19.280
+Every file we open comes from that lesson folder.
+
+28
+00:01:19.920 --> 00:01:21.200
+Start with the naive baseline.
+
+29
+00:01:21.200 --> 00:01:26.900
+The command is uv run python dash m pilot router naive.
+
+30
+00:01:27.300 --> 00:01:30.060
+Request 1, request 2, request 3,
+
+31
+00:01:30.460 --> 00:01:36.200
+and request 4 all run on frontier 2027 at 0.030 dollars each.
+
+32
+00:01:36.760 --> 00:01:40.420
+Total spend is 0.120 dollars. Router none.
+
+33
+00:01:40.960 --> 00:01:42.060
+Budget alerts none.
+
+34
+00:01:42.580 --> 00:01:44.460
+Three of those four questions were simple
+
+35
+00:01:44.460 --> 00:01:47.680
+refund-window checks that never needed a frontier model.
+
+36
+00:01:48.440 --> 00:01:49.460
+In the protected demos,
+
+37
+00:01:50.060 --> 00:01:52.520
+we call the FastAPI app through the test client
+
+38
+00:01:52.520 --> 00:01:54.740
+so each request hits the real route
+
+39
+00:01:54.740 --> 00:01:56.580
+without opening a network port.
+
+40
+00:01:57.280 --> 00:01:58.880
+Think of a clinic triage desk.
+
+41
+00:01:59.700 --> 00:02:02.720
+Most visitors need a quick blood-pressure check or a refill,
+
+42
+00:02:03.360 --> 00:02:05.560
+so a nurse handles them fast at low cost.
+
+43
+00:02:06.420 --> 00:02:08.260
+Only complex cases go to a specialist.
+
+44
+00:02:09.300 --> 00:02:11.160
+A model router works the same way.
+
+45
+00:02:11.860 --> 00:02:16.020
+Easy lookups go to mini 2027 at 0.002 dollars.
+
+46
+00:02:16.580 --> 00:02:21.440
+Hard disputes go to frontier 2027 at 0.030 dollars.
+
+47
+00:02:21.900 --> 00:02:24.720
+Now pair that triage desk with a prepaid power meter.
+
+48
+00:02:25.360 --> 00:02:27.140
+At 70 percent of the tenant's budget,
+
+49
+00:02:27.860 --> 00:02:29.300
+the meter flashes a warning alert.
+
+50
+00:02:29.980 --> 00:02:31.980
+If a specialist call would cross the limit,
+
+51
+00:02:32.620 --> 00:02:35.340
+the router downgrades to the small model when it still fits.
+
+52
+00:02:35.980 --> 00:02:37.260
+Once the meter hits zero,
+
+53
+00:02:37.800 --> 00:02:40.180
+the service stops spending and returns status 402.
+
+54
+00:02:41.080 --> 00:02:42.500
+The design has five decisions.
+
+55
+00:02:43.460 --> 00:02:47.780
+First, keep model names and per-request prices in pricing.py
+
+56
+00:02:47.780 --> 00:02:50.120
+so cost math stays explicit.
+
+57
+00:02:50.920 --> 00:02:54.180
+Second, classify each question in classifier.py
+
+58
+00:02:54.180 --> 00:02:57.980
+as small or frontier based on length and hard-signal keywords.
+
+59
+00:02:58.720 --> 00:03:02.340
+Third, track cumulative spend per tenant in budget.py
+
+60
+00:03:02.340 --> 00:03:05.140
+with a warning threshold at 70
+
+61
+00:03:05.140 --> 00:03:07.560
+percent and an exceeded alert at 100
+
+62
+00:03:08.100 --> 00:03:10.120
+percent. Fourth, inside app.py,
+
+63
+00:03:10.760 --> 00:03:13.480
+check whether the chosen tier fits before calling the model,
+
+64
+00:03:14.000 --> 00:03:17.180
+downgrade a frontier request to small if only small fits,
+
+65
+00:03:17.180 --> 00:03:21.000
+and return status 402 if even small does not fit.
+
+66
+00:03:21.520 --> 00:03:25.300
+Fifth, lock routing, savings, alerts, downgrade,
+
+67
+00:03:25.300 --> 00:03:26.720
+and blocking in pytest.
+
+68
+00:03:27.240 --> 00:03:28.440
+Open pricing.py.
+
+69
+00:03:29.240 --> 00:03:32.520
+Line 5 names the small model mini 2027,
+
+70
+00:03:33.240 --> 00:03:37.040
+and line 6 names the frontier model frontier 2027.
+
+71
+00:03:37.920 --> 00:03:41.060
+Lines 8 to 11 map each tier to its model name.
+
+72
+00:03:41.900 --> 00:03:44.720
+Lines 13 to 16 map each tier to its cost:
+
+73
+00:03:45.360 --> 00:03:49.920
+0.002 for small and 0.030 for frontier.
+
+74
+00:03:50.760 --> 00:03:52.500
+Now open classifier.py.
+
+75
+00:03:53.320 --> 00:03:55.280
+Line 5 lists five hard signals:
+
+76
+00:03:56.120 --> 00:04:00.000
+dispute, compare, exception, escalation, and damaged.
+
+77
+00:04:01.000 --> 00:04:02.660
+Line 8 defines classify tier.
+
+78
+00:04:03.420 --> 00:04:04.960
+Line 9 lowercases the question
+
+79
+00:04:04.960 --> 00:04:06.760
+and collapses extra spaces.
+
+80
+00:04:07.520 --> 00:04:09.100
+Line 10 splits it into words.
+
+81
+00:04:09.640 --> 00:04:12.840
+Line 11 sends any question longer than 12 words to frontier.
+
+82
+00:04:13.740 --> 00:04:16.780
+Line 13 checks whether any hard signal appears in the text,
+
+83
+00:04:16.780 --> 00:04:19.460
+and if so, line 14 returns frontier.
+
+84
+00:04:20.300 --> 00:04:22.440
+Otherwise, line 15 returns small.
+
+85
+00:04:23.280 --> 00:04:24.220
+Open budget.py.
+
+86
+00:04:24.940 --> 00:04:27.400
+Line 8 defines the BudgetAlert dataclass
+
+87
+00:04:27.400 --> 00:04:30.360
+with tenant, level, spent, and limit.
+
+88
+00:04:31.240 --> 00:04:33.120
+Line 16 defines BudgetTracker,
+
+89
+00:04:33.880 --> 00:04:39.240
+defaulting to a 0.050 dollar limit and a 0.70 warning ratio.
+
+90
+00:04:40.100 --> 00:04:42.500
+Line 20 stores cumulative spend per tenant,
+
+91
+00:04:43.200 --> 00:04:45.060
+and line 21 stores emitted alerts.
+
+92
+00:04:45.960 --> 00:04:47.740
+Line 23 defines current spend,
+
+93
+00:04:48.220 --> 00:04:49.700
+returning zero for a new tenant.
+
+94
+00:04:50.460 --> 00:04:51.980
+Line 26 defines fits,
+
+95
+00:04:52.520 --> 00:04:53.980
+which checks whether current spend
+
+96
+00:04:53.980 --> 00:04:56.400
+plus the next call stays at or below the limit.
+
+97
+00:04:57.320 --> 00:04:58.620
+Line 29 defines record.
+
+98
+00:04:59.480 --> 00:05:02.040
+Line 30 adds the cost and rounds to four decimals.
+
+99
+00:05:02.720 --> 00:05:04.780
+Line 32 computes the spend ratio.
+
+100
+00:05:05.360 --> 00:05:07.960
+Line 33 sets exceeded at 100
+
+101
+00:05:08.560 --> 00:05:10.940
+percent, line 35 sets warning at 70
+
+102
+00:05:10.940 --> 00:05:13.580
+percent, and line 38 leaves it ok below that.
+
+103
+00:05:14.140 --> 00:05:16.060
+Line 39 appends a BudgetAlert
+
+104
+00:05:16.060 --> 00:05:17.820
+whenever the level is not ok.
+
+105
+00:05:18.560 --> 00:05:19.660
+Open app.py,
+
+106
+00:05:20.260 --> 00:05:21.480
+starting at post ask.
+
+107
+00:05:22.580 --> 00:05:25.840
+Line 38 calls classify tier to pick small or frontier.
+
+108
+00:05:27.000 --> 00:05:28.860
+Line 39 looks up that tier's cost.
+
+109
+00:05:29.700 --> 00:05:31.680
+Line 40 starts downgraded as false.
+
+110
+00:05:32.480 --> 00:05:35.560
+Line 41 checks whether the tenant has room for that cost.
+
+111
+00:05:36.200 --> 00:05:39.400
+If not, line 42 checks whether a frontier request
+
+112
+00:05:39.400 --> 00:05:41.640
+can be downgraded to small and still fit.
+
+113
+00:05:42.380 --> 00:05:44.660
+Lines 43 to 45 switch to small,
+
+114
+00:05:45.440 --> 00:05:49.240
+update the cost to 0.002, and mark downgraded true.
+
+115
+00:05:49.900 --> 00:05:52.880
+Otherwise, line 48 returns a JSONResponse
+
+116
+00:05:52.880 --> 00:05:54.420
+with status code 402,
+
+117
+00:05:55.260 --> 00:05:58.580
+tier blocked, and alert exceeded, without calling any model.
+
+118
+00:05:59.400 --> 00:06:02.560
+When a tier fits, line 61 runs the selected model,
+
+119
+00:06:03.240 --> 00:06:05.680
+line 62 records the spend and alert level,
+
+120
+00:06:05.680 --> 00:06:08.580
+and line 63 returns the typed AskResponse.
+
+121
+00:06:09.420 --> 00:06:10.580
+Run the routing case.
+
+122
+00:06:11.360 --> 00:06:14.520
+The command is uv run python dash m
+
+123
+00:06:15.100 --> 00:06:17.560
+pilot router demo with case route.
+
+124
+00:06:18.140 --> 00:06:21.440
+Routed request 1, request 2, and request 3
+
+125
+00:06:21.440 --> 00:06:23.860
+all hit mini 2027
+
+126
+00:06:24.360 --> 00:06:26.680
+at 0.002 dollars each,
+
+127
+00:06:27.120 --> 00:06:29.940
+bringing spend to 0.006 dollars.
+
+128
+00:06:30.600 --> 00:06:33.460
+Routed request 4 is the damaged-item dispute,
+
+129
+00:06:34.060 --> 00:06:36.400
+so it hits frontier 2027
+
+130
+00:06:36.780 --> 00:06:38.800
+at 0.030 dollars,
+
+131
+00:06:39.180 --> 00:06:41.560
+bringing spend to 0.036
+
+132
+00:06:41.560 --> 00:06:44.040
+out of 0.050 dollars
+
+133
+00:06:44.040 --> 00:06:45.780
+and flipping alert to warning.
+
+134
+00:06:46.340 --> 00:06:47.200
+Compare the totals:
+
+135
+00:06:48.040 --> 00:06:50.580
+naive spend was 0.120 dollars,
+
+136
+00:06:51.100 --> 00:06:53.620
+routed spend is 0.036 dollars,
+
+137
+00:06:54.180 --> 00:06:57.460
+saving 0.084 dollars, or 70
+
+138
+00:06:58.180 --> 00:06:59.580
+percent. Now inspect the warning alert.
+
+139
+00:06:59.960 --> 00:07:03.240
+The command is uv run python dash m
+
+140
+00:07:03.820 --> 00:07:06.060
+pilot router demo with case alert.
+
+141
+00:07:06.660 --> 00:07:10.020
+One hard request spends 0.030 dollars,
+
+142
+00:07:10.020 --> 00:07:10.980
+still ok.
+
+143
+00:07:11.520 --> 00:07:15.080
+Two easy requests reach 0.034 dollars,
+
+144
+00:07:15.080 --> 00:07:16.000
+still ok.
+
+145
+00:07:16.880 --> 00:07:19.680
+The third easy request reaches 0.036
+
+146
+00:07:19.680 --> 00:07:23.260
+dollars, which is 72 percent of 0.050,
+
+147
+00:07:23.640 --> 00:07:27.160
+so alert becomes warning and the alerts endpoint records
+
+148
+00:07:27.160 --> 00:07:29.360
+it. Next, test downgrade.
+
+149
+00:07:30.040 --> 00:07:33.000
+The command is uv run python dash m
+
+150
+00:07:33.520 --> 00:07:35.780
+pilot router demo with case downgrade.
+
+151
+00:07:36.560 --> 00:07:39.420
+A second hard request would need 0.030
+
+152
+00:07:39.420 --> 00:07:42.220
+dollars and push spend to 0.066,
+
+153
+00:07:42.840 --> 00:07:44.620
+over the 0.050 cap.
+
+154
+00:07:44.620 --> 00:07:48.100
+The router downgrades it to mini 2027
+
+155
+00:07:48.100 --> 00:07:50.200
+at 0.002 dollars,
+
+156
+00:07:50.520 --> 00:07:52.560
+spend becomes 0.038,
+
+157
+00:07:52.560 --> 00:07:54.180
+and downgraded is true.
+
+158
+00:07:54.840 --> 00:07:57.540
+Finally, exhaust a 0.030
+
+159
+00:07:57.540 --> 00:07:58.640
+budget with case block.
+
+160
+00:07:59.280 --> 00:08:02.340
+The first hard request spends all 0.030
+
+161
+00:08:02.340 --> 00:08:03.980
+dollars and triggers exceeded.
+
+162
+00:08:04.720 --> 00:08:07.480
+The next easy request returns status 402,
+
+163
+00:08:07.480 --> 00:08:09.500
+tier blocked, cost zero.
+
+164
+00:08:09.960 --> 00:08:11.700
+Pause and predict the next command.
+
+165
+00:08:12.420 --> 00:08:15.460
+It runs pytest on the six routing and budget tests.
+
+166
+00:08:16.140 --> 00:08:18.720
+Pause the video and predict how many tests pass,
+
+167
+00:08:18.720 --> 00:08:21.160
+and whether a hard question downgrades to small
+
+168
+00:08:21.740 --> 00:08:25.040
+or returns 402 when 0.014
+
+169
+00:08:25.040 --> 00:08:26.260
+dollars remain in the budget.
+
+170
+00:08:26.900 --> 00:08:28.900
+Then we will run it and read the results.
+
+171
+00:08:29.560 --> 00:08:30.460
+Run pytest.
+
+172
+00:08:31.140 --> 00:08:34.320
+The command is uv run pytest dash q.
+
+173
+00:08:34.980 --> 00:08:36.160
+Six tests passed.
+
+174
+00:08:36.740 --> 00:08:39.400
+The first test confirms an easy question routes to mini
+
+175
+00:08:39.400 --> 00:08:42.260
+2027 at 0.002 dollars.
+
+176
+00:08:43.160 --> 00:08:45.580
+The second confirms a hard dispute routes to frontier
+
+177
+00:08:45.580 --> 00:08:48.520
+2027 at 0.030 dollars.
+
+178
+00:08:49.160 --> 00:08:51.980
+The third confirms the mixed four-request workload
+
+179
+00:08:51.980 --> 00:08:53.840
+spends 0.036 dollars.
+
+180
+00:08:54.560 --> 00:08:57.820
+The fourth confirms the warning alert fires at 70
+
+181
+00:08:57.820 --> 00:08:59.800
+percent and appears on the alerts endpoint.
+
+182
+00:09:00.520 --> 00:09:03.140
+The fifth confirms a hard question downgrades to small
+
+183
+00:09:03.720 --> 00:09:05.840
+with downgraded true when only small fits.
+
+184
+00:09:06.480 --> 00:09:08.880
+The sixth confirms an exhausted budget returns
+
+185
+00:09:08.880 --> 00:09:11.180
+status 402 with alert exceeded.
+
+186
+00:09:12.140 --> 00:09:14.260
+The downloadable commands guide lists every
+
+187
+00:09:14.260 --> 00:09:15.460
+assertion line by line.
+
+188
+00:09:16.000 --> 00:09:17.240
+Production reality check.
+
+189
+00:09:18.100 --> 00:09:21.640
+A local lab uses fixed per-request prices and keyword rules.
+
+190
+00:09:22.580 --> 00:09:25.260
+A real pilot computes cost from actual input
+
+191
+00:09:25.260 --> 00:09:28.140
+and output token counts reported by the provider,
+
+192
+00:09:28.880 --> 00:09:31.780
+and often pairs heuristic rules with a small classifier
+
+193
+00:09:31.780 --> 00:09:32.860
+or confidence check.
+
+194
+00:09:33.740 --> 00:09:36.420
+Always verify that your small model keeps accuracy
+
+195
+00:09:36.420 --> 00:09:39.720
+above your quality gate before routing traffic to it.
+
+196
+00:09:40.280 --> 00:09:43.100
+Store tenant budgets in a shared database or Redis
+
+197
+00:09:43.100 --> 00:09:46.520
+so multiple API workers enforce one total,
+
+198
+00:09:47.180 --> 00:09:50.740
+and wire budget alerts to Slack, PagerDuty, or email
+
+199
+00:09:50.740 --> 00:09:52.360
+instead of an in-memory list.
+
+200
+00:09:53.180 --> 00:09:56.080
+Finally, decide per workflow whether downgrading
+
+201
+00:09:56.080 --> 00:09:58.800
+a hard question is acceptable or whether strict
+
+202
+00:09:58.800 --> 00:09:59.840
+refusal is safer.
+
+203
+00:10:00.480 --> 00:10:01.340
+Recap the lesson.
+
+204
+00:10:02.000 --> 00:10:04.920
+Sending all four questions to frontier 2027
+
+205
+00:10:04.920 --> 00:10:06.960
+cost 0.120 dollars
+
+206
+00:10:06.960 --> 00:10:08.840
+with no router and no alerts.
+
+207
+00:10:09.620 --> 00:10:12.040
+Routing easy lookups to mini 2027
+
+208
+00:10:12.040 --> 00:10:14.340
+and disputes to frontier 2027
+
+209
+00:10:14.960 --> 00:10:17.300
+cut spend to 0.036 dollars,
+
+210
+00:10:17.920 --> 00:10:19.240
+a 70 percent savings.
+
+211
+00:10:19.840 --> 00:10:22.740
+Crossing 70 percent of the 0.050
+
+212
+00:10:22.740 --> 00:10:24.680
+budget fired a warning alert.
+
+213
+00:10:25.340 --> 00:10:27.400
+A hard request that exceeded the remaining budget
+
+214
+00:10:28.040 --> 00:10:29.920
+downgraded cleanly to mini 2027.
+
+215
+00:10:31.020 --> 00:10:33.440
+An exhausted budget returned status 402
+
+216
+00:10:33.440 --> 00:10:34.900
+without calling any model.
+
+217
+00:10:35.560 --> 00:10:37.320
+Pytest locked all six behaviors.
+
+218
+00:10:38.220 --> 00:10:39.920
+Thanks for learning with us at the academy.
+
+219
+00:10:40.900 --> 00:10:43.100
+In the next lesson, we start the capstone
+
+220
+00:10:43.100 --> 00:10:45.080
+by assembling the help-desk agent
+
+221
+00:10:45.600 --> 00:10:47.920
+with hybrid retrieval and an MCP server.

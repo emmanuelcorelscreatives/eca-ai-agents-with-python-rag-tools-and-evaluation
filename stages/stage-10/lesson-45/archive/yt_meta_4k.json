@@ -1,0 +1,38 @@
+{
+  "title": "Cost-Aware Model Routing & Budget Alerts in Python (2027) | Lesson 45",
+  "description": "In Lesson 45 of AI Agents with Python (2027), we build a cost-aware model router and per-tenant budget guard in FastAPI so easy lookups hit mini-2027 ($0.002) while complex disputes reserve frontier-2027 ($0.030). You will see how to cut spend by 70%, trigger warning alerts at 70% of a tenant cap, downgrade frontier calls when only the small model fits, and return HTTP 402 once the budget is exhausted.\n\nAll source code, tests, and the downloadable Commands & Explanations guide live in the course repository under stages/stage-10/lesson-45.\n\nChapters:\n00:00 The Naive Budget Burn Problem\n00:27 Lesson 45 Overview: Cost-Aware Routing & Budget Alerts\n01:19 Running the Naive Baseline ($0.120 Spend)\n01:57 Mental Model: Clinic Triage Desk & Prepaid Power Meter\n02:41 Five Cost-Routing Architecture Decisions\n03:27 Walkthrough: pricing.py & classifier.py\n04:23 Walkthrough: budget.py (70% Warning & 100% Exceeded)\n05:18 Walkthrough: app.py (Downgrade vs. HTTP 402 Block)\n06:09 Live Demo: 70% Cost Savings with Model Routing\n06:58 Live Demo: Warning Alerts, Downgrade & 402 Block\n08:10 Pause & Predict: Six Pytest Assertions\n08:30 Running Pytest & Reviewing All Six Guarantees\n09:16 Production Reality Check\n10:00 Recap & Next Lesson Preview\n\nEnroll in the full course and explore more tutorials at https://www.emmanuelcorels.com\n",
+  "tags": [
+    "AI Agents",
+    "Python",
+    "2027",
+    "Model Routing",
+    "LLM Cost Optimization",
+    "FastAPI",
+    "Budget Alerts",
+    "Small vs Frontier Models",
+    "Emmanuel Corels Academy"
+  ],
+  "category_id": "27",
+  "privacy_status": "public",
+  "playlist": "AI Agents with Python (2027)",
+  "made_for_kids": false,
+  "chapters": [
+    "00:00 The Naive Budget Burn Problem",
+    "00:27 Lesson 45 Overview: Cost-Aware Routing & Budget Alerts",
+    "01:19 Running the Naive Baseline ($0.120 Spend)",
+    "01:57 Mental Model: Clinic Triage Desk & Prepaid Power Meter",
+    "02:41 Five Cost-Routing Architecture Decisions",
+    "03:27 Walkthrough: pricing.py & classifier.py",
+    "04:23 Walkthrough: budget.py (70% Warning & 100% Exceeded)",
+    "05:18 Walkthrough: app.py (Downgrade vs. HTTP 402 Block)",
+    "06:09 Live Demo: 70% Cost Savings with Model Routing",
+    "06:58 Live Demo: Warning Alerts, Downgrade & 402 Block",
+    "08:10 Pause & Predict: Six Pytest Assertions",
+    "08:30 Running Pytest & Reviewing All Six Guarantees",
+    "09:16 Production Reality Check",
+    "10:00 Recap & Next Lesson Preview"
+  ],
+  "pinned_comment": "Quick check: in your own pilot service, would you downgrade a complex request to a small model when budget runs low, or return HTTP 402 strictly? Share your reasoning below \u2014 and grab the Lesson 45 Cheat Sheet and full Commands Guide inside the course!",
+  "thumbnail": "thumb_16x9.jpg",
+  "captions": "lesson45.srt"
+}

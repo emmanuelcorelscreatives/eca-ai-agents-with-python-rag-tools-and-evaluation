@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 39,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Production",
+      "accent_color": "cyan",
+      "subtitle": "Real clocks, trusted tenants, and safe fallbacks"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:clock",
+      "color": "cyan",
+      "label": "Real Clock",
+      "sublabel": "Jitter should vary",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:users",
+      "color": "green",
+      "label": "Trusted Tenant",
+      "sublabel": "Do not trust a caller value",
+      "t_in": 6.0,
+      "x": 1490,
+      "y": 360,
+      "w": 720,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:life-buoy",
+      "color": "orange",
+      "label": "Safe Fallback",
+      "sublabel": "Do not pretend the model answered",
+      "t_in": 14.0,
+      "x": 430,
+      "y": 760,
+      "w": 760,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "Open Circuit",
+      "sublabel": "Stop calls during an outage",
+      "t_in": 24.0,
+      "x": 1490,
+      "y": 760,
+      "w": 720,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "green",
+      "t_in": 6.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 14.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 24.2
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 53,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 45: Cost-Aware Model Routing",
+      "accent": "Routing",
+      "accent_color": "cyan",
+      "subtitle": "Small vs. frontier models and live budget alerts"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "Lesson 44",
+      "sublabel": "Rate limits and circuit breakers",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:zap",
+      "color": "green",
+      "label": "Small Model",
+      "sublabel": "mini-2027 at $0.002",
+      "t_in": 9.0,
+      "x": 1040,
+      "y": 360,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:cpu",
+      "color": "orange",
+      "label": "Frontier Model",
+      "sublabel": "frontier-2027 at $0.030",
+      "t_in": 18.0,
+      "x": 1620,
+      "y": 360,
+      "w": 600,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:bell",
+      "color": "cyan",
+      "label": "Budget Alerts",
+      "sublabel": "Warning at 70% spend",
+      "t_in": 28.0,
+      "x": 640,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:ban",
+      "color": "orange",
+      "label": "Downgrade or 402",
+      "sublabel": "Cap spend before overflow",
+      "t_in": 38.0,
+      "x": 1360,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "green",
+      "t_in": 9.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 28.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 38.2
+    }
+  ]
+}

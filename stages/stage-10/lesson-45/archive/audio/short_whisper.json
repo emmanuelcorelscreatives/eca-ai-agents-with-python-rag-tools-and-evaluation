@@ -1,0 +1,453 @@
+{
+  "text": " Four refund questions cost $0.12 when every request hit the Frontier model. Routing three easy lookups to Mini 2027, COD spent to $0.6, a 70% savings, at 70% of budget, a one-in-a-lad fired. When budget run out, the service returns status 402.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 4.7,
+      "text": "Four refund questions cost $0.12 when every request hit the Frontier model.",
+      "tokens": [
+        50363,
+        6675,
+        12929,
+        2683,
+        1575,
+        720,
+        15,
+        13,
+        1065,
+        618,
+        790,
+        2581,
+        2277,
+        262,
+        23281,
+        2746,
+        13,
+        50613
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.42492550234251386,
+      "compression_ratio": 1.3135135135135134,
+      "no_speech_prob": 0.010742365382611752,
+      "words": [
+        {
+          "word": " Four",
+          "start": 0.0,
+          "end": 0.48,
+          "probability": 0.6697172522544861
+        },
+        {
+          "word": " refund",
+          "start": 0.48,
+          "end": 0.68,
+          "probability": 0.8243228197097778
+        },
+        {
+          "word": " questions",
+          "start": 0.68,
+          "end": 1.3,
+          "probability": 0.9867456555366516
+        },
+        {
+          "word": " cost",
+          "start": 1.3,
+          "end": 1.78,
+          "probability": 0.8955390453338623
+        },
+        {
+          "word": " $0",
+          "start": 1.78,
+          "end": 2.08,
+          "probability": 0.6736790537834167
+        },
+        {
+          "word": ".12",
+          "start": 2.08,
+          "end": 2.28,
+          "probability": 0.9836570620536804
+        },
+        {
+          "word": " when",
+          "start": 2.28,
+          "end": 2.86,
+          "probability": 0.7445752620697021
+        },
+        {
+          "word": " every",
+          "start": 2.86,
+          "end": 3.2,
+          "probability": 0.988573431968689
+        },
+        {
+          "word": " request",
+          "start": 3.2,
+          "end": 3.66,
+          "probability": 0.994931161403656
+        },
+        {
+          "word": " hit",
+          "start": 3.66,
+          "end": 3.94,
+          "probability": 0.9623057842254639
+        },
+        {
+          "word": " the",
+          "start": 3.94,
+          "end": 4.1,
+          "probability": 0.9965908527374268
+        },
+        {
+          "word": " Frontier",
+          "start": 4.1,
+          "end": 4.36,
+          "probability": 0.5758835673332214
+        },
+        {
+          "word": " model.",
+          "start": 4.36,
+          "end": 4.7,
+          "probability": 0.6450749635696411
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 5.7,
+      "end": 8.6,
+      "text": "Routing three easy lookups to Mini 2027,",
+      "tokens": [
+        50613,
+        371,
+        13660,
+        1115,
+        2562,
+        804,
+        4739,
+        284,
+        12558,
+        1160,
+        1983,
+        11,
+        50803
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.42492550234251386,
+      "compression_ratio": 1.3135135135135134,
+      "no_speech_prob": 0.010742365382611752,
+      "words": [
+        {
+          "word": " Routing",
+          "start": 5.7,
+          "end": 6.04,
+          "probability": 0.855598121881485
+        },
+        {
+          "word": " three",
+          "start": 6.04,
+          "end": 6.4,
+          "probability": 0.7663902640342712
+        },
+        {
+          "word": " easy",
+          "start": 6.4,
+          "end": 6.66,
+          "probability": 0.8477314710617065
+        },
+        {
+          "word": " lookups",
+          "start": 6.66,
+          "end": 7.12,
+          "probability": 0.5883543193340302
+        },
+        {
+          "word": " to",
+          "start": 7.12,
+          "end": 7.4,
+          "probability": 0.9922297596931458
+        },
+        {
+          "word": " Mini",
+          "start": 7.4,
+          "end": 7.56,
+          "probability": 0.6584034562110901
+        },
+        {
+          "word": " 2027,",
+          "start": 7.56,
+          "end": 8.6,
+          "probability": 0.8292918801307678
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 9.2,
+      "end": 12.68,
+      "text": "COD spent to $0.6, a 70% savings,",
+      "tokens": [
+        50803,
+        327,
+        3727,
+        3377,
+        284,
+        720,
+        15,
+        13,
+        21,
+        11,
+        257,
+        4317,
+        4,
+        10653,
+        11,
+        51013
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.42492550234251386,
+      "compression_ratio": 1.3135135135135134,
+      "no_speech_prob": 0.010742365382611752,
+      "words": [
+        {
+          "word": " COD",
+          "start": 9.2,
+          "end": 9.36,
+          "probability": 0.2654183655977249
+        },
+        {
+          "word": " spent",
+          "start": 9.36,
+          "end": 9.6,
+          "probability": 0.23118600249290466
+        },
+        {
+          "word": " to",
+          "start": 9.6,
+          "end": 9.86,
+          "probability": 0.9542726278305054
+        },
+        {
+          "word": " $0",
+          "start": 9.86,
+          "end": 10.02,
+          "probability": 0.8117504715919495
+        },
+        {
+          "word": ".6,",
+          "start": 10.02,
+          "end": 10.58,
+          "probability": 0.9034201800823212
+        },
+        {
+          "word": " a",
+          "start": 11.32,
+          "end": 11.6,
+          "probability": 0.858690083026886
+        },
+        {
+          "word": " 70",
+          "start": 11.6,
+          "end": 11.92,
+          "probability": 0.8724507689476013
+        },
+        {
+          "word": "%",
+          "start": 11.92,
+          "end": 12.32,
+          "probability": 0.9288679957389832
+        },
+        {
+          "word": " savings,",
+          "start": 12.32,
+          "end": 12.68,
+          "probability": 0.9931662678718567
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 13.58,
+      "end": 16.4,
+      "text": "at 70% of budget, a one-in-a-lad fired.",
+      "tokens": [
+        51013,
+        379,
+        4317,
+        4,
+        286,
+        4466,
+        11,
+        257,
+        530,
+        12,
+        259,
+        12,
+        64,
+        12,
+        9435,
+        6294,
+        13,
+        51213
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.42492550234251386,
+      "compression_ratio": 1.3135135135135134,
+      "no_speech_prob": 0.010742365382611752,
+      "words": [
+        {
+          "word": " at",
+          "start": 13.58,
+          "end": 13.66,
+          "probability": 0.4927106201648712
+        },
+        {
+          "word": " 70",
+          "start": 13.66,
+          "end": 13.98,
+          "probability": 0.8715763092041016
+        },
+        {
+          "word": "%",
+          "start": 13.98,
+          "end": 14.4,
+          "probability": 0.9794321060180664
+        },
+        {
+          "word": " of",
+          "start": 14.4,
+          "end": 14.6,
+          "probability": 0.9914892911911011
+        },
+        {
+          "word": " budget,",
+          "start": 14.6,
+          "end": 14.88,
+          "probability": 0.6619048714637756
+        },
+        {
+          "word": " a",
+          "start": 15.38,
+          "end": 15.52,
+          "probability": 0.6127939820289612
+        },
+        {
+          "word": " one",
+          "start": 15.52,
+          "end": 15.72,
+          "probability": 0.36836063861846924
+        },
+        {
+          "word": "-in",
+          "start": 15.72,
+          "end": 15.86,
+          "probability": 0.7626323401927948
+        },
+        {
+          "word": "-a",
+          "start": 15.86,
+          "end": 15.96,
+          "probability": 0.9570490717887878
+        },
+        {
+          "word": "-lad",
+          "start": 15.96,
+          "end": 16.14,
+          "probability": 0.5712039768695831
+        },
+        {
+          "word": " fired.",
+          "start": 16.14,
+          "end": 16.4,
+          "probability": 0.7700873613357544
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 17.24,
+      "end": 20.06,
+      "text": "When budget run out, the service returns status 402.",
+      "tokens": [
+        51213,
+        1649,
+        4466,
+        1057,
+        503,
+        11,
+        262,
+        2139,
+        5860,
+        3722,
+        42622,
+        13,
+        51413
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.42492550234251386,
+      "compression_ratio": 1.3135135135135134,
+      "no_speech_prob": 0.010742365382611752,
+      "words": [
+        {
+          "word": " When",
+          "start": 17.24,
+          "end": 17.34,
+          "probability": 0.9951387643814087
+        },
+        {
+          "word": " budget",
+          "start": 17.34,
+          "end": 17.6,
+          "probability": 0.7997856736183167
+        },
+        {
+          "word": " run",
+          "start": 17.6,
+          "end": 17.9,
+          "probability": 0.45369333028793335
+        },
+        {
+          "word": " out,",
+          "start": 17.9,
+          "end": 18.16,
+          "probability": 0.6278951168060303
+        },
+        {
+          "word": " the",
+          "start": 18.54,
+          "end": 18.54,
+          "probability": 0.9956121444702148
+        },
+        {
+          "word": " service",
+          "start": 18.54,
+          "end": 18.84,
+          "probability": 0.8664715886116028
+        },
+        {
+          "word": " returns",
+          "start": 18.84,
+          "end": 19.26,
+          "probability": 0.9811752438545227
+        },
+        {
+          "word": " status",
+          "start": 19.26,
+          "end": 19.58,
+          "probability": 0.29010939598083496
+        },
+        {
+          "word": " 402.",
+          "start": 19.58,
+          "end": 20.06,
+          "probability": 0.2620357275009155
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 46,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Five Cost-Routing Decisions",
+      "accent": "Design",
+      "accent_color": "cyan",
+      "subtitle": "Explicit prices, classifier, tracker, and guards"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:tag",
+      "color": "cyan",
+      "label": "1. pricing.py",
+      "sublabel": "$0.002 small, $0.030 frontier",
+      "t_in": -1,
+      "x": 380,
+      "y": 380,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:filter",
+      "color": "orange",
+      "label": "2. classifier.py",
+      "sublabel": "Length and hard keywords",
+      "t_in": 8.0,
+      "x": 1080,
+      "y": 380,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:bell",
+      "color": "green",
+      "label": "3. budget.py",
+      "sublabel": "70% warning, 100% exceeded",
+      "t_in": 16.0,
+      "x": 1660,
+      "y": 380,
+      "w": 600,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:server",
+      "color": "cyan",
+      "label": "4. app.py",
+      "sublabel": "Downgrade or block with 402",
+      "t_in": 26.0,
+      "x": 640,
+      "y": 760,
+      "w": 720,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "5. pytest",
+      "sublabel": "Six tests lock all guards",
+      "t_in": 35.0,
+      "x": 1360,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 8.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 16.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 26.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 35.2
+    }
+  ]
+}

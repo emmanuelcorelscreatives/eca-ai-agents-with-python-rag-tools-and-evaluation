@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size: letter; margin: 0.42in; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; color: #0f172a; font-size: 10.2pt; line-height: 1.38; margin: 0; }
+.hdr { background: #0f2937; color: #f8fafc; padding: 14px 18px; border-radius: 8px; margin-bottom: 12px; }
+.hdr h1 { margin: 0 0 4px 0; font-size: 15.5pt; }
+.hdr p { margin: 0; font-size: 9.5pt; color: #bae6fd; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.card { border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px 11px; background: #f8fafc; }
+.card h2 { margin: 0 0 5px 0; font-size: 10.8pt; color: #0f2937; border-bottom: 1.5px solid #0ea5e9; padding-bottom: 3px; }
+code, pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #e2e8f0; border-radius: 4px; }
+code { padding: 1px 4px; }
+pre { padding: 7px 9px; margin: 5px 0 0 0; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 4px; }
+th, td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; }
+th { background: #e0f2fe; color: #0f172a; }
+ul { margin: 4px 0 0 16px; padding: 0; }
+li { margin-bottom: 3px; }
+.foot { font-size: 8.5pt; color: #475569; text-align: center; margin-top: 8px; }
+</style></head><body>
+<div class="hdr">
+  <h1>Lesson 45 Cheat Sheet: Cost-Aware Model Routing &amp; Budget Alerts</h1>
+  <p>AI Agents with Python (2027) — Stage 10: Restricted Pilot Deployment | Package: stages/stage-10/lesson-45 (pilot_router)</p>
+</div>
+<div class="grid">
+  <div class="card">
+    <h2>1. Model Tiers &amp; Pricing (pricing.py)</h2>
+    <table>
+      <tr><th>Tier</th><th>Model</th><th>Cost / Req</th><th>Use Case</th></tr>
+      <tr><td><code>small</code></td><td><code>mini-2027</code></td><td><code>$0.002</code></td><td>Short, simple lookups</td></tr>
+      <tr><td><code>frontier</code></td><td><code>frontier-2027</code></td><td><code>$0.030</code></td><td>Long or complex disputes</td></tr>
+    </table>
+    <p style="margin:6px 0 0 0;">Routing 3 easy lookups + 1 dispute drops spend from <strong>$0.120</strong> to <strong>$0.036</strong> (<strong>70% saved</strong>).</p>
+  </div>
+  <div class="card">
+    <h2>2. Routing Rules (classifier.py)</h2>
+    <ul>
+      <li>Normalize text: lowercase and collapse extra spaces.</li>
+      <li>Send to <code>frontier</code> if word count exceeds <strong>12 words</strong>.</li>
+      <li>Send to <code>frontier</code> if any hard signal appears: <code>dispute</code>, <code>compare</code>, <code>exception</code>, <code>escalation</code>, <code>damaged</code>.</li>
+      <li>Otherwise route to <code>small</code> (<code>mini-2027</code>).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>3. Budget Guard &amp; Alerts (budget.py + app.py)</h2>
+    <ul>
+      <li><strong>Fits check:</strong> verify <code>current_spend + cost &lt;= limit</code> before calling any model.</li>
+      <li><strong>Warning alert:</strong> fires at <strong>70%</strong> of tenant limit (<code>$0.036 / $0.050</code> = 72%).</li>
+      <li><strong>Downgrade:</strong> if <code>frontier</code> exceeds remaining budget but <code>small</code> fits, switch to <code>mini-2027</code> with <code>downgraded=True</code>.</li>
+      <li><strong>Block (402):</strong> if even <code>small</code> does not fit, return HTTP <code>402</code>, <code>tier="blocked"</code>, <code>cost_usd=0.0</code>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>4. Commands to Run</h2>
+<pre>cd stages/stage-10/lesson-45
+uv sync
+uv run python -m pilot_router.naive
+uv run python -m pilot_router.demo --case route
+uv run python -m pilot_router.demo --case alert
+uv run python -m pilot_router.demo --case downgrade
+uv run python -m pilot_router.demo --case block
+uv run pytest -q   # 6 passed</pre>
+  </div>
+</div>
+<div class="card">
+  <h2>5. Production Checklist</h2>
+  <ul>
+    <li>Compute real costs from provider-reported input and output token counts instead of fixed per-request prices.</li>
+    <li>Verify small-model accuracy against your quality gate before routing production traffic to it.</li>
+    <li>Persist tenant budgets in Redis or a shared database so multiple API workers enforce one shared cap.</li>
+    <li>Deliver budget alerts to Slack, PagerDuty, or email, and decide per workflow whether downgrading or strict 402 refusal is safer.</li>
+  </ul>
+</div>
+<div class="foot">Emmanuel Corels Academy — AI Agents with Python (2027) — Lesson 45</div>
+</body></html>

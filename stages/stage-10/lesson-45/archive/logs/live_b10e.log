@@ -1,0 +1,4 @@
+b10e using display :93
+output 0: size(3840, 2160) pos(0, 0)
+b10e window 3408x2200 at 216,-20 frames=454
+recorded b10e live frames=454

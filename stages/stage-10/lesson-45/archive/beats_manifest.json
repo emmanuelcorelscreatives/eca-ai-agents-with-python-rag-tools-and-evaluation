@@ -1,0 +1,284 @@
+{
+  "beats": [
+    {
+      "id": "b01a",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b01a.mp4",
+      "start": 0.0,
+      "end": 16.42,
+      "transition": "smoothleft",
+      "cue_phrase": "four refund questions",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b01b",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b01b.mp4",
+      "start": 16.42,
+      "end": 27.22,
+      "transition": "wipeleft",
+      "cue_phrase": "routa none budget",
+      "cue_time": 16.42
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b02.mp4",
+      "start": 27.22,
+      "end": 79.92,
+      "transition": "slideleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 27.22
+    },
+    {
+      "id": "b03a",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b03a.mp4",
+      "start": 79.92,
+      "end": 96.76,
+      "transition": "smoothright",
+      "cue_phrase": "start with the",
+      "cue_time": 79.92
+    },
+    {
+      "id": "b03b",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b03b.mp4",
+      "start": 96.76,
+      "end": 117.28,
+      "transition": "wiperight",
+      "cue_phrase": "total spend is",
+      "cue_time": 96.76
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b04.mp4",
+      "start": 117.28,
+      "end": 161.08,
+      "transition": "circleopen",
+      "cue_phrase": "think of a",
+      "cue_time": 117.28
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b05.mp4",
+      "start": 161.08,
+      "end": 207.24,
+      "transition": "slideup",
+      "cue_phrase": "the design has",
+      "cue_time": 161.08
+    },
+    {
+      "id": "b06a",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b06a.mp4",
+      "start": 207.24,
+      "end": 230.76,
+      "transition": "wipetl",
+      "cue_phrase": "open pricing py",
+      "cue_time": 207.24
+    },
+    {
+      "id": "b06b",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b06b.mp4",
+      "start": 230.76,
+      "end": 249.64,
+      "transition": "radial",
+      "cue_phrase": "now open classifier",
+      "cue_time": 230.76
+    },
+    {
+      "id": "b06c",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b06c.mp4",
+      "start": 249.64,
+      "end": 263.28,
+      "transition": "smoothleft",
+      "cue_phrase": "line 11 sends",
+      "cue_time": 249.64
+    },
+    {
+      "id": "b07a",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b07a.mp4",
+      "start": 263.28,
+      "end": 285.96,
+      "transition": "wipeleft",
+      "cue_phrase": "open budget py",
+      "cue_time": 263.28
+    },
+    {
+      "id": "b07b",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b07b.mp4",
+      "start": 285.96,
+      "end": 302.55,
+      "transition": "slideleft",
+      "cue_phrase": "line 23 defines",
+      "cue_time": 285.96
+    },
+    {
+      "id": "b07c",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b07c.mp4",
+      "start": 302.55,
+      "end": 318.56,
+      "transition": "smoothright",
+      "cue_phrase": "line 32 computes",
+      "cue_time": 302.55
+    },
+    {
+      "id": "b08a",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b08a.mp4",
+      "start": 318.56,
+      "end": 336.2,
+      "transition": "wiperight",
+      "cue_phrase": "open up py",
+      "cue_time": 318.56
+    },
+    {
+      "id": "b08b",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b08b.mp4",
+      "start": 336.2,
+      "end": 355.1,
+      "transition": "circleopen",
+      "cue_phrase": "if not line",
+      "cue_time": 336.2
+    },
+    {
+      "id": "b08c",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b08c.mp4",
+      "start": 355.1,
+      "end": 369.42,
+      "transition": "slideup",
+      "cue_phrase": "tier blocked and",
+      "cue_time": 355.1
+    },
+    {
+      "id": "b09a",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b09a.mp4",
+      "start": 369.42,
+      "end": 390.6,
+      "transition": "wipetl",
+      "cue_phrase": "run the routing",
+      "cue_time": 369.42
+    },
+    {
+      "id": "b09b",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b09b.mp4",
+      "start": 390.6,
+      "end": 406.34,
+      "transition": "radial",
+      "cue_phrase": "routed request four",
+      "cue_time": 390.6
+    },
+    {
+      "id": "b09c",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b09c.mp4",
+      "start": 406.34,
+      "end": 418.02,
+      "transition": "smoothleft",
+      "cue_phrase": "compare the totals",
+      "cue_time": 406.34
+    },
+    {
+      "id": "b10a",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b10a.mp4",
+      "start": 418.02,
+      "end": 436.64,
+      "transition": "wipeleft",
+      "cue_phrase": "now inspect the",
+      "cue_time": 418.02
+    },
+    {
+      "id": "b10b",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b10b.mp4",
+      "start": 436.64,
+      "end": 450.04,
+      "transition": "slideleft",
+      "cue_phrase": "the third easy",
+      "cue_time": 436.64
+    },
+    {
+      "id": "b10c",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b10c.mp4",
+      "start": 450.04,
+      "end": 464.62,
+      "transition": "smoothright",
+      "cue_phrase": "the command is",
+      "cue_time": 450.04
+    },
+    {
+      "id": "b10d",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b10d.mp4",
+      "start": 464.62,
+      "end": 474.84,
+      "transition": "wiperight",
+      "cue_phrase": "the router downgrades",
+      "cue_time": 464.62
+    },
+    {
+      "id": "b10e",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b10e.mp4",
+      "start": 474.84,
+      "end": 489.96,
+      "transition": "circleopen",
+      "cue_phrase": "finally exhaust a",
+      "cue_time": 474.84
+    },
+    {
+      "id": "b11",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b11.mp4",
+      "start": 489.96,
+      "end": 509.56,
+      "transition": "slideup",
+      "cue_phrase": "pause and predict",
+      "cue_time": 489.96
+    },
+    {
+      "id": "b12a",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b12a.mp4",
+      "start": 509.56,
+      "end": 529.16,
+      "transition": "wipetl",
+      "cue_phrase": "run p test",
+      "cue_time": 509.56
+    },
+    {
+      "id": "b12b",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b12b.mp4",
+      "start": 529.16,
+      "end": 540.52,
+      "transition": "radial",
+      "cue_phrase": "the third confirms",
+      "cue_time": 529.16
+    },
+    {
+      "id": "b12c",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b12c.mp4",
+      "start": 540.52,
+      "end": 556.0,
+      "transition": "smoothleft",
+      "cue_phrase": "the fifth confirms",
+      "cue_time": 540.52
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b13.mp4",
+      "start": 556.0,
+      "end": 600.48,
+      "transition": "wipeleft",
+      "cue_phrase": "production reality check",
+      "cue_time": 556.0
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b14.mp4",
+      "start": 600.48,
+      "end": 638.22,
+      "transition": "slideleft",
+      "cue_phrase": "recap the lesson",
+      "cue_time": 600.48
+    },
+    {
+      "id": "b15",
+      "clip_path": "/workspace/ai-agents-2027/lesson45/scenes/b15.mp4",
+      "start": 638.22,
+      "end": 648.772,
+      "transition": "smoothright",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 638.22
+    }
+  ],
+  "audio_duration": 648.772
+}

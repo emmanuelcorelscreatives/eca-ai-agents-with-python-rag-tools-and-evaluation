@@ -1,0 +1,11 @@
+{
+  "title": "Lesson 45: Cost-Aware Model Routing & Budget Alerts (2027)",
+  "lecture_title": "Lesson 45: Cost-Aware Model Routing & Budget Alerts (2027)",
+  "section": "Stage 10: Restricted Pilot Deployment & End-to-End Capstone (2027)",
+  "section_number": 10,
+  "description": "Build a cost-aware model router and per-tenant budget guard for your FastAPI pilot service. Route simple lookups to mini-2027 ($0.002) and complex disputes to frontier-2027 ($0.030), cutting spend by 70%, emitting warning alerts at 70% of the cap, downgrading frontier requests when only the small model fits, and blocking exhausted tenants with HTTP 402. Includes the Lesson 45 Cheat Sheet PDF and six passing pytest assertions.",
+  "resources": [
+    "Lesson_45_Cheat_Sheet.pdf"
+  ],
+  "captions": "lesson45.vtt"
+}

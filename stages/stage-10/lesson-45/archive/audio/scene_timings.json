@@ -1,0 +1,111 @@
+{
+  "master_duration": 648.772,
+  "short_duration": 21.28,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: four questions, and every one paid frontier price",
+      "start": 0.0,
+      "end": 27.186,
+      "duration": 27.186
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 27.186,
+      "end": 79.972,
+      "duration": 52.786
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: paying frontier price for easy lookups",
+      "start": 79.972,
+      "end": 117.398,
+      "duration": 37.426
+    },
+    {
+      "id": "s04",
+      "title": "A clinic triage desk and a prepaid power meter",
+      "start": 117.398,
+      "end": 161.225,
+      "duration": 43.826
+    },
+    {
+      "id": "s05",
+      "title": "Design of the cost-aware router",
+      "start": 161.225,
+      "end": 207.297,
+      "duration": 46.073
+    },
+    {
+      "id": "s06",
+      "title": "Pricing and complexity classification, line by line",
+      "start": 207.297,
+      "end": 262.957,
+      "duration": 55.66
+    },
+    {
+      "id": "s07",
+      "title": "The per-tenant budget tracker, line by line",
+      "start": 262.957,
+      "end": 318.616,
+      "duration": 55.66
+    },
+    {
+      "id": "s08",
+      "title": "The protected ask route, line by line",
+      "start": 318.616,
+      "end": 369.496,
+      "duration": 50.879
+    },
+    {
+      "id": "s09",
+      "title": "Running the router: 70 percent lower spend",
+      "start": 369.496,
+      "end": 418.128,
+      "duration": 48.633
+    },
+    {
+      "id": "s10",
+      "title": "Budget alerts, automatic downgrade, and 402 blocking",
+      "start": 418.128,
+      "end": 490.114,
+      "duration": 71.986
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict the pytest result",
+      "start": 490.114,
+      "end": 509.62,
+      "duration": 19.506
+    },
+    {
+      "id": "s12",
+      "title": "Pytest locks routing and budget guards",
+      "start": 509.62,
+      "end": 556.007,
+      "duration": 46.386
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "start": 556.007,
+      "end": 600.486,
+      "duration": 44.479
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "start": 600.486,
+      "end": 638.225,
+      "duration": 37.74
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "start": 638.225,
+      "end": 648.772,
+      "duration": 10.546
+    }
+  ]
+}

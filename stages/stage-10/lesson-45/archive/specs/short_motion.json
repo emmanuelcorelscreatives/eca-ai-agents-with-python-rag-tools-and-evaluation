@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 22,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Cut AI Costs by 70%",
+      "accent": "70%",
+      "accent_color": "cyan",
+      "subtitle": "Route easy lookups to mini-2027"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:zap",
+      "color": "green",
+      "label": "70% Saved",
+      "sublabel": "$0.036 vs $0.120 naive",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 700,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:bell",
+      "color": "cyan",
+      "label": "Budget Guard",
+      "sublabel": "70% alert, 402 at cap",
+      "t_in": 6.0,
+      "x": 1440,
+      "y": 560,
+      "w": 720,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}

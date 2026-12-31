@@ -1,0 +1,32 @@
+{
+  "lesson": 45,
+  "youtube_4k": {
+    "title": "Cost-Aware Model Routing & Budget Alerts in Python (2027) | Lesson 45",
+    "url": "https://youtu.be/9BYSjwvdUDk",
+    "visibility": "members",
+    "video_processing": "published"
+  },
+  "youtube_short": {
+    "title": "Cut AI Agent Costs 70% with Model Routing & Budget Alerts (2027) #shorts",
+    "url": "https://youtube.com/shorts/zjA4mTfkBls",
+    "visibility": "public"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 10,
+    "section_title": "Stage 10: Restricted Pilot Deployment & End-to-End Capstone (2027)",
+    "lecture": 45,
+    "title": "Lesson 45: Cost-Aware Model Routing & Budget Alerts (2027)",
+    "resources": [
+      "Lesson_45_Cheat_Sheet.pdf",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "source_duration": "10:49"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

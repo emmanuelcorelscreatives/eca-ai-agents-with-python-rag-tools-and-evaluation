@@ -1,0 +1,81 @@
+{
+  "lesson": 45,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: four questions, and every one paid frontier price",
+      "text": "Four refund questions arrive at the pilot service. Three of them are simple policy lookups, and only one is a damaged-item dispute. Yet every single request goes to frontier 2027 at three cents each, for twelve cents total. Router none. Budget alerts none. Sending simple lookups to your most expensive model is the fastest way to burn a pilot budget before real traffic even arrives."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 45. Cost-aware model routing, small versus frontier models, and budget alerts. In lesson 44, we protected the FastAPI pilot service with per-tenant rate limits, a circuit breaker, and retries. That kept the service standing under load. Today we protect the budget. We build a cost-aware router that sends easy questions to a small model, reserves the frontier model for hard disputes, fires warning alerts as spend climbs, downgrades hard requests when only the small model fits, and blocks requests with status 402 once a tenant's budget is exhausted. The lab lives in the course repository, in stages, stage 10, lesson 45. Every file we open comes from that lesson folder."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: paying frontier price for easy lookups",
+      "text": "Start with the naive baseline. The command is uv run python dash m pilot router naive. Request 1, request 2, request 3, and request 4 all run on frontier 2027 at 0.030 dollars each. Total spend is 0.120 dollars. Router none. Budget alerts none. Three of those four questions were simple refund-window checks that never needed a frontier model. In the protected demos, we call the FastAPI app through the test client so each request hits the real route without opening a network port."
+    },
+    {
+      "id": "s04",
+      "title": "A clinic triage desk and a prepaid power meter",
+      "text": "Think of a clinic triage desk. Most visitors need a quick blood-pressure check or a refill, so a nurse handles them fast at low cost. Only complex cases go to a specialist. A model router works the same way. Easy lookups go to mini 2027 at 0.002 dollars. Hard disputes go to frontier 2027 at 0.030 dollars. Now pair that triage desk with a prepaid power meter. At 70 percent of the tenant's budget, the meter flashes a warning alert. If a specialist call would cross the limit, the router downgrades to the small model when it still fits. Once the meter hits zero, the service stops spending and returns status 402."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the cost-aware router",
+      "text": "The design has five decisions. First, keep model names and per-request prices in pricing.py so cost math stays explicit. Second, classify each question in classifier.py as small or frontier based on length and hard-signal keywords. Third, track cumulative spend per tenant in budget.py with a warning threshold at 70 percent and an exceeded alert at 100 percent. Fourth, inside app.py, check whether the chosen tier fits before calling the model, downgrade a frontier request to small if only small fits, and return status 402 if even small does not fit. Fifth, lock routing, savings, alerts, downgrade, and blocking in pytest."
+    },
+    {
+      "id": "s06",
+      "title": "Pricing and complexity classification, line by line",
+      "text": "Open pricing.py. Line 5 names the small model mini 2027, and line 6 names the frontier model frontier 2027. Lines 8 to 11 map each tier to its model name. Lines 13 to 16 map each tier to its cost: 0.002 for small and 0.030 for frontier. Now open classifier.py. Line 5 lists five hard signals: dispute, compare, exception, escalation, and damaged. Line 8 defines classify tier. Line 9 lowercases the question and collapses extra spaces. Line 10 splits it into words. Line 11 sends any question longer than 12 words to frontier. Line 13 checks whether any hard signal appears in the text, and if so, line 14 returns frontier. Otherwise, line 15 returns small."
+    },
+    {
+      "id": "s07",
+      "title": "The per-tenant budget tracker, line by line",
+      "text": "Open budget.py. Line 8 defines the BudgetAlert dataclass with tenant, level, spent, and limit. Line 16 defines BudgetTracker, defaulting to a 0.050 dollar limit and a 0.70 warning ratio. Line 20 stores cumulative spend per tenant, and line 21 stores emitted alerts. Line 23 defines current spend, returning zero for a new tenant. Line 26 defines fits, which checks whether current spend plus the next call stays at or below the limit. Line 29 defines record. Line 30 adds the cost and rounds to four decimals. Line 32 computes the spend ratio. Line 33 sets exceeded at 100 percent, line 35 sets warning at 70 percent, and line 38 leaves it ok below that. Line 39 appends a BudgetAlert whenever the level is not ok."
+    },
+    {
+      "id": "s08",
+      "title": "The protected ask route, line by line",
+      "text": "Open app.py, starting at post ask. Line 38 calls classify tier to pick small or frontier. Line 39 looks up that tier's cost. Line 40 starts downgraded as false. Line 41 checks whether the tenant has room for that cost. If not, line 42 checks whether a frontier request can be downgraded to small and still fit. Lines 43 to 45 switch to small, update the cost to 0.002, and mark downgraded true. Otherwise, line 48 returns a JSONResponse with status code 402, tier blocked, and alert exceeded, without calling any model. When a tier fits, line 61 runs the selected model, line 62 records the spend and alert level, and line 63 returns the typed AskResponse."
+    },
+    {
+      "id": "s09",
+      "title": "Running the router: 70 percent lower spend",
+      "text": "Run the routing case. The command is uv run python dash m pilot router demo with case route. Routed request 1, request 2, and request 3 all hit mini 2027 at 0.002 dollars each, bringing spend to 0.006 dollars. Routed request 4 is the damaged-item dispute, so it hits frontier 2027 at 0.030 dollars, bringing spend to 0.036 out of 0.050 dollars and flipping alert to warning. Compare the totals: naive spend was 0.120 dollars, routed spend is 0.036 dollars, saving 0.084 dollars, or 70 percent."
+    },
+    {
+      "id": "s10",
+      "title": "Budget alerts, automatic downgrade, and 402 blocking",
+      "text": "Now inspect the warning alert. The command is uv run python dash m pilot router demo with case alert. One hard request spends 0.030 dollars, still ok. Two easy requests reach 0.034 dollars, still ok. The third easy request reaches 0.036 dollars, which is 72 percent of 0.050, so alert becomes warning and the alerts endpoint records it. Next, test downgrade. The command is uv run python dash m pilot router demo with case downgrade. A second hard request would need 0.030 dollars and push spend to 0.066, over the 0.050 cap. The router downgrades it to mini 2027 at 0.002 dollars, spend becomes 0.038, and downgraded is true. Finally, exhaust a 0.030 budget with case block. The first hard request spends all 0.030 dollars and triggers exceeded. The next easy request returns status 402, tier blocked, cost zero."
+    },
+    {
+      "id": "s11",
+      "title": "Pause and predict the pytest result",
+      "text": "Pause and predict the next command. It runs pytest on the six routing and budget tests. Pause the video and predict how many tests pass, and whether a hard question downgrades to small or returns 402 when 0.014 dollars remain in the budget. Then we will run it and read the results."
+    },
+    {
+      "id": "s12",
+      "title": "Pytest locks routing and budget guards",
+      "text": "Run pytest. The command is uv run pytest dash q. Six tests passed. The first test confirms an easy question routes to mini 2027 at 0.002 dollars. The second confirms a hard dispute routes to frontier 2027 at 0.030 dollars. The third confirms the mixed four-request workload spends 0.036 dollars. The fourth confirms the warning alert fires at 70 percent and appears on the alerts endpoint. The fifth confirms a hard question downgrades to small with downgraded true when only small fits. The sixth confirms an exhausted budget returns status 402 with alert exceeded. The downloadable commands guide lists every assertion line by line."
+    },
+    {
+      "id": "s13",
+      "title": "Production reality check",
+      "text": "Production reality check. A local lab uses fixed per-request prices and keyword rules. A real pilot computes cost from actual input and output token counts reported by the provider, and often pairs heuristic rules with a small classifier or confidence check. Always verify that your small model keeps accuracy above your quality gate before routing traffic to it. Store tenant budgets in a shared database or Redis so multiple API workers enforce one total, and wire budget alerts to Slack, PagerDuty, or email instead of an in-memory list. Finally, decide per workflow whether downgrading a hard question is acceptable or whether strict refusal is safer."
+    },
+    {
+      "id": "s14",
+      "title": "Recap",
+      "text": "Recap the lesson. Sending all four questions to frontier 2027 cost 0.120 dollars with no router and no alerts. Routing easy lookups to mini 2027 and disputes to frontier 2027 cut spend to 0.036 dollars, a 70 percent savings. Crossing 70 percent of the 0.050 budget fired a warning alert. A hard request that exceeded the remaining budget downgraded cleanly to mini 2027. An exhausted budget returned status 402 without calling any model. Pytest locked all six behaviors."
+    },
+    {
+      "id": "s15",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we start the capstone by assembling the help-desk agent with hybrid retrieval and an MCP server."
+    }
+  ]
+}

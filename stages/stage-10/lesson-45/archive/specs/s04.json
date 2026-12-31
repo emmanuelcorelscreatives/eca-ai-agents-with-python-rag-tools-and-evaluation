@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 44,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "A Clinic Triage Desk and Power Meter",
+      "accent": "Triage",
+      "accent_color": "cyan",
+      "subtitle": "Route easy visits fast and cap total spend"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:activity",
+      "color": "green",
+      "label": "Triage Desk",
+      "sublabel": "Easy lookups to mini-2027",
+      "t_in": -1,
+      "x": 400,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:cpu",
+      "color": "orange",
+      "label": "Specialist",
+      "sublabel": "Hard disputes to frontier-2027",
+      "t_in": 9.0,
+      "x": 1160,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:bell",
+      "color": "cyan",
+      "label": "70% Warning",
+      "sublabel": "Prepaid meter flashes alert",
+      "t_in": 20.0,
+      "x": 640,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:ban",
+      "color": "orange",
+      "label": "Meter Hits Zero",
+      "sublabel": "Downgrade or return 402",
+      "t_in": 30.0,
+      "x": 1420,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 9.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 20.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 30.2
+    }
+  ]
+}

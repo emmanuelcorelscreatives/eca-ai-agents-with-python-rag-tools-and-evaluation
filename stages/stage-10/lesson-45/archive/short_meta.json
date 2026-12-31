@@ -1,0 +1,18 @@
+{
+  "title": "Cut AI Agent Costs 70% with Model Routing & Budget Alerts (2027) #shorts",
+  "description": "Sending every simple lookup to your frontier model burns your pilot budget fast. Route easy questions to mini-2027 ($0.002), reserve frontier-2027 ($0.030) for complex disputes, alert at 70% spend, downgrade before overflow, and return HTTP 402 when exhausted.\n\nWatch the full Lesson 45 walkthrough on Emmanuel Corels Academy: https://www.youtube.com/@emmanuelcorels\n#AIAgents #Python #LLM #ModelRouting #FastAPI #2027",
+  "tags": [
+    "AIAgents",
+    "Python",
+    "ModelRouting",
+    "LLM",
+    "FastAPI",
+    "2027",
+    "Shorts"
+  ],
+  "category_id": "27",
+  "privacy_status": "public",
+  "made_for_kids": false,
+  "pinned_comment": "Quick check: in your own pilot service, would you downgrade a complex request to a small model when budget runs low, or return HTTP 402 strictly? Share your reasoning below \u2014 and grab the Lesson 45 Cheat Sheet and full Commands Guide inside the course!",
+  "thumbnail": "thumb_9x16.jpg"
+}

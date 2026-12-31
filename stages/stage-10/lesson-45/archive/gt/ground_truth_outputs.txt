@@ -1,0 +1,241 @@
+===== c01 uv run python -m pilot_router.naive
+REQUEST 1: MODEL frontier-2027 COST $0.030
+REQUEST 2: MODEL frontier-2027 COST $0.030
+REQUEST 3: MODEL frontier-2027 COST $0.030
+REQUEST 4: MODEL frontier-2027 COST $0.030
+TOTAL SPEND: $0.120
+ROUTER: none
+BUDGET ALERTS: none
+===== c02 uv run python -m pilot_router.demo --case route
+ROUTED REQUEST 1
+STATUS: 200 MODEL: mini-2027 TIER: small
+COST: $0.002 SPENT: $0.002/$0.050 ALERT: ok DOWNGRADED: False
+ROUTED REQUEST 2
+STATUS: 200 MODEL: mini-2027 TIER: small
+COST: $0.002 SPENT: $0.004/$0.050 ALERT: ok DOWNGRADED: False
+ROUTED REQUEST 3
+STATUS: 200 MODEL: mini-2027 TIER: small
+COST: $0.002 SPENT: $0.006/$0.050 ALERT: ok DOWNGRADED: False
+ROUTED REQUEST 4
+STATUS: 200 MODEL: frontier-2027 TIER: frontier
+COST: $0.030 SPENT: $0.036/$0.050 ALERT: warning DOWNGRADED: False
+NAIVE SPEND: $0.120  ROUTED SPEND: $0.036  SAVED: $0.084 (70%)
+===== c03 nl -ba src/pilot_router/classifier.py
+     1	"""Classify a question as easy (small model) or hard (frontier model)."""
+     2	
+     3	from __future__ import annotations
+     4	
+     5	HARD_SIGNALS = ("dispute", "compare", "exception", "escalation", "damaged")
+     6	
+     7	
+     8	def classify_tier(question: str) -> str:
+     9	    text = " ".join(question.lower().split())
+    10	    words = text.split()
+    11	    if len(words) > 12:
+    12	        return "frontier"
+    13	    if any(signal in text for signal in HARD_SIGNALS):
+    14	        return "frontier"
+    15	    return "small"
+===== c04 nl -ba src/pilot_router/budget.py
+     1	"""Per-tenant spend tracker with warning and exceeded budget alerts."""
+     2	
+     3	from __future__ import annotations
+     4	
+     5	from dataclasses import dataclass
+     6	
+     7	
+     8	@dataclass
+     9	class BudgetAlert:
+    10	    tenant: str
+    11	    level: str
+    12	    spent: float
+    13	    limit: float
+    14	
+    15	
+    16	class BudgetTracker:
+    17	    def __init__(self, limit: float = 0.050, warn_ratio: float = 0.70) -> None:
+    18	        self.limit = limit
+    19	        self.warn_ratio = warn_ratio
+    20	        self.spent: dict[str, float] = {}
+    21	        self.alerts: list[BudgetAlert] = []
+    22	
+    23	    def current_spend(self, tenant: str) -> float:
+    24	        return round(self.spent.get(tenant, 0.0), 4)
+    25	
+    26	    def fits(self, tenant: str, cost: float) -> bool:
+    27	        return round(self.current_spend(tenant) + cost, 4) <= self.limit
+    28	
+    29	    def record(self, tenant: str, cost: float) -> tuple[float, str]:
+    30	        total = round(self.current_spend(tenant) + cost, 4)
+    31	        self.spent[tenant] = total
+    32	        ratio = total / self.limit
+    33	        if ratio >= 1.0:
+    34	            level = "exceeded"
+    35	        elif ratio >= self.warn_ratio:
+    36	            level = "warning"
+    37	        else:
+    38	            level = "ok"
+    39	        if level != "ok":
+    40	            self.alerts.append(BudgetAlert(tenant=tenant, level=level, spent=total, limit=self.limit))
+    41	        return total, level
+===== c05 nl -ba src/pilot_router/app.py | sed -n '35,74p'
+    35	
+    36	@app.post("/ask")
+    37	def ask(body: AskRequest):
+    38	    tier = classify_tier(body.question)
+    39	    cost = TIER_COST[tier]
+    40	    downgraded = False
+    41	    if not tracker.fits(body.tenant, cost):
+    42	        if tier == "frontier" and tracker.fits(body.tenant, TIER_COST["small"]):
+    43	            tier = "small"
+    44	            cost = TIER_COST["small"]
+    45	            downgraded = True
+    46	        else:
+    47	            spent = tracker.current_spend(body.tenant)
+    48	            return JSONResponse(
+    49	                status_code=402,
+    50	                content={
+    51	                    "answer": "budget limit reached",
+    52	                    "model": "none",
+    53	                    "tier": "blocked",
+    54	                    "cost": 0.0,
+    55	                    "spent": spent,
+    56	                    "budget_limit": tracker.limit,
+    57	                    "alert": "exceeded",
+    58	                    "downgraded": False,
+    59	                },
+    60	            )
+    61	    answer = run_model(tier, body.question)
+    62	    spent, alert = tracker.record(body.tenant, cost)
+    63	    return AskResponse(
+    64	        answer=answer,
+    65	        model=TIER_MODELS[tier],
+    66	        tier=tier,
+    67	        cost=cost,
+    68	        spent=spent,
+    69	        budget_limit=tracker.limit,
+    70	        alert=alert,
+    71	        downgraded=downgraded,
+    72	    )
+===== c06 uv run python -m pilot_router.demo --case alert
+HARD REQUEST
+STATUS: 200 MODEL: frontier-2027 TIER: frontier
+COST: $0.030 SPENT: $0.030/$0.050 ALERT: ok DOWNGRADED: False
+EASY REQUEST 1
+STATUS: 200 MODEL: mini-2027 TIER: small
+COST: $0.002 SPENT: $0.032/$0.050 ALERT: ok DOWNGRADED: False
+EASY REQUEST 2
+STATUS: 200 MODEL: mini-2027 TIER: small
+COST: $0.002 SPENT: $0.034/$0.050 ALERT: ok DOWNGRADED: False
+EASY REQUEST 3
+STATUS: 200 MODEL: mini-2027 TIER: small
+COST: $0.002 SPENT: $0.036/$0.050 ALERT: warning DOWNGRADED: False
+ALERTS: [{'tenant': 'alpha', 'level': 'warning', 'spent': 0.036, 'limit': 0.05}]
+===== c07 uv run python -m pilot_router.demo --case downgrade
+SECOND HARD REQUEST (DOWNGRADED)
+STATUS: 200 MODEL: mini-2027 TIER: small
+COST: $0.002 SPENT: $0.038/$0.050 ALERT: warning DOWNGRADED: True
+===== c08 uv run python -m pilot_router.demo --case block
+FIRST HARD REQUEST
+STATUS: 200 MODEL: frontier-2027 TIER: frontier
+COST: $0.030 SPENT: $0.030/$0.030 ALERT: exceeded DOWNGRADED: False
+OVER-BUDGET REQUEST
+STATUS: 402 MODEL: none TIER: blocked
+COST: $0.000 SPENT: $0.030/$0.030 ALERT: exceeded DOWNGRADED: False
+===== c09 uv run pytest -q
+......                                                                   [100%]
+6 passed in 0.32s
+===== c10 nl -ba tests/test_pilot_router.py | sed -n '1,35p'
+     1	from fastapi.testclient import TestClient
+     2	
+     3	import pilot_router.app as service
+     4	
+     5	EASY_Q = "Can I get a refund after 45 days?"
+     6	HARD_Q = "Handle a damaged item dispute with a policy exception."
+     7	
+     8	
+     9	def test_easy_question_routes_to_small_model():
+    10	    service.reset(limit=0.050)
+    11	    client = TestClient(service.app)
+    12	    body = client.post("/ask", json={"question": EASY_Q, "tenant": "alpha"}).json()
+    13	    assert body["tier"] == "small"
+    14	    assert body["model"] == "mini-2027"
+    15	    assert body["cost"] == 0.002
+    16	
+    17	
+    18	def test_hard_question_routes_to_frontier_model():
+    19	    service.reset(limit=0.050)
+    20	    client = TestClient(service.app)
+    21	    body = client.post("/ask", json={"question": HARD_Q, "tenant": "alpha"}).json()
+    22	    assert body["tier"] == "frontier"
+    23	    assert body["model"] == "frontier-2027"
+    24	    assert body["cost"] == 0.030
+    25	
+    26	
+    27	def test_mixed_workload_saves_seventy_percent():
+    28	    service.reset(limit=0.050)
+    29	    client = TestClient(service.app)
+    30	    for q in [EASY_Q, "Can I get a refund within 30 days?", "What is the refund window?", HARD_Q]:
+    31	        res = client.post("/ask", json={"question": q, "tenant": "alpha"})
+    32	        assert res.status_code == 200
+    33	    assert service.tracker.current_spend("alpha") == 0.036
+    34	
+    35	
+===== c11 nl -ba src/pilot_router/pricing.py
+     1	"""Model tiers and fixed per-request costs for deterministic routing."""
+     2	
+     3	from __future__ import annotations
+     4	
+     5	SMALL_MODEL = "mini-2027"
+     6	FRONTIER_MODEL = "frontier-2027"
+     7	
+     8	TIER_MODELS = {
+     9	    "small": SMALL_MODEL,
+    10	    "frontier": FRONTIER_MODEL,
+    11	}
+    12	
+    13	TIER_COST = {
+    14	    "small": 0.002,
+    15	    "frontier": 0.030,
+    16	}
+===== c12 nl -ba src/pilot_router/app.py | sed -n '1,40p'
+     1	"""FastAPI service with cost-aware small-vs-frontier routing and budget alerts."""
+     2	
+     3	from __future__ import annotations
+     4	
+     5	from fastapi import FastAPI
+     6	from fastapi.responses import JSONResponse
+     7	
+     8	from pilot_router.budget import BudgetTracker
+     9	from pilot_router.classifier import classify_tier
+    10	from pilot_router.models import run_model
+    11	from pilot_router.pricing import TIER_COST, TIER_MODELS
+    12	from pilot_router.schemas import AskRequest, AskResponse
+    13	
+    14	tracker = BudgetTracker(limit=0.050, warn_ratio=0.70)
+    15	app = FastAPI(title="Refund Agent Pilot Router")
+    16	
+    17	
+    18	def reset(limit: float = 0.050) -> None:
+    19	    global tracker
+    20	    tracker = BudgetTracker(limit=limit, warn_ratio=0.70)
+    21	
+    22	
+    23	@app.get("/health")
+    24	def health() -> dict[str, object]:
+    25	    return {"status": "ok", "service": "refund-router", "alerts": len(tracker.alerts)}
+    26	
+    27	
+    28	@app.get("/alerts")
+    29	def get_alerts() -> list[dict[str, object]]:
+    30	    return [
+    31	        {"tenant": a.tenant, "level": a.level, "spent": a.spent, "limit": a.limit}
+    32	        for a in tracker.alerts
+    33	    ]
+    34	
+    35	
+    36	@app.post("/ask")
+    37	def ask(body: AskRequest):
+    38	    tier = classify_tier(body.question)
+    39	    cost = TIER_COST[tier]
+    40	    downgraded = False

@@ -1,0 +1,29 @@
+RAW TRACE SPANS: 4
+SPAN chat local-mock
+  KIND: CLIENT
+  PARENT: 482ef6a074bd1fe9
+  gen_ai.input.messages: Can I get a refund for order A-1042? Email me at ada.lovelace@example.com or call +234 801 234 5678. The card on file is 4111 1111 1111 1111.
+  gen_ai.operation.name: chat
+  gen_ai.provider.name: local-mock
+  gen_ai.request.model: local-mock-refund
+SPAN execute_tool lookup_order
+  KIND: INTERNAL
+  PARENT: 482ef6a074bd1fe9
+  gen_ai.operation.name: execute_tool
+  gen_ai.tool.call.arguments: {"order_id": "A-1042"}
+  gen_ai.tool.call.result: {"status": "delivered", "days_since_delivery": 12}
+  gen_ai.tool.name: lookup_order
+SPAN execute_tool check_refund_policy
+  KIND: INTERNAL
+  PARENT: 482ef6a074bd1fe9
+  gen_ai.operation.name: execute_tool
+  gen_ai.tool.call.arguments: {"order_id": "A-1042", "days_since_delivery": 12}
+  gen_ai.tool.call.result: {"eligible": true, "window_days": 30}
+  gen_ai.tool.name: check_refund_policy
+SPAN invoke_agent refund-agent
+  KIND: INTERNAL
+  PARENT: none
+  gen_ai.agent.name: refund-agent
+  gen_ai.conversation.id: conv-refund-1042
+  gen_ai.operation.name: invoke_agent
+  gen_ai.provider.name: local-mock
