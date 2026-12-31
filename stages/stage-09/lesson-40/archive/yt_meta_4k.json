@@ -1,0 +1,77 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 40: OpenTelemetry GenAI Tracing and Sanitized Logs",
+  "description": "Lesson 40 of AI Agents with Python 2027 continues Stage 9, Evaluation, Tracing & Reliability Engineering. It builds traced agent spans with sanitized logs.\n\nA customer asks for a refund on order A-1042. The message also includes an email address, a phone number, and a card number. The naive log keeps all three. The sanitized log replaces them with [REDACTED_EMAIL], [REDACTED_PHONE], and [REDACTED_CARD], and it keeps order A-1042. OpenTelemetry records four spans: invoke_agent refund-agent, chat local-mock, execute_tool lookup_order, and execute_tool check_refund_policy. The raw chat span keeps the email in gen_ai.input.messages. The sanitized chat span redacts it, and the tool names stay. Six pytest tests passed.\n\nChapters:\n0:00 Cold open: the log kept the email\n0:27 Welcome and where this lesson sits\n1:14 Failure first: the request and the naive log\n2:29 A receipt, a copy, and a redacted copy\n3:17 Design of the traced spans and sanitized logs\n4:18 The sanitizer, line by line\n5:28 The traced agent spans, line by line\n7:18 The raw trace still contains the email\n8:19 The sanitized trace keeps the tools and removes the personal data\n9:01 Pause and predict the pytest result\n9:15 Pytest locks and the test file\n10:10 Production reality check\n11:04 Recap\n11:46 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "opentelemetry",
+    "genai tracing",
+    "sanitized logs",
+    "pii",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson40.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the log kept the email"
+    },
+    {
+      "start": "0:27",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:14",
+      "title": "Failure first: the request and the naive log"
+    },
+    {
+      "start": "2:29",
+      "title": "A receipt, a copy, and a redacted copy"
+    },
+    {
+      "start": "3:17",
+      "title": "Design of the traced spans and sanitized logs"
+    },
+    {
+      "start": "4:18",
+      "title": "The sanitizer, line by line"
+    },
+    {
+      "start": "5:28",
+      "title": "The traced agent spans, line by line"
+    },
+    {
+      "start": "7:18",
+      "title": "The raw trace still contains the email"
+    },
+    {
+      "start": "8:19",
+      "title": "The sanitized trace keeps the tools and removes the personal data"
+    },
+    {
+      "start": "9:01",
+      "title": "Pause and predict the pytest result"
+    },
+    {
+      "start": "9:15",
+      "title": "Pytest locks and the test file"
+    },
+    {
+      "start": "10:10",
+      "title": "Production reality check"
+    },
+    {
+      "start": "11:04",
+      "title": "Recap"
+    },
+    {
+      "start": "11:46",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Would you store an agent trace that still contains the customer's email? Share whether you would sanitize the log, the span, or both."
+}

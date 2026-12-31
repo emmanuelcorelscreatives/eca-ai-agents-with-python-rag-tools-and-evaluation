@@ -1,0 +1,17 @@
+=== ECA Pre-Publish Audit: /workspace/ai-agents-2027/lesson40 ===
+[PASS] Narration: no spoken website URL
+[PASS] Full-name check: 'Emmanuel Corels' used consistently
+[PASS] QA Gate [human_ollama_walkthrough_tone]
+[PASS] QA Gate [browser_url_download_provenance_shown]
+[PASS] QA Gate [loading_wait_times_cut]
+[PASS] QA Gate [everyday_analogy_vivid_visuals_no_bland_icons]
+[PASS] QA Gate [all_narrated_commands_shown_live]
+[PASS] QA Gate [shorts_5_frame_qa_passed]
+[PASS] QA Gate [shorts_kinetic_2d_motion_no_static_stills]
+[PASS] Resolution [lesson40_4k.mp4]: 3840x2160 (native 4K)
+[PASS] Resolution [lesson40_short.mp4]: 1080x1920 (native 9:16)
+[WARN] timeline.json not found in lesson_dir (verify sync drift <= 0.15s manually)
+[WARN] whisper_qa.json not found in lesson_dir
+[PASS] 2D vector-only: no motion spec uses 'images'/'image' still illustrations (lessons + Shorts)
+
+=== ALL ECA PRE-PUBLISH GATES PASSED ===

@@ -1,0 +1,15 @@
+{
+  "title": "Email in the Log? Trace the Agent with OpenTelemetry (2027)",
+  "description": "The log kept the email, the phone number, and the card number. OpenTelemetry recorded four agent spans. The sanitized log replaced the personal data and kept order A-1042. The sanitized chat span removed the email, and the tool names stayed.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #opentelemetry #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "opentelemetry",
+    "tracing"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you store an agent trace that still contains the customer's email?"
+}

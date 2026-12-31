@@ -1,0 +1,26 @@
+ok   b01a  terminal samples=5 gate_fails=0 opening_sparse=False opening={'std': 20.55, 'edge_energy': 7.28, 'fg_ratio': 0.0478, 'bright_frac': 0.0356, 'bright_rows': 0.249}
+ok   b01b  terminal samples=4 gate_fails=0 opening_sparse=False opening={'std': 20.55, 'edge_energy': 7.28, 'fg_ratio': 0.0478, 'bright_frac': 0.0356, 'bright_rows': 0.249}
+FAIL b03a  terminal samples=8 gate_fails=5 opening_sparse=True opening={'std': 9.21, 'edge_energy': 0.5, 'fg_ratio': 0.0054, 'bright_frac': 0.0039, 'bright_rows': 0.048}
+FAIL b03b  terminal samples=7 gate_fails=4 opening_sparse=True opening={'std': 9.21, 'edge_energy': 0.5, 'fg_ratio': 0.0054, 'bright_frac': 0.0039, 'bright_rows': 0.048}
+FAIL b03c  terminal samples=5 gate_fails=2 opening_sparse=True opening={'std': 6.98, 'edge_energy': 0.01, 'fg_ratio': 0.0001, 'bright_frac': 0.0, 'bright_rows': 0.0}
+FAIL b03d  terminal samples=5 gate_fails=2 opening_sparse=True opening={'std': 6.98, 'edge_energy': 0.04, 'fg_ratio': 0.0001, 'bright_frac': 0.0, 'bright_rows': 0.0}
+ok   b06a  terminal samples=8 gate_fails=0 opening_sparse=False opening={'std': 20.33, 'edge_energy': 7.47, 'fg_ratio': 0.0501, 'bright_frac': 0.0358, 'bright_rows': 0.364}
+ok   b06b  terminal samples=7 gate_fails=0 opening_sparse=False opening={'std': 20.33, 'edge_energy': 7.47, 'fg_ratio': 0.0501, 'bright_frac': 0.0358, 'bright_rows': 0.364}
+ok   b06c  terminal samples=4 gate_fails=0 opening_sparse=False opening={'std': 20.33, 'edge_energy': 7.47, 'fg_ratio': 0.0501, 'bright_frac': 0.0358, 'bright_rows': 0.364}
+ok   b06d  terminal samples=4 gate_fails=0 opening_sparse=False opening={'std': 20.33, 'edge_energy': 7.47, 'fg_ratio': 0.0501, 'bright_frac': 0.0358, 'bright_rows': 0.364}
+ok   b07a  terminal samples=8 gate_fails=0 opening_sparse=False opening={'std': 28.32, 'edge_energy': 16.07, 'fg_ratio': 0.1053, 'bright_frac': 0.0774, 'bright_rows': 0.699}
+ok   b07b  terminal samples=8 gate_fails=0 opening_sparse=False opening={'std': 28.32, 'edge_energy': 16.07, 'fg_ratio': 0.1053, 'bright_frac': 0.0774, 'bright_rows': 0.699}
+ok   b07c  terminal samples=5 gate_fails=0 opening_sparse=False opening={'std': 28.32, 'edge_energy': 16.07, 'fg_ratio': 0.1053, 'bright_frac': 0.0774, 'bright_rows': 0.699}
+FAIL b07d  terminal samples=8 gate_fails=0 opening_sparse=True opening={'std': 7.38, 'edge_energy': 0.23, 'fg_ratio': 0.002, 'bright_frac': 0.0002, 'bright_rows': 0.024}
+ok   b07e  terminal samples=8 gate_fails=0 opening_sparse=False opening={'std': 28.23, 'edge_energy': 16.33, 'fg_ratio': 0.1049, 'bright_frac': 0.0765, 'bright_rows': 0.67}
+ok   b08a  terminal samples=8 gate_fails=0 opening_sparse=False opening={'std': 26.46, 'edge_energy': 13.76, 'fg_ratio': 0.0789, 'bright_frac': 0.0592, 'bright_rows': 0.67}
+ok   b08b  terminal samples=6 gate_fails=0 opening_sparse=False opening={'std': 26.3, 'edge_energy': 13.26, 'fg_ratio': 0.0776, 'bright_frac': 0.0584, 'bright_rows': 0.67}
+ok   b08c  terminal samples=7 gate_fails=0 opening_sparse=False opening={'std': 26.32, 'edge_energy': 13.23, 'fg_ratio': 0.0779, 'bright_frac': 0.0586, 'bright_rows': 0.67}
+FAIL b09a  terminal samples=7 gate_fails=0 opening_sparse=True opening={'std': 6.98, 'edge_energy': 0.01, 'fg_ratio': 0.0001, 'bright_frac': 0.0, 'bright_rows': 0.0}
+ok   b09b  terminal samples=7 gate_fails=0 opening_sparse=False opening={'std': 26.3, 'edge_energy': 13.22, 'fg_ratio': 0.0777, 'bright_frac': 0.0584, 'bright_rows': 0.67}
+ok   b10   terminal samples=5 gate_fails=0 opening_sparse=False opening={'std': 26.35, 'edge_energy': 13.24, 'fg_ratio': 0.0778, 'bright_frac': 0.0586, 'bright_rows': 0.67}
+FAIL b11a  terminal samples=8 gate_fails=5 opening_sparse=False opening={'std': 26.36, 'edge_energy': 13.25, 'fg_ratio': 0.078, 'bright_frac': 0.0587, 'bright_rows': 0.67}
+FAIL b11b  terminal samples=4 gate_fails=1 opening_sparse=True opening={'std': 6.98, 'edge_energy': 0.01, 'fg_ratio': 0.0001, 'bright_frac': 0.0, 'bright_rows': 0.0}
+FAIL b11c  terminal samples=4 gate_fails=1 opening_sparse=True opening={'std': 6.98, 'edge_energy': 0.01, 'fg_ratio': 0.0001, 'bright_frac': 0.0, 'bright_rows': 0.0}
+FAIL b11d  terminal samples=2 gate_fails=0 opening_sparse=True opening={'std': 7.38, 'edge_energy': 0.23, 'fg_ratio': 0.002, 'bright_frac': 0.0002, 'bright_rows': 0.024}
+PRE-ASSEMBLY SPARSE CHECK FAILED: ['b02', 'b03a', 'b03b', 'b03c', 'b03d', 'b04', 'b05', 'b07d', 'b09a', 'b11a', 'b11b', 'b11c', 'b11d', 'b12', 'b13', 'b14']

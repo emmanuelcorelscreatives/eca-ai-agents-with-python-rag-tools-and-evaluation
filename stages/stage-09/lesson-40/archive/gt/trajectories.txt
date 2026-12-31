@@ -1,0 +1,16 @@
+TASK: Can I get a refund for order A-1042?
+PLAN: Look up order A-1042 -> Check the refund policy for order A-1042
+EXPECTED: lookup_order(order_id=A-1042) -> check_refund_policy(order_id=A-1042, days_since_delivery=12)
+TRAJECTORY CASES: 4
+CASE aligned
+  STEP 1: lookup_order(order_id=A-1042)
+  STEP 2: check_refund_policy(order_id=A-1042, days_since_delivery=12)
+CASE wrong-tool
+  STEP 1: lookup_order(order_id=A-1042)
+  STEP 2: cancel_order(order_id=A-1042)
+CASE wrong-argument
+  STEP 1: lookup_order(order_id=A-9999)
+  STEP 2: check_refund_policy(order_id=A-9999, days_since_delivery=12)
+CASE wrong-order
+  STEP 1: check_refund_policy(order_id=A-1042, days_since_delivery=12)
+  STEP 2: lookup_order(order_id=A-1042)

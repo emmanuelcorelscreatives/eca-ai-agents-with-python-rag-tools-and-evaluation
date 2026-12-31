@@ -1,0 +1,371 @@
+{
+  "text": " The log kept the email, the phone number and the card number. Open telemetry recorded for agent spans. The sanitized log replaced the personal data and kept order A1042. The sanitized chat span removed the email and the tool name state.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 3.7,
+      "text": "The log kept the email, the phone number and the card number.",
+      "tokens": [
+        50363,
+        383,
+        2604,
+        4030,
+        262,
+        3053,
+        11,
+        262,
+        3072,
+        1271,
+        290,
+        262,
+        2657,
+        1271,
+        13,
+        50563
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19490160942077636,
+      "compression_ratio": 1.5324675324675325,
+      "no_speech_prob": 0.006313258316367865,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.36,
+          "probability": 0.8812636137008667
+        },
+        {
+          "word": " log",
+          "start": 0.36,
+          "end": 0.56,
+          "probability": 0.6592175364494324
+        },
+        {
+          "word": " kept",
+          "start": 0.56,
+          "end": 0.96,
+          "probability": 0.9298121333122253
+        },
+        {
+          "word": " the",
+          "start": 0.96,
+          "end": 1.16,
+          "probability": 0.9900151491165161
+        },
+        {
+          "word": " email,",
+          "start": 1.16,
+          "end": 1.42,
+          "probability": 0.9203071594238281
+        },
+        {
+          "word": " the",
+          "start": 1.9,
+          "end": 1.9,
+          "probability": 0.9539316892623901
+        },
+        {
+          "word": " phone",
+          "start": 1.9,
+          "end": 2.1,
+          "probability": 0.9965806603431702
+        },
+        {
+          "word": " number",
+          "start": 2.1,
+          "end": 2.32,
+          "probability": 0.9970107078552246
+        },
+        {
+          "word": " and",
+          "start": 2.32,
+          "end": 2.8,
+          "probability": 0.7496109008789062
+        },
+        {
+          "word": " the",
+          "start": 2.8,
+          "end": 2.9,
+          "probability": 0.9335507750511169
+        },
+        {
+          "word": " card",
+          "start": 2.9,
+          "end": 3.08,
+          "probability": 0.9809629917144775
+        },
+        {
+          "word": " number.",
+          "start": 3.08,
+          "end": 3.7,
+          "probability": 0.9969074130058289
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.16,
+      "end": 6.56,
+      "text": "Open telemetry recorded for agent spans.",
+      "tokens": [
+        50563,
+        4946,
+        5735,
+        41935,
+        6264,
+        329,
+        5797,
+        32727,
+        13,
+        50713
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19490160942077636,
+      "compression_ratio": 1.5324675324675325,
+      "no_speech_prob": 0.006313258316367865,
+      "words": [
+        {
+          "word": " Open",
+          "start": 4.16,
+          "end": 4.64,
+          "probability": 0.9827376008033752
+        },
+        {
+          "word": " telemetry",
+          "start": 4.64,
+          "end": 5.14,
+          "probability": 0.7945655286312103
+        },
+        {
+          "word": " recorded",
+          "start": 5.14,
+          "end": 5.48,
+          "probability": 0.9746863842010498
+        },
+        {
+          "word": " for",
+          "start": 5.48,
+          "end": 5.92,
+          "probability": 0.5354014039039612
+        },
+        {
+          "word": " agent",
+          "start": 5.92,
+          "end": 6.24,
+          "probability": 0.7655560374259949
+        },
+        {
+          "word": " spans.",
+          "start": 6.24,
+          "end": 6.56,
+          "probability": 0.9815616011619568
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 7.74,
+      "end": 12.58,
+      "text": "The sanitized log replaced the personal data and kept order A1042.",
+      "tokens": [
+        50713,
+        383,
+        5336,
+        36951,
+        2604,
+        6928,
+        262,
+        2614,
+        1366,
+        290,
+        4030,
+        1502,
+        317,
+        940,
+        3682,
+        13,
+        51013
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19490160942077636,
+      "compression_ratio": 1.5324675324675325,
+      "no_speech_prob": 0.006313258316367865,
+      "words": [
+        {
+          "word": " The",
+          "start": 7.74,
+          "end": 7.74,
+          "probability": 0.9925273656845093
+        },
+        {
+          "word": " sanitized",
+          "start": 7.74,
+          "end": 8.04,
+          "probability": 0.8681237995624542
+        },
+        {
+          "word": " log",
+          "start": 8.04,
+          "end": 8.52,
+          "probability": 0.9962897300720215
+        },
+        {
+          "word": " replaced",
+          "start": 8.52,
+          "end": 9.0,
+          "probability": 0.9395464658737183
+        },
+        {
+          "word": " the",
+          "start": 9.0,
+          "end": 9.3,
+          "probability": 0.9813178181648254
+        },
+        {
+          "word": " personal",
+          "start": 9.3,
+          "end": 9.6,
+          "probability": 0.6617042422294617
+        },
+        {
+          "word": " data",
+          "start": 9.6,
+          "end": 9.94,
+          "probability": 0.9987813830375671
+        },
+        {
+          "word": " and",
+          "start": 9.94,
+          "end": 10.7,
+          "probability": 0.9603657722473145
+        },
+        {
+          "word": " kept",
+          "start": 10.7,
+          "end": 10.92,
+          "probability": 0.9939314126968384
+        },
+        {
+          "word": " order",
+          "start": 10.92,
+          "end": 11.22,
+          "probability": 0.9085434675216675
+        },
+        {
+          "word": " A1042.",
+          "start": 11.22,
+          "end": 12.58,
+          "probability": 0.6757750908533732
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 13.72,
+      "end": 17.54,
+      "text": "The sanitized chat span removed the email and the tool name state.",
+      "tokens": [
+        51013,
+        383,
+        5336,
+        36951,
+        8537,
+        11506,
+        4615,
+        262,
+        3053,
+        290,
+        262,
+        2891,
+        1438,
+        1181,
+        13,
+        51263
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.19490160942077636,
+      "compression_ratio": 1.5324675324675325,
+      "no_speech_prob": 0.006313258316367865,
+      "words": [
+        {
+          "word": " The",
+          "start": 13.72,
+          "end": 13.82,
+          "probability": 0.9913538098335266
+        },
+        {
+          "word": " sanitized",
+          "start": 13.82,
+          "end": 14.16,
+          "probability": 0.9877310395240784
+        },
+        {
+          "word": " chat",
+          "start": 14.16,
+          "end": 14.54,
+          "probability": 0.9775206446647644
+        },
+        {
+          "word": " span",
+          "start": 14.54,
+          "end": 14.9,
+          "probability": 0.9662480354309082
+        },
+        {
+          "word": " removed",
+          "start": 14.9,
+          "end": 15.36,
+          "probability": 0.9541578888893127
+        },
+        {
+          "word": " the",
+          "start": 15.36,
+          "end": 15.64,
+          "probability": 0.9923714399337769
+        },
+        {
+          "word": " email",
+          "start": 15.64,
+          "end": 15.92,
+          "probability": 0.9860493540763855
+        },
+        {
+          "word": " and",
+          "start": 15.92,
+          "end": 16.68,
+          "probability": 0.9776421785354614
+        },
+        {
+          "word": " the",
+          "start": 16.68,
+          "end": 16.8,
+          "probability": 0.9406456351280212
+        },
+        {
+          "word": " tool",
+          "start": 16.8,
+          "end": 16.98,
+          "probability": 0.72404944896698
+        },
+        {
+          "word": " name",
+          "start": 16.98,
+          "end": 17.22,
+          "probability": 0.7605385780334473
+        },
+        {
+          "word": " state.",
+          "start": 17.22,
+          "end": 17.54,
+          "probability": 0.36197134852409363
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

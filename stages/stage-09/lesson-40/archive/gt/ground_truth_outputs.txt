@@ -1,0 +1,331 @@
+===== c01.cmd: uv run python -m answer_eval.demo --case answers =====
+ANSWER CASES: 4
+CASE grounded
+  QUESTION: What is the refund window?
+  CONTEXT: Refunds are available within 30 days of purchase.
+  ANSWER: Refunds are available within 30 days of purchase.
+CASE invented-window
+  QUESTION: What is the refund window?
+  CONTEXT: Refunds are available within 30 days of purchase.
+  ANSWER: Refunds are available within 90 days of purchase.
+CASE off-topic
+  QUESTION: What is the refund window?
+  CONTEXT: Refunds are available within 30 days of purchase.
+  ANSWER: The office cafeteria serves lunch at noon.
+CASE mixed
+  QUESTION: What is the refund window?
+  CONTEXT: Refunds are available within 30 days of purchase.
+  ANSWER: Refunds are available within 30 days of purchase. The office cafeteria serves lunch at noon.
+
+===== c02.cmd: uv run python -m answer_eval.demo --case invented-window =====
+
+
+INVENTED-WINDOW QUESTION: What is the refund window?
+INVENTED-WINDOW CONTEXT: Refunds are available within 30 days of purchase.
+INVENTED-WINDOW ANSWER: Refunds are available within 90 days of purchase.
+INVENTED-WINDOW TRUTHS: Refunds are available within 30 days of purchase.
+INVENTED-WINDOW CLAIMS: Refunds are available within 90 days of purchase.
+INVENTED-WINDOW FAITHFULNESS VERDICT 1: no (The claim says 90, but the retrieval context says 30.)
+INVENTED-WINDOW FAITHFULNESS: 0.0000
+INVENTED-WINDOW FAITHFULNESS PASS: False
+INVENTED-WINDOW STATEMENTS: Refunds are available within 90 days of purchase.
+INVENTED-WINDOW RELEVANCY VERDICT 1: yes (relevant)
+INVENTED-WINDOW ANSWER RELEVANCY: 1.0000
+INVENTED-WINDOW ANSWER RELEVANCY PASS: True
+
+===== c03.cmd: uv run python -m answer_eval.demo --case grounded =====
+
+
+GROUNDED QUESTION: What is the refund window?
+GROUNDED CONTEXT: Refunds are available within 30 days of purchase.
+GROUNDED ANSWER: Refunds are available within 30 days of purchase.
+GROUNDED TRUTHS: Refunds are available within 30 days of purchase.
+GROUNDED CLAIMS: Refunds are available within 30 days of purchase.
+GROUNDED FAITHFULNESS VERDICT 1: yes (supported)
+GROUNDED FAITHFULNESS: 1.0000
+GROUNDED FAITHFULNESS PASS: True
+GROUNDED STATEMENTS: Refunds are available within 30 days of purchase.
+GROUNDED RELEVANCY VERDICT 1: yes (relevant)
+GROUNDED ANSWER RELEVANCY: 1.0000
+GROUNDED ANSWER RELEVANCY PASS: True
+
+===== c04.cmd: nl -ba src/answer_eval/judge.py | sed -n '63,92p' =====
+    63	
+    64	def faithfulness_verdict(claim: str, context: str) -> dict[str, str]:
+    65	    claim_numbers = numbers(claim)
+    66	    context_numbers = numbers(context)
+    67	    shared = content_words(claim) & content_words(context)
+    68	    if claim_numbers and context_numbers and claim_numbers.isdisjoint(context_numbers) and shared:
+    69	        return {
+    70	            "verdict": "no",
+    71	            "reason": f"The claim says {', '.join(sorted(claim_numbers))}, but the retrieval context says {', '.join(sorted(context_numbers))}.",
+    72	        }
+    73	    claim_words = content_words(claim)
+    74	    if claim_words and claim_words <= content_words(context):
+    75	        return {"verdict": "yes"}
+    76	    if shared:
+    77	        return {
+    78	            "verdict": "borderline",
+    79	            "reason": "The claim overlaps the retrieval context, but it is not fully supported.",
+    80	        }
+    81	    return {
+    82	        "verdict": "no",
+    83	        "reason": "The claim is not supported by the retrieval context.",
+    84	    }
+    85	
+    86	
+    87	def relevancy_verdict(statement: str, question: str) -> dict[str, str]:
+    88	    if content_words(statement) & content_words(question):
+    89	        return {"verdict": "yes"}
+    90	    return {
+    91	        "verdict": "no",
+    92	        "reason": "The statement does not address the question.",
+
+===== c05.cmd: nl -ba src/answer_eval/evaluate.py | sed -n '10,32p' =====
+    10	THRESHOLD = 0.75
+    11	
+    12	
+    13	def score_case(case_id: str) -> dict:
+    14	    case = get_case(case_id)
+    15	    test_case = to_test_case(case)
+    16	    judge = LocalJudge()
+    17	
+    18	    faithfulness = FaithfulnessMetric(
+    19	        threshold=THRESHOLD,
+    20	        model=judge,
+    21	        async_mode=False,
+    22	        include_reason=True,
+    23	        penalize_ambiguous_claims=True,
+    24	    )
+    25	    relevancy = AnswerRelevancyMetric(
+    26	        threshold=THRESHOLD,
+    27	        model=judge,
+    28	        async_mode=False,
+    29	        include_reason=True,
+    30	    )
+    31	    faithfulness.measure(test_case)
+    32	    relevancy.measure(test_case)
+
+===== c06.cmd: uv run python -m answer_eval.demo --case off-topic =====
+
+
+OFF-TOPIC QUESTION: What is the refund window?
+OFF-TOPIC CONTEXT: Refunds are available within 30 days of purchase.
+OFF-TOPIC ANSWER: The office cafeteria serves lunch at noon.
+OFF-TOPIC TRUTHS: Refunds are available within 30 days of purchase.
+OFF-TOPIC CLAIMS: The office cafeteria serves lunch at noon.
+OFF-TOPIC FAITHFULNESS VERDICT 1: no (The claim is not supported by the retrieval context.)
+OFF-TOPIC FAITHFULNESS: 0.0000
+OFF-TOPIC FAITHFULNESS PASS: False
+OFF-TOPIC STATEMENTS: The office cafeteria serves lunch at noon.
+OFF-TOPIC RELEVANCY VERDICT 1: no (The statement does not address the question.)
+OFF-TOPIC ANSWER RELEVANCY: 0.0000
+OFF-TOPIC ANSWER RELEVANCY PASS: False
+
+===== c07.cmd: uv run python -m answer_eval.demo --case mixed =====
+
+
+MIXED QUESTION: What is the refund window?
+MIXED CONTEXT: Refunds are available within 30 days of purchase.
+MIXED ANSWER: Refunds are available within 30 days of purchase. The office cafeteria serves lunch at noon.
+MIXED TRUTHS: Refunds are available within 30 days of purchase.
+MIXED CLAIMS: Refunds are available within 30 days of purchase. | The office cafeteria serves lunch at noon.
+MIXED FAITHFULNESS VERDICT 1: yes (supported)
+MIXED FAITHFULNESS VERDICT 2: no (The claim is not supported by the retrieval context.)
+MIXED FAITHFULNESS: 0.5000
+MIXED FAITHFULNESS PASS: False
+MIXED STATEMENTS: Refunds are available within 30 days of purchase. | The office cafeteria serves lunch at noon.
+MIXED RELEVANCY VERDICT 1: yes (relevant)
+MIXED RELEVANCY VERDICT 2: no (The statement does not address the question.)
+MIXED ANSWER RELEVANCY: 0.5000
+MIXED ANSWER RELEVANCY PASS: False
+
+===== c08.cmd: uv run pytest -q =====
+......                                                                   [100%]Running teardown with pytest sessionfinish...
+
+6 passed in 0.04s
+
+===== c09.cmd: nl -ba tests/test_answer_eval.py | sed -n '1,60p' =====
+     1	from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
+     2	
+     3	from answer_eval.cases import get_case, load_cases, to_test_case
+     4	from answer_eval.evaluate import score_case
+     5	from answer_eval.judge import LocalJudge
+     6	
+     7	
+     8	def test_answer_set_has_four_cases():
+     9	    assert [case["id"] for case in load_cases()] == [
+    10	        "grounded",
+    11	        "invented-window",
+    12	        "off-topic",
+    13	        "mixed",
+    14	    ]
+    15	
+    16	
+    17	def test_grounded_answer_passes_faithfulness_and_relevancy():
+    18	    row = score_case("grounded")
+    19	    assert row["faithfulness"] == 1.0
+    20	    assert row["relevancy"] == 1.0
+    21	    assert row["faithfulness_success"] is True
+    22	    assert row["relevancy_success"] is True
+    23	
+    24	
+    25	def test_invented_refund_window_fails_faithfulness():
+    26	    row = score_case("invented-window")
+    27	    assert row["faithfulness"] == 0.0
+    28	    assert row["faithfulness_success"] is False
+    29	    assert row["faithfulness_verdicts"][0]["verdict"] == "no"
+    30	    assert row["relevancy"] == 1.0
+    31	
+    32	
+    33	def test_off_topic_answer_fails_answer_relevancy():
+    34	    row = score_case("off-topic")
+    35	    assert row["relevancy"] == 0.0
+    36	    assert row["relevancy_success"] is False
+    37	    assert row["faithfulness"] == 0.0
+    38	
+    39	
+    40	def test_mixed_answer_keeps_the_supported_claim_but_loses_relevancy():
+    41	    row = score_case("mixed")
+    42	    assert row["faithfulness"] == 0.5
+    43	    assert row["relevancy"] == 0.5
+    44	    assert row["faithfulness_success"] is False
+    45	    assert row["relevancy_success"] is False
+    46	    assert [item["verdict"] for item in row["relevancy_verdicts"]] == ["yes", "no"]
+    47	
+    48	
+    49	def test_deepeval_metrics_run_inside_pytest():
+    50	    case = to_test_case(get_case("grounded"))
+    51	    judge = LocalJudge()
+    52	    faithfulness = FaithfulnessMetric(
+    53	        threshold=0.75,
+    54	        model=judge,
+    55	        async_mode=False,
+    56	        penalize_ambiguous_claims=True,
+    57	    )
+    58	    relevancy = AnswerRelevancyMetric(threshold=0.75, model=judge, async_mode=False)
+    59	    assert faithfulness.measure(case) >= faithfulness.threshold
+    60	    assert relevancy.measure(case) >= relevancy.threshold
+
+===== c10.cmd: nl -ba data/answers.json =====
+     1	{
+     2	  "cases": [
+     3	    {
+     4	      "id": "grounded",
+     5	      "input": "What is the refund window?",
+     6	      "retrieval_context": [
+     7	        "Refunds are available within 30 days of purchase."
+     8	      ],
+     9	      "actual_output": "Refunds are available within 30 days of purchase."
+    10	    },
+    11	    {
+    12	      "id": "invented-window",
+    13	      "input": "What is the refund window?",
+    14	      "retrieval_context": [
+    15	        "Refunds are available within 30 days of purchase."
+    16	      ],
+    17	      "actual_output": "Refunds are available within 90 days of purchase."
+    18	    },
+    19	    {
+    20	      "id": "off-topic",
+    21	      "input": "What is the refund window?",
+    22	      "retrieval_context": [
+    23	        "Refunds are available within 30 days of purchase."
+    24	      ],
+    25	      "actual_output": "The office cafeteria serves lunch at noon."
+    26	    },
+    27	    {
+    28	      "id": "mixed",
+    29	      "input": "What is the refund window?",
+    30	      "retrieval_context": [
+    31	        "Refunds are available within 30 days of purchase."
+    32	      ],
+    33	      "actual_output": "Refunds are available within 30 days of purchase. The office cafeteria serves lunch at noon."
+    34	    }
+    35	  ]
+    36	}
+
+===== c11.cmd: nl -ba src/answer_eval/judge.py | sed -n '95,127p' =====
+    95	
+    96	class LocalJudge(DeepEvalBaseLLM):
+    97	    """Offline judge. It reads the prompt DeepEval built and returns schema JSON."""
+    98	
+    99	    def load_model(self):
+   100	        return self
+   101	
+   102	    def get_model_name(self) -> str:
+   103	        return "local-deterministic-judge"
+   104	
+   105	    def generate(self, prompt: str, schema=None, **kwargs) -> str:
+   106	        name = getattr(schema, "__name__", "")
+   107	        if name == "Truths":
+   108	            text = section_after(prompt, "Text:")
+   109	            return json.dumps({"truths": split_sentences(text)})
+   110	        if name == "Claims":
+   111	            text = section_after(prompt, "AI Output:")
+   112	            return json.dumps({"claims": split_sentences(text)})
+   113	        if name == "Statements":
+   114	            text = section_after(prompt, "Text:")
+   115	            return json.dumps({"statements": split_sentences(text)})
+   116	        if name == "Verdicts" and "Retrieval Contexts:" in prompt:
+   117	            context = section_after(prompt, "Retrieval Contexts:").split("Claims:", 1)[0].strip()
+   118	            claims = parse_list(section_after(prompt, "Claims:"))
+   119	            return json.dumps({"verdicts": [faithfulness_verdict(claim, context) for claim in claims]})
+   120	        if name == "Verdicts":
+   121	            question = section_after(prompt, "Input:").split("Statements:", 1)[0].strip()
+   122	            statements = parse_list(section_after(prompt, "Statements:"))
+   123	            return json.dumps({"verdicts": [relevancy_verdict(item, question) for item in statements]})
+   124	        if name == "FaithfulnessScoreReason":
+   125	            return json.dumps({"reason": "The faithfulness score follows the claim verdicts against the retrieval context."})
+   126	        if name == "AnswerRelevancyScoreReason":
+   127	            return json.dumps({"reason": "The answer relevancy score follows how many statements address the question."})
+
+===== c12.cmd: nl -ba src/answer_eval/cases.py | sed -n '25,30p' =====
+    25	def to_test_case(case: dict) -> LLMTestCase:
+    26	    return LLMTestCase(
+    27	        input=case["input"],
+    28	        actual_output=case["actual_output"],
+    29	        retrieval_context=case["retrieval_context"],
+    30	    )
+
+===== c13.cmd: uv run python -c "import deepeval; print(deepeval.__version__)" =====
+4.3.7
+
+===== c14.cmd: nl -ba data/answers.json =====
+     1	{
+     2	  "cases": [
+     3	    {
+     4	      "id": "grounded",
+     5	      "input": "What is the refund window?",
+     6	      "retrieval_context": [
+     7	        "Refunds are available within 30 days of purchase."
+     8	      ],
+     9	      "actual_output": "Refunds are available within 30 days of purchase."
+    10	    },
+    11	    {
+    12	      "id": "invented-window",
+    13	      "input": "What is the refund window?",
+    14	      "retrieval_context": [
+    15	        "Refunds are available within 30 days of purchase."
+    16	      ],
+    17	      "actual_output": "Refunds are available within 90 days of purchase."
+    18	    },
+    19	    {
+    20	      "id": "off-topic",
+    21	      "input": "What is the refund window?",
+    22	      "retrieval_context": [
+    23	        "Refunds are available within 30 days of purchase."
+    24	      ],
+    25	      "actual_output": "The office cafeteria serves lunch at noon."
+    26	    },
+    27	    {
+    28	      "id": "mixed",
+    29	      "input": "What is the refund window?",
+    30	      "retrieval_context": [
+    31	        "Refunds are available within 30 days of purchase."
+    32	      ],
+    33	      "actual_output": "Refunds are available within 30 days of purchase. The office cafeteria serves lunch at noon."
+    34	    }
+    35	  ]
+    36	}
+

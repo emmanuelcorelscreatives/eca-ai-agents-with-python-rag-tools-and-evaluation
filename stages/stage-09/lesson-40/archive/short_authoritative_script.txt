@@ -1,0 +1,1 @@
+The log kept the email, the phone number, and the card number. OpenTelemetry recorded four agent spans. The sanitized log replaced the personal data and kept order A-1042. The sanitized chat span removed the email, and the tool names stayed.

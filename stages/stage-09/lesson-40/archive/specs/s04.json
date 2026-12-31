@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 50,
+ "auto_sfx": false,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "A Receipt and a Redacted Copy",
+   "accent": "Redacted",
+   "accent_color": "cyan",
+   "subtitle": "Keep the order, cover the personal details"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:receipt",
+   "color": "cyan",
+   "label": "Filed Receipt",
+   "sublabel": "Email, phone, and card stay visible",
+   "t_in": -1,
+   "x": 420,
+   "y": 340,
+   "w": 720,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:eye-off",
+   "color": "orange",
+   "label": "Redacted Copy",
+   "sublabel": "Order A-1042 can stay",
+   "t_in": 12,
+   "x": 1480,
+   "y": 340,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:git-branch",
+   "color": "green",
+   "label": "Parent Span",
+   "sublabel": "The whole agent run",
+   "t_in": 24,
+   "x": 420,
+   "y": 760,
+   "w": 680,
+   "h": 180
+  },
+  {
+   "id": "d",
+   "icon": "lucide:message-circle",
+   "color": "cyan",
+   "label": "Chat and Tools",
+   "sublabel": "Child spans of the same run",
+   "t_in": 36,
+   "x": 1480,
+   "y": 760,
+   "w": 700,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 12.2
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "curve",
+   "color": "green",
+   "t_in": 24.2
+  },
+  {
+   "from": "c",
+   "to": "d",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 36.2
+  }
+ ]
+}

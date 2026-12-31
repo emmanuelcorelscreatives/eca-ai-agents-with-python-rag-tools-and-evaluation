@@ -1,0 +1,88 @@
+{
+ "format": "4k",
+ "fps": 30,
+ "duration": 56,
+ "auto_sfx": false,
+ "headlines": [
+  {
+   "t": -1,
+   "text": "Production Reality Check",
+   "accent": "Production",
+   "accent_color": "cyan",
+   "subtitle": "Sanitize before the log or span is stored"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "lucide:activity",
+   "color": "cyan",
+   "label": "Trace Ties the Run",
+   "sublabel": "Chat and tools share a trace",
+   "t_in": -1,
+   "x": 430,
+   "y": 360,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "b",
+   "icon": "lucide:shield-alert",
+   "color": "orange",
+   "label": "Input Can Leak",
+   "sublabel": "gen_ai.input.messages",
+   "t_in": 12,
+   "x": 1490,
+   "y": 360,
+   "w": 720,
+   "h": 180
+  },
+  {
+   "id": "c",
+   "icon": "lucide:search",
+   "color": "green",
+   "label": "Patterns Are Narrow",
+   "sublabel": "Names and addresses can pass",
+   "t_in": 28,
+   "x": 430,
+   "y": 760,
+   "w": 700,
+   "h": 180
+  },
+  {
+   "id": "d",
+   "icon": "lucide:upload",
+   "color": "cyan",
+   "label": "Sanitize Before Export",
+   "sublabel": "Before a collector stores it",
+   "t_in": 40,
+   "x": 1490,
+   "y": 760,
+   "w": 720,
+   "h": 180
+  }
+ ],
+ "connectors": [
+  {
+   "from": "a",
+   "to": "b",
+   "type": "straight",
+   "color": "orange",
+   "t_in": 12.2
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "type": "curve",
+   "color": "green",
+   "t_in": 28.2
+  },
+  {
+   "from": "c",
+   "to": "d",
+   "type": "straight",
+   "color": "cyan",
+   "t_in": 40.2
+  }
+ ]
+}

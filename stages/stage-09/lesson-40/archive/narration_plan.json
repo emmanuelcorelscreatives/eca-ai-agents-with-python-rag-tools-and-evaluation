@@ -1,0 +1,76 @@
+{
+  "lesson": 40,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the log kept the email",
+      "text": "A customer asks, can I get a refund for order A-1042? The message also includes an email address, a phone number, and a card number. The agent looks up the order and checks the refund policy. A plain log writes that whole message. The email, the phone number, and the card number stay in the log. Tracing can show the same message inside a span. A useful trace is not safe if it stores personal data."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 40. OpenTelemetry GenAI tracing and PII safe sanitized logs. This lesson continues stage 9, evaluation, tracing, and reliability engineering. Lesson 39 scored the trajectory. Tool choice asked which tools were called. Argument correctness asked which order id was passed. Plan adherence asked whether the calls followed the plan. Those scores do not show how one run moved from the chat to each tool, and they do not stop a log from keeping an email address. That is the gap this lesson closes. The lab lives in the course repository, in stages, stage 09, lesson 40. Every file we open comes from that lesson folder."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the request and the naive log",
+      "text": "Start with the failure, then look at the request. The files are in stages, stage 09, lesson 40. First show the request. The command is uv run python dash m trace lab demo, with case request. The file is data, request dot json. The conversation id is conv refund 1042. The order id is A-1042. The user message asks for a refund for order A-1042. It also says, email me at ada lovelace at example dot com, or call plus 234 801 234 5678. The card on file is 4111 1111 1111 1111. Now show the logs. The command is uv run python dash m trace lab demo, with case logs. The naive log writes the user message as it arrived. The email, the phone number, and the card number are still visible. The sanitized log keeps the refund question and order A-1042. It replaces the email with redacted email, the phone number with redacted phone, and the card number with redacted card. The request is unchanged. Only the written log is cleaned."
+    },
+    {
+      "id": "s04",
+      "title": "A receipt, a copy, and a redacted copy",
+      "text": "Think of a shop receipt that you need to file. The receipt shows the order, and it also shows the customer's email, phone number, and card number. If you file the receipt as it is, anyone who opens the folder can read those details. If you make a copy and cover the email, the phone number, and the card number, the order id can stay, and the personal details do not. A trace is a timeline of the same visit. One parent span covers the whole agent run. Child spans cover the chat and each tool call. The timeline is useful because it shows which step ran, and which step belonged to the same run. The timeline is unsafe if the chat span stores the original message. Sanitize the copy that you store. Do not change the request that the agent received."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the traced spans and sanitized logs",
+      "text": "The design has five decisions. First, keep the conversation id, the order id, and the user message in data, request dot json, so the personal data is visible before any cleaning. Second, record one agent run with the OpenTelemetry SDK. The parent span is invoke agent refund agent. The child spans are chat local mock, execute tool lookup order, and execute tool check refund policy. Third, use the GenAI attribute names from the OpenTelemetry semantic conventions, including gen ai operation name, gen ai agent name, gen ai input messages, and gen ai tool name. Fourth, sanitize string attributes before the exported span is printed, and sanitize the log line the same way. Fifth, lock the parent and child relationship, the shared trace id, and the redaction in pytest, so a later change cannot quietly write the email back into the log or the chat span."
+    },
+    {
+      "id": "s06",
+      "title": "The sanitizer, line by line",
+      "text": "Open sanitize dot py, lines 1 through 18. Line 1 says the module redacts personal data before it is written to logs or span attributes. Line 5 imports re, the regular expression module. Line 7 builds the email pattern. It matches a name, an at sign, a domain, and a suffix. Line 8 builds the phone pattern. It requires a plus sign, a country code, and groups of digits. Line 9 builds the card pattern. It matches 13 to 19 digits, with optional spaces or dashes. Line 12 defines sanitize text. Line 13 replaces each email with redacted email. Lines 14 and 15 explain the order. Phone numbers are replaced before card numbers, because a long phone number can otherwise look like a card number. Line 16 replaces each phone number with redacted phone. Line 17 replaces each card number with redacted card. Line 18 returns the cleaned text. Order A-1042 stays, because it is not an email, a phone number, or a card number."
+    },
+    {
+      "id": "s07",
+      "title": "The traced agent spans, line by line",
+      "text": "Open tracing dot py. Line 25 defines span record. Lines 27 through 30 copy each attribute, and if sanitize is true and the value is a string, they pass that string through sanitize text. Lines 31 through 38 store the span name, the kind, the trace id, the span id, and the parent span id. Line 42 defines run traced agent. Line 44 creates an in memory span exporter, so the finished spans stay in this process. No collector is required. Line 45 creates a tracer provider and names the service refund agent. Line 46 attaches a simple span processor, which exports each span as soon as it ends. Line 47 gets the tracer. Line 49 starts the parent span, invoke agent refund agent. Lines 50 through 53 set the operation name to invoke agent, the agent name to refund agent, the conversation id, and the provider name to local mock. Line 55 starts the chat child span. Lines 56 through 59 set the operation to chat, the model to local mock refund, and the input messages to the user message. That input is where the email, the phone number, and the card number can leak. Lines 61 through 65 start execute tool lookup order, and record the tool name, the arguments, and the result. Lines 67 through 74 start execute tool check refund policy, with order A-1042 and days since delivery 12. Line 76 turns each finished span into a record, and applies sanitizing when it was requested. Line 85 writes the naive log from the raw user message. Line 89 writes the sanitized log after sanitize text."
+    },
+    {
+      "id": "s08",
+      "title": "The raw trace still contains the email",
+      "text": "Run the raw trace. The command is uv run python dash m trace lab demo, with case raw trace. There are 4 spans. The chat span is a client span. Its parent is the agent span. Gen ai input messages still contains ada lovelace at example dot com, the phone number, and the card number. The lookup order span records the tool name lookup order, and the argument order id A-1042. The result says delivered, and days since delivery 12. The check refund policy span records eligible true, and window days 30. The agent span is invoke agent refund agent. Its parent is none. It records gen ai operation name invoke agent, gen ai agent name refund agent, and conversation id conv refund 1042. The spans finished in child first order, so the parent is printed last. The parent relationship is still there."
+    },
+    {
+      "id": "s09",
+      "title": "The sanitized trace keeps the tools and removes the personal data",
+      "text": "Run the sanitized trace. The command is uv run python dash m trace lab demo, with case sanitized trace. There are still 4 spans. The chat input now says redacted email, redacted phone, and redacted card. Order A-1042 is still in the message. The lookup order span still names lookup order. The check refund policy span still names check refund policy. The agent span still has no parent, and the conversation id is still conv refund 1042. Sanitizing changed the stored chat input. It did not remove the tool names, and it did not break the parent link."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "text": "Pause and predict. The next command runs pytest on the six tracing tests. Pause the video and predict how many tests pass, and whether the sanitized trace still keeps the two tool names. Then we will run it and read the result."
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks and the test file",
+      "text": "Run pytest. The command is uv run pytest dash q. Six tests passed. The first test checks that the request contains the email, the phone number, and the card number. The second test checks that the naive log keeps those three values. The third test checks that the sanitized log removes them, keeps the three redaction labels, and keeps order A-1042. The fourth test checks that the trace has the chat span, the two tool spans, and the agent span. The agent span has no parent. Each child points at the agent span. All four spans share one trace id. The fifth test checks that the raw trace keeps the email in the chat input. The sixth test checks that the sanitized trace redacts the email, the phone number, and the card number, and still lists lookup order and check refund policy. Open the test file if you want the exact assertions. The downloadable commands guide lists them line by line."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A trace is useful because it ties the chat and the tool calls to one agent run. That same trace can copy the user message into gen ai input messages. A log can do the same thing in one line. Sanitize before the log is written, and before the exported span is stored. This lab redacts an email, a phone number that starts with a plus sign, and a card like number of 13 to 19 digits. It does not find every kind of personal data. A name, a street address, or a phone number without a plus sign can pass through. Treat the patterns as a starting rule, and review what your spans actually store. The in memory exporter keeps the lesson offline and repeatable. A production exporter can send spans to a collector. Sanitize before that export, not after someone else has already stored the raw message."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The customer asked for a refund for order A-1042, and the message included an email, a phone number, and a card number. The naive log kept all three. The sanitized log replaced them with redacted email, redacted phone, and redacted card, and kept order A-1042. The trace recorded four spans. The parent was invoke agent refund agent. The children were chat local mock, execute tool lookup order, and execute tool check refund policy. The raw chat span kept the email. The sanitized chat span removed it, and the tool names stayed. Pytest locked those results in six passing tests."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we set latency and token cost budgets, and we look at prompt caching."
+    }
+  ]
+}

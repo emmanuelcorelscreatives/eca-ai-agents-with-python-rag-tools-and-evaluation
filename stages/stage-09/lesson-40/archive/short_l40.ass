@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.40,Default,,0,0,0,,The log kept the email,
+Dialogue: 0,0:00:01.90,0:00:02.32,Default,,0,0,0,,the phone number,
+Dialogue: 0,0:00:02.32,0:00:03.72,Default,,0,0,0,,and the card number.
+Dialogue: 0,0:00:04.16,0:00:05.46,Default,,0,0,0,,OpenTelemetry recorded
+Dialogue: 0,0:00:05.46,0:00:06.58,Default,,0,0,0,,four agent spans.
+Dialogue: 0,0:00:07.74,0:00:08.52,Default,,0,0,0,,The sanitized log
+Dialogue: 0,0:00:08.52,0:00:09.60,Default,,0,0,0,,replaced the personal
+Dialogue: 0,0:00:09.60,0:00:11.22,Default,,0,0,0,,data and kept order
+Dialogue: 0,0:00:11.22,0:00:12.58,Default,,0,0,0,,A-1042.
+Dialogue: 0,0:00:13.72,0:00:14.90,Default,,0,0,0,,The sanitized chat span
+Dialogue: 0,0:00:14.90,0:00:15.92,Default,,0,0,0,,removed the email,
+Dialogue: 0,0:00:15.92,0:00:17.24,Default,,0,0,0,,and the tool names
+Dialogue: 0,0:00:17.24,0:00:17.54,Default,,0,0,0,,stayed.

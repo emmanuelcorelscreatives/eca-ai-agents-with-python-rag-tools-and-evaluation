@@ -1,0 +1,604 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The log kept the email, the phone number, and the card number. OpenTelemetry recorded four agent spans. The sanitized log replaced the personal data and kept order A-1042. The sanitized chat span removed the email, and the tool names stayed.",
+  "audio_path": "/workspace/ai-agents-2027/lesson40/audio/lesson40_short.wav",
+  "audio_duration": 21.2,
+  "ass_path": "/workspace/ai-agents-2027/lesson40/short_l40.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson40/short_l40.srt",
+  "alignment_stats": {
+    "total_auth_words": 40,
+    "exact_matches": 35,
+    "bracketed_matches": 5,
+    "interpolated": 0,
+    "exact_ratio": 0.875,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.36,
+      "match": "exact"
+    },
+    {
+      "word": "log",
+      "start": 0.36,
+      "end": 0.56,
+      "match": "exact"
+    },
+    {
+      "word": "kept",
+      "start": 0.56,
+      "end": 0.98,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.98,
+      "end": 1.16,
+      "match": "exact"
+    },
+    {
+      "word": "email,",
+      "start": 1.16,
+      "end": 1.4,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 1.9,
+      "end": 1.94,
+      "match": "exact"
+    },
+    {
+      "word": "phone",
+      "start": 1.94,
+      "end": 2.1,
+      "match": "exact"
+    },
+    {
+      "word": "number,",
+      "start": 2.1,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.32,
+      "end": 2.8,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 2.8,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "card",
+      "start": 2.9,
+      "end": 3.08,
+      "match": "exact"
+    },
+    {
+      "word": "number.",
+      "start": 3.08,
+      "end": 3.72,
+      "match": "exact"
+    },
+    {
+      "word": "OpenTelemetry",
+      "start": 4.16,
+      "end": 5.14,
+      "match": "bracketed"
+    },
+    {
+      "word": "recorded",
+      "start": 5.14,
+      "end": 5.46,
+      "match": "exact"
+    },
+    {
+      "word": "four",
+      "start": 5.46,
+      "end": 5.92,
+      "match": "bracketed"
+    },
+    {
+      "word": "agent",
+      "start": 5.92,
+      "end": 6.24,
+      "match": "exact"
+    },
+    {
+      "word": "spans.",
+      "start": 6.24,
+      "end": 6.58,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 7.74,
+      "end": 7.78,
+      "match": "exact"
+    },
+    {
+      "word": "sanitized",
+      "start": 7.78,
+      "end": 8.04,
+      "match": "exact"
+    },
+    {
+      "word": "log",
+      "start": 8.04,
+      "end": 8.52,
+      "match": "exact"
+    },
+    {
+      "word": "replaced",
+      "start": 8.52,
+      "end": 9.0,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 9.0,
+      "end": 9.3,
+      "match": "exact"
+    },
+    {
+      "word": "personal",
+      "start": 9.3,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "data",
+      "start": 9.6,
+      "end": 9.94,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 9.94,
+      "end": 10.7,
+      "match": "exact"
+    },
+    {
+      "word": "kept",
+      "start": 10.7,
+      "end": 10.92,
+      "match": "exact"
+    },
+    {
+      "word": "order",
+      "start": 10.92,
+      "end": 11.22,
+      "match": "exact"
+    },
+    {
+      "word": "A-1042.",
+      "start": 11.22,
+      "end": 12.58,
+      "match": "bracketed"
+    },
+    {
+      "word": "The",
+      "start": 13.72,
+      "end": 13.82,
+      "match": "exact"
+    },
+    {
+      "word": "sanitized",
+      "start": 13.82,
+      "end": 14.16,
+      "match": "exact"
+    },
+    {
+      "word": "chat",
+      "start": 14.16,
+      "end": 14.54,
+      "match": "exact"
+    },
+    {
+      "word": "span",
+      "start": 14.54,
+      "end": 14.9,
+      "match": "exact"
+    },
+    {
+      "word": "removed",
+      "start": 14.9,
+      "end": 15.36,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 15.36,
+      "end": 15.64,
+      "match": "exact"
+    },
+    {
+      "word": "email,",
+      "start": 15.64,
+      "end": 15.92,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 15.92,
+      "end": 16.68,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 16.68,
+      "end": 16.8,
+      "match": "exact"
+    },
+    {
+      "word": "tool",
+      "start": 16.8,
+      "end": 16.98,
+      "match": "exact"
+    },
+    {
+      "word": "names",
+      "start": 16.98,
+      "end": 17.235,
+      "match": "bracketed"
+    },
+    {
+      "word": "stayed.",
+      "start": 17.235,
+      "end": 17.54,
+      "match": "bracketed"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.4,
+      "text": "The log kept the email,",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.36,
+          "match": "exact"
+        },
+        {
+          "word": "log",
+          "start": 0.36,
+          "end": 0.56,
+          "match": "exact"
+        },
+        {
+          "word": "kept",
+          "start": 0.56,
+          "end": 0.98,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 0.98,
+          "end": 1.16,
+          "match": "exact"
+        },
+        {
+          "word": "email,",
+          "start": 1.16,
+          "end": 1.4,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.9,
+      "end": 2.32,
+      "text": "the phone number,",
+      "words": [
+        {
+          "word": "the",
+          "start": 1.9,
+          "end": 1.94,
+          "match": "exact"
+        },
+        {
+          "word": "phone",
+          "start": 1.94,
+          "end": 2.1,
+          "match": "exact"
+        },
+        {
+          "word": "number,",
+          "start": 2.1,
+          "end": 2.32,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.32,
+      "end": 3.72,
+      "text": "and the card number.",
+      "words": [
+        {
+          "word": "and",
+          "start": 2.32,
+          "end": 2.8,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 2.8,
+          "end": 2.9,
+          "match": "exact"
+        },
+        {
+          "word": "card",
+          "start": 2.9,
+          "end": 3.08,
+          "match": "exact"
+        },
+        {
+          "word": "number.",
+          "start": 3.08,
+          "end": 3.72,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 4.16,
+      "end": 5.46,
+      "text": "OpenTelemetry recorded",
+      "words": [
+        {
+          "word": "OpenTelemetry",
+          "start": 4.16,
+          "end": 5.14,
+          "match": "bracketed"
+        },
+        {
+          "word": "recorded",
+          "start": 5.14,
+          "end": 5.46,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.46,
+      "end": 6.58,
+      "text": "four agent spans.",
+      "words": [
+        {
+          "word": "four",
+          "start": 5.46,
+          "end": 5.92,
+          "match": "bracketed"
+        },
+        {
+          "word": "agent",
+          "start": 5.92,
+          "end": 6.24,
+          "match": "exact"
+        },
+        {
+          "word": "spans.",
+          "start": 6.24,
+          "end": 6.58,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 7.74,
+      "end": 8.52,
+      "text": "The sanitized log",
+      "words": [
+        {
+          "word": "The",
+          "start": 7.74,
+          "end": 7.78,
+          "match": "exact"
+        },
+        {
+          "word": "sanitized",
+          "start": 7.78,
+          "end": 8.04,
+          "match": "exact"
+        },
+        {
+          "word": "log",
+          "start": 8.04,
+          "end": 8.52,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 8.52,
+      "end": 9.6,
+      "text": "replaced the personal",
+      "words": [
+        {
+          "word": "replaced",
+          "start": 8.52,
+          "end": 9.0,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 9.0,
+          "end": 9.3,
+          "match": "exact"
+        },
+        {
+          "word": "personal",
+          "start": 9.3,
+          "end": 9.6,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 9.6,
+      "end": 11.22,
+      "text": "data and kept order",
+      "words": [
+        {
+          "word": "data",
+          "start": 9.6,
+          "end": 9.94,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 9.94,
+          "end": 10.7,
+          "match": "exact"
+        },
+        {
+          "word": "kept",
+          "start": 10.7,
+          "end": 10.92,
+          "match": "exact"
+        },
+        {
+          "word": "order",
+          "start": 10.92,
+          "end": 11.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 11.22,
+      "end": 12.58,
+      "text": "A-1042.",
+      "words": [
+        {
+          "word": "A-1042.",
+          "start": 11.22,
+          "end": 12.58,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 13.72,
+      "end": 14.9,
+      "text": "The sanitized chat span",
+      "words": [
+        {
+          "word": "The",
+          "start": 13.72,
+          "end": 13.82,
+          "match": "exact"
+        },
+        {
+          "word": "sanitized",
+          "start": 13.82,
+          "end": 14.16,
+          "match": "exact"
+        },
+        {
+          "word": "chat",
+          "start": 14.16,
+          "end": 14.54,
+          "match": "exact"
+        },
+        {
+          "word": "span",
+          "start": 14.54,
+          "end": 14.9,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 14.9,
+      "end": 15.92,
+      "text": "removed the email,",
+      "words": [
+        {
+          "word": "removed",
+          "start": 14.9,
+          "end": 15.36,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 15.36,
+          "end": 15.64,
+          "match": "exact"
+        },
+        {
+          "word": "email,",
+          "start": 15.64,
+          "end": 15.92,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 15.92,
+      "end": 17.235,
+      "text": "and the tool names",
+      "words": [
+        {
+          "word": "and",
+          "start": 15.92,
+          "end": 16.68,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 16.68,
+          "end": 16.8,
+          "match": "exact"
+        },
+        {
+          "word": "tool",
+          "start": 16.8,
+          "end": 16.98,
+          "match": "exact"
+        },
+        {
+          "word": "names",
+          "start": 16.98,
+          "end": 17.235,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 17.235,
+      "end": 17.54,
+      "text": "stayed.",
+      "words": [
+        {
+          "word": "stayed.",
+          "start": 17.235,
+          "end": 17.54,
+          "match": "bracketed"
+        }
+      ]
+    }
+  ]
+}

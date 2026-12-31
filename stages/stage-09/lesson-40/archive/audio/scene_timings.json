@@ -1,0 +1,104 @@
+{
+  "master_duration": 715.104,
+  "short_duration": 18.406,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the log kept the email",
+      "start": 0.0,
+      "end": 27.186,
+      "duration": 27.186
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 27.186,
+      "end": 74.852,
+      "duration": 47.666
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the request and the naive log",
+      "start": 74.852,
+      "end": 149.085,
+      "duration": 74.233
+    },
+    {
+      "id": "s04",
+      "title": "A receipt, a copy, and a redacted copy",
+      "start": 149.085,
+      "end": 197.404,
+      "duration": 48.319
+    },
+    {
+      "id": "s05",
+      "title": "Design of the traced spans and sanitized logs",
+      "start": 197.404,
+      "end": 258.837,
+      "duration": 61.433
+    },
+    {
+      "id": "s06",
+      "title": "The sanitizer, line by line",
+      "start": 258.837,
+      "end": 328.916,
+      "duration": 70.079
+    },
+    {
+      "id": "s07",
+      "title": "The traced agent spans, line by line",
+      "start": 328.916,
+      "end": 438.022,
+      "duration": 109.106
+    },
+    {
+      "id": "s08",
+      "title": "The raw trace still contains the email",
+      "start": 438.022,
+      "end": 499.141,
+      "duration": 61.119
+    },
+    {
+      "id": "s09",
+      "title": "The sanitized trace keeps the tools and removes the personal data",
+      "start": 499.141,
+      "end": 541.06,
+      "duration": 41.919
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "start": 541.06,
+      "end": 555.76,
+      "duration": 14.7
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks and the test file",
+      "start": 555.76,
+      "end": 610.793,
+      "duration": 55.033
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 610.793,
+      "end": 664.232,
+      "duration": 53.439
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 664.232,
+      "end": 706.465,
+      "duration": 42.233
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 706.465,
+      "end": 715.104,
+      "duration": 8.639
+    }
+  ]
+}

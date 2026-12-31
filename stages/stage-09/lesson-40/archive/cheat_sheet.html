@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 40 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 20px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 40 Cheat Sheet: OpenTelemetry GenAI Tracing and Sanitized Logs</h1>
+<p>AI Agents with Python 2027. Stage 9. Local, deterministic, and offline. OpenTelemetry SDK 1.46.2 records the spans in memory.</p>
+<h2>The failure</h2>
+<p>The customer asks for a refund for order A-1042. The message also includes <code>ada.lovelace@example.com</code>, <code>+234 801 234 5678</code>, and <code>4111 1111 1111 1111</code>. The naive log keeps all three. The sanitized log replaces them and keeps order A-1042.</p>
+<h2>Four spans</h2>
+<table>
+<tr><th>Span</th><th>Parent</th><th>What it records</th></tr>
+<tr><td>invoke_agent refund-agent</td><td>none</td><td>gen_ai.operation.name invoke_agent, gen_ai.agent.name refund-agent</td></tr>
+<tr><td>chat local-mock</td><td>agent span</td><td>gen_ai.input.messages, the user message</td></tr>
+<tr><td>execute_tool lookup_order</td><td>agent span</td><td>gen_ai.tool.name lookup_order, order A-1042</td></tr>
+<tr><td>execute_tool check_refund_policy</td><td>agent span</td><td>gen_ai.tool.name check_refund_policy</td></tr>
+</table>
+<h2>Redaction</h2>
+<table>
+<tr><th>Written copy</th><th>Email, phone, and card</th></tr>
+<tr><td>Naive log</td><td>Kept as written</td></tr>
+<tr><td>Sanitized log</td><td>[REDACTED_EMAIL], [REDACTED_PHONE], [REDACTED_CARD]</td></tr>
+<tr><td>Raw chat span</td><td>Kept in gen_ai.input.messages</td></tr>
+<tr><td>Sanitized chat span</td><td>Redacted. Tool names stay.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-09/lesson-40</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m trace_lab.demo --case request</code><br>
+<code>uv run python -m trace_lab.demo --case logs</code><br>
+<code>uv run python -m trace_lab.demo --case raw-trace</code><br>
+<code>uv run python -m trace_lab.demo --case sanitized-trace</code><br>
+<code>uv run pytest -q</code></p>
+<p>Six tests passed. Sanitize before the log is written and before the exported span is stored. These patterns do not find every kind of personal data.</p>
+</body></html>
