@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42 and 43. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43 and 44. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -57,6 +57,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 41: Latency & Token Cost Budgets and Prompt Caching](#lesson-41-latency--token-cost-budgets-and-prompt-caching)
 - [Lesson 42: CI Quality Gates, Prompt/Model A/B Regression Testing & Graceful Degradation Under API Outages](#lesson-42-ci-quality-gates-promptmodel-ab-regression-testing--graceful-degradation-under-api-outages)
 - [Lesson 43: Packaging the Agent Behind a Typed FastAPI Streaming Service with Health Checks](#lesson-43-packaging-the-agent-behind-a-typed-fastapi-streaming-service-with-health-checks)
+- [Lesson 44: Rate Limits, Circuit Breakers & Graceful Degradation](#lesson-44-rate-limits-circuit-breakers--graceful-degradation)
 
 ## Environment Setup
 
@@ -13916,3 +13917,422 @@ Six tests passed. They lock the health check, the empty-question rejection, the 
 ### Production mapping
 
 A script can print the right answer and still be a poor service. A caller needs a health check, a typed request, and a response shape it can trust. Streaming lets the caller start reading before the whole answer is ready. This lab calls the routes in process. A real pilot would run the app with uvicorn and keep the streamed text equal to the typed answer.
+
+## Lesson 44: Rate Limits, Circuit Breakers & Graceful Degradation
+
+Folder: `stages/stage-10/lesson-44/`
+
+Lesson 43 packaged the refund agent behind a typed FastAPI streaming service. This lesson adds runtime protection around model calls: a per-tenant token bucket, a circuit breaker with closed, open, and half-open states, retries with backoff and jitter, and a fallback response inside the FastAPI service.
+
+Lesson 42 blocked a regression in continuous integration and returned a cached answer during an outage. This lesson is different. It protects live requests while the service is running.
+
+The lab is local and deterministic. A manual clock controls refill and cooldown. The demo calls the app through the FastAPI test client.
+
+### The unprotected burst
+
+```bash
+cd stages/stage-10/lesson-44
+uv sync
+uv run python -m pilot_guard.naive
+```
+
+```text
+REQUEST 1: STATUS 200 ANSWER no, the window is 30 days
+REQUEST 2: STATUS 200 ANSWER no, the window is 30 days
+REQUEST 3: STATUS 200 ANSWER no, the window is 30 days
+REQUEST 4: STATUS 200 ANSWER no, the window is 30 days
+RATE LIMIT: none
+CIRCUIT BREAKER: none
+FALLBACK: none
+```
+
+Four requests return status 200. Rate limit, circuit breaker, and fallback are none.
+
+### Token bucket, line by line
+
+```python
+  1  """Per-tenant token bucket."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  from pilot_guard.clock import Clock
+  6  
+  7  
+  8  class TokenBucket:
+  9      def __init__(self, capacity: float, refill_per_second: float, clock: Clock) -> None:
+ 10          self.capacity = capacity
+ 11          self.refill_per_second = refill_per_second
+ 12          self.clock = clock
+ 13          self.tokens = float(capacity)
+ 14          self.updated = clock.time()
+ 15  
+ 16      def allow(self) -> bool:
+ 17          now = self.clock.time()
+ 18          elapsed = now - self.updated
+ 19          self.tokens = min(self.capacity, self.tokens + elapsed * self.refill_per_second)
+ 20          self.updated = now
+ 21          if self.tokens >= 1:
+ 22              self.tokens -= 1
+ 23              return True
+ 24          return False
+ 25  
+ 26  
+ 27  class TenantLimiter:
+ 28      def __init__(self, capacity: float, refill_per_second: float, clock: Clock) -> None:
+ 29          self.capacity = capacity
+ 30          self.refill_per_second = refill_per_second
+ 31          self.clock = clock
+ 32          self.buckets: dict[str, TokenBucket] = {}
+ 33  
+ 34      def allow(self, tenant: str) -> bool:
+ 35          bucket = self.buckets.get(tenant)
+ 36          if bucket is None:
+ 37              bucket = TokenBucket(self.capacity, self.refill_per_second, self.clock)
+ 38              self.buckets[tenant] = bucket
+ 39          return bucket.allow()
+```
+
+Line 8 defines TokenBucket. Line 13 starts the bucket full. Line 16 defines allow. Line 18 measures elapsed time. Line 19 adds refilled tokens without exceeding capacity. Line 21 checks for at least one token. Line 22 spends one token. Line 23 returns true. Line 24 returns false when the bucket is empty. Line 27 defines TenantLimiter. Line 32 stores one bucket per tenant. Line 35 looks up that tenant's bucket. Line 37 creates a bucket the first time a tenant appears. Line 39 asks that bucket whether the request may proceed.
+
+### Circuit breaker, line by line
+
+```python
+  1  """Circuit breaker with closed, open, and half-open states."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  from pilot_guard.clock import Clock
+  6  
+  7  
+  8  class CircuitBreaker:
+  9      def __init__(self, failure_threshold: int, cooldown: float, clock: Clock) -> None:
+ 10          self.failure_threshold = failure_threshold
+ 11          self.cooldown = cooldown
+ 12          self.clock = clock
+ 13          self.state = "closed"
+ 14          self.failures = 0
+ 15          self.opened_at = 0.0
+ 16          self.last_decision = "allow"
+ 17  
+ 18      def before_call(self) -> str:
+ 19          if self.state == "open":
+ 20              if self.clock.time() - self.opened_at >= self.cooldown:
+ 21                  self.state = "half-open"
+ 22                  self.last_decision = "probe"
+ 23                  return "probe"
+ 24              self.last_decision = "blocked"
+ 25              return "blocked"
+ 26          self.last_decision = "allow"
+ 27          return "allow"
+ 28  
+ 29      def record_success(self) -> None:
+ 30          self.failures = 0
+ 31          self.state = "closed"
+ 32  
+ 33      def record_failure(self) -> None:
+ 34          if self.state == "half-open":
+ 35              self.state = "open"
+ 36              self.opened_at = self.clock.time()
+ 37              return
+ 38          self.failures += 1
+ 39          if self.failures >= self.failure_threshold:
+ 40              self.state = "open"
+ 41              self.opened_at = self.clock.time()
+```
+
+Line 13 starts the circuit closed. Line 18 defines before_call. Line 19 checks whether the state is open. Line 20 compares the clock with the time the circuit opened. Line 21 moves the state to half-open after the cooldown. Line 23 returns probe. Line 25 returns blocked before the cooldown ends. Line 29 defines record_success. Line 31 closes the circuit. Line 33 defines record_failure. Lines 35 and 36 reopen the circuit after a failed half-open probe. Line 38 adds one failure. Lines 40 and 41 open the circuit after two failures.
+
+### Retries, backoff, and jitter, line by line
+
+```python
+  1  """Retry delays with exponential backoff and fixed jitter."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  JITTER = (0.05, 0.03)
+  6  
+  7  
+  8  class ModelError(Exception):
+  9      def __init__(self, message: str, delays: list[float] | None = None) -> None:
+ 10          super().__init__(message)
+ 11          self.delays = delays or []
+ 12  
+ 13  
+ 14  def backoff_delay(retry_index: int, base: float = 0.2) -> float:
+ 15      jitter = JITTER[retry_index]
+ 16      return round(base * (2 ** retry_index) + jitter, 2)
+ 17  
+ 18  
+ 19  def call_with_retry(call, max_attempts: int = 3) -> tuple[str, int, list[float]]:
+ 20      delays: list[float] = []
+ 21      last_error: Exception | None = None
+ 22      for attempt in range(1, max_attempts + 1):
+ 23          try:
+ 24              return call(), attempt, delays
+ 25          except ModelError as exc:
+ 26              last_error = exc
+ 27              if attempt < max_attempts:
+ 28                  delays.append(backoff_delay(attempt - 1))
+ 29      raise ModelError(str(last_error), delays)
+```
+
+Line 5 stores jitter values 0.05 and 0.03. Line 14 defines backoff_delay. Line 16 returns base times two to the retry index, plus jitter. The first retry is 0.25. The second retry is 0.43. Line 19 defines call_with_retry with three attempts. Line 24 returns when the call succeeds. Line 28 records the delay. Line 29 raises after the last attempt and keeps the planned delays. The lab records the delays and does not sleep.
+
+### Protected ask route, line by line
+
+```python
+ 32  @app.get("/health")
+ 33  def health() -> dict[str, str]:
+ 34      return {"status": "ok", "service": "refund-agent", "circuit": breaker.state}
+ 35  
+ 36  
+ 37  @app.post("/ask")
+ 38  def ask(body: AskRequest):
+ 39      if not limiter.allow(body.tenant):
+ 40          return JSONResponse(
+ 41              status_code=429,
+ 42              content={
+ 43                  "answer": "rate limit exceeded",
+ 44                  "source": "rate-limit",
+ 45                  "circuit": breaker.state,
+ 46                  "attempts": 0,
+ 47                  "delays": [],
+ 48                  "tenant": body.tenant,
+ 49              },
+ 50          )
+ 51      decision = breaker.before_call()
+ 52      if decision == "blocked":
+ 53          return AskResponse(
+ 54              answer=FALLBACK,
+ 55              source="fallback",
+ 56              circuit=breaker.state,
+ 57              attempts=0,
+ 58              delays=[],
+ 59          )
+ 60      try:
+ 61          text, attempts, delays = call_with_retry(lambda: model.complete(body.question))
+ 62      except ModelError as exc:
+ 63          breaker.record_failure()
+ 64          return AskResponse(
+ 65              answer=FALLBACK,
+ 66              source="fallback",
+ 67              circuit=breaker.state,
+ 68              attempts=3,
+ 69              delays=exc.delays,
+ 70          )
+ 71      breaker.record_success()
+ 72      return AskResponse(
+ 73          answer=text,
+ 74          source="refund-agent",
+ 75          circuit=breaker.state,
+ 76          attempts=attempts,
+ 77          delays=delays,
+ 78      )
+```
+
+Line 39 asks the tenant limiter whether this tenant still has a token. Line 41 returns status 429 when it does not. Line 51 asks the circuit breaker what to do. Line 52 checks for blocked. Lines 54 and 55 return please try again shortly with source fallback and attempts 0. Line 61 calls the model through the retry helper. Line 63 records a failure after retries are exhausted. Lines 65 and 66 return the fallback. Line 71 records success. Line 74 returns the model answer with source refund-agent.
+
+### Rate limit, tenant isolation, breaker, and retry
+
+```bash
+uv run python -m pilot_guard.demo --case rate
+uv run python -m pilot_guard.demo --case tenant
+uv run python -m pilot_guard.demo --case breaker
+uv run python -m pilot_guard.demo --case halfopen
+uv run python -m pilot_guard.demo --case retry
+```
+
+```text
+ALPHA REQUEST 1
+STATUS: 200
+ANSWER: no, the window is 30 days
+SOURCE: refund-agent
+CIRCUIT: closed
+ATTEMPTS: 1
+DELAYS: []
+ALPHA REQUEST 2
+STATUS: 200
+ANSWER: no, the window is 30 days
+SOURCE: refund-agent
+CIRCUIT: closed
+ATTEMPTS: 1
+DELAYS: []
+ALPHA REQUEST 3
+STATUS: 429
+ANSWER: rate limit exceeded
+SOURCE: rate-limit
+CIRCUIT: closed
+ATTEMPTS: 0
+DELAYS: []
+```
+
+Alpha request 3 returns status 429.
+
+```text
+ALPHA REQUEST 3 STATUS: 429
+BETA REQUEST 1
+STATUS: 200
+ANSWER: no, the window is 30 days
+SOURCE: refund-agent
+CIRCUIT: closed
+ATTEMPTS: 1
+DELAYS: []
+```
+
+Beta request 1 returns status 200 after alpha is limited.
+
+```text
+FAILING REQUEST 1
+STATUS: 200
+ANSWER: please try again shortly
+SOURCE: fallback
+CIRCUIT: closed
+ATTEMPTS: 3
+DELAYS: [0.25, 0.43]
+FAILING REQUEST 2
+STATUS: 200
+ANSWER: please try again shortly
+SOURCE: fallback
+CIRCUIT: open
+ATTEMPTS: 3
+DELAYS: [0.25, 0.43]
+BLOCKED REQUEST 3
+STATUS: 200
+ANSWER: please try again shortly
+SOURCE: fallback
+CIRCUIT: open
+ATTEMPTS: 0
+DELAYS: []
+```
+
+Two failed requests open the circuit. The blocked request returns the fallback with attempts 0.
+
+```text
+CIRCUIT AFTER TWO FAILURES: open
+PROBE DECISION: probe
+PROBE AFTER COOLDOWN
+STATUS: 200
+ANSWER: no, the window is 30 days
+SOURCE: refund-agent
+CIRCUIT: closed
+ATTEMPTS: 1
+DELAYS: []
+```
+
+After the cooldown, the probe decision is probe, and the circuit closes.
+
+```text
+FLAKY REQUEST
+STATUS: 200
+ANSWER: no, the window is 30 days
+SOURCE: refund-agent
+CIRCUIT: closed
+ATTEMPTS: 2
+DELAYS: [0.25]
+```
+
+The flaky request succeeds on attempt 2 after a delay of 0.25.
+
+### Pytest locks
+
+```bash
+uv run pytest -q
+```
+
+```text
+......                                                                   [100%]
+6 passed in 0.84s
+```
+
+```python
+  1  from fastapi.testclient import TestClient
+  2  
+  3  import pilot_guard.app as service
+  4  
+  5  QUESTION = "Can I get a refund after 45 days?"
+  6  
+  7  
+  8  def post(client, tenant="alpha"):
+  9      return client.post("/ask", json={"question": QUESTION, "tenant": tenant})
+ 10  
+ 11  
+ 12  def test_third_alpha_request_is_rate_limited():
+ 13      service.reset()
+ 14      client = TestClient(service.app)
+ 15      assert post(client).status_code == 200
+ 16      assert post(client).status_code == 200
+ 17      limited = post(client)
+ 18      assert limited.status_code == 429
+ 19      assert limited.json()["source"] == "rate-limit"
+ 20  
+ 21  
+ 22  def test_other_tenant_keeps_its_own_bucket():
+ 23      service.reset()
+ 24      client = TestClient(service.app)
+ 25      post(client, "alpha")
+ 26      post(client, "alpha")
+ 27      assert post(client, "alpha").status_code == 429
+ 28      beta = post(client, "beta")
+ 29      assert beta.status_code == 200
+ 30      assert beta.json()["source"] == "refund-agent"
+ 31  
+ 32  
+ 33  def test_two_failed_requests_open_the_circuit():
+ 34      service.reset()
+ 35      service.model.set_mode("fail")
+ 36      client = TestClient(service.app)
+ 37      first = post(client)
+ 38      assert first.json()["source"] == "fallback"
+ 39      assert first.json()["circuit"] == "closed"
+ 40      service.clock.advance(2)
+ 41      second = post(client)
+ 42      assert second.json()["circuit"] == "open"
+ 43      service.clock.advance(2)
+ 44      blocked = post(client)
+ 45      assert blocked.json()["source"] == "fallback"
+ 46      assert blocked.json()["attempts"] == 0
+ 47      assert blocked.json()["circuit"] == "open"
+ 48  
+ 49  
+ 50  def test_half_open_probe_closes_the_circuit():
+ 51      service.reset()
+ 52      service.model.set_mode("fail")
+ 53      client = TestClient(service.app)
+ 54      post(client)
+ 55      service.clock.advance(2)
+ 56      post(client)
+ 57      assert service.breaker.state == "open"
+ 58      service.clock.advance(5)
+ 59      service.model.set_mode("ok")
+ 60      probe = post(client)
+ 61      assert service.breaker.last_decision == "probe"
+ 62      assert probe.json()["answer"] == "no, the window is 30 days"
+ 63      assert probe.json()["circuit"] == "closed"
+ 64  
+ 65  
+ 66  def test_flaky_model_retries_with_backoff_and_jitter():
+ 67      service.reset()
+ 68      service.model.set_mode("flaky")
+ 69      client = TestClient(service.app)
+ 70      response = post(client)
+ 71      body = response.json()
+ 72      assert body["attempts"] == 2
+ 73      assert body["delays"] == [0.25]
+ 74      assert body["answer"] == "no, the window is 30 days"
+ 75  
+ 76  
+ 77  def test_failed_request_records_backoff_delays():
+ 78      service.reset()
+ 79      service.model.set_mode("fail")
+ 80      client = TestClient(service.app)
+ 81      body = post(client).json()
+ 82      assert body["attempts"] == 3
+ 83      assert body["delays"] == [0.25, 0.43]
+ 84      assert body["answer"] == "please try again shortly"
+```
+
+Six tests passed. They lock the rate limit, the separate tenant bucket, the open circuit, the half-open probe, the flaky retry, and the recorded backoff delays.
+
+### Production mapping
+
+A real pilot uses the real clock, and jitter should vary so clients do not retry together. Per-tenant limits need a trusted tenant identity. The fallback should be safe to show and should not pretend the model answered. An open circuit stops repeated calls during an outage.
