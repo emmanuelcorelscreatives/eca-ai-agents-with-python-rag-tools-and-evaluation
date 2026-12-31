@@ -1,0 +1,19 @@
+[project]
+name = "budget-lab"
+version = "0.1.0"
+description = "Lesson 41 latency and token cost budgets and prompt caching"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/budget_lab"]

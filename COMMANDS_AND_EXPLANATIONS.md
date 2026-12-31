@@ -7,7 +7,7 @@ This guide holds every command and code listing used in the course, ready to cop
 
 All help-desk documents are synthetic. Lesson folders live in this repository under `stages/stage-0X/lesson-NN/`. The legacy materials in `modules/`, `offline_lab/` and `ingestion_lab/` remain available for reference.
 
-**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39 and 40. Later lessons are appended as they are built.
+**Covered in this edition:** Lessons 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40 and 41. Later lessons are appended as they are built.
 
 The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 
@@ -54,6 +54,7 @@ The full 48-lesson plan is in [CURRICULUM_2027.md](CURRICULUM_2027.md).
 - [Lesson 38: Answer Evaluation in pytest with DeepEval (Faithfulness & Answer Relevancy)](#lesson-38-answer-evaluation-in-pytest-with-deepeval-faithfulness--answer-relevancy)
 - [Lesson 39: Agent Trajectory & Tool/Argument Correctness in DeepEval (Plan Adherence)](#lesson-39-agent-trajectory--toolargument-correctness-in-deepeval-plan-adherence)
 - [Lesson 40: OpenTelemetry GenAI Tracing & PII-Safe Sanitized Logs](#lesson-40-opentelemetry-genai-tracing--pii-safe-sanitized-logs)
+- [Lesson 41: Latency & Token Cost Budgets and Prompt Caching](#lesson-41-latency--token-cost-budgets-and-prompt-caching)
 
 ## Environment Setup
 
@@ -13157,3 +13158,262 @@ The tests lock the personal data in the request, the naive log, the sanitized lo
 ### Production mapping
 
 A trace ties the chat and the tool calls to one agent run, and it can copy the user message into gen_ai.input.messages. Sanitize before the log is written and before the exported span is stored. These patterns do not find every kind of personal data. A name, a street address, or a phone number without a plus sign can pass through.
+
+## Lesson 41: Latency & Token Cost Budgets and Prompt Caching
+
+Folder: `stages/stage-09/lesson-41/`
+
+This lesson continues Stage 9. Lesson 40 recorded one agent run as OpenTelemetry GenAI spans and removed personal data from the logs. Lesson 41 checks whether a recorded run stayed inside a latency budget and inside a token cost budget, and it shows a local prompt cache keyed by the shared prefix.
+
+The lab is local, deterministic, and offline. The token counts, latencies, and rates are fixed lab values, so the report stays repeatable. No model API is called.
+
+### The recorded runs
+
+```bash
+cd stages/stage-09/lesson-41
+uv sync
+uv run python -m budget_lab.demo --case runs
+```
+
+```text
+BUDGET FILE: data/budget.json
+LATENCY BUDGET MS: 1200
+COST BUDGET USD: 0.002000
+RATE INPUT: 0.50 USD PER MILLION
+RATE CACHED INPUT: 0.10 USD PER MILLION
+RATE OUTPUT: 1.50 USD PER MILLION
+SHARED PREFIX: You are the refund agent. Follow the refund policy. Look up the order, then check the refund window.
+RUN cold: latency 980 ms, input 1800, cached 0, output 120
+RUN warm: latency 420 ms, input 1800, cached 1500, output 110
+RUN slow: latency 1650 ms, input 1800, cached 0, output 140
+RUN expensive: latency 1100 ms, input 6000, cached 0, output 800
+```
+
+The latency budget is 1200 milliseconds. The cost budget is 0.002000 dollars. The lab rates are 0.50 dollars per million input tokens, 0.10 dollars per million cached input tokens, and 1.50 dollars per million output tokens.
+
+- Cold takes 980 milliseconds, with 1800 input tokens, 0 cached tokens, and 120 output tokens.
+- Warm takes 420 milliseconds, with 1800 input tokens, 1500 cached tokens, and 110 output tokens.
+- Slow takes 1650 milliseconds, with 1800 input tokens, 0 cached tokens, and 140 output tokens.
+- Expensive takes 1100 milliseconds, with 6000 input tokens, 0 cached tokens, and 800 output tokens.
+
+### The cost formula and the budget checks, line by line
+
+```python
+ 13  def load_budget() -> dict:
+ 14      return json.loads(DATA.read_text())
+ 15  
+ 16  
+ 17  def run_cost(run: dict, rates: dict) -> float:
+ 18      cached = run["cached_tokens"]
+ 19      uncached = run["input_tokens"] - cached
+ 20      cost = (
+ 21          uncached / 1_000_000 * rates["input"]
+ 22          + cached / 1_000_000 * rates["cached_input"]
+ 23          + run["output_tokens"] / 1_000_000 * rates["output"]
+ 24      )
+ 25      return round(cost, 6)
+ 26  
+ 27  
+ 28  def score_run(run: dict, budget: dict) -> dict:
+ 29      cost = run_cost(run, budget["rates_per_million_usd"])
+ 30      latency_ok = run["latency_ms"] <= budget["latency_budget_ms"]
+ 31      cost_ok = cost <= budget["cost_budget_usd"]
+ 32      return {
+ 33          "id": run["id"],
+ 34          "latency_ms": run["latency_ms"],
+ 35          "latency_budget_ms": budget["latency_budget_ms"],
+ 36          "latency_pass": latency_ok,
+ 37          "input_tokens": run["input_tokens"],
+ 38          "cached_tokens": run["cached_tokens"],
+ 39          "output_tokens": run["output_tokens"],
+ 40          "cost_usd": cost,
+ 41          "cost_budget_usd": budget["cost_budget_usd"],
+ 42          "cost_pass": cost_ok,
+ 43          "within_budget": latency_ok and cost_ok,
+ 44      }
+ 45  
+ 46  
+ 47  def score_all() -> list[dict]:
+ 48      budget = load_budget()
+ 49      return [score_run(run, budget) for run in budget["runs"]]
+```
+
+Line 13 defines load_budget, which reads data/budget.json. Line 17 defines run_cost. Line 18 reads the cached tokens. Line 19 subtracts the cached tokens from the input tokens, so the uncached input is what remains. Lines 20 through 24 add three charges. The uncached input is divided by one million and multiplied by the input rate. The cached tokens are divided by one million and multiplied by the cached input rate. The output tokens are divided by one million and multiplied by the output rate. Line 25 rounds the cost to 6 decimal places. Line 28 defines score_run. Line 29 computes the cost. Line 30 passes latency when the latency is less than or equal to the latency budget. Line 31 passes cost when the cost is less than or equal to the cost budget. Line 43 sets within_budget only when latency_pass and cost_pass are both true. Line 47 defines score_all, which scores every recorded run.
+
+### The prompt cache, line by line
+
+```python
+  1  """A local prompt cache keyed by the shared prompt prefix."""
+  2  
+  3  from __future__ import annotations
+  4  
+  5  import hashlib
+  6  
+  7  
+  8  class PromptCache:
+  9      def __init__(self) -> None:
+ 10          self._store: dict[str, str] = {}
+ 11  
+ 12      def key_for(self, prefix: str) -> str:
+ 13          return hashlib.sha256(prefix.encode("utf-8")).hexdigest()
+ 14  
+ 15      def lookup(self, prefix: str) -> bool:
+ 16          return self.key_for(prefix) in self._store
+ 17  
+ 18      def store(self, prefix: str) -> str:
+ 19          key = self.key_for(prefix)
+ 20          self._store[key] = prefix
+ 21          return key
+```
+
+Line 8 defines the class PromptCache. Line 10 creates an empty store. Line 12 defines key_for. Line 13 hashes the prefix with SHA-256 and returns the hex digest. The same prefix always gets the same key. A changed prefix gets a different key. Line 15 defines lookup. Line 16 returns true only when that key is already in the store. Line 18 defines store. Line 19 builds the key. Line 20 saves the prefix under that key. Line 21 returns the key.
+
+```python
+ 52  def cache_demo() -> dict:
+ 53      budget = load_budget()
+ 54      prefix = budget["shared_prefix"]
+ 55      cache = PromptCache()
+ 56      first_hit = cache.lookup(prefix)
+ 57      key = cache.store(prefix)
+ 58      second_hit = cache.lookup(prefix)
+ 59      other_hit = cache.lookup(prefix + " Different policy.")
+ 60      return {
+ 61          "prefix": prefix,
+ 62          "key": key,
+ 63          "first_lookup_hit": first_hit,
+ 64          "second_lookup_hit": second_hit,
+ 65          "changed_prefix_hit": other_hit,
+ 66      }
+```
+
+Line 56 looks up the prefix before it is stored, so the first lookup misses. Line 57 stores the prefix. Line 58 looks up the same prefix again, so the second lookup hits. Line 59 looks up the prefix plus different policy text, and that changed prefix misses, because its hash is different.
+
+### The budget report
+
+```bash
+uv run python -m budget_lab.demo --case report
+```
+
+```text
+BUDGET REPORT RUNS: 4
+RUN cold
+  LATENCY MS: 980 / 1200
+  LATENCY PASS: true
+  TOKENS: input 1800, cached 0, output 120
+  COST USD: 0.001080 / 0.002000
+  COST PASS: true
+  WITHIN BUDGET: true
+RUN warm
+  LATENCY MS: 420 / 1200
+  LATENCY PASS: true
+  TOKENS: input 1800, cached 1500, output 110
+  COST USD: 0.000465 / 0.002000
+  COST PASS: true
+  WITHIN BUDGET: true
+RUN slow
+  LATENCY MS: 1650 / 1200
+  LATENCY PASS: false
+  TOKENS: input 1800, cached 0, output 140
+  COST USD: 0.001110 / 0.002000
+  COST PASS: true
+  WITHIN BUDGET: false
+RUN expensive
+  LATENCY MS: 1100 / 1200
+  LATENCY PASS: true
+  TOKENS: input 6000, cached 0, output 800
+  COST USD: 0.004200 / 0.002000
+  COST PASS: false
+  WITHIN BUDGET: false
+CACHE SAVINGS USD: 0.000615
+```
+
+Cold costs 0.001080 dollars and stays within both budgets. Warm costs 0.000465 dollars and stays within both budgets. Slow takes 1650 milliseconds, so latency fails, while its cost of 0.001110 dollars still passes. Expensive finishes in 1100 milliseconds, so latency passes, while its cost of 0.004200 dollars fails. Cache savings are 0.000615 dollars, the cold cost minus the warm cost.
+
+### The prompt cache lookups
+
+```bash
+uv run python -m budget_lab.demo --case cache
+```
+
+```text
+SHARED PREFIX: You are the refund agent. Follow the refund policy. Look up the order, then check the refund window.
+CACHE KEY: d82eaa5fa10f5004
+FIRST LOOKUP HIT: false
+SECOND LOOKUP HIT: true
+CHANGED PREFIX HIT: false
+```
+
+The cache key starts with d82eaa5fa10f5004. The first lookup misses. The second lookup of the same prefix hits. A changed prefix misses. Caching helps only when the shared prefix is the same.
+
+### Pytest locks
+
+```bash
+uv run pytest -q
+```
+
+```text
+......                                                                   [100%]
+6 passed in 0.04s
+```
+
+```python
+  1  from budget_lab.report import cache_demo, load_budget, score_all
+  2  
+  3  
+  4  def by_id():
+  5      return {row["id"]: row for row in score_all()}
+  6  
+  7  
+  8  def test_budget_file_has_four_runs():
+  9      budget = load_budget()
+ 10      assert [run["id"] for run in budget["runs"]] == ["cold", "warm", "slow", "expensive"]
+ 11      assert budget["latency_budget_ms"] == 1200
+ 12      assert budget["cost_budget_usd"] == 0.002
+ 13  
+ 14  
+ 15  def test_cold_run_is_within_both_budgets():
+ 16      row = by_id()["cold"]
+ 17      assert row["cost_usd"] == 0.001080
+ 18      assert row["latency_pass"] is True
+ 19      assert row["cost_pass"] is True
+ 20      assert row["within_budget"] is True
+ 21  
+ 22  
+ 23  def test_warm_cached_run_costs_less_than_the_cold_run():
+ 24      rows = by_id()
+ 25      assert rows["warm"]["cached_tokens"] == 1500
+ 26      assert rows["warm"]["cost_usd"] == 0.000465
+ 27      assert rows["warm"]["cost_usd"] < rows["cold"]["cost_usd"]
+ 28      assert rows["warm"]["latency_ms"] == 420
+ 29      assert rows["warm"]["within_budget"] is True
+ 30  
+ 31  
+ 32  def test_slow_run_fails_latency_and_expensive_run_fails_cost():
+ 33      rows = by_id()
+ 34      assert rows["slow"]["latency_ms"] == 1650
+ 35      assert rows["slow"]["latency_pass"] is False
+ 36      assert rows["slow"]["cost_pass"] is True
+ 37      assert rows["slow"]["within_budget"] is False
+ 38      assert rows["expensive"]["cost_usd"] == 0.004200
+ 39      assert rows["expensive"]["latency_pass"] is True
+ 40      assert rows["expensive"]["cost_pass"] is False
+ 41      assert rows["expensive"]["within_budget"] is False
+ 42  
+ 43  
+ 44  def test_prompt_cache_hits_only_the_same_prefix():
+ 45      result = cache_demo()
+ 46      assert result["first_lookup_hit"] is False
+ 47      assert result["second_lookup_hit"] is True
+ 48      assert result["changed_prefix_hit"] is False
+ 49  
+ 50  
+ 51  def test_cache_savings_match_the_cold_minus_warm_cost():
+ 52      rows = by_id()
+ 53      assert round(rows["cold"]["cost_usd"] - rows["warm"]["cost_usd"], 6) == 0.000615
+```
+
+Six tests passed. They lock the four run ids and the two budgets, the cold cost of 0.001080, the warm cost of 0.000465, the slow latency failure, the expensive cost of 0.004200, the cache lookups, and the savings of 0.000615.
+
+### Production mapping
+
+A run can pass the cost budget and still miss the latency budget. A run can pass the latency budget and still miss the cost budget. Keep the two checks separate, and require both before you call the run within budget. Prompt caching lowers the price of the shared prefix only when the prefix matches. This lab uses fixed token counts, fixed latencies, and fixed lab rates. Measure the tokens and the latency you actually observe, and compare them with the budget you wrote down.

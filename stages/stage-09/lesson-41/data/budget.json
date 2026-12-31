@@ -1,0 +1,44 @@
+{
+  "latency_budget_ms": 1200,
+  "cost_budget_usd": 0.002000,
+  "rates_per_million_usd": {
+    "input": 0.50,
+    "cached_input": 0.10,
+    "output": 1.50
+  },
+  "shared_prefix": "You are the refund agent. Follow the refund policy. Look up the order, then check the refund window.",
+  "runs": [
+    {
+      "id": "cold",
+      "question": "Can I get a refund for order A-1042?",
+      "latency_ms": 980,
+      "input_tokens": 1800,
+      "cached_tokens": 0,
+      "output_tokens": 120
+    },
+    {
+      "id": "warm",
+      "question": "Can I get a refund for order A-1042?",
+      "latency_ms": 420,
+      "input_tokens": 1800,
+      "cached_tokens": 1500,
+      "output_tokens": 110
+    },
+    {
+      "id": "slow",
+      "question": "Can I get a refund for order A-1042?",
+      "latency_ms": 1650,
+      "input_tokens": 1800,
+      "cached_tokens": 0,
+      "output_tokens": 140
+    },
+    {
+      "id": "expensive",
+      "question": "Can I get a refund for order A-1042?",
+      "latency_ms": 1100,
+      "input_tokens": 6000,
+      "cached_tokens": 0,
+      "output_tokens": 800
+    }
+  ]
+}
