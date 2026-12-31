@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 38,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "A Service Counter and a Kitchen Ticket",
+      "accent": "Counter",
+      "accent_color": "cyan",
+      "subtitle": "Health sign, order form, and parts sent early"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:terminal",
+      "color": "cyan",
+      "label": "Script Answer",
+      "sublabel": "Correct, but no counter",
+      "t_in": -1,
+      "x": 400,
+      "y": 360,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:heart-pulse",
+      "color": "green",
+      "label": "Health Sign",
+      "sublabel": "The kitchen is open",
+      "t_in": 8.0,
+      "x": 1100,
+      "y": 360,
+      "w": 620,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:clipboard-list",
+      "color": "orange",
+      "label": "Order Form",
+      "sublabel": "The question cannot be empty",
+      "t_in": 16.0,
+      "x": 1620,
+      "y": 360,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:waves",
+      "color": "cyan",
+      "label": "Streamed Dish",
+      "sublabel": "One part at a time",
+      "t_in": 24.0,
+      "x": 960,
+      "y": 760,
+      "w": 720,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "green",
+      "t_in": 8.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 16.2
+    },
+    {
+      "from": "b",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 24.2
+    }
+  ]
+}

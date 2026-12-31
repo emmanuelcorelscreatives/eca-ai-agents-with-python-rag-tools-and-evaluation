@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 43,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Five Design Decisions",
+      "accent": "Design",
+      "accent_color": "cyan",
+      "subtitle": "Same answer, typed contract, health, and stream"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:message-circle",
+      "color": "cyan",
+      "label": "1. Shared Answer",
+      "sublabel": "Script and service use one rule",
+      "t_in": -1,
+      "x": 380,
+      "y": 380,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:file-check",
+      "color": "orange",
+      "label": "2. Typed Models",
+      "sublabel": "Question, answer, and health",
+      "t_in": 7.0,
+      "x": 1040,
+      "y": 380,
+      "w": 640,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:heart-pulse",
+      "color": "green",
+      "label": "3. Health Route",
+      "sublabel": "GET /health returns ok",
+      "t_in": 14.0,
+      "x": 1620,
+      "y": 380,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "4. Typed Ask",
+      "sublabel": "Empty question returns 422",
+      "t_in": 22.0,
+      "x": 640,
+      "y": 760,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:waves",
+      "color": "orange",
+      "label": "5. Stream Route",
+      "sublabel": "Yield the answer word by word",
+      "t_in": 30.0,
+      "x": 1360,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 7.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 14.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "cyan",
+      "t_in": 22.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 30.2
+    }
+  ]
+}

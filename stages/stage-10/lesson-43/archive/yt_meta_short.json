@@ -1,0 +1,15 @@
+{
+  "title": "No Health Check? Package the Agent as a Typed FastAPI Service (2027)",
+  "description": "The script printed the refund answer, but it had no health check and no typed request. The health check returned status ok. An empty question was rejected with status 422. The typed ask returned no, the window is 30 days. The stream sent that same answer in six chunks.\n\nFull lesson on the Emmanuel Corels Academy channel: https://www.youtube.com/@emmanuelcorels\n\n#aiagents #python #fastapi #emmanuelcorelsacademy",
+  "tags": [
+    "ai agents",
+    "python",
+    "fastapi",
+    "streaming service"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "pinned_comment": "Would you expose an agent without a health check?"
+}

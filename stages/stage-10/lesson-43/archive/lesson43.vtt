@@ -1,0 +1,404 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.100
+A refund script answers, can I get a refund after 45 days? It prints no, the window
+is 30 days.
+
+2
+00:00:07.960 --> 00:00:13.680
+That answer is correct, but the script has no health check, no typed request, and no
+streaming
+
+3
+00:00:13.680 --> 00:00:20.660
+response. Health check none. Typed request none. Streaming none. A correct answer is
+not enough
+
+4
+00:00:20.660 --> 00:00:27.000
+when another program needs to call the agent as a service. Welcome back. I am
+Emmanuel Corels,
+
+5
+00:00:27.000 --> 00:00:34.300
+and this is lesson 43. Packaging the agent behind a typed FastAPI streaming service
+with health
+
+6
+00:00:34.300 --> 00:00:40.780
+checks. This lesson opens stage 10, restricted pilot deployment and the end to end
+capstone.
+
+7
+00:00:41.720 --> 00:00:47.500
+Lesson 42 finished stage 9 by blocking a prompt regression and returning a cached
+answer during
+
+8
+00:00:47.500 --> 00:00:53.620
+an outage. Those checks protect the answer. They do not give another program a
+stable way to call
+
+9
+00:00:53.620 --> 00:01:00.100
+the agent. This lesson puts the refund agent behind a typed FastAPI service, adds a
+health check,
+
+10
+00:01:00.100 --> 00:01:06.620
+and streams the answer in chunks. The lab lives in the course repository, in stages,
+stage 10,
+
+11
+00:01:06.620 --> 00:01:13.780
+lesson 43. Every file we open comes from that lesson folder. Start with the script,
+then call
+
+12
+00:01:13.780 --> 00:01:22.040
+the health check. The files are in stages, stage 10, lesson 43. First run the
+script. The command is
+
+13
+00:01:22.040 --> 00:01:31.020
+uv run python dash m pilot api naive. Script answer, no, the window is 30 days.
+Health check none.
+
+14
+00:01:31.660 --> 00:01:37.620
+Typed request none. Streaming none. The answer is right, but a caller cannot ask
+whether the
+
+15
+00:01:37.620 --> 00:01:42.880
+service is ready, cannot rely on a typed question, and cannot receive the answer as
+it is produced.
+
+16
+00:01:43.800 --> 00:01:51.140
+Now call the health check. The command is uv run python dash m pilot api demo, with
+case health.
+
+17
+00:01:51.700 --> 00:01:59.560
+Get health. Status 200. Body, status ok, service refund agent. The demo calls the
+app through the
+
+18
+00:01:59.560 --> 00:02:05.540
+FastAPI test client, so the request reaches the route without opening a network
+port. Think of a
+
+19
+00:02:05.540 --> 00:02:11.600
+service counter. The script is a cook who answers out loud and walks away. The
+caller hears the answer,
+
+20
+00:02:11.600 --> 00:02:17.860
+but there is no counter, no ticket, and no sign that says the kitchen is open. A
+health check is the
+
+21
+00:02:17.860 --> 00:02:24.040
+sign on the counter. Status ok means the service is ready to take a question. A
+typed request is
+
+22
+00:02:24.040 --> 00:02:30.040
+the order form. The question must be present, and it must not be empty. A streaming
+response is the
+
+23
+00:02:30.040 --> 00:02:35.900
+kitchen sending the dish one part at a time, instead of waiting until every part is
+finished. The full
+
+24
+00:02:35.900 --> 00:02:42.200
+answer is still no, the window is 30 days. Streaming changes how that answer
+arrives, not what the answer
+
+25
+00:02:42.200 --> 00:02:49.840
+says. The design has five decisions. First, keep the refund answer in a small agent
+function, so the
+
+26
+00:02:49.840 --> 00:02:56.400
+service and the script use the same rule. Second, define typed models for the
+question, the answer,
+
+27
+00:02:56.400 --> 00:03:03.700
+and the health response. Third, add get health, which returns status ok and service
+refund agent.
+
+28
+00:03:04.280 --> 00:03:11.080
+Fourth, add post ask, which rejects an empty question with status 422, and returns
+the answer with source
+
+29
+00:03:11.080 --> 00:03:18.260
+refund agent when the question is valid. Fifth, add post ask stream, which yields
+the answer one word at
+
+30
+00:03:18.260 --> 00:03:25.200
+a time. Lock the health check, the validation error, the typed answer, and the
+streamed chunks in pytest.
+
+31
+00:03:25.900 --> 00:03:34.260
+Open schemas dot py. Line 5 imports base model and field from pydantic. Line 8
+defines ask request.
+
+32
+00:03:35.220 --> 00:03:40.980
+Line 9 declares question as a string, and field min length 1 rejects an empty
+question.
+
+33
+00:03:41.780 --> 00:03:49.320
+That is why an empty question returns status 422. Line 12 defines ask response. Line
+13 declares
+
+34
+00:03:49.320 --> 00:03:57.480
+answer as a string. Line 14 declares source as a string. Line 17 defines health
+response. Line 18
+
+35
+00:03:57.480 --> 00:04:03.580
+declares status as a string. Line 19 declares service as a string. These models are
+the contract.
+
+36
+00:04:04.260 --> 00:04:11.920
+A caller knows which fields to send, and which fields come back. Open app dot py.
+Line 5 imports FastAPI.
+
+37
+00:04:11.920 --> 00:04:20.480
+Line 6 imports streaming response. Line 8 imports answer and answer words. Line 9
+imports
+
+38
+00:04:20.480 --> 00:04:27.780
+the three models. Line 11 creates the app, titled refund agent pilot. Line 14 marks
+the health
+
+39
+00:04:27.780 --> 00:04:35.120
+route as get health, and sets the response model to health response. Line 15 defines
+health. Line 16
+
+40
+00:04:35.120 --> 00:04:42.640
+returns status ok and service refund agent. Line 19 marks post ask, and sets the
+response model to
+
+41
+00:04:42.640 --> 00:04:49.800
+ask response. Line 20 defines ask, and receives body as ask request. Line 21 returns
+the answer and source
+
+42
+00:04:49.800 --> 00:04:57.920
+refund agent. Line 24 marks post ask stream. Line 25 defines ask stream. Line 26
+defines chunks. Line 27
+
+43
+00:04:57.920 --> 00:05:04.440
+loops over the words of the answer. Line 28 yields each word followed by a space.
+Line 30 returns a
+
+44
+00:05:04.440 --> 00:05:10.000
+streaming response with media type text plain. The stream uses the same typed
+request, so an empty
+
+45
+00:05:10.000 --> 00:05:17.660
+question is rejected there too. Send an empty question. The command is uv run python
+dash m
+
+46
+00:05:17.660 --> 00:05:28.140
+pilot api demo, with case invalid. Post ask. Question empty. Status 422. Error type,
+string too short.
+
+47
+00:05:28.780 --> 00:05:34.440
+Error message, string should have at least 1 character. The typed model stopped the
+request before
+
+48
+00:05:34.440 --> 00:05:42.880
+the agent answered. Now send the refund question. The command is uv run python dash
+m pilot api demo,
+
+49
+00:05:42.880 --> 00:05:53.520
+with case ask. Post ask. Question, can I get a refund after 45 days? Status 200.
+Answer, no, the window is
+
+50
+00:05:53.520 --> 00:05:59.700
+30 days. Source, refund agent. The valid request passed the model, and the response
+matched ask
+
+51
+00:05:59.700 --> 00:06:08.640
+response. Now stream the same question. The command is uv run python dash m pilot
+api demo, with case
+
+52
+00:06:08.640 --> 00:06:17.760
+stream. Post ask stream. Question, can I get a refund after 45 days? Status 200.
+Content type,
+
+53
+00:06:17.760 --> 00:06:30.000
+text plain, charset utf 8. Chunk 1, no. Chunk 2, the. Chunk 3, window. Chunk 4, is.
+Chunk 5, 30. Chunk 6,
+
+54
+00:06:30.000 --> 00:06:37.960
+days. Streamed, no, the window is 30 days. Each chunk is one word. Joined together,
+the chunks equal
+
+55
+00:06:37.960 --> 00:06:45.640
+the typed answer. Open agent dot py. Line 6 defines answer. Line 7 lowercases the
+question and
+
+56
+00:06:45.640 --> 00:06:53.120
+collapses spaces. Line 8 checks whether 45 is in the text. Line 9 returns no, the
+window is 30 days.
+
+57
+00:06:53.640 --> 00:07:01.040
+Line 10 returns yes, within 30 days. Line 13 defines answer words. Line 14 splits
+that answer into words,
+
+58
+00:07:01.040 --> 00:07:07.760
+which is why the stream has six chunks. Pause and predict. The next command runs
+pytest on the
+
+59
+00:07:07.760 --> 00:07:13.580
+six service tests. Pause the video and predict how many tests pass, and whether an
+empty question
+
+60
+00:07:13.580 --> 00:07:21.980
+is rejected with status 422. Then we will run it and read the result. Run pytest.
+The command is uv
+
+61
+00:07:21.980 --> 00:07:28.820
+run pytest dash q. Six tests passed. The first test checks that health returns
+status 200,
+
+62
+00:07:29.540 --> 00:07:35.540
+status ok, and service refund agent. The second test checks that an empty question
+returns
+
+63
+00:07:35.540 --> 00:07:42.660
+status 422. The third test checks that the typed ask returns no, the window is 30
+days, with source
+
+64
+00:07:42.660 --> 00:07:48.040
+refund agent. The fourth test checks that the stream returns more than one chunk,
+and that the
+
+65
+00:07:48.040 --> 00:07:53.880
+joined chunks equal no, the window is 30 days. The fifth test checks that a missing
+question returns
+
+66
+00:07:53.880 --> 00:08:00.400
+status 422. The sixth test checks that a question within 30 days returns yes, within
+30 days.
+
+67
+00:08:00.400 --> 00:08:06.100
+The downloadable commands guide lists the assertions line by line. Production
+reality check.
+
+68
+00:08:06.840 --> 00:08:12.220
+A script can print the right answer and still be a poor service. A caller needs a
+health check
+
+69
+00:08:12.220 --> 00:08:18.340
+before it sends traffic, a typed request before the agent runs, and a response shape
+it can trust.
+
+70
+00:08:19.000 --> 00:08:23.860
+Streaming helps when the answer is long, because the caller can start reading before
+the whole
+
+71
+00:08:23.860 --> 00:08:29.660
+answer is ready. This lab streams one word at a time, and the demo calls the routes
+in process
+
+72
+00:08:29.660 --> 00:08:35.700
+through the test client. A real pilot would run the app with uvicorn, put a health
+check in front of
+
+73
+00:08:35.700 --> 00:08:41.220
+the deployment, and decide whether the stream should be words, sentences, or server
+sent events.
+
+74
+00:08:42.020 --> 00:08:48.040
+The contract stays the same: reject a bad question, return a typed answer, and keep
+the streamed text
+
+75
+00:08:48.040 --> 00:08:55.500
+equal to that answer. Recap the lesson. The script printed no, the window is 30
+days, but health check,
+
+76
+00:08:55.500 --> 00:09:03.160
+typed request, and streaming were none. The health check returned status 200, status
+ok, and service
+
+77
+00:09:03.160 --> 00:09:11.160
+refund agent. An empty question returned status 422, string too short. The typed ask
+returned status 200, answer no,
+
+78
+00:09:11.160 --> 00:09:17.500
+the window is 30 days, and source refund agent. The stream returned six chunks, and
+the joined
+
+79
+00:09:17.500 --> 00:09:23.000
+text was no, the window is 30 days. Pytest locked those results in six passing
+tests.
+
+80
+00:09:23.640 --> 00:09:28.160
+Thanks for learning with us at the academy. In the next lesson, we add rate limits,
+
+81
+00:09:28.680 --> 00:09:32.840
+circuit breakers, and graceful degradation around model and tool calls.

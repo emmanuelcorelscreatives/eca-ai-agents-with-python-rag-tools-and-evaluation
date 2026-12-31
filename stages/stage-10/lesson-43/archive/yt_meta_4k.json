@@ -1,0 +1,76 @@
+{
+  "title": "AI Agents with Python 2027 — Lesson 43: Typed FastAPI Streaming Service with Health Checks",
+  "description": "Lesson 43 of AI Agents with Python 2027 opens Stage 10, Restricted Pilot Deployment & End-to-End Capstone. It packages the refund agent behind a typed FastAPI streaming service with health checks.\n\nThe script prints no, the window is 30 days, but it has no health check, no typed request, and no streaming. GET /health returns status 200, status ok, and service refund-agent. An empty question returns status 422, string_too_short. The typed ask returns status 200, answer no, the window is 30 days, and source refund-agent. The stream returns six chunks that join to the same answer. Six pytest tests passed.\n\nChapters:\n0:00 Cold open: the script answered, but it was not a service\n0:24 Welcome and where this lesson sits\n1:11 Failure first: the script has no service contract\n2:05 A service counter and a kitchen ticket\n2:43 Design of the typed service\n3:26 The typed models, line by line\n4:08 The FastAPI routes, line by line\n5:12 Reject an empty question and return a typed answer\n6:00 Stream the answer in chunks\n7:03 Pause and predict the pytest result\n7:19 Pytest locks the service contract\n8:04 Production reality check\n8:49 Recap\n9:23 Outro\n\nInstructor: Emmanuel Corels, Emmanuel Corels Academy.\n",
+  "tags": [
+    "ai agents with python 2027",
+    "fastapi streaming",
+    "typed api",
+    "health checks",
+    "python",
+    "emmanuel corels academy"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "members",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "captions": "lesson43.srt",
+  "chapters": [
+    {
+      "start": "0:00",
+      "title": "Cold open: the script answered, but it was not a service"
+    },
+    {
+      "start": "0:24",
+      "title": "Welcome and where this lesson sits"
+    },
+    {
+      "start": "1:11",
+      "title": "Failure first: the script has no service contract"
+    },
+    {
+      "start": "2:05",
+      "title": "A service counter and a kitchen ticket"
+    },
+    {
+      "start": "2:43",
+      "title": "Design of the typed service"
+    },
+    {
+      "start": "3:26",
+      "title": "The typed models, line by line"
+    },
+    {
+      "start": "4:08",
+      "title": "The FastAPI routes, line by line"
+    },
+    {
+      "start": "5:12",
+      "title": "Reject an empty question and return a typed answer"
+    },
+    {
+      "start": "6:00",
+      "title": "Stream the answer in chunks"
+    },
+    {
+      "start": "7:03",
+      "title": "Pause and predict the pytest result"
+    },
+    {
+      "start": "7:19",
+      "title": "Pytest locks the service contract"
+    },
+    {
+      "start": "8:04",
+      "title": "Production reality check"
+    },
+    {
+      "start": "8:49",
+      "title": "Recap"
+    },
+    {
+      "start": "9:23",
+      "title": "Outro"
+    }
+  ],
+  "pinned_comment": "Would you ship an agent that prints the right answer but has no health check and no typed request? Share how your service exposes health and streaming."
+}

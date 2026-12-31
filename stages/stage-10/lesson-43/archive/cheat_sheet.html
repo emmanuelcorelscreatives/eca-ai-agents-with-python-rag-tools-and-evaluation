@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lesson 43 Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 12mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111827; font-size: 12px; line-height: 1.35; }
+h1 { font-size: 20px; color: #0b3b8c; margin: 0 0 6px; }
+h2 { font-size: 15px; color: #0f4c81; margin: 12px 0 4px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 11px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #c5d0dc; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+</style></head><body>
+<h1>Lesson 43 Cheat Sheet: Typed FastAPI Streaming Service</h1>
+<p>AI Agents with Python 2027. Stage 10 opener. Local and deterministic.</p>
+<h2>The gap</h2>
+<p>The script prints <code>no, the window is 30 days</code>, but health check, typed request, and streaming are none.</p>
+<h2>Service results</h2>
+<table>
+<tr><th>Call</th><th>Result</th></tr>
+<tr><td>GET /health</td><td>STATUS: 200. status ok. service refund-agent.</td></tr>
+<tr><td>POST /ask, empty question</td><td>STATUS: 422. string_too_short.</td></tr>
+<tr><td>POST /ask, refund question</td><td>STATUS: 200. ANSWER: no, the window is 30 days. SOURCE: refund-agent.</td></tr>
+<tr><td>POST /ask/stream</td><td>STATUS: 200. Six chunks. STREAMED: no, the window is 30 days.</td></tr>
+</table>
+<h2>Commands</h2>
+<p><code>cd stages/stage-10/lesson-43</code><br>
+<code>uv sync</code><br>
+<code>uv run python -m pilot_api.naive</code><br>
+<code>uv run python -m pilot_api.demo --case health</code><br>
+<code>uv run python -m pilot_api.demo --case invalid</code><br>
+<code>uv run python -m pilot_api.demo --case ask</code><br>
+<code>uv run python -m pilot_api.demo --case stream</code><br>
+<code>uv run pytest -q</code></p>
+<p>Six tests passed.</p>
+</body></html>

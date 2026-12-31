@@ -1,0 +1,36 @@
+{
+  "lesson": 43,
+  "youtube_4k": {
+    "title": "AI Agents with Python 2027 — Lesson 43: Typed FastAPI Streaming Service with Health Checks",
+    "url": "https://youtu.be/FU10OZU6_vs",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "uploaded"
+  },
+  "youtube_short": {
+    "title": "No Health Check? Package the Agent as a Typed FastAPI Service (2027)",
+    "url": "https://youtube.com/shorts/DXJCmEU1zng",
+    "visibility": "public",
+    "custom_thumbnail": "uploaded"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 10,
+    "section_title": "Stage 10: Restricted Pilot Deployment & End-to-End Capstone (2027)",
+    "lecture": 43,
+    "title": "Lesson 43: Typed FastAPI Streaming Service with Health Checks (2027)",
+    "free_preview": false,
+    "resources": [
+      "Lesson_43_Cheat_Sheet.pdf",
+      "GitHub external resource",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing",
+    "note": "Udemy Section 10 created with Lecture 43 (processing)."
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

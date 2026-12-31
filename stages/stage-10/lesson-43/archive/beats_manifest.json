@@ -1,0 +1,248 @@
+{
+  "beats": [
+    {
+      "id": "b01a",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b01a.mp4",
+      "start": 0.0,
+      "end": 13.22,
+      "transition": "smoothleft",
+      "cue_phrase": "a refund script",
+      "cue_time": 0.0
+    },
+    {
+      "id": "b01b",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b01b.mp4",
+      "start": 13.22,
+      "end": 24.24,
+      "transition": "wipeleft",
+      "cue_phrase": "no streaming response",
+      "cue_time": 13.22
+    },
+    {
+      "id": "b02",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b02.mp4",
+      "start": 24.24,
+      "end": 71.92,
+      "transition": "slideleft",
+      "cue_phrase": "welcome back i",
+      "cue_time": 24.24
+    },
+    {
+      "id": "b03a",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b03a.mp4",
+      "start": 71.92,
+      "end": 90.22,
+      "transition": "smoothright",
+      "cue_phrase": "start with the",
+      "cue_time": 71.92
+    },
+    {
+      "id": "b03b",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b03b.mp4",
+      "start": 90.22,
+      "end": 103.8,
+      "transition": "wiperight",
+      "cue_phrase": "health check none",
+      "cue_time": 90.22
+    },
+    {
+      "id": "b03c",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b03c.mp4",
+      "start": 103.8,
+      "end": 124.94,
+      "transition": "circleopen",
+      "cue_phrase": "now call the",
+      "cue_time": 103.8
+    },
+    {
+      "id": "b04",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b04.mp4",
+      "start": 124.94,
+      "end": 163.18,
+      "transition": "slideup",
+      "cue_phrase": "think of a",
+      "cue_time": 124.94
+    },
+    {
+      "id": "b05",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b05.mp4",
+      "start": 163.18,
+      "end": 205.9,
+      "transition": "wipetl",
+      "cue_phrase": "the design has",
+      "cue_time": 163.18
+    },
+    {
+      "id": "b06a",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b06a.mp4",
+      "start": 205.9,
+      "end": 225.6,
+      "transition": "radial",
+      "cue_phrase": "open skimmons py",
+      "cue_time": 205.9
+    },
+    {
+      "id": "b06b",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b06b.mp4",
+      "start": 225.6,
+      "end": 248.32,
+      "transition": "smoothleft",
+      "cue_phrase": "line 12 defines",
+      "cue_time": 225.6
+    },
+    {
+      "id": "b07a",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b07a.mp4",
+      "start": 248.32,
+      "end": 272.26,
+      "transition": "wipeleft",
+      "cue_phrase": "open app py",
+      "cue_time": 248.32
+    },
+    {
+      "id": "b07b",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b07b.mp4",
+      "start": 272.26,
+      "end": 291.1,
+      "transition": "slideleft",
+      "cue_phrase": "line 15 defines",
+      "cue_time": 272.26
+    },
+    {
+      "id": "b07c",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b07c.mp4",
+      "start": 291.1,
+      "end": 312.24,
+      "transition": "smoothright",
+      "cue_phrase": "line 24 marks",
+      "cue_time": 291.1
+    },
+    {
+      "id": "b08a",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b08a.mp4",
+      "start": 312.24,
+      "end": 335.3,
+      "transition": "wiperight",
+      "cue_phrase": "send an empty",
+      "cue_time": 312.24
+    },
+    {
+      "id": "b08b",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b08b.mp4",
+      "start": 335.3,
+      "end": 348.04,
+      "transition": "circleopen",
+      "cue_phrase": "now send the",
+      "cue_time": 335.3
+    },
+    {
+      "id": "b08c",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b08c.mp4",
+      "start": 348.04,
+      "end": 361.08,
+      "transition": "slideup",
+      "cue_phrase": "after 45 days",
+      "cue_time": 348.04
+    },
+    {
+      "id": "b09a",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b09a.mp4",
+      "start": 361.08,
+      "end": 380.54,
+      "transition": "wipetl",
+      "cue_phrase": "stream the same",
+      "cue_time": 361.08
+    },
+    {
+      "id": "b09b",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b09b.mp4",
+      "start": 380.54,
+      "end": 398.82,
+      "transition": "radial",
+      "cue_phrase": "chunk 1 no",
+      "cue_time": 380.54
+    },
+    {
+      "id": "b09c",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b09c.mp4",
+      "start": 398.82,
+      "end": 411.14,
+      "transition": "smoothleft",
+      "cue_phrase": "open agent py",
+      "cue_time": 398.82
+    },
+    {
+      "id": "b09d",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b09d.mp4",
+      "start": 411.14,
+      "end": 423.18,
+      "transition": "wipeleft",
+      "cue_phrase": "no the window",
+      "cue_time": 411.14
+    },
+    {
+      "id": "b10",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b10.mp4",
+      "start": 423.18,
+      "end": 439.46,
+      "transition": "slideleft",
+      "cue_phrase": "pause and predict",
+      "cue_time": 423.18
+    },
+    {
+      "id": "b11a",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b11a.mp4",
+      "start": 439.46,
+      "end": 457.56,
+      "transition": "smoothright",
+      "cue_phrase": "pytest the command",
+      "cue_time": 439.46
+    },
+    {
+      "id": "b11b",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b11b.mp4",
+      "start": 457.56,
+      "end": 471.72,
+      "transition": "wiperight",
+      "cue_phrase": "third test checks",
+      "cue_time": 457.56
+    },
+    {
+      "id": "b11c",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b11c.mp4",
+      "start": 471.72,
+      "end": 484.24,
+      "transition": "circleopen",
+      "cue_phrase": "fifth test checks",
+      "cue_time": 471.72
+    },
+    {
+      "id": "b12",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b12.mp4",
+      "start": 484.24,
+      "end": 529.18,
+      "transition": "slideup",
+      "cue_phrase": "production reality check",
+      "cue_time": 484.24
+    },
+    {
+      "id": "b13",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b13.mp4",
+      "start": 529.18,
+      "end": 563.48,
+      "transition": "wipetl",
+      "cue_phrase": "recap the lesson",
+      "cue_time": 529.18
+    },
+    {
+      "id": "b14",
+      "clip_path": "/workspace/ai-agents-2027/lesson43/scenes/b14.mp4",
+      "start": 563.48,
+      "end": 573.598,
+      "transition": "radial",
+      "cue_phrase": "thanks for learning",
+      "cue_time": 563.48
+    }
+  ],
+  "audio_duration": 573.598
+}

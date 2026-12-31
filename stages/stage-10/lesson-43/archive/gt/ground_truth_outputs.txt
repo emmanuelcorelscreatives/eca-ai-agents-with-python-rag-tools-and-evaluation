@@ -1,0 +1,215 @@
+===== c01.cmd =====
+$ uv run python -m pilot_api.naive
+SCRIPT ANSWER: no, the window is 30 days
+HEALTH CHECK: none
+TYPED REQUEST: none
+STREAMING: none
+
+===== c02.cmd =====
+$ uv run python -m pilot_api.demo --case health
+GET /health
+STATUS: 200
+BODY: {'status': 'ok', 'service': 'refund-agent'}
+
+===== c03.cmd =====
+$ nl -ba src/pilot_api/schemas.py
+     1	"""Typed request and response models for the pilot service."""
+     2	
+     3	from __future__ import annotations
+     4	
+     5	from pydantic import BaseModel, Field
+     6	
+     7	
+     8	class AskRequest(BaseModel):
+     9	    question: str = Field(min_length=1)
+    10	
+    11	
+    12	class AskResponse(BaseModel):
+    13	    answer: str
+    14	    source: str
+    15	
+    16	
+    17	class HealthResponse(BaseModel):
+    18	    status: str
+    19	    service: str
+
+===== c04.cmd =====
+$ nl -ba src/pilot_api/app.py
+     1	"""FastAPI app with a health check, a typed ask route, and a streaming ask route."""
+     2	
+     3	from __future__ import annotations
+     4	
+     5	from fastapi import FastAPI
+     6	from fastapi.responses import StreamingResponse
+     7	
+     8	from pilot_api.agent import answer, answer_words
+     9	from pilot_api.schemas import AskRequest, AskResponse, HealthResponse
+    10	
+    11	app = FastAPI(title="Refund Agent Pilot")
+    12	
+    13	
+    14	@app.get("/health", response_model=HealthResponse)
+    15	def health() -> HealthResponse:
+    16	    return HealthResponse(status="ok", service="refund-agent")
+    17	
+    18	
+    19	@app.post("/ask", response_model=AskResponse)
+    20	def ask(body: AskRequest) -> AskResponse:
+    21	    return AskResponse(answer=answer(body.question), source="refund-agent")
+    22	
+    23	
+    24	@app.post("/ask/stream")
+    25	def ask_stream(body: AskRequest) -> StreamingResponse:
+    26	    def chunks():
+    27	        for word in answer_words(body.question):
+    28	            yield word + " "
+    29	
+    30	    return StreamingResponse(chunks(), media_type="text/plain")
+
+===== c05.cmd =====
+$ uv run python -m pilot_api.demo --case invalid
+POST /ask
+QUESTION: empty
+STATUS: 422
+ERROR TYPE: string_too_short
+ERROR MESSAGE: String should have at least 1 character
+
+===== c06.cmd =====
+$ uv run python -m pilot_api.demo --case ask
+POST /ask
+QUESTION: Can I get a refund after 45 days?
+STATUS: 200
+ANSWER: no, the window is 30 days
+SOURCE: refund-agent
+
+===== c07.cmd =====
+$ uv run python -m pilot_api.demo --case stream
+POST /ask/stream
+QUESTION: Can I get a refund after 45 days?
+STATUS: 200
+CONTENT TYPE: text/plain; charset=utf-8
+CHUNK 1: no,
+CHUNK 2: the
+CHUNK 3: window
+CHUNK 4: is
+CHUNK 5: 30
+CHUNK 6: days
+STREAMED: no, the window is 30 days
+
+===== c08.cmd =====
+$ nl -ba src/pilot_api/agent.py
+     1	"""Deterministic refund answer used by the local pilot service."""
+     2	
+     3	from __future__ import annotations
+     4	
+     5	
+     6	def answer(question: str) -> str:
+     7	    text = " ".join(question.lower().split())
+     8	    if "45" in text:
+     9	        return "no, the window is 30 days"
+    10	    return "yes, within 30 days"
+    11	
+    12	
+    13	def answer_words(question: str) -> list[str]:
+    14	    return answer(question).split()
+
+===== c09.cmd =====
+$ uv run pytest -q
+......                                                                   [100%]
+6 passed in 0.29s
+
+===== c10.cmd =====
+$ nl -ba tests/test_pilot_api.py | sed -n '1,32p'
+     1	from fastapi.testclient import TestClient
+     2	
+     3	from pilot_api.app import app
+     4	
+     5	client = TestClient(app)
+     6	QUESTION = "Can I get a refund after 45 days?"
+     7	
+     8	
+     9	def test_health_reports_ok():
+    10	    response = client.get("/health")
+    11	    assert response.status_code == 200
+    12	    assert response.json() == {"status": "ok", "service": "refund-agent"}
+    13	
+    14	
+    15	def test_empty_question_is_rejected():
+    16	    response = client.post("/ask", json={"question": ""})
+    17	    assert response.status_code == 422
+    18	
+    19	
+    20	def test_typed_ask_returns_the_refund_window():
+    21	    response = client.post("/ask", json={"question": QUESTION})
+    22	    assert response.status_code == 200
+    23	    assert response.json() == {"answer": "no, the window is 30 days", "source": "refund-agent"}
+    24	
+    25	
+    26	def test_stream_yields_the_same_answer_in_chunks():
+    27	    with client.stream("POST", "/ask/stream", json={"question": QUESTION}) as response:
+    28	        assert response.status_code == 200
+    29	        chunks = [chunk for chunk in response.iter_text() if chunk]
+    30	    assert len(chunks) > 1
+    31	    assert "".join(chunks).strip() == "no, the window is 30 days"
+    32	
+
+===== c11.cmd =====
+$ nl -ba src/pilot_api/demo.py | sed -n '1,24p'
+     1	"""Call the pilot service in process and print health, validation, ask, and stream results."""
+     2	
+     3	from __future__ import annotations
+     4	
+     5	import warnings
+     6	warnings.filterwarnings("ignore")
+     7	
+     8	import argparse
+     9	
+    10	from fastapi.testclient import TestClient
+    11	
+    12	from pilot_api.app import app
+    13	
+    14	client = TestClient(app)
+    15	QUESTION = "Can I get a refund after 45 days?"
+    16	
+    17	
+    18	def show_health() -> None:
+    19	    response = client.get("/health")
+    20	    print("GET /health")
+    21	    print("STATUS:", response.status_code)
+    22	    print("BODY:", response.json())
+    23	
+    24	
+
+===== c12.cmd =====
+$ nl -ba src/pilot_api/app.py
+     1	"""FastAPI app with a health check, a typed ask route, and a streaming ask route."""
+     2	
+     3	from __future__ import annotations
+     4	
+     5	from fastapi import FastAPI
+     6	from fastapi.responses import StreamingResponse
+     7	
+     8	from pilot_api.agent import answer, answer_words
+     9	from pilot_api.schemas import AskRequest, AskResponse, HealthResponse
+    10	
+    11	app = FastAPI(title="Refund Agent Pilot")
+    12	
+    13	
+    14	@app.get("/health", response_model=HealthResponse)
+    15	def health() -> HealthResponse:
+    16	    return HealthResponse(status="ok", service="refund-agent")
+    17	
+    18	
+    19	@app.post("/ask", response_model=AskResponse)
+    20	def ask(body: AskRequest) -> AskResponse:
+    21	    return AskResponse(answer=answer(body.question), source="refund-agent")
+    22	
+    23	
+    24	@app.post("/ask/stream")
+    25	def ask_stream(body: AskRequest) -> StreamingResponse:
+    26	    def chunks():
+    27	        for word in answer_words(body.question):
+    28	            yield word + " "
+    29	
+    30	    return StreamingResponse(chunks(), media_type="text/plain")
+

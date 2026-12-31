@@ -1,0 +1,1 @@
+The script printed the refund answer, but it had no health check and no typed request. The health check returned status ok. An empty question was rejected with status 422. The typed ask returned no, the window is 30 days. The stream sent that same answer in six chunks.

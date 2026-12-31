@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.30,Default,,0,0,0,,The script printed the
+Dialogue: 0,0:00:01.30,0:00:01.96,Default,,0,0,0,,refund answer,
+Dialogue: 0,0:00:02.60,0:00:03.44,Default,,0,0,0,,but it had no health
+Dialogue: 0,0:00:03.44,0:00:04.32,Default,,0,0,0,,check and no typed
+Dialogue: 0,0:00:04.32,0:00:04.70,Default,,0,0,0,,request.
+Dialogue: 0,0:00:05.80,0:00:06.22,Default,,0,0,0,,The health check
+Dialogue: 0,0:00:06.22,0:00:07.36,Default,,0,0,0,,returned status ok.
+Dialogue: 0,0:00:08.36,0:00:09.22,Default,,0,0,0,,An empty question was
+Dialogue: 0,0:00:09.22,0:00:10.22,Default,,0,0,0,,rejected with status
+Dialogue: 0,0:00:10.22,0:00:10.84,Default,,0,0,0,,422.
+Dialogue: 0,0:00:12.08,0:00:13.04,Default,,0,0,0,,The typed ask returned
+Dialogue: 0,0:00:13.04,0:00:13.48,Default,,0,0,0,,no,
+Dialogue: 0,0:00:13.98,0:00:15.04,Default,,0,0,0,,the window is 30 days.
+Dialogue: 0,0:00:16.02,0:00:16.86,Default,,0,0,0,,The stream sent that
+Dialogue: 0,0:00:16.86,0:00:17.92,Default,,0,0,0,,same answer in six
+Dialogue: 0,0:00:17.92,0:00:18.12,Default,,0,0,0,,chunks.

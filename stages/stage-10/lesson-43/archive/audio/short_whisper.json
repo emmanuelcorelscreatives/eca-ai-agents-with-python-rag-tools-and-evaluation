@@ -1,0 +1,441 @@
+{
+  "text": " The script printed the refund answer, but it had no health check and no typed request. The health check returned status OK. An empty question was rejected with status 422. The typed ask return no. The window is 30 days. The stream sent that same answer in 6 chunks.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 4.7,
+      "text": "The script printed the refund answer, but it had no health check and no typed request.",
+      "tokens": [
+        50363,
+        383,
+        4226,
+        10398,
+        262,
+        12929,
+        3280,
+        11,
+        475,
+        340,
+        550,
+        645,
+        1535,
+        2198,
+        290,
+        645,
+        25683,
+        2581,
+        13,
+        50647
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2607446926743237,
+      "compression_ratio": 1.5317919075144508,
+      "no_speech_prob": 0.009898088872432709,
+      "words": [
+        {
+          "word": " The",
+          "start": 0.0,
+          "end": 0.34,
+          "probability": 0.9290893077850342
+        },
+        {
+          "word": " script",
+          "start": 0.34,
+          "end": 0.64,
+          "probability": 0.9887635707855225
+        },
+        {
+          "word": " printed",
+          "start": 0.64,
+          "end": 0.96,
+          "probability": 0.9929090738296509
+        },
+        {
+          "word": " the",
+          "start": 0.96,
+          "end": 1.3,
+          "probability": 0.9842915534973145
+        },
+        {
+          "word": " refund",
+          "start": 1.3,
+          "end": 1.46,
+          "probability": 0.8996963500976562
+        },
+        {
+          "word": " answer,",
+          "start": 1.46,
+          "end": 1.96,
+          "probability": 0.9747762084007263
+        },
+        {
+          "word": " but",
+          "start": 2.6,
+          "end": 2.7,
+          "probability": 0.9943203926086426
+        },
+        {
+          "word": " it",
+          "start": 2.7,
+          "end": 2.82,
+          "probability": 0.995717465877533
+        },
+        {
+          "word": " had",
+          "start": 2.82,
+          "end": 2.98,
+          "probability": 0.9929087162017822
+        },
+        {
+          "word": " no",
+          "start": 2.98,
+          "end": 3.22,
+          "probability": 0.989926815032959
+        },
+        {
+          "word": " health",
+          "start": 3.22,
+          "end": 3.44,
+          "probability": 0.9387940168380737
+        },
+        {
+          "word": " check",
+          "start": 3.44,
+          "end": 3.68,
+          "probability": 0.9834374189376831
+        },
+        {
+          "word": " and",
+          "start": 3.68,
+          "end": 3.94,
+          "probability": 0.9818551540374756
+        },
+        {
+          "word": " no",
+          "start": 3.94,
+          "end": 4.12,
+          "probability": 0.9930441975593567
+        },
+        {
+          "word": " typed",
+          "start": 4.12,
+          "end": 4.32,
+          "probability": 0.9821614027023315
+        },
+        {
+          "word": " request.",
+          "start": 4.32,
+          "end": 4.7,
+          "probability": 0.8681221604347229
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 5.8,
+      "end": 7.36,
+      "text": "The health check returned status OK.",
+      "tokens": [
+        50647,
+        383,
+        1535,
+        2198,
+        4504,
+        3722,
+        7477,
+        13,
+        50773
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2607446926743237,
+      "compression_ratio": 1.5317919075144508,
+      "no_speech_prob": 0.009898088872432709,
+      "words": [
+        {
+          "word": " The",
+          "start": 5.8,
+          "end": 5.82,
+          "probability": 0.9885365962982178
+        },
+        {
+          "word": " health",
+          "start": 5.82,
+          "end": 6.0,
+          "probability": 0.9754605889320374
+        },
+        {
+          "word": " check",
+          "start": 6.0,
+          "end": 6.22,
+          "probability": 0.991524338722229
+        },
+        {
+          "word": " returned",
+          "start": 6.22,
+          "end": 6.64,
+          "probability": 0.9176767468452454
+        },
+        {
+          "word": " status",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.9526591897010803
+        },
+        {
+          "word": " OK.",
+          "start": 6.88,
+          "end": 7.36,
+          "probability": 0.37563556432724
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 8.34,
+      "end": 10.84,
+      "text": "An empty question was rejected with status 422.",
+      "tokens": [
+        50773,
+        1052,
+        6565,
+        1808,
+        373,
+        8606,
+        351,
+        3722,
+        46588,
+        13,
+        50965
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2607446926743237,
+      "compression_ratio": 1.5317919075144508,
+      "no_speech_prob": 0.009898088872432709,
+      "words": [
+        {
+          "word": " An",
+          "start": 8.34,
+          "end": 8.38,
+          "probability": 0.9905363917350769
+        },
+        {
+          "word": " empty",
+          "start": 8.38,
+          "end": 8.56,
+          "probability": 0.9983633160591125
+        },
+        {
+          "word": " question",
+          "start": 8.56,
+          "end": 8.86,
+          "probability": 0.9915544390678406
+        },
+        {
+          "word": " was",
+          "start": 8.86,
+          "end": 9.22,
+          "probability": 0.9990843534469604
+        },
+        {
+          "word": " rejected",
+          "start": 9.22,
+          "end": 9.6,
+          "probability": 0.9991428852081299
+        },
+        {
+          "word": " with",
+          "start": 9.6,
+          "end": 9.98,
+          "probability": 0.9917898178100586
+        },
+        {
+          "word": " status",
+          "start": 9.98,
+          "end": 10.22,
+          "probability": 0.9190705418586731
+        },
+        {
+          "word": " 422.",
+          "start": 10.22,
+          "end": 10.84,
+          "probability": 0.8886530995368958
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 12.08,
+      "end": 15.04,
+      "text": "The typed ask return no. The window is 30 days.",
+      "tokens": [
+        50965,
+        383,
+        25683,
+        1265,
+        1441,
+        645,
+        13,
+        383,
+        4324,
+        318,
+        1542,
+        1528,
+        13,
+        51157
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2607446926743237,
+      "compression_ratio": 1.5317919075144508,
+      "no_speech_prob": 0.009898088872432709,
+      "words": [
+        {
+          "word": " The",
+          "start": 12.08,
+          "end": 12.2,
+          "probability": 0.9573236703872681
+        },
+        {
+          "word": " typed",
+          "start": 12.2,
+          "end": 12.4,
+          "probability": 0.9954816102981567
+        },
+        {
+          "word": " ask",
+          "start": 12.4,
+          "end": 12.76,
+          "probability": 0.7834852337837219
+        },
+        {
+          "word": " return",
+          "start": 12.76,
+          "end": 13.04,
+          "probability": 0.4639699459075928
+        },
+        {
+          "word": " no.",
+          "start": 13.04,
+          "end": 13.48,
+          "probability": 0.5476889610290527
+        },
+        {
+          "word": " The",
+          "start": 14.06,
+          "end": 14.08,
+          "probability": 0.9781097769737244
+        },
+        {
+          "word": " window",
+          "start": 14.08,
+          "end": 14.3,
+          "probability": 0.9965400695800781
+        },
+        {
+          "word": " is",
+          "start": 14.3,
+          "end": 14.52,
+          "probability": 0.9984803795814514
+        },
+        {
+          "word": " 30",
+          "start": 14.52,
+          "end": 14.7,
+          "probability": 0.9708031415939331
+        },
+        {
+          "word": " days.",
+          "start": 14.7,
+          "end": 15.04,
+          "probability": 0.9897364377975464
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 16.02,
+      "end": 18.1,
+      "text": "The stream sent that same answer in 6 chunks.",
+      "tokens": [
+        51157,
+        383,
+        4269,
+        1908,
+        326,
+        976,
+        3280,
+        287,
+        718,
+        22716,
+        13,
+        51309
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.2607446926743237,
+      "compression_ratio": 1.5317919075144508,
+      "no_speech_prob": 0.009898088872432709,
+      "words": [
+        {
+          "word": " The",
+          "start": 16.02,
+          "end": 16.04,
+          "probability": 0.9934350252151489
+        },
+        {
+          "word": " stream",
+          "start": 16.04,
+          "end": 16.26,
+          "probability": 0.8027037978172302
+        },
+        {
+          "word": " sent",
+          "start": 16.26,
+          "end": 16.62,
+          "probability": 0.9671916365623474
+        },
+        {
+          "word": " that",
+          "start": 16.62,
+          "end": 16.86,
+          "probability": 0.9920392036437988
+        },
+        {
+          "word": " same",
+          "start": 16.86,
+          "end": 17.12,
+          "probability": 0.9918504357337952
+        },
+        {
+          "word": " answer",
+          "start": 17.12,
+          "end": 17.44,
+          "probability": 0.9884834885597229
+        },
+        {
+          "word": " in",
+          "start": 17.44,
+          "end": 17.66,
+          "probability": 0.9860650300979614
+        },
+        {
+          "word": " 6",
+          "start": 17.66,
+          "end": 17.88,
+          "probability": 0.5422561764717102
+        },
+        {
+          "word": " chunks.",
+          "start": 17.88,
+          "end": 18.1,
+          "probability": 0.9554790258407593
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

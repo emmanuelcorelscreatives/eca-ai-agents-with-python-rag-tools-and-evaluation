@@ -1,0 +1,104 @@
+{
+  "master_duration": 573.598,
+  "short_duration": 19.059,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the script answered, but it was not a service",
+      "start": 0.0,
+      "end": 24.313,
+      "duration": 24.313
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "start": 24.313,
+      "end": 71.979,
+      "duration": 47.666
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the script has no service contract",
+      "start": 71.979,
+      "end": 125.078,
+      "duration": 53.1
+    },
+    {
+      "id": "s04",
+      "title": "A service counter and a kitchen ticket",
+      "start": 125.078,
+      "end": 163.158,
+      "duration": 38.079
+    },
+    {
+      "id": "s05",
+      "title": "Design of the typed service",
+      "start": 163.158,
+      "end": 206.017,
+      "duration": 42.86
+    },
+    {
+      "id": "s06",
+      "title": "The typed models, line by line",
+      "start": 206.017,
+      "end": 248.25,
+      "duration": 42.233
+    },
+    {
+      "id": "s07",
+      "title": "The FastAPI routes, line by line",
+      "start": 248.25,
+      "end": 312.243,
+      "duration": 63.993
+    },
+    {
+      "id": "s08",
+      "title": "Reject an empty question and return a typed answer",
+      "start": 312.243,
+      "end": 360.875,
+      "duration": 48.633
+    },
+    {
+      "id": "s09",
+      "title": "Stream the answer in chunks",
+      "start": 360.875,
+      "end": 423.901,
+      "duration": 63.026
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "start": 423.901,
+      "end": 439.254,
+      "duration": 15.353
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks the service contract",
+      "start": 439.254,
+      "end": 484.674,
+      "duration": 45.42
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "start": 484.674,
+      "end": 529.78,
+      "duration": 45.106
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "start": 529.78,
+      "end": 563.679,
+      "duration": 33.9
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "start": 563.679,
+      "end": 573.599,
+      "duration": 9.919
+    }
+  ]
+}

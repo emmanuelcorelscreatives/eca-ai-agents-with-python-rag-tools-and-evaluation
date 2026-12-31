@@ -1,0 +1,76 @@
+{
+  "lesson": 43,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Cold open: the script answered, but it was not a service",
+      "text": "A refund script answers, can I get a refund after 45 days? It prints no, the window is 30 days. That answer is correct, but the script has no health check, no typed request, and no streaming response. Health check none. Typed request none. Streaming none. A correct answer is not enough when another program needs to call the agent as a service."
+    },
+    {
+      "id": "s02",
+      "title": "Welcome and where this lesson sits",
+      "text": "Welcome back. I am Emmanuel Corels, and this is lesson 43. Packaging the agent behind a typed FastAPI streaming service with health checks. This lesson opens stage 10, restricted pilot deployment and the end to end capstone. Lesson 42 finished stage 9 by blocking a prompt regression and returning a cached answer during an outage. Those checks protect the answer. They do not give another program a stable way to call the agent. This lesson puts the refund agent behind a typed FastAPI service, adds a health check, and streams the answer in chunks. The lab lives in the course repository, in stages, stage 10, lesson 43. Every file we open comes from that lesson folder."
+    },
+    {
+      "id": "s03",
+      "title": "Failure first: the script has no service contract",
+      "text": "Start with the script, then call the health check. The files are in stages, stage 10, lesson 43. First run the script. The command is uv run python dash m pilot api naive. Script answer, no, the window is 30 days. Health check none. Typed request none. Streaming none. The answer is right, but a caller cannot ask whether the service is ready, cannot rely on a typed question, and cannot receive the answer as it is produced. Now call the health check. The command is uv run python dash m pilot api demo, with case health. Get health. Status 200. Body, status ok, service refund agent. The demo calls the app through the FastAPI test client, so the request reaches the route without opening a network port."
+    },
+    {
+      "id": "s04",
+      "title": "A service counter and a kitchen ticket",
+      "text": "Think of a service counter. The script is a cook who answers out loud and walks away. The caller hears the answer, but there is no counter, no ticket, and no sign that says the kitchen is open. A health check is the sign on the counter. Status ok means the service is ready to take a question. A typed request is the order form. The question must be present, and it must not be empty. A streaming response is the kitchen sending the dish one part at a time, instead of waiting until every part is finished. The full answer is still no, the window is 30 days. Streaming changes how that answer arrives, not what the answer says."
+    },
+    {
+      "id": "s05",
+      "title": "Design of the typed service",
+      "text": "The design has five decisions. First, keep the refund answer in a small agent function, so the service and the script use the same rule. Second, define typed models for the question, the answer, and the health response. Third, add get health, which returns status ok and service refund agent. Fourth, add post ask, which rejects an empty question with status 422, and returns the answer with source refund agent when the question is valid. Fifth, add post ask stream, which yields the answer one word at a time. Lock the health check, the validation error, the typed answer, and the streamed chunks in pytest."
+    },
+    {
+      "id": "s06",
+      "title": "The typed models, line by line",
+      "text": "Open schemas dot py. Line 5 imports base model and field from pydantic. Line 8 defines ask request. Line 9 declares question as a string, and field min length 1 rejects an empty question. That is why an empty question returns status 422. Line 12 defines ask response. Line 13 declares answer as a string. Line 14 declares source as a string. Line 17 defines health response. Line 18 declares status as a string. Line 19 declares service as a string. These models are the contract. A caller knows which fields to send, and which fields come back."
+    },
+    {
+      "id": "s07",
+      "title": "The FastAPI routes, line by line",
+      "text": "Open app dot py. Line 5 imports FastAPI. Line 6 imports streaming response. Line 8 imports answer and answer words. Line 9 imports the three models. Line 11 creates the app, titled refund agent pilot. Line 14 marks the health route as get health, and sets the response model to health response. Line 15 defines health. Line 16 returns status ok and service refund agent. Line 19 marks post ask, and sets the response model to ask response. Line 20 defines ask, and receives body as ask request. Line 21 returns the answer and source refund agent. Line 24 marks post ask stream. Line 25 defines ask stream. Line 26 defines chunks. Line 27 loops over the words of the answer. Line 28 yields each word followed by a space. Line 30 returns a streaming response with media type text plain. The stream uses the same typed request, so an empty question is rejected there too."
+    },
+    {
+      "id": "s08",
+      "title": "Reject an empty question and return a typed answer",
+      "text": "Send an empty question. The command is uv run python dash m pilot api demo, with case invalid. Post ask. Question empty. Status 422. Error type, string too short. Error message, string should have at least 1 character. The typed model stopped the request before the agent answered. Now send the refund question. The command is uv run python dash m pilot api demo, with case ask. Post ask. Question, can I get a refund after 45 days? Status 200. Answer, no, the window is 30 days. Source, refund agent. The valid request passed the model, and the response matched ask response."
+    },
+    {
+      "id": "s09",
+      "title": "Stream the answer in chunks",
+      "text": "Now stream the same question. The command is uv run python dash m pilot api demo, with case stream. Post ask stream. Question, can I get a refund after 45 days? Status 200. Content type, text plain, charset utf 8. Chunk 1, no. Chunk 2, the. Chunk 3, window. Chunk 4, is. Chunk 5, 30. Chunk 6, days. Streamed, no, the window is 30 days. Each chunk is one word. Joined together, the chunks equal the typed answer. Open agent dot py. Line 6 defines answer. Line 7 lowercases the question and collapses spaces. Line 8 checks whether 45 is in the text. Line 9 returns no, the window is 30 days. Line 10 returns yes, within 30 days. Line 13 defines answer words. Line 14 splits that answer into words, which is why the stream has six chunks."
+    },
+    {
+      "id": "s10",
+      "title": "Pause and predict the pytest result",
+      "text": "Pause and predict. The next command runs pytest on the six service tests. Pause the video and predict how many tests pass, and whether an empty question is rejected with status 422. Then we will run it and read the result."
+    },
+    {
+      "id": "s11",
+      "title": "Pytest locks the service contract",
+      "text": "Run pytest. The command is uv run pytest dash q. Six tests passed. The first test checks that health returns status 200, status ok, and service refund agent. The second test checks that an empty question returns status 422. The third test checks that the typed ask returns no, the window is 30 days, with source refund agent. The fourth test checks that the stream returns more than one chunk, and that the joined chunks equal no, the window is 30 days. The fifth test checks that a missing question returns status 422. The sixth test checks that a question within 30 days returns yes, within 30 days. The downloadable commands guide lists the assertions line by line."
+    },
+    {
+      "id": "s12",
+      "title": "Production reality check",
+      "text": "Production reality check. A script can print the right answer and still be a poor service. A caller needs a health check before it sends traffic, a typed request before the agent runs, and a response shape it can trust. Streaming helps when the answer is long, because the caller can start reading before the whole answer is ready. This lab streams one word at a time, and the demo calls the routes in process through the test client. A real pilot would run the app with uvicorn, put a health check in front of the deployment, and decide whether the stream should be words, sentences, or server sent events. The contract stays the same: reject a bad question, return a typed answer, and keep the streamed text equal to that answer."
+    },
+    {
+      "id": "s13",
+      "title": "Recap",
+      "text": "Recap the lesson. The script printed no, the window is 30 days, but health check, typed request, and streaming were none. The health check returned status 200, status ok, and service refund agent. An empty question returned status 422, string too short. The typed ask returned status 200, answer no, the window is 30 days, and source refund agent. The stream returned six chunks, and the joined text was no, the window is 30 days. Pytest locked those results in six passing tests."
+    },
+    {
+      "id": "s14",
+      "title": "Outro",
+      "text": "Thanks for learning with us at the academy. In the next lesson, we add rate limits, circuit breakers, and graceful degradation around model and tool calls."
+    }
+  ]
+}

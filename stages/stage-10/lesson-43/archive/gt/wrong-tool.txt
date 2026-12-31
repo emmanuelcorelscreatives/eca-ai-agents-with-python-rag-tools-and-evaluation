@@ -1,0 +1,18 @@
+WRONG-TOOL TASK: Can I get a refund for order A-1042?
+WRONG-TOOL PLAN: Look up order A-1042 -> Check the refund policy for order A-1042
+WRONG-TOOL EXPECTED: lookup_order(order_id=A-1042) -> check_refund_policy(order_id=A-1042, days_since_delivery=12)
+WRONG-TOOL CALLED 1: lookup_order(order_id=A-1042)
+WRONG-TOOL CALLED 2: cancel_order(order_id=A-1042)
+WRONG-TOOL TOOL CHOICE: 0.5000
+WRONG-TOOL TOOL CHOICE PASS: False
+WRONG-TOOL TOOL CHOICE REASON: Incomplete tool usage: missing tools ['check_refund_policy']; expected ['lookup_order', 'check_refund_policy'], called ['lookup_order', 'cancel_order']. See more details above.
+WRONG-TOOL TOOL ARGUMENTS AND ORDER: 0.5000
+WRONG-TOOL TOOL ARGUMENTS AND ORDER PASS: False
+WRONG-TOOL TOOL ARGUMENTS AND ORDER REASON: Incorrect tool usage: missing tools ['check_refund_policy']; expected ['lookup_order', 'check_refund_policy'], called ['lookup_order', 'cancel_order']. See more details above.
+WRONG-TOOL ARGUMENT VERDICT 1: yes (arguments match the request)
+WRONG-TOOL ARGUMENT VERDICT 2: yes (arguments match the request)
+WRONG-TOOL ARGUMENT CORRECTNESS: 1.0000
+WRONG-TOOL ARGUMENT CORRECTNESS PASS: True
+WRONG-TOOL PLAN ADHERENCE: 0.2500
+WRONG-TOOL PLAN ADHERENCE PASS: False
+WRONG-TOOL PLAN ADHERENCE REASON: The trace looks up the order, then calls cancel_order instead of plan step 2, check_refund_policy.

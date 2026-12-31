@@ -1,0 +1,4 @@
+b10 using display :93
+output 0: size(3840, 2160) pos(0, 0)
+b10 window 3408x2200 at 216,-20 frames=489
+recorded b10 live frames=489

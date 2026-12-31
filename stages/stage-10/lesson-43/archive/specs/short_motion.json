@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 22,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Script Answer, No Service",
+      "accent": "Service",
+      "accent_color": "cyan",
+      "subtitle": "Health check, typed ask, and six streamed chunks"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:heart-pulse",
+      "color": "green",
+      "label": "Health OK",
+      "sublabel": "status ok, refund-agent",
+      "t_in": -1,
+      "x": 520,
+      "y": 560,
+      "w": 700,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:waves",
+      "color": "cyan",
+      "label": "Six Chunks",
+      "sublabel": "no, the window is 30 days",
+      "t_in": 6,
+      "x": 1440,
+      "y": 560,
+      "w": 720,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}

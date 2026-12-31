@@ -1,0 +1,736 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "The script printed the refund answer, but it had no health check and no typed request. The health check returned status ok. An empty question was rejected with status 422. The typed ask returned no, the window is 30 days. The stream sent that same answer in six chunks.",
+  "audio_path": "/workspace/ai-agents-2027/lesson43/audio/lesson43_short.wav",
+  "audio_duration": 21.259,
+  "ass_path": "/workspace/ai-agents-2027/lesson43/short_l43.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson43/short_l43.srt",
+  "alignment_stats": {
+    "total_auth_words": 49,
+    "exact_matches": 48,
+    "bracketed_matches": 1,
+    "interpolated": 0,
+    "exact_ratio": 0.9796,
+    "coverage_ratio": 1.0
+  },
+  "aligned_words": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.34,
+      "match": "exact"
+    },
+    {
+      "word": "script",
+      "start": 0.34,
+      "end": 0.64,
+      "match": "exact"
+    },
+    {
+      "word": "printed",
+      "start": 0.64,
+      "end": 0.96,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 0.96,
+      "end": 1.3,
+      "match": "exact"
+    },
+    {
+      "word": "refund",
+      "start": 1.3,
+      "end": 1.46,
+      "match": "exact"
+    },
+    {
+      "word": "answer,",
+      "start": 1.46,
+      "end": 1.96,
+      "match": "exact"
+    },
+    {
+      "word": "but",
+      "start": 2.6,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "it",
+      "start": 2.7,
+      "end": 2.82,
+      "match": "exact"
+    },
+    {
+      "word": "had",
+      "start": 2.82,
+      "end": 2.98,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 2.98,
+      "end": 3.22,
+      "match": "exact"
+    },
+    {
+      "word": "health",
+      "start": 3.22,
+      "end": 3.44,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 3.44,
+      "end": 3.68,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 3.68,
+      "end": 3.94,
+      "match": "exact"
+    },
+    {
+      "word": "no",
+      "start": 3.94,
+      "end": 4.12,
+      "match": "exact"
+    },
+    {
+      "word": "typed",
+      "start": 4.12,
+      "end": 4.32,
+      "match": "exact"
+    },
+    {
+      "word": "request.",
+      "start": 4.32,
+      "end": 4.7,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 5.8,
+      "end": 5.84,
+      "match": "exact"
+    },
+    {
+      "word": "health",
+      "start": 5.82,
+      "end": 6.0,
+      "match": "exact"
+    },
+    {
+      "word": "check",
+      "start": 6.0,
+      "end": 6.22,
+      "match": "exact"
+    },
+    {
+      "word": "returned",
+      "start": 6.22,
+      "end": 6.64,
+      "match": "exact"
+    },
+    {
+      "word": "status",
+      "start": 6.64,
+      "end": 6.88,
+      "match": "exact"
+    },
+    {
+      "word": "ok.",
+      "start": 6.88,
+      "end": 7.36,
+      "match": "exact"
+    },
+    {
+      "word": "An",
+      "start": 8.36,
+      "end": 8.4,
+      "match": "exact"
+    },
+    {
+      "word": "empty",
+      "start": 8.38,
+      "end": 8.56,
+      "match": "exact"
+    },
+    {
+      "word": "question",
+      "start": 8.56,
+      "end": 8.86,
+      "match": "exact"
+    },
+    {
+      "word": "was",
+      "start": 8.86,
+      "end": 9.22,
+      "match": "exact"
+    },
+    {
+      "word": "rejected",
+      "start": 9.22,
+      "end": 9.6,
+      "match": "exact"
+    },
+    {
+      "word": "with",
+      "start": 9.6,
+      "end": 9.98,
+      "match": "exact"
+    },
+    {
+      "word": "status",
+      "start": 9.98,
+      "end": 10.22,
+      "match": "exact"
+    },
+    {
+      "word": "422.",
+      "start": 10.22,
+      "end": 10.84,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 12.08,
+      "end": 12.2,
+      "match": "exact"
+    },
+    {
+      "word": "typed",
+      "start": 12.2,
+      "end": 12.4,
+      "match": "exact"
+    },
+    {
+      "word": "ask",
+      "start": 12.4,
+      "end": 12.76,
+      "match": "exact"
+    },
+    {
+      "word": "returned",
+      "start": 12.76,
+      "end": 13.04,
+      "match": "bracketed"
+    },
+    {
+      "word": "no,",
+      "start": 13.04,
+      "end": 13.48,
+      "match": "exact"
+    },
+    {
+      "word": "the",
+      "start": 13.98,
+      "end": 14.08,
+      "match": "exact"
+    },
+    {
+      "word": "window",
+      "start": 14.08,
+      "end": 14.28,
+      "match": "exact"
+    },
+    {
+      "word": "is",
+      "start": 14.28,
+      "end": 14.52,
+      "match": "exact"
+    },
+    {
+      "word": "30",
+      "start": 14.52,
+      "end": 14.7,
+      "match": "exact"
+    },
+    {
+      "word": "days.",
+      "start": 14.7,
+      "end": 15.04,
+      "match": "exact"
+    },
+    {
+      "word": "The",
+      "start": 16.02,
+      "end": 16.06,
+      "match": "exact"
+    },
+    {
+      "word": "stream",
+      "start": 16.04,
+      "end": 16.26,
+      "match": "exact"
+    },
+    {
+      "word": "sent",
+      "start": 16.26,
+      "end": 16.6,
+      "match": "exact"
+    },
+    {
+      "word": "that",
+      "start": 16.6,
+      "end": 16.86,
+      "match": "exact"
+    },
+    {
+      "word": "same",
+      "start": 16.86,
+      "end": 17.12,
+      "match": "exact"
+    },
+    {
+      "word": "answer",
+      "start": 17.12,
+      "end": 17.44,
+      "match": "exact"
+    },
+    {
+      "word": "in",
+      "start": 17.44,
+      "end": 17.66,
+      "match": "exact"
+    },
+    {
+      "word": "six",
+      "start": 17.66,
+      "end": 17.92,
+      "match": "exact"
+    },
+    {
+      "word": "chunks.",
+      "start": 17.92,
+      "end": 18.1,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.3,
+      "text": "The script printed the",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.34,
+          "match": "exact"
+        },
+        {
+          "word": "script",
+          "start": 0.34,
+          "end": 0.64,
+          "match": "exact"
+        },
+        {
+          "word": "printed",
+          "start": 0.64,
+          "end": 0.96,
+          "match": "exact"
+        },
+        {
+          "word": "the",
+          "start": 0.96,
+          "end": 1.3,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.3,
+      "end": 1.96,
+      "text": "refund answer,",
+      "words": [
+        {
+          "word": "refund",
+          "start": 1.3,
+          "end": 1.46,
+          "match": "exact"
+        },
+        {
+          "word": "answer,",
+          "start": 1.46,
+          "end": 1.96,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.6,
+      "end": 3.44,
+      "text": "but it had no health",
+      "words": [
+        {
+          "word": "but",
+          "start": 2.6,
+          "end": 2.7,
+          "match": "exact"
+        },
+        {
+          "word": "it",
+          "start": 2.7,
+          "end": 2.82,
+          "match": "exact"
+        },
+        {
+          "word": "had",
+          "start": 2.82,
+          "end": 2.98,
+          "match": "exact"
+        },
+        {
+          "word": "no",
+          "start": 2.98,
+          "end": 3.22,
+          "match": "exact"
+        },
+        {
+          "word": "health",
+          "start": 3.22,
+          "end": 3.44,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 3.44,
+      "end": 4.32,
+      "text": "check and no typed",
+      "words": [
+        {
+          "word": "check",
+          "start": 3.44,
+          "end": 3.68,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 3.68,
+          "end": 3.94,
+          "match": "exact"
+        },
+        {
+          "word": "no",
+          "start": 3.94,
+          "end": 4.12,
+          "match": "exact"
+        },
+        {
+          "word": "typed",
+          "start": 4.12,
+          "end": 4.32,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 4.32,
+      "end": 4.7,
+      "text": "request.",
+      "words": [
+        {
+          "word": "request.",
+          "start": 4.32,
+          "end": 4.7,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 5.8,
+      "end": 6.22,
+      "text": "The health check",
+      "words": [
+        {
+          "word": "The",
+          "start": 5.8,
+          "end": 5.84,
+          "match": "exact"
+        },
+        {
+          "word": "health",
+          "start": 5.82,
+          "end": 6.0,
+          "match": "exact"
+        },
+        {
+          "word": "check",
+          "start": 6.0,
+          "end": 6.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 6.22,
+      "end": 7.36,
+      "text": "returned status ok.",
+      "words": [
+        {
+          "word": "returned",
+          "start": 6.22,
+          "end": 6.64,
+          "match": "exact"
+        },
+        {
+          "word": "status",
+          "start": 6.64,
+          "end": 6.88,
+          "match": "exact"
+        },
+        {
+          "word": "ok.",
+          "start": 6.88,
+          "end": 7.36,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 8.36,
+      "end": 9.22,
+      "text": "An empty question was",
+      "words": [
+        {
+          "word": "An",
+          "start": 8.36,
+          "end": 8.4,
+          "match": "exact"
+        },
+        {
+          "word": "empty",
+          "start": 8.38,
+          "end": 8.56,
+          "match": "exact"
+        },
+        {
+          "word": "question",
+          "start": 8.56,
+          "end": 8.86,
+          "match": "exact"
+        },
+        {
+          "word": "was",
+          "start": 8.86,
+          "end": 9.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 9.22,
+      "end": 10.22,
+      "text": "rejected with status",
+      "words": [
+        {
+          "word": "rejected",
+          "start": 9.22,
+          "end": 9.6,
+          "match": "exact"
+        },
+        {
+          "word": "with",
+          "start": 9.6,
+          "end": 9.98,
+          "match": "exact"
+        },
+        {
+          "word": "status",
+          "start": 9.98,
+          "end": 10.22,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 10.22,
+      "end": 10.84,
+      "text": "422.",
+      "words": [
+        {
+          "word": "422.",
+          "start": 10.22,
+          "end": 10.84,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 12.08,
+      "end": 13.04,
+      "text": "The typed ask returned",
+      "words": [
+        {
+          "word": "The",
+          "start": 12.08,
+          "end": 12.2,
+          "match": "exact"
+        },
+        {
+          "word": "typed",
+          "start": 12.2,
+          "end": 12.4,
+          "match": "exact"
+        },
+        {
+          "word": "ask",
+          "start": 12.4,
+          "end": 12.76,
+          "match": "exact"
+        },
+        {
+          "word": "returned",
+          "start": 12.76,
+          "end": 13.04,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 13.04,
+      "end": 13.48,
+      "text": "no,",
+      "words": [
+        {
+          "word": "no,",
+          "start": 13.04,
+          "end": 13.48,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 13.98,
+      "end": 15.04,
+      "text": "the window is 30 days.",
+      "words": [
+        {
+          "word": "the",
+          "start": 13.98,
+          "end": 14.08,
+          "match": "exact"
+        },
+        {
+          "word": "window",
+          "start": 14.08,
+          "end": 14.28,
+          "match": "exact"
+        },
+        {
+          "word": "is",
+          "start": 14.28,
+          "end": 14.52,
+          "match": "exact"
+        },
+        {
+          "word": "30",
+          "start": 14.52,
+          "end": 14.7,
+          "match": "exact"
+        },
+        {
+          "word": "days.",
+          "start": 14.7,
+          "end": 15.04,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 16.02,
+      "end": 16.86,
+      "text": "The stream sent that",
+      "words": [
+        {
+          "word": "The",
+          "start": 16.02,
+          "end": 16.06,
+          "match": "exact"
+        },
+        {
+          "word": "stream",
+          "start": 16.04,
+          "end": 16.26,
+          "match": "exact"
+        },
+        {
+          "word": "sent",
+          "start": 16.26,
+          "end": 16.6,
+          "match": "exact"
+        },
+        {
+          "word": "that",
+          "start": 16.6,
+          "end": 16.86,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 16.86,
+      "end": 17.92,
+      "text": "same answer in six",
+      "words": [
+        {
+          "word": "same",
+          "start": 16.86,
+          "end": 17.12,
+          "match": "exact"
+        },
+        {
+          "word": "answer",
+          "start": 17.12,
+          "end": 17.44,
+          "match": "exact"
+        },
+        {
+          "word": "in",
+          "start": 17.44,
+          "end": 17.66,
+          "match": "exact"
+        },
+        {
+          "word": "six",
+          "start": 17.66,
+          "end": 17.92,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 17.92,
+      "end": 18.12,
+      "text": "chunks.",
+      "words": [
+        {
+          "word": "chunks.",
+          "start": 17.92,
+          "end": 18.1,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}
