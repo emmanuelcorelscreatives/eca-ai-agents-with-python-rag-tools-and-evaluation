@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 41,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Production Reality Check",
+      "accent": "Production",
+      "accent_color": "cyan",
+      "subtitle": "Real embeddings, live databases, auth, and tool scopes"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:database",
+      "color": "cyan",
+      "label": "Real Embeddings",
+      "sublabel": "Vector DB + BM25 search index",
+      "t_in": -1,
+      "x": 430,
+      "y": 360,
+      "w": 740,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:server",
+      "color": "green",
+      "label": "Live APIs",
+      "sublabel": "Order DB + real ticketing API",
+      "t_in": 9,
+      "x": 1490,
+      "y": 360,
+      "w": 720,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:shield-check",
+      "color": "orange",
+      "label": "API Hardening",
+      "sublabel": "Auth, rate limits, idempotency",
+      "t_in": 19,
+      "x": 430,
+      "y": 760,
+      "w": 740,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:lock",
+      "color": "cyan",
+      "label": "Least Privilege",
+      "sublabel": "Schema validation on every tool",
+      "t_in": 29,
+      "x": 1490,
+      "y": 760,
+      "w": 740,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "green",
+      "t_in": 9.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 19.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 29.2
+    }
+  ]
+}

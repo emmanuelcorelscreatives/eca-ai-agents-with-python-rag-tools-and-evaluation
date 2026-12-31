@@ -1,0 +1,4 @@
+b12 using display :94
+output 0: size(3840, 2160) pos(0, 0)
+b12 window 3408x2200 at 216,-20 frames=667
+recorded b12 live frames=667

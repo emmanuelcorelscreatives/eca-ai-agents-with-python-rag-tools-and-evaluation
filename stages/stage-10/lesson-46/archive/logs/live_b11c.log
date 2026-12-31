@@ -1,0 +1,4 @@
+b11c using display :95
+output 0: size(3840, 2160) pos(0, 0)
+b11c window 3408x2200 at 216,-20 frames=574
+recorded b11c live frames=574

@@ -1,0 +1,83 @@
+{
+  "lesson": 46,
+  "voice_id": "yw448gjhxhdz",
+  "scenes": [
+    {
+      "id": "s01",
+      "text": "A customer writes in: my broken laptop from order ORD 8821 arrived cracked, can I get money back? A plain keyword search misses the refund policy completely because the customer said money back instead of refund. Worse, the naive script has no MCP server, so it cannot verify order ORD 8821 and cannot open a replacement ticket. A real help-desk agent needs both retrieval and tools working together.",
+      "title": "Why Plain Keyword Search Breaks Help-Desk Agents"
+    },
+    {
+      "id": "s02",
+      "text": "Welcome back. I am Emmanuel Corels, and this is Lesson 46: Capstone Part 1, assembling the help-desk agent with Hybrid RAG and an MCP server. Across earlier stages, we built Hybrid RAG with BM25 and vector fusion, and we built typed JSON-RPC 2.0 MCP servers. Today we wire those pieces into one working FastAPI help-desk agent. It retrieves grounded policies with Reciprocal Rank Fusion, exposes three tools over MCP, looks up real order records, opens high-priority tickets only when escalation terms appear, and skips tickets for simple policy questions. The lab lives in the course repository under stages, stage 10, lesson 46.",
+      "title": "Lesson 46 Overview: Capstone Part 1 (Hybrid RAG + MCP)"
+    },
+    {
+      "id": "s03",
+      "text": "Start with the naive baseline. Run uv run python dash m capstone helpdesk dot naive. The question asks about a broken laptop from order ORD 8821 and asks for money back. Keyword matches return only POL 204 and POL 518. It completely misses POL 101, the return and refund window policy, because the exact word refund never appeared. Order lookup says unavailable with no MCP server, and ticket created says none with no MCP tool. That is the gap our capstone closes.",
+      "title": "Running the Naive Baseline"
+    },
+    {
+      "id": "s04",
+      "text": "Think of a well-run airport help desk. Behind the counter sit two resources: a two-way policy binder and a live operations terminal. The binder has an alphabetical index for exact policy codes like POL 204, and a topic guide for everyday wording like money back or broken screen. That is Hybrid RAG combining BM25 lexical search with semantic vector search through Reciprocal Rank Fusion. Next to the binder sits the operations terminal with three clearly labeled buttons: search knowledge base, look up order, and create ticket. That terminal is our JSON-RPC 2.0 MCP server. The agent sits in front, reads the customer's message, checks the order when an ID appears, pulls grounded policies, and presses create ticket only when an escalation is genuinely needed.",
+      "title": "Mental Model: Airport Help Desk Binder & Operations Terminal"
+    },
+    {
+      "id": "s05",
+      "text": "Our capstone architecture follows five deliberate decisions. First, keep five grounded company policies and three deterministic orders in kb dot py so every citation and order check is reproducible. Second, combine BM25 lexical ranking and semantic concept cosine ranking via Reciprocal Rank Fusion in hybrid rag dot py. Third, wrap search kb, lookup order, and create ticket behind a JSON-RPC 2.0 MCPServer in mcp server dot py with clean error codes for unknown methods or tools. Fourth, orchestrate tool calls in agent dot py and expose health, mcp, and helpdesk ask routes in app dot py. Fifth, lock all six behaviors with pytest.",
+      "title": "Five Capstone Architecture Decisions"
+    },
+    {
+      "id": "s06",
+      "text": "Open hybrid rag dot py starting at line 28. Line 28 defines tokenize, pulling lowercase alphanumeric tokens including hyphenated policy codes like POL 204. Line 32 defines bm25 scores, computing inverse document frequency and length-normalized term frequency so exact policy codes and technical terms rank high. Line 51 defines embed, mapping query and document tokens across five domain concepts: refund, damage, shipping, billing, and warranty, then normalizing to unit length. Line 58 defines vector scores using cosine similarity so money back matches refund and broken matches damaged. Line 66 defines hybrid search. Lines 67 through 71 rank every document by BM25 and by vector score separately. Line 75 fuses both ranks using Reciprocal Rank Fusion, one over 60 plus BM25 rank plus one over 60 plus vector rank, and line 78 returns the top k SearchHit results.",
+      "title": "Walkthrough: hybrid_rag.py (BM25 + Cosine + RRF)"
+    },
+    {
+      "id": "s07",
+      "text": "Now open mcp server dot py starting at line 24. Line 24 defines MCPServer with an in-memory tickets list. Line 28 defines handle rpc, reading the JSON-RPC request ID, method, and params. Line 32 handles tools slash list, returning our three tool specifications: search kb, lookup order, and create ticket, each with its description and input schema. Line 34 rejects any other unknown method with standard JSON-RPC error code minus 32601. Line 38 handles search kb by calling hybrid search and returning serialized hits. Line 41 handles lookup order by uppercasing the order ID and checking ORDERS. Line 45 handles create ticket, generating sequential IDs starting at TKT 1001 and storing the open ticket. Line 56 rejects any unknown tool name with error code minus 32602.",
+      "title": "Walkthrough: mcp_server.py (JSON-RPC 2.0 Tools)"
+    },
+    {
+      "id": "s08",
+      "text": "Open agent dot py starting at line 16. HelpDeskAgent takes an MCPServer in its constructor. Line 20 defines call tool, a small helper that wraps every tool invocation in a valid JSON-RPC 2.0 tools slash call envelope so the agent never bypasses MCP. Line 29 defines handle. Line 32 runs a regular expression for ORD followed by digits. When an order ID is present, lines 34 through 37 record lookup order in tool calls and fetch the order record. Line 39 always calls search kb with top k set to two and extracts the cited document IDs on line 42. Line 45 checks whether any escalation term such as damaged, broken, cracked, missing, or duplicate appears in the question. Only when it does, lines 46 through 49 call create ticket with high priority. Finally, lines 51 through 56 assemble the grounded answer with the order summary, policy citation, and ticket ID.",
+      "title": "Walkthrough: agent.py (MCP Tool Orchestration)"
+    },
+    {
+      "id": "s09",
+      "text": "Now open app dot py to see how FastAPI wires everything together. Lines 8 through 17 define typed Pydantic models for AskRequest and AskResponse. Line 20 defines create app, instantiating one MCPServer and one HelpDeskAgent. Line 25 exposes GET slash health, returning status ok and listing all three capstone components. Line 29 exposes POST slash mcp so external MCP clients can call tools slash list and tools slash call directly over HTTP. Line 33 exposes POST slash helpdesk slash ask, delegating to agent dot handle and returning the typed AskResponse with answer, citations, tool calls, and ticket ID.",
+      "title": "Walkthrough: app.py (FastAPI Routes)"
+    },
+    {
+      "id": "s10",
+      "text": "Run the Hybrid RAG demo first. The command is uv run python dash m capstone helpdesk dot demo with case rag. The query is broken laptop money back. BM25 ranks POL 204 first because laptop appears verbatim, while vector cosine ranks POL 101 first because money back maps to the refund concept. Reciprocal Rank Fusion combines both signals and returns POL 101 and POL 204 as the top two hits with an identical fused score of 0.032522. Next run case mcp. POST slash mcp with tools slash list returns all three tools: search kb, lookup order, and create ticket. Then tools slash call for lookup order on ORD 8821 returns Nadia Okafor's ProBook 14 Laptop at 1299 dollars with status delivered.",
+      "title": "Live Demo: Hybrid RAG & MCP Server"
+    },
+    {
+      "id": "s11",
+      "text": "Now run the full agent on both paths. First, uv run python dash m capstone helpdesk dot demo with case agent. For the cracked laptop on ORD 8821, status is 200. Tool calls show the exact ordered trace: lookup order ORD 8821, search kb, and create ticket ORD 8821 with high priority. Citations return POL 204 and POL 101, and ticket ID is TKT 1001. Second, run case policy for the simple question: what is your refund window? Status is 200, tool calls contain only search kb, citations lead with POL 101, and ticket ID is None. The agent escalates damaged orders and stays quiet on routine policy lookups.",
+      "title": "Live Demo: Escalation Ticket vs. Policy-Only Path"
+    },
+    {
+      "id": "s12",
+      "text": "Pause and predict the next command. It runs pytest on the six tests in tests slash test capstone helpdesk dot py. Pause the video and predict how many tests pass and what JSON-RPC error code the MCP server returns when a caller requests an unknown tool named delete db. Then we will run pytest and inspect the suite.",
+      "title": "Pause & Predict: Six Pytest Guarantees"
+    },
+    {
+      "id": "s13",
+      "text": "Run uv run pytest dash q. Six tests pass in under half a second. The first test verifies Hybrid RAG retrieves both POL 204 and POL 101 for broken laptop money back. The second checks that tools slash list exposes search kb, lookup order, and create ticket. The third verifies lookup order on ORD 8821 and confirms an unknown tool named delete db returns JSON-RPC error code minus 32602. The fourth confirms a damaged order calls all three tools and opens TKT 1001. The fifth confirms a simple refund question calls only search kb with no ticket. The sixth checks GET slash health returns status ok.",
+      "title": "Running Pytest & Reviewing Assertions"
+    },
+    {
+      "id": "s14",
+      "text": "Production reality check. In this capstone part one lab, we use an in-memory knowledge base, concept vectors, and a local order dictionary so every run is fast and deterministic. In production, swap the concept embedder for a real embedding model backed by a vector database plus BM25 index, back lookup order and create ticket with your real order database and ticketing API, and enforce authentication, rate limits, and idempotency keys on POST slash mcp and POST slash helpdesk slash ask. Never let an agent call destructive tools without schema validation and least-privilege scopes.",
+      "title": "Production Reality Check"
+    },
+    {
+      "id": "s15",
+      "text": "Recap the lesson. Plain keyword search missed the refund policy on money back and had no way to look up orders or open tickets. Hybrid RAG with BM25, semantic vectors, and Reciprocal Rank Fusion retrieved both POL 101 and POL 204. Our JSON-RPC 2.0 MCP server exposed search kb, lookup order, and create ticket with clean error handling. HelpDeskAgent orchestrated all three tools for damaged order ORD 8821, opened TKT 1001, and skipped ticket creation for simple policy questions. Pytest locked all six guarantees. Thanks for learning with us at the academy. In the next lesson, Capstone Part 2, we add memory, guardrails, and an automated evaluation harness to this help-desk agent.",
+      "title": "Recap & Capstone Part 2 Preview"
+    }
+  ],
+  "title": "Capstone Part 1 \u2014 Assemble the Help-Desk Agent: Hybrid RAG + MCP Server",
+  "short": "Plain keyword search misses money back and cannot open tickets. Combine BM25 and semantic vectors with Reciprocal Rank Fusion, then wire search kb, lookup order, and create ticket over a JSON-RPC MCP server. Now your FastAPI help-desk agent checks order ORD 8821, cites POL 204, and opens ticket TKT 1001 automatically."
+}

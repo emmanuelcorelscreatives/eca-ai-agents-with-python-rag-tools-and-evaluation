@@ -1,0 +1,107 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 47,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Lesson 46: Capstone Help-Desk Agent",
+      "accent": "Capstone",
+      "accent_color": "cyan",
+      "subtitle": "Integrate Hybrid RAG and a JSON-RPC 2.0 MCP server"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:search",
+      "color": "cyan",
+      "label": "Hybrid RAG",
+      "sublabel": "BM25 + vector cosine via RRF",
+      "t_in": -1,
+      "x": 380,
+      "y": 360,
+      "w": 660,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:server",
+      "color": "orange",
+      "label": "MCP Server",
+      "sublabel": "search_kb, lookup_order, create_ticket",
+      "t_in": 9,
+      "x": 1060,
+      "y": 360,
+      "w": 680,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:cpu",
+      "color": "green",
+      "label": "HelpDeskAgent",
+      "sublabel": "Checks ORD IDs & cites policies",
+      "t_in": 18,
+      "x": 1680,
+      "y": 360,
+      "w": 560,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:bell",
+      "color": "orange",
+      "label": "High-Priority Ticket",
+      "sublabel": "Opens TKT-1001 on escalations",
+      "t_in": 27,
+      "x": 640,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "e",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "Routine Lookups",
+      "sublabel": "Skips tickets for simple policies",
+      "t_in": 35,
+      "x": 1380,
+      "y": 760,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "orange",
+      "t_in": 9.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "straight",
+      "color": "green",
+      "t_in": 18.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 27.2
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 35.2
+    }
+  ]
+}

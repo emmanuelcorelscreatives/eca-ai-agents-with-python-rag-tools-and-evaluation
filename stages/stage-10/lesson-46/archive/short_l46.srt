@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:01,180
+Plain keyword search
+
+2
+00:00:01,180 --> 00:00:02,700
+misses money back and
+
+3
+00:00:02,700 --> 00:00:03,620
+cannot open tickets.
+
+4
+00:00:04,400 --> 00:00:05,735
+Combine BM25 and
+
+5
+00:00:05,735 --> 00:00:06,380
+semantic vectors with
+
+6
+00:00:06,380 --> 00:00:07,600
+Reciprocal Rank Fusion,
+
+7
+00:00:08,420 --> 00:00:09,380
+then wire search kb,
+
+8
+00:00:10,060 --> 00:00:10,760
+lookup order,
+
+9
+00:00:10,760 --> 00:00:12,460
+and create ticket over a
+
+10
+00:00:12,460 --> 00:00:14,200
+JSON-RPC MCP server.
+
+11
+00:00:15,320 --> 00:00:16,160
+Now your FastAPI
+
+12
+00:00:16,160 --> 00:00:17,500
+help-desk agent checks
+
+13
+00:00:17,500 --> 00:00:19,747
+order ORD 8821,
+
+14
+00:00:19,747 --> 00:00:21,680
+cites POL 204,
+
+15
+00:00:22,600 --> 00:00:23,940
+and opens ticket TKT
+
+16
+00:00:23,940 --> 00:00:25,740
+1001 automatically.

@@ -1,0 +1,33 @@
+{
+  "lesson": 46,
+  "youtube_4k": {
+    "title": "Capstone Part 1: Help-Desk Agent with Hybrid RAG & MCP Server (2027) | Lesson 46",
+    "url": "https://youtu.be/2gaf1rDUM48",
+    "visibility": "members",
+    "video_processing": "published",
+    "custom_thumbnail": "pending (YouTube daily limit; saved in /workspace/ai-agents-2027/thumb-pending/lesson46/)"
+  },
+  "youtube_short": {
+    "title": "Build a Help-Desk AI Agent with Hybrid RAG & MCP Server in Python (2027) #shorts",
+    "url": "https://youtube.com/shorts/30rVWJRHres",
+    "visibility": "public",
+    "custom_thumbnail": "pending (YouTube daily limit; saved in /workspace/ai-agents-2027/thumb-pending/lesson46/)"
+  },
+  "udemy": {
+    "course_id": "7534773",
+    "section": 10,
+    "section_title": "Stage 10: Restricted Pilot Deployment & End-to-End Capstone (2027)",
+    "lecture": 46,
+    "title": "Lesson 46: Capstone Part 1 — Help-Desk Agent with Hybrid RAG & MCP (2027)",
+    "resources": [
+      "Lesson_46_Cheat_Sheet.pdf",
+      "captions"
+    ],
+    "course_status": "draft",
+    "video_processing": "processing"
+  },
+  "tiktok": {
+    "status": "pending",
+    "reason": "Pending a public learner-facing Udemy link"
+  }
+}

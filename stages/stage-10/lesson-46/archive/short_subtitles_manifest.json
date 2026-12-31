@@ -1,0 +1,760 @@
+{
+  "schema": "eca_authoritative_short_subtitles_v1",
+  "authoritative_text": "Plain keyword search misses money back and cannot open tickets. Combine BM25 and semantic vectors with Reciprocal Rank Fusion, then wire search kb, lookup order, and create ticket over a JSON-RPC MCP server. Now your FastAPI help-desk agent checks order ORD 8821, cites POL 204, and opens ticket TKT 1001 automatically.",
+  "audio_path": "/workspace/ai-agents-2027/lesson46/audio/lesson46_short.wav",
+  "audio_duration": 26.739,
+  "ass_path": "/workspace/ai-agents-2027/lesson46/short_l46.ass",
+  "srt_path": "/workspace/ai-agents-2027/lesson46/short_l46.srt",
+  "alignment_stats": {
+    "total_auth_words": 51,
+    "exact_matches": 42,
+    "bracketed_matches": 6,
+    "interpolated": 3,
+    "exact_ratio": 0.8235,
+    "coverage_ratio": 0.9412
+  },
+  "aligned_words": [
+    {
+      "word": "Plain",
+      "start": 0.0,
+      "end": 0.42,
+      "match": "exact"
+    },
+    {
+      "word": "keyword",
+      "start": 0.42,
+      "end": 0.76,
+      "match": "exact"
+    },
+    {
+      "word": "search",
+      "start": 0.76,
+      "end": 1.18,
+      "match": "exact"
+    },
+    {
+      "word": "misses",
+      "start": 1.18,
+      "end": 1.64,
+      "match": "exact"
+    },
+    {
+      "word": "money",
+      "start": 1.64,
+      "end": 1.98,
+      "match": "exact"
+    },
+    {
+      "word": "back",
+      "start": 1.98,
+      "end": 2.32,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 2.32,
+      "end": 2.7,
+      "match": "exact"
+    },
+    {
+      "word": "cannot",
+      "start": 2.7,
+      "end": 2.9,
+      "match": "exact"
+    },
+    {
+      "word": "open",
+      "start": 2.9,
+      "end": 3.34,
+      "match": "exact"
+    },
+    {
+      "word": "tickets.",
+      "start": 3.34,
+      "end": 3.62,
+      "match": "exact"
+    },
+    {
+      "word": "Combine",
+      "start": 4.4,
+      "end": 4.84,
+      "match": "exact"
+    },
+    {
+      "word": "BM25",
+      "start": 4.84,
+      "end": 5.66,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 5.66,
+      "end": 5.735,
+      "match": "interpolated"
+    },
+    {
+      "word": "semantic",
+      "start": 5.735,
+      "end": 5.935,
+      "match": "interpolated"
+    },
+    {
+      "word": "vectors",
+      "start": 5.935,
+      "end": 6.11,
+      "match": "interpolated"
+    },
+    {
+      "word": "with",
+      "start": 6.11,
+      "end": 6.38,
+      "match": "exact"
+    },
+    {
+      "word": "Reciprocal",
+      "start": 6.38,
+      "end": 6.78,
+      "match": "exact"
+    },
+    {
+      "word": "Rank",
+      "start": 6.78,
+      "end": 7.24,
+      "match": "exact"
+    },
+    {
+      "word": "Fusion,",
+      "start": 7.24,
+      "end": 7.6,
+      "match": "exact"
+    },
+    {
+      "word": "then",
+      "start": 8.42,
+      "end": 8.5,
+      "match": "exact"
+    },
+    {
+      "word": "wire",
+      "start": 8.5,
+      "end": 8.74,
+      "match": "exact"
+    },
+    {
+      "word": "search",
+      "start": 8.74,
+      "end": 9.12,
+      "match": "exact"
+    },
+    {
+      "word": "kb,",
+      "start": 9.12,
+      "end": 9.38,
+      "match": "exact"
+    },
+    {
+      "word": "lookup",
+      "start": 10.06,
+      "end": 10.52,
+      "match": "bracketed"
+    },
+    {
+      "word": "order,",
+      "start": 10.52,
+      "end": 10.76,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 10.76,
+      "end": 11.28,
+      "match": "exact"
+    },
+    {
+      "word": "create",
+      "start": 11.28,
+      "end": 11.58,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 11.58,
+      "end": 11.84,
+      "match": "exact"
+    },
+    {
+      "word": "over",
+      "start": 11.84,
+      "end": 12.3,
+      "match": "exact"
+    },
+    {
+      "word": "a",
+      "start": 12.3,
+      "end": 12.46,
+      "match": "exact"
+    },
+    {
+      "word": "JSON-RPC",
+      "start": 12.46,
+      "end": 13.26,
+      "match": "exact"
+    },
+    {
+      "word": "MCP",
+      "start": 13.26,
+      "end": 13.8,
+      "match": "exact"
+    },
+    {
+      "word": "server.",
+      "start": 13.8,
+      "end": 14.2,
+      "match": "exact"
+    },
+    {
+      "word": "Now",
+      "start": 15.32,
+      "end": 15.36,
+      "match": "exact"
+    },
+    {
+      "word": "your",
+      "start": 15.36,
+      "end": 15.56,
+      "match": "exact"
+    },
+    {
+      "word": "FastAPI",
+      "start": 15.56,
+      "end": 16.16,
+      "match": "bracketed"
+    },
+    {
+      "word": "help-desk",
+      "start": 16.16,
+      "end": 16.7,
+      "match": "exact"
+    },
+    {
+      "word": "agent",
+      "start": 16.7,
+      "end": 17.22,
+      "match": "exact"
+    },
+    {
+      "word": "checks",
+      "start": 17.22,
+      "end": 17.5,
+      "match": "exact"
+    },
+    {
+      "word": "order",
+      "start": 17.5,
+      "end": 17.94,
+      "match": "exact"
+    },
+    {
+      "word": "ORD",
+      "start": 17.94,
+      "end": 18.58,
+      "match": "exact"
+    },
+    {
+      "word": "8821,",
+      "start": 18.96,
+      "end": 19.747,
+      "match": "bracketed"
+    },
+    {
+      "word": "cites",
+      "start": 19.747,
+      "end": 20.73,
+      "match": "bracketed"
+    },
+    {
+      "word": "POL",
+      "start": 20.73,
+      "end": 21.32,
+      "match": "bracketed"
+    },
+    {
+      "word": "204,",
+      "start": 21.32,
+      "end": 21.68,
+      "match": "exact"
+    },
+    {
+      "word": "and",
+      "start": 22.6,
+      "end": 22.82,
+      "match": "exact"
+    },
+    {
+      "word": "opens",
+      "start": 22.82,
+      "end": 23.08,
+      "match": "exact"
+    },
+    {
+      "word": "ticket",
+      "start": 23.08,
+      "end": 23.4,
+      "match": "exact"
+    },
+    {
+      "word": "TKT",
+      "start": 23.4,
+      "end": 23.94,
+      "match": "exact"
+    },
+    {
+      "word": "1001",
+      "start": 23.94,
+      "end": 24.52,
+      "match": "bracketed"
+    },
+    {
+      "word": "automatically.",
+      "start": 24.52,
+      "end": 25.74,
+      "match": "exact"
+    }
+  ],
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 1.18,
+      "text": "Plain keyword search",
+      "words": [
+        {
+          "word": "Plain",
+          "start": 0.0,
+          "end": 0.42,
+          "match": "exact"
+        },
+        {
+          "word": "keyword",
+          "start": 0.42,
+          "end": 0.76,
+          "match": "exact"
+        },
+        {
+          "word": "search",
+          "start": 0.76,
+          "end": 1.18,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 1.18,
+      "end": 2.7,
+      "text": "misses money back and",
+      "words": [
+        {
+          "word": "misses",
+          "start": 1.18,
+          "end": 1.64,
+          "match": "exact"
+        },
+        {
+          "word": "money",
+          "start": 1.64,
+          "end": 1.98,
+          "match": "exact"
+        },
+        {
+          "word": "back",
+          "start": 1.98,
+          "end": 2.32,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 2.32,
+          "end": 2.7,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 2.7,
+      "end": 3.62,
+      "text": "cannot open tickets.",
+      "words": [
+        {
+          "word": "cannot",
+          "start": 2.7,
+          "end": 2.9,
+          "match": "exact"
+        },
+        {
+          "word": "open",
+          "start": 2.9,
+          "end": 3.34,
+          "match": "exact"
+        },
+        {
+          "word": "tickets.",
+          "start": 3.34,
+          "end": 3.62,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 4.4,
+      "end": 5.735,
+      "text": "Combine BM25 and",
+      "words": [
+        {
+          "word": "Combine",
+          "start": 4.4,
+          "end": 4.84,
+          "match": "exact"
+        },
+        {
+          "word": "BM25",
+          "start": 4.84,
+          "end": 5.66,
+          "match": "exact"
+        },
+        {
+          "word": "and",
+          "start": 5.66,
+          "end": 5.735,
+          "match": "interpolated"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 5.735,
+      "end": 6.38,
+      "text": "semantic vectors with",
+      "words": [
+        {
+          "word": "semantic",
+          "start": 5.735,
+          "end": 5.935,
+          "match": "interpolated"
+        },
+        {
+          "word": "vectors",
+          "start": 5.935,
+          "end": 6.11,
+          "match": "interpolated"
+        },
+        {
+          "word": "with",
+          "start": 6.11,
+          "end": 6.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "start": 6.38,
+      "end": 7.6,
+      "text": "Reciprocal Rank Fusion,",
+      "words": [
+        {
+          "word": "Reciprocal",
+          "start": 6.38,
+          "end": 6.78,
+          "match": "exact"
+        },
+        {
+          "word": "Rank",
+          "start": 6.78,
+          "end": 7.24,
+          "match": "exact"
+        },
+        {
+          "word": "Fusion,",
+          "start": 7.24,
+          "end": 7.6,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "start": 8.42,
+      "end": 9.38,
+      "text": "then wire search kb,",
+      "words": [
+        {
+          "word": "then",
+          "start": 8.42,
+          "end": 8.5,
+          "match": "exact"
+        },
+        {
+          "word": "wire",
+          "start": 8.5,
+          "end": 8.74,
+          "match": "exact"
+        },
+        {
+          "word": "search",
+          "start": 8.74,
+          "end": 9.12,
+          "match": "exact"
+        },
+        {
+          "word": "kb,",
+          "start": 9.12,
+          "end": 9.38,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "start": 10.06,
+      "end": 10.76,
+      "text": "lookup order,",
+      "words": [
+        {
+          "word": "lookup",
+          "start": 10.06,
+          "end": 10.52,
+          "match": "bracketed"
+        },
+        {
+          "word": "order,",
+          "start": 10.52,
+          "end": 10.76,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "start": 10.76,
+      "end": 12.46,
+      "text": "and create ticket over a",
+      "words": [
+        {
+          "word": "and",
+          "start": 10.76,
+          "end": 11.28,
+          "match": "exact"
+        },
+        {
+          "word": "create",
+          "start": 11.28,
+          "end": 11.58,
+          "match": "exact"
+        },
+        {
+          "word": "ticket",
+          "start": 11.58,
+          "end": 11.84,
+          "match": "exact"
+        },
+        {
+          "word": "over",
+          "start": 11.84,
+          "end": 12.3,
+          "match": "exact"
+        },
+        {
+          "word": "a",
+          "start": 12.3,
+          "end": 12.46,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "start": 12.46,
+      "end": 14.2,
+      "text": "JSON-RPC MCP server.",
+      "words": [
+        {
+          "word": "JSON-RPC",
+          "start": 12.46,
+          "end": 13.26,
+          "match": "exact"
+        },
+        {
+          "word": "MCP",
+          "start": 13.26,
+          "end": 13.8,
+          "match": "exact"
+        },
+        {
+          "word": "server.",
+          "start": 13.8,
+          "end": 14.2,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "start": 15.32,
+      "end": 16.16,
+      "text": "Now your FastAPI",
+      "words": [
+        {
+          "word": "Now",
+          "start": 15.32,
+          "end": 15.36,
+          "match": "exact"
+        },
+        {
+          "word": "your",
+          "start": 15.36,
+          "end": 15.56,
+          "match": "exact"
+        },
+        {
+          "word": "FastAPI",
+          "start": 15.56,
+          "end": 16.16,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "start": 16.16,
+      "end": 17.5,
+      "text": "help-desk agent checks",
+      "words": [
+        {
+          "word": "help-desk",
+          "start": 16.16,
+          "end": 16.7,
+          "match": "exact"
+        },
+        {
+          "word": "agent",
+          "start": 16.7,
+          "end": 17.22,
+          "match": "exact"
+        },
+        {
+          "word": "checks",
+          "start": 17.22,
+          "end": 17.5,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "start": 17.5,
+      "end": 19.747,
+      "text": "order ORD 8821,",
+      "words": [
+        {
+          "word": "order",
+          "start": 17.5,
+          "end": 17.94,
+          "match": "exact"
+        },
+        {
+          "word": "ORD",
+          "start": 17.94,
+          "end": 18.58,
+          "match": "exact"
+        },
+        {
+          "word": "8821,",
+          "start": 18.96,
+          "end": 19.747,
+          "match": "bracketed"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "start": 19.747,
+      "end": 21.68,
+      "text": "cites POL 204,",
+      "words": [
+        {
+          "word": "cites",
+          "start": 19.747,
+          "end": 20.73,
+          "match": "bracketed"
+        },
+        {
+          "word": "POL",
+          "start": 20.73,
+          "end": 21.32,
+          "match": "bracketed"
+        },
+        {
+          "word": "204,",
+          "start": 21.32,
+          "end": 21.68,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "start": 22.6,
+      "end": 23.94,
+      "text": "and opens ticket TKT",
+      "words": [
+        {
+          "word": "and",
+          "start": 22.6,
+          "end": 22.82,
+          "match": "exact"
+        },
+        {
+          "word": "opens",
+          "start": 22.82,
+          "end": 23.08,
+          "match": "exact"
+        },
+        {
+          "word": "ticket",
+          "start": 23.08,
+          "end": 23.4,
+          "match": "exact"
+        },
+        {
+          "word": "TKT",
+          "start": 23.4,
+          "end": 23.94,
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "start": 23.94,
+      "end": 25.74,
+      "text": "1001 automatically.",
+      "words": [
+        {
+          "word": "1001",
+          "start": 23.94,
+          "end": 24.52,
+          "match": "bracketed"
+        },
+        {
+          "word": "automatically.",
+          "start": 24.52,
+          "end": 25.74,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

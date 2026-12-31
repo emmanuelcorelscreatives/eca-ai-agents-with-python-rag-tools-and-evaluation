@@ -1,0 +1,37 @@
+=== 1. 4K QA GATE ===
+/workspace/eca-bot-hub/shared/scripts/eca_video_qa_gate.py:1149: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "passed_utc": _dt.datetime.utcnow().isoformat() + "Z",
+[QA] Video=736.800s Audio=736.810s Resolution=3840x2160 is_short=False A/V drift=0.010s
+[QA] Inspected 246 frames (every 3s): empty/sparse slides=0
+[QA] OCR text audit (whisper json): frames with stage ranges=0 | on-screen vs spoken mismatches=0
+[QA] Pronunciation & Name Cap Audit: spelled_trejj_hits=0 | emmanuel_corels_spoken=0 | errors=0
+[QA] Manifest Timeline Integrity: beats=34 | contiguity_breaks=0 | coverage_delta=0.004s | cue_drift_failures=0 | errors=0
+[QA] Sync errors=0 | On-screen vs spoken stage mismatches=0
+  [STAMP] Wrote qa_gate_passed.json
+[QA GATE RESULT] PASSED — 0 empty slides, A/V drift <= 0.15s, 0 sync/text mismatches.
+4K_EXIT:0
+=== 2. SHORT QA GATE ===
+/workspace/eca-bot-hub/shared/scripts/eca_video_qa_gate.py:1149: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "passed_utc": _dt.datetime.utcnow().isoformat() + "Z",
+[QA] Video=26.680s Audio=26.739s Resolution=1080x1920 is_short=True A/V drift=0.059s
+[QA] Inspected 9 frames (every 3s): empty/sparse slides=0
+[QA] OCR text audit (faster-whisper transcription of video audio): frames with stage ranges=0 | on-screen vs spoken mismatches=0
+[QA] Pronunciation & Name Cap Audit: spelled_trejj_hits=0 | emmanuel_corels_spoken=0 | errors=0
+[QA] Short Authoritative Subtitles: cues=16 | verbatim_match=1.0000 | median_drift=0.0s | max_drift=0.08s | errors=0
+  [STAMP] Wrote qa_gate_passed_short.json
+[QA GATE RESULT] PASSED — 0 empty slides, A/V drift <= 0.15s, 0 sync/text mismatches.
+SHORT_EXIT:0
+=== 3. PRE-PUBLISH AUDIT ===
+=== ECA Pre-Publish Audit: /workspace/ai-agents-2027/lesson46 ===
+[PASS] Narration: no spoken website URL
+[PASS] Full-name check: 'Emmanuel Corels' used consistently
+[PASS] Resolution [lesson46_4k.mp4]: 3840x2160 (native 4K)
+[PASS] Resolution [lesson46_short.mp4]: 1080x1920 (native 9:16)
+[WARN] timeline.json not found in lesson_dir (verify sync drift <= 0.15s manually)
+[WARN] whisper_qa.json not found in lesson_dir
+[PASS] 2D vector-only: no motion spec uses 'images'/'image' still illustrations (lessons + Shorts)
+
+=== AUDIT FAILED ===
+  - Missing mandatory /workspace/ai-agents-2027/lesson46/qa_checklist.json. Create qa_checklist.json with boolean true for all 6 gates: human_ollama_walkthrough_tone, browser_url_download_provenance_shown, loading_wait_times_cut, everyday_analogy_vivid_visuals_no_bland_icons, all_narrated_commands_shown_live, shorts_5_frame_qa_passed, shorts_kinetic_2d_motion_no_static_stills
+AUDIT_EXIT:1
+QA_ALL_DONE

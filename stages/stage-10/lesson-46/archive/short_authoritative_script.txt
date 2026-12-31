@@ -1,0 +1,1 @@
+Plain keyword search misses money back and cannot open tickets. Combine BM25 and semantic vectors with Reciprocal Rank Fusion, then wire search kb, lookup order, and create ticket over a JSON-RPC MCP server. Now your FastAPI help-desk agent checks order ORD 8821, cites POL 204, and opens ticket TKT 1001 automatically.

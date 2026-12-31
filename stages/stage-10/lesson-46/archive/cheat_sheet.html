@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size: letter; margin: 0.42in; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; color: #0f172a; font-size: 10pt; line-height: 1.38; margin: 0; }
+.hdr { background: #3b0d1b; color: #f8fafc; padding: 14px 18px; border-radius: 8px; margin-bottom: 12px; }
+.hdr h1 { margin: 0 0 4px 0; font-size: 15pt; }
+.hdr p { margin: 0; font-size: 9.3pt; color: #fde68a; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.card { border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px 11px; background: #f8fafc; }
+.card h2 { margin: 0 0 5px 0; font-size: 10.6pt; color: #3b0d1b; border-bottom: 1.5px solid #0ea5e9; padding-bottom: 3px; }
+code, pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt; background: #e2e8f0; border-radius: 4px; }
+code { padding: 1px 4px; }
+pre { padding: 7px 9px; margin: 5px 0 0 0; white-space: pre-wrap; }
+ul { margin: 4px 0 0 16px; padding: 0; }
+li { margin-bottom: 3px; }
+.foot { font-size: 8.5pt; color: #475569; text-align: center; margin-top: 8px; }
+</style></head><body>
+<div class="hdr">
+  <h1>Lesson 46 Cheat Sheet: Capstone Part 1 — Help-Desk Agent (Hybrid RAG + MCP)</h1>
+  <p>AI Agents with Python (2027) — Stage 10: Capstone | Package: stages/stage-10/lesson-46 (capstone_helpdesk)</p>
+</div>
+<div class="grid">
+  <div class="card">
+    <h2>1. Hybrid RAG + RRF (hybrid_rag.py)</h2>
+    <ul>
+      <li><strong>BM25 lexical search:</strong> catches exact policy IDs (<code>POL-204</code>) and product names.</li>
+      <li><strong>Semantic concept cosine:</strong> catches synonyms (<code>money back</code> &rarr; refund, <code>broken</code> &rarr; damaged).</li>
+      <li><strong>RRF fusion:</strong> <code>1/(60 + bm25_rank) + 1/(60 + vec_rank)</code> ranks <code>POL-101</code> and <code>POL-204</code> top-2.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>2. JSON-RPC 2.0 MCP Server (mcp_server.py)</h2>
+    <ul>
+      <li><code>tools/list</code> exposes 3 typed tools: <code>search_kb</code>, <code>lookup_order</code>, <code>create_ticket</code>.</li>
+      <li><code>tools/call</code> dispatches arguments cleanly and creates sequential tickets (<code>TKT-1001</code>).</li>
+      <li>Rejects unknown methods (<code>-32601</code>) and unknown tools (<code>-32602</code>).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>3. Agent &amp; FastAPI Routes (agent.py + app.py)</h2>
+    <ul>
+      <li><code>GET /health</code> &rarr; status + active capstone components.</li>
+      <li><code>POST /mcp</code> &rarr; raw JSON-RPC 2.0 MCP endpoint.</li>
+      <li><code>POST /helpdesk/ask</code> &rarr; looks up <code>ORD-</code> IDs, runs <code>search_kb</code>, opens high-priority tickets only on escalations.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>4. Commands to Run</h2>
+<pre>cd stages/stage-10/lesson-46
+uv sync
+uv run python -m capstone_helpdesk.naive
+uv run python -m capstone_helpdesk.demo --case rag
+uv run python -m capstone_helpdesk.demo --case mcp
+uv run python -m capstone_helpdesk.demo --case agent
+uv run python -m capstone_helpdesk.demo --case policy
+uv run pytest -q   # 6 passed</pre>
+  </div>
+</div>
+<div class="card">
+  <h2>5. Production Checklist</h2>
+  <ul>
+    <li>Replace the in-memory concept embedder with a real embedding model + vector store alongside your BM25 index.</li>
+    <li>Back <code>lookup_order</code> and <code>create_ticket</code> with your real order DB and ticketing API using idempotency keys.</li>
+    <li>Enforce authentication, per-tenant rate limits, and least-privilege tool scopes on <code>/mcp</code> and <code>/helpdesk/ask</code>.</li>
+  </ul>
+</div>
+<div class="foot">Emmanuel Corels Academy — AI Agents with Python (2027) — Lesson 46</div>
+</body></html>

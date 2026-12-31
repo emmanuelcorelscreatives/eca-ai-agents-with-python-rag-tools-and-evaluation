@@ -1,0 +1,47 @@
+import json
+beats = []
+def B(id, start, end, kind, **kw):
+    beats.append({"id": id, "start": start, "end": end, "kind": kind, **kw})
+
+B("b01a", 0.000,   16.580,  "terminal", events=[["prime", "c01"]])
+B("b01b", 16.580,  31.300,  "terminal", events=[["prime", "c01"]])
+B("b02",  31.300,  77.960,  "motion", spec="specs/s02.json")
+B("b03a", 77.960,  97.940,  "terminal", events=[["prime", "c05"], ["run", "c01", 1.4]])
+B("b03b", 97.940,  116.400, "terminal", events=[["prime", "c01"]])
+B("b04",  116.400, 170.300, "motion", spec="specs/s04.json")
+B("b05",  170.300, 218.440, "motion", spec="specs/s05.json")
+B("b06a", 218.440, 232.420, "terminal", events=[["prime", "c03"]])
+B("b06b", 232.420, 245.100, "terminal", events=[["prime", "c03"]])
+B("b06c", 245.100, 265.900, "terminal", events=[["prime", "c03"]])
+B("b06d", 265.900, 288.980, "terminal", events=[["prime", "c03"]])
+B("b07a", 288.980, 312.620, "terminal", events=[["prime", "c04"]])
+B("b07b", 312.620, 332.300, "terminal", events=[["prime", "c04"]])
+B("b07c", 332.300, 353.840, "terminal", events=[["prime", "c04"]])
+B("b08a", 353.840, 374.420, "terminal", events=[["prime", "c05"]])
+B("b08b", 374.420, 398.140, "terminal", events=[["prime", "c05"]])
+B("b08c", 398.140, 420.740, "terminal", events=[["prime", "c05"]])
+B("b09a", 420.740, 439.280, "terminal", events=[["prime", "c11"]])
+B("b09b", 439.280, 457.080, "terminal", events=[["prime", "c11"]])
+B("b09c", 457.080, 469.700, "terminal", events=[["prime", "c11"]])
+B("b10a", 469.700, 481.720, "terminal", events=[["prime", "c01"], ["run", "c02", 2.0]])
+B("b10b", 481.720, 494.160, "terminal", events=[["prime", "c02"]])
+B("b10c", 494.160, 507.020, "terminal", events=[["prime", "c02"]])
+B("b10d", 507.020, 523.680, "terminal", events=[["prime", "c02"], ["run", "c06", 1.4]])
+B("b11a", 523.680, 539.040, "terminal", events=[["prime", "c06"], ["run", "c07", 1.8]])
+B("b11b", 539.040, 558.700, "terminal", events=[["prime", "c07"]])
+B("b11c", 558.700, 577.840, "terminal", events=[["prime", "c07"], ["run", "c08", 1.6]])
+B("b12",  577.840, 600.060, "terminal", events=[["prime", "c08"], ["banner", 1.2, "PAUSE AND PREDICT"]])
+B("b13a", 600.060, 620.120, "terminal", events=[["prime", "c08"], ["run", "c09", 1.4]])
+B("b13b", 620.120, 631.520, "terminal", events=[["prime", "c09"]])
+B("b13c", 631.520, 646.780, "terminal", events=[["prime", "c10"]])
+B("b14",  646.780, 687.140, "motion", spec="specs/s14.json")
+B("b15",  687.140, 726.040, "recap", segments=[["b01a", 2], ["b03a", 4], ["b04", 6], ["b10a", 4], ["b11a", 4], ["b13a", 3]])
+B("b16",  726.040, 736.804, "outro")
+
+for a, b in zip(beats, beats[1:]):
+    assert abs(a["end"] - b["start"]) < 1e-6, (a["id"], b["id"])
+json.dump({"beats": beats}, open("beats_plan.json", "w"), indent=1)
+for i, b in enumerate(beats):
+    d = round(b["end"] - b["start"], 2)
+    flag = " LONG" if b["kind"] == "terminal" and d > 24 else ""
+    print(i, b["id"], b["kind"], d, flag)

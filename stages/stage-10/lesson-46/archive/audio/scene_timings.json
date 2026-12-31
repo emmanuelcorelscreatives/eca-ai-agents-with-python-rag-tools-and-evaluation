@@ -1,0 +1,111 @@
+{
+  "master_duration": 736.804,
+  "short_duration": 26.739,
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Why Plain Keyword Search Breaks Help-Desk Agents",
+      "start": 0.0,
+      "end": 31.34,
+      "duration": 31.34
+    },
+    {
+      "id": "s02",
+      "title": "Lesson 46 Overview: Capstone Part 1 (Hybrid RAG + MCP)",
+      "start": 31.34,
+      "end": 78.039,
+      "duration": 46.7
+    },
+    {
+      "id": "s03",
+      "title": "Running the Naive Baseline",
+      "start": 78.039,
+      "end": 116.432,
+      "duration": 38.393
+    },
+    {
+      "id": "s04",
+      "title": "Mental Model: Airport Help Desk Binder & Operations Terminal",
+      "start": 116.432,
+      "end": 170.185,
+      "duration": 53.753
+    },
+    {
+      "id": "s05",
+      "title": "Five Capstone Architecture Decisions",
+      "start": 170.185,
+      "end": 218.504,
+      "duration": 48.319
+    },
+    {
+      "id": "s06",
+      "title": "Walkthrough: hybrid_rag.py (BM25 + Cosine + RRF)",
+      "start": 218.504,
+      "end": 288.896,
+      "duration": 70.393
+    },
+    {
+      "id": "s07",
+      "title": "Walkthrough: mcp_server.py (JSON-RPC 2.0 Tools)",
+      "start": 288.896,
+      "end": 353.856,
+      "duration": 64.959
+    },
+    {
+      "id": "s08",
+      "title": "Walkthrough: agent.py (MCP Tool Orchestration)",
+      "start": 353.856,
+      "end": 420.722,
+      "duration": 66.866
+    },
+    {
+      "id": "s09",
+      "title": "Walkthrough: app.py (FastAPI Routes)",
+      "start": 420.722,
+      "end": 469.668,
+      "duration": 48.946
+    },
+    {
+      "id": "s10",
+      "title": "Live Demo: Hybrid RAG & MCP Server",
+      "start": 469.668,
+      "end": 523.734,
+      "duration": 54.066
+    },
+    {
+      "id": "s11",
+      "title": "Live Demo: Escalation Ticket vs. Policy-Only Path",
+      "start": 523.734,
+      "end": 578.453,
+      "duration": 54.719
+    },
+    {
+      "id": "s12",
+      "title": "Pause & Predict: Six Pytest Guarantees",
+      "start": 578.453,
+      "end": 600.206,
+      "duration": 21.753
+    },
+    {
+      "id": "s13",
+      "title": "Running Pytest & Reviewing Assertions",
+      "start": 600.206,
+      "end": 646.905,
+      "duration": 46.7
+    },
+    {
+      "id": "s14",
+      "title": "Production Reality Check",
+      "start": 646.905,
+      "end": 687.205,
+      "duration": 40.3
+    },
+    {
+      "id": "s15",
+      "title": "Recap & Capstone Part 2 Preview",
+      "start": 687.205,
+      "end": 736.804,
+      "duration": 49.599
+    }
+  ]
+}

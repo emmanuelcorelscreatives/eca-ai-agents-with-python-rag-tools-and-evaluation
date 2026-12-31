@@ -50,6 +50,7 @@
 | Lesson 43 | Lesson 43: Typed FastAPI Streaming Service with Health Checks (2027) | https://youtu.be/FU10OZU6_vs (Members-only; custom thumbnails uploaded) | https://youtube.com/shorts/DXJCmEU1zng (Public; custom thumbnails uploaded) | Section 10 / Lecture 43, Section 10 created (processing; with Lesson_43_Cheat_Sheet.pdf + GitHub external resource + captions) |
 | Lesson 44 | Rate Limiting, Circuit Breakers & Retry Policies in Python (2027) | https://youtu.be/j5ZeezA7r2E (Members-only; custom thumbnails uploaded) | https://youtube.com/shorts/bcTU4Dtpp5A (Public; custom thumbnails uploaded) | Section 10 / Lecture 44 (processing; source 11:30; with Lesson_44_Cheat_Sheet.pdf + captions) |
 | Lesson 45 | Lesson 45: Cost-Aware Model Routing & Budget Alerts (2027) | https://youtu.be/9BYSjwvdUDk (Members-only) | https://youtube.com/shorts/zjA4mTfkBls (Public) | Section 10 / Lecture 45 (processing; source 10:49; with Lesson_45_Cheat_Sheet.pdf + captions) |
+| Lesson 46 | Lesson 46: Capstone Part 1 — Help-Desk Agent with Hybrid RAG & MCP (2027) | https://youtu.be/2gaf1rDUM48 (Members-only; custom thumbnail pending daily limit) | https://youtube.com/shorts/30rVWJRHres (Public; custom thumbnail pending daily limit) | Section 10 / Lecture 46 (processing; with Lesson_46_Cheat_Sheet.pdf + captions) |
 
 - **Lesson 2 TikTok:** Pending a public Udemy link (the Udemy course is still a draft).
 - **Lesson 3 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Udemy is still processing the Lesson 3 video.
@@ -95,3 +96,4 @@
 - **Lesson 43 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson43 until its processing is confirmed. Udemy Section 10 created with Lecture 43 (processing).
 - **Lesson 44 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson44 until its processing is confirmed. Udemy Lecture 44 added in Section 10 (processing; source 11:30).
 - **Lesson 45 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson45 until its processing is confirmed. Udemy Lecture 45 added in Section 10 (processing; source 10:49).
+- **Lesson 46 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson46 until its processing is confirmed. YouTube custom thumbnails hit the daily limit; copies saved in `/workspace/ai-agents-2027/thumb-pending/lesson46/`.

@@ -1,0 +1,88 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 54,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Airport Help Desk Mental Model",
+      "accent": "Help Desk",
+      "accent_color": "cyan",
+      "subtitle": "Two-way policy binder plus a live operations terminal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:book-open",
+      "color": "cyan",
+      "label": "Policy Binder",
+      "sublabel": "Exact codes (BM25) + synonyms (Vector)",
+      "t_in": -1,
+      "x": 420,
+      "y": 360,
+      "w": 740,
+      "h": 180
+    },
+    {
+      "id": "b",
+      "icon": "lucide:filter",
+      "color": "green",
+      "label": "RRF Fusion",
+      "sublabel": "Combines both rankings cleanly",
+      "t_in": 12,
+      "x": 1480,
+      "y": 360,
+      "w": 700,
+      "h": 180
+    },
+    {
+      "id": "c",
+      "icon": "lucide:terminal",
+      "color": "orange",
+      "label": "Operations Terminal",
+      "sublabel": "3 MCP buttons over JSON-RPC 2.0",
+      "t_in": 25,
+      "x": 420,
+      "y": 760,
+      "w": 740,
+      "h": 180
+    },
+    {
+      "id": "d",
+      "icon": "lucide:shield-check",
+      "color": "cyan",
+      "label": "Front-Desk Agent",
+      "sublabel": "Verifies order, cites policy, escalates",
+      "t_in": 38,
+      "x": 1480,
+      "y": 760,
+      "w": 740,
+      "h": 180
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "green",
+      "t_in": 12.2
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "type": "curve",
+      "color": "orange",
+      "t_in": 25.2
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 38.2
+    }
+  ]
+}

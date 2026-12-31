@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.18,Default,,0,0,0,,Plain keyword search
+Dialogue: 0,0:00:01.18,0:00:02.70,Default,,0,0,0,,misses money back and
+Dialogue: 0,0:00:02.70,0:00:03.62,Default,,0,0,0,,cannot open tickets.
+Dialogue: 0,0:00:04.40,0:00:05.74,Default,,0,0,0,,Combine BM25 and
+Dialogue: 0,0:00:05.74,0:00:06.38,Default,,0,0,0,,semantic vectors with
+Dialogue: 0,0:00:06.38,0:00:07.60,Default,,0,0,0,,Reciprocal Rank Fusion,
+Dialogue: 0,0:00:08.42,0:00:09.38,Default,,0,0,0,,then wire search kb,
+Dialogue: 0,0:00:10.06,0:00:10.76,Default,,0,0,0,,lookup order,
+Dialogue: 0,0:00:10.76,0:00:12.46,Default,,0,0,0,,and create ticket over a
+Dialogue: 0,0:00:12.46,0:00:14.20,Default,,0,0,0,,JSON-RPC MCP server.
+Dialogue: 0,0:00:15.32,0:00:16.16,Default,,0,0,0,,Now your FastAPI
+Dialogue: 0,0:00:16.16,0:00:17.50,Default,,0,0,0,,help-desk agent checks
+Dialogue: 0,0:00:17.50,0:00:19.75,Default,,0,0,0,,order ORD 8821,
+Dialogue: 0,0:00:19.75,0:00:21.68,Default,,0,0,0,,cites POL 204,
+Dialogue: 0,0:00:22.60,0:00:23.94,Default,,0,0,0,,and opens ticket TKT
+Dialogue: 0,0:00:23.94,0:00:25.74,Default,,0,0,0,,1001 automatically.

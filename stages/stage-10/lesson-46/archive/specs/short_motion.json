@@ -1,0 +1,50 @@
+{
+  "format": "4k",
+  "fps": 30,
+  "duration": 27,
+  "auto_sfx": false,
+  "headlines": [
+    {
+      "t": -1,
+      "text": "Hybrid RAG + MCP Server",
+      "accent": "MCP",
+      "accent_color": "cyan",
+      "subtitle": "BM25 + Vectors + 3 JSON-RPC Tools"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "icon": "lucide:search",
+      "color": "green",
+      "label": "Hybrid RAG",
+      "sublabel": "BM25 + Cosine -> POL-204 & POL-101",
+      "t_in": -1,
+      "x": 500,
+      "y": 560,
+      "w": 760,
+      "h": 190
+    },
+    {
+      "id": "b",
+      "icon": "lucide:server",
+      "color": "cyan",
+      "label": "MCP Server",
+      "sublabel": "lookup_order + create_ticket -> TKT-1001",
+      "t_in": 6,
+      "x": 1460,
+      "y": 560,
+      "w": 780,
+      "h": 190
+    }
+  ],
+  "connectors": [
+    {
+      "from": "a",
+      "to": "b",
+      "type": "straight",
+      "color": "cyan",
+      "t_in": 6.2
+    }
+  ]
+}

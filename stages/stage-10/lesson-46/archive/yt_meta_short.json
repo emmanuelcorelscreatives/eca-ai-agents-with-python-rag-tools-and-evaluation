@@ -1,0 +1,18 @@
+{
+  "title": "Build a Help-Desk AI Agent with Hybrid RAG & MCP Server in Python (2027) #shorts",
+  "description": "Plain keyword search misses money back and cannot look up orders or open tickets. Combine BM25 and semantic vectors with Reciprocal Rank Fusion, then wire search_kb, lookup_order, and create_ticket over a JSON-RPC 2.0 MCP server in FastAPI.\n\nWatch the full Lesson 46 walkthrough on Emmanuel Corels Academy: https://www.youtube.com/@emmanuelcorels\n#AIAgents #Python #HybridRAG #MCP #FastAPI #2027",
+  "tags": [
+    "AIAgents",
+    "Python",
+    "HybridRAG",
+    "MCP",
+    "FastAPI",
+    "2027",
+    "Shorts"
+  ],
+  "category_id": "27",
+  "privacy_status": "public",
+  "made_for_kids": false,
+  "pinned_comment": "Which fourth MCP tool would you add to this capstone help-desk agent first \u2014 get_ticket, issue_refund, or carrier_trace? Share your pick below and grab the Lesson 46 Cheat Sheet inside the course!",
+  "thumbnail": "thumb_9x16.jpg"
+}

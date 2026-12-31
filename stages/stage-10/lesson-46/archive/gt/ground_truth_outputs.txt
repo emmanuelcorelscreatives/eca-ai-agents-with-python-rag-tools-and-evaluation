@@ -1,0 +1,310 @@
+=== c01: uv run python -m capstone_helpdesk.naive ===
+QUESTION: My broken laptop from ORD-8821 arrived cracked, can I get money back?
+KEYWORD MATCHES: ['POL-204', 'POL-518']
+ORDER LOOKUP: unavailable (no MCP server)
+TICKET CREATED: none (no MCP tool)
+
+=== c02: uv run python -m capstone_helpdesk.demo --case rag ===
+/workspace/ai-agents-2027/repo/stages/stage-10/lesson-46/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+QUERY: broken laptop money back
+BM25:   {'POL-101': 0.0, 'POL-204': 1.337494, 'POL-309': 0.0, 'POL-412': 0.0, 'POL-518': 0.0}
+VECTOR: {'POL-101': 0.707107, 'POL-204': 0.685994, 'POL-309': 0.0, 'POL-412': 0.171499, 'POL-518': 0.0}
+RRF #1: POL-101 (Return and Refund Window) score=0.032522 bm25_rank=2 vec_rank=1
+RRF #2: POL-204 (Damaged Item Replacement) score=0.032522 bm25_rank=1 vec_rank=2
+
+=== c03: nl -ba src/capstone_helpdesk/hybrid_rag.py | sed -n '28,74p' ===
+    28	
+    29	
+    30	def bm25_scores(query: str, docs: list[KBDoc] = KB_DOCS) -> dict[str, float]:
+    31	    q_terms = tokenize(query)
+    32	    doc_tokens = {d.doc_id: tokenize(f"{d.doc_id} {d.title} {d.text}") for d in docs}
+    33	    avg_len = sum(len(t) for t in doc_tokens.values()) / max(1, len(docs))
+    34	    n_docs = len(docs)
+    35	    scores: dict[str, float] = {}
+    36	    for d in docs:
+    37	        toks = doc_tokens[d.doc_id]
+    38	        dl = len(toks)
+    39	        total = 0.0
+    40	        for term in set(q_terms):
+    41	            tf = toks.count(term)
+    42	            if tf == 0:
+    43	                continue
+    44	            df = sum(1 for dt in doc_tokens.values() if term in dt)
+    45	            idf = math.log((n_docs - df + 0.5) / (df + 0.5) + 1.0)
+    46	            total += idf * (tf * 2.5) / (tf + 1.5 * (0.25 + 0.75 * dl / avg_len))
+    47	        scores[d.doc_id] = round(total, 6)
+    48	    return scores
+    49	
+    50	
+    51	def embed(text: str) -> list[float]:
+    52	    toks = set(tokenize(text))
+    53	    vec = [float(len(toks & words)) for _, words in CONCEPTS]
+    54	    norm = math.sqrt(sum(v * v for v in vec)) or 1.0
+    55	    return [v / norm for v in vec]
+    56	
+    57	
+    58	def vector_scores(query: str, docs: list[KBDoc] = KB_DOCS) -> dict[str, float]:
+    59	    qv = embed(query)
+    60	    out: dict[str, float] = {}
+    61	    for d in docs:
+    62	        dv = embed(f"{d.title} {d.text}")
+    63	        out[d.doc_id] = round(sum(a * b for a, b in zip(qv, dv)), 6)
+    64	    return out
+    65	
+    66	
+    67	def hybrid_search(query: str, top_k: int = 2, rrf_k: int = 60) -> list[SearchHit]:
+    68	    b_map = bm25_scores(query)
+    69	    v_map = vector_scores(query)
+    70	    b_order = sorted(b_map, key=lambda k: (-b_map[k], k))
+    71	    v_order = sorted(v_map, key=lambda k: (-v_map[k], k))
+    72	    b_rank = {doc_id: i + 1 for i, doc_id in enumerate(b_order)}
+    73	    v_rank = {doc_id: i + 1 for i, doc_id in enumerate(v_order)}
+    74	    docs_by_id = {d.doc_id: d for d in KB_DOCS}
+
+=== c04: nl -ba src/capstone_helpdesk/mcp_server.py | sed -n '24,62p' ===
+    24	]
+    25	
+    26	
+    27	class MCPServer:
+    28	    def __init__(self) -> None:
+    29	        self.tickets: list[dict[str, Any]] = []
+    30	
+    31	    def handle_rpc(self, payload: dict[str, Any]) -> dict[str, Any]:
+    32	        req_id = payload.get("id", 1)
+    33	        method = payload.get("method")
+    34	        params = payload.get("params") or {}
+    35	        if method == "tools/list":
+    36	            return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOL_SPECS}}
+    37	        if method != "tools/call":
+    38	            return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Unknown method: {method}"}}
+    39	        name = params.get("name")
+    40	        args = params.get("arguments") or {}
+    41	        if name == "search_kb":
+    42	            hits = [asdict(h) for h in hybrid_search(args.get("query", ""), top_k=int(args.get("top_k", 2)))]
+    43	            return {"jsonrpc": "2.0", "id": req_id, "result": {"hits": hits}}
+    44	        if name == "lookup_order":
+    45	            oid = str(args.get("order_id", "")).upper()
+    46	            order = ORDERS.get(oid)
+    47	            return {"jsonrpc": "2.0", "id": req_id, "result": {"found": order is not None, "order": order}}
+    48	        if name == "create_ticket":
+    49	            ticket_id = f"TKT-{1001 + len(self.tickets)}"
+    50	            ticket = {
+    51	                "ticket_id": ticket_id,
+    52	                "order_id": str(args.get("order_id", "NONE")).upper(),
+    53	                "reason": str(args.get("reason", "customer issue")),
+    54	                "priority": str(args.get("priority", "normal")),
+    55	                "status": "open",
+    56	            }
+    57	            self.tickets.append(ticket)
+    58	            return {"jsonrpc": "2.0", "id": req_id, "result": {"ticket": ticket}}
+    59	        return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": f"Unknown tool: {name}"}}
+
+=== c05: nl -ba src/capstone_helpdesk/agent.py | sed -n '16,58p' ===
+    16	
+    17	class HelpDeskAgent:
+    18	    def __init__(self, mcp: MCPServer) -> None:
+    19	        self.mcp = mcp
+    20	
+    21	    def _call_tool(self, name: str, arguments: dict) -> dict:
+    22	        resp = self.mcp.handle_rpc({
+    23	            "jsonrpc": "2.0",
+    24	            "id": 1,
+    25	            "method": "tools/call",
+    26	            "params": {"name": name, "arguments": arguments},
+    27	        })
+    28	        return resp["result"]
+    29	
+    30	    def handle(self, question: str) -> AgentAnswer:
+    31	        tool_calls: list[str] = []
+    32	        order_info = None
+    33	        match = re.search(r"ORD-\d+", question.upper())
+    34	        if match:
+    35	            order_id = match.group(0)
+    36	            tool_calls.append(f"lookup_order({order_id})")
+    37	            res = self._call_tool("lookup_order", {"order_id": order_id})
+    38	            order_info = res["order"]
+    39	
+    40	        tool_calls.append("search_kb")
+    41	        kb_res = self._call_tool("search_kb", {"query": question, "top_k": 2})
+    42	        hits = kb_res["hits"]
+    43	        citations = [h["doc_id"] for h in hits]
+    44	
+    45	        ticket_id = None
+    46	        q_low = question.lower()
+    47	        if any(term in q_low for term in ESCALATION_TERMS):
+    48	            oid = order_info["order_id"] if order_info else "NONE"
+    49	            tool_calls.append(f"create_ticket({oid}, priority=high)")
+    50	            t_res = self._call_tool("create_ticket", {"order_id": oid, "reason": question, "priority": "high"})
+    51	            ticket_id = t_res["ticket"]["ticket_id"]
+    52	
+    53	        parts = [f"Policy [{hits[0]['doc_id']}]: {hits[0]['snippet']}"]
+    54	        if order_info:
+    55	            parts.insert(0, f"Order {order_info['order_id']} ({order_info['item']}, status={order_info['status']}).")
+    56	        if ticket_id:
+    57	            parts.append(f"Opened high-priority ticket {ticket_id}.")
+    58	        return AgentAnswer(" ".join(parts), citations, tool_calls, ticket_id)
+
+=== c06: uv run python -m capstone_helpdesk.demo --case mcp ===
+/workspace/ai-agents-2027/repo/stages/stage-10/lesson-46/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+MCP TOOLS (3): ['search_kb', 'lookup_order', 'create_ticket']
+LOOKUP ORD-8821: {'order_id': 'ORD-8821', 'customer': 'Nadia Okafor', 'item': 'ProBook 14 Laptop', 'amount_usd': 1299.0, 'status': 'delivered'}
+
+=== c07: uv run python -m capstone_helpdesk.demo --case agent ===
+/workspace/ai-agents-2027/repo/stages/stage-10/lesson-46/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+STATUS: 200
+TOOL CALLS: ['lookup_order(ORD-8821)', 'search_kb', 'create_ticket(ORD-8821, priority=high)']
+CITATIONS:  ['POL-204', 'POL-101']
+TICKET ID:  TKT-1001
+ANSWER:     Order ORD-8821 (ProBook 14 Laptop, status=delivered). Policy [POL-204]: If a laptop or hardware order arrives damaged or cracked, verify the order status and open a high-priority replacement ticket. Opened high-priority ticket TKT-1001.
+
+=== c08: uv run python -m capstone_helpdesk.demo --case policy ===
+/workspace/ai-agents-2027/repo/stages/stage-10/lesson-46/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+STATUS: 200
+TOOL CALLS: ['search_kb']
+CITATIONS:  ['POL-101', 'POL-412']
+TICKET ID:  None
+ANSWER:     Policy [POL-101]: Customers may return unopened or defective items within 30 days for a full refund to the original payment method.
+
+=== c09: uv run pytest -q ===
+......                                                                   [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/ai-agents-2027/repo/stages/stage-10/lesson-46/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 1 warning in 0.29s
+
+=== c10: nl -ba tests/test_capstone_helpdesk.py | sed -n '1,42p' ===
+     1	"""Pytest suite locking Hybrid RAG, MCP JSON-RPC, and Help-Desk Agent behavior."""
+     2	from fastapi.testclient import TestClient
+     3	from capstone_helpdesk.app import create_app
+     4	from capstone_helpdesk.hybrid_rag import hybrid_search
+     5	
+     6	
+     7	def test_hybrid_rag_catches_synonyms_and_codes() -> None:
+     8	    hits = hybrid_search("broken laptop money back", top_k=2)
+     9	    ids = [h.doc_id for h in hits]
+    10	    assert "POL-204" in ids and "POL-101" in ids
+    11	
+    12	
+    13	def test_mcp_tools_list_exposes_three_tools() -> None:
+    14	    client = TestClient(create_app())
+    15	    r = client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+    16	    assert r.status_code == 200
+    17	    names = [t["name"] for t in r.json()["result"]["tools"]]
+    18	    assert names == ["search_kb", "lookup_order", "create_ticket"]
+    19	
+    20	
+    21	def test_mcp_lookup_order_and_unknown_tool_error() -> None:
+    22	    client = TestClient(create_app())
+    23	    ok = client.post("/mcp", json={
+    24	        "jsonrpc": "2.0", "id": 2, "method": "tools/call",
+    25	        "params": {"name": "lookup_order", "arguments": {"order_id": "ORD-8821"}},
+    26	    }).json()
+    27	    assert ok["result"]["found"] is True
+    28	    assert ok["result"]["order"]["item"] == "ProBook 14 Laptop"
+    29	    bad = client.post("/mcp", json={
+    30	        "jsonrpc": "2.0", "id": 3, "method": "tools/call",
+    31	        "params": {"name": "delete_db", "arguments": {}},
+    32	    }).json()
+    33	    assert bad["error"]["code"] == -32602
+    34	
+    35	
+    36	def test_agent_damaged_order_calls_all_three_tools_and_opens_ticket() -> None:
+    37	    client = TestClient(create_app())
+    38	    r = client.post("/helpdesk/ask", json={
+    39	        "question": "My broken laptop from ORD-8821 arrived cracked, can I get a replacement?"
+    40	    })
+    41	    assert r.status_code == 200
+    42	    d = r.json()
+
+=== c11: nl -ba src/capstone_helpdesk/app.py ===
+     1	"""FastAPI application exposing /health, /mcp (JSON-RPC 2.0), and /helpdesk/ask."""
+     2	from fastapi import FastAPI
+     3	from pydantic import BaseModel, Field
+     4	from capstone_helpdesk.agent import HelpDeskAgent
+     5	from capstone_helpdesk.mcp_server import MCPServer
+     6	
+     7	
+     8	class AskRequest(BaseModel):
+     9	    question: str = Field(..., min_length=3)
+    10	
+    11	
+    12	class AskResponse(BaseModel):
+    13	    answer: str
+    14	    citations: list[str]
+    15	    tool_calls: list[str]
+    16	    ticket_id: str | None
+    17	
+    18	
+    19	def create_app() -> FastAPI:
+    20	    app = FastAPI(title="Capstone Help-Desk Agent", version="2027.1")
+    21	    mcp = MCPServer()
+    22	    agent = HelpDeskAgent(mcp)
+    23	
+    24	    @app.get("/health")
+    25	    def health() -> dict:
+    26	        return {"status": "ok", "components": ["hybrid_rag", "mcp_server", "helpdesk_agent"]}
+    27	
+    28	    @app.post("/mcp")
+    29	    def mcp_rpc(payload: dict) -> dict:
+    30	        return mcp.handle_rpc(payload)
+    31	
+    32	    @app.post("/helpdesk/ask", response_model=AskResponse)
+    33	    def ask(req: AskRequest) -> AskResponse:
+    34	        res = agent.handle(req.question)
+    35	        return AskResponse(
+    36	            answer=res.answer,
+    37	            citations=res.citations,
+    38	            tool_calls=res.tool_calls,
+    39	            ticket_id=res.ticket_id,
+    40	        )
+    41	
+    42	    return app
+    43	
+    44	
+    45	app = create_app()
+
+=== c12: nl -ba src/capstone_helpdesk/kb.py | sed -n '1,36p' ===
+     1	"""Grounded knowledge base documents and sample order records for the capstone help-desk."""
+     2	from dataclasses import dataclass
+     3	
+     4	
+     5	@dataclass(frozen=True)
+     6	class KBDoc:
+     7	    doc_id: str
+     8	    title: str
+     9	    text: str
+    10	
+    11	
+    12	KB_DOCS: list[KBDoc] = [
+    13	    KBDoc(
+    14	        doc_id="POL-101",
+    15	        title="Return and Refund Window",
+    16	        text="Customers may return unopened or defective items within 30 days for a full refund to the original payment method.",
+    17	    ),
+    18	    KBDoc(
+    19	        doc_id="POL-204",
+    20	        title="Damaged Item Replacement",
+    21	        text="If a laptop or hardware order arrives damaged or cracked, verify the order status and open a high-priority replacement ticket.",
+    22	    ),
+    23	    KBDoc(
+    24	        doc_id="POL-309",
+    25	        title="Order Status and Tracking Codes",
+    26	        text="Delivered orders include carrier proof of delivery. Missing packages marked delivered require a trace ticket within 7 days.",
+    27	    ),
+    28	    KBDoc(
+    29	        doc_id="POL-412",
+    30	        title="Billing and Duplicate Charge Escalation",
+    31	        text="Duplicate charges on the same invoice trigger a high-priority billing escalation ticket and an automatic refund review.",
+    32	    ),
+    33	    KBDoc(
+    34	        doc_id="POL-518",
+    35	        title="Hardware Warranty Coverage",
+    36	        text="All ProBook laptops carry a 12-month limited hardware warranty covering manufacturing defects.",
+

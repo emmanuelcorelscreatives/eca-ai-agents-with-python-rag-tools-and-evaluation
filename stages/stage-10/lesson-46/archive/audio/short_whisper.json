@@ -1,0 +1,462 @@
+{
+  "text": " Plain keyword search misses money back and cannot open tickets. Combine BM25 with reciprocal rank fusion, then wire search KB, lookup order and create ticket over a JSON RPC-MCP server. Now your first API help desk agent checks order ORD, 881, sites poll 204 and opens ticket TKT-101 automatically.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 3.62,
+      "text": "Plain keyword search misses money back and cannot open tickets.",
+      "tokens": [
+        50363,
+        28847,
+        21179,
+        2989,
+        18297,
+        1637,
+        736,
+        290,
+        2314,
+        1280,
+        8587,
+        13,
+        50571
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.39271941937898336,
+      "compression_ratio": 1.3669724770642202,
+      "no_speech_prob": 0.01955614797770977,
+      "words": [
+        {
+          "word": " Plain",
+          "start": 0.0,
+          "end": 0.42,
+          "probability": 0.36290937662124634
+        },
+        {
+          "word": " keyword",
+          "start": 0.42,
+          "end": 0.76,
+          "probability": 0.7834845781326294
+        },
+        {
+          "word": " search",
+          "start": 0.76,
+          "end": 1.18,
+          "probability": 0.9917675256729126
+        },
+        {
+          "word": " misses",
+          "start": 1.18,
+          "end": 1.64,
+          "probability": 0.9579895734786987
+        },
+        {
+          "word": " money",
+          "start": 1.64,
+          "end": 1.98,
+          "probability": 0.9363046288490295
+        },
+        {
+          "word": " back",
+          "start": 1.98,
+          "end": 2.32,
+          "probability": 0.9735108613967896
+        },
+        {
+          "word": " and",
+          "start": 2.32,
+          "end": 2.7,
+          "probability": 0.9565474987030029
+        },
+        {
+          "word": " cannot",
+          "start": 2.7,
+          "end": 2.9,
+          "probability": 0.9794884920120239
+        },
+        {
+          "word": " open",
+          "start": 2.9,
+          "end": 3.34,
+          "probability": 0.9964945912361145
+        },
+        {
+          "word": " tickets.",
+          "start": 3.34,
+          "end": 3.62,
+          "probability": 0.9339093565940857
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.4,
+      "end": 9.38,
+      "text": "Combine BM25 with reciprocal rank fusion, then wire search KB,",
+      "tokens": [
+        50571,
+        29176,
+        29944,
+        1495,
+        351,
+        48135,
+        4279,
+        21748,
+        11,
+        788,
+        6503,
+        2989,
+        14204,
+        11,
+        50863
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.39271941937898336,
+      "compression_ratio": 1.3669724770642202,
+      "no_speech_prob": 0.01955614797770977,
+      "words": [
+        {
+          "word": " Combine",
+          "start": 4.4,
+          "end": 4.84,
+          "probability": 0.9565481543540955
+        },
+        {
+          "word": " BM25",
+          "start": 4.84,
+          "end": 5.66,
+          "probability": 0.7124080657958984
+        },
+        {
+          "word": " with",
+          "start": 5.66,
+          "end": 6.38,
+          "probability": 0.9883341789245605
+        },
+        {
+          "word": " reciprocal",
+          "start": 6.38,
+          "end": 6.78,
+          "probability": 0.9446946382522583
+        },
+        {
+          "word": " rank",
+          "start": 6.78,
+          "end": 7.24,
+          "probability": 0.9511300921440125
+        },
+        {
+          "word": " fusion,",
+          "start": 7.24,
+          "end": 7.6,
+          "probability": 0.8511477708816528
+        },
+        {
+          "word": " then",
+          "start": 8.44,
+          "end": 8.5,
+          "probability": 0.9866992235183716
+        },
+        {
+          "word": " wire",
+          "start": 8.5,
+          "end": 8.72,
+          "probability": 0.8945893049240112
+        },
+        {
+          "word": " search",
+          "start": 8.72,
+          "end": 9.12,
+          "probability": 0.8057307004928589
+        },
+        {
+          "word": " KB,",
+          "start": 9.12,
+          "end": 9.38,
+          "probability": 0.7475997805595398
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 10.06,
+      "end": 14.2,
+      "text": "lookup order and create ticket over a JSON RPC-MCP server.",
+      "tokens": [
+        50863,
+        35847,
+        1502,
+        290,
+        2251,
+        7846,
+        625,
+        257,
+        19449,
+        39400,
+        12,
+        44,
+        8697,
+        4382,
+        13,
+        51101
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.39271941937898336,
+      "compression_ratio": 1.3669724770642202,
+      "no_speech_prob": 0.01955614797770977,
+      "words": [
+        {
+          "word": " lookup",
+          "start": 10.06,
+          "end": 10.38,
+          "probability": 0.44167017936706543
+        },
+        {
+          "word": " order",
+          "start": 10.38,
+          "end": 10.76,
+          "probability": 0.9620255827903748
+        },
+        {
+          "word": " and",
+          "start": 10.76,
+          "end": 11.28,
+          "probability": 0.6105356812477112
+        },
+        {
+          "word": " create",
+          "start": 11.28,
+          "end": 11.58,
+          "probability": 0.9877172112464905
+        },
+        {
+          "word": " ticket",
+          "start": 11.58,
+          "end": 11.86,
+          "probability": 0.9549952149391174
+        },
+        {
+          "word": " over",
+          "start": 11.86,
+          "end": 12.3,
+          "probability": 0.8965868353843689
+        },
+        {
+          "word": " a",
+          "start": 12.3,
+          "end": 12.46,
+          "probability": 0.7062844038009644
+        },
+        {
+          "word": " JSON",
+          "start": 12.46,
+          "end": 12.8,
+          "probability": 0.9807139039039612
+        },
+        {
+          "word": " RPC",
+          "start": 12.8,
+          "end": 13.26,
+          "probability": 0.7812890410423279
+        },
+        {
+          "word": "-MCP",
+          "start": 13.26,
+          "end": 13.8,
+          "probability": 0.5645856559276581
+        },
+        {
+          "word": " server.",
+          "start": 13.8,
+          "end": 14.2,
+          "probability": 0.951229453086853
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 15.32,
+      "end": 19.6,
+      "text": "Now your first API help desk agent checks order ORD, 881,",
+      "tokens": [
+        51101,
+        2735,
+        534,
+        717,
+        7824,
+        1037,
+        6915,
+        5797,
+        8794,
+        1502,
+        6375,
+        35,
+        11,
+        807,
+        6659,
+        11,
+        51389
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.39271941937898336,
+      "compression_ratio": 1.3669724770642202,
+      "no_speech_prob": 0.01955614797770977,
+      "words": [
+        {
+          "word": " Now",
+          "start": 15.32,
+          "end": 15.36,
+          "probability": 0.992577850818634
+        },
+        {
+          "word": " your",
+          "start": 15.36,
+          "end": 15.56,
+          "probability": 0.9312814474105835
+        },
+        {
+          "word": " first",
+          "start": 15.56,
+          "end": 15.78,
+          "probability": 0.63509601354599
+        },
+        {
+          "word": " API",
+          "start": 15.78,
+          "end": 16.16,
+          "probability": 0.987933874130249
+        },
+        {
+          "word": " help",
+          "start": 16.16,
+          "end": 16.48,
+          "probability": 0.7237458825111389
+        },
+        {
+          "word": " desk",
+          "start": 16.48,
+          "end": 16.7,
+          "probability": 0.8300071358680725
+        },
+        {
+          "word": " agent",
+          "start": 16.7,
+          "end": 17.22,
+          "probability": 0.995760977268219
+        },
+        {
+          "word": " checks",
+          "start": 17.22,
+          "end": 17.5,
+          "probability": 0.9300913214683533
+        },
+        {
+          "word": " order",
+          "start": 17.5,
+          "end": 17.92,
+          "probability": 0.9112632274627686
+        },
+        {
+          "word": " ORD,",
+          "start": 17.92,
+          "end": 18.58,
+          "probability": 0.9482766091823578
+        },
+        {
+          "word": " 881,",
+          "start": 18.96,
+          "end": 19.6,
+          "probability": 0.5221613496541977
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 20.94,
+      "end": 25.74,
+      "text": "sites poll 204 and opens ticket TKT-101 automatically.",
+      "tokens": [
+        51389,
+        5043,
+        3278,
+        26956,
+        290,
+        9808,
+        7846,
+        309,
+        42176,
+        12,
+        8784,
+        6338,
+        13,
+        51685
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.39271941937898336,
+      "compression_ratio": 1.3669724770642202,
+      "no_speech_prob": 0.01955614797770977,
+      "words": [
+        {
+          "word": " sites",
+          "start": 20.94,
+          "end": 20.94,
+          "probability": 0.5832837820053101
+        },
+        {
+          "word": " poll",
+          "start": 20.94,
+          "end": 21.32,
+          "probability": 0.4854532480239868
+        },
+        {
+          "word": " 204",
+          "start": 21.32,
+          "end": 21.68,
+          "probability": 0.8765122890472412
+        },
+        {
+          "word": " and",
+          "start": 21.68,
+          "end": 22.8,
+          "probability": 0.5415071845054626
+        },
+        {
+          "word": " opens",
+          "start": 22.8,
+          "end": 23.08,
+          "probability": 0.9463270306587219
+        },
+        {
+          "word": " ticket",
+          "start": 23.08,
+          "end": 23.38,
+          "probability": 0.9712528586387634
+        },
+        {
+          "word": " TKT",
+          "start": 23.38,
+          "end": 23.94,
+          "probability": 0.7363776564598083
+        },
+        {
+          "word": "-101",
+          "start": 23.94,
+          "end": 24.52,
+          "probability": 0.5395128503441811
+        },
+        {
+          "word": " automatically.",
+          "start": 24.52,
+          "end": 25.74,
+          "probability": 0.9733986258506775
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

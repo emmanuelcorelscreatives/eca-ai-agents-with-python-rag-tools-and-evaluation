@@ -1,0 +1,11 @@
+{
+  "title": "Lesson 46: Capstone Part 1 — Help-Desk Agent with Hybrid RAG & MCP (2027)",
+  "lecture_title": "Lesson 46: Capstone Part 1 — Help-Desk Agent with Hybrid RAG & MCP (2027)",
+  "section": "Stage 10: Restricted Pilot Deployment & End-to-End Capstone (2027)",
+  "section_number": 10,
+  "description": "Assemble Capstone Part 1: a FastAPI help-desk agent integrating Hybrid RAG (BM25 + semantic concept cosine via Reciprocal Rank Fusion) and a JSON-RPC 2.0 MCP server exposing search_kb, lookup_order, and create_ticket. Includes deterministic CLI demos, six passing pytest assertions, and the Lesson 46 Cheat Sheet PDF.",
+  "resources": [
+    "Lesson_46_Cheat_Sheet.pdf"
+  ],
+  "captions": "lesson46.vtt"
+}

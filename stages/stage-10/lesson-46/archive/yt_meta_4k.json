@@ -1,0 +1,39 @@
+{
+  "title": "Capstone Part 1: Help-Desk Agent with Hybrid RAG & MCP Server (2027) | Lesson 46",
+  "description": "In Lesson 46 of AI Agents with Python (2027), we launch Capstone Part 1 by assembling a working FastAPI help-desk agent that integrates Hybrid RAG (BM25 lexical search plus semantic vector cosine fused with Reciprocal Rank Fusion) and a JSON-RPC 2.0 MCP server exposing search_kb, lookup_order, and create_ticket.\n\nAll source code, pytest tests, and the downloadable Commands & Explanations guide live in the course repository under stages/stage-10/lesson-46.\n\nChapters:\n00:00 Why Plain Keyword Search Breaks Help-Desk Agents\n00:31 Lesson 46 Overview: Capstone Part 1 (Hybrid RAG + MCP)\n01:18 Running the Naive Baseline\n01:56 Mental Model: Airport Help Desk Binder & Operations Terminal\n02:50 Five Capstone Architecture Decisions\n03:39 Walkthrough: hybrid_rag.py (BM25 + Cosine + RRF)\n04:49 Walkthrough: mcp_server.py (JSON-RPC 2.0 Tools)\n05:54 Walkthrough: agent.py (MCP Tool Orchestration)\n07:01 Walkthrough: app.py (FastAPI Routes)\n07:50 Live Demo: Hybrid RAG & MCP Server\n08:44 Live Demo: Escalation Ticket vs. Policy-Only Path\n09:38 Pause & Predict: Six Pytest Guarantees\n10:00 Running Pytest & Reviewing Assertions\n10:47 Production Reality Check\n11:27 Recap & Capstone Part 2 Preview\n\nEnroll in the full course and explore more tutorials at https://www.emmanuelcorels.com\n",
+  "tags": [
+    "AI Agents",
+    "Python",
+    "2027",
+    "Hybrid RAG",
+    "MCP Server",
+    "FastAPI",
+    "BM25",
+    "Reciprocal Rank Fusion",
+    "Emmanuel Corels Academy"
+  ],
+  "category_id": "27",
+  "privacy_status": "public",
+  "playlist": "AI Agents with Python (2027)",
+  "made_for_kids": false,
+  "chapters": [
+    "00:00 Why Plain Keyword Search Breaks Help-Desk Agents",
+    "00:31 Lesson 46 Overview: Capstone Part 1 (Hybrid RAG + MCP)",
+    "01:18 Running the Naive Baseline",
+    "01:56 Mental Model: Airport Help Desk Binder & Operations Terminal",
+    "02:50 Five Capstone Architecture Decisions",
+    "03:39 Walkthrough: hybrid_rag.py (BM25 + Cosine + RRF)",
+    "04:49 Walkthrough: mcp_server.py (JSON-RPC 2.0 Tools)",
+    "05:54 Walkthrough: agent.py (MCP Tool Orchestration)",
+    "07:01 Walkthrough: app.py (FastAPI Routes)",
+    "07:50 Live Demo: Hybrid RAG & MCP Server",
+    "08:44 Live Demo: Escalation Ticket vs. Policy-Only Path",
+    "09:38 Pause & Predict: Six Pytest Guarantees",
+    "10:00 Running Pytest & Reviewing Assertions",
+    "10:47 Production Reality Check",
+    "11:27 Recap & Capstone Part 2 Preview"
+  ],
+  "pinned_comment": "Which fourth MCP tool would you add to this capstone help-desk agent first \u2014 get_ticket, issue_refund, or carrier_trace? Share your pick below and grab the Lesson 46 Cheat Sheet inside the course!",
+  "thumbnail": "thumb_16x9.jpg",
+  "captions": "lesson46.srt"
+}

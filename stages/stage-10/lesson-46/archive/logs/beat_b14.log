@@ -1,0 +1,10 @@
+[cdp_capture] b14.mp4: 300/1211 frames (99.2s)
+[cdp_capture] retry 1 frame 450: CDP timeout (90000ms) on Page.captureScreenshot
+[cdp_capture] retry 1 frame 451: CDP timeout (90000ms) on Page.captureScreenshot
+[cdp_capture] b14.mp4: 600/1211 frames (300.1s)
+[cdp_capture] b14.mp4: 900/1211 frames (378.2s)
+[cdp_capture] retry 1 frame 970: CDP timeout (90000ms) on Page.captureScreenshot
+[cdp_capture] retry 1 frame 971: CDP timeout (90000ms) on Page.captureScreenshot
+[cdp_capture] b14.mp4: 1200/1211 frames (552.9s)
+[cdp_capture] b14.mp4: 1211/1211 frames (555.4s)
+rendered b14 motion frames=1211
