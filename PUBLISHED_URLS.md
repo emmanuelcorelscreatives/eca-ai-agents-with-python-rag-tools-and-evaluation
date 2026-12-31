@@ -97,3 +97,4 @@
 - **Lesson 44 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson44 until its processing is confirmed. Udemy Lecture 44 added in Section 10 (processing; source 11:30).
 - **Lesson 45 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson45 until its processing is confirmed. Udemy Lecture 45 added in Section 10 (processing; source 10:49).
 - **Lesson 46 TikTok:** Pending a public Udemy link (the Udemy course is still a draft). Keep lesson46 until its processing is confirmed. YouTube custom thumbnails hit the daily limit; copies saved in `/workspace/ai-agents-2027/thumb-pending/lesson46/`.
+| 47 | Capstone Part 2 — LangGraph HITL Approvals & Security (2027) | https://youtu.be/gw-02MWdA-w (Members-only) | https://youtube.com/shorts/G03x9iiwRNo (Public) | Lesson 47: Capstone Part 2 — LangGraph HITL Approvals & Security (2027) |

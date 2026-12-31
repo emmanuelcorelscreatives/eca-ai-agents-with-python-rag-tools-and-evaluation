@@ -1,0 +1,39 @@
+{
+  "title": "Capstone Part 2: LangGraph HITL Approvals & Agent Security in Python (2027) | Lesson 47",
+  "description": "In Lesson 47 of AI Agents with Python (2027), we extend the Capstone help-desk agent with a real LangGraph StateGraph (MemorySaver + interrupt + Command resume) so high-priority ticket actions pause for human approval, alongside three layered security defenses: prompt-injection filtering, a strict MCP tool allowlist, and output PII redaction.\n\nAll source code, pytest tests, and the downloadable Commands & Explanations guide live in the course repository under stages/stage-10/lesson-47.\n\nChapters:\n00:00 Why Unchecked Ticket Agents Are Dangerous\n00:29 Lesson 47 Overview: LangGraph HITL & Security Defenses\n01:17 Running the Naive Baseline\n01:52 Mental Model: Bank Vault Dual-Key Desk\n02:44 Five Security & HITL Architecture Decisions\n03:39 Walkthrough: security.py (Injection, Allowlist & Output Redaction)\n04:41 Walkthrough: graph.py (Input Guard & Conditional Routing)\n05:36 Walkthrough: graph.py (LangGraph interrupt, Output Guard & Resume)\n06:40 Walkthrough: app.py (FastAPI /ask & /approve Endpoints)\n07:37 Live Demo: HITL Approval & Rejection Flows\n08:27 Live Demo: Prompt-Injection Block & Tool Allowlist\n09:11 Pause & Predict: Five Pytest Security Guarantees\n09:35 Running Pytest & Reviewing Assertions\n10:16 Production Reality Check\n10:53 Recap & Capstone Part 3 Preview\n\nEnroll in the full course and explore more tutorials at https://www.emmanuelcorels.com\n",
+  "tags": [
+    "AI Agents",
+    "Python",
+    "2027",
+    "LangGraph",
+    "Human in the Loop",
+    "Prompt Injection",
+    "Agent Security",
+    "FastAPI",
+    "Emmanuel Corels Academy"
+  ],
+  "category_id": "27",
+  "privacy_status": "public",
+  "playlist": "AI Agents with Python (2027)",
+  "made_for_kids": false,
+  "chapters": [
+    "00:00 Why Unchecked Ticket Agents Are Dangerous",
+    "00:29 Lesson 47 Overview: LangGraph HITL & Security Defenses",
+    "01:17 Running the Naive Baseline",
+    "01:52 Mental Model: Bank Vault Dual-Key Desk",
+    "02:44 Five Security & HITL Architecture Decisions",
+    "03:39 Walkthrough: security.py (Injection, Allowlist & Output Redaction)",
+    "04:41 Walkthrough: graph.py (Input Guard & Conditional Routing)",
+    "05:36 Walkthrough: graph.py (LangGraph interrupt, Output Guard & Resume)",
+    "06:40 Walkthrough: app.py (FastAPI /ask & /approve Endpoints)",
+    "07:37 Live Demo: HITL Approval & Rejection Flows",
+    "08:27 Live Demo: Prompt-Injection Block & Tool Allowlist",
+    "09:11 Pause & Predict: Five Pytest Security Guarantees",
+    "09:35 Running Pytest & Reviewing Assertions",
+    "10:16 Production Reality Check",
+    "10:53 Recap & Capstone Part 3 Preview"
+  ],
+  "pinned_comment": "Which actions in your own AI agent would you always gate behind LangGraph interrupt() for human approval, and which would you allow to run automatically? Share your rule of thumb below!",
+  "thumbnail": "thumb_16x9.jpg",
+  "captions": "lesson47.srt"
+}

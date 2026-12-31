@@ -1,0 +1,18 @@
+{
+  "title": "LangGraph Human-in-the-Loop Approvals & Agent Security in Python (2027) #shorts",
+  "description": "Never let an AI agent open high-priority tickets unchecked. Wrap your help-desk agent in a LangGraph StateGraph with interrupt() for human approval, block prompt injections before any tool runs, lock your MCP server to an explicit tool allowlist, and redact customer emails on exit.\n\nWatch the full Lesson 47 walkthrough on Emmanuel Corels Academy: https://www.youtube.com/@emmanuelcorels\n#AIAgents #Python #LangGraph #AgentSecurity #FastAPI #2027",
+  "tags": [
+    "AIAgents",
+    "Python",
+    "LangGraph",
+    "AgentSecurity",
+    "FastAPI",
+    "2027",
+    "Shorts"
+  ],
+  "category_id": "27",
+  "privacy_status": "public",
+  "made_for_kids": false,
+  "pinned_comment": "Which actions in your own AI agent would you always gate behind LangGraph interrupt() for human approval, and which would you allow to run automatically? Share your rule of thumb below!",
+  "thumbnail": "thumb_9x16.jpg"
+}

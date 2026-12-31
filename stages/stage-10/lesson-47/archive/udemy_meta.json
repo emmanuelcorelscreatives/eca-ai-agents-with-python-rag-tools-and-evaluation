@@ -1,0 +1,11 @@
+{
+  "title": "Lesson 47: Capstone Part 2 \u2014 LangGraph HITL Approvals & Security (2027)",
+  "lecture_title": "Lesson 47: Capstone Part 2 \u2014 LangGraph HITL Approvals & Security (2027)",
+  "section": "Stage 10: Restricted Pilot Deployment & End-to-End Capstone (2027)",
+  "section_number": 10,
+  "description": "Extend the Capstone help-desk agent with LangGraph human-in-the-loop ticket approvals (MemorySaver, interrupt, Command resume) and three layered security defenses: prompt-injection filtering, an explicit MCP tool allowlist, and output PII redaction. Includes FastAPI /ask and /approve endpoints, deterministic CLI demos, five passing pytest assertions, and the Lesson 47 Cheat Sheet PDF.",
+  "resources": [
+    "Lesson_47_Cheat_Sheet.pdf"
+  ],
+  "captions": "lesson47.vtt"
+}
