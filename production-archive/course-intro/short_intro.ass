@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,54,&H00FFFFFF,&H0042C4F5,&H00140A05,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,150,315,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.68,Default,,0,0,0,,Stop shipping fragile AI
+Dialogue: 0,0:00:01.68,0:00:02.98,Default,,0,0,0,,agent demos that break
+Dialogue: 0,0:00:02.98,0:00:04.12,Default,,0,0,0,,on the first edge case.
+Dialogue: 0,0:00:05.00,0:00:06.28,Default,,0,0,0,,In AI Agents with Python
+Dialogue: 0,0:00:06.28,0:00:08.66,Default,,0,0,0,,2027, we build one
+Dialogue: 0,0:00:08.66,0:00:10.06,Default,,0,0,0,,production IT help-desk
+Dialogue: 0,0:00:10.06,0:00:11.74,Default,,0,0,0,,agent across ten stages
+Dialogue: 0,0:00:11.74,0:00:13.24,Default,,0,0,0,,and forty-eight hands-on
+Dialogue: 0,0:00:13.24,0:00:13.50,Default,,0,0,0,,lessons.
+Dialogue: 0,0:00:14.48,0:00:15.78,Default,,0,0,0,,You master Hybrid RAG
+Dialogue: 0,0:00:15.78,0:00:17.18,Default,,0,0,0,,with verified citations,
+Dialogue: 0,0:00:18.00,0:00:18.94,Default,,0,0,0,,Model Context Protocol
+Dialogue: 0,0:00:18.94,0:00:19.86,Default,,0,0,0,,tool servers,
+Dialogue: 0,0:00:20.66,0:00:21.00,Default,,0,0,0,,LangGraph
+Dialogue: 0,0:00:21.00,0:00:21.90,Default,,0,0,0,,human-in-the-loop
+Dialogue: 0,0:00:21.90,0:00:22.10,Default,,0,0,0,,approvals,
+Dialogue: 0,0:00:23.26,0:00:24.10,Default,,0,0,0,,FastAPI deployment,
+Dialogue: 0,0:00:25.18,0:00:26.12,Default,,0,0,0,,OpenTelemetry traces,
+Dialogue: 0,0:00:26.86,0:00:28.06,Default,,0,0,0,,and real DeepEval and
+Dialogue: 0,0:00:28.06,0:00:29.12,Default,,0,0,0,,Promptfoo continuous
+Dialogue: 0,0:00:29.12,0:00:30.00,Default,,0,0,0,,integration suites.
+Dialogue: 0,0:00:30.88,0:00:32.04,Default,,0,0,0,,Every lab runs offline
+Dialogue: 0,0:00:32.04,0:00:33.78,Default,,0,0,0,,with zero paid API keys
+Dialogue: 0,0:00:33.78,0:00:34.18,Default,,0,0,0,,required,
+Dialogue: 0,0:00:34.92,0:00:35.68,Default,,0,0,0,,complete with cheat
+Dialogue: 0,0:00:35.68,0:00:36.70,Default,,0,0,0,,sheets and a full
+Dialogue: 0,0:00:36.70,0:00:37.62,Default,,0,0,0,,line-by-line commands
+Dialogue: 0,0:00:37.62,0:00:38.10,Default,,0,0,0,,guide.
+Dialogue: 0,0:00:38.84,0:00:39.96,Default,,0,0,0,,Start Lesson 1 today.

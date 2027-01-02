@@ -1,0 +1,20 @@
+{
+  "title": "Build Production AI Agents with Python in 2027: 10 Stages & 48 Hands-On Labs #shorts",
+  "description": "Stop shipping fragile AI agent demos. Across 10 stages and 48 hands-on Python labs, build a production IT help-desk agent with Hybrid RAG, MCP tool servers, LangGraph human-in-the-loop approvals, FastAPI, OpenTelemetry traces, DeepEval, and Promptfoo — 100% offline-ready.\n\n#AIAgents #Python #RAG #MCP #LangGraph #DeepEval #Promptfoo #2027",
+  "tags": [
+    "AIAgents",
+    "Python",
+    "RAG",
+    "MCP",
+    "LangGraph",
+    "DeepEval",
+    "Promptfoo",
+    "2027",
+    "Shorts"
+  ],
+  "category_id": "27",
+  "privacy_status": "public",
+  "made_for_kids": false,
+  "pinned_comment": "Welcome to AI Agents with Python (2027)! Which stage are you most excited to build first: Hybrid RAG with citations, MCP servers, LangGraph human-in-the-loop approvals, or DeepEval and Promptfoo CI?",
+  "thumbnail": "thumb_9x16.jpg"
+}

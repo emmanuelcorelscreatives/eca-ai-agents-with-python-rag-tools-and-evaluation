@@ -1,0 +1,31 @@
+{
+  "human_ollama_walkthrough_tone": true,
+  "browser_url_download_provenance_shown": true,
+  "loading_wait_times_cut": true,
+  "everyday_analogy_vivid_visuals_no_bland_icons": true,
+  "all_narrated_commands_shown_live": true,
+  "shorts_5_frame_qa_passed": true,
+  "shorts_kinetic_2d_motion_no_static_stills": true,
+  "vector_only_non_demo_scenes_no_generated_stills": true,
+  "lesson": "course-intro",
+  "verified_at_utc": "2026-12-31T11:30:52.745Z",
+  "notes": {
+    "4k_duration_s": 631.233,
+    "4k_av_drift_s": 0.001,
+    "4k_empty_slides": 0,
+    "4k_pixel_checkpoint_mismatches": 0,
+    "short_duration_s": 40.8,
+    "short_av_drift_s": 0.019,
+    "short_verbatim_match": 1,
+    "short_max_drift_s": 0.04,
+    "thumbnail_outfit": "deep teal-emerald tailored blazer over warm-pearl champagne dress shirt",
+    "side_by_side_verified": [
+      "qa/inspect/face_side_by_side.jpg",
+      "qa/inspect/logo_side_by_side.jpg"
+    ],
+    "contact_sheets_verified": [
+      "qa/inspect/intro_contact_sheet.jpg",
+      "qa/short_5frame_strip.jpg"
+    ]
+  }
+}

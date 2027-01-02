@@ -5,6 +5,7 @@
 
 | Lesson | Title | YouTube 4K | YouTube Short | Udemy |
 |---|---|---|---|---|
+| Course Introduction | Course Introduction: AI Agents with Python 2027 — RAG, MCP, LangGraph & Evaluation | https://youtu.be/73tSYZ2yd58 (Public) | https://youtube.com/shorts/C_gAEk9iCXo (Public) | Course Introduction: AI Agents with Python 2027 (Free Preview and promotional video) |
 | Lesson 1 | RAG vs. Workflows vs. Autonomous Agents (2027) | https://youtu.be/ZDkxL0z_Gic (Public) | https://youtube.com/shorts/kwLKPSnYoyE (Public) | Section 1 / Lecture 1 (with 2 PDFs + VTT) |
 | Lesson 2 | Modern Python AI Workspace with uv, pytest & Ollama (2027) | https://youtu.be/kdr1LwIT52c (Members-only) | https://youtube.com/shorts/REwbmg5GicM (Public) | Section 1 / Lecture 2 (with Lesson_02_Cheat_Sheet.pdf + GitHub external resource + VTT) |
 | Lesson 3 | Lesson 3: Help-Desk Agent Blueprint & Acceptance Contract (2027) | https://youtu.be/4MTn-t8tKmA (Members-only) | https://youtube.com/shorts/sZEf4Mmr_8c (Public) | Section 1 / Lecture 3 (with Lesson_03_Cheat_Sheet.pdf + GitHub external resource + captions) |

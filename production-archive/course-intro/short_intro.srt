@@ -1,0 +1,115 @@
+1
+00:00:00,000 --> 00:00:01,680
+Stop shipping fragile AI
+
+2
+00:00:01,680 --> 00:00:02,980
+agent demos that break
+
+3
+00:00:02,980 --> 00:00:04,120
+on the first edge case.
+
+4
+00:00:05,000 --> 00:00:06,280
+In AI Agents with Python
+
+5
+00:00:06,280 --> 00:00:08,660
+2027, we build one
+
+6
+00:00:08,660 --> 00:00:10,060
+production IT help-desk
+
+7
+00:00:10,060 --> 00:00:11,740
+agent across ten stages
+
+8
+00:00:11,740 --> 00:00:13,240
+and forty-eight hands-on
+
+9
+00:00:13,240 --> 00:00:13,500
+lessons.
+
+10
+00:00:14,480 --> 00:00:15,780
+You master Hybrid RAG
+
+11
+00:00:15,780 --> 00:00:17,180
+with verified citations,
+
+12
+00:00:18,000 --> 00:00:18,940
+Model Context Protocol
+
+13
+00:00:18,940 --> 00:00:19,860
+tool servers,
+
+14
+00:00:20,660 --> 00:00:21,000
+LangGraph
+
+15
+00:00:21,000 --> 00:00:21,900
+human-in-the-loop
+
+16
+00:00:21,900 --> 00:00:22,100
+approvals,
+
+17
+00:00:23,260 --> 00:00:24,100
+FastAPI deployment,
+
+18
+00:00:25,180 --> 00:00:26,120
+OpenTelemetry traces,
+
+19
+00:00:26,860 --> 00:00:28,060
+and real DeepEval and
+
+20
+00:00:28,060 --> 00:00:29,120
+Promptfoo continuous
+
+21
+00:00:29,120 --> 00:00:30,000
+integration suites.
+
+22
+00:00:30,880 --> 00:00:32,040
+Every lab runs offline
+
+23
+00:00:32,040 --> 00:00:33,780
+with zero paid API keys
+
+24
+00:00:33,780 --> 00:00:34,180
+required,
+
+25
+00:00:34,920 --> 00:00:35,680
+complete with cheat
+
+26
+00:00:35,680 --> 00:00:36,700
+sheets and a full
+
+27
+00:00:36,700 --> 00:00:37,620
+line-by-line commands
+
+28
+00:00:37,620 --> 00:00:38,100
+guide.
+
+29
+00:00:38,840 --> 00:00:39,960
+Start Lesson 1 today.
